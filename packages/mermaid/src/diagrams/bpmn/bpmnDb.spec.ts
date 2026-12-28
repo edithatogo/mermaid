@@ -209,6 +209,20 @@ describe('bpmnDb', () => {
   });
 
   describe('flows', () => {
+    it('rejects a catching message event used as a sender', () => {
+      expect(() =>
+        build('bpmn-beta\npool p\n  start message s\npool q\n  task t\ns -.-> t')
+      ).toThrow('message flow source "s"');
+    });
+
+    it('accepts a message end event sending to a message start event', () => {
+      const { edges } = build(
+        'bpmn-beta\npool p\n  end message s\npool q\n  start message t\ns -.-> t'
+      );
+      expect(edges).toHaveLength(1);
+      expect(edges[0]).toMatchObject({ start: 's', end: 't', pattern: 'dashed' });
+    });
+
     it('draws a message flow dashed, with an open head and a hollow source ring', () => {
       const { edges } = build(
         'bpmn-beta LR\n  lane "L"\n    task a "A"\n    task b "B"\n  a -.-> b'

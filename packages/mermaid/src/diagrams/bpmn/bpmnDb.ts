@@ -10,6 +10,7 @@ import {
 } from '../common/commonDb.js';
 import type { LayoutData, Node, NonClusterNode, Edge } from '../../rendering-util/types.js';
 import { parseBpmn } from './parser/bpmn.parser.js';
+import { validateMessageEventEndpoints } from './messageFlowValidation.js';
 import type { ParsedDiagram, ParsedFlow, ParsedNode } from './parser/bpmn.parser.js';
 
 type BpmnShape = NonNullable<NonClusterNode['shape']>;
@@ -133,6 +134,7 @@ export class BpmnDb {
   public parse(input: string) {
     this.parsed = parseBpmn(input, this.frontmatterLineOffset);
     checkEdgeLimit(this.parsed.flows.length);
+    validateMessageEventEndpoints(this.parsed);
     if (this.parsed.title) {
       setDiagramTitle(this.parsed.title);
     }
