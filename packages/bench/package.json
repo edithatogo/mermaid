@@ -62,7 +62,7 @@
     "@playwright/test": "^1.62.1",
     "@types/node": "^22.19.21",
     "esbuild": "^0.25.12",
-    "js-yaml": "^4.3.2",
+    "js-yaml": "^4.3.3",
     "mermaid": "workspace:*",
     "mermaid-v12": "npm:mermaid@^12.2.0",
     "mermaid-v12-frozen": "npm:mermaid@12.2.0",
