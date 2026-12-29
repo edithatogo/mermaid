@@ -17,6 +17,6 @@
     "@mermaid-js/language-service-monaco": "workspace:^",
     "mermaid": "workspace:*",
     "monaco-editor": "^0.57.0",
-    "vite": "^8.0.0"
+    "vite": "^7.3.8"
   }
 }

@@ -26,6 +26,6 @@
     "@mermaid-js/language-service": "workspace:^",
     "@mermaid-js/language-service-codemirror": "workspace:^",
     "mermaid": "workspace:*",
-    "vite": "^7.3.7"
+    "vite": "^7.3.8"
   }
 }
