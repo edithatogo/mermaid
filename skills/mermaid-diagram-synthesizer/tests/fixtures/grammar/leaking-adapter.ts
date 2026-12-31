@@ -15,15 +15,17 @@ export default {
   ...adapter,
   createDb: () => new LeakingDb(),
   parse: async (source: string, db: GrammarDb): Promise<void> => {
-    if (!(db instanceof LeakingDb)) throw new Error('LeakingDb required.');
+    if (!(db instanceof LeakingDb)) {
+      throw new Error('LeakingDb required.');
+    }
     const actual = adapter.createDb();
     await adapter.parse(source, actual);
     const model = actual.snapshot() as Record<string, JsonValue>;
     sharedTitle = model.accTitle as string;
     db.model = {
-      nodes: model.nodes as JsonValue,
-      accDescr: model.accDescr as JsonValue,
-      title: model.title as JsonValue,
+      nodes: model.nodes,
+      accDescr: model.accDescr,
+      title: model.title,
     };
   },
 };

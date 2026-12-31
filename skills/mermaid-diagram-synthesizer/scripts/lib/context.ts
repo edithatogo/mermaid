@@ -81,13 +81,15 @@ export function declarationRecord(source: SourceFile, root: string, name: string
     source.getTypeAlias(name) ??
     source.getFunction(name) ??
     source.getVariableDeclaration(name);
-  if (!declaration)
+  if (!declaration) {
     throw new Error(`Required declaration ${name} is missing from ${source.getFilePath()}`);
+  }
   let signature = declaration.getText();
   if (Node.isFunctionDeclaration(declaration)) {
     const body = declaration.getBody();
-    if (body)
+    if (body) {
       signature = signature.slice(0, body.getStart() - declaration.getStart()).trimEnd() + ';';
+    }
   } else if (Node.isVariableDeclaration(declaration)) {
     const initializer = declaration.getInitializer();
     if (
@@ -131,8 +133,11 @@ export async function walkFiles(root: string, relative: string): Promise<string[
     if (entry.isSymbolicLink()) {
       throw new Error(`Symbolic links are not accepted in diagram source trees: ${next}`);
     }
-    if (entry.isDirectory()) files.push(...(await walkFiles(root, next)));
-    else if (entry.isFile()) files.push(next.replaceAll(path.sep, '/'));
+    if (entry.isDirectory()) {
+      files.push(...(await walkFiles(root, next)));
+    } else if (entry.isFile()) {
+      files.push(next.replaceAll(path.sep, '/'));
+    }
   }
   return files;
 }

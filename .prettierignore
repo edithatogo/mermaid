@@ -22,3 +22,10 @@ demos/dev/**
 !/demos/dev/example.html
 # TODO: Lots of errors to fix
 e2e/platform/state-refactor.html
+
+# Recovered historical evidence is retained verbatim.
+validation/
+# These machine-produced records bind exact bytes and dependency receipt hashes.
+# Their SHA-256 inventories are checked by installed acceptance; format authored
+# Markdown and all executable/catalogue source normally.
+conductor/acceptance/**/*.json

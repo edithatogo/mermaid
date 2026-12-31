@@ -47,8 +47,9 @@ export async function runGateCommand(
   options: GateOptions,
   specification: GateCommand
 ): Promise<GateReport> {
-  if (specification.script && !Object.hasOwn(reportNames, specification.script))
+  if (specification.script && !Object.hasOwn(reportNames, specification.script)) {
     throw new Error('Unknown verification script.');
+  }
   const executable = specification.script ? process.execPath : (specification.executable ?? 'pnpm');
   const args = specification.script
     ? [
@@ -94,7 +95,7 @@ export async function runGateCommand(
       return parsed;
     }
   }
-  return executeGate(specification.gate, options, async (report) => {
+  return executeGate(specification.gate, options, (report) => {
     report.measurements = {
       exitCode: result.exitCode,
       stdout: result.stdout.slice(-16000),
@@ -123,7 +124,9 @@ export async function runGateSequence(
       schemaVersion: 1,
       reports,
     });
-    if (report.status !== 'pass') break;
+    if (report.status !== 'pass') {
+      break;
+    }
   }
   return reports;
 }
@@ -146,10 +149,13 @@ export async function requireCompleteDiagram(
     `validation/adapter.ts`,
     'validation/manifest.json',
   ];
-  if (includeRendering)
+  if (includeRendering) {
     files.push(`${name}Renderer.ts`, 'styles.ts', `${name}Diagram.ts`, `${name}Detector.ts`);
+  }
   for (const filename of files) {
     const text = await readFile(await existingWithinRoot(root, `${prefix}/${filename}`), 'utf8');
-    if (!text.trim()) throw new Error(`Empty required diagram file: ${filename}`);
+    if (!text.trim()) {
+      throw new Error(`Empty required diagram file: ${filename}`);
+    }
   }
 }

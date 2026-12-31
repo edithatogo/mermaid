@@ -73,7 +73,7 @@ function sample(): GeometrySample {
 describe('geometry audit', () => {
   it('rejects self-intersecting outlines rather than assuming a fill rule', () => {
     const data = sample();
-    data.nodes[0]!.polygon = [
+    data.nodes[0].polygon = [
       { x: 0, y: 0 },
       { x: 80, y: 40 },
       { x: 0, y: 40 },
@@ -102,9 +102,9 @@ describe('geometry audit', () => {
   });
   it('does not pass a sampled endpoint whose error envelope exceeds two pixels', () => {
     const data = sample();
-    data.nodes[0]!.approximate = true;
-    data.nodes[0]!.approximationErrorPx = 0.1;
-    data.edges[0]!.start = { x: 81.95, y: 20 };
+    data.nodes[0].approximate = true;
+    data.nodes[0].approximationErrorPx = 0.1;
+    data.edges[0].start = { x: 81.95, y: 20 };
     expect(
       auditGeometry(data, { id: 'uncertain', source: 'x' }).some(
         (failure) => failure.code === 'EDGE_ENDPOINT_UNCERTAIN'
@@ -113,9 +113,9 @@ describe('geometry audit', () => {
   });
   it('does not pass subpixel clipping or an unbounded sampled outline', () => {
     const data = sample();
-    data.labels[0]!.polygon = rectangle(-0.1, 10, 25, 12);
-    data.labels[0]!.bounds = bounds(data.labels[0]!.polygon);
-    data.nodes[0]!.approximate = true;
+    data.labels[0].polygon = rectangle(-0.1, 10, 25, 12);
+    data.labels[0].bounds = bounds(data.labels[0].polygon);
+    data.nodes[0].approximate = true;
     const codes = auditGeometry(data, { id: 'subpixel', source: 'x' }).map(
       (failure) => failure.code
     );
@@ -126,8 +126,8 @@ describe('geometry audit', () => {
     expect(auditGeometry(sample(), { id: 'valid', source: 'x', minEdges: 1 })).toEqual([]));
   it('reports clipping with pixel telemetry', () => {
     const data = sample();
-    data.labels[0]!.polygon = rectangle(-6, 10, 25, 12);
-    data.labels[0]!.bounds = bounds(data.labels[0]!.polygon);
+    data.labels[0].polygon = rectangle(-6, 10, 25, 12);
+    data.labels[0].bounds = bounds(data.labels[0].polygon);
     expect(
       auditGeometry(data, { id: 'clip', source: 'x' }).find(
         (entry) => entry.code === 'LABEL_OVERFLOW'
@@ -150,9 +150,9 @@ describe('geometry audit', () => {
   });
   it('rejects overlaps, missing nodes, invalid viewBox and unknown endpoints', () => {
     const data = sample();
-    data.nodes[1]!.polygon = rectangle(70, 0, 80, 40);
-    data.nodes[1]!.bounds = bounds(data.nodes[1]!.polygon);
-    data.edges[0]!.source = 'absent';
+    data.nodes[1].polygon = rectangle(70, 0, 80, 40);
+    data.nodes[1].bounds = bounds(data.nodes[1].polygon);
+    data.edges[0].source = 'absent';
     data.viewBox.width = NaN;
     const codes = auditGeometry(data, {
       id: 'bad',
@@ -166,13 +166,13 @@ describe('geometry audit', () => {
   });
   it('uses a two pixel perimeter threshold, including points inside a shape', () => {
     const data = sample();
-    data.edges[0]!.start = { x: 77.99, y: 20 };
+    data.edges[0].start = { x: 77.99, y: 20 };
     expect(
       auditGeometry(data, { id: 'drift', source: 'x' }).some(
         (entry) => entry.code === 'EDGE_ENDPOINT_DRIFT'
       )
     ).toBe(true);
-    expect(perimeterDistance({ x: 40, y: 20 }, data.nodes[0]!.polygon)).toBe(20);
+    expect(perimeterDistance({ x: 40, y: 20 }, data.nodes[0].polygon)).toBe(20);
   });
   it('tests transformed quadrilateral containment directly', () => {
     const diamond = [

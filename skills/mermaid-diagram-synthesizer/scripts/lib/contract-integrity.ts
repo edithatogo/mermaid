@@ -28,8 +28,8 @@ const requiredContracts = new Set([
   'getDiagramTitle',
   'clear',
 ]);
-const hex64 = /^[a-f0-9]{64}$/i;
-const hex40 = /^[a-f0-9]{40}$/i;
+const hex64 = /^[\da-f]{64}$/i;
+const hex40 = /^[\da-f]{40}$/i;
 const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
 
 function safePath(relative: string): boolean {
@@ -44,20 +44,26 @@ function safePath(relative: string): boolean {
 }
 
 async function rootedRead(root: string, relative: string): Promise<string> {
-  if (!safePath(relative)) throw new Error(`Unsafe source path: ${relative}`);
+  if (!safePath(relative)) {
+    throw new Error(`Unsafe source path: ${relative}`);
+  }
   const base = await realpath(root);
   let current = base;
   try {
     for (const component of relative.split('/')) {
       current = path.join(current, component);
-      if ((await lstat(current)).isSymbolicLink())
+      if ((await lstat(current)).isSymbolicLink()) {
         throw new Error(`Unsafe source path: ${relative} (symlink)`);
+      }
     }
-    if (!path.relative(base, current) || path.relative(base, current).startsWith(`..${path.sep}`))
+    if (!path.relative(base, current) || path.relative(base, current).startsWith(`..${path.sep}`)) {
       throw new Error(`Unsafe source path: ${relative}`);
+    }
     return await readFile(current, 'utf8');
   } catch (error) {
-    if (error instanceof Error && error.message.startsWith('Unsafe source path:')) throw error;
+    if (error instanceof Error && error.message.startsWith('Unsafe source path:')) {
+      throw error;
+    }
     throw new Error(`Unsafe source path or missing source: ${relative}`, { cause: error });
   }
 }
@@ -95,16 +101,22 @@ export async function validateContractSnapshot(
   const names = new Set<string>();
   const sources = new Map<string, string>();
   for (const contract of artifact.contracts) {
-    if (!contract || typeof contract.name !== 'string')
+    if (!contract || typeof contract.name !== 'string') {
       throw new Error('Invalid contract name in AST artifact.');
-    if (names.has(contract.name)) throw new Error(`Duplicate contract: ${contract.name}`);
+    }
+    if (names.has(contract.name)) {
+      throw new Error(`Duplicate contract: ${contract.name}`);
+    }
     names.add(contract.name);
-    if (typeof contract.signature !== 'string' || !contract.signature.trim())
+    if (typeof contract.signature !== 'string' || !contract.signature.trim()) {
       throw new Error(`Contract ${contract.name} has invalid signature.`);
-    if (!safePath(contract.sourcePath))
+    }
+    if (!safePath(contract.sourcePath)) {
       throw new Error(`Unsafe source path: ${contract.sourcePath}`);
-    if (typeof contract.sha256 !== 'string' || !hex64.test(contract.sha256))
+    }
+    if (typeof contract.sha256 !== 'string' || !hex64.test(contract.sha256)) {
       throw new Error(`Contract ${contract.name} has invalid source hash.`);
+    }
     let current = sources.get(contract.sourcePath);
     if (current === undefined) {
       current = sha256(await rootedRead(root, contract.sourcePath));
@@ -117,20 +129,25 @@ export async function validateContractSnapshot(
     }
   }
   const missing = [...requiredContracts].filter((name) => !names.has(name));
-  if (missing.length) throw new Error(`Missing required contracts: ${missing.join(', ')}`);
+  if (missing.length) {
+    throw new Error(`Missing required contracts: ${missing.join(', ')}`);
+  }
 
   const toolchain = artifact.toolchain;
-  if (!toolchain || !toolchain.manifests?.root || !toolchain.manifests?.mermaid)
+  if (!toolchain?.manifests?.root || !toolchain.manifests?.mermaid) {
     throw new Error('Missing package manifest provenance; re-extract live contracts.');
+  }
   for (const [label, expectedPath] of [
     ['root', 'package.json'],
     ['mermaid', 'packages/mermaid/package.json'],
   ] as const) {
     const record = toolchain.manifests[label];
-    if (record.path !== expectedPath || !hex64.test(record.sha256))
+    if (record.path !== expectedPath || !hex64.test(record.sha256)) {
       throw new Error(`Invalid package manifest provenance: ${label}`);
-    if (sha256(await rootedRead(root, record.path)) !== record.sha256)
+    }
+    if (sha256(await rootedRead(root, record.path)) !== record.sha256) {
       throw new Error(`Stale package manifest: ${record.path}; re-extract live contracts.`);
+    }
   }
   const lock = toolchain.lockfile;
   if (lock === null) {
@@ -144,23 +161,28 @@ export async function validateContractSnapshot(
           error instanceof Error &&
           error.message.startsWith('Unsafe source path or missing source:')
         )
-      )
+      ) {
         throw error;
+      }
     }
-    if (unrecordedLockfile || toolchain.packageManager?.startsWith('pnpm@'))
+    if (unrecordedLockfile || toolchain.packageManager?.startsWith('pnpm@')) {
       throw new Error('Missing package lockfile provenance; re-extract live contracts.');
+    }
   } else {
-    if (!lock || lock.path !== 'pnpm-lock.yaml' || !hex64.test(lock.sha256))
+    if (!lock || lock.path !== 'pnpm-lock.yaml' || !hex64.test(lock.sha256)) {
       throw new Error('Invalid package lockfile provenance.');
-    if (sha256(await rootedRead(root, lock.path)) !== lock.sha256)
+    }
+    if (sha256(await rootedRead(root, lock.path)) !== lock.sha256) {
       throw new Error('Stale package lockfile; re-extract live contracts.');
+    }
   }
   const revision = artifact.sourceRevision;
   if (
     revision !== null &&
     (typeof revision !== 'string' || !hex40.test(revision) || !ancestryConfirmed(root, revision))
-  )
+  ) {
     throw new Error(`Source revision ${revision} is not an ancestor of the current worktree.`);
+  }
   if (revision === null) {
     try {
       const current = execFileSync('git', ['rev-parse', '--verify', 'HEAD'], {
@@ -169,12 +191,15 @@ export async function validateContractSnapshot(
         timeout: 10000,
         stdio: ['ignore', 'pipe', 'ignore'],
       }).trim();
-      if (hex40.test(current))
+      if (hex40.test(current)) {
         throw new Error(
           'Versioned Mermaid checkout cannot use a contract artifact without sourceRevision.'
         );
+      }
     } catch (error) {
-      if (error instanceof Error && error.message.includes('without sourceRevision')) throw error;
+      if (error instanceof Error && error.message.includes('without sourceRevision')) {
+        throw error;
+      }
       // Unversioned, deliberately scoped test fixtures may record null.
     }
   }

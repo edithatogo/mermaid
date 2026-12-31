@@ -1,0 +1,168 @@
+[
+  {
+    "taskId": "T01-01",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T01-02",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T01-03",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T01-04",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T01-05",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T01-06",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T01-07",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T01-08",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T02-01",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T02-02",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T02-03",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T02-04",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T02-07",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T02-08",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T03-01",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T03-02",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T03-03",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T03-04",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T03-05",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T04-01",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T04-02",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T04-03",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T04-04",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T04-05",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T04-06",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "taskId": "T02-05",
+    "exitCode": 1,
+    "status": "fail",
+    "diagnostics": [
+      "Verification failed: node ['--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts', '--root', '.', '--manifest', 'skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json', '--seed', '20261118', '--report', 'conductor/grammar-fuzz-report.json']"
+    ]
+  },
+  {
+    "taskId": "T02-06",
+    "exitCode": 2,
+    "status": "blocked",
+    "diagnostics": [
+      "Unverified dependencies: T02-05"
+    ]
+  }
+]

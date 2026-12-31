@@ -1,6 +1,7 @@
 import { Lexer } from 'chevrotain';
 import * as fc from 'fast-check';
 import { performance } from 'node:perf_hooks';
+import { inspect } from 'node:util';
 import { executeGate } from './gate.js';
 import type { GateOptions, GateReport } from './gate.js';
 import {
@@ -19,14 +20,27 @@ import type {
   JsonValue,
 } from './grammar-contracts.js';
 
+function diagnosticMessage(error: unknown, fallback: string): string {
+  if (error === null || error === undefined) {
+    return fallback;
+  }
+  if (typeof error === 'string') {
+    return error;
+  }
+  return error instanceof Error ? error.toString() : inspect(error);
+}
+
 function requireCase(testCase: GrammarCase): void {
-  if (typeof testCase?.source !== 'string' || testCase.source.length === 0)
+  if (typeof testCase?.source !== 'string' || testCase.source.length === 0) {
     throw new Error('A valid case must contain nonempty source.');
+  }
   canonical(testCase.expected);
 }
 
 function same(actual: JsonValue, expected: JsonValue, message: string): void {
-  if (canonical(actual) !== canonical(expected)) throw new Error(message);
+  if (canonical(actual) !== canonical(expected)) {
+    throw new Error(message);
+  }
 }
 
 function snapshot(db: GrammarDb): JsonValue {
@@ -37,7 +51,7 @@ function snapshot(db: GrammarDb): JsonValue {
 function featurePresent(feature: GrammarFeature, source: string): boolean {
   switch (feature) {
     case 'unicode':
-      return /[^\x00-\x7f]/u.test(source);
+      return /\P{ASCII}/u.test(source);
     case 'emoji':
       return /\p{Extended_Pictographic}/u.test(source);
     case 'escaped-quotes':
@@ -71,15 +85,20 @@ async function timedParse(
   }
   const duration = performance.now() - started;
   durations.push(duration);
-  if (duration >= maxMs)
+  if (duration >= maxMs) {
     throw new Error(`Parse latency ${duration.toFixed(3)} ms is not less than ${maxMs} ms.`);
-  if (failed) throw failure;
+  }
+  if (failed) {
+    throw failure;
+  }
 }
 
 function percentile(values: number[], fraction: number): number {
-  if (values.length === 0) return 0;
+  if (values.length === 0) {
+    return 0;
+  }
   const sorted = [...values].sort((left, right) => left - right);
-  return sorted[Math.max(0, Math.ceil(sorted.length * fraction) - 1)] as number;
+  return sorted[Math.max(0, Math.ceil(sorted.length * fraction) - 1)];
 }
 
 function recordLatency(report: GateReport, durations: number[]): void {
@@ -113,8 +132,9 @@ async function validateCase(
     'Parsed snapshot differs from independently generated expected snapshot.'
   );
   const serialized = adapter.serialize(snapshot(db));
-  if (typeof serialized !== 'string' || serialized.length === 0)
+  if (typeof serialized !== 'string' || serialized.length === 0) {
     throw new Error('serialize() must return nonempty diagram source.');
+  }
   const roundTrip = adapter.createDb();
   roundTrip.clear();
   await timedParse(adapter, serialized, roundTrip, maxMs, durations);
@@ -150,11 +170,12 @@ export async function checkGrammar(options: GateOptions): Promise<GateReport> {
       skipValidations?: boolean;
       selfAnalysisDone?: boolean;
     };
-    if (runtime.skipValidations === true)
+    if (runtime.skipValidations === true) {
       report.diagnostics.push({
         code: 'PARSER_VALIDATION_DISABLED',
         message: 'Chevrotain skipValidations must not be enabled.',
       });
+    }
     if (runtime.definitionErrors && runtime.definitionErrors.length > 0) {
       report.diagnostics.push({
         code: 'PARSER_DEFINITION_ERRORS',
@@ -172,11 +193,12 @@ export async function checkGrammar(options: GateOptions): Promise<GateReport> {
     }
     const actualLexer = adapter.createLexer();
     const tokenNames = new Set(adapter.tokens.map((token) => token.name));
-    if (tokenNames.size !== adapter.tokens.length)
+    if (tokenNames.size !== adapter.tokens.length) {
       report.diagnostics.push({
         code: 'DUPLICATE_TOKEN_NAMES',
         message: 'Token names must be unique.',
       });
+    }
     const coverage: string[] = [];
     for (const feature of requiredGrammarFeatures) {
       const cases = adapter.coverageCases.filter((testCase) => testCase.feature === feature);
@@ -193,12 +215,13 @@ export async function checkGrammar(options: GateOptions): Promise<GateReport> {
       for (const testCase of cases) {
         requireCase(testCase);
         const result = actualLexer.tokenize(testCase.source);
-        if (result.errors.length > 0)
+        if (result.errors.length > 0) {
           report.diagnostics.push({
             code: 'COVERAGE_LEX_ERROR',
             message: `Coverage case ${feature} does not lex.`,
             details: { errors: result.errors },
           });
+        }
         const db = adapter.createDb();
         db.clear();
         try {
@@ -221,11 +244,15 @@ export async function checkGrammar(options: GateOptions): Promise<GateReport> {
     let lexicalErrors = 0;
     let syntacticErrors = 0;
     for (const source of adapter.invalidInputs) {
-      if (typeof source !== 'string')
+      if (typeof source !== 'string') {
         throw new Error('Every invalidInputs entry must be a string.');
+      }
       const lex = actualLexer.tokenize(source);
-      if (lex.errors.length > 0) lexicalErrors += 1;
-      else syntacticErrors += 1;
+      if (lex.errors.length > 0) {
+        lexicalErrors += 1;
+      } else {
+        syntacticErrors += 1;
+      }
       const db = adapter.createDb();
       const empty = snapshot(db);
       let rejected = false;
@@ -233,7 +260,7 @@ export async function checkGrammar(options: GateOptions): Promise<GateReport> {
         await adapter.parse(source, db);
       } catch (error) {
         rejected = true;
-        if (!locatedError(error, source))
+        if (!locatedError(error, source)) {
           report.diagnostics.push({
             code: 'UNSTRUCTURED_PARSE_ERROR',
             message: 'Invalid input did not produce a positive line/column location.',
@@ -242,21 +269,24 @@ export async function checkGrammar(options: GateOptions): Promise<GateReport> {
               error: error instanceof Error ? error.message : String(error),
             },
           });
+        }
       }
-      if (!rejected)
+      if (!rejected) {
         report.diagnostics.push({
           code: 'INVALID_INPUT_ACCEPTED',
           message: 'The parser accepted a declared invalid fixture.',
           details: { source },
         });
+      }
       db.clear();
       same(snapshot(db), empty, 'clear() did not restore the empty state after invalid input.');
     }
-    if (!lexicalErrors || !syntacticErrors)
+    if (!lexicalErrors || !syntacticErrors) {
       report.diagnostics.push({
         code: 'MISSING_ERROR_COVERAGE',
         message: 'Provide both a lexically invalid and a syntactically invalid fixture.',
       });
+    }
     report.measurements = {
       diagramId: manifest.diagramId,
       tokenCount: adapter.tokens.length,
@@ -291,7 +321,9 @@ export async function checkFuzz(options: GateOptions): Promise<GateReport> {
         const testCase = adapter.coverageCases.find(
           (candidate) => candidate.feature === feature && featurePresent(feature, candidate.source)
         );
-        if (!testCase) throw new Error(`Missing required ${feature} coverage case.`);
+        if (!testCase) {
+          throw new Error(`Missing required ${feature} coverage case.`);
+        }
         await validateCase(adapter, testCase, maxMs, durations);
       }
       const validResult = await fc.check(
@@ -304,7 +336,7 @@ export async function checkFuzz(options: GateOptions): Promise<GateReport> {
       if (validResult.failed) {
         report.diagnostics.push({
           code: 'VALID_FUZZ_FAILURE',
-          message: String(validResult.errorInstance ?? 'A generated valid case failed.'),
+          message: diagnosticMessage(validResult.errorInstance, 'A generated valid case failed.'),
           details: {
             seed: validResult.seed,
             path: validResult.counterexamplePath,
@@ -322,13 +354,19 @@ export async function checkFuzz(options: GateOptions): Promise<GateReport> {
           async (testCase, index, operation) => {
             requireCase(testCase);
             const lexed = lexer.tokenize(testCase.source);
-            if (lexed.errors.length || lexed.tokens.length === 0)
+            if (lexed.errors.length || lexed.tokens.length === 0) {
               throw new Error('Generated valid case cannot be token-mutated.');
+            }
             const token = lexed.tokens[index % lexed.tokens.length];
-            if (!token || !Number.isFinite(token.startOffset) || !Number.isFinite(token.endOffset))
+            if (
+              !token ||
+              !Number.isFinite(token.startOffset) ||
+              !Number.isFinite(token.endOffset)
+            ) {
               throw new Error('Mutation requires concrete token offsets.');
+            }
             const start = token.startOffset;
-            const end = (token.endOffset as number) + 1;
+            const end = token.endOffset! + 1;
             const replacement =
               operation === 'delete'
                 ? ''
@@ -344,10 +382,11 @@ export async function checkFuzz(options: GateOptions): Promise<GateReport> {
               await timedParse(adapter, mutated, db, maxMs, durations);
               accepted = true;
             } catch (error) {
-              if (!locatedError(error, mutated))
+              if (!locatedError(error, mutated)) {
                 throw new Error(
                   `Mutation error lacks positive line/column: ${error instanceof Error ? error.message : String(error)}`
                 );
+              }
               mutationsRejected += 1;
             }
             if (accepted) {
@@ -368,10 +407,10 @@ export async function checkFuzz(options: GateOptions): Promise<GateReport> {
         ),
         { seed: options.seed ^ 0x5f3759df, numRuns: cases, endOnFailure: true }
       );
-      if (mutationResult.failed)
+      if (mutationResult.failed) {
         report.diagnostics.push({
           code: 'MUTATION_FUZZ_FAILURE',
-          message: String(mutationResult.errorInstance ?? 'A mutation failed.'),
+          message: diagnosticMessage(mutationResult.errorInstance, 'A mutation failed.'),
           details: {
             seed: mutationResult.seed,
             path: mutationResult.counterexamplePath,
@@ -379,6 +418,7 @@ export async function checkFuzz(options: GateOptions): Promise<GateReport> {
             numRuns: mutationResult.numRuns,
           },
         });
+      }
     } finally {
       report.measurements.diagramId = manifest.diagramId;
       report.measurements.seed = options.seed;
@@ -419,8 +459,8 @@ export async function checkIsolation(options: GateOptions): Promise<GateReport> 
     let sequential = 0;
     let concurrent = 0;
     try {
-      const caseA = cases[0] as GrammarCase;
-      const caseB = cases[1] as GrammarCase;
+      const caseA = cases[0];
+      const caseB = cases[1];
       await adapter.parse(caseA.source, first);
       same(snapshot(first), caseA.expected, 'Instance A parsed an unexpected model.');
       same(snapshot(second), baseline, 'Parsing A changed untouched instance B.');
@@ -433,8 +473,9 @@ export async function checkIsolation(options: GateOptions): Promise<GateReport> 
         caseA.expected,
         'Parsing B changed A (including accessibility metadata).'
       );
-      if (canonical(retainedA) !== retainedACanonical)
+      if (canonical(retainedA) !== retainedACanonical) {
         throw new Error('A retained snapshot changed when B was parsed.');
+      }
       second.clear();
       same(snapshot(second), baseline, 'clear() on B did not restore its exact empty baseline.');
       same(snapshot(first), caseA.expected, 'clear() on B changed A.');
@@ -456,7 +497,7 @@ export async function checkIsolation(options: GateOptions): Promise<GateReport> 
         const instances = cases.map(() => adapter.createDb());
         const observations = await Promise.all(
           cases.map(async (testCase, index) => {
-            const db = instances[index] as GrammarDb;
+            const db = instances[index];
             db.clear();
             // Start all parsers before awaiting completion; asynchronous parsers interleave.
             await adapter.parse(testCase.source, db);
@@ -470,18 +511,14 @@ export async function checkIsolation(options: GateOptions): Promise<GateReport> 
           })
         );
         for (let index = 0; index < instances.length; index += 1) {
-          const db = instances[index] as GrammarDb;
-          same(
-            snapshot(db),
-            observations[index] as JsonValue,
-            'Instance changed after the concurrent barrier.'
-          );
+          const db = instances[index];
+          same(snapshot(db), observations[index], 'Instance changed after the concurrent barrier.');
           db.clear();
           same(snapshot(db), baseline, 'Concurrent instance clear() left residual state.');
           for (let other = index + 1; other < instances.length; other += 1) {
             same(
-              snapshot(instances[other] as GrammarDb),
-              observations[other] as JsonValue,
+              snapshot(instances[other]),
+              observations[other],
               'Clearing one concurrent instance changed another.'
             );
           }

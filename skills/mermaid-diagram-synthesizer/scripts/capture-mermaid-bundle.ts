@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { BuildOptions, Metafile } from 'esbuild';
+import type * as Esbuild from 'esbuild';
 import {
   argumentsFor,
   executeGate,
@@ -31,7 +32,7 @@ export async function captureSourceInputs(
       inputs[filename] = { bytes: record.bytes, virtual: true };
       continue;
     }
-    const physical = filename.split('?')[0] as string;
+    const physical = filename.split('?')[0];
     const relative = path.relative(root, path.resolve(cwd, physical)).split(path.sep).join('/');
     const bytes = await readFile(await existingWithinRoot(root, relative));
     inputs[filename] = { sha256: sha256(bytes), bytes: bytes.length };
@@ -44,7 +45,7 @@ export async function captureMermaidBundle(options: GateOptions & { out: string 
     const root = options.root;
     const require = createRequire(withinRoot(root, 'package.json'));
     const esbuildPath = require.resolve('esbuild');
-    const builder = (await import(pathToFileURL(esbuildPath).href)) as typeof import('esbuild');
+    const builder = (await import(pathToFileURL(esbuildPath).href)) as typeof Esbuild;
     const utilPath = await existingWithinRoot(root, '.esbuild/util.ts');
     const commonPath = await existingWithinRoot(root, '.build/common.ts');
     const util = (await import(pathToFileURL(utilPath).href)) as {
@@ -90,7 +91,9 @@ export async function captureMermaidBundle(options: GateOptions & { out: string 
       write: true,
       logLevel: 'silent',
     });
-    if (!result.metafile) throw new Error('Mermaid build returned no metafile.');
+    if (!result.metafile) {
+      throw new Error('Mermaid build returned no metafile.');
+    }
     const cwd = config.absWorkingDir ?? root;
     const sourceInputs = await captureSourceInputs(root, cwd, result.metafile);
     const defaultsHelper = await readFile(await existingWithinRoot(root, '.build/jsonSchema.ts'));
@@ -110,8 +113,9 @@ export async function captureMermaidBundle(options: GateOptions & { out: string 
     const normalized: Metafile = { inputs: {}, outputs: {} };
     const normalize = (filename: string) =>
       path.relative(root, path.resolve(cwd, filename)).split(path.sep).join('/');
-    for (const [filename, value] of Object.entries(result.metafile.inputs))
+    for (const [filename, value] of Object.entries(result.metafile.inputs)) {
       normalized.inputs[normalize(filename)] = value;
+    }
     for (const [filename, value] of Object.entries(result.metafile.outputs)) {
       normalized.outputs[normalize(filename)] = {
         ...value,
@@ -127,7 +131,9 @@ export async function captureMermaidBundle(options: GateOptions & { out: string 
     const entry = Object.entries(normalized.outputs).find(
       ([, info]) => info.entryPoint === 'packages/mermaid/src/mermaid.ts'
     )?.[0];
-    if (!entry) throw new Error('Could not identify Mermaid ESM entry in build metafile.');
+    if (!entry) {
+      throw new Error('Could not identify Mermaid ESM entry in build metafile.');
+    }
     const metafile = `${options.out}/metafile.json`;
     const output = `${options.out}/bundle-snapshot.json`;
     await writeJson(withinRoot(root, metafile), normalized);
@@ -151,6 +157,8 @@ export async function captureMermaidBundle(options: GateOptions & { out: string 
 
 if (isMain(import.meta.url)) {
   const args = argumentsFor({ out: { type: 'string' } });
-  if (typeof args.out !== 'string') throw new Error('--out is required.');
+  if (typeof args.out !== 'string') {
+    throw new Error('--out is required.');
+  }
   printReport(await captureMermaidBundle({ ...optionsFrom(args), out: args.out }));
 }

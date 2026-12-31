@@ -1,0 +1,7 @@
+{
+  "format": "exact-process-log-v1",
+  "originalFileName": "task-plan-spacing-green.log",
+  "sha256": "a0d71470af8fedc983151f84fbf93ab1be3964cc389470741bb5b36249bb2902",
+  "encoding": "utf-8",
+  "text": "test_preserves_progress_only_while_contracts_are_unchanged (test_task_pages.TaskPagesTests.test_preserves_progress_only_while_contracts_are_unchanged) ... ok\ntest_writes_idempotent_docs_and_detects_stale_pages (test_task_pages.TaskPagesTests.test_writes_idempotent_docs_and_detects_stale_pages) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.116s\n\nOK\n"
+}

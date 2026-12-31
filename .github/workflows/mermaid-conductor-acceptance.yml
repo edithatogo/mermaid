@@ -67,6 +67,25 @@ jobs:
           python3 scripts/conductor-task.py --check 2>&1 | tee "$EVIDENCE/catalog.log"
           python3 scripts/generate-task-pages.py --check 2>&1 | tee "$EVIDENCE/task-pages.log"
           bash -n scripts/bootstrap-conductor.sh
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          for root in (Path('validation'), Path('conductor/acceptance/20261231')):
+              inventory = root / 'sha256.json'
+              expected = json.loads(inventory.read_text())
+              actual_paths = {str(path.relative_to(root)) for path in root.rglob('*')
+                              if path.is_file() and path != inventory}
+              if not isinstance(expected, dict) or set(expected) != actual_paths:
+                  raise SystemExit(f'{root}: evidence inventory is incomplete or stale')
+              for relative, digest in expected.items():
+                  path = root / relative
+                  if (path.is_symlink() or not path.resolve().is_relative_to(root.resolve())
+                          or hashlib.sha256(path.read_bytes()).hexdigest() != digest):
+                      raise SystemExit(f'{path}: retained evidence bytes changed')
+              print(f'{root}: verified {len(expected)} retained evidence files')
+          PY
 
       - name: Install exact upstream and isolated harness dependencies
         run: |
@@ -139,38 +158,46 @@ jobs:
                       for track, count in ((1, 8), (2, 8), (3, 8), (4, 6))
                       for number in range(1, count + 1)]
           tasks = {task['id']: task for task in catalog['tasks']}
-          completed = set()
+          visited = set()
+          outcomes = []
           for task_id in expected:
               task = tasks[task_id]
-              if not set(task['dependsOn']).issubset(completed):
+              if not set(task['dependsOn']).issubset(visited):
                   raise SystemExit(f'{task_id}: dependency order changed; review this workflow')
               result = subprocess.run(
                   ['python3', 'scripts/conductor-task.py', '--verify', task_id],
                   text=True, capture_output=True, check=False)
               (evidence / f'{task_id}.log').write_text(result.stdout + result.stderr)
-              if result.returncode:
-                  print(result.stdout)
-                  print(result.stderr)
-                  raise SystemExit(result.returncode)
               receipt_path = Path('conductor/.runtime/task-receipts') / f'{task_id}.json'
-              receipt = json.loads(receipt_path.read_text())
-              if receipt.get('status') != 'pass' or receipt.get('taskId') != task_id:
-                  raise SystemExit(f'{task_id}: missing or mismatched passing receipt')
-              completed.add(task_id)
-              print(f'{task_id}: passed', flush=True)
+              receipt = json.loads(receipt_path.read_text()) if receipt_path.is_file() else {}
+              passed = (result.returncode == 0 and receipt.get('status') == 'pass'
+                        and receipt.get('taskId') == task_id)
+              outcomes.append({
+                  'taskId': task_id,
+                  'exitCode': result.returncode,
+                  'status': receipt.get('status', 'missing_receipt'),
+                  'passed': passed,
+                  'diagnostics': receipt.get('diagnostics', []),
+              })
+              visited.add(task_id)
+              print(f"{task_id}: {outcomes[-1]['status']}", flush=True)
           fresh = subprocess.run(
               ['python3', 'scripts/conductor-task.py', '--list'],
               text=True, capture_output=True, check=True)
           (evidence / 'task-status.json').write_text(fresh.stdout)
           status = {task['id']: task for task in json.loads(fresh.stdout)['tasks']}
           stale = [task_id for task_id in expected if not status[task_id]['verified']]
-          if stale:
-              raise SystemExit(f'Receipts became stale: {stale}')
+          verified = [item['taskId'] for item in outcomes
+                      if item['passed'] and item['taskId'] not in stale]
+          accepted = len(verified) == len(expected)
           summary = {
-              'status': 'pass',
+              'status': 'pass' if accepted else 'fail',
               'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-              'tasksVerified': expected,
+              'tasksVerified': verified,
               'taskCount': len(expected),
+              'verifiedCount': len(verified),
+              'outcomes': outcomes,
+              'unverifiedTasks': stale,
               'scope': 'Installed infrastructure and synthetic harness fixtures',
               'productionDiagramAcceptance': False,
               'providerInvoked': False,
@@ -178,9 +205,12 @@ jobs:
           (evidence / 'acceptance.json').write_text(json.dumps(summary, indent=2) + '\n')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
               output.write('## Installed Mermaid Conductor acceptance\n\n')
-              output.write('All 30 provider-independent tasks passed with fresh source-bound receipts.\n\n')
-              output.write('This qualifies infrastructure and synthetic fixtures; no provider was invoked '
-                           'and no production diagram is accepted.\n')
+              output.write(f'{len(verified)} of {len(expected)} provider-independent tasks passed '
+                           'with fresh source-bound receipts.\n\n')
+              output.write('This qualifies only the recorded infrastructure and synthetic fixtures; '
+                           'no provider was invoked and no production diagram is accepted.\n')
+          if not accepted:
+              raise SystemExit('One or more required task gates failed, were blocked or became stale')
           PY
 
       - name: Retain logs, actual reports and task receipts, including failed runs

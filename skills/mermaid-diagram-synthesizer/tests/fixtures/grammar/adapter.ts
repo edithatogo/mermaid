@@ -10,12 +10,12 @@ import type {
 
 const WhiteSpace = createToken({
   name: 'WhiteSpace',
-  pattern: /[ \t]+/,
+  pattern: /[\t ]+/,
   group: Lexer.SKIPPED,
 });
 const Comment = createToken({
   name: 'Comment',
-  pattern: /%%[^\r\n]*/,
+  pattern: /%%[^\n\r]*/,
   group: Lexer.SKIPPED,
 });
 const Newline = createToken({
@@ -30,11 +30,12 @@ const Title = createToken({ name: 'Title', pattern: /title:/ });
 const Node = createToken({ name: 'Node', pattern: /node\b/ });
 const Identifier = createToken({
   name: 'Identifier',
-  pattern: /[a-z_][a-z0-9_]*/,
+  pattern: /[_a-z][\d_a-z]*/,
 });
 const StringLiteral = createToken({
   name: 'StringLiteral',
-  pattern: /"(?:[^"\\\r\n\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/,
+  // Raw string units exclude JSON control characters, quote and backslash.
+  pattern: /"(?:[ !\u0023-\u005b\u005d-\uffff]|\\(?:["/\\bfnrt]|u[\dA-Fa-f]{4}))*"/,
 });
 const tokens = [
   WhiteSpace,
@@ -118,14 +119,19 @@ class ModelVisitor extends BaseVisitor {
   }
   statement(ctx: CstChildrenDictionary): Statement {
     const value = JSON.parse((ctx.StringLiteral?.[0] as IToken).image) as string;
-    if (ctx.Node)
+    if (ctx.Node) {
       return {
         kind: 'node',
         id: (ctx.Identifier?.[0] as IToken).image,
         label: value,
       };
-    if (ctx.AccTitle) return { kind: 'accTitle', value };
-    if (ctx.AccDescr) return { kind: 'accDescr', value };
+    }
+    if (ctx.AccTitle) {
+      return { kind: 'accTitle', value };
+    }
+    if (ctx.AccDescr) {
+      return { kind: 'accDescr', value };
+    }
     return { kind: 'title', value };
   }
 }
@@ -145,8 +151,11 @@ export class FixtureDb implements GrammarDb {
   }
   apply(statements: Statement[]): void {
     for (const statement of statements) {
-      if (statement.kind === 'node') this.nodes.set(statement.id, statement.label);
-      else this[statement.kind] = statement.value;
+      if (statement.kind === 'node') {
+        this.nodes.set(statement.id, statement.label);
+      } else {
+        this[statement.kind] = statement.value;
+      }
     }
   }
   snapshot(): JsonValue {
@@ -172,12 +181,15 @@ class LocatedError extends Error {
 }
 
 async function parse(source: string, db: GrammarDb): Promise<void> {
-  if (!(db instanceof FixtureDb)) throw new Error('Fixture parser requires FixtureDb.');
+  if (!(db instanceof FixtureDb)) {
+    throw new Error('Fixture parser requires FixtureDb.');
+  }
   db.clear();
   const lexed = lexer.tokenize(source);
   const lexicalError = lexed.errors[0];
-  if (lexicalError)
+  if (lexicalError) {
     throw new LocatedError(lexicalError.message, lexicalError.line ?? 1, lexicalError.column ?? 1);
+  }
   parser.input = lexed.tokens;
   const cst = parser.document();
   const syntaxError = parser.errors[0];
@@ -187,11 +199,11 @@ async function parse(source: string, db: GrammarDb): Promise<void> {
       source.length - Math.max(source.lastIndexOf('\n'), source.lastIndexOf('\r'));
     const line =
       Number.isFinite(syntaxError.token.startLine) && (syntaxError.token.startLine ?? -1) > 0
-        ? (syntaxError.token.startLine as number)
+        ? syntaxError.token.startLine!
         : fallbackLine;
     const column =
       Number.isFinite(syntaxError.token.startColumn) && (syntaxError.token.startColumn ?? -1) > 0
-        ? (syntaxError.token.startColumn as number)
+        ? syntaxError.token.startColumn!
         : fallbackColumn;
     throw new LocatedError(syntaxError.message, line, column);
   }
@@ -208,7 +220,9 @@ function serialize(value: JsonValue): string {
     `accDescr: ${JSON.stringify(model.accDescr)}`,
     `title: ${JSON.stringify(model.title)}`,
   ];
-  for (const node of model.nodes) lines.push(`node ${node.id} ${JSON.stringify(node.label)}`);
+  for (const node of model.nodes) {
+    lines.push(`node ${node.id} ${JSON.stringify(node.label)}`);
+  }
   return lines.join('\n');
 }
 
@@ -250,8 +264,12 @@ const validCases = fc
       title: input.title,
     };
     let source = serialize(expected);
-    if (input.comments) source = source.replace('\n', '\n%% generated comment\n');
-    if (input.crlf) source = source.replaceAll('\n', '\r\n');
+    if (input.comments) {
+      source = source.replace('\n', '\n%% generated comment\n');
+    }
+    if (input.crlf) {
+      source = source.replaceAll('\n', '\r\n');
+    }
     return { source, expected };
   });
 

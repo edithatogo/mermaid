@@ -7,4 +7,6 @@ export function verifyGrammar(options: GateOptions) {
   return superviseGrammar('grammar', options);
 }
 
-if (isMain(import.meta.url)) printReport(await verifyGrammar(optionsFrom(argumentsFor())));
+if (isMain(import.meta.url)) {
+  printReport(await verifyGrammar(optionsFrom(argumentsFor())));
+}

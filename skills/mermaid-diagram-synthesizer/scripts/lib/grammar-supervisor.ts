@@ -127,6 +127,8 @@ export async function superviseGrammar(
       adapterPath: manifest.grammar.adapter,
       adapterSha256,
     };
-    if (result.stderr.trim()) report.measurements.workerStderr = result.stderr.slice(-8000);
+    if (result.stderr.trim()) {
+      report.measurements.workerStderr = result.stderr.slice(-8000);
+    }
   });
 }

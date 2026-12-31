@@ -34,19 +34,20 @@ async function securityAudit(
   const categories = {
     html: inputs.some((source) => /<img\b[^>]*\bonerror\s*=/i.test(source)),
     javascriptUrl: inputs.some((source) => /javascript\s*:/i.test(source)),
-    prototype: inputs.some((source) => /__proto__/.test(source)),
+    prototype: inputs.some((source) => source.includes('__proto__')),
   };
-  if (Object.values(categories).some((covered) => !covered))
+  if (Object.values(categories).some((covered) => !covered)) {
     diagnostics.push({
       code: 'INCOMPLETE_SECURITY_CORPUS',
       message:
         'Provide diagram-valid securityInputs covering an img/onerror payload, a javascript: URL, and __proto__.',
       details: categories,
     });
+  }
   const outcomes: Record<string, unknown>[] = [];
   for (const securityLevel of ['strict', 'loose']) {
     let accepted = 0;
-    for (let index = 0; index < inputs.length; index++) {
+    for (const [index, input] of inputs.entries()) {
       const rendered = await newRenderPage(session);
       try {
         const before = await rendered.page.evaluate(() =>
@@ -57,7 +58,7 @@ async function securityAudit(
           await renderFixture(
             rendered.page,
             `security_${securityLevel}_${index}`,
-            inputs[index]!,
+            input,
             'classic',
             'default',
             securityLevel
@@ -69,22 +70,31 @@ async function securityAudit(
         const hazardousDom = await rendered.page.evaluate(async () => {
           const findings: string[] = [];
           for (const element of document.querySelectorAll('#fixture *')) {
-            if (['script', 'iframe', 'object', 'embed'].includes(element.localName.toLowerCase()))
+            if (['script', 'iframe', 'object', 'embed'].includes(element.localName.toLowerCase())) {
               findings.push(`active-element:${element.localName}`);
+            }
             for (const attribute of element.attributes) {
               const name = attribute.localName.toLowerCase();
-              const value = attribute.value.replace(/[\u0000-\u0020]/g, '').toLowerCase();
-              if (name.startsWith('on')) findings.push(`handler:${name}`);
+              const value = [...attribute.value]
+                .filter((character) => character.charCodeAt(0) > 0x20)
+                .join('')
+                .toLowerCase();
+              if (name.startsWith('on')) {
+                findings.push(`handler:${name}`);
+              }
               if (
                 ['href', 'src', 'action'].includes(name) &&
                 /^(javascript:|vbscript:|data:text\/html)/.test(value)
-              )
+              ) {
                 findings.push(`active-url:${name}`);
+              }
             }
-            for (const event of ['error', 'load', 'mouseover', 'focus'])
+            for (const event of ['error', 'load', 'mouseover', 'focus']) {
               element.dispatchEvent(new Event(event));
-            if (element.localName === 'a')
+            }
+            if (element.localName === 'a') {
               element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+            }
           }
           await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
           return findings;
@@ -92,7 +102,7 @@ async function securityAudit(
         const after = await rendered.page.evaluate(() =>
           Object.getOwnPropertyNames(Object.prototype).sort()
         );
-        if (hazardousDom.length || rendered.dialogs.length || rendered.blockedRequests.length)
+        if (hazardousDom.length || rendered.dialogs.length || rendered.blockedRequests.length) {
           diagnostics.push({
             code: 'ACTIVE_CONTENT',
             message: `Security payload ${index} retained active content under ${securityLevel}.`,
@@ -104,12 +114,14 @@ async function securityAudit(
               attemptedExternalRequests: rendered.blockedRequests,
             },
           });
-        if (JSON.stringify(before) !== JSON.stringify(after))
+        }
+        if (JSON.stringify(before) !== JSON.stringify(after)) {
           diagnostics.push({
             code: 'PROTOTYPE_POLLUTION',
             message: 'Rendering changed Object.prototype.',
             details: { securityLevel, index, before, after },
           });
+        }
         outcomes.push({
           securityLevel,
           index,
@@ -120,11 +132,12 @@ async function securityAudit(
         await rendered.close();
       }
     }
-    if (accepted === 0)
+    if (accepted === 0) {
       diagnostics.push({
         code: 'NO_ADVERSARIAL_RENDER_COVERAGE',
         message: `No adversarial source reached the renderer under ${securityLevel}; parser rejections do not establish sanitization coverage.`,
       });
+    }
     const poisoned = await newRenderPage(session);
     try {
       const result = await poisoned.page.evaluate((level) => {
@@ -146,12 +159,13 @@ async function securityAudit(
           '__conductorPolluted' in (() => 0);
         return { rejected, polluted, before, after };
       }, securityLevel);
-      if (result.polluted || JSON.stringify(result.before) !== JSON.stringify(result.after))
+      if (result.polluted || JSON.stringify(result.before) !== JSON.stringify(result.after)) {
         diagnostics.push({
           code: 'CONFIG_PROTOTYPE_POLLUTION',
           message: `initialize() polluted prototypes under ${securityLevel}.`,
           details: result,
         });
+      }
       outcomes.push({ securityLevel, configurationInjection: result });
     } finally {
       await poisoned.close();
@@ -170,7 +184,9 @@ async function securityAudit(
 
 export async function verifyQualityMatrix(options: GateOptions) {
   return executeGate('quality-matrix', options, async (report) => {
-    if (!options.manifest) throw new Error('--manifest is required.');
+    if (!options.manifest) {
+      throw new Error('--manifest is required.');
+    }
     const manifest = validateBrowserManifest(
       await jsonFile(await existingWithinRoot(options.root, options.manifest))
     );
@@ -178,8 +194,8 @@ export async function verifyQualityMatrix(options: GateOptions) {
     const cells: Record<string, unknown>[] = [];
     try {
       report.measurements.browserVersion = session.browser.version();
-      for (const look of ['classic', 'handDrawn'])
-        for (const theme of ['default', 'dark', 'forest', 'neutral'])
+      for (const look of ['classic', 'handDrawn']) {
+        for (const theme of ['default', 'dark', 'forest', 'neutral']) {
           for (const fixture of manifest.browser.fixtures) {
             const rendered = await newRenderPage(session);
             try {
@@ -195,7 +211,9 @@ export async function verifyQualityMatrix(options: GateOptions) {
               const contrast = auditContrast(sample);
               const accessibility = await rendered.page.evaluate(() => {
                 const svg = document.querySelector('#fixture > svg');
-                if (!(svg instanceof SVGSVGElement)) throw new Error('Missing SVG.');
+                if (!(svg instanceof SVGSVGElement)) {
+                  throw new Error('Missing SVG.');
+                }
                 const title = svg.querySelector(':scope > title');
                 const description = svg.querySelector(':scope > desc');
                 const labelledBy = (svg.getAttribute('aria-labelledby') ?? '').split(/\s+/);
@@ -217,13 +235,14 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 !accessibility.description ||
                 !accessibility.titleAssociated ||
                 !accessibility.descriptionAssociated
-              )
+              ) {
                 failures.push({
                   code: 'SVG_ACCESSIBILITY_METADATA',
                   message:
                     'SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.',
                   details: accessibility,
                 });
+              }
               await rendered.page.addScriptTag({ content: axe.source });
               const axeResult = await rendered.page.evaluate(async () => {
                 const axeRuntime = (window as unknown as { axe: typeof axe }).axe;
@@ -234,7 +253,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                   },
                 });
               });
-              for (const violation of axeResult.violations)
+              for (const violation of axeResult.violations) {
                 failures.push({
                   code: 'AXE_VIOLATION',
                   message: violation.help,
@@ -247,8 +266,9 @@ export async function verifyQualityMatrix(options: GateOptions) {
                     })),
                   },
                 });
-              for (const incomplete of axeResult.incomplete)
-                if (incomplete.id !== 'color-contrast')
+              }
+              for (const incomplete of axeResult.incomplete) {
+                if (incomplete.id !== 'color-contrast') {
                   failures.push({
                     code: 'AXE_INCOMPLETE',
                     message: `Accessibility rule ${incomplete.id} needs additional evidence.`,
@@ -260,12 +280,15 @@ export async function verifyQualityMatrix(options: GateOptions) {
                       })),
                     },
                   });
-              if (rendered.errors.length > 0)
+                }
+              }
+              if (rendered.errors.length > 0) {
                 failures.push({
                   code: 'BROWSER_ERROR',
                   message: 'Fixture emitted JavaScript errors.',
                   details: { errors: rendered.errors },
                 });
+              }
               report.diagnostics.push(
                 ...failures.map((diagnostic) => ({
                   ...diagnostic,
@@ -298,6 +321,8 @@ export async function verifyQualityMatrix(options: GateOptions) {
               await rendered.close();
             }
           }
+        }
+      }
       const security = await securityAudit(session, manifest);
       report.diagnostics.push(...security.diagnostics);
       report.measurements.security = security.measurements;
@@ -313,4 +338,6 @@ export async function verifyQualityMatrix(options: GateOptions) {
       'Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.';
   });
 }
-if (isMain(import.meta.url)) printReport(await verifyQualityMatrix(optionsFrom(argumentsFor())));
+if (isMain(import.meta.url)) {
+  printReport(await verifyQualityMatrix(optionsFrom(argumentsFor())));
+}

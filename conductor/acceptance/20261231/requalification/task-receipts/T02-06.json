@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-06",
+  "taskDigest": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+  "at": "2026-12-31T13:19:19.940487+00:00",
+  "status": "blocked",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "436227ba519e9f28da45f8cfab52858fee23484b75a79da772bbf78ae2a930bd"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts": "7966b7dcaeb4594f0612408038db339e696a213fa0ae68f1e3b1aee0f87a1743"
+  },
+  "testFirstRun": null,
+  "commands": [],
+  "diagnostics": [
+    "Unverified dependencies: T02-05"
+  ]
+}

@@ -65,10 +65,14 @@ export async function extractContracts(root: string): Promise<ContractArtifact> 
   ];
   const themeFactory =
     theme.getVariableDeclaration('getThemeVariables') ?? theme.getFunction('getThemeVariables');
-  if (!themeFactory) throw new Error('The default theme no longer exports getThemeVariables.');
+  if (!themeFactory) {
+    throw new Error('The default theme no longer exports getThemeVariables.');
+  }
   const callSignatures = themeFactory.getType().getCallSignatures();
   const returnType = callSignatures[0]?.getReturnType();
-  if (!returnType) throw new Error('Cannot resolve the live getThemeVariables return type.');
+  if (!returnType) {
+    throw new Error('Cannot resolve the live getThemeVariables return type.');
+  }
   contracts.push({
     name: 'ThemeVariables',
     sourcePath: 'packages/mermaid/src/themes/theme-default.js',
@@ -148,7 +152,9 @@ export async function extractContracts(root: string): Promise<ContractArtifact> 
     const lock = await readFile(withinRoot(root, 'pnpm-lock.yaml'), 'utf8');
     lockfile = { path: 'pnpm-lock.yaml', sha256: sha256(lock) };
   } catch (error) {
-    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) {
+      throw error;
+    }
   }
   return {
     schemaVersion: 1,
@@ -208,13 +214,16 @@ export async function verifyContext(options: GateOptions) {
       if (
         !(error instanceof SyntaxError) &&
         !(error instanceof Error && 'code' in error && error.code === 'ENOENT')
-      )
+      ) {
         throw error;
+      }
     }
     // The gate report records the current checkout separately. An identical,
     // admitted source snapshot keeps its original provenance and bytes.
     await safeOutputWithinRoot(options.root, output);
-    if (!unchanged) await writeJson(output, artifact);
+    if (!unchanged) {
+      await writeJson(output, artifact);
+    }
     report.measurements = {
       artifact: path.relative(options.root, output),
       contracts: artifact.contracts.length,

@@ -2,12 +2,12 @@
 
 ## States
 
-| Marker | Meaning |
-| --- | --- |
-| `[ ]` | Pending; acceptance has not run or is not yet satisfied. |
-| `[~]` | In progress. |
-| `[x]` | Required evidence passed and the corresponding work was recorded in version control. |
-| `[!]` | Blocked by a recorded failure or missing execution dependency. |
+| Marker | Meaning                                                                              |
+| ------ | ------------------------------------------------------------------------------------ |
+| `[ ]`  | Pending; acceptance has not run or is not yet satisfied.                             |
+| `[~]`  | In progress.                                                                         |
+| `[x]`  | Required evidence passed and the corresponding work was recorded in version control. |
+| `[!]`  | Blocked by a recorded failure or missing execution dependency.                       |
 
 Infrastructure plans distinguish implementation artifacts and local fixture tests from acceptance of a real generated diagram. The registry and metadata must not collapse those into one completion claim.
 

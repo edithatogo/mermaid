@@ -46,7 +46,9 @@ export function argumentsFor(
 
 export function optionsFrom(values: Record<string, string | boolean | undefined>): GateOptions {
   const seed = Number(values.seed ?? '20261118');
-  if (!Number.isSafeInteger(seed)) throw new Error('Seed must be an integer.');
+  if (!Number.isSafeInteger(seed)) {
+    throw new Error('Seed must be an integer.');
+  }
   return {
     root: path.resolve(String(values.root ?? process.cwd())),
     manifest: typeof values.manifest === 'string' ? values.manifest : undefined,
@@ -86,7 +88,9 @@ export async function existingWithinRoot(root: string, filename: string): Promis
 /** Admit a regular output path without following linked files or ancestors. */
 export async function safeOutputWithinRoot(root: string, filename: string): Promise<string> {
   const relative = path.relative(path.resolve(root), withinRoot(root, filename));
-  if (!relative) throw new Error('Output must be a file within the repository.');
+  if (!relative) {
+    throw new Error('Output must be a file within the repository.');
+  }
   const base = await realpath(root);
   const components = relative.split(path.sep);
   let current = base;
@@ -94,12 +98,16 @@ export async function safeOutputWithinRoot(root: string, filename: string): Prom
     current = path.join(current, component);
     try {
       const entry = await lstat(current);
-      if (entry.isSymbolicLink())
+      if (entry.isSymbolicLink()) {
         throw new Error(`Output path contains a symbolic link: ${relative}`);
-      if (index === components.length - 1 ? !entry.isFile() : !entry.isDirectory())
+      }
+      if (index === components.length - 1 ? !entry.isFile() : !entry.isDirectory()) {
         throw new Error(`Output path has an incompatible file or directory: ${relative}`);
+      }
     } catch (error) {
-      if (error instanceof Error && 'code' in error && error.code === 'ENOENT') break;
+      if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+        break;
+      }
       throw error;
     }
   }
@@ -113,7 +121,7 @@ export function isMain(metaUrl: string): boolean {
 export async function executeGate(
   gate: string,
   options: GateOptions,
-  work: (report: GateReport) => Promise<void>
+  work: (report: GateReport) => void | Promise<void>
 ): Promise<GateReport> {
   const report: GateReport = {
     schemaVersion: 1,
@@ -126,7 +134,9 @@ export async function executeGate(
   };
   try {
     await work(report);
-    if (report.diagnostics.length > 0 && report.status === 'pass') report.status = 'fail';
+    if (report.diagnostics.length > 0 && report.status === 'pass') {
+      report.status = 'fail';
+    }
   } catch (error) {
     report.status = 'blocked';
     report.diagnostics.push({

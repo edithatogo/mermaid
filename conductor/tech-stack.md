@@ -2,60 +2,60 @@
 
 ## Inspected source baseline
 
-| Component | Pinned observation |
-| --- | --- |
-| Mermaid repository | `mermaid-js/mermaid` |
-| Mermaid source revision | `7a027f757cbecf87d93cb7da591506b66f6f134d` |
-| Mermaid package version | `12.3.0` |
-| Node requirement | `>=22.12.0` |
-| Node used for local infrastructure checks | `24.24.0` |
-| Package manager | `pnpm@10.30.3`, with integrity suffix recorded in `ast-contracts.json` |
-| TypeScript declarations | Root `~5.8.3`; Mermaid package `~5.7.3` |
-| Conductor submodule revision | `6e8f9a860bcdd6a2c423473c12e745200688c633` |
-| Mermaid lockfile SHA-256 | `491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599` |
+| Component                                 | Pinned observation                                                     |
+| ----------------------------------------- | ---------------------------------------------------------------------- |
+| Mermaid repository                        | `mermaid-js/mermaid`                                                   |
+| Mermaid source revision                   | `7a027f757cbecf87d93cb7da591506b66f6f134d`                             |
+| Mermaid package version                   | `12.3.0`                                                               |
+| Node requirement                          | `>=22.12.0`                                                            |
+| Node used for local infrastructure checks | `24.24.0`                                                              |
+| Package manager                           | `pnpm@10.30.3`, with integrity suffix recorded in `ast-contracts.json` |
+| TypeScript declarations                   | Root `~5.8.3`; Mermaid package `~5.7.3`                                |
+| Conductor submodule revision              | `6e8f9a860bcdd6a2c423473c12e745200688c633`                             |
+| Mermaid lockfile SHA-256                  | `491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599`     |
 
 Declared dependency ranges are not resolved-version claims. The repository lockfile and extracted artifact preserve the actual baseline. Refresh AST contracts after changing source or dependencies.
 
 ## Mermaid interfaces and tools
 
-| Concern | Live location or declared package |
-| --- | --- |
-| Diagram/parser/DB interfaces | `packages/mermaid/src/diagram-api/types.ts` |
-| Parser helper | `packages/mermaid/src/diagrams/common/parser/runChevrotainParse.ts` |
-| Accessibility helper implementation | `packages/mermaid/src/diagrams/common/commonDb.ts` |
-| Mermaid config type | `packages/mermaid/src/config.type.ts`, generated from schema |
-| Configuration schema | `packages/mermaid/src/schemas/config.schema.yaml` |
-| Diagram registration | `packages/mermaid/src/diagram-api/diagram-orchestration.ts` |
+| Concern                             | Live location or declared package                                                            |
+| ----------------------------------- | -------------------------------------------------------------------------------------------- |
+| Diagram/parser/DB interfaces        | `packages/mermaid/src/diagram-api/types.ts`                                                  |
+| Parser helper                       | `packages/mermaid/src/diagrams/common/parser/runChevrotainParse.ts`                          |
+| Accessibility helper implementation | `packages/mermaid/src/diagrams/common/commonDb.ts`                                           |
+| Mermaid config type                 | `packages/mermaid/src/config.type.ts`, generated from schema                                 |
+| Configuration schema                | `packages/mermaid/src/schemas/config.schema.yaml`                                            |
+| Diagram registration                | `packages/mermaid/src/diagram-api/diagram-orchestration.ts`                                  |
 | Diagram default-config key registry | `MERMAID_CONFIG_DIAGRAM_KEYS` in `.build/jsonSchema.ts`; append only the new key when needed |
-| Viewport helper | `packages/mermaid/src/rendering-util/setupViewPortForSVG.ts` |
-| Theme factory | `packages/mermaid/src/themes/theme-default.js` |
-| Chevrotain | Mermaid declares `~13.2.0` |
-| D3 | Mermaid declares `^7.9.0` |
-| Rough.js | Mermaid declares `^4.6.6`, with its existing repository patch |
-| Dagre integration | `dagre-d3-es` `7.0.14` and existing rendering utilities |
-| Release bundler | esbuild, through `.esbuild/util.ts` and `.build/common.ts` |
-| Development bundler | Vite; this is not the release bundle budget source |
-| Repository lint | ESLint and Prettier; do not assume an oxlint command exists |
+| Viewport helper                     | `packages/mermaid/src/rendering-util/setupViewPortForSVG.ts`                                 |
+| Theme factory                       | `packages/mermaid/src/themes/theme-default.js`                                               |
+| Chevrotain                          | Mermaid declares `~13.2.0`                                                                   |
+| D3                                  | Mermaid declares `^7.9.0`                                                                    |
+| Rough.js                            | Mermaid declares `^4.6.6`, with its existing repository patch                                |
+| Dagre integration                   | `dagre-d3-es` `7.0.14` and existing rendering utilities                                      |
+| Release bundler                     | esbuild, through `.esbuild/util.ts` and `.build/common.ts`                                   |
+| Development bundler                 | Vite; this is not the release bundle budget source                                           |
+| Repository lint                     | ESLint and Prettier; do not assume an oxlint command exists                                  |
 
 ## Isolated harness dependencies
 
 The private package is `skills/mermaid-diagram-synthesizer/package.json`. Its `package-lock.json` pins the full npm dependency graph without changing Mermaid's pnpm workspace.
 
-| Dependency | Direct version |
-| --- | --- |
-| TypeScript | `5.8.3` |
-| ts-morph | `28.0.0` |
-| tsx | `4.23.15` |
-| Vitest | `4.1.11` |
-| Chevrotain | `13.2.0` |
-| fast-check | `4.10.2` |
-| Playwright test | `1.65.1` |
-| axe-core | `4.14.1` |
-| RBush | `4.0.1` |
-| esbuild | `0.28.1` |
-| Vite | `7.3.7` |
-| YAML | `2.8.1` |
-| Prettier | `3.6.2` |
+| Dependency      | Direct version |
+| --------------- | -------------- |
+| TypeScript      | `5.8.3`        |
+| ts-morph        | `28.0.0`       |
+| tsx             | `4.23.15`      |
+| Vitest          | `4.1.11`       |
+| Chevrotain      | `13.2.0`       |
+| fast-check      | `4.10.2`       |
+| Playwright test | `1.65.1`       |
+| axe-core        | `4.14.1`       |
+| RBush           | `4.0.1`        |
+| esbuild         | `0.28.1`       |
+| Vite            | `7.3.7`        |
+| YAML            | `2.8.1`        |
+| Prettier        | `3.6.2`        |
 
 ## Installation and local verification
 

@@ -104,7 +104,7 @@ describe('contrast and bundle assurance', () => {
     const candidate = JSON.parse(
       await readFile(path.join(root, config.candidate), 'utf8')
     ) as BundleSnapshot;
-    candidate.outputs[candidate.entry]!.modules.push('diagram.mjs');
+    candidate.outputs[candidate.entry].modules.push('diagram.mjs');
     await writeFile(path.join(root, config.candidate), JSON.stringify(candidate));
     expect(
       (await auditBundle(root, config)).diagnostics.some(
@@ -113,7 +113,7 @@ describe('contrast and bundle assurance', () => {
     ).toBe(true);
   });
   it('does not pass absent baseline evidence', async () =>
-    expect((await auditBundle('.', undefined)).diagnostics[0]!.code).toBe(
+    expect((await auditBundle('.', undefined)).diagnostics[0].code).toBe(
       'MISSING_BUNDLE_BASELINE'
     ));
   it('enforces the strict fewer-than-500 byte boundary', async () => {
@@ -123,7 +123,7 @@ describe('contrast and bundle assurance', () => {
     const candidate = JSON.parse(
       await readFile(path.join(root, config.candidate), 'utf8')
     ) as BundleSnapshot;
-    const artifact = candidate.outputs[candidate.entry]!;
+    const artifact = candidate.outputs[candidate.entry];
     const original = await readFile(path.join(root, candidate.entry), 'utf8');
     const padding = 500 - Number(measurement.measurements.addedBytes);
     const contents = original + ' '.repeat(padding);

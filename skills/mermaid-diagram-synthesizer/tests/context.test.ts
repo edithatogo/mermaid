@@ -100,19 +100,21 @@ async function fixture(): Promise<string> {
       ]),
     ].join('\n')
   );
-  for (const guide of ['chevrotain-parser.md', 'db-state-isolation.md', 'd3-rough-renderer.md'])
+  for (const guide of ['chevrotain-parser.md', 'db-state-isolation.md', 'd3-rough-renderer.md']) {
     await put(
       root,
       `conductor/code_styleguides/${guide}`,
       `# ${guide}\nUse the current contracts.\n`
     );
+  }
   for (const name of ['usecase', 'pie', 'timeline', 'treemap']) {
-    for (const filename of ['renderer.ts', 'detector.ts', 'diagram.ts', 'styles.ts'])
+    for (const filename of ['renderer.ts', 'detector.ts', 'diagram.ts', 'styles.ts']) {
       await put(
         root,
         `packages/mermaid/src/diagrams/${name}/${filename}`,
         `export const ${filename.split('.')[0]} = () => '${name}';\n`
       );
+    }
   }
   return root;
 }
@@ -202,8 +204,9 @@ describe('live contract extraction and bounded context', () => {
       for (const linkedPart of ['file', 'ancestor']) {
         const root = await fixture();
         const track = 'conductor/tracks/context_smoke';
-        if (kind === 'router')
+        if (kind === 'router') {
           expect((await verifyContext({ root, seed: 20261118 })).status).toBe('pass');
+        }
         const run = () =>
           kind === 'extractor'
             ? verifyContext({ root, seed: 20261118 })
@@ -237,11 +240,13 @@ describe('live contract extraction and bounded context', () => {
         const rejected = await run();
         expect(rejected.status).toBe('blocked');
         expect(rejected.diagnostics[0]?.message).toContain('symbolic link');
-        if (linkedPart === 'file') expect(await readFile(preserved, 'utf8')).toBe(original);
-        else
+        if (linkedPart === 'file') {
+          expect(await readFile(preserved, 'utf8')).toBe(original);
+        } else {
           await expect(
             readFile(path.join(preserved, path.basename(output)), 'utf8')
           ).rejects.toMatchObject({ code: 'ENOENT' });
+        }
       }
     }
   );
@@ -665,7 +670,7 @@ describe('non-destructive Gemini compatibility bridge', () => {
       cwd: root,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
-    expect(git(root, ['ls-files', '--stage', '.agents/plugins/conductor'])).toMatch(/^160000 /);
+    expect(git(root, ['ls-files', '--stage', '.agents/plugins/conductor'])).toMatch(/^160{4} /);
     expect(git(path.join(root, '.agents/plugins/conductor'), ['rev-parse', 'HEAD'])).toBe(
       fixturePin
     );
@@ -693,12 +698,13 @@ describe('non-destructive Gemini compatibility bridge', () => {
     const root = await workspace();
     await put(root, 'AGENTS.md', '# Existing instructions\nKeep existing content.\n');
     await put(root, '.agents/plugins/conductor/plugin.json', '{"name":"conductor"}\n');
-    for (const name of ['status', 'implement', 'review', 'revert', 'new-track', 'setup'])
+    for (const name of ['status', 'implement', 'review', 'revert', 'new-track', 'setup']) {
       await put(
         root,
         `.agents/plugins/conductor/skills/conductor-${name}/SKILL.md`,
         '# Upstream skill\n'
       );
+    }
     const helper = fileURLToPath(
       new URL('../../../scripts/build-gemini-bridge.py', import.meta.url)
     );

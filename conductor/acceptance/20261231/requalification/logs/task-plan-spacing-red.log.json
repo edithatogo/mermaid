@@ -1,0 +1,7 @@
+{
+  "format": "exact-process-log-v1",
+  "originalFileName": "task-plan-spacing-red.log",
+  "sha256": "570eafca762038dce2ac9b21910c9b431ad9aad9eec023709714686aa9d157e5",
+  "encoding": "utf-8",
+  "text": "test_preserves_progress_only_while_contracts_are_unchanged (test_task_pages.TaskPagesTests.test_preserves_progress_only_while_contracts_are_unchanged) ... ok\ntest_writes_idempotent_docs_and_detects_stale_pages (test_task_pages.TaskPagesTests.test_writes_idempotent_docs_and_detects_stale_pages) ... FAIL\n\n======================================================================\nFAIL: test_writes_idempotent_docs_and_detects_stale_pages (test_task_pages.TaskPagesTests.test_writes_idempotent_docs_and_detects_stale_pages)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/e734fc994acf/mermaid/tests/test_task_pages.py\", line 85, in test_writes_idempotent_docs_and_detects_stale_pages\n    self.assertEqual(run('--check').returncode, 0)\nAssertionError: 2 != 0\n\n----------------------------------------------------------------------\nRan 2 tests in 0.925s\n\nFAILED (failures=1)\n"
+}

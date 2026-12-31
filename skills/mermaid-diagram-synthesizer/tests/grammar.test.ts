@@ -35,7 +35,9 @@ beforeAll(async () => {
   temporary = await mkdtemp(path.join(root, '.grammar-tests-'));
 });
 afterAll(async () => {
-  if (temporary) await rm(temporary, { recursive: true, force: true });
+  if (temporary) {
+    await rm(temporary, { recursive: true, force: true });
+  }
 });
 
 describe('Chevrotain qualification', () => {

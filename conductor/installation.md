@@ -8,14 +8,14 @@ These four tracks retain their original identifiers; they do not replace
 
 ## Source lineage
 
-| Component | Pinned source |
-| --- | --- |
-| Mermaid | `mermaid-js/mermaid` at `7a027f757cbecf87d93cb7da591506b66f6f134d` |
-| Recovered overlay | `106c7227e9cec62bf9dd0b83e92bcfe063bc0a13` |
-| Original bundle SHA-256 | `9d978153da52f5203380eb13344de9c907266581685747c30f69d6864304ecf4` |
-| Nested Conductor | `gemini-cli-extensions/conductor` at `6e8f9a860bcdd6a2c423473c12e745200688c633` |
-| Workspace remote | `https://github.com/edithatogo/mermaid.git` |
-| Workspace branch | `conductor/mermaid-plan-20261231` |
+| Component               | Pinned source                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Mermaid                 | `mermaid-js/mermaid` at `7a027f757cbecf87d93cb7da591506b66f6f134d`              |
+| Recovered overlay       | `106c7227e9cec62bf9dd0b83e92bcfe063bc0a13`                                      |
+| Original bundle SHA-256 | `9d978153da52f5203380eb13344de9c907266581685747c30f69d6864304ecf4`              |
+| Nested Conductor        | `gemini-cli-extensions/conductor` at `6e8f9a860bcdd6a2c423473c12e745200688c633` |
+| Workspace remote        | `https://github.com/edithatogo/mermaid.git`                                     |
+| Workspace branch        | `conductor/mermaid-plan-20261231`                                               |
 
 The plan targets Mermaid 12.3.0. This dedicated branch preserves that baseline;
 the fork's current `develop` and Mermaid v13 contribution branches are separate.

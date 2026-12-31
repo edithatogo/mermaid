@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "gate": "fuzz",
+  "status": "fail",
+  "startedAt": "2026-12-31T13:19:18.642Z",
+  "finishedAt": "2026-12-31T13:19:19.655Z",
+  "diagnostics": [
+    {
+      "code": "VALID_FUZZ_FAILURE",
+      "message": "Error: Parse latency 18.734 ms is not less than 15 ms.",
+      "details": {
+        "seed": 20261118,
+        "path": "771",
+        "counterexample": [
+          {
+            "source": "harness\naccTitle: \"\\n😀\\n\"\naccDescr: \"\\\\zz\\\\\"\ntitle: \"a 😀漢a\"\nnode n0 \"\\\"\"\nnode n1 \" \"\nnode n2 \"aza\"",
+            "expected": {
+              "nodes": [
+                {
+                  "id": "n0",
+                  "label": "\""
+                },
+                {
+                  "id": "n1",
+                  "label": " "
+                },
+                {
+                  "id": "n2",
+                  "label": "aza"
+                }
+              ],
+              "accTitle": "\n😀\n",
+              "accDescr": "\\zz\\",
+              "title": "a 😀漢a"
+            }
+          }
+        ],
+        "numRuns": 772
+      }
+    }
+  ],
+  "measurements": {
+    "diagramId": "harness",
+    "seed": 20261118,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 771,
+    "mutations": {
+      "accepted": 0,
+      "rejected": 0
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 1558,
+      "maximum": 18.73351200000002,
+      "p50": 0.03749300000004041,
+      "p95": 0.1987959999999589,
+      "p99": 1.7961099999999988
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts",
+    "adapterSha256": "07a6d1feda609e1a152cdc0831618053676c1958e148089aafc83cea96906e77"
+  }
+}

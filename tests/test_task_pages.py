@@ -39,6 +39,12 @@ class TaskPagesTests(unittest.TestCase):
             progress = progress.replace('- [ ] [T01-02', '- [~] [T01-02')
             plan.write_text(progress)
             self.assertEqual(run('--check').returncode, 0)
+            # Presentation-only blank lines must not erase accepted task state.
+            accepted_page = root / 'conductor/tasks/T01-01.md'
+            accepted_page.write_text(accepted_page.read_text().replace(
+                '\n## Single bounded change', '\n\n## Single bounded change'))
+            self.assertEqual(run('--write').returncode, 0)
+            self.assertIn('- [x] [T01-01', plan.read_text())
             catalog.write_text(json.dumps({'schemaVersion': 1, 'tasks': tasks}))
             self.assertEqual(run('--write').returncode, 0)
             self.assertIn('- [x] [T01-01', plan.read_text())
@@ -73,6 +79,9 @@ class TaskPagesTests(unittest.TestCase):
             self.assertEqual(run('--write').returncode, 0)
             page = root / 'conductor/tasks/T01-01.md'
             self.assertIn('python3 -m unittest discover', page.read_text())
+            self.assertEqual(run('--check').returncode, 0)
+            plan = track / 'plan.md'
+            plan.write_text(plan.read_text() + '\n## Follow-up\n\nRetain this authored note.\n')
             self.assertEqual(run('--check').returncode, 0)
             text_before = (track / 'plan.md').read_text()
             self.assertEqual(run('--write').returncode, 0)

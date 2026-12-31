@@ -21,6 +21,25 @@
       "conclusion": "failure",
       "qualification": "Authentic recursive checkout and Node 24.24.0 setup passed; pnpm setup failed before any tests.",
       "repair": "Remove redundant explicit pnpm/action-setup version input; use the integrity-suffixed packageManager pin and assert runtime pnpm version 10.30.3. No acceptance gate was changed."
+    },
+    {
+      "commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+      "runId": 52968156448,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/52968156448",
+      "status": "completed",
+      "conclusion": "failure",
+      "artifactId": 18331372161,
+      "artifactSha256": "af36b7ccb435e9004672b8f2cb442e76d607f5b8010ea6d8d635ec87adc2fd5e",
+      "harness": {
+        "total": 83,
+        "passed": 80,
+        "failed": 3,
+        "skipped": 0
+      },
+      "pythonPassed": 56,
+      "nodeProvenancePassed": 9,
+      "qualification": "Actual Chromium executed. Browser runtime loading failed because a Vitest private dynamic-import helper entered the callback serialized into page.evaluate. Build and atomic sequence were not reached.",
+      "evidenceDirectory": "hosted/52968156448"
     }
   ]
 }

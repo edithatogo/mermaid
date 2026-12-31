@@ -8,18 +8,12 @@
       "title": "Native Conductor track discovery",
       "description": "Make the registry parseable by the pinned upstream status skill; a blocked track stays pending, never completed.",
       "dependsOn": [],
-      "reads": [
-        "conductor/tracks.md",
-        "conductor/index.md"
-      ],
+      "reads": ["conductor/tracks.md", "conductor/index.md"],
       "writes": [
         "conductor/tracks.md",
         "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts"
       ],
-      "inputs": [
-        "conductor/tracks.md",
-        "scripts/conductor-doctor.py"
-      ],
+      "inputs": ["conductor/tracks.md", "scripts/conductor-doctor.py"],
       "testFirst": [
         "python3",
         "-m",
@@ -31,14 +25,7 @@
         "test_conductor_setup.py",
         "-v"
       ],
-      "verify": [
-        [
-          "python3",
-          "scripts/conductor-doctor.py",
-          "--mode",
-          "overlay"
-        ]
-      ],
+      "verify": [["python3", "scripts/conductor-doctor.py", "--mode", "overlay"]],
       "success": "Doctor returns prepared with zero diagnostics and the four native entries match metadata.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
@@ -47,20 +34,10 @@
       "track": "track_01_context_engine_ast",
       "title": "Atomic Gemini bridge preflight",
       "description": "Ensure six pinned upstream skills and all existing instruction/link destinations are checked before any managed bridge file is changed.",
-      "dependsOn": [
-        "T01-01"
-      ],
-      "reads": [
-        "scripts/build-gemini-bridge.py"
-      ],
-      "writes": [
-        "scripts/build-gemini-bridge.py",
-        "tests/test_conductor_setup.py"
-      ],
-      "inputs": [
-        "scripts/build-gemini-bridge.py",
-        "tests/test_conductor_setup.py"
-      ],
+      "dependsOn": ["T01-01"],
+      "reads": ["scripts/build-gemini-bridge.py"],
+      "writes": ["scripts/build-gemini-bridge.py", "tests/test_conductor_setup.py"],
+      "inputs": ["scripts/build-gemini-bridge.py", "tests/test_conductor_setup.py"],
       "testFirst": [
         "python3",
         "-m",
@@ -93,31 +70,17 @@
       "track": "track_01_context_engine_ast",
       "title": "Bootstrap syntax and pin contract",
       "description": "Keep the submodule URL, revision, force-add exception and managed instruction pointer deterministic and repeatable.",
-      "dependsOn": [
-        "T01-02"
-      ],
+      "dependsOn": ["T01-02"],
       "reads": [
         "scripts/bootstrap-conductor.sh",
         "conductor/sources.md",
         "scripts/mermaid_source.py"
       ],
-      "writes": [
-        "scripts/bootstrap-conductor.sh"
-      ],
-      "inputs": [
-        "scripts/bootstrap-conductor.sh"
-      ],
-      "testFirst": [
-        "bash",
-        "-n",
-        "scripts/bootstrap-conductor.sh"
-      ],
+      "writes": ["scripts/bootstrap-conductor.sh"],
+      "inputs": ["scripts/bootstrap-conductor.sh"],
+      "testFirst": ["bash", "-n", "scripts/bootstrap-conductor.sh"],
       "verify": [
-        [
-          "bash",
-          "-n",
-          "scripts/bootstrap-conductor.sh"
-        ],
+        ["bash", "-n", "scripts/bootstrap-conductor.sh"],
         [
           "python3",
           "-m",
@@ -138,19 +101,13 @@
       "track": "track_01_context_engine_ast",
       "title": "Install pinned Conductor in real Mermaid worktree",
       "description": "Apply the exact overlay into a clean owned Mermaid checkout, install the pinned submodule and verify the six Gemini bridge commands without replacing user instructions.",
-      "dependsOn": [
-        "T01-03"
-      ],
+      "dependsOn": ["T01-03"],
       "reads": [
         "scripts/apply-overlay.py",
         "scripts/bootstrap-conductor.sh",
         "scripts/mermaid_source.py"
       ],
-      "writes": [
-        ".gitmodules",
-        ".agents/plugins/conductor",
-        ".agents/conductor-gemini-bridge"
-      ],
+      "writes": [".gitmodules", ".agents/plugins/conductor", ".agents/conductor-gemini-bridge"],
       "inputs": [
         "packages/mermaid/package.json",
         ".agents/plugins/conductor/plugin.json",
@@ -168,14 +125,7 @@
         "test_conductor_setup.py",
         "-v"
       ],
-      "verify": [
-        [
-          "python3",
-          "scripts/conductor-doctor.py",
-          "--mode",
-          "installed"
-        ]
-      ],
+      "verify": [["python3", "scripts/conductor-doctor.py", "--mode", "installed"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
       "blockedAction": "Requires a writable Mermaid checkout and upstream Conductor submodule availability. A source overlay alone cannot pass this task."
     },
@@ -184,9 +134,7 @@
       "track": "track_01_context_engine_ast",
       "title": "Extract and hash live TypeScript contracts",
       "description": "Extract complete live Mermaid interfaces and theme properties, hash core source, package manifests and pnpm lockfile, and reject stale contract provenance.",
-      "dependsOn": [
-        "T01-04"
-      ],
+      "dependsOn": ["T01-04"],
       "reads": [
         "conductor/sources.md",
         "skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts",
@@ -231,9 +179,7 @@
       "track": "track_01_context_engine_ast",
       "title": "Route all spatial topologies",
       "description": "Route all four topologies, refuse ambiguity and tampered source contracts, and emit a source-hashed, stage-scoped context slice.",
-      "dependsOn": [
-        "T01-05"
-      ],
+      "dependsOn": ["T01-05"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts",
         "conductor/code_styleguides/chevrotain-parser.md"
@@ -294,12 +240,8 @@
       "track": "track_01_context_engine_ast",
       "title": "AST anti-pattern and helper-call lint",
       "description": "Reject JISON, global DOM queries, mutable DB module collections, direct/alias colour literals and fake helper invocations while allowing proven safe aliases.",
-      "dependsOn": [
-        "T01-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts"
-      ],
+      "dependsOn": ["T01-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts"],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts",
         "skills/mermaid-diagram-synthesizer/tests/context.test.ts"
@@ -338,9 +280,7 @@
       "track": "track_01_context_engine_ast",
       "title": "Context freshness and stage air-gap",
       "description": "Reject incomplete or duplicate contract sets, stale root/Mermaid manifests and pnpm lockfiles, invalid Git ancestry, unsafe source symlinks, and renderer leakage from grammar-stage context.",
-      "dependsOn": [
-        "T01-05"
-      ],
+      "dependsOn": ["T01-05"],
       "reads": [
         "conductor/design.md",
         "conductor/sources.md",
@@ -364,12 +304,7 @@
         "tests/contract-integrity.test.mts"
       ],
       "verify": [
-        [
-          "node",
-          "--experimental-strip-types",
-          "--test",
-          "tests/contract-integrity.test.mts"
-        ],
+        ["node", "--experimental-strip-types", "--test", "tests/contract-integrity.test.mts"],
         [
           "npm",
           "--prefix",
@@ -389,9 +324,7 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Define production parser adapter contract",
       "description": "Require a real parser/DB factory and an independent JSON expected-model function, not a self-oracle.",
-      "dependsOn": [
-        "T01-01"
-      ],
+      "dependsOn": ["T01-01"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
         "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts"
@@ -434,12 +367,8 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Shadowed-token rejection",
       "description": "Test specific-token ordering and reject a token unreachable because an earlier token consumes the same prefix.",
-      "dependsOn": [
-        "T02-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"
-      ],
+      "dependsOn": ["T02-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/shadowed-adapter.ts"
@@ -478,15 +407,9 @@
       "track": "track_02_formal_grammar_harness",
       "title": "LL(k) ambiguity rejection",
       "description": "Instantiate the real Chevrotain CstParser and fail on self-analysis ambiguities without re-running initialization.",
-      "dependsOn": [
-        "T02-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"
-      ],
+      "dependsOn": ["T02-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json"
@@ -521,12 +444,8 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Structured error span enforcement",
       "description": "Reject string-only error locations, missing coordinates, nonfinite values and malformed line/column fields.",
-      "dependsOn": [
-        "T02-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts"
-      ],
+      "dependsOn": ["T02-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts"],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/message-only-adapter.ts"
@@ -565,17 +484,9 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Valid-input fuzz and semantic oracle",
       "description": "Produce 1000 deterministic valid cases including Unicode, emoji, escaped quotes, CRLF, comments, accTitle and accDescr; compare independent semantics.",
-      "dependsOn": [
-        "T02-02",
-        "T02-03",
-        "T02-04"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts"
-      ],
+      "dependsOn": ["T02-02", "T02-03", "T02-04"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json"
@@ -614,15 +525,9 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Single-token mutation safety",
       "description": "Check 1000 seeded single-token mutations: each accepts with correct semantics or rejects with source-located error and no timeout.",
-      "dependsOn": [
-        "T02-05"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts"
-      ],
+      "dependsOn": ["T02-05"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json"
@@ -657,15 +562,9 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Bounded parser process supervisor",
       "description": "Kill a synchronously hanging parser without trusting promises in the same isolate; preserve timeout diagnostics.",
-      "dependsOn": [
-        "T02-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-supervisor.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-supervisor.ts"
-      ],
+      "dependsOn": ["T02-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/grammar-supervisor.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/grammar-supervisor.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json"
@@ -700,15 +599,9 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Instance-scoped accessibility state isolation",
       "description": "Exercise clear(), retained snapshots, 100 sequential and 50 interleaved cases; reject shared title/description state.",
-      "dependsOn": [
-        "T02-04"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts"
-      ],
+      "dependsOn": ["T02-04"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json"
@@ -745,13 +638,8 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Real diagram tokens and lexer",
       "description": "Generate named tokens and lexer for carepath in the actual Mermaid diagrams directory; write failing lexical tests first and avoid JISON. Do not accept fixture-only parser tests; require real Mermaid TypeScript acceptance.",
-      "dependsOn": [
-        "T01-05",
-        "T02-03"
-      ],
-      "reads": [
-        "conductor/code_styleguides/chevrotain-parser.md"
-      ],
+      "dependsOn": ["T01-05", "T02-03"],
+      "reads": ["conductor/code_styleguides/chevrotain-parser.md"],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts"
@@ -770,12 +658,7 @@
         "-t",
         "validates a complete grammar"
       ],
-      "verify": [
-        [
-          "pnpm",
-          "test:check:tsc"
-        ]
-      ],
+      "verify": [["pnpm", "test:check:tsc"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. This is source compile admission only; grammar, fuzz and isolation remain pending until T02-12.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
@@ -784,12 +667,8 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Real diagram CST parser and visitor",
       "description": "Implement grammar rules, CST visitor and model builder in separately typed modules with negative and Unicode cases.",
-      "dependsOn": [
-        "T02-09"
-      ],
-      "reads": [
-        "conductor/code_styleguides/chevrotain-parser.md"
-      ],
+      "dependsOn": ["T02-09"],
+      "reads": ["conductor/code_styleguides/chevrotain-parser.md"],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
@@ -809,12 +688,7 @@
         "-t",
         "rejects ambiguous alternatives"
       ],
-      "verify": [
-        [
-          "pnpm",
-          "test:check:tsc"
-        ]
-      ],
+      "verify": [["pnpm", "test:check:tsc"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. This is source compile admission only; grammar, fuzz and isolation remain pending until T02-12.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
@@ -823,12 +697,8 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Production DB and parser helper binding",
       "description": "Implement instance-owned state, accTitle/accDescr/diagram title, clear(), real runChevrotainParse wrapper and independent adapter snapshots.",
-      "dependsOn": [
-        "T02-10"
-      ],
-      "reads": [
-        "conductor/code_styleguides/db-state-isolation.md"
-      ],
+      "dependsOn": ["T02-10"],
+      "reads": ["conductor/code_styleguides/db-state-isolation.md"],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
@@ -849,12 +719,7 @@
         "-t",
         "Instance state isolation"
       ],
-      "verify": [
-        [
-          "pnpm",
-          "test:check:tsc"
-        ]
-      ],
+      "verify": [["pnpm", "test:check:tsc"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. This is source compile admission only; grammar, fuzz and isolation remain pending until T02-12.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
@@ -863,16 +728,12 @@
       "track": "track_02_formal_grammar_harness",
       "title": "Qualify real diagram grammar and DB",
       "description": "Run the actual carepath adapter through grammar analysis, 1000-case fuzzer, DB isolation and diagram-focused Vitest; synthetic fixture reports do not count.",
-      "dependsOn": [
-        "T02-11"
-      ],
+      "dependsOn": ["T02-11"],
       "reads": [
         "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
         "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts"
       ],
-      "writes": [
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json"
-      ],
+      "writes": ["packages/mermaid/src/diagrams/carepath/validation/manifest.json"],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
         "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
@@ -936,12 +797,8 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Exact SVG coordinates and transform tests",
       "description": "Check getBBox/getCTM geometry, point containment and supported transforms; any unknown effects fail explicitly.",
-      "dependsOn": [
-        "T01-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
-      ],
+      "dependsOn": ["T01-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
         "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts"
@@ -980,15 +837,9 @@
       "track": "track_03_geometry_visual_quality",
       "title": "R-tree and polygon collision tests",
       "description": "Use R-tree only for broad-phase candidate selection; refine with actual polygons including concave negative examples.",
-      "dependsOn": [
-        "T03-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
-      ],
+      "dependsOn": ["T03-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
@@ -1023,15 +874,9 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Endpoint error envelope",
       "description": "Verify both source and target path endpoints within strict two-pixel perimeter bounds, including curve sampling error.",
-      "dependsOn": [
-        "T03-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
-      ],
+      "dependsOn": ["T03-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
@@ -1066,15 +911,9 @@
       "track": "track_03_geometry_visual_quality",
       "title": "WCAG contrast and compositing",
       "description": "Compute linearized relative luminance with alpha compositing and detect insufficient contrast in both text sizes.",
-      "dependsOn": [
-        "T01-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts"
-      ],
+      "dependsOn": ["T01-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts"
@@ -1109,12 +948,8 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Real bundle provenance and lazy boundaries",
       "description": "Read exact built esbuild output, source hashes and transitive eager graph; reject absent baseline, changed artifacts and >=500 bytes.",
-      "dependsOn": [
-        "T01-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts"
-      ],
+      "dependsOn": ["T01-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts"],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts",
         "skills/mermaid-diagram-synthesizer/tests/quality.test.ts"
@@ -1153,17 +988,9 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Live Chromium geometry smoke",
       "description": "Start real Playwright Chromium, render positive and negative SVG cases, verify no skipped cases, and record the browser process status.",
-      "dependsOn": [
-        "T03-01",
-        "T03-02",
-        "T03-03"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/tests/quality.test.ts"
-      ],
+      "dependsOn": ["T03-01", "T03-02", "T03-03"],
+      "reads": ["skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"],
+      "writes": ["skills/mermaid-diagram-synthesizer/tests/quality.test.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
@@ -1198,16 +1025,9 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Eight-cell look/theme matrix",
       "description": "Exercise classic and handDrawn against default, dark, forest and neutral; require nonempty nodes, accessible names, contrast and axe results.",
-      "dependsOn": [
-        "T03-04",
-        "T03-06"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"
-      ],
+      "dependsOn": ["T03-04", "T03-06"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
@@ -1242,15 +1062,9 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Adversarial XSS and prototype regression",
       "description": "Render valid hostile source cases under strict and loose and reject executed event handlers, javascript URLs and prototype property changes.",
-      "dependsOn": [
-        "T03-07"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts"
-      ],
+      "dependsOn": ["T03-07"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
@@ -1285,13 +1099,8 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Real carepath renderer and registration",
       "description": "Implement classic and Rough.js views, theme-only colours, measured text, scoped DOM, SVG viewport and preserved detector/config wiring.",
-      "dependsOn": [
-        "T02-12",
-        "T03-02"
-      ],
-      "reads": [
-        "conductor/code_styleguides/d3-rough-renderer.md"
-      ],
+      "dependsOn": ["T02-12", "T03-02"],
+      "reads": ["conductor/code_styleguides/d3-rough-renderer.md"],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
         "packages/mermaid/src/diagrams/carepath/styles.ts",
@@ -1314,10 +1123,7 @@
         "requires the exported diagram"
       ],
       "verify": [
-        [
-          "pnpm",
-          "test:check:tsc"
-        ],
+        ["pnpm", "test:check:tsc"],
         [
           "node",
           "--import",
@@ -1337,15 +1143,8 @@
       "track": "track_03_geometry_visual_quality",
       "title": "Real baseline/candidate build and browser qualification",
       "description": "Capture pristine baseline and candidate release builds, run geometry/matrix/security/axe, and enforce <500-byte eager impact with lazy implementation chunk.",
-      "dependsOn": [
-        "T03-05",
-        "T03-07",
-        "T03-08",
-        "T03-09"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts"
-      ],
+      "dependsOn": ["T03-05", "T03-07", "T03-08", "T03-09"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts"],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
         "conductor/.runtime/carepath/candidate/bundle-snapshot.json"
@@ -1400,19 +1199,10 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Validate acyclic atomic task catalog",
       "description": "Enforce stable task identifiers, bounded edit scope, no traversal or arbitrary shell, exact prerequisites and topological dependencies.",
-      "dependsOn": [
-        "T01-01"
-      ],
-      "reads": [
-        "conductor/task-catalog.json"
-      ],
-      "writes": [
-        "conductor/task-catalog.json",
-        "scripts/conductor-task.py"
-      ],
-      "inputs": [
-        "conductor/task-catalog.json"
-      ],
+      "dependsOn": ["T01-01"],
+      "reads": ["conductor/task-catalog.json"],
+      "writes": ["conductor/task-catalog.json", "scripts/conductor-task.py"],
+      "inputs": ["conductor/task-catalog.json"],
       "testFirst": [
         "python3",
         "-m",
@@ -1426,13 +1216,7 @@
         "test_rejects_cyclic_task_dependencies",
         "-v"
       ],
-      "verify": [
-        [
-          "python3",
-          "scripts/conductor-task.py",
-          "--check"
-        ]
-      ],
+      "verify": [["python3", "scripts/conductor-task.py", "--check"]],
       "success": "Graph is acyclic, commands are allowlisted, and no task is missing a test-first or verification command.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
@@ -1441,21 +1225,10 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Execute task verifier fail-closed",
       "description": "Require fresh prerequisite receipts, SHA256-bound inputs, bounded no-shell commands, and explicit blocked/failed/pass receipts.",
-      "dependsOn": [
-        "T04-01"
-      ],
-      "reads": [
-        "scripts/conductor-task.py",
-        "tests/test_conductor_tasks.py"
-      ],
-      "writes": [
-        "scripts/conductor-task.py",
-        "tests/test_conductor_tasks.py"
-      ],
-      "inputs": [
-        "scripts/conductor-task.py",
-        "tests/test_conductor_tasks.py"
-      ],
+      "dependsOn": ["T04-01"],
+      "reads": ["scripts/conductor-task.py", "tests/test_conductor_tasks.py"],
+      "writes": ["scripts/conductor-task.py", "tests/test_conductor_tasks.py"],
+      "inputs": ["scripts/conductor-task.py", "tests/test_conductor_tasks.py"],
       "testFirst": [
         "python3",
         "-m",
@@ -1490,33 +1263,12 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Synchronize per-task agent pages",
       "description": "Generate each task file deterministically from the JSON contract; verify its exact commands, owned paths and failure protocol match.",
-      "dependsOn": [
-        "T04-01"
-      ],
-      "reads": [
-        "conductor/task-catalog.json",
-        "scripts/generate-task-pages.py"
-      ],
-      "writes": [
-        "conductor/tasks",
-        "scripts/generate-task-pages.py"
-      ],
-      "inputs": [
-        "conductor/task-catalog.json",
-        "scripts/generate-task-pages.py"
-      ],
-      "testFirst": [
-        "python3",
-        "scripts/generate-task-pages.py",
-        "--check"
-      ],
-      "verify": [
-        [
-          "python3",
-          "scripts/generate-task-pages.py",
-          "--check"
-        ]
-      ],
+      "dependsOn": ["T04-01"],
+      "reads": ["conductor/task-catalog.json", "scripts/generate-task-pages.py"],
+      "writes": ["conductor/tasks", "scripts/generate-task-pages.py"],
+      "inputs": ["conductor/task-catalog.json", "scripts/generate-task-pages.py"],
+      "testFirst": ["python3", "scripts/generate-task-pages.py", "--check"],
+      "verify": [["python3", "scripts/generate-task-pages.py", "--check"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
@@ -1525,15 +1277,9 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Bound worker response and file mutation",
       "description": "Enforce per-stage owned paths, SHA256 previous content, manifest completeness and no unrelated staged changes.",
-      "dependsOn": [
-        "T01-01"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts"
-      ],
+      "dependsOn": ["T01-01"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts"
@@ -1568,15 +1314,9 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Resume exact failed stage",
       "description": "Verify tracked source hashes, allowed changed files and immutable specification, preserving receipts without replaying completed stages.",
-      "dependsOn": [
-        "T04-04"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts"
-      ],
+      "dependsOn": ["T04-04"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts"
@@ -1611,15 +1351,9 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Reject incomplete gate sequences",
       "description": "Require exact ordered command/report pairing, successful exit codes, empty diagnostics, and fixed retry limits.",
-      "dependsOn": [
-        "T04-04"
-      ],
-      "reads": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts"
-      ],
-      "writes": [
-        "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts"
-      ],
+      "dependsOn": ["T04-04"],
+      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts"],
+      "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts"
@@ -1654,34 +1388,12 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Verify provider and browser preflight",
       "description": "Confirm explicit provider command/model and actual Chromium availability without exposing secret values or asserting fake acceptance.",
-      "dependsOn": [
-        "T01-04",
-        "T04-02"
-      ],
-      "reads": [
-        "scripts/acceptance-preflight.py"
-      ],
-      "writes": [
-        "scripts/acceptance-preflight.py"
-      ],
-      "inputs": [
-        "packages/mermaid/package.json",
-        "scripts/acceptance-preflight.py"
-      ],
-      "testFirst": [
-        "python3",
-        "scripts/acceptance-preflight.py",
-        "--diagram",
-        "carepath"
-      ],
-      "verify": [
-        [
-          "python3",
-          "scripts/acceptance-preflight.py",
-          "--diagram",
-          "carepath"
-        ]
-      ],
+      "dependsOn": ["T01-04", "T04-02"],
+      "reads": ["scripts/acceptance-preflight.py"],
+      "writes": ["scripts/acceptance-preflight.py"],
+      "inputs": ["packages/mermaid/package.json", "scripts/acceptance-preflight.py"],
+      "testFirst": ["python3", "scripts/acceptance-preflight.py", "--diagram", "carepath"],
+      "verify": [["python3", "scripts/acceptance-preflight.py", "--diagram", "carepath"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
       "blockedAction": "Requires a configured synthesis provider and a live browser-capable installation. Never fake either with an adapter that returns canned content."
     },
@@ -1690,21 +1402,12 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Run provider-backed sequential synthesis",
       "description": "Drive the real carepath track from context to grammar to layout to quality; independently verify gate reports and phase commits before archive.",
-      "dependsOn": [
-        "T02-12",
-        "T03-10",
-        "T04-05",
-        "T04-06",
-        "T04-07"
-      ],
+      "dependsOn": ["T02-12", "T03-10", "T04-05", "T04-06", "T04-07"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/SKILL.md",
         "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts"
       ],
-      "writes": [
-        "packages/mermaid/src/diagrams/carepath",
-        "conductor/tracks/archive"
-      ],
+      "writes": ["packages/mermaid/src/diagrams/carepath", "conductor/tracks/archive"],
       "inputs": [
         "packages/mermaid/package.json",
         "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
@@ -1737,14 +1440,8 @@
           "--report",
           "conductor/carepath-all-gates.json"
         ],
-        [
-          "pnpm",
-          "test:check:tsc"
-        ],
-        [
-          "pnpm",
-          "build"
-        ]
+        ["pnpm", "test:check:tsc"],
+        ["pnpm", "build"]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. All gates must run against actual carepath manifest, not synthetic fixtures, with live build and browser evidence.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
@@ -1754,17 +1451,9 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Archive and publish acceptance evidence",
       "description": "Retain exact accepted source revision, all eight cell reports, security cases, real build bytes, receipts and capability record; no missing checks.",
-      "dependsOn": [
-        "T04-08"
-      ],
-      "reads": [
-        "conductor/workflow.md"
-      ],
-      "writes": [
-        "conductor/capabilities.json",
-        "conductor/tracks.md",
-        "validation/REPORT.md"
-      ],
+      "dependsOn": ["T04-08"],
+      "reads": ["conductor/workflow.md"],
+      "writes": ["conductor/capabilities.json", "conductor/tracks.md", "validation/REPORT.md"],
       "inputs": [
         "conductor/capabilities.json",
         "conductor/tracks/archive",
@@ -1781,14 +1470,7 @@
         "-t",
         "archives accepted state"
       ],
-      "verify": [
-        [
-          "python3",
-          "scripts/verify-production-acceptance.py",
-          "--diagram",
-          "carepath"
-        ]
-      ],
+      "verify": [["python3", "scripts/verify-production-acceptance.py", "--diagram", "carepath"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. Independent production audit must pass with all ordered phase reports, immutable artifacts and commit ancestry.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
@@ -1797,21 +1479,10 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Enforce pinned CI integration without skipped browser tests",
       "description": "Supply CI that checks out the pinned Mermaid source, installs actual Conductor gitlink, runs the harness with Chromium, validates Node and monorepo type/build checks, and never mislabels a provider-free run as diagram acceptance.",
-      "dependsOn": [
-        "T04-03"
-      ],
-      "reads": [
-        "conductor/tech-stack.md",
-        "scripts/bootstrap-conductor.sh"
-      ],
-      "writes": [
-        ".github/workflows/mermaid-conductor-acceptance.yml",
-        "tests/test_ci_workflow.py"
-      ],
-      "inputs": [
-        ".github/workflows/mermaid-conductor-acceptance.yml",
-        "tests/test_ci_workflow.py"
-      ],
+      "dependsOn": ["T04-03"],
+      "reads": ["conductor/tech-stack.md", "scripts/bootstrap-conductor.sh"],
+      "writes": [".github/workflows/mermaid-conductor-acceptance.yml", "tests/test_ci_workflow.py"],
+      "inputs": [".github/workflows/mermaid-conductor-acceptance.yml", "tests/test_ci_workflow.py"],
       "testFirst": [
         "python3",
         "-m",
@@ -1824,17 +1495,7 @@
         "-v"
       ],
       "verify": [
-        [
-          "python3",
-          "-m",
-          "unittest",
-          "discover",
-          "-s",
-          "tests",
-          "-p",
-          "test_ci_workflow.py",
-          "-v"
-        ]
+        ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_ci_workflow.py", "-v"]
       ],
       "success": "Pinned upstream revision and toolchain are declared; CI enforces no-skips Chromium, checkout installation, monorepo types, and release build. CI runtime success requires the hosted workflow to actually execute.",
       "blockedAction": "If upstream checkout, install, npm or live Chromium fail on CI, preserve failing logs and leave hosted production acceptance blocked.",
@@ -1845,9 +1506,7 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Install regression tests and isolate overlay-only tasks",
       "description": "Copy installed-task Python regression tests into an actual Mermaid checkout without touching unrelated upstream tests, while making the queue omit overlay-only CI and packaging work.",
-      "dependsOn": [
-        "T04-03"
-      ],
+      "dependsOn": ["T04-03"],
       "executionScope": "overlay",
       "reads": [
         "scripts/apply-overlay.py",
@@ -1923,14 +1582,8 @@
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Reconcile complete SHA-256 overlay source manifest",
       "description": "Recompute every tracked or nonignored source file hash, reject linked paths and stale digests, and make installation reproducible after each modification.",
-      "dependsOn": [
-        "T04-10",
-        "T04-11"
-      ],
-      "reads": [
-        "scripts/apply-overlay.py",
-        "scripts/manifest-overlay.py"
-      ],
+      "dependsOn": ["T04-10", "T04-11"],
+      "reads": ["scripts/apply-overlay.py", "scripts/manifest-overlay.py"],
       "writes": [
         "scripts/manifest-overlay.py",
         "tests/test_manifest_overlay.py",
@@ -1964,11 +1617,7 @@
           "test_manifest_overlay.py",
           "-v"
         ],
-        [
-          "python3",
-          "scripts/manifest-overlay.py",
-          "--check"
-        ]
+        ["python3", "scripts/manifest-overlay.py", "--check"]
       ],
       "success": "Both checks pass, the source list is complete, no symlinks are admitted and applying the overlay uses the exact verified bytes.",
       "blockedAction": "If any hash is stale, regenerate with python3 scripts/manifest-overlay.py --write and rerun checks. Do not bypass integrity verification.",

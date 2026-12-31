@@ -73,8 +73,9 @@ export async function launchSession(
   await server.listen();
   try {
     const address = server.httpServer?.address();
-    if (!address || typeof address === 'string')
+    if (!address || typeof address === 'string') {
       throw new Error('Could not obtain the fixture server address.');
+    }
     const browser = await chromium.launch({
       headless: true,
       executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
@@ -96,6 +97,27 @@ export async function launchSession(
   }
 }
 
+export async function loadBrowserRuntime(
+  page: Pick<Page, 'evaluate'>,
+  moduleUrl: string
+): Promise<void> {
+  // Keep the native import in browser-owned source. Bundlers can rewrite imports
+  // inside callbacks before Playwright serializes them into the browser realm.
+  await page.evaluate(`(async () => {
+    const imported = await import(${JSON.stringify(moduleUrl)});
+    if (
+      !imported.default ||
+      typeof imported.default.initialize !== 'function' ||
+      typeof imported.default.render !== 'function'
+    ) {
+      throw new Error(
+        'Browser module must default-export Mermaid-compatible initialize() and render().'
+      );
+    }
+    window.__conductorMermaid = imported.default;
+  })()`);
+}
+
 export async function newRenderPage(session: BrowserSession): Promise<RenderPage> {
   const context = await session.browser.newContext({
     viewport: { width: 1600, height: 1200 },
@@ -106,15 +128,15 @@ export async function newRenderPage(session: BrowserSession): Promise<RenderPage
   const dialogs: string[] = [];
   const errors: string[] = [];
   const blockedRequests: string[] = [];
-  await context.routeWebSocket('**/*', (socket) => {
+  await context.routeWebSocket('**/*', async (socket) => {
     blockedRequests.push(socket.url());
-    socket.close();
+    await socket.close();
   });
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
-    if (url.origin === session.origin || url.protocol === 'data:' || url.protocol === 'blob:')
+    if (url.origin === session.origin || url.protocol === 'data:' || url.protocol === 'blob:') {
       await route.continue();
-    else {
+    } else {
       blockedRequests.push(url.origin + url.pathname);
       await route.abort('blockedbyclient');
     }
@@ -127,20 +149,7 @@ export async function newRenderPage(session: BrowserSession): Promise<RenderPage
   });
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(`${session.origin}/__conductor__/index.html`);
-  await page.evaluate(async (url) => {
-    const imported = (await import(/* @vite-ignore */ url)) as {
-      default?: MermaidRuntime;
-    };
-    if (
-      !imported.default ||
-      typeof imported.default.initialize !== 'function' ||
-      typeof imported.default.render !== 'function'
-    )
-      throw new Error(
-        'Browser module must default-export Mermaid-compatible initialize() and render().'
-      );
-    window.__conductorMermaid = imported.default;
-  }, session.moduleUrl);
+  await loadBrowserRuntime(page, session.moduleUrl);
   return {
     context,
     page,
@@ -164,7 +173,9 @@ export async function renderFixture(
   await page.evaluate(
     async (input) => {
       const runtime = window.__conductorMermaid;
-      if (!runtime) throw new Error('Mermaid runtime has not been loaded.');
+      if (!runtime) {
+        throw new Error('Mermaid runtime has not been loaded.');
+      }
       runtime.initialize({
         startOnLoad: false,
         look: input.look,
@@ -175,7 +186,9 @@ export async function renderFixture(
       });
       const result = await runtime.render(`conductor_${input.id}`, input.source);
       const container = document.getElementById('fixture');
-      if (!container) throw new Error('Fixture container is missing.');
+      if (!container) {
+        throw new Error('Fixture container is missing.');
+      }
       container.innerHTML = result.svg;
       result.bindFunctions?.(container);
       await document.fonts.ready;
@@ -194,15 +207,18 @@ export async function sampleGeometry(
   return page.evaluate(
     (selectors) => {
       const svg = document.querySelector('#fixture > svg');
-      if (!(svg instanceof SVGSVGElement))
+      if (!(svg instanceof SVGSVGElement)) {
         throw new Error('Renderer did not produce one root SVG.');
-      if (document.querySelectorAll('#fixture > svg').length !== 1)
+      }
+      if (document.querySelectorAll('#fixture > svg').length !== 1) {
         throw new Error('Expected exactly one root SVG.');
+      }
       const unsupported: string[] = [];
-      if (svg.querySelector('foreignObject'))
+      if (svg.querySelector('foreignObject')) {
         unsupported.push(
           'SVG foreignObject content requires an HTML layout and contrast adapter; it is not covered by SVG text bounds.'
         );
+      }
       const polygonBounds = (points: { x: number; y: number }[]) => ({
         minX: Math.min(...points.map((p) => p.x)),
         minY: Math.min(...points.map((p) => p.y)),
@@ -229,8 +245,9 @@ export async function sampleGeometry(
             screen.e,
             screen.f,
           ].every(Number.isFinite)
-        )
+        ) {
           throw new Error('Missing or non-finite SVG transform.');
+        }
         return points.map((point) => ({
           x: screen.a * point.x + screen.c * point.y + screen.e,
           y: screen.b * point.x + screen.d * point.y + screen.f,
@@ -252,15 +269,17 @@ export async function sampleGeometry(
             style.display === 'none' ||
             style.visibility === 'hidden' ||
             Number(style.opacity) <= 0
-          )
+          ) {
             return false;
+          }
         }
         return true;
       };
       const opacity = (element: Element, property: 'fillOpacity') => {
         let value = Number(getComputedStyle(element)[property]);
-        for (let ancestor: Element | null = element; ancestor; ancestor = ancestor.parentElement)
+        for (let ancestor: Element | null = element; ancestor; ancestor = ancestor.parentElement) {
           value *= Number(getComputedStyle(ancestor).opacity);
+        }
         return value;
       };
       const checkEffects = (element: Element) => {
@@ -270,56 +289,65 @@ export async function sampleGeometry(
           ancestor = ancestor.parentElement
         ) {
           const style = getComputedStyle(ancestor);
-          if (ancestor !== element && Number(style.opacity) !== 1)
+          if (ancestor !== element && Number(style.opacity) !== 1) {
             unsupported.push(
               `Group opacity requires a compositing-aware fixture adapter: ${element.tagName}#${element.id}`
             );
-          if (style.clipPath !== 'none' || style.maskImage !== 'none' || style.filter !== 'none')
+          }
+          if (style.clipPath !== 'none' || style.maskImage !== 'none' || style.filter !== 'none') {
             unsupported.push(
               `Clipping, masks, or filters require an explicit fixture-specific audit: ${element.tagName}#${element.id}`
             );
+          }
         }
       };
-      const allNodes = Array.from(svg.querySelectorAll(selectors.nodeSelector)).filter(visible);
+      const allNodes = [...svg.querySelectorAll(selectors.nodeSelector)].filter(visible);
       for (const shape of svg.querySelectorAll('rect, circle, ellipse, polygon, path')) {
         if (
           shape.closest('defs, marker, clipPath, mask, pattern, symbol') ||
           shape.closest(selectors.nodeSelector) ||
           !visible(shape)
-        )
+        ) {
           continue;
+        }
         const style = getComputedStyle(shape);
-        if (style.fill !== 'none' && Number(style.fillOpacity) > 0)
+        if (style.fill !== 'none' && Number(style.fillOpacity) > 0) {
           unsupported.push(
             `Filled shape outside audited nodes can alter label backgrounds: ${shape.tagName}#${shape.id}`
           );
+        }
       }
       const nodeId = (element: Element) =>
         element.getAttribute(selectors.idAttribute) ?? element.id;
       const nodes = allNodes.map((node, index) => {
         const id = nodeId(node);
-        if (!id) throw new Error(`Node ${index} has no ${selectors.idAttribute} or id.`);
+        if (!id) {
+          throw new Error(`Node ${index} has no ${selectors.idAttribute} or id.`);
+        }
         const selected = node.matches(selectors.shapeSelector)
           ? node
           : node.querySelector(selectors.shapeSelector);
-        if (!(selected instanceof SVGGraphicsElement))
+        if (!(selected instanceof SVGGraphicsElement)) {
           throw new Error(`Node ${id} has no matching SVG shape.`);
+        }
         const shape = selected;
         const shapeStyle = getComputedStyle(shape);
-        if (shape.closest(selectors.nodeSelector) !== node)
+        if (shape.closest(selectors.nodeSelector) !== node) {
           throw new Error(
             `Node ${id} selected a descendant node's shape instead of its own container.`
           );
+        }
         if (
           !visible(shape) ||
           shapeStyle.fill === 'none' ||
           shapeStyle.fill === 'transparent' ||
           /[,/]\s*0(?:\.0*)?%?\s*\)$/.test(shapeStyle.fill) ||
           opacity(shape, 'fillOpacity') <= 0
-        )
+        ) {
           throw new Error(
             `Node ${id} selected an invisible or unfilled audit shape; select its actual visible filled container.`
           );
+        }
         checkEffects(shape);
         let polygon = boxPolygon(shape);
         let approximate = false;
@@ -344,10 +372,11 @@ export async function sampleGeometry(
           );
           const count = Math.min(4096, requestedCount);
           approximationErrorPx = radiusBound * (1 - Math.cos(Math.PI / count));
-          if (requestedCount > count)
+          if (requestedCount > count) {
             unsupported.push(
               `Node ${id} exceeds the curve sampling capacity for a 0.1 pixel envelope.`
             );
+          }
           polygon = transform(
             shape,
             Array.from({ length: count }, (_unused, n) => ({
@@ -366,10 +395,11 @@ export async function sampleGeometry(
           );
         } else if (shape instanceof SVGPathElement) {
           const description = shape.getAttribute('d') ?? '';
-          if (!/[zZ]\s*$/.test(description) || (description.match(/[mM]/g) ?? []).length !== 1)
+          if (!/[Zz]\s*$/.test(description) || (description.match(/[Mm]/g) ?? []).length !== 1) {
             unsupported.push(
               `Node ${id} has an open or compound outline; annotate a single closed audit outline.`
             );
+          }
           const length = shape.getTotalLength();
           const scaleBound = Math.hypot(
             screenMatrix.a,
@@ -380,10 +410,11 @@ export async function sampleGeometry(
           const requestedCount = Math.max(32, Math.ceil((scaleBound * length) / 0.2));
           const count = Math.min(4096, requestedCount);
           approximationErrorPx = (scaleBound * length) / (2 * count);
-          if (requestedCount > count)
+          if (requestedCount > count) {
             unsupported.push(
               `Node ${id} exceeds the path sampling capacity for a 0.1 pixel arc-length envelope.`
             );
+          }
           polygon = transform(
             shape,
             Array.from({ length: count }, (_unused, n) => {
@@ -393,23 +424,28 @@ export async function sampleGeometry(
           );
           approximate = true;
         } else if (shape instanceof SVGRectElement) {
-          if (shape.rx.baseVal.value > 0 || shape.ry.baseVal.value > 0)
+          if (shape.rx.baseVal.value > 0 || shape.ry.baseVal.value > 0) {
             unsupported.push(
               `Node ${id} has rounded corners; supply a closed path outline to audit corner clipping.`
             );
-        } else unsupported.push(`Node ${id} uses unsupported ${shape.tagName} geometry.`);
+          }
+        } else {
+          unsupported.push(`Node ${id} uses unsupported ${shape.tagName} geometry.`);
+        }
         if (
           polygon.length < 3 ||
           polygon.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y))
-        )
+        ) {
           throw new Error(`Node ${id} has invalid outline coordinates.`);
+        }
         const ancestors: string[] = [];
         for (
           let parent = node.parentElement?.closest(selectors.nodeSelector);
           parent;
           parent = parent.parentElement?.closest(selectors.nodeSelector)
-        )
+        ) {
           ancestors.push(nodeId(parent));
+        }
         const style = getComputedStyle(shape);
         return {
           id: `node-${index}`,
@@ -423,13 +459,14 @@ export async function sampleGeometry(
           approximationErrorPx,
         };
       });
-      const labels = Array.from(svg.querySelectorAll(selectors.labelSelector))
+      const labels = [...svg.querySelectorAll(selectors.labelSelector)]
         .filter(visible)
         .map((element, index) => {
-          if (!(element instanceof SVGGraphicsElement))
+          if (!(element instanceof SVGGraphicsElement)) {
             throw new Error(
               'Label selector must match SVG graphics elements; HTML foreignObject requires a separate audit.'
             );
+          }
           checkEffects(element);
           const polygon = boxPolygon(element);
           const style = getComputedStyle(element);
@@ -447,15 +484,17 @@ export async function sampleGeometry(
               Number.parseFloat(style.fontWeight) || (style.fontWeight === 'bold' ? 700 : 400),
           };
         });
-      const edges = Array.from(svg.querySelectorAll(selectors.edgeSelector))
+      const edges = [...svg.querySelectorAll(selectors.edgeSelector)]
         .filter(visible)
         .map((element, index) => {
-          if (!(element instanceof SVGPathElement))
+          if (!(element instanceof SVGPathElement)) {
             throw new Error('Edge selector must match SVG paths.');
+          }
           const source = element.getAttribute(selectors.sourceAttribute);
           const target = element.getAttribute(selectors.targetAttribute);
-          if (!source || !target)
+          if (!source || !target) {
             throw new Error(`Edge ${index} is missing source/target metadata.`);
+          }
           const length = element.getTotalLength();
           const start = element.getPointAtLength(0);
           const end = element.getPointAtLength(length);
@@ -464,8 +503,8 @@ export async function sampleGeometry(
             id: element.id || `edge-${index}`,
             source,
             target,
-            start: points[0]!,
-            end: points[1]!,
+            start: points[0],
+            end: points[1],
           };
         });
       const viewBox = svg.viewBox.baseVal;
@@ -481,7 +520,7 @@ export async function sampleGeometry(
         edges,
         pageBackground: getComputedStyle(document.body).backgroundColor,
         svgBackground: getComputedStyle(svg).backgroundColor,
-        unsupported: Array.from(new Set(unsupported)),
+        unsupported: [...new Set(unsupported)],
       };
     },
     { ...defaultSelectors, ...overrides }

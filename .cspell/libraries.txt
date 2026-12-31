@@ -89,3 +89,5 @@ vite
 vitest
 webtoolz
 Zune
+oxlint
+rbush

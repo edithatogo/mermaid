@@ -8,14 +8,16 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 
 export async function loadGrammarManifest(options: GateOptions): Promise<GrammarManifest> {
-  if (!options.manifest) throw new Error('A --manifest root-relative JSON file is required.');
+  if (!options.manifest) {
+    throw new Error('A --manifest root-relative JSON file is required.');
+  }
   const filename = await existingWithinRoot(options.root, options.manifest);
   const value = await jsonFile<unknown>(filename);
   if (
     !record(value) ||
     value.schemaVersion !== 1 ||
     typeof value.diagramId !== 'string' ||
-    !/^[a-z][a-z0-9_-]*$/.test(value.diagramId) ||
+    !/^[a-z][\d_a-z-]*$/.test(value.diagramId) ||
     !record(value.grammar) ||
     typeof value.grammar.adapter !== 'string'
   ) {
@@ -60,21 +62,28 @@ export async function loadGrammarAdapter(
   const filename = await existingWithinRoot(root, manifest.grammar.adapter);
   const module: unknown = await import(pathToFileURL(filename).href);
   const adapter = record(module) ? module.default : undefined;
-  if (!record(adapter)) throw new Error('Grammar adapter must have a default object export.');
-  for (const name of ['createLexer', 'createParser', 'createDb', 'parse', 'serialize']) {
-    if (typeof adapter[name] !== 'function') throw new Error(`Grammar adapter lacks ${name}().`);
+  if (!record(adapter)) {
+    throw new Error('Grammar adapter must have a default object export.');
   }
-  if (!Array.isArray(adapter.tokens) || adapter.tokens.length === 0)
+  for (const name of ['createLexer', 'createParser', 'createDb', 'parse', 'serialize']) {
+    if (typeof adapter[name] !== 'function') {
+      throw new Error(`Grammar adapter lacks ${name}().`);
+    }
+  }
+  if (!Array.isArray(adapter.tokens) || adapter.tokens.length === 0) {
     throw new Error('Adapter tokens must be a nonempty array.');
+  }
   if (!record(adapter.validCases) || typeof adapter.validCases.generate !== 'function') {
     throw new Error('Adapter validCases must be a fast-check arbitrary.');
   }
   for (const name of ['invalidInputs', 'isolationCases', 'coverageCases']) {
-    if (!Array.isArray(adapter[name]) || adapter[name].length === 0)
+    if (!Array.isArray(adapter[name]) || adapter[name].length === 0) {
       throw new Error(`Adapter ${name} must be a nonempty array.`);
+    }
   }
-  if ((adapter.isolationCases as unknown[]).length < 2)
+  if ((adapter.isolationCases as unknown[]).length < 2) {
     throw new Error('At least two distinct isolation cases are required.');
+  }
   return adapter as unknown as GrammarAdapter;
 }
 
@@ -82,28 +91,36 @@ export async function loadGrammarAdapter(
 export function canonical(value: JsonValue): string {
   const ancestors = new Set<object>();
   function normalize(item: JsonValue): JsonValue {
-    if (item === null || typeof item === 'string' || typeof item === 'boolean') return item;
-    if (typeof item === 'number') {
-      if (!Number.isFinite(item)) throw new Error('Snapshots cannot contain non-finite numbers.');
+    if (item === null || typeof item === 'string' || typeof item === 'boolean') {
       return item;
     }
-    if (typeof item !== 'object' || item === undefined)
+    if (typeof item === 'number') {
+      if (!Number.isFinite(item)) {
+        throw new Error('Snapshots cannot contain non-finite numbers.');
+      }
+      return item;
+    }
+    if (typeof item !== 'object' || item === undefined) {
       throw new Error('Snapshots must be explicit JSON values.');
-    if (ancestors.has(item)) throw new Error('Snapshots cannot contain cycles.');
+    }
+    if (ancestors.has(item)) {
+      throw new Error('Snapshots cannot contain cycles.');
+    }
     ancestors.add(item);
     let normalized: JsonValue;
     if (Array.isArray(item)) {
       normalized = item.map(normalize);
     } else {
       const prototype = Object.getPrototypeOf(item) as unknown;
-      if (prototype !== Object.prototype && prototype !== null)
+      if (prototype !== Object.prototype && prototype !== null) {
         throw new Error(
           'Snapshot objects must be plain records; normalize Maps and Sets explicitly.'
         );
-      const result: { [key: string]: JsonValue } = Object.create(null) as {
-        [key: string]: JsonValue;
-      };
-      for (const key of Object.keys(item).sort()) result[key] = normalize(item[key] as JsonValue);
+      }
+      const result: Record<string, JsonValue> = Object.create(null) as Record<string, JsonValue>;
+      for (const key of Object.keys(item).sort()) {
+        result[key] = normalize(item[key]);
+      }
       normalized = result;
     }
     ancestors.delete(item);
@@ -138,9 +155,13 @@ export function errorLocation(
 
 export function locatedError(error: unknown, source: string): ReturnType<typeof errorLocation> {
   const location = errorLocation(error);
-  if (!location) return undefined;
+  if (!location) {
+    return undefined;
+  }
   const lines = source.split(/\r\n|\r|\n/);
   const line = lines[location.line - 1];
-  if (line === undefined || location.column > line.length + 1) return undefined;
+  if (line === undefined || location.column > line.length + 1) {
+    return undefined;
+  }
   return location;
 }

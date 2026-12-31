@@ -17,6 +17,7 @@ import type { WorkerRequest } from '../scripts/lib/worker.js';
 import { command, mustRun } from '../scripts/lib/process.js';
 import { completeGateSequence, runGateCommand } from '../scripts/lib/run-gates.js';
 import type { GateCommand } from '../scripts/lib/run-gates.js';
+import type * as RunGates from '../scripts/lib/run-gates.js';
 import type { GateOptions, GateReport } from '../scripts/lib/gate.js';
 import { orchestrate, trackId, validateResumeChanges } from '../scripts/orchestrate-diagram.js';
 import { captureSourceInputs } from '../scripts/capture-mermaid-bundle.js';
@@ -26,14 +27,16 @@ const state = vi.hoisted(() => ({
   truncateQuality: false,
 }));
 vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
-  const original = await importOriginal<typeof import('../scripts/lib/run-gates.js')>();
+  const original = await importOriginal<typeof RunGates>();
   return {
     ...original,
     runGateSequence: async (options: GateOptions, gates: GateCommand[], destination: string) => {
-      if (!state.mockContext) return original.runGateSequence(options, gates, destination);
+      if (!state.mockContext) {
+        return original.runGateSequence(options, gates, destination);
+      }
       const reports: GateReport[] = [];
       for (const gate of gates) {
-        if (gate.script === 'extract-ast-contracts.ts')
+        if (gate.script === 'extract-ast-contracts.ts') {
           await writeFile(
             path.join(options.root, 'conductor/ast-contracts.json'),
             JSON.stringify({
@@ -46,8 +49,9 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
               ],
             })
           );
+        }
         if (gate.script === 'route-exemplar.ts') {
-          const track = gate.args[gate.args.indexOf('--track') + 1] as string;
+          const track = gate.args[gate.args.indexOf('--track') + 1];
           await writeFile(
             path.join(options.root, track, 'context-slice.json'),
             JSON.stringify({
@@ -63,7 +67,7 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
           );
         }
         if (gate.script === 'capture-mermaid-bundle.ts') {
-          const output = gate.args[gate.args.indexOf('--out') + 1] as string;
+          const output = gate.args[gate.args.indexOf('--out') + 1];
           await mkdir(path.join(options.root, output), { recursive: true });
           const content = 'export const fixture = true;\n';
           await writeFile(path.join(options.root, output, 'entry.mjs'), content);
@@ -82,7 +86,9 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
         }
         reports.push(pass(gate.gate));
       }
-      if (state.truncateQuality && gates.some((gate) => gate.gate === 'quality')) reports.pop();
+      if (state.truncateQuality && gates.some((gate) => gate.gate === 'quality')) {
+        reports.pop();
+      }
       await writeFile(
         path.join(options.root, destination),
         JSON.stringify({ schemaVersion: 1, reports })
@@ -133,8 +139,9 @@ async function orchestrationRepository(): Promise<string> {
   await put(root, '.gitignore', '.conductor-lock/\nconductor/.runtime/\n');
   await put(root, 'packages/mermaid/package.json', '{"name":"mermaid"}\n');
   await put(root, 'packages/mermaid/src/config.type.ts', 'export interface MermaidConfig {}\n');
-  for (const name of ['index', 'tech-stack', 'workflow', 'tracks'])
+  for (const name of ['index', 'tech-stack', 'workflow', 'tracks']) {
     await put(root, `conductor/${name}.md`, `# ${name}\n`);
+  }
   await mustRun('git', ['add', '.'], root);
   await mustRun(
     'git',
@@ -169,8 +176,9 @@ afterEach(async () => {
   state.mockContext = false;
   state.truncateQuality = false;
   vi.unstubAllEnvs();
-  for (const directory of temporaryDirectories.splice(0))
+  for (const directory of temporaryDirectories.splice(0)) {
     await rm(directory, { recursive: true, force: true });
+  }
 });
 
 describe('Worker protocol and mutation boundaries', () => {
@@ -306,10 +314,11 @@ describe('Preservation of shared Mermaid wiring', () => {
       defaultsAfter.replace("'sample']", "'sample', 'sample']"),
       defaultsAfter.replace('({ key })', '({ key, changed: true })'),
       defaultsAfter.replace('as const', 'as string[]'),
-    ])
+    ]) {
       expect(() =>
         preserveExistingWiring('sample', defaultsPath, defaultsBefore, invalid)
       ).toThrow();
+    }
   });
   it('provides defaults source to layout workers and applies its protected update', async () => {
     const root = await temporary();
@@ -491,7 +500,7 @@ describe('State records, resume integrity and source evidence', () => {
     };
     expect(capabilities.diagrams.sample.track).toBe(outcome.track);
     expect(capabilities.diagrams.sample.commits).toHaveLength(5);
-    expect(capabilities.diagrams.sample.contractArtifact.sha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(capabilities.diagrams.sample.contractArtifact.sha256).toMatch(/^[\da-f]{64}$/);
     expect(capabilities.diagrams.sample.contractSignatures).toHaveLength(1);
     expect(await mustRun('git', ['status', '--porcelain=v1'], root)).toBe('');
   });
@@ -518,7 +527,7 @@ describe('State records, resume integrity and source evidence', () => {
   });
   it('uses Brisbane dates and specification-derived stable track ids', () => {
     expect(trackId('sample', 'A graph.', new Date('2026-11-18T16:00:00Z'))).toMatch(
-      /^diagram_sample_20261119_[a-f0-9]{8}$/
+      /^diagram_sample_20261119_[\da-f]{8}$/
     );
     expect(() => trackId('../sample', 'A graph.', new Date())).toThrow();
   });
@@ -552,8 +561,9 @@ describe('State records, resume integrity and source evidence', () => {
     await mustRun('git', ['init', '-q'], root);
     await put(root, '.gitignore', '.conductor-lock/\nconductor/.runtime/\n');
     await put(root, 'packages/mermaid/package.json', '{"name":"mermaid"}\n');
-    for (const name of ['index', 'tech-stack', 'workflow', 'tracks'])
+    for (const name of ['index', 'tech-stack', 'workflow', 'tracks']) {
       await put(root, `conductor/${name}.md`, `# ${name}\n`);
+    }
     await mustRun('git', ['add', '.'], root);
     await mustRun(
       'git',
@@ -592,7 +602,7 @@ describe('State records, resume integrity and source evidence', () => {
     expect(metadata.phases.grammar).toBe('blocked');
     expect(metadata.attempts.grammar).toBe(0);
     expect(metadata.commits[0]?.phase).toBe('context');
-    expect(metadata.commits[0]?.commit).toMatch(/^[a-f0-9]{40}$/);
+    expect(metadata.commits[0]?.commit).toMatch(/^[\da-f]{40}$/);
     await expect(readFile(path.join(root, '.conductor-lock/owner.json'), 'utf8')).rejects.toThrow();
   });
 });

@@ -1,10 +1,10 @@
 # Installed workspace acceptance — 31 December 2026
 
-## Local execution checkpoint
+## Initial local execution checkpoint
 
 **T01-04 is complete in an authentic Mermaid checkout. All eight Track 01
 contracts pass. Twenty-five of the 42 original atomic tasks have current passing
-receipts at this prepublication checkpoint.** The source base is Mermaid
+receipts at the original prepublication checkpoint.** The source base is Mermaid
 `7a027f757cbecf87d93cb7da591506b66f6f134d`; the real nested Conductor submodule
 is `6e8f9a860bcdd6a2c423473c12e745200688c633` from its official upstream.
 
@@ -15,12 +15,43 @@ Process logs are stored as JSON envelopes with their exact original text and SHA
 including original whitespace. These are execution evidence from this checkout. They are not portable runtime
 receipts for a different clone; receiving checkouts must reverify their own inputs.
 
-| Track | Current passing tasks | Remaining boundary |
-| --- | --- | --- |
-| Context engine and installation | T01-01–08: 8 | Track 01 infrastructure accepted |
-| Grammar harness | T02-01–04, T02-07–08: 6 | T02-05 failed its latency limit; T02-06 is dependent; real diagram implementation and qualification remain open |
-| Geometry and visual quality | T03-01–05: 5 | Three actual browser tasks and two production-diagram tasks remain open |
-| Task and skill orchestration | T04-01–06: 6 | Provider preflight, synthesis and final production archive remain open; T04-10–12 belong to the portable overlay profile |
+| Track                           | Current passing tasks   | Remaining boundary                                                                                                       |
+| ------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Context engine and installation | T01-01–08: 8            | Track 01 infrastructure accepted                                                                                         |
+| Grammar harness                 | T02-01–04, T02-07–08: 6 | T02-05 failed its latency limit; T02-06 is dependent; real diagram implementation and qualification remain open          |
+| Geometry and visual quality     | T03-01–05: 5            | Three actual browser tasks and two production-diagram tasks remain open                                                  |
+| Task and skill orchestration    | T04-01–06: 6            | Provider preflight, synthesis and final production archive remain open; T04-10–12 belong to the portable overlay profile |
+
+## Repair and requalification checkpoint
+
+The [repair qualification](requalification/README.md) retains a fresh execution
+after the first hosted run exposed a browser-loader defect and repository lint
+identified missing harness project coverage. Twenty-five atomic tasks again
+passed with current source hashes. T02-05 failed at 18.734 ms against the unchanged
+exclusive 15 ms parse limit; T02-06 remains blocked by that prerequisite. The
+original timing failure below remains part of the record.
+
+The loader now sends a native import expression to the browser. Five real-module
+VM regression cases failed before the repair and passed afterward; these are
+distinct from the still-required live Chromium cases. Harness lint now uses its
+actual TypeScript projects and retains the existing rules. The hosted lint job
+installs the harness's separate locked dependencies before checking its imports.
+The [behavior review](lint-behavior-review.md) and
+[source-integrity review](repair-review.md) record the inspected boundaries.
+
+Fresh Python regressions passed all 56 tests, and repository-wide Prettier passed.
+The actual Mermaid release build passed via `node --import tsx .esbuild/build.ts`.
+Config generation, direct declaration compilation of all seven packages, and
+the out-of-tree built-tarball TypeScript check also passed. Exact process logs
+are retained under `logs/`; these standard-loader executions are not relabelled
+as successful local invocations of the socket-restricted `tsx` CLI.
+
+Hosted attempt `52968156448` installed and executed actual Chromium, then failed
+three browser tests with the host-bundler import helper error. Its original
+artifacts remain under [hosted/52968156448](hosted/52968156448/). The repair still
+requires its own hosted full lint, browser, build and task results. The workflow
+retains all 30 task outcomes, including dependent blocks, and accepts only 30
+fresh passing receipts.
 
 ## What changed
 
@@ -43,7 +74,7 @@ owned gate scripts. This supports the current executor without removing any gate
 Installer/bootstrap test fixtures use real temporary Git histories and isolated
 fixture pins; production source pins remain unchanged.
 
-## Verification and retained limits
+## Initial verification and retained limits
 
 - Python regressions: **56 passed**, including completed-track and task-contract
   state checks. See [the final log](logs/python-regressions-final.log.json).

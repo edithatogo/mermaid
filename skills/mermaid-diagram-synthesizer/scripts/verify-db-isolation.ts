@@ -7,4 +7,6 @@ export function verifyDbIsolation(options: GateOptions) {
   return superviseGrammar('isolation', options);
 }
 
-if (isMain(import.meta.url)) printReport(await verifyDbIsolation(optionsFrom(argumentsFor())));
+if (isMain(import.meta.url)) {
+  printReport(await verifyDbIsolation(optionsFrom(argumentsFor())));
+}

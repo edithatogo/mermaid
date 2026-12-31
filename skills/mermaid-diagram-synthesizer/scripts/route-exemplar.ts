@@ -69,17 +69,18 @@ export function classifyTopology(
   explicit?: string
 ): { topology: Topology; rule?: string } {
   if (explicit) {
-    if (!(explicit in topologyExemplars))
+    if (!(explicit in topologyExemplars)) {
       throw new Error(
         `Unknown topology ${explicit}. Use ${Object.keys(topologyExemplars).join(', ')}.`
       );
+    }
     return { topology: explicit as Topology };
   }
   const rules: [Topology, RegExp][] = [
     ['NestedHierarchy', /\b(tree|treemap|nested|hierarchy|hierarchical|parent[ -]child)\b/i],
     [
       'ProportionalChart',
-      /\b(pie|donut|doughnut|proportion|proportional|percentage|share[sd]?)\b/i,
+      /\b(pie|donut|doughnut|proportion|proportional|percentage|share[ds]?)\b/i,
     ],
     [
       'SequentialGrid',
@@ -99,7 +100,9 @@ export function classifyTopology(
     );
   }
   const match = matches[0];
-  if (!match) throw new Error('Topology classification did not produce a match.');
+  if (!match) {
+    throw new Error('Topology classification did not produce a match.');
+  }
   return { topology: match[0], rule: match[1].source };
 }
 
@@ -107,10 +110,12 @@ function compactStatement(statement: Statement): {
   text: string;
   omittedBodies: string[];
 } {
-  if (statement.getText().length <= 9000) return { text: statement.getText(), omittedBodies: [] };
+  if (statement.getText().length <= 9000) {
+    return { text: statement.getText(), omittedBodies: [] };
+  }
   if (Node.isFunctionDeclaration(statement)) {
     const body = statement.getBody();
-    if (body)
+    if (body) {
       return {
         text:
           statement
@@ -119,6 +124,7 @@ function compactStatement(statement: Statement): {
             .trimEnd() + ';',
         omittedBodies: [statement.getName() ?? 'anonymous'],
       };
+    }
   }
   if (Node.isVariableStatement(statement)) {
     const declarations = statement.getDeclarations();
@@ -145,7 +151,9 @@ function compactStatement(statement: Statement): {
 
 async function exemplarSlice(root: string, relative: string): Promise<ExemplarFile> {
   const source = await readSource(root, relative);
-  if (source.text.length <= 22000) return { ...source, selection: 'complete', omittedBodies: [] };
+  if (source.text.length <= 22000) {
+    return { ...source, selection: 'complete', omittedBodies: [] };
+  }
   const project = createProject();
   const parsed = project.createSourceFile(`exemplar${path.extname(relative)}`, source.text);
   const pieces = parsed.getStatements().map(compactStatement);
@@ -166,9 +174,12 @@ export async function createContextSlice(
   spec: string,
   explicit?: string
 ): Promise<ContextSlice> {
-  if (!/^[a-z][a-z0-9_-]{0,47}$/.test(name))
+  if (!/^[a-z][\d_a-z-]{0,47}$/.test(name)) {
     throw new Error('Diagram name must match ^[a-z][a-z0-9_-]{0,47}$.');
-  if (!spec.trim()) throw new Error('The diagram specification is empty.');
+  }
+  if (!spec.trim()) {
+    throw new Error('The diagram specification is empty.');
+  }
   const classified = classifyTopology(spec, explicit);
   const contractsPath = 'conductor/ast-contracts.json';
   const contractText = await readFile(await existingWithinRoot(root, contractsPath), 'utf8');
@@ -184,10 +195,11 @@ export async function createContextSlice(
       ) &&
       !filename.includes('/parser/')
   );
-  if (selected.length < 3)
+  if (selected.length < 3) {
     throw new Error(
       `Exemplar ${exemplar} does not expose the required renderer, detector and diagram slices.`
     );
+  }
   const exemplarFiles = await Promise.all(
     selected.slice(0, 7).map((filename) => exemplarSlice(root, filename))
   );
@@ -294,13 +306,16 @@ export async function routeExemplar(
       if (
         !(error instanceof SyntaxError) &&
         !(error instanceof Error && 'code' in error && error.code === 'ENOENT')
-      )
+      ) {
         throw error;
+      }
     }
     // Build and validate the entire slice before comparing it. Only the creation
     // time may differ; changed source, contracts, guides or requests must rewrite it.
     await safeOutputWithinRoot(options.root, output);
-    if (!unchanged) await writeJson(output, slice);
+    if (!unchanged) {
+      await writeJson(output, slice);
+    }
     report.measurements = {
       artifact: path.relative(options.root, output),
       topology: slice.topology,

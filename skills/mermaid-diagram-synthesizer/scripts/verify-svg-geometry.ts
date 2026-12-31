@@ -14,7 +14,9 @@ import { auditGeometry } from './lib/geometry-core.js';
 
 export async function verifySvgGeometry(options: GateOptions) {
   return executeGate('svg-geometry', options, async (report) => {
-    if (!options.manifest) throw new Error('--manifest is required.');
+    if (!options.manifest) {
+      throw new Error('--manifest is required.');
+    }
     const manifest = validateBrowserManifest(
       await jsonFile(await existingWithinRoot(options.root, options.manifest))
     );
@@ -34,12 +36,13 @@ export async function verifySvgGeometry(options: GateOptions) {
             edges: sample.edges.length,
             approximatedOutlines: sample.nodes.filter((node) => node.approximate).length,
           });
-          if (rendered.errors.length > 0)
+          if (rendered.errors.length > 0) {
             report.diagnostics.push({
               code: 'BROWSER_ERROR',
               message: 'Page emitted JavaScript errors.',
               details: { fixture: fixture.id, errors: rendered.errors },
             });
+          }
         } finally {
           await rendered.close();
         }
@@ -54,4 +57,6 @@ export async function verifySvgGeometry(options: GateOptions) {
       'Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.';
   });
 }
-if (isMain(import.meta.url)) printReport(await verifySvgGeometry(optionsFrom(argumentsFor())));
+if (isMain(import.meta.url)) {
+  printReport(await verifySvgGeometry(optionsFrom(argumentsFor())));
+}

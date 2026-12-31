@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "task-presentation-green.log",
+  "sha256": "93096a7aac2fe9b8b4efb78f7da83e4ef3892a081f41c499c935f0e20a29bbbe",
+  "encoding": "utf-8",
+  "text": "test_preserves_progress_only_while_contracts_are_unchanged (test_task_pages.TaskPagesTests.test_preserves_progress_only_while_contracts_are_unchanged) ... ok\ntest_writes_idempotent_docs_and_detects_stale_pages (test_task_pages.TaskPagesTests.test_writes_idempotent_docs_and_detects_stale_pages) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.083s\n\nOK\n"
+}

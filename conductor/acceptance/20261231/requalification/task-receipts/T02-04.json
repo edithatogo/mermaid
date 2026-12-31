@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-04",
+  "taskDigest": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+  "at": "2026-12-31T13:17:59.625274+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts": "bea70d99eb6f5d4eaa19704fc23583120ed7bf2eef84c81e793376fb2e4ef526"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts": "bea70d99eb6f5d4eaa19704fc23583120ed7bf2eef84c81e793376fb2e4ef526",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/message-only-adapter.ts": "b6e0cc71c22c019a0c0101788b61fc51ca346ce0204b74a8468529d40695a105"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/grammar.test.ts",
+      "-t",
+      "message-only locations"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t message-only locations\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 12 skipped (13)\n   Start at  00:18:00\n   Duration  1.31s (transform 210ms, setup 0ms, import 255ms, tests 725ms, environment 0ms)\n\n",
+    "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "message-only locations"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t message-only locations\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 12 skipped (13)\n   Start at  00:18:02\n   Duration  1.30s (transform 198ms, setup 0ms, import 238ms, tests 755ms, environment 0ms)\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    }
+  ],
+  "diagnostics": []
+}

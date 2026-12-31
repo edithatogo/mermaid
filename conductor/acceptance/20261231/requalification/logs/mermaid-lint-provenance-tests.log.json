@@ -1,0 +1,7 @@
+{
+  "format": "exact-process-log-v1",
+  "originalFileName": "mermaid-lint-provenance-tests.log",
+  "sha256": "549052a1009e20baa45f26130cd13b451cd7dae0cb499b2860ba52d6c44d03dd",
+  "encoding": "utf-8",
+  "text": "✔ valid complete artifact passes in a non-Git fixture (72.26248ms)\n✔ rejects missing, duplicate, or malformed contract records (32.259343ms)\n✔ rejects altered source content and missing files (17.563984ms)\n✔ rejects changed root and Mermaid package manifests (40.044862ms)\n✔ rejects changed or missing lockfile provenance (29.923639ms)\n✔ rejects unrecorded pnpm lockfile even when package manager metadata is unset (17.872927ms)\n✔ rejects missing manifest hashes and unsafe path traversal (11.950699ms)\n✔ rejects source symlinks that escape the repository (14.827732ms)\n✔ requires an existing Git ancestor when the artifact records a revision (188.369332ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 870.061626\n"
+}

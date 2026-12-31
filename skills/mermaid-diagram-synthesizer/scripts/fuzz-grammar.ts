@@ -7,4 +7,6 @@ export function fuzzGrammar(options: GateOptions) {
   return superviseGrammar('fuzz', options);
 }
 
-if (isMain(import.meta.url)) printReport(await fuzzGrammar(optionsFrom(argumentsFor())));
+if (isMain(import.meta.url)) {
+  printReport(await fuzzGrammar(optionsFrom(argumentsFor())));
+}

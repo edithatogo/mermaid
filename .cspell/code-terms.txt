@@ -185,3 +185,14 @@ yaxis
 yfunc
 yytext
 zenuml
+blockedbyclient
+currentcolor
+GAST
+gitlink
+Noncanonical
+nonfinite
+pathlib
+pycache
+rglob
+styleguides
+tomllib

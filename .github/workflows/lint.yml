@@ -41,6 +41,9 @@ jobs:
       - name: Install Packages
         run: pnpm install --frozen-lockfile
 
+      - name: Install isolated Conductor harness dependencies
+        run: npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+
       - name: Run Linting
         shell: bash
         run: |

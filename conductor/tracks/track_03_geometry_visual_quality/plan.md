@@ -46,6 +46,7 @@ pnpm exec tsx skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.t
 ```
 
 <!-- conductor:atomic-tasks:start -->
+
 ## Atomic task contracts (independent checkout receipts)
 
 These tasks are a finer-grained acceptance layer over the historical implementation plan.

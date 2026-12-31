@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "environment.log",
+  "sha256": "add273d6519aebcede591cab6a67fd8514e1cea99ad0afbcd397d2a16871b41f",
+  "encoding": "utf-8",
+  "text": "356c24b51a60ecf613c4005831618efa8d7b3bda\n 6e8f9a860bcdd6a2c423473c12e745200688c633 .agents/plugins/conductor (conductor-v0.4.1-18-g6e8f9a8)\nv24.24.0\n11.21.3\n10.30.3\nPython 3.14.4\n"
+}

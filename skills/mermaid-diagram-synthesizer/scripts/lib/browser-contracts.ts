@@ -93,7 +93,9 @@ export const defaultSelectors: GeometrySelectors = {
 };
 
 export function validateBrowserManifest(input: unknown): BrowserManifest {
-  if (!input || typeof input !== 'object') throw new Error('Manifest must be an object.');
+  if (!input || typeof input !== 'object') {
+    throw new Error('Manifest must be an object.');
+  }
   const value = input as Partial<BrowserManifest>;
   if (value.schemaVersion !== 1 || typeof value.diagramId !== 'string' || !value.diagramId) {
     throw new Error('Manifest requires schemaVersion 1 and a nonempty diagramId.');
@@ -113,7 +115,7 @@ export function validateBrowserManifest(input: unknown): BrowserManifest {
     if (
       !fixture ||
       typeof fixture.id !== 'string' ||
-      !/^[a-zA-Z0-9_-]+$/.test(fixture.id) ||
+      !/^[\w-]+$/.test(fixture.id) ||
       ids.has(fixture.id) ||
       typeof fixture.source !== 'string' ||
       !fixture.source.trim()
@@ -123,8 +125,9 @@ export function validateBrowserManifest(input: unknown): BrowserManifest {
     ids.add(fixture.id);
     for (const key of ['minNodes', 'minLabels', 'minEdges'] as const) {
       const count = fixture[key];
-      if (count !== undefined && (!Number.isSafeInteger(count) || count < 0))
+      if (count !== undefined && (!Number.isSafeInteger(count) || count < 0)) {
         throw new Error(`${key} must be a nonnegative integer.`);
+      }
     }
   }
   if (
@@ -143,8 +146,9 @@ export function validateBrowserManifest(input: unknown): BrowserManifest {
     throw new Error('securityInputs must be source strings.');
   }
   for (const [key, selector] of Object.entries(browser.geometry ?? {})) {
-    if (!(key in defaultSelectors) || typeof selector !== 'string' || !selector.trim())
+    if (!(key in defaultSelectors) || typeof selector !== 'string' || !selector.trim()) {
       throw new Error(`Invalid geometry selector ${key}.`);
+    }
   }
   return value as BrowserManifest;
 }

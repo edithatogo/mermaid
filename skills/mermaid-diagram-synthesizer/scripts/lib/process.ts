@@ -29,10 +29,15 @@ export async function command(
     const limit = 8 * 1024 * 1024;
     const terminate = () => {
       try {
-        if (process.platform !== 'win32' && child.pid) process.kill(-child.pid, 'SIGKILL');
-        else child.kill('SIGKILL');
+        if (process.platform !== 'win32' && child.pid) {
+          process.kill(-child.pid, 'SIGKILL');
+        } else {
+          child.kill('SIGKILL');
+        }
       } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'ESRCH') child.kill('SIGKILL');
+        if ((error as NodeJS.ErrnoException).code !== 'ESRCH') {
+          child.kill('SIGKILL');
+        }
       }
     };
     const timer = setTimeout(() => {
@@ -61,7 +66,9 @@ export async function command(
     });
     child.on('close', (code) => {
       clearTimeout(timer);
-      if (exceeded) stderr = `${stderr.slice(-limit)}\nCommand output exceeded the 8 MiB limit.`;
+      if (exceeded) {
+        stderr = `${stderr.slice(-limit)}\nCommand output exceeded the 8 MiB limit.`;
+      }
       resolve({
         exitCode: exceeded ? 1 : (code ?? 1),
         stdout,

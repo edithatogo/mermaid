@@ -8,8 +8,9 @@ import { afterEach, expect, it } from 'vitest';
 
 const temporary: string[] = [];
 afterEach(async () => {
-  for (const directory of temporary.splice(0))
+  for (const directory of temporary.splice(0)) {
     await rm(directory, { recursive: true, force: true });
+  }
 });
 
 async function fixture() {
@@ -60,7 +61,7 @@ async function fixture() {
     fileURLToPath(new URL('../../../scripts/mermaid_source.py', import.meta.url)),
     'utf8'
   );
-  const productionRevision = /MERMAID_REVISION = '([a-f0-9]{40})'/.exec(productionPreflight)?.[1];
+  const productionRevision = /MERMAID_REVISION = '([\da-f]{40})'/.exec(productionPreflight)?.[1];
   expect(productionRevision).toHaveLength(40);
   // This temporary source commit exercises the unchanged real Git ancestry and
   // source-file checks. It is fixture evidence, never production installation.

@@ -43,18 +43,25 @@ function immutableLiteral(expression: Expression): boolean {
     Node.isStringLiteral(expression) ||
     Node.isNumericLiteral(expression) ||
     Node.isNoSubstitutionTemplateLiteral(expression)
-  )
+  ) {
     return true;
+  }
   if (
     [SyntaxKind.TrueKeyword, SyntaxKind.FalseKeyword, SyntaxKind.NullKeyword].includes(
       expression.getKind()
     )
-  )
+  ) {
     return true;
-  if (Node.isArrowFunction(expression) || Node.isFunctionExpression(expression)) return true;
-  if (Node.isPrefixUnaryExpression(expression)) return immutableLiteral(expression.getOperand());
-  if (Node.isAsExpression(expression) || Node.isParenthesizedExpression(expression))
+  }
+  if (Node.isArrowFunction(expression) || Node.isFunctionExpression(expression)) {
+    return true;
+  }
+  if (Node.isPrefixUnaryExpression(expression)) {
+    return immutableLiteral(expression.getOperand());
+  }
+  if (Node.isAsExpression(expression) || Node.isParenthesizedExpression(expression)) {
     return immutableLiteral(expression.getExpression());
+  }
   return false;
 }
 
@@ -62,25 +69,32 @@ function immutableFrozen(expression: Expression): boolean {
   if (
     !Node.isCallExpression(expression) ||
     expression.getExpression().getText() !== 'Object.freeze'
-  )
+  ) {
     return false;
+  }
   const value = expression.getArguments()[0];
-  if (!value) return false;
-  if (Node.isArrayLiteralExpression(value))
+  if (!value) {
+    return false;
+  }
+  if (Node.isArrayLiteralExpression(value)) {
     return value
       .getElements()
       .every(
         (element) =>
           Node.isExpression(element) && (immutableLiteral(element) || immutableFrozen(element))
       );
-  if (Node.isObjectLiteralExpression(value))
+  }
+  if (Node.isObjectLiteralExpression(value)) {
     return value.getProperties().every((property) => {
-      if (!Node.isPropertyAssignment(property)) return false;
+      if (!Node.isPropertyAssignment(property)) {
+        return false;
+      }
       const initializer = property.getInitializer();
       return Boolean(
         initializer && (immutableLiteral(initializer) || immutableFrozen(initializer))
       );
     });
+  }
   return false;
 }
 
@@ -133,7 +147,9 @@ function moduleStateDiagnostics(source: SourceFile, root: string): Diagnostic[] 
   }
   for (const declaration of source.getClasses()) {
     for (const property of declaration.getStaticProperties()) {
-      if (!Node.isPropertyDeclaration(property)) continue;
+      if (!Node.isPropertyDeclaration(property)) {
+        continue;
+      }
       const initializer = property.getInitializer();
       if (initializer && !immutableLiteral(initializer) && !immutableFrozen(initializer)) {
         results.push(
@@ -152,17 +168,22 @@ function moduleStateDiagnostics(source: SourceFile, root: string): Diagnostic[] 
 }
 
 function propertyName(expression: Expression): string | undefined {
-  if (Node.isPropertyAccessExpression(expression)) return expression.getName();
+  if (Node.isPropertyAccessExpression(expression)) {
+    return expression.getName();
+  }
   if (Node.isElementAccessExpression(expression)) {
     const argument = expression.getArgumentExpression();
-    if (argument && Node.isStringLiteral(argument)) return argument.getLiteralValue();
+    if (argument && Node.isStringLiteral(argument)) {
+      return argument.getLiteralValue();
+    }
   }
   return undefined;
 }
 
 function propertyReceiver(expression: Expression): Expression | undefined {
-  if (Node.isPropertyAccessExpression(expression) || Node.isElementAccessExpression(expression))
+  if (Node.isPropertyAccessExpression(expression) || Node.isElementAccessExpression(expression)) {
     return expression.getExpression();
+  }
   return undefined;
 }
 
@@ -170,9 +191,12 @@ function globalQueryDiagnostics(source: SourceFile, root: string): Diagnostic[] 
   const documentAliases = new Set(['document']);
   const queryAliases = new Set<string>();
   const isDocument = (expression: Expression): boolean => {
-    if (Node.isIdentifier(expression)) return documentAliases.has(expression.getText());
-    if (Node.isParenthesizedExpression(expression) || Node.isAsExpression(expression))
+    if (Node.isIdentifier(expression)) {
+      return documentAliases.has(expression.getText());
+    }
+    if (Node.isParenthesizedExpression(expression) || Node.isAsExpression(expression)) {
       return isDocument(expression.getExpression());
+    }
     const receiver = propertyReceiver(expression);
     return (
       propertyName(expression) === 'document' &&
@@ -180,7 +204,9 @@ function globalQueryDiagnostics(source: SourceFile, root: string): Diagnostic[] 
     );
   };
   const isQuery = (expression: Expression): boolean => {
-    if (Node.isIdentifier(expression)) return queryAliases.has(expression.getText());
+    if (Node.isIdentifier(expression)) {
+      return queryAliases.has(expression.getText());
+    }
     const receiver = propertyReceiver(expression);
     return (
       ['querySelector', 'querySelectorAll'].includes(propertyName(expression) ?? '') &&
@@ -192,7 +218,9 @@ function globalQueryDiagnostics(source: SourceFile, root: string): Diagnostic[] 
     changed = false;
     for (const declaration of source.getDescendantsOfKind(SyntaxKind.VariableDeclaration)) {
       const initializer = declaration.getInitializer();
-      if (!initializer) continue;
+      if (!initializer) {
+        continue;
+      }
       const nameNode = declaration.getNameNode();
       if (Node.isObjectBindingPattern(nameNode) && isDocument(initializer)) {
         for (const element of nameNode.getElements()) {
@@ -247,7 +275,7 @@ function globalQueryDiagnostics(source: SourceFile, root: string): Diagnostic[] 
 
 function colorDiagnostics(source: SourceFile, root: string): Diagnostic[] {
   const colors =
-    /#[\da-f]{3}(?:[\da-f]{1}|[\da-f]{3}|[\da-f]{5})?\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\s*\(/i;
+    /#[\da-f]{3}(?:[\da-f]|[\da-f]{3}|[\da-f]{5})?\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\s*\(/i;
   const namedColor =
     /\b(?:fill|stroke|color|background(?:-color)?)\s*:\s*(?:red|blue|green|black|white|yellow|orange|purple|gray|grey|pink|cyan|magenta|navy|teal|lime|maroon|olive|silver|aqua|fuchsia)\b/i;
   const literals = source
@@ -274,13 +302,16 @@ function colorDiagnostics(source: SourceFile, root: string): Diagnostic[] {
       : []
   );
   for (const call of source.getDescendantsOfKind(SyntaxKind.CallExpression)) {
-    if (!['attr', 'style', 'setAttribute'].includes(propertyName(call.getExpression()) ?? ''))
+    if (!['attr', 'style', 'setAttribute'].includes(propertyName(call.getExpression()) ?? '')) {
       continue;
+    }
     const [attribute, value] = call.getArguments();
-    if (!attribute || !value || !Node.isStringLiteral(attribute) || !Node.isStringLiteral(value))
+    if (!attribute || !value || !Node.isStringLiteral(attribute) || !Node.isStringLiteral(value)) {
       continue;
-    if (!['fill', 'stroke', 'color', 'background-color'].includes(attribute.getLiteralValue()))
+    }
+    if (!['fill', 'stroke', 'color', 'background-color'].includes(attribute.getLiteralValue())) {
       continue;
+    }
     const literal = value.getLiteralValue();
     if (
       /^[a-z]+$/i.test(literal) &&
@@ -306,7 +337,9 @@ function importsFrom(source: SourceFile, root: string, relative: string): Import
   const expected = path.resolve(root, relative);
   return source.getImportDeclarations().filter((declaration) => {
     const specifier = declaration.getModuleSpecifierValue();
-    if (!specifier.startsWith('.')) return false;
+    if (!specifier.startsWith('.')) {
+      return false;
+    }
     return (
       path.resolve(path.dirname(source.getFilePath()), specifier.replace(/\.js$/, '.ts')) ===
       expected
@@ -339,10 +372,14 @@ function parserHelperDiagnostics(source: SourceFile, root: string): Diagnostic[]
   const calls = source.getDescendantsOfKind(SyntaxKind.CallExpression);
   const used = calls.some((call) => {
     const target = call.getExpression();
-    if (Node.isIdentifier(target)) return named.some((binding) => resolvesTo(target, binding));
+    if (Node.isIdentifier(target)) {
+      return named.some((binding) => resolvesTo(target, binding));
+    }
     if (Node.isPropertyAccessExpression(target) && target.getName() === 'runChevrotainParse') {
       const receiver = target.getExpression();
-      if (!Node.isIdentifier(receiver)) return false;
+      if (!Node.isIdentifier(receiver)) {
+        return false;
+      }
       return namespaces.some((binding) =>
         receiver
           .getSymbol()
@@ -386,12 +423,18 @@ function diagramDefinitionDiagnostics(source: SourceFile, root: string): Diagnos
     .filter((declaration) => declaration.getName() === 'diagram');
   const typed = declarations.some((declaration) => {
     const annotation = declaration.getTypeNode();
-    if (!annotation || !Node.isTypeReference(annotation)) return false;
+    if (!annotation || !Node.isTypeReference(annotation)) {
+      return false;
+    }
     const name = annotation.getTypeName();
-    if (Node.isIdentifier(name)) return named.some((binding) => resolvesTo(name, binding));
+    if (Node.isIdentifier(name)) {
+      return named.some((binding) => resolvesTo(name, binding));
+    }
     if (Node.isQualifiedName(name) && name.getRight().getText() === 'DiagramDefinition') {
       const receiver = name.getLeft();
-      if (!Node.isIdentifier(receiver)) return false;
+      if (!Node.isIdentifier(receiver)) {
+        return false;
+      }
       return namespaces.some((binding) =>
         receiver
           .getSymbol()
@@ -428,15 +471,21 @@ export function lintSourceText(filename: string, text: string, root = process.cw
 function lintSource(source: SourceFile, root: string): Diagnostic[] {
   const filename = path.basename(source.getFilePath());
   const diagnostics: Diagnostic[] = [];
-  if (/(?:Db|db)\.[jt]s$/.test(filename)) diagnostics.push(...moduleStateDiagnostics(source, root));
-  if (/(?:[Rr]enderer|[Ss]tyles)\.[jt]s$/.test(filename))
+  if (/(?:Db|db)\.[jt]s$/.test(filename)) {
+    diagnostics.push(...moduleStateDiagnostics(source, root));
+  }
+  if (/(?:[Rr]enderer|[Ss]tyles)\.[jt]s$/.test(filename)) {
     diagnostics.push(...colorDiagnostics(source, root));
-  if (/[Rr]enderer\.[jt]s$/.test(filename))
+  }
+  if (/[Rr]enderer\.[jt]s$/.test(filename)) {
     diagnostics.push(...globalQueryDiagnostics(source, root));
-  if (/\.chevrotain\.ts$/.test(filename))
+  }
+  if (filename.endsWith('.chevrotain.ts')) {
     diagnostics.push(...parserHelperDiagnostics(source, root));
-  if (/[Dd]iagram\.ts$/.test(filename))
+  }
+  if (/[Dd]iagram\.ts$/.test(filename)) {
     diagnostics.push(...diagramDefinitionDiagnostics(source, root));
+  }
   return diagnostics;
 }
 
@@ -449,26 +498,29 @@ export async function lintDiagram(options: GateOptions & { name?: string }) {
       );
       name = manifest.diagramId;
     }
-    if (!name || !/^[a-z][a-z0-9_-]{0,47}$/.test(name))
+    if (!name || !/^[a-z][\d_a-z-]{0,47}$/.test(name)) {
       throw new Error('Supply --name or a manifest with a valid diagramId.');
+    }
     const files = await walkFiles(options.root, `packages/mermaid/src/diagrams/${name}`);
     const project = createProject();
     let checked = 0;
     for (const filename of files) {
-      if (/\.jison$/i.test(filename))
+      if (/\.jison$/i.test(filename)) {
         report.diagnostics.push({
           code: 'LEGACY_JISON',
           message: 'New diagram parsers must use the local Chevrotain path.',
           file: filename,
         });
+      }
       if (/\.[jt]s$/.test(filename) && !/\.(test|spec)\.[jt]s$/.test(filename)) {
         const source = project.addSourceFileAtPath(path.join(options.root, filename));
         report.diagnostics.push(...lintSource(source, options.root));
         checked += 1;
       }
     }
-    if (checked === 0)
+    if (checked === 0) {
       throw new Error('The diagram directory has no TypeScript or JavaScript source to inspect.');
+    }
     report.measurements = {
       diagramId: name,
       checkedFiles: checked,

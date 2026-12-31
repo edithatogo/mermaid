@@ -1,0 +1,30 @@
+[
+  {
+    "package": "parser",
+    "exitCode": 0
+  },
+  {
+    "package": "mermaid",
+    "exitCode": 0
+  },
+  {
+    "package": "mermaid-example-diagram",
+    "exitCode": 0
+  },
+  {
+    "package": "mermaid-zenuml",
+    "exitCode": 0
+  },
+  {
+    "package": "mermaid-layout-elk",
+    "exitCode": 0
+  },
+  {
+    "package": "mermaid-layout-tidy-tree",
+    "exitCode": 0
+  },
+  {
+    "package": "examples",
+    "exitCode": 0
+  }
+]

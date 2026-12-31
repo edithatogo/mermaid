@@ -48,6 +48,17 @@ export default tseslint.config(
     },
   },
   {
+    files: ['skills/mermaid-diagram-synthesizer/**/*.{ts,mjs}'],
+    languageOptions: {
+      parserOptions: {
+        project: [
+          './skills/mermaid-diagram-synthesizer/tsconfig.json',
+          './skills/mermaid-diagram-synthesizer/tsconfig.eslint.json',
+        ],
+      },
+    },
+  },
+  {
     plugins: {
       json,
       '@cspell': cspell,

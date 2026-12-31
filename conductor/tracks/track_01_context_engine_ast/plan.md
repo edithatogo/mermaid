@@ -43,6 +43,7 @@ pnpm exec tsx skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts \
 The context-only smoke path does not create or accept a production diagram track.
 
 <!-- conductor:atomic-tasks:start -->
+
 ## Atomic task contracts (independent checkout receipts)
 
 These tasks are a finer-grained acceptance layer over the historical implementation plan.
@@ -61,6 +62,7 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T01-08 — Context freshness and stage air-gap](../../tasks/T01-08.md) — `python3 scripts/conductor-task.py --verify T01-08`
 
 <!-- conductor:atomic-tasks:end -->
+
 ## Installed acceptance — 31 December 2026
 
 All eight atomic tasks passed in the authentic pinned Mermaid checkout.

@@ -8,12 +8,12 @@ The phrase phase air-gapping refers here to context separation. It is not an ope
 
 The controller performs these stages in order:
 
-| Stage | Inputs | Outputs | Required gates |
-| --- | --- | --- | --- |
-| Context compiler | Live Mermaid source, technical stack, requested spec, style guides | AST contracts, topology selection, scoped context, unmodified bundle baseline | Contract existence, source freshness, valid topology, baseline build |
-| Grammar architect | Grammar contracts, parser/DB guides, grammar-owned current source | Parser components, typed model, instance DB, adapter, tests | AST lint, self-analysis, semantic fuzzing, isolation, diagram tests |
-| Layout engine | Layout contracts, renderer guide, selected topology exemplar | Renderer, styles, definition, detector, registration, configuration | Earlier gates, config generation, repository type checks, build, geometry |
-| Quality hardener | Quality contracts, current diagram, prior diagnostic reports | Repaired implementation, matrix/security/bundle evidence, syntax docs, changeset | All earlier gates, eight look/theme cells, accessibility, security, bundle delta |
+| Stage             | Inputs                                                             | Outputs                                                                          | Required gates                                                                   |
+| ----------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Context compiler  | Live Mermaid source, technical stack, requested spec, style guides | AST contracts, topology selection, scoped context, unmodified bundle baseline    | Contract existence, source freshness, valid topology, baseline build             |
+| Grammar architect | Grammar contracts, parser/DB guides, grammar-owned current source  | Parser components, typed model, instance DB, adapter, tests                      | AST lint, self-analysis, semantic fuzzing, isolation, diagram tests              |
+| Layout engine     | Layout contracts, renderer guide, selected topology exemplar       | Renderer, styles, definition, detector, registration, configuration              | Earlier gates, config generation, repository type checks, build, geometry        |
+| Quality hardener  | Quality contracts, current diagram, prior diagnostic reports       | Repaired implementation, matrix/security/bundle evidence, syntax docs, changeset | All earlier gates, eight look/theme cells, accessibility, security, bundle delta |
 
 ## Stage 1: context compiler
 

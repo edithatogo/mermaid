@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "status": "partial",
+  "date": "2026-12-31",
+  "timezone": "Australia/Brisbane",
+  "baseCommit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+  "scope": "Uncommitted browser, lint and generated-document repairs; installed infrastructure and synthetic fixtures",
+  "taskCatalogSha256": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4",
+  "originalTasks": 42,
+  "applicableTasks": 39,
+  "providerIndependentTasks": 30,
+  "attemptedTasks": 27,
+  "currentPassingTasks": [
+    "T01-01",
+    "T01-02",
+    "T01-03",
+    "T01-04",
+    "T01-05",
+    "T01-06",
+    "T01-07",
+    "T01-08",
+    "T02-01",
+    "T02-02",
+    "T02-03",
+    "T02-04",
+    "T02-07",
+    "T02-08",
+    "T03-01",
+    "T03-02",
+    "T03-03",
+    "T03-04",
+    "T03-05",
+    "T04-01",
+    "T04-02",
+    "T04-03",
+    "T04-04",
+    "T04-05",
+    "T04-06"
+  ],
+  "currentPassingCount": 25,
+  "failedTasks": [
+    "T02-05"
+  ],
+  "blockedTasks": [
+    "T02-06"
+  ],
+  "localBrowserTasksNotExecuted": [
+    "T03-06",
+    "T03-07",
+    "T03-08"
+  ],
+  "outcomes": [
+    {
+      "taskId": "T01-01",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-02",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-03",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-04",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-05",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-06",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-07",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-08",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-01",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-02",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-03",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-04",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-07",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-08",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-01",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-02",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-03",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-04",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-05",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-01",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-02",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-03",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-04",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-05",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-06",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-05",
+      "exitCode": 1,
+      "status": "fail",
+      "diagnostics": [
+        "Verification failed: node ['--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts', '--root', '.', '--manifest', 'skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json', '--seed', '20261118', '--report', 'conductor/grammar-fuzz-report.json']"
+      ]
+    },
+    {
+      "taskId": "T02-06",
+      "exitCode": 2,
+      "status": "blocked",
+      "diagnostics": [
+        "Unverified dependencies: T02-05"
+      ]
+    }
+  ],
+  "grammarFuzz": {
+    "diagramId": "harness",
+    "seed": 20261118,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 771,
+    "mutations": {
+      "accepted": 0,
+      "rejected": 0
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 1558,
+      "maximum": 18.73351200000002,
+      "p50": 0.03749300000004041,
+      "p95": 0.1987959999999589,
+      "p99": 1.7961099999999988
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts",
+    "adapterSha256": "07a6d1feda609e1a152cdc0831618053676c1958e148089aafc83cea96906e77"
+  },
+  "pythonRegressions": {
+    "passed": 56,
+    "failed": 0
+  },
+  "fullRepositoryPrettier": "pass",
+  "browserLoaderVmRegression": {
+    "beforeRepairFailed": 5,
+    "afterRepairPassed": 5,
+    "liveChromium": false
+  },
+  "selectedHarnessRegression": {
+    "passed": 80,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Six files, including the five VM loader regressions; excludes quality.test.ts"
+  },
+  "qualityFocusedRun": {
+    "passed": 10,
+    "skipped": 3,
+    "scope": "Five VM loader tests plus five nonbrowser quality tests; three live browser cases skipped"
+  },
+  "fullRepositoryLint": "pending hosted verification; scoped introduced-source lint passes",
+  "releaseBuild": {
+    "status": "pass",
+    "argv": [
+      "node",
+      "--import",
+      "tsx",
+      ".esbuild/build.ts"
+    ]
+  },
+  "configurationTypeGeneration": "pass",
+  "directPackageDeclarationChecks": {
+    "passed": 7,
+    "failed": 0
+  },
+  "builtTarballTypeCheck": {
+    "status": "pass",
+    "argv": [
+      "node",
+      "--import",
+      "tsx",
+      "scripts/tsc-check.ts"
+    ]
+  },
+  "productionDiagramAcceptance": false,
+  "providerInvoked": false,
+  "hostedRepairAcceptance": "pending",
+  "sourceHashes": {
+    ".agents/conductor-gemini-bridge/GEMINI.md": "ef01df6cb88449b9f6c78e9a81d25024bb2741b7bfa410e22de709e9145e341a",
+    ".cspell/code-terms.txt": "ae83207209cd6aa3ebf760ebcb88fa0575860822b8f4818595184b41c07663e8",
+    ".cspell/libraries.txt": "c0226d6e67337d79fbd531fe588307bd46e4ee45d0a6345fef9ce3b5c0700720",
+    ".cspell/mermaid-terms.txt": "a7ee26ce247c50e18330987c5932af6d878673ee697ab982f560b2f38d202cc7",
+    ".github/workflows/lint.yml": "c5839b9e6856a9010cd70dbe12f56d163ff26b3b9cea0741608f57902d9f7d77",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "1f5886b4767017431a02c4a7e61e25ae119b0d2d1aac389094e18df9281ad976",
+    ".prettierignore": "98022b9f53fb8a88a0b8ceb43c7d7769f1385efad3191ec590a993d0a0b8fb59",
+    "AGENTS.md": "ef01df6cb88449b9f6c78e9a81d25024bb2741b7bfa410e22de709e9145e341a",
+    "GEMINI.md": "ef01df6cb88449b9f6c78e9a81d25024bb2741b7bfa410e22de709e9145e341a",
+    "conductor/design.md": "642be1b6f11b42c582a8e0c35dadbf3b174759107a5bead7724257701cfcfaeb",
+    "conductor/installation.md": "84e1a0173317eebad2d260142efdae4e0ecc9daabf76f43e3eac4d6da739f52d",
+    "conductor/requirements.md": "768d9812b07f64dbe571fb2008f4b5f344843cca87b92c3c7dfc570629b1c4f0",
+    "conductor/task-catalog.json": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4",
+    "conductor/tasks/T01-03.md": "dd57af6e74fe748f14ae3e57ec0c3e00edb2094b463a49c59ff03a7727996b1c",
+    "conductor/tasks/T01-06.md": "1baf16045a60d42314eb77c403fb2649d2c2506f7748f0be272a33149c24a2e6",
+    "conductor/tasks/T01-08.md": "398df93170742c75808b983c82529dc15d416eca3fc6a57d8bc6bd60763d3954",
+    "conductor/tasks/T02-12.md": "1c0e9bfa4f646c457c1dfb4eb8d38e322b6b37712fa4d03c5391c9178171b4db",
+    "conductor/tasks/T03-09.md": "4b1742e564fb8ed0519c9069a39cf1a2fb41497f042f716c352b0bd7a7ef030b",
+    "conductor/tasks/T03-10.md": "f0ac7a469d6f5a9b69148cb33f0ef8913345cc43a25d04062b20e88663a0a7c1",
+    "conductor/tasks/T04-08.md": "de26ee5ed591a3578737cb06908cfdc6acac8843f63e9b8a193538fb74e436d9",
+    "conductor/tasks/T04-11.md": "69ee2eb728df373468f94470daec027c3ff1f06e3484d37197cd3635581bd134",
+    "conductor/tasks/T04-12.md": "12699501c41f69a80f2b70180e93ce0e004b03e4b9ba64fb905e487647effe4f",
+    "conductor/tech-stack.md": "0890b40ba0065d65d1e4c070d7eafdb949f7fd388f40230511f95325e7550ed9",
+    "conductor/tracks/track_01_context_engine_ast/plan.md": "8961bb62510780e87c10740086c18c2e42476bfd80a40ea4b6265013dca85a3c",
+    "conductor/tracks/track_02_formal_grammar_harness/metadata.json": "f257015852c8bf48ec47208bfca4345eb7ddb139278164b7a105a0450aeb4d68",
+    "conductor/tracks/track_02_formal_grammar_harness/plan.md": "ea2838d9baa78c18ecfd9dc734e6ccbe6e522e5e6e3f988994299dc3b8c25fd7",
+    "conductor/tracks/track_03_geometry_visual_quality/metadata.json": "ba865adb2776c1ac7f425d0fb67a4e30788083688a428d0e1bb48017910c9a4d",
+    "conductor/tracks/track_03_geometry_visual_quality/plan.md": "9e658aae5cb82e8e45a772ac932a240dee3bdbf9741f00e3f71f90b045e0051f",
+    "conductor/tracks/track_04_autonomous_mermaid_skill/plan.md": "f871293ebfb4337607ea09713c5391077fea88c825b81e3cb7e8522a7692d799",
+    "conductor/workflow.md": "2dcfcd53aaf17eed7aace93d8ec124e6a0b5cd9f38cf270b4a783cd59a8dbc32",
+    "eslint.config.js": "15a5369b985e08fd85af0c49f8b61605ca5d08f00411a6c580ab36da658c38e4",
+    "scripts/build-gemini-bridge.py": "c18a7b312e32f5db53da036dc93f53e329a5bcf519cfe6e71845e129f26f8492",
+    "scripts/conductor-gate-runner.ts": "bf0bf8cc0f31257a0ef7a097ed5ff761dc8bc444874422a24d0fc0ef931905b4",
+    "scripts/generate-task-pages.py": "5e28785d60b2b101f31bf1210c24f08c5d5b6f074f710108e60c1ea1c6a5325e",
+    "skills/mermaid-diagram-synthesizer/references/adapter-contract.md": "cfa0e8b7616f0afa311800376bb8df5bb1dca1e6762b1783cd202a3cab671d49",
+    "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts": "9742abd20cf60652bd359da3af03aa3da06b393716efb6bd0696210c0551e923",
+    "skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts": "ca7aa3591219fdb4bbbddf48bd7139bbe145bf14cd99d9331888e1d62ae076bb",
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts": "7966b7dcaeb4594f0612408038db339e696a213fa0ae68f1e3b1aee0f87a1743",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts": "60d407e232ece05b8b4c0bb257ecb796bb3fb3676fb89478d4a2a8f8afd396a5",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts": "b8187038942b1066e1f45b8e62a4ebd9a05787be34566d8caa38e833e231355d",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts": "2256830c62538e38b374c7c4da973dcf9af9099c558927006ebfc78301fe367a",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/context.ts": "0ae638e5eff6ed11f94faa055e11fd75331c70fbeb1a36410d86e19762229814",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/contract-integrity.ts": "c1b569659304cf2740f38d8a5ad147c4a19aba9659053ba4345fdbf8b20ec837",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts": "61ae32f55bf43761bc2e80476ffc993ed900bbd3ebf8764813fb65567b2f6bae",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts": "903d6bb45fe322f43c341c26de3ce4d0f5d7522aed4c11cd99954a3a0779bd81",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "436227ba519e9f28da45f8cfab52858fee23484b75a79da772bbf78ae2a930bd",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts": "1cc622aff0fb97affc4a7ba5d7b99703687db3e2e976b5149514719a212efae6",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-supervisor.ts": "304d3432649b44f9de0a61779f4a5c7cf53058b8df5d582b17ea3252582992d8",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-worker.ts": "76340a35b7c87a724b7fba82cd84b2cdd061a42b41065fc9b1cb9ddb25eca10e",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/process.ts": "5a710643484f63a00db51ba84937dd438621cffb15e6fded9d15fd3b64f8a336",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts": "8592ad0e3371413d303e9ad0cdb23baff680b691e8abb5c6baf4e18528994408",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": "f473756fb743d8fd02a21073350f6c1346f861ca531d3d36158c627f4be21ef0",
+    "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts": "c6a700a4756f0ad09d2b9d035672fcfbc98dc1f4d08717f90fa8394520016f7d",
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "820bf68942232d8f8e1c164eb826f9c6973dbe8b8df0baf4ff7ae449f476a00d",
+    "skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts": "529947927bafe8fcc57b8c6a561dfb6c97a6076d83a18ff8d6c8899b8694edee",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts": "66caef6790f776586ff2fababc8ad537186af953b1d9022948e9f9fc823c4f38",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts": "411b09106e6db3219d03c887bef4c802470e5d49c1c2471937d7017c7d5c156c",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts": "c25ac55205f368c66a2d8d4c75a77d648708b68cc379c4bea83cc3550277248b",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts": "84e1eaae5dca2aedc7cf04a4a5f3f14686ad851663fb2b1278dc4398039f02d5",
+    "skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts": "37862b5c60de202cdb452c8828b3b79a8cd5c2088213f103264917693d9aa4f2",
+    "skills/mermaid-diagram-synthesizer/tests/context.test.ts": "8de04d74a174ea303e5aed1d1fbe4d192206c3df762243ba911bf61b314ebcfe",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs": "1bd045ff740f0013d4fe95539db3b97ae65158ea1c63cd271b680f43fc23bac1",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts": "07a6d1feda609e1a152cdc0831618053676c1958e148089aafc83cea96906e77",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/hanging-adapter.ts": "0b5bbdb2d270ab27a2b9afd66ba3e31c248acff4f8d9e2a9844110a893518856",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/leaking-adapter.ts": "09c39d505c3580d05a8450397c9c25b8c4279165c02f98bac2df1a02f6faed76",
+    "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts": "71f7b9ac98c64d5ec2d4ffff945a7463f1b51bd3caec337ea9d9f23eb6cacc65",
+    "skills/mermaid-diagram-synthesizer/tests/grammar.test.ts": "d4e7e088744d8c47429bd119bb4eeef268341bd6f1fb5d922875c57ee22d1e28",
+    "skills/mermaid-diagram-synthesizer/tests/install.test.ts": "a236dd3b4567fe41729072225b19e8f54af540d057a703b328fab0f4adc4ac86",
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": "c80f440b4dee79b7d5971f5e3575d6849f84ebab8a0f41e057e2067ea7527178",
+    "skills/mermaid-diagram-synthesizer/tests/quality.test.ts": "cf3fbeb25bc4d91522a9025f09bfd76faaec28e418d00b46f8d892521434f876",
+    "skills/mermaid-diagram-synthesizer/tsconfig.eslint.json": "c797764a6b7379f4c18d928d1ecfc2e7d445435b60a719e550976f7708df57fe",
+    "tests/contract-integrity.test.mts": "d4749f532f29d969cce6e67b173da098e91e18ba8dab5956985ef31de6af43a5",
+    "tests/test_task_pages.py": "00ab8a5f3c5dbaf20d7ab203c8bd62fa7fab0a2116c72af27174d3ba98175433"
+  },
+  "freshnessAudit": "Read-only current admission matched all42task statuses and25accepted tasks; all27receipt task/input/read/output hashes match current source."
+}

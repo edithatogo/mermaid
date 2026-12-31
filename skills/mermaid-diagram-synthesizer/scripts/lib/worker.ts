@@ -24,7 +24,7 @@ export interface WorkerRequest {
   context: unknown;
   instructions: string;
   contracts: Record<string, string>;
-  currentFiles: Array<{ path: string; content: string; sha256: string }>;
+  currentFiles: { path: string; content: string; sha256: string }[];
   diagnostics: unknown[];
 }
 
@@ -57,10 +57,13 @@ const responseSchema = {
 };
 
 export function parseWorkerResponse(value: unknown): WorkerResponse {
-  if (!value || typeof value !== 'object') throw new Error('Worker response must be an object.');
+  if (!value || typeof value !== 'object') {
+    throw new Error('Worker response must be an object.');
+  }
   const object = value as Record<string, unknown>;
-  if (Object.keys(object).some((key) => !['summary', 'files'].includes(key)))
+  if (Object.keys(object).some((key) => !['summary', 'files'].includes(key))) {
     throw new Error('Worker response has unknown properties.');
+  }
   if (
     typeof object.summary !== 'string' ||
     !object.summary.trim() ||
@@ -71,53 +74,63 @@ export function parseWorkerResponse(value: unknown): WorkerResponse {
     throw new Error('Worker response must include a summary and 1–40 complete files.');
   }
   const files: ProposedFile[] = object.files.map((item: unknown) => {
-    if (!item || typeof item !== 'object') throw new Error('Invalid proposed file.');
+    if (!item || typeof item !== 'object') {
+      throw new Error('Invalid proposed file.');
+    }
     const file = item as Record<string, unknown>;
-    if (Object.keys(file).some((key) => !['path', 'content', 'previousSha256'].includes(key)))
+    if (Object.keys(file).some((key) => !['path', 'content', 'previousSha256'].includes(key))) {
       throw new Error('Proposed file has unknown properties.');
+    }
     if (
       typeof file.path !== 'string' ||
       typeof file.content !== 'string' ||
       !file.content.trim() ||
       !(
         file.previousSha256 === null ||
-        (typeof file.previousSha256 === 'string' && /^[a-f0-9]{64}$/.test(file.previousSha256))
+        (typeof file.previousSha256 === 'string' && /^[\da-f]{64}$/.test(file.previousSha256))
       )
     ) {
       throw new Error(
         'Proposed files require path, nonempty content, and exact previousSha256 or null.'
       );
     }
-    if (/\/\/\s*TODO\b|throw new Error\(['"](?:not implemented|TODO)/i.test(file.content))
+    if (/\/\/\s*todo\b|throw new error\(["'](?:not implemented|todo)/i.test(file.content)) {
       throw new Error(`Unimplemented content in ${file.path}`);
+    }
     return {
       path: file.path,
       content: file.content,
-      previousSha256: file.previousSha256 as string | null,
+      previousSha256: file.previousSha256,
     };
   });
-  if (new Set(files.map((file) => file.path)).size !== files.length)
+  if (new Set(files.map((file) => file.path)).size !== files.length) {
     throw new Error('Duplicate proposed file paths.');
-  if (JSON.stringify(files).length > 2 * 1024 * 1024)
+  }
+  if (JSON.stringify(files).length > 2 * 1024 * 1024) {
     throw new Error('Worker response exceeds 2 MiB.');
+  }
   return { summary: object.summary, files };
 }
 
 export function assertAllowedPath(name: string, stage: SynthesisStage, filename: string): void {
-  if (!/^[a-z][a-z0-9_-]{1,39}$/.test(name)) throw new Error('Invalid diagram id.');
+  if (!/^[a-z][\d_a-z-]{1,39}$/.test(name)) {
+    throw new Error('Invalid diagram id.');
+  }
   if (
     filename.includes('\\') ||
     filename.includes('\0') ||
     path.posix.normalize(filename) !== filename ||
     filename.startsWith('/')
-  )
+  ) {
     throw new Error('Noncanonical patch path.');
+  }
   const prefix = `packages/mermaid/src/diagrams/${name}/`;
   const inside = filename.startsWith(prefix) && /\.(?:ts|json|mmd)$/.test(filename);
   if (inside) {
     const local = filename.slice(prefix.length);
-    if (local.includes('/../') || local.split('/').some((part) => part.startsWith('.')))
+    if (local.includes('/../') || local.split('/').some((part) => part.startsWith('.'))) {
       throw new Error('Hidden or escaping patch path.');
+    }
     if (
       stage === 'grammar' &&
       !(
@@ -134,13 +147,16 @@ export function assertAllowedPath(name: string, stage: SynthesisStage, filename:
     'packages/mermaid/src/schemas/config.schema.yaml',
     '.build/jsonSchema.ts',
   ];
-  if (stage !== 'grammar' && wiring.includes(filename)) return;
+  if (stage !== 'grammar' && wiring.includes(filename)) {
+    return;
+  }
   if (
     stage === 'quality' &&
     (filename === `packages/mermaid/src/docs/syntax/${name}.md` ||
       filename === `.changeset/conductor-${name}.md`)
-  )
+  ) {
     return;
+  }
   throw new Error(`Patch path is not allowed in ${stage}: ${filename}`);
 }
 
@@ -151,7 +167,9 @@ export function preserveExistingWiring(
   after: string
 ): void {
   if (filename === '.build/jsonSchema.ts') {
-    if (before === after) return;
+    if (before === after) {
+      return;
+    }
     const printer = ts.createPrinter({ removeComments: false });
     const normalize = (text: string, requireEntry: boolean): string => {
       const source = ts.createSourceFile(
@@ -177,13 +195,16 @@ export function preserveExistingWiring(
                 !initializer ||
                 !ts.isAsExpression(initializer) ||
                 !ts.isArrayLiteralExpression(initializer.expression)
-              )
+              ) {
                 throw new Error(
                   'The default-config key registry must remain an array with its existing const assertion.'
                 );
+              }
               const values = initializer.expression.elements.filter((item) => {
                 const target = ts.isStringLiteral(item) && item.text === name;
-                if (target) entries++;
+                if (target) {
+                  entries++;
+                }
                 return !target;
               });
               return ts.factory.updateVariableDeclaration(
@@ -203,16 +224,18 @@ export function preserveExistingWiring(
           return (node) => ts.visitNode(node, visit) as ts.SourceFile;
         },
       ]);
-      const result = printer.printFile(transformed.transformed[0] as ts.SourceFile);
+      const result = printer.printFile(transformed.transformed[0]);
       transformed.dispose();
-      if (declarations !== 1 || entries > 1 || (requireEntry && entries !== 1))
+      if (declarations !== 1 || entries > 1 || (requireEntry && entries !== 1)) {
         throw new Error(
           'The default-config key registry must contain the target diagram exactly once.'
         );
+      }
       return result;
     };
-    if (normalize(before, false) !== normalize(after, true))
+    if (normalize(before, false) !== normalize(after, true)) {
       throw new Error('Only the target diagram key may be added to the default-config registry.');
+    }
   }
   if (filename.endsWith('/diagram-orchestration.ts')) {
     const detector = `../diagrams/${name}/${name}Detector.js`;
@@ -231,8 +254,9 @@ export function preserveExistingWiring(
           ts.isStringLiteral(statement.moduleSpecifier) &&
           statement.moduleSpecifier.text === detector
       );
-      if (imports.length > 1 || (requireRegistration && imports.length !== 1))
+      if (imports.length > 1 || (requireRegistration && imports.length !== 1)) {
         throw new Error('Exactly one target detector import is required.');
+      }
       const declaration = imports[0];
       const named = declaration?.importClause?.namedBindings;
       const binding =
@@ -240,13 +264,16 @@ export function preserveExistingWiring(
         (named && ts.isNamedImports(named) && named.elements.length === 1
           ? named.elements[0]?.name.text
           : undefined);
-      if (declaration && !binding)
+      if (declaration && !binding) {
         throw new Error('Target detector import must declare one unambiguous local binding.');
+      }
       let registrations = 0;
       const transform = ts.transform(source, [
         (context) => {
           const visit: ts.Visitor = (node) => {
-            if (node === declaration) return undefined;
+            if (node === declaration) {
+              return undefined;
+            }
             if (
               ts.isCallExpression(node) &&
               ts.isIdentifier(node.expression) &&
@@ -255,7 +282,9 @@ export function preserveExistingWiring(
             ) {
               const args = node.arguments.filter((argument) => {
                 const target = ts.isIdentifier(argument) && argument.text === binding;
-                if (target) registrations++;
+                if (target) {
+                  registrations++;
+                }
                 return !target;
               });
               return ts.factory.updateCallExpression(
@@ -270,18 +299,20 @@ export function preserveExistingWiring(
           return (node) => ts.visitNode(node, visit) as ts.SourceFile;
         },
       ]);
-      const normalized = printer.printFile(transform.transformed[0] as ts.SourceFile);
+      const normalized = printer.printFile(transform.transformed[0]);
       transform.dispose();
-      if (declaration && registrations !== 1)
+      if (declaration && registrations !== 1) {
         throw new Error('Target detector must be registered exactly once.');
+      }
       return normalized;
     };
-    if (normalize(before, false) !== normalize(after, true))
+    if (normalize(before, false) !== normalize(after, true)) {
       throw new Error('Unrelated diagram orchestration changes are forbidden.');
+    }
   }
   if (filename.endsWith('/config.schema.yaml')) {
     const pascal = name
-      .split(/[-_]/)
+      .split(/[_-]/)
       .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
       .join('');
     const ownDefinitions = new Set([
@@ -291,33 +322,47 @@ export function preserveExistingWiring(
       `${pascal}DiagramConfig`,
     ]);
     const stable = (value: unknown): string => {
-      if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;
-      if (value && typeof value === 'object')
+      if (Array.isArray(value)) {
+        return `[${value.map(stable).join(',')}]`;
+      }
+      if (value && typeof value === 'object') {
         return `{${Object.entries(value as Record<string, unknown>)
           .sort(([left], [right]) => left.localeCompare(right))
           .map(([key, item]) => `${JSON.stringify(key)}:${stable(item)}`)
           .join(',')}}`;
+      }
       return JSON.stringify(value);
     };
     const normalize = (text: string, requireProperty: boolean): string => {
       const document = parseDocument(text, { uniqueKeys: true });
-      if (document.errors.length > 0)
+      if (document.errors.length > 0) {
         throw new Error(`Invalid configuration YAML: ${document.errors[0]?.message}`);
+      }
       const value = document.toJS({ maxAliasCount: 100 }) as Record<string, unknown>;
-      if (!value || typeof value !== 'object' || Array.isArray(value))
+      if (!value || typeof value !== 'object' || Array.isArray(value)) {
         throw new Error('Configuration schema must be an object.');
+      }
       const properties = value.properties as Record<string, unknown> | undefined;
-      if (requireProperty && (!properties || !Object.hasOwn(properties, name)))
+      if (requireProperty && (!properties || !Object.hasOwn(properties, name))) {
         throw new Error('Target diagram configuration property is required.');
-      if (properties) delete properties[name];
-      if (Array.isArray(value.required))
+      }
+      if (properties) {
+        delete properties[name];
+      }
+      if (Array.isArray(value.required)) {
         value.required = value.required.filter((item) => item !== name);
+      }
       const definitions = value.$defs as Record<string, unknown> | undefined;
-      if (definitions) for (const own of ownDefinitions) delete definitions[own];
+      if (definitions) {
+        for (const own of ownDefinitions) {
+          delete definitions[own];
+        }
+      }
       return stable(value);
     };
-    if (normalize(before, false) !== normalize(after, true))
+    if (normalize(before, false) !== normalize(after, true)) {
       throw new Error('Unrelated configuration schema changes are forbidden.');
+    }
   }
 }
 
@@ -327,37 +372,46 @@ export async function applyProposal(
   stage: SynthesisStage,
   response: WorkerResponse
 ): Promise<string[]> {
-  const validated: Array<{ absolute: string; file: ProposedFile }> = [];
+  const validated: { absolute: string; file: ProposedFile }[] = [];
   for (const file of response.files) {
     assertAllowedPath(name, stage, file.path);
     const absolute = withinRoot(root, file.path);
     let cursor = path.dirname(absolute);
     while (cursor !== path.resolve(root)) {
       try {
-        if ((await lstat(cursor)).isSymbolicLink())
+        if ((await lstat(cursor)).isSymbolicLink()) {
           throw new Error(`Symlink ancestor rejected: ${file.path}`);
+        }
       } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+          throw error;
+        }
       }
       cursor = path.dirname(cursor);
     }
     let previous: string | null = null;
     try {
-      if (!(await lstat(absolute)).isFile() || (await lstat(absolute)).isSymbolicLink())
+      if (!(await lstat(absolute)).isFile() || (await lstat(absolute)).isSymbolicLink()) {
         throw new Error(`Patch target is not a regular file: ${file.path}`);
+      }
       await existingWithinRoot(root, file.path);
       previous = sha256(await readFile(absolute));
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        throw error;
+      }
     }
-    if (previous !== file.previousSha256) throw new Error(`Stale file precondition: ${file.path}`);
+    if (previous !== file.previousSha256) {
+      throw new Error(`Stale file precondition: ${file.path}`);
+    }
     if (
       file.path.endsWith('/diagram-orchestration.ts') ||
       file.path.endsWith('/config.schema.yaml') ||
       file.path === '.build/jsonSchema.ts'
     ) {
-      if (previous === null)
+      if (previous === null) {
         throw new Error('Existing wiring files must not be created from scratch.');
+      }
       preserveExistingWiring(name, file.path, await readFile(absolute, 'utf8'), file.content);
     }
     validated.push({ absolute, file });
@@ -379,20 +433,26 @@ export async function currentStageFiles(
   async function walk(relative: string): Promise<void> {
     let entries;
     try {
-      if ((await lstat(withinRoot(root, relative))).isSymbolicLink())
+      if ((await lstat(withinRoot(root, relative))).isSymbolicLink()) {
         throw new Error(`Symlink in diagram tree: ${relative}`);
+      }
       entries = await readdir(withinRoot(root, relative), {
         withFileTypes: true,
       });
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return;
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+        return;
+      }
       throw error;
     }
     for (const entry of entries) {
       const next = `${relative}/${entry.name}`;
-      if (entry.isSymbolicLink()) throw new Error(`Symlink in diagram tree: ${next}`);
-      if (entry.isDirectory()) await walk(next);
-      else if (entry.isFile()) {
+      if (entry.isSymbolicLink()) {
+        throw new Error(`Symlink in diagram tree: ${next}`);
+      }
+      if (entry.isDirectory()) {
+        await walk(next);
+      } else if (entry.isFile()) {
         try {
           assertAllowedPath(name, stage, next);
           paths.push(next);
@@ -403,25 +463,30 @@ export async function currentStageFiles(
     }
   }
   await walk(prefix);
-  if (stage !== 'grammar')
+  if (stage !== 'grammar') {
     paths.push(
       'packages/mermaid/src/diagram-api/diagram-orchestration.ts',
       'packages/mermaid/src/schemas/config.schema.yaml',
       '.build/jsonSchema.ts'
     );
-  if (stage === 'quality')
+  }
+  if (stage === 'quality') {
     paths.push(`packages/mermaid/src/docs/syntax/${name}.md`, `.changeset/conductor-${name}.md`);
+  }
   const records: WorkerRequest['currentFiles'] = [];
   for (const filename of paths.sort()) {
     try {
       const content = await readFile(await existingWithinRoot(root, filename), 'utf8');
       records.push({ path: filename, content, sha256: sha256(content) });
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        throw error;
+      }
     }
   }
-  if (JSON.stringify(records).length > 2 * 1024 * 1024)
+  if (JSON.stringify(records).length > 2 * 1024 * 1024) {
     throw new Error('Stage source context exceeds 2 MiB.');
+  }
   return records;
 }
 
@@ -429,21 +494,30 @@ export async function invokeWorker(request: WorkerRequest, root: string): Promis
   const configured = process.env.CONDUCTOR_WORKER_COMMAND;
   if (configured) {
     const argv: unknown = JSON.parse(configured);
-    if (!Array.isArray(argv) || argv.length === 0 || argv.some((part) => typeof part !== 'string'))
+    if (
+      !Array.isArray(argv) ||
+      argv.length === 0 ||
+      argv.some((part) => typeof part !== 'string')
+    ) {
       throw new Error('CONDUCTOR_WORKER_COMMAND must be a JSON argv array.');
+    }
     const [executable, ...args] = argv as string[];
     const result = await command(executable, args, root, 120000, JSON.stringify(request));
-    if (result.exitCode !== 0 || result.timedOut)
+    if (result.exitCode !== 0 || result.timedOut) {
       throw new Error(`Stage worker failed: ${result.stderr.slice(-4000)}`);
+    }
     return parseWorkerResponse(JSON.parse(result.stdout));
   }
   const apiKey = process.env.GEMINI_API_KEY;
   const model = process.env.CONDUCTOR_MODEL;
-  if (!apiKey || !model)
+  if (!apiKey || !model) {
     throw new Error(
       'Configure GEMINI_API_KEY and CONDUCTOR_MODEL, or CONDUCTOR_WORKER_COMMAND. No synthesis provider is configured.'
     );
-  if (!/^[a-zA-Z0-9._-]+$/.test(model)) throw new Error('CONDUCTOR_MODEL must be a model id.');
+  }
+  if (!/^[\w.-]+$/.test(model)) {
+    throw new Error('CONDUCTOR_MODEL must be a model id.');
+  }
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     {
@@ -467,20 +541,24 @@ export async function invokeWorker(request: WorkerRequest, root: string): Promis
       }),
     }
   );
-  if (!response.ok)
+  if (!response.ok) {
     throw new Error(
       `Gemini synthesis returned HTTP ${response.status}; no response body or credential logged.`
     );
+  }
   const value = (await response.json()) as {
-    candidates?: Array<{
+    candidates?: {
       finishReason?: string;
-      content?: { parts?: Array<{ text?: string }> };
-    }>;
+      content?: { parts?: { text?: string }[] };
+    }[];
   };
   const candidate = value.candidates?.[0];
-  if (!candidate || (candidate.finishReason && candidate.finishReason !== 'STOP'))
+  if (!candidate || (candidate.finishReason && candidate.finishReason !== 'STOP')) {
     throw new Error(`Incomplete synthesis response: ${candidate?.finishReason ?? 'no candidate'}`);
+  }
   const text = candidate.content?.parts?.map((part) => part.text ?? '').join('') ?? '';
-  if (text.length > 2 * 1024 * 1024) throw new Error('Synthesis response exceeds 2 MiB.');
+  if (text.length > 2 * 1024 * 1024) {
+    throw new Error('Synthesis response exceeds 2 MiB.');
+  }
   return parseWorkerResponse(JSON.parse(text));
 }

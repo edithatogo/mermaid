@@ -38,6 +38,7 @@ pnpm exec tsx skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts 
 Use the exact original specification and the track identifier recorded by that command when resuming with `--resume`. No default credential, guessed model name, or synthetic response is accepted as a provider configuration.
 
 <!-- conductor:atomic-tasks:start -->
+
 ## Atomic task contracts (independent checkout receipts)
 
 These tasks are a finer-grained acceptance layer over the historical implementation plan.

@@ -47,6 +47,7 @@ pnpm test:check:tsc
 The standalone fixture gate demonstrates the harness, not a new Mermaid diagram.
 
 <!-- conductor:atomic-tasks:start -->
+
 ## Atomic task contracts (independent checkout receipts)
 
 These tasks are a finer-grained acceptance layer over the historical implementation plan.

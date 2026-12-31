@@ -29,7 +29,7 @@ def page(task: dict) -> str:
     paths = lambda xs: '\n'.join(f'- `{value}`' for value in xs) or '- None'
     env = ' '.join(f'{key}={shlex.quote(value)}' for key, value in task.get('environment', {}).items())
     prefix = (env + ' ') if env else ''
-    checks = '\n'.join(f'```bash\n{prefix}{shlex.join(command)}\n```' for command in task['verify'])
+    checks = '\n\n'.join(f'```bash\n{prefix}{shlex.join(command)}\n```' for command in task['verify'])
     return f'''# {task['id']} — {task['title']}
 
 **Owner track:** `{task['track']}`
@@ -96,7 +96,7 @@ def plan_block(tasks: list[dict], previous: str = '', unchanged: set[str] | None
         if task_id in states:
             raise ValueError(f'Duplicate atomic task in plan: {task_id}')
         states[task_id] = marker if task_id in (unchanged or set()) else ' '
-    lines = [START, '## Atomic task contracts (independent checkout receipts)', '',
+    lines = [START, '', '## Atomic task contracts (independent checkout receipts)', '',
              'These tasks are a finer-grained acceptance layer over the historical implementation plan.',
              'The default `[ ]` does not invalidate already documented fixture checks; only a current',
              'source-bound receipt can justify checking an atomic task off. Select the next ready task',
@@ -118,14 +118,18 @@ def docs_for(root: Path, tasks: list[dict]) -> dict[Path, str]:
         unchanged = set()
         for task in track_tasks:
             task_page = root / 'conductor/tasks' / (task['id'] + '.md')
+            # Blank presentation lines do not change a task contract. Its full
+            # embedded digest and every nonempty line must still match.
             if (task_page.is_file() and not task_page.is_symlink()
-                    and task_page.read_text(encoding='utf8') == page(task)):
+                    and [line for line in task_page.read_text(encoding='utf8').splitlines() if line]
+                    == [line for line in page(task).splitlines() if line]):
                 unchanged.add(task['id'])
         if START in prior and END in prior:
             before, tail = prior.split(START, 1)
             previous, after = tail.split(END, 1)
             block = plan_block(track_tasks, previous, unchanged)
-            desired[target] = before.rstrip() + '\n\n' + block + after.lstrip('\n')
+            suffix = '\n' + after.lstrip('\n') if after.strip() else ''
+            desired[target] = before.rstrip() + '\n\n' + block + suffix
         elif START in prior or END in prior:
             raise ValueError(f'Incomplete managed task section: {target}')
         else:

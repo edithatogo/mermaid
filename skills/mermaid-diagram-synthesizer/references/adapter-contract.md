@@ -8,18 +8,18 @@ The grammar adapter supplies a typed bridge to the real production parser and da
 
 Export one default `GrammarAdapter` from the new diagram's `validation/adapter.ts`. Import the interface from the harness's `scripts/lib/grammar-contracts.ts`. Implement every member:
 
-| Member | Required behavior |
-| --- | --- |
-| `tokens` | Ordered production Chevrotain vocabulary. |
-| `createLexer()` | Fresh production lexer with validation enabled. |
-| `createParser()` | Fresh production parser whose constructor performs self-analysis once. |
-| `createDb()` | Fresh instance exposing `clear()` and a complete plain-JSON `snapshot()`. |
-| `parse(source, db)` | Invoke production parsing against that exact database. Reject with structured line and column when invalid. |
-| `validCases` | A fast-check arbitrary generating source and an independent expected snapshot from the same model. Never compute the expected value by parsing the source. |
-| `serialize(snapshot)` | Canonical grammar serialization for round-trip checks. |
-| `invalidInputs` | At least one lexical error and one syntactic error. |
-| `isolationCases` | At least two different valid cases with different data and metadata. |
-| `coverageCases` | Cases named `unicode`, `emoji`, `escaped-quotes`, `crlf`, `comments`, `accTitle` and `accDescr`, each with an independent expected snapshot. |
+| Member                | Required behavior                                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens`              | Ordered production Chevrotain vocabulary.                                                                                                                  |
+| `createLexer()`       | Fresh production lexer with validation enabled.                                                                                                            |
+| `createParser()`      | Fresh production parser whose constructor performs self-analysis once.                                                                                     |
+| `createDb()`          | Fresh instance exposing `clear()` and a complete plain-JSON `snapshot()`.                                                                                  |
+| `parse(source, db)`   | Invoke production parsing against that exact database. Reject with structured line and column when invalid.                                                |
+| `validCases`          | A fast-check arbitrary generating source and an independent expected snapshot from the same model. Never compute the expected value by parsing the source. |
+| `serialize(snapshot)` | Canonical grammar serialization for round-trip checks.                                                                                                     |
+| `invalidInputs`       | At least one lexical error and one syntactic error.                                                                                                        |
+| `isolationCases`      | At least two different valid cases with different data and metadata.                                                                                       |
+| `coverageCases`       | Cases named `unicode`, `emoji`, `escaped-quotes`, `crlf`, `comments`, `accTitle` and `accDescr`, each with an independent expected snapshot.               |
 
 Keep snapshots finite, acyclic and plain JSON. Convert maps/sets into stable arrays; do not serialize shared object references. Do not admit objects with custom prototypes. Preserve keys such as `__proto__` only as inert JSON data; never apply them through prototype-changing setters or merge operations. The harness canonicalizes plain object keys through null-prototype records.
 
@@ -42,9 +42,24 @@ The manifest lives inside the generated diagram directory. All referenced paths 
   "browser": {
     "module": "packages/mermaid/dist/mermaid.esm.min.mjs",
     "fixtures": [
-      { "id": "ordinary", "source": "assurancegrid\naccTitle: Assurance\naccDescr: A two-cell grid\nrow Evidence: Complete, Pending", "minNodes": 2, "minLabels": 2 },
-      { "id": "long-label", "source": "assurancegrid\naccTitle: Evidence review\naccDescr: Long labels fit\nrow Documentation: The complete acceptance evidence has been reviewed", "minNodes": 1, "minLabels": 1 },
-      { "id": "unicode", "source": "assurancegrid\naccTitle: Résumé\naccDescr: Unicode labels\nrow Review: Δ evidence, ✅ verified", "minNodes": 2, "minLabels": 2 }
+      {
+        "id": "ordinary",
+        "source": "assurancegrid\naccTitle: Assurance\naccDescr: A two-cell grid\nrow Evidence: Complete, Pending",
+        "minNodes": 2,
+        "minLabels": 2
+      },
+      {
+        "id": "long-label",
+        "source": "assurancegrid\naccTitle: Evidence review\naccDescr: Long labels fit\nrow Documentation: The complete acceptance evidence has been reviewed",
+        "minNodes": 1,
+        "minLabels": 1
+      },
+      {
+        "id": "unicode",
+        "source": "assurancegrid\naccTitle: Résumé\naccDescr: Unicode labels\nrow Review: Δ evidence, ✅ verified",
+        "minNodes": 2,
+        "minLabels": 2
+      }
     ],
     "geometry": {
       "nodeSelector": ".node",
