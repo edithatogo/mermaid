@@ -40,6 +40,18 @@ export interface RenderPage {
   close(): Promise<void>;
 }
 
+export async function launchBrowser(timeout = 30000): Promise<Browser> {
+  const executablePath = [
+    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+    process.env.CHROMIUM_EXECUTABLE_PATH,
+  ].find((candidate) => candidate !== undefined && candidate.length > 0);
+  return chromium.launch({
+    headless: true,
+    executablePath,
+    timeout,
+  });
+}
+
 export async function launchSession(
   root: string,
   manifest: BrowserManifest
@@ -76,10 +88,7 @@ export async function launchSession(
     if (!address || typeof address === 'string') {
       throw new Error('Could not obtain the fixture server address.');
     }
-    const browser = await chromium.launch({
-      headless: true,
-      executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-    });
+    const browser = await launchBrowser();
     return {
       browser,
       server,

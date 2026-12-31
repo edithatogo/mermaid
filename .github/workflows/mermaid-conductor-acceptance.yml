@@ -74,7 +74,8 @@ jobs:
           import json
           from pathlib import Path
 
-          for root in (Path('validation'), Path('conductor/acceptance/20261231')):
+          for root in (Path('validation'), Path('conductor/acceptance/20261231'),
+                       Path('conductor/acceptance/20270101')):
               inventory = root / 'sha256.json'
               expected = json.loads(inventory.read_text())
               actual_paths = {str(path.relative_to(root)) for path in root.rglob('*')
@@ -99,6 +100,37 @@ jobs:
         run: |
           npm exec --prefix skills/mermaid-diagram-synthesizer -- \
             playwright install --with-deps chromium 2>&1 | tee "$EVIDENCE/chromium-install.log"
+
+      - name: Exercise the actual preflight browser without a provider
+        run: |
+          python3 - <<'PY' 2>&1 | tee "$EVIDENCE/browser-preflight.log"
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          root = Path.cwd()
+          spec = importlib.util.spec_from_file_location('acceptance_preflight',
+                                                       root / 'scripts/acceptance-preflight.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          status, diagnostic = module.probe_browser(root)
+          report = {
+              'schemaVersion': 1,
+              'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'scope': 'Actual browser-only preflight probe; not full T04-07 readiness',
+              'browser': status,
+              'diagnostic': diagnostic,
+              'providerInvoked': False,
+              'productionDiagramAcceptance': False,
+          }
+          (Path(os.environ['EVIDENCE']) / 'browser-preflight.json').write_text(
+              json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report, indent=2))
+          if status != 'smoke_pass':
+              raise SystemExit('The actual shared Playwright preflight probe failed')
+          PY
 
       - name: Run Python and independent source-provenance regressions
         run: |

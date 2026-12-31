@@ -1,6 +1,7 @@
 """Task-level sequential verification never confuses a plan with executed evidence."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -36,6 +37,23 @@ class TaskExecutorTests(unittest.TestCase):
     def run_task(self, *args):
         return subprocess.run([sys.executable, str(RUNNER), '--root', str(self.root),
                                '--catalog', str(self.catalog), *args], text=True, capture_output=True)
+
+    def bundle_task(self):
+        # Synthetic receipt fixtures do not exercise production build acceptance.
+        manifest = 'validation/manifest.json'
+        runtime = 'conductor/.runtime/diagram_carepath_20270101_abc123'
+        paths = {stage: f'{runtime}/{stage}/bundle-snapshot.json'
+                 for stage in ('baseline', 'candidate')}
+        for stage, relative in paths.items():
+            file = self.root / relative
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(json.dumps({'fixture': stage}))
+        (self.root / manifest).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / manifest).write_text(json.dumps({'schemaVersion': 1, 'bundle': paths}))
+        item = task('T03-10', inputs=[manifest])
+        item['writes'].append(manifest)
+        item['bundleManifest'] = manifest
+        return item, paths
 
     def test_rejects_cyclic_task_dependencies(self):
         self.write([task('T01-01', ['T01-02']), task('T01-02', ['T01-01'])])
@@ -126,6 +144,138 @@ class TaskExecutorTests(unittest.TestCase):
         item = task('T01-01', command=['pnpm', 'exec', 'tsx', '-e', 'process.exit(0)'])
         self.write([item])
         self.assertEqual(self.run_task('--check').returncode, 2)
+
+    def test_bundle_receipt_binds_exact_generated_track_snapshots(self):
+        item, paths = self.bundle_task()
+        self.write([item])
+        result = self.run_task('--verify', item['id'])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout)
+        for stage, role in [('baseline', 'inputs'), ('candidate', 'outputs')]:
+            with self.subTest(stage=stage):
+                checksum = hashlib.sha256((self.root / paths[stage]).read_bytes()).hexdigest()
+                self.assertEqual(receipt[role][paths[stage]], checksum)
+        self.assertFalse((self.root / 'conductor/.runtime/carepath').exists())
+        self.assertEqual(json.loads(self.run_task('--next').stdout)['status'], 'complete')
+
+    def test_bundle_snapshot_drift_invalidates_receipt_and_dependents(self):
+        for stage in ('baseline', 'candidate'):
+            for change in ('modify', 'move'):
+                with self.subTest(stage=stage, change=change):
+                    item, paths = self.bundle_task()
+                    dependent = task('T03-11', deps=[item['id']])
+                    self.write([item, dependent])
+                    self.assertEqual(self.run_task('--verify', item['id']).returncode, 0)
+                    self.assertEqual(self.run_task('--verify', dependent['id']).returncode, 0)
+                    file = self.root / paths[stage]
+                    if change == 'modify':
+                        file.write_text('{"fixture":"changed"}')
+                    else:
+                        file.rename(file.with_suffix('.moved'))
+                    listed = json.loads(self.run_task('--list').stdout)['tasks']
+                    self.assertEqual([entry['verified'] for entry in listed], [False, False])
+                    self.assertEqual(self.run_task('--verify', dependent['id']).returncode, 2)
+                    next_result = json.loads(self.run_task('--next').stdout)
+                    if stage == 'baseline' and change == 'move':
+                        self.assertEqual(next_result['status'], 'blocked')
+                    else:
+                        self.assertEqual(next_result['task']['id'], item['id'])
+
+    def test_missing_bundle_snapshots_block_verification_and_report_their_roles(self):
+        for stage in ('baseline', 'candidate'):
+            with self.subTest(stage=stage):
+                item, paths = self.bundle_task()
+                self.write([item])
+                (self.root / paths[stage]).unlink()
+                result = self.run_task('--verify', item['id'])
+                self.assertEqual(result.returncode, 2, result.stdout)
+                receipt = json.loads(result.stdout)
+                self.assertEqual(receipt['status'], 'blocked')
+                self.assertIsNone(receipt['testFirstRun'])
+                self.assertEqual(receipt['commands'], [])
+                self.assertIn(paths[stage], result.stdout)
+                next_result = self.run_task('--next')
+                next_task = json.loads(next_result.stdout)
+                if stage == 'baseline':
+                    self.assertEqual(next_result.returncode, 2, next_result.stdout)
+                    self.assertIn(paths[stage], next_task['blockedPrerequisites'])
+                else:
+                    self.assertEqual(next_result.returncode, 0, next_result.stdout)
+                    self.assertEqual(next_task['status'], 'ready')
+                    self.assertIn(paths[stage], next_task['missingOutputs'])
+
+    def test_invalid_bundle_manifest_bindings_fail_closed(self):
+        item, paths = self.bundle_task()
+        invalid = [
+            None, 'not json', [], {'schemaVersion': 1}, {'schemaVersion': 1, 'bundle': []},
+            {'schemaVersion': 2, 'bundle': paths},
+            {'schemaVersion': 1, 'bundle': {'baseline': paths['baseline']}},
+            {'schemaVersion': 1, 'bundle': {'candidate': paths['candidate']}},
+        ]
+        for bad_path in (None, '', '../outside.json', '/outside.json', './snapshot.json',
+                         'runtime//snapshot.json', paths['baseline'], item['bundleManifest']):
+            invalid.append({'schemaVersion': 1, 'bundle': {**paths, 'candidate': bad_path}})
+        self.write([item])
+        for content in invalid:
+            with self.subTest(content=content):
+                self.bundle_task()
+                self.assertEqual(self.run_task('--verify', item['id']).returncode, 0)
+                if content is None:
+                    (self.root / item['bundleManifest']).unlink()
+                else:
+                    (self.root / item['bundleManifest']).write_text(
+                        content if isinstance(content, str) else json.dumps(content))
+                self.assertFalse(json.loads(self.run_task('--list').stdout)['tasks'][0]['verified'])
+                result = self.run_task('--verify', item['id'])
+                self.assertEqual(result.returncode, 2, result.stdout)
+                self.assertIsNone(json.loads(result.stdout)['testFirstRun'])
+                self.assertEqual(self.run_task('--next').returncode, 2)
+                self.assertFalse(json.loads(self.run_task('--list').stdout)['tasks'][0]['verified'])
+
+    def test_linked_or_directory_bundle_snapshots_cannot_be_accepted(self):
+        for stage in ('baseline', 'candidate'):
+            for kind in ('symlink', 'directory'):
+                with self.subTest(stage=stage, kind=kind):
+                    item, paths = self.bundle_task()
+                    unsafe = f'{stage}-{kind}.json'
+                    if kind == 'symlink':
+                        (self.root / unsafe).symlink_to(self.root / paths[stage])
+                    else:
+                        (self.root / unsafe).mkdir()
+                    (self.root / item['bundleManifest']).write_text(json.dumps({
+                        'schemaVersion': 1, 'bundle': {**paths, stage: unsafe}}))
+                    self.write([item])
+                    result = self.run_task('--verify', item['id'])
+                    self.assertEqual(result.returncode, 2, result.stdout)
+                    self.assertIsNone(json.loads(result.stdout)['testFirstRun'])
+
+    def test_verification_cannot_mutate_manifest_bound_snapshots(self):
+        for stage in ('baseline', 'candidate'):
+            with self.subTest(stage=stage):
+                item, paths = self.bundle_task()
+                module = f'mutate_{stage}'
+                (self.root / f'{module}.py').write_text(
+                    'import unittest\nfrom pathlib import Path\n'
+                    'class MutationTest(unittest.TestCase):\n'
+                    '    def test_change_snapshot(self):\n'
+                    f'        Path({paths[stage]!r}).write_text("changed")\n')
+                item['reads'] = [f'{module}.py']
+                item['verify'] = [['python3', '-m', 'unittest', module]]
+                self.write([item])
+                result = self.run_task('--verify', item['id'])
+                self.assertEqual(result.returncode, 1, result.stdout)
+                receipt = json.loads(result.stdout)
+                self.assertEqual(receipt['commands'][0]['exitCode'], 0)
+                self.assertIn('mutated', result.stdout)
+
+    def test_bundle_manifest_field_requires_a_declared_normalized_input(self):
+        for path in (None, '', '../manifest.json', './manifest.json', 'undeclared.json'):
+            with self.subTest(path=path):
+                item = task('T03-10', inputs=['manifest.json'])
+                item['bundleManifest'] = path
+                self.write([item])
+                result = self.run_task('--check')
+                self.assertEqual(result.returncode, 2, result.stdout)
 
     def test_node_builtin_contract_verification_allowed_but_not_arbitrary_scripts(self):
         item = task('T01-01', command=['node', '--experimental-strip-types', '--test',

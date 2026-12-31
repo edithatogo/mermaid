@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "task-pages-green.log",
+  "originalBytes": 560,
+  "originalSha256": "b72a955c77d1ba3e5b1f66c6a8c87b23f6d9666e591a1bfd3f9fcff165705ff7",
+  "encoding": "utf-8",
+  "text": "test_bundle_manifest_roles_are_visible_in_task_instructions (test_task_pages.TaskPagesTests.test_bundle_manifest_roles_are_visible_in_task_instructions) ... ok\ntest_preserves_progress_only_while_contracts_are_unchanged (test_task_pages.TaskPagesTests.test_preserves_progress_only_while_contracts_are_unchanged) ... ok\ntest_writes_idempotent_docs_and_detects_stale_pages (test_task_pages.TaskPagesTests.test_writes_idempotent_docs_and_detects_stale_pages) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 1.207s\n\nOK\n"
+}

@@ -30,6 +30,23 @@ def page(task: dict) -> str:
     env = ' '.join(f'{key}={shlex.quote(value)}' for key, value in task.get('environment', {}).items())
     prefix = (env + ' ') if env else ''
     checks = '\n\n'.join(f'```bash\n{prefix}{shlex.join(command)}\n```' for command in task['verify'])
+    bundle_section = ''
+    edit_scope = 'No other source or shared-core files may be modified. Source outside the declared paths requires a separately owned task/track update.'
+    if task.get('bundleManifest'):
+        bundle_section = f'''
+
+## Manifest-bound bundle artifacts
+
+Read the exact workspace-relative paths from `{task['bundleManifest']}`:
+
+- `bundle.baseline` is a required receipt input. Preserve this baseline snapshot.
+- `bundle.candidate` is a required receipt output. The task may write this candidate snapshot at its manifest-declared path.
+
+Both paths must resolve to regular files within this checkout, without symlinks.
+Changing either path or its file content invalidates the receipt. Missing or
+malformed bindings block verification; a generated track ID does not change
+these roles.'''
+        edit_scope = 'No source or shared-core files outside the declared paths and manifest-bound candidate artifact may be modified. Other edits require a separately owned task/track update.'
     return f'''# {task['id']} — {task['title']}
 
 **Owner track:** `{task['track']}`
@@ -50,11 +67,11 @@ def page(task: dict) -> str:
 
 {paths(task['writes'])}
 
-No other source or shared-core files may be modified. Source outside the declared paths requires a separately owned task/track update.
+{edit_scope}
 
 ## Prerequisites (must exist on this checkout)
 
-{paths(task['inputs'])}
+{paths(task['inputs'])}{bundle_section}
 
 ## Test-first command
 

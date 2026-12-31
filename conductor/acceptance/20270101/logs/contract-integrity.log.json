@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "contract-integrity.log",
+  "originalBytes": 792,
+  "originalSha256": "f4720174497f3a6ba2408ec89d8842718c74ac44bd8b649e31faeb41031e72b4",
+  "encoding": "utf-8",
+  "text": "✔ valid complete artifact passes in a non-Git fixture (39.848585ms)\n✔ rejects missing, duplicate, or malformed contract records (31.978942ms)\n✔ rejects altered source content and missing files (16.124274ms)\n✔ rejects changed root and Mermaid package manifests (20.636787ms)\n✔ rejects changed or missing lockfile provenance (24.925656ms)\n✔ rejects unrecorded pnpm lockfile even when package manager metadata is unset (13.904249ms)\n✔ rejects missing manifest hashes and unsafe path traversal (11.789652ms)\n✔ rejects source symlinks that escape the repository (15.011125ms)\n✔ requires an existing Git ancestor when the artifact records a revision (131.988043ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 769.496916\n"
+}

@@ -1145,14 +1145,9 @@
       "description": "Capture pristine baseline and candidate release builds, run geometry/matrix/security/axe, and enforce <500-byte eager impact with lazy implementation chunk.",
       "dependsOn": ["T03-05", "T03-07", "T03-08", "T03-09"],
       "reads": ["skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts"],
-      "writes": [
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
-        "conductor/.runtime/carepath/candidate/bundle-snapshot.json"
-      ],
-      "inputs": [
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
-        "conductor/.runtime/carepath/baseline/bundle-snapshot.json"
-      ],
+      "writes": ["packages/mermaid/src/diagrams/carepath/validation/manifest.json"],
+      "inputs": ["packages/mermaid/src/diagrams/carepath/validation/manifest.json"],
+      "bundleManifest": "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
       "testFirst": [
         "node",
         "--import",
@@ -1389,9 +1384,20 @@
       "title": "Verify provider and browser preflight",
       "description": "Confirm explicit provider command/model and actual Chromium availability without exposing secret values or asserting fake acceptance.",
       "dependsOn": ["T01-04", "T04-02"],
-      "reads": ["scripts/acceptance-preflight.py"],
+      "reads": [
+        "scripts/acceptance-preflight.py",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts"
+      ],
       "writes": ["scripts/acceptance-preflight.py"],
-      "inputs": ["packages/mermaid/package.json", "scripts/acceptance-preflight.py"],
+      "inputs": [
+        "packages/mermaid/package.json",
+        "scripts/acceptance-preflight.py",
+        "skills/mermaid-diagram-synthesizer/package.json",
+        "skills/mermaid-diagram-synthesizer/package-lock.json",
+        "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+      ],
       "testFirst": ["python3", "scripts/acceptance-preflight.py", "--diagram", "carepath"],
       "verify": [["python3", "scripts/acceptance-preflight.py", "--diagram", "carepath"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",

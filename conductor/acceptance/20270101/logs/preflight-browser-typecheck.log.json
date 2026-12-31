@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "preflight-browser-typecheck.log",
+  "originalBytes": 233,
+  "originalSha256": "ed153f446be643e3a2f69eae12b4917bf0eca0cd0d9a609a66bb63c02ef93ead",
+  "encoding": "utf-8",
+  "text": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 typecheck\n> tsc --noEmit\n\n\nEXIT_CODE=0\n"
+}

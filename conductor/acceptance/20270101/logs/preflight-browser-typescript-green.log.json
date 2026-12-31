@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "preflight-browser-typescript-green.log",
+  "originalBytes": 773,
+  "originalSha256": "a66c79458bd98343251fc2cb8dd56ffb79d5e81ecba5e71aa046f9b0ea0c50a4",
+  "encoding": "utf-8",
+  "text": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/browser-launch.test.ts tests/browser-preflight.test.ts tests/browser-runtime.test.ts\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n(node:113) ExperimentalWarning: vm.USE_MAIN_CONTEXT_DEFAULT_LOADER is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n Test Files  3 passed (3)\n      Tests  12 passed (12)\n   Start at  02:13:58\n   Duration  5.98s (transform 343ms, setup 0ms, import 2.08s, tests 3.04s, environment 1ms)\n\n\nEXIT_CODE=0\n"
+}

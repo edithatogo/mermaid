@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "installed-doctor.log",
+  "originalBytes": 203,
+  "originalSha256": "f774f263263c22b2d96c324d37be163bc7de98d972d619a5e890d9bdd1128a49",
+  "encoding": "utf-8",
+  "text": "{\n  \"schemaVersion\": 1,\n  \"mode\": \"installed\",\n  \"status\": \"installed\",\n  \"diagnostics\": [],\n  \"limitations\": [\n    \"No parser, full build, browser, provider or new-diagram acceptance is implied.\"\n  ]\n}\n"
+}

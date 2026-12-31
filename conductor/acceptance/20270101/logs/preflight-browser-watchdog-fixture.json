@@ -1,0 +1,9 @@
+{
+  "scope": "non-browser fixture: verify watchdog executes normal Node exit cleanup on stalled page creation",
+  "browserStatus": "smoke_fail",
+  "error": "Playwright Chromium process or page rendering failed; inspect the browser runner.",
+  "elapsedSeconds": 7.34,
+  "normalExitCleanupObserved": true,
+  "providerAcceptanceClaimed": false,
+  "realBrowserPassClaimed": false
+}

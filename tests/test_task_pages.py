@@ -1,4 +1,5 @@
 """Per-task instructions stay exactly bound to the machine task contracts."""
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -10,6 +11,28 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/generate-task-pages.py'
 
 
 class TaskPagesTests(unittest.TestCase):
+    def test_bundle_manifest_roles_are_visible_in_task_instructions(self):
+        spec = importlib.util.spec_from_file_location('task_pages', SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        task = {
+            'id': 'T03-10', 'track': 'track_03_geometry_visual_quality',
+            'title': 'Verify real bundle snapshots', 'description': 'Bind the real artifacts.',
+            'dependsOn': [], 'reads': [], 'writes': ['validation/manifest.json'],
+            'inputs': ['validation/manifest.json'], 'bundleManifest': 'validation/manifest.json',
+            'testFirst': ['python3', '-m', 'unittest', 'discover'],
+            'verify': [['python3', '-m', 'unittest', 'discover']],
+            'success': 'Current snapshot bytes passed.', 'blockedAction': 'Keep the task open.',
+        }
+        rendered = module.page(task)
+        self.assertIn('## Manifest-bound bundle artifacts', rendered)
+        self.assertIn('`validation/manifest.json`', rendered)
+        self.assertIn('`bundle.baseline` is a required receipt input', rendered)
+        self.assertIn('`bundle.candidate` is a required receipt output', rendered)
+        self.assertIn('Changing either path or its file content invalidates the receipt', rendered)
+        del task['bundleManifest']
+        self.assertNotIn('## Manifest-bound bundle artifacts', module.page(task))
+
     def test_preserves_progress_only_while_contracts_are_unchanged(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

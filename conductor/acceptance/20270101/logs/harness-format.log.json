@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "harness-format.log",
+  "originalBytes": 351,
+  "originalSha256": "5ce54cddd366808d534ae0922e39e35622c0466f1f12c214dd6d5c9bea626d43",
+  "encoding": "utf-8",
+  "text": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 format:check\n> prettier --check scripts tests package.json tsconfig.json vitest.config.ts\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+}

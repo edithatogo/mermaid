@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "preflight-browser-eslint.log",
+  "originalBytes": 181,
+  "originalSha256": "dc49ee0e1cbe5a4f13c415325223bdf715d09754b13f4faa7a6cfb26be89b2df",
+  "encoding": "utf-8",
+  "text": "[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`\n\nEXIT_CODE=0\n"
+}

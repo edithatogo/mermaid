@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "clientDate": "2027-01-01",
+  "dateBasis": "Australia/Brisbane",
+  "baseCommit": "59baaad3910778091ea6f05c932940df7a129e67",
+  "scope": "Local implementation and regression evidence; new published source requires its own hosted qualification",
+  "sourceFiles": {
+    ".github/workflows/mermaid-conductor-acceptance.yml": "1066197a065322758a01591122365b1348170266d9fb8c840197f5ce65673f7d",
+    "conductor/task-catalog.json": "1a9a55fa0c3d90254a617e055334f761cef85c4f7b11579462cd8c43fd583a26",
+    "conductor/tasks/T03-10.md": "9c926b76e8e0e66db98d16bcf2a360a9a87149681473159531b057b0686342d3",
+    "conductor/tasks/T04-07.md": "ec2b40c092e93db5c9358d948909e93463970152af3b01f14965ac56a8bf8311",
+    "scripts/acceptance-preflight.py": "b5099dabd35527a4612f78f1e25d31de433e3c3e0711bba0546f3ef11ee4b8ab",
+    "scripts/conductor-task.py": "906adc02e70eb643ceec92e1ece1d797564d103f086fedb74f3fa6948733ee5e",
+    "scripts/generate-task-pages.py": "a3429ea165126f1b20ae240f08adcc98a7b7d4c933bd30c61af664d640fb3df6",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts": "f84d7bc1cc9806cedcef7a1346eccfcf9d1ba0ba88d8228267f96c55bade6c15",
+    "skills/mermaid-diagram-synthesizer/tests/browser-launch.test.ts": "94dffc77d149ae46c5caab93da2c92fc60485db360f8afa3c1f3e84414f7147e",
+    "skills/mermaid-diagram-synthesizer/tests/browser-preflight.test.ts": "270c78fac450a7527e7bd9cf1c45738e6bb7af1cf85a0315db8f8de9c1bf4648",
+    "tests/test_acceptance_preflight.py": "d34079fc165c0e2e1e6b7ed88e386126d1790c3b101b8bfc5235c04b06fdcbb6",
+    "tests/test_conductor_tasks.py": "f2c80cd89f15e4c9a60e98b980f168f9cc265ce3f153e6686e649697342842fe",
+    "tests/test_task_pages.py": "2a4a594ae1d50817155d7eb29a3a409815c5f9f19717ae10be3083ec88a81f9e"
+  },
+  "checks": {
+    "fullPython": {
+      "passed": 70,
+      "log": "logs/python-tests-final.log.json"
+    },
+    "independentNodeProvenance": {
+      "passed": 9,
+      "log": "logs/contract-integrity.log.json"
+    },
+    "focusedBrowserPython": {
+      "passed": 10,
+      "log": "logs/preflight-browser-python-green.log.json"
+    },
+    "focusedBrowserTypeScript": {
+      "passed": 12,
+      "skipped": 0,
+      "log": "logs/preflight-browser-typescript-green.log.json"
+    },
+    "harnessTypes": "logs/preflight-browser-typecheck.log.json",
+    "harnessFormatting": "logs/preflight-browser-format.log.json",
+    "repositoryFormatting": "logs/repository-format.log.json",
+    "scopedTypedLint": "logs/preflight-browser-eslint.log.json",
+    "actualLocalBrowser": "logs/preflight-browser-local-probe.json"
+  },
+  "providerInvoked": false,
+  "productionDiagramAcceptance": false
+}

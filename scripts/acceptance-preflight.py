@@ -12,6 +12,45 @@ import subprocess
 import sys
 
 
+def probe_browser(root: Path) -> tuple[str, str | None]:
+    """Exercise the runner's browser selection without invoking a provider."""
+    source = r"""
+// Normal Node exit runs Playwright's child-process cleanup before the outer deadline.
+const deadline = setTimeout(() => process.exit(1), 7000);
+try {
+  const moduleUrl = new URL('./scripts/lib/browser-core.ts', import.meta.url);
+  process.chdir(process.argv[1]);
+  const { launchBrowser } = await import(moduleUrl.href);
+  const browser = await launchBrowser(5000);
+  try {
+    const page = await browser.newPage();
+    await page.goto('data:text/html,%3Chtml%3E%3Cbody%3Ebrowser-ok%3C/body%3E%3C/html%3E', {
+      waitUntil: 'load', timeout: 1000,
+    });
+    if (await page.locator('body').innerText({ timeout: 1000 }) !== 'browser-ok') {
+      throw new Error('Browser smoke page did not render the expected body.');
+    }
+  } finally {
+    await browser.close();
+  }
+  process.stdout.write('browser-ok\n');
+} finally {
+  clearTimeout(deadline);
+}
+"""
+    try:
+        probe = subprocess.run(
+            ['node', '--import', 'tsx', '--input-type=module', '--eval', source, str(root.resolve())],
+            cwd=root / 'skills/mermaid-diagram-synthesizer',
+            capture_output=True, text=True, timeout=8, check=False,
+        )
+        if probe.returncode == 0 and probe.stdout.strip() == 'browser-ok':
+            return 'smoke_pass', None
+        return 'smoke_fail', 'Playwright Chromium process or page rendering failed; inspect the browser runner.'
+    except (OSError, subprocess.TimeoutExpired):
+        return 'smoke_blocked', 'Playwright Chromium could not complete a real page within eight seconds.'
+
+
 def inspect(root: Path, diagram: str) -> dict:
     blockers: list[str] = []
     provider_ok = False
@@ -58,24 +97,9 @@ def inspect(root: Path, diagram: str) -> dict:
         blockers.append('Node.js executable is not available.')
     browser = 'not_executed'
     if not blockers:
-        binary = os.environ.get('CHROMIUM_EXECUTABLE_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
-        if not binary:
-            blockers.append('No Chromium executable was found for a real browser probe.')
-            browser = 'missing'
-        else:
-            try:
-                probe = subprocess.run([binary, '--headless', '--no-sandbox', '--disable-gpu',
-                                        '--disable-dev-shm-usage', '--disable-background-networking',
-                                        '--dump-dom', 'data:text/html,%3Chtml%3E%3Cbody%3Ebrowser-ok%3C/body%3E%3C/html%3E'],
-                                       capture_output=True, text=True, timeout=8, check=False)
-                if probe.returncode == 0 and 'browser-ok' in probe.stdout:
-                    browser = 'smoke_pass'
-                else:
-                    browser = 'smoke_fail'
-                    blockers.append('Chromium process or page rendering failed; inspect the browser runner.')
-            except (OSError, subprocess.TimeoutExpired):
-                browser = 'smoke_blocked'
-                blockers.append('Chromium could not complete a real page within eight seconds.')
+        browser, error = probe_browser(root)
+        if error:
+            blockers.append(error)
     return {'schemaVersion': 1, 'status': 'blocked' if blockers else 'ready',
             'diagram': diagram, 'providerConfigured': provider_ok, 'browser': browser,
             'blockers': blockers,

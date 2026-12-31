@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "scoped-lint.log",
+  "originalBytes": 660,
+  "originalSha256": "ad03b927b6d9f0cd29e2aba8698f30b4839e9ed903c659b8dfca120fef271c7d",
+  "encoding": "utf-8",
+  "text": "[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`\n\n/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts\n  45:3  warning  Prefer using nullish coalescing operator (`??=`) instead of an assignment expression, as it is simpler to read  @typescript-eslint/prefer-nullish-coalescing\n  48:3  warning  Prefer using nullish coalescing operator (`??=`) instead of an assignment expression, as it is simpler to read  @typescript-eslint/prefer-nullish-coalescing\n\n✖ 2 problems (0 errors, 2 warnings)\n\n"
+}

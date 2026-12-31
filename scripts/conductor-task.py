@@ -101,6 +101,9 @@ def validate(catalog: dict) -> list[dict]:
                 raise ValueError(f'{id}: {field} must be an array of strings')
         if not all(relpath(x) for f in ('reads', 'writes', 'inputs') for x in t[f]):
             raise ValueError(f'{id}: path escape or invalid source path')
+        if 'bundleManifest' in t and (not relpath(t['bundleManifest']) or
+                                      t['bundleManifest'] not in t['inputs']):
+            raise ValueError(f'{id}: bundleManifest must name a normalized, declared input')
         if not isinstance(t.get('testFirst'), list) or not safe_argv(t['testFirst']):
             raise ValueError(f'{id}: unsafe/missing test-first command')
         environment = t.get('environment', {})
@@ -158,6 +161,34 @@ def file_digest(root: Path, relative: str) -> str | None:
     return None
 
 
+def task_paths(root: Path, task: dict) -> tuple[list[str], list[str]]:
+    """Bind bundle snapshots to the same manifest paths used by the quality gate."""
+    inputs, outputs = list(task['inputs']), list(task['writes'])
+    if 'bundleManifest' not in task:
+        return inputs, outputs
+    filename = task['bundleManifest']
+    file = root / filename
+    if not file.is_file() or file_digest(root, filename) is None:
+        raise ValueError(f'Missing/unsafe bundle manifest: {filename}')
+    manifest = json.loads(file.read_text(encoding='utf8'))
+    if (not isinstance(manifest, dict) or manifest.get('schemaVersion') != 1 or
+            not isinstance(manifest.get('bundle'), dict)):
+        raise ValueError(f'Invalid bundle manifest: {filename}')
+    seen = {filename}
+    for stage, paths in (('baseline', inputs), ('candidate', outputs)):
+        relative = manifest['bundle'].get(stage)
+        if not relpath(relative) or relative in seen:
+            raise ValueError(f'Invalid bundle.{stage} snapshot path in {filename}: {relative}')
+        seen.add(relative)
+        snapshot = root / relative
+        if (snapshot.exists() or snapshot.is_symlink()) and (
+                not snapshot.is_file() or file_digest(root, relative) is None):
+            raise ValueError(f'Unsafe/non-file bundle.{stage} snapshot: {relative}')
+        if relative not in paths:
+            paths.append(relative)
+    return inputs, outputs
+
+
 def receipt_path(root: Path, id: str) -> Path:
     return root / 'conductor/.runtime/task-receipts' / f'{id}.json'
 
@@ -194,11 +225,12 @@ def accepted(root: Path, task: dict, mapping: dict[str, dict], visiting: set[str
         if (not isinstance(first, dict) or first.get('argv') != task['testFirst']
             or first.get('exitCode') != 0):
             return False
-        if data['inputs'] != {p: file_digest(root, p) for p in task['inputs']}:
+        inputs, outputs = task_paths(root, task)
+        if data['inputs'] != {p: file_digest(root, p) for p in inputs}:
             return False
         if data.get('reads') != {p: file_digest(root, p) for p in task['reads']}:
             return False
-        if data.get('outputs') != {p: file_digest(root, p) for p in task['writes']}:
+        if data.get('outputs') != {p: file_digest(root, p) for p in outputs}:
             return False
         if any(value is None for value in data['outputs'].values()):
             return False
@@ -227,7 +259,12 @@ def verify(root: Path, task: dict, mapping: dict[str, dict]) -> dict:
     missing_deps = [d for d in task['dependsOn'] if not accepted(root, mapping[d], mapping)]
     if missing_deps:
         record['diagnostics'].append(f'Unverified dependencies: {", ".join(missing_deps)}')
-    for input in task['inputs']:
+    try:
+        inputs, outputs = task_paths(root, task)
+    except (OSError, ValueError, TypeError) as error:
+        record['diagnostics'].append(f'Invalid bundle bindings: {error}')
+        inputs, outputs = task['inputs'], task['writes']
+    for input in inputs:
         checksum = file_digest(root, input)
         if checksum is None:
             record['diagnostics'].append(f'Missing/unsafe prerequisite: {input}')
@@ -239,7 +276,7 @@ def verify(root: Path, task: dict, mapping: dict[str, dict]) -> dict:
             record['diagnostics'].append(f'Missing/unsafe read-only context: {relative}')
         else:
             record['reads'][relative] = checksum
-    for filename in task['writes']:
+    for filename in outputs:
         checksum = file_digest(root, filename)
         if checksum is None:
             record['diagnostics'].append(f'Missing/unsafe owned output: {filename}')
@@ -290,15 +327,21 @@ def verify(root: Path, task: dict, mapping: dict[str, dict]) -> dict:
     else:
         record['status'] = 'pass'
         # Tests are not permitted to mutate their own source inputs unnoticed.
-        if record['inputs'] != {p: file_digest(root, p) for p in task['inputs']}:
+        try:
+            inputs, outputs = task_paths(root, task)
+        except (OSError, ValueError, TypeError) as error:
             record['status'] = 'fail'
-            record['diagnostics'].append('Verification command mutated a prerequisite input')
+            record['diagnostics'].append(f'Verification command invalidated bundle bindings: {error}')
+        else:
+            if record['inputs'] != {p: file_digest(root, p) for p in inputs}:
+                record['status'] = 'fail'
+                record['diagnostics'].append('Verification command mutated a prerequisite input')
+            if record['outputs'] != {p: file_digest(root, p) for p in outputs}:
+                record['status'] = 'fail'
+                record['diagnostics'].append('Verification command mutated an owned output')
         if record['reads'] != {p: file_digest(root, p) for p in task['reads']}:
             record['status'] = 'fail'
             record['diagnostics'].append('Verification command mutated read-only context')
-        if record['outputs'] != {p: file_digest(root, p) for p in task['writes']}:
-            record['status'] = 'fail'
-            record['diagnostics'].append('Verification command mutated an owned output')
     store(root, record)
     return record
 
@@ -335,18 +378,28 @@ def main() -> int:
         if not remaining:
             print(json.dumps({'schemaVersion': 1, 'status': 'complete'}))
             return 0
+        missing: set[str] = set()
+        diagnostics: list[str] = []
         for task in remaining:
-            if all(accepted(root, mapping[d], mapping) for d in task['dependsOn']) and all(
-                    file_digest(root, p) is not None for p in [*task['inputs'], *task['reads']]):
+            try:
+                inputs, outputs = task_paths(root, task)
+            except (OSError, ValueError, TypeError) as error:
+                diagnostics.append(f'{task["id"]}: invalid bundle bindings: {error}')
+                missing.add(task['bundleManifest'])
+                missing.update(p for p in [*task['inputs'], *task['reads']]
+                               if file_digest(root, p) is None)
+                continue
+            prerequisites = [p for p in [*inputs, *task['reads']] if file_digest(root, p) is None]
+            missing.update(prerequisites)
+            if all(accepted(root, mapping[d], mapping) for d in task['dependsOn']) and not prerequisites:
                 print(json.dumps({'schemaVersion': 1, 'status': 'ready', 'task': task,
-                                  'missingOutputs': [p for p in task['writes']
+                                  'missingOutputs': [p for p in outputs
                                                      if file_digest(root, p) is None]}, indent=2))
                 return 0
-        missing = sorted({p for task in remaining for p in [*task['inputs'], *task['reads']]
-                          if file_digest(root, p) is None})
         print(json.dumps({'schemaVersion': 1, 'status': 'blocked', 'remaining':
                           [task['id'] for task in remaining],
-                          'blockedPrerequisites': missing}))
+                          'blockedPrerequisites': sorted(missing),
+                          'diagnostics': diagnostics}))
         return 2
     if args.verify not in mapping:
         print(json.dumps({'schemaVersion': 1, 'status': 'blocked', 'reason': 'Unknown task id'}))

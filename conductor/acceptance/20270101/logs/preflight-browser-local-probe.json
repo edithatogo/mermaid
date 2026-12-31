@@ -1,0 +1,7 @@
+{
+  "scope": "genuine browser-only probe; no provider invoked",
+  "browser": "smoke_fail",
+  "error": "Playwright Chromium process or page rendering failed; inspect the browser runner.",
+  "elapsedSeconds": 6.057,
+  "providerAcceptanceClaimed": false
+}
