@@ -70,6 +70,32 @@
       "qualification": "Real Chromium suite, release build, built-package type check and27atomic tasks passed, including T02-05/06. T03-06 testFirst and verification both exited0 with8passes; SGR colour codes hid its positive summary from the receipt parser. Full acceptance remains failed.",
       "repair": "Normalize only SGR display sequences in the admission view while preserving raw receipt streams; require test-level positive counts and reject failed/skipped/pending/todo cases.",
       "evidenceDirectory": "hosted/52972844172"
+    },
+    {
+      "commit": "0bc01776347881aeb676cdcae65990bca40575bd",
+      "runId": 52974357258,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/52974357258",
+      "status": "completed",
+      "conclusion": "success",
+      "artifactId": 18333532459,
+      "artifactSha256": "04a078549bf4efc0d305f5588663fd441745346b3c37336594c7c6d5a4fbabc3",
+      "harness": {
+        "total": 88,
+        "passed": 88,
+        "failed": 0,
+        "skipped": 0
+      },
+      "pythonPassed": 57,
+      "nodeProvenancePassed": 9,
+      "mermaidBuildAndBuiltTypes": "pass",
+      "fullLintRun": 52974357289,
+      "fullLintConclusion": "success",
+      "tasksVerified": 30,
+      "tasksExpected": 30,
+      "evidenceDirectory": "hosted/52974357258",
+      "separateUpstreamUnitRun": 52974357324,
+      "separateUpstreamUnitConclusion": "failure",
+      "separateUpstreamUnitFailure": "Root JSDOM runner incorrectly discovers seven isolated Node-harness test files; the independent harness itself passed all88tests."
     }
   ]
 }

@@ -1,0 +1,1226 @@
+[
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/.esbuild/util.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/scripts/codemirror-dedupe.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/scripts/e2e-diagram-scope.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/scripts/e2e-tier-scope.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/scripts/screenshot-sheets.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/scripts/triage-labels.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/.esbuild/dev-explorer/compare-versions.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/e2e/helpers/applitools.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/e2e/helpers/argos-metadata.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/e2e/helpers/mmd-snapshots.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/scripts/docs.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/scripts/docsBuildOrder.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/accessibility.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/config.appearance.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/config.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/config.usecase.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/defaultAppearanceDocs.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/defaultTheme.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/mermaid.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/mermaidAPI.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/profiler.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/setupGraphViewbox.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/styles.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/utils.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid-layout-elk/src/plugin.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid-layout-tidy-tree/src/layout.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid-example-diagram/src/exampleDiagram.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid-zenuml/src/zenumlRenderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/architecture.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/eventmodeling.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/gitGraph.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/info.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/packet.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/pie.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/radar.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/railroad.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/treeView.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/treeViewValueConverter.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/parser/tests/treemap.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/tests/context.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/tests/geometry.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/tests/grammar.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/tests/install.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer/tests/quality.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/examples/src/example.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagram-api/comments.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagram-api/diagram-orchestration.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagram-api/diagramAPI.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagram-api/frontmatter.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagram-api/regexes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/paletteCssGeneration.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/createGraph.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/createText.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/edgeCornerRadius.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/handle-markdown-text.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layoutFallback.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/render.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/splitText.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/unique-dom-ids.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/theme-agentflow-vars.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/theme-base-overrides.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/theme-dark.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/theme-nested-overrides.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/theme-redux-color-superset.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/theme-xychart.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/utils/gridPlacement.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/utils/imperativeState.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/utils/sanitizeDirective.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/utils/subGraphTitleMargins.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/headerDomainRules.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/homepageHeroCopy.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/noindexPages.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/ossHeroClass.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/pageMetadata.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/plausibleSettings.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/siteUrl.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics-lifecycle.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/agentflow-diagnostics.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/agentflow-link-style.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/agentflow-max-text-size.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/agentflow-render-positions.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/agentflow-semantic-model.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/agentflow-shape-catalogue.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/colorSlots.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/containerOrder.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/diagnostics.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/renderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/block/blockColorIndex.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/block/blockDB.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/block/layout.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/architecture/architecture.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/architecture/architectureSeed.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/architecture/svgDraw.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/class/classDiagram-colorIndex.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/class/classDiagram-styles.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/class/classDiagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/class/classTypes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/class/svgDraw.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/common/colorThemeGate.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/common/common.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/common/sanitizeMetadata.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/cynefin/cynefin.integration.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/cynefin/cynefin.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/er/erDb.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/error/errorRenderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/eventmodeling/eventmodeling.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/gantt/ganttDb.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/flowChartShapes.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/flowDb-dropped-subgraph-members.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/flowDb-elk-duplicate-subgraph.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/flowDb.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/flowDiagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/flowRenderer-elk-default.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/flowRenderer-v3-unified.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/info/info.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/git/gitGraph.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/kanban/kanban.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/kanban/kanbanLayout.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/mindmap/mindmap.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/mindmap/mindmapColors.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/mindmap/mindmapDb.getData.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/mindmap/mindmapLayout.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/packet/packet.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/packet/renderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/ishikawa/ishikawa.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/quadrant-chart/quadrantDb.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/radar/radar.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/abnfDetector.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/ebnfDetector.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/pegDetector.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/railroadDb.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/railroadDetector.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/railroadRenderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/styles.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/requirement/requirementDb.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/pie/pie.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/pie/pieRenderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/actorBandModel.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/actorSizing.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/keywordActors.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/lifelineStart.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/noteFontWeight.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/palettePicking.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/rectSectionFill.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/sequenceDiagram.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/sequenceRenderer.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sequence/svgDraw.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateDb.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateDiagram-colorIndex.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateDiagram-v2.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateDiagram.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateNoteEdge.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateNoteNode.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateRenderer-v3-unified.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/stateRenderer.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/swimlanes/lanePalette.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/swimlanes/swimlanesDiagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/timeline/timeline.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/treemap/utils.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/treeView/boxDrawingPreprocessor.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/treeView/db.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/treeView/icons.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/treeView/parser.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/user-journey/journeyDb.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/venn/vennPalette.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/venn/vennRenderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/usecase.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/xychart/xychartDb.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/wardley/wardleyBuilder.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/wardley/wardleyParser.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edgeMarker.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edgeStepAnimation.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.axisRoute.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.terminalLabels.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/lineJump.integration.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/lineJump.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/markers.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/nodes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/routePath.paths.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/routePath.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/theme/colorScheme.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/theme/exampleConfig.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/theme/redirect.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/docs/.vitepress/theme/siteBase.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/conformance/conformance.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/conformance/runner.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-attachment-mapping.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-blank-line-fold.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-comments.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-containment-cycle.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-edge-instruction.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-edge-semantic.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-empty-metadata.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-metadata.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-flow-self-reference.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-flowchart-parity.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-global.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-inline-metadata-mapping.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-mappings.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-no-validation.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-prototype-keys.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-metadata-trailing-comma.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-subgraph-span.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-tool-validators.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow-yaml-error-position.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/agentflow/parser/agentflow.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/block/parser/block.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4Boundary.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4Component.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4Container.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4Diagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4NamedAttributes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4Person.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4PersonExt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/c4/parser/c4System.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/class/parser/class.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/er/parser/subgraph.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/gantt/parser/gantt.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-arrows.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-comments.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-direction.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-edges.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-huge.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-interactions.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-lines.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-md-string.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-node-data.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-singlenode.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-style.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-text.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow-vertice-chaining.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/flow.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/flowchart/parser/subgraph.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/quadrant-chart/parser/quadrant.jison.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/parser/abnfDiagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/parser/ebnfDiagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/parser/pegDiagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/railroad/parser/railroadDiagram.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/requirement/parser/requirementDiagram.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/parser/state-parser.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/state/parser/state-style.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/sankey/parser/sankey.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/user-journey/parser/journey.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/venn/parser/venn.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/xychart/chartBuilder/textDimensionCalculator.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/xychart/parser/xychart.jison.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/common/index.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/cose-bilkent/cytoscape-setup.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/cose-bilkent/layout.test.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.spec.js"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/aggregateValidate.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/backends.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/fixtureFreshness.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/fixtureMetadata.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/fixtureSizes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/layout-fixtures.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/parseToLayoutData.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/ddlt/sizeCapture.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/edgeLabels.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/groups.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/index.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/labelGeometry.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/labelSpacing.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/layoutCore.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/lineHops.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/performance.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/placement.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/router.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/routerCompatibility.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/routerConstraint.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/routerInstrumentation.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/routerPlanning.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/routerSearch.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/routerTopology.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/simple.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/testMatrix.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/grid/wide-label-crossings.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/available-width.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/contract.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/fallback.dagre.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/fallback.labels.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/fallback.restore.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/fallback.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/groups.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/inner-edges.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/inputs.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/layered.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/layoutData.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/render.measure.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layered/spacing.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layout-utils/helpers.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layout-utils/scoreLayout.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/layout-utils/validateLayout.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/10-node-placement.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/14-messy-layout.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/15-border-hugging-compare.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/15-border-hugging-lr.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/16-intake-cycle-lr.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/4-car-fun-sales-tb.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/5-car-fun-sales-wide-tb.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/6-legal-constr-sales.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/7-car-sales-constr.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/8-query-process-2.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/mermaid-work.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/pebr-3-process-too-wide-in-lane.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/phase2.layering.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/query-process.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/simple-2.ddlt.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/blockArrow.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/bpmnIconPack.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/bpmnIntersect.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/bpmnShapeRendering.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/c4LabelHelper.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/defaultMindmapNode.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/handDrawnShapeStyles.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/labelContainment.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/labelImageUtils.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/squareRect.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/stadium.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/rendering-elements/shapes/util.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/xychart/chartBuilder/components/chartTitle.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/xychart/chartBuilder/components/legend.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/arrowTypes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/arrowheadSpread.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/defaultPreset.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/elkOptionCatalogue.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/geometry.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/hostConfigSync.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/nestedEdgeOrder.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/render.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/subgraphFeedbackEdges.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/elk/__tests__/terminalLabels.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/alignedEdgeStraightening.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/anchoredNodes.laneModel.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/anchoredNodes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/direction.endpointClip.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/direction.geometry.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/direction.lr.transform.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/direction.materializedGeometry.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/direction.portSwap.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/direction.sharedTrackNudging.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/direction.terminalStub.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/edgeLabelNodes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/edgeLabelRanks.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/helpers.laneHeights.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/helpers.prepareLayout.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/laneOrdering.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/laneTitleBands.pooled.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/laneTitleBands.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/lanes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/lrTransform.anchorFootprint.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/lrTransform.emptyLane.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/nestedGroupInLane.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/nestedGroupSizing.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase0.helpers.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase1.cycles.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase2.compact.lanes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase2.compact.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase2.layering.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase3.ordering.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase4.coordinates.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase4.lanes.columns.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase4.lanes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/phase5.pipeline.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/pipeline.hoe.lr.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/pipeline.knsv3.lr.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/pipeline.lr.e2e.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/portSeparation.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/postProcessing.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/routeTouches.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/salesProcessRoutes.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/sameRankDetour.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/siblingFaces.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/sourceOrder.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/terminalGeometry.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/terminalLegAlignment.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/direction/geometry.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.crossing.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.detour.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.issues.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.repro_crossing.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.router.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.wide_node.spec.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/utils/lineWithOffset.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/eventmodeling/parser.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/git/gitGraphParser.ts"
+  },
+  {
+    "file": "/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/git/gitGraphRenderer.ts"
+  }
+]

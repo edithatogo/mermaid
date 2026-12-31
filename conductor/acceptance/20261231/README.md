@@ -1,5 +1,25 @@
 # Installed workspace acceptance — 31 December 2026
 
+## Thirty-task hosted milestone and environment integration
+
+At `0bc01776347881aeb676cdcae65990bca40575bd`,
+[installed acceptance 52974357258](https://github.com/edithatogo/mermaid/actions/runs/52974357258)
+passed **all 30 provider-independent task contracts**, with fresh receipts,
+**88 Chromium-inclusive harness tests and zero skips**, 57 Python regressions,
+and the canonical Mermaid build and built-package type check.
+[Full lint](https://github.com/edithatogo/mermaid/actions/runs/52974357289) passed.
+The [actual artifacts](hosted/52974357258/README.md) retain that source checkpoint.
+
+The separate upstream Unit Tests workflow discovered the seven isolated harness
+files under its JSDOM configuration and failed those files. Its 400 executed
+upstream test files passed. The following integration repair assigns the harness
+only to its existing Node/Chromium workflow and aligns that workflow's triggers
+with upstream Unit Tests. A before/after discovery comparison retains **all 401
+upstream files** and removes exactly the seven harness files from the wrong
+environment. The harness's 88 tests and zero-skip requirement remain unchanged.
+The [failed upstream log and discovery evidence](hosted/52974357324/README.md)
+are retained; the subsequent source still requires its own hosted verification.
+
 ## Initial local execution checkpoint
 
 **T01-04 is complete in an authentic Mermaid checkout. All eight Track 01

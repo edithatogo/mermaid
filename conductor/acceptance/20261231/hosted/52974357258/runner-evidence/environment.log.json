@@ -1,0 +1,7 @@
+{
+  "format": "exact-process-log-v1",
+  "originalFileName": "_temp/mermaid-conductor-acceptance/environment.log",
+  "sha256": "b498bb6e73e22840c3679ce9b01822561fc17a3bc968d696e085e603944dde84",
+  "encoding": "utf-8",
+  "text": "0bc01776347881aeb676cdcae65990bca40575bd\n 6e8f9a860bcdd6a2c423473c12e745200688c633 .agents/plugins/conductor (conductor-v0.4.1-18-g6e8f9a8)\nv24.24.0\n11.21.3\n10.30.3\nPython 3.14.4\n"
+}

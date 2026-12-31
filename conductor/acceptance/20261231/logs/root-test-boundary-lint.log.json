@@ -1,0 +1,8 @@
+{
+  "format": "exact-process-log-v1",
+  "originalFileName": "root-test-boundary-lint.log",
+  "sha256": "4b26e86573abb5abbed064058ad9ba1b377a4eadbd38d84469a6bcecf2160deb",
+  "encoding": "utf-8",
+  "text": "[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`\n",
+  "exitCode": 0
+}

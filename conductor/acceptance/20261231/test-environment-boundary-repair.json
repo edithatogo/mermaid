@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "0bc01776347881aeb676cdcae65990bca40575bd",
+  "reviewer": "overlay_acceptance",
+  "reviewScope": "Read-only source diff and execution-boundary review",
+  "reviewConclusion": "no_blocking_findings",
+  "upstreamDiscoveryBefore": 408,
+  "upstreamDiscoveryAfter": 401,
+  "filesReassignedToExistingIsolatedProject": 7,
+  "unexpectedDiscoveryChanges": 0,
+  "isolatedHarnessExpectedCases": 88,
+  "isolatedHarnessZeroSkipRequired": true,
+  "triggerParityWithUpstreamUnitTests": true,
+  "manualDispatchRetained": true,
+  "upstreamPackageSourcesChanged": false,
+  "coverageSettingsChanged": false,
+  "sourceHashes": {
+    "vite.config.ts": "91667be3b4bf90f850845f00fa8652dd412fef42af5af39099b59f83f8637bdf",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "6df13bbfe54fcf38eb31b1fa27608b5e96613680968c0e829004c59b331ce0cd"
+  },
+  "hostedVerification": "Required on subsequent published commit for upstream Unit Tests, Lint and installed acceptance."
+}

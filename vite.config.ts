@@ -18,6 +18,8 @@ export default defineConfig({
     setupFiles: ['./packages/mermaid/src/tests/setup.ts'],
     exclude: [
       ...defaultExclude,
+      // This isolated Node project is fully exercised by installed Conductor CI.
+      'skills/mermaid-diagram-synthesizer/**',
       'e2e/rendering/**',
       'e2e/other/**',
       './tests/**',

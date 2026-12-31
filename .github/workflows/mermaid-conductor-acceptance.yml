@@ -4,8 +4,10 @@ name: Installed Mermaid Conductor acceptance
 
 on:
   push:
-    branches:
-      - 'conductor/mermaid-plan-*'
+    branches-ignore:
+      - 'renovate/**'
+  pull_request:
+  merge_group:
   workflow_dispatch:
 
 permissions:

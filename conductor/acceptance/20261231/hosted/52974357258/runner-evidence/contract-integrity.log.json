@@ -1,0 +1,7 @@
+{
+  "format": "exact-process-log-v1",
+  "originalFileName": "_temp/mermaid-conductor-acceptance/contract-integrity.log",
+  "sha256": "5f882a0efad7b0c1bf43a2110a04f66ac787b82b3352064cd456b3cef4073a18",
+  "encoding": "utf-8",
+  "text": "✔ valid complete artifact passes in a non-Git fixture (13.898593ms)\n✔ rejects missing, duplicate, or malformed contract records (5.675699ms)\n✔ rejects altered source content and missing files (3.223505ms)\n✔ rejects changed root and Mermaid package manifests (9.727552ms)\n✔ rejects changed or missing lockfile provenance (8.988362ms)\n✔ rejects unrecorded pnpm lockfile even when package manager metadata is unset (4.373654ms)\n✔ rejects missing manifest hashes and unsafe path traversal (4.779621ms)\n✔ rejects source symlinks that escape the repository (3.016001ms)\n✔ requires an existing Git ancestor when the artifact records a revision (41.877215ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 190.013062\n"
+}

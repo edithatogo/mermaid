@@ -1,0 +1,20 @@
+{
+  "beforeCount": 408,
+  "afterCount": 401,
+  "removedFromRootDiscovery": [
+    "skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/context.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/grammar.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/install.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/quality.test.ts"
+  ],
+  "unexpectedRemovals": [],
+  "newRootTests": [],
+  "isolatedHarnessCount": 7,
+  "isolatedHarnessLastHostedCases": 88,
+  "isolatedHarnessLastHostedRun": 52974357258,
+  "scope": "Test discovery only; no test execution inferred. The same seven test files remain in the separately executed harness.",
+  "configSha256": "91667be3b4bf90f850845f00fa8652dd412fef42af5af39099b59f83f8637bdf"
+}
