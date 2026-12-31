@@ -11,6 +11,16 @@
       "qualification": "No test or build job executed.",
       "repair": "Move runner.temp-derived EVIDENCE initialization from job env to a runtime step and persist it through GITHUB_ENV. No acceptance gate was changed.",
       "diagnosticBoundary": "Run API exposed failure with zero jobs; connector did not expose a validation annotation."
+    },
+    {
+      "commit": "ab36924032ea3aa0c32230cff5f7b3703dd30e41",
+      "runId": 52967665733,
+      "jobId": 163995658525,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/52967665733",
+      "status": "completed",
+      "conclusion": "failure",
+      "qualification": "Authentic recursive checkout and Node 24.24.0 setup passed; pnpm setup failed before any tests.",
+      "repair": "Remove redundant explicit pnpm/action-setup version input; use the integrity-suffixed packageManager pin and assert runtime pnpm version 10.30.3. No acceptance gate was changed."
     }
   ]
 }
