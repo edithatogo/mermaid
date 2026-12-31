@@ -101,5 +101,5 @@ export function createSanitizer(
       // scheme the integrator listed.
       ALLOW_UNKNOWN_PROTOCOLS: true,
       RETURN_DOM_FRAGMENT: true,
-    });
+    }) ?? window.document.createDocumentFragment();
 }
