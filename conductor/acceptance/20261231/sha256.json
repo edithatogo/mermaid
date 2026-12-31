@@ -5,6 +5,7 @@
   "context-contracts-report.json": "448f2836919c4b114205c2252c1b7b5471cc5fd57a235f335578d40a94d20993",
   "context-route-report.json": "d07688e252fcddb76a671e2509b2cc0d71eecc709849fb83f47446aa99b3513d",
   "grammar-isolation-report.json": "1fcaeedef1bb0bf9703fd95077d0bda9f659431bc8b0a19033fd30e2beef94aa",
+  "hosted-attempts.json": "eb2755649c61d0294debfb61785a54e360bd25cd8cdb89ae0006fdcc6620bacc",
   "installed-doctor.json": "f774f263263c22b2d96c324d37be163bc7de98d972d619a5e890d9bdd1128a49",
   "logs/blocked-state-red.log.json": "98d3261575aebec6e5562e119112574a6fa9519fceb6857d02d69cd8f05a7653",
   "logs/bootstrap-idempotence.json": "6cddf3c70e60d30540830b1566edfda71f943b1f4c15ff6d7717083eef9d59c2",

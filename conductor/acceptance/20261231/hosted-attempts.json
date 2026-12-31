@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "attempts": [
+    {
+      "commit": "32f303d25d5af5ee1ec841664b8da7b0c0f6441b",
+      "runId": 52967336400,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/52967336400",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": 0,
+      "qualification": "No test or build job executed.",
+      "repair": "Move runner.temp-derived EVIDENCE initialization from job env to a runtime step and persist it through GITHUB_ENV. No acceptance gate was changed.",
+      "diagnosticBoundary": "Run API exposed failure with zero jobs; connector did not expose a validation annotation."
+    }
+  ]
+}

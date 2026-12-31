@@ -24,7 +24,6 @@ jobs:
       run:
         shell: bash
     env:
-      EVIDENCE: ${{ runner.temp }}/mermaid-conductor-acceptance
       RUN_BROWSER_TESTS: '1'
     steps:
       - name: Check out the actual workspace and pinned Conductor
@@ -47,6 +46,8 @@ jobs:
 
       - name: Record source and tool identities
         run: |
+          export EVIDENCE="$RUNNER_TEMP/mermaid-conductor-acceptance"
+          printf '%s\n' "EVIDENCE=$EVIDENCE" >> "$GITHUB_ENV"
           mkdir -p "$EVIDENCE"
           {
             git rev-parse HEAD
