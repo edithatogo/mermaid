@@ -1,0 +1,7 @@
+{
+  "format": "exact-process-log-v1",
+  "originalFileName": "_temp/mermaid-conductor-acceptance/T03-08.log",
+  "sha256": "dfe060de2ca636ccfc29d5bd705a74a8b2f3c9372fdc65c567468b357fb1c76f",
+  "encoding": "utf-8",
+  "text": "{\n  \"schemaVersion\": 1,\n  \"taskId\": \"T03-08\",\n  \"taskDigest\": \"b0cd5fa5d48a3e98088959ec2e2b02fc254027afc430fb26c323f5941ce44b56\",\n  \"at\": \"2026-12-31T13:30:10.408720+00:00\",\n  \"status\": \"blocked\",\n  \"inputs\": {\n    \"skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json\": \"785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5\",\n    \"skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json\": \"07fdff708f293d061ee18d0c5741f9aa01a6d85bd3bf064e8672572ba293be15\"\n  },\n  \"reads\": {\n    \"skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts\": \"c25ac55205f368c66a2d8d4c75a77d648708b68cc379c4bea83cc3550277248b\"\n  },\n  \"outputs\": {\n    \"skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts\": \"b8187038942b1066e1f45b8e62a4ebd9a05787be34566d8caa38e833e231355d\"\n  },\n  \"testFirstRun\": null,\n  \"commands\": [],\n  \"diagnostics\": [\n    \"Unverified dependencies: T03-07\"\n  ]\n}\n"
+}

@@ -1,0 +1,345 @@
+{
+  "runId": 52972844172,
+  "jobId": 164012773546,
+  "artifactId": 18333706146,
+  "sourceCommit": "c5437a2f5f0f4b075f5b4d91d2c4ed223e590021",
+  "artifactZipSha256": "ca52ca02b80417ca0cf3dd46f11e9d7d4094d3c68a0d76bf561d4d08ea3fbd59",
+  "files": {
+    "_temp/mermaid-conductor-acceptance/T01-01.log": {
+      "originalSha256": "8e884740dd3fc357b03f0ee0a8676989251159306e50400282df959d837dafbe",
+      "retainedPath": "runner-evidence/T01-01.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T01-02.log": {
+      "originalSha256": "d2a43ad22432379d0555634b8fc687dd6f27ab8771602fdc71f2760e44014945",
+      "retainedPath": "runner-evidence/T01-02.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T01-03.log": {
+      "originalSha256": "118ead19b1d2b6a3f971fe383908be261e90dfc50bb007d86897ea9de7c9ab54",
+      "retainedPath": "runner-evidence/T01-03.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T01-04.log": {
+      "originalSha256": "7fd2d70e8582f488d47253461abdcfb395ff79712ab08c68b06d83e6926073a7",
+      "retainedPath": "runner-evidence/T01-04.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T01-05.log": {
+      "originalSha256": "a39b3d3881c9c45da799a9c2acbb5fc40b60727450ae19274148347101490e7d",
+      "retainedPath": "runner-evidence/T01-05.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T01-06.log": {
+      "originalSha256": "86a96e2b9edafc2e74fa3badc67390a506c7dbc978b5a1e5c2a201d608502ad3",
+      "retainedPath": "runner-evidence/T01-06.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T01-07.log": {
+      "originalSha256": "32b48ea33b849d921e9f42b69800b9188375a02b7d9f39da50bb659e2e5d9795",
+      "retainedPath": "runner-evidence/T01-07.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T01-08.log": {
+      "originalSha256": "c64eade0869d57795f18c8688b9f3145d1eaab478a717ce917f7e523bea6b752",
+      "retainedPath": "runner-evidence/T01-08.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-01.log": {
+      "originalSha256": "d8353ad61e4c47c62961a0f61c517fb1b71f1a69390059dfc522e84ef7312aea",
+      "retainedPath": "runner-evidence/T02-01.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-02.log": {
+      "originalSha256": "695b3660dc66a59d19d834c60bb449d12a5a43afa3a3262a5a1d27e071cef2d5",
+      "retainedPath": "runner-evidence/T02-02.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-03.log": {
+      "originalSha256": "fd020b4fcc25c3e990b56b0bfdf9601b21618a98faf8d5478c4f2df07784deb1",
+      "retainedPath": "runner-evidence/T02-03.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-04.log": {
+      "originalSha256": "640c0bd4eb3623315af49f922ee0ae03a2dcb22d23ebff71cdebe74055f243fa",
+      "retainedPath": "runner-evidence/T02-04.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-05.log": {
+      "originalSha256": "52adba4fa88964da6109cb4d8dca49f8af16241fbcddbdb7bf64ba561edfb527",
+      "retainedPath": "runner-evidence/T02-05.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-06.log": {
+      "originalSha256": "5a96db5831100bbf2f5b1163a4f660a79136fdee7a869a9a1fb9d0e9b639aeeb",
+      "retainedPath": "runner-evidence/T02-06.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-07.log": {
+      "originalSha256": "2ebcd92a6f88c7f58f4c6e6cad1a0034bf4d8aff77aee4d0312b9e615415265d",
+      "retainedPath": "runner-evidence/T02-07.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T02-08.log": {
+      "originalSha256": "db26beb1e5bb66b52060e6d7975ec93fd2a18d81fa7e33f91bc92db6e282c685",
+      "retainedPath": "runner-evidence/T02-08.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-01.log": {
+      "originalSha256": "1368931905fbe0f4cdf7579ec425e86fc6105289d1cc81f3ad9316388cfd2de0",
+      "retainedPath": "runner-evidence/T03-01.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-02.log": {
+      "originalSha256": "584f7573f21c62186a4d541427d958af1070df1b0c2dac2f9aa1509efcc53a94",
+      "retainedPath": "runner-evidence/T03-02.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-03.log": {
+      "originalSha256": "3aa2073b722a94480220d96f44b9011405b1ea49519addcb4533367e2dd2f8a1",
+      "retainedPath": "runner-evidence/T03-03.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-04.log": {
+      "originalSha256": "f0a7884552336ff9d70cdf61d62697ea56433566f81d9d484f74ef2a8ef58089",
+      "retainedPath": "runner-evidence/T03-04.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-05.log": {
+      "originalSha256": "baaaf8acd56f66dbc0fa75b1531edc2253e78846b1ec343eecc72998028cbae3",
+      "retainedPath": "runner-evidence/T03-05.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-06.log": {
+      "originalSha256": "b4a4b7a168e1cde5d3c0e1d1b80764f512d22192312dbba223c5489d3b9d6348",
+      "retainedPath": "runner-evidence/T03-06.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-07.log": {
+      "originalSha256": "899ec0e4096a8f454543e662dc1d51c734e20b5d8ed38cd326f1ddb1f3eb4a56",
+      "retainedPath": "runner-evidence/T03-07.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T03-08.log": {
+      "originalSha256": "dfe060de2ca636ccfc29d5bd705a74a8b2f3c9372fdc65c567468b357fb1c76f",
+      "retainedPath": "runner-evidence/T03-08.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T04-01.log": {
+      "originalSha256": "d620b73cb89eb1182aee194f34285d3ae08ee839ad73fd676baa2bab6cb14e1a",
+      "retainedPath": "runner-evidence/T04-01.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T04-02.log": {
+      "originalSha256": "46fd9b20912de5c36d4bc74d9380c36444b0b6674a80c16553638bcc375c28c7",
+      "retainedPath": "runner-evidence/T04-02.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T04-03.log": {
+      "originalSha256": "d548402a94e60eac728cd9047ec930d45147edfc09f3581fd634262b331c6526",
+      "retainedPath": "runner-evidence/T04-03.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T04-04.log": {
+      "originalSha256": "d998f87d5b81b7655cb7005e056bf16153dee2cd67b848d7d6d86b7ae547a421",
+      "retainedPath": "runner-evidence/T04-04.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T04-05.log": {
+      "originalSha256": "c7859d50414bd08bde67121f714a64984d4dbbdc104c5a8a79d9c95a1b90b962",
+      "retainedPath": "runner-evidence/T04-05.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/T04-06.log": {
+      "originalSha256": "2bee3af6f4fb3bb5e37e162af078b6fca4c55e5c3e9ae20a5dddbc2fef94a8a6",
+      "retainedPath": "runner-evidence/T04-06.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/acceptance.json": {
+      "originalSha256": "f7ce697de6738476a91780b588f0fe61cfb6ca5bef3c8c87f49972624f7ab6b9",
+      "retainedPath": "runner-evidence/acceptance.json"
+    },
+    "_temp/mermaid-conductor-acceptance/bootstrap.log": {
+      "originalSha256": "b04daf6b64ff7d81b07d061aeec973a5a3f5afd43666622a42449a1d0f783dfc",
+      "retainedPath": "runner-evidence/bootstrap.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/catalog.log": {
+      "originalSha256": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+      "retainedPath": "runner-evidence/catalog.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/chromium-install.log": {
+      "originalSha256": "4503a86cc14ca810e4d6cd5004f8dbccbb991e79b0e8d18e045f6e157f779e02",
+      "retainedPath": "runner-evidence/chromium-install.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/context-extraction.log": {
+      "originalSha256": "4f12d8e7def278e6fdf4206c7a5a5b79af80c6c72db04dc9a6360ac360a50652",
+      "retainedPath": "runner-evidence/context-extraction.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/context-routing.log": {
+      "originalSha256": "bbeceebb7f6d17d632f2b901c5cd921c388876fe808af92b72384022c5fc9d63",
+      "retainedPath": "runner-evidence/context-routing.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/contract-integrity.log": {
+      "originalSha256": "66146b887bc8d1c9306d8f9c8c5b60cf875656dd951ce00e5c1db3294984f101",
+      "retainedPath": "runner-evidence/contract-integrity.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/environment.log": {
+      "originalSha256": "282a3ed84f35a7ebbe189e759680ea51f57daff996df308be7ec598d2c3e653a",
+      "retainedPath": "runner-evidence/environment.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/harness-format.log": {
+      "originalSha256": "7ae183a673db935b0a7827aee4a9cc75260bc2f82311112f0d73c76a3626385c",
+      "retainedPath": "runner-evidence/harness-format.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/harness-install.log": {
+      "originalSha256": "c56f05c1bf2079e3f6f864173388f13c391c17ae69226ee4c10d58ffd983a027",
+      "retainedPath": "runner-evidence/harness-install.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/harness-tests.json": {
+      "originalSha256": "a26b577902713cb0d7ee714950d8f649f8c1f52adcb864d4d9fa02ef8a36b507",
+      "retainedPath": "runner-evidence/harness-tests.json"
+    },
+    "_temp/mermaid-conductor-acceptance/harness-tests.log": {
+      "originalSha256": "2e23c48939bec529034203fa13b0b2835378fc2356421d6fcb80bb6bacbbb875",
+      "retainedPath": "runner-evidence/harness-tests.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/harness-types.log": {
+      "originalSha256": "fe3833b7fc69bdc8208420fedece28498c6c85269be1a743ea94b069bcbc6619",
+      "retainedPath": "runner-evidence/harness-types.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/installed-doctor.json": {
+      "originalSha256": "f774f263263c22b2d96c324d37be163bc7de98d972d619a5e890d9bdd1128a49",
+      "retainedPath": "runner-evidence/installed-doctor.json"
+    },
+    "_temp/mermaid-conductor-acceptance/mermaid-build.log": {
+      "originalSha256": "05f582736b383350096d89902fc8cd62cc7f595370c216c9bbe113ea54a79dce",
+      "retainedPath": "runner-evidence/mermaid-build.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/mermaid-install.log": {
+      "originalSha256": "9fdfda39ea6cf4fb0d4a29942b28d780a9fe6db6eb3648de24f586995068623e",
+      "retainedPath": "runner-evidence/mermaid-install.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/mermaid-types.log": {
+      "originalSha256": "b4c532f5b0cf36319d719ee3a9ce5e77eddc1c612a76f4c2f0fad355aaacfcc7",
+      "retainedPath": "runner-evidence/mermaid-types.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/python-tests.log": {
+      "originalSha256": "6f0ee7d2b3ee5f7ec0116ac96753f691c248e592d64b8ef61e49538ebd63bc83",
+      "retainedPath": "runner-evidence/python-tests.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/task-pages.log": {
+      "originalSha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "retainedPath": "runner-evidence/task-pages.log.json"
+    },
+    "_temp/mermaid-conductor-acceptance/task-status.json": {
+      "originalSha256": "aeb8b9799471c35501a08654227948bbc1cf2c76c48de81e63c8866916508822",
+      "retainedPath": "runner-evidence/task-status.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-01.json": {
+      "originalSha256": "8e884740dd3fc357b03f0ee0a8676989251159306e50400282df959d837dafbe",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-01.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-02.json": {
+      "originalSha256": "d2a43ad22432379d0555634b8fc687dd6f27ab8771602fdc71f2760e44014945",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-02.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-03.json": {
+      "originalSha256": "118ead19b1d2b6a3f971fe383908be261e90dfc50bb007d86897ea9de7c9ab54",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-03.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-04.json": {
+      "originalSha256": "7fd2d70e8582f488d47253461abdcfb395ff79712ab08c68b06d83e6926073a7",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-04.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-05.json": {
+      "originalSha256": "a39b3d3881c9c45da799a9c2acbb5fc40b60727450ae19274148347101490e7d",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-05.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-06.json": {
+      "originalSha256": "86a96e2b9edafc2e74fa3badc67390a506c7dbc978b5a1e5c2a201d608502ad3",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-06.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-07.json": {
+      "originalSha256": "32b48ea33b849d921e9f42b69800b9188375a02b7d9f39da50bb659e2e5d9795",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-07.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T01-08.json": {
+      "originalSha256": "c64eade0869d57795f18c8688b9f3145d1eaab478a717ce917f7e523bea6b752",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T01-08.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-01.json": {
+      "originalSha256": "d8353ad61e4c47c62961a0f61c517fb1b71f1a69390059dfc522e84ef7312aea",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-01.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-02.json": {
+      "originalSha256": "695b3660dc66a59d19d834c60bb449d12a5a43afa3a3262a5a1d27e071cef2d5",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-02.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-03.json": {
+      "originalSha256": "fd020b4fcc25c3e990b56b0bfdf9601b21618a98faf8d5478c4f2df07784deb1",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-03.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-04.json": {
+      "originalSha256": "640c0bd4eb3623315af49f922ee0ae03a2dcb22d23ebff71cdebe74055f243fa",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-04.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-05.json": {
+      "originalSha256": "52adba4fa88964da6109cb4d8dca49f8af16241fbcddbdb7bf64ba561edfb527",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-05.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-06.json": {
+      "originalSha256": "5a96db5831100bbf2f5b1163a4f660a79136fdee7a869a9a1fb9d0e9b639aeeb",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-06.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-07.json": {
+      "originalSha256": "2ebcd92a6f88c7f58f4c6e6cad1a0034bf4d8aff77aee4d0312b9e615415265d",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-07.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T02-08.json": {
+      "originalSha256": "db26beb1e5bb66b52060e6d7975ec93fd2a18d81fa7e33f91bc92db6e282c685",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T02-08.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-01.json": {
+      "originalSha256": "1368931905fbe0f4cdf7579ec425e86fc6105289d1cc81f3ad9316388cfd2de0",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-01.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-02.json": {
+      "originalSha256": "584f7573f21c62186a4d541427d958af1070df1b0c2dac2f9aa1509efcc53a94",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-02.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-03.json": {
+      "originalSha256": "3aa2073b722a94480220d96f44b9011405b1ea49519addcb4533367e2dd2f8a1",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-03.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-04.json": {
+      "originalSha256": "f0a7884552336ff9d70cdf61d62697ea56433566f81d9d484f74ef2a8ef58089",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-04.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-05.json": {
+      "originalSha256": "baaaf8acd56f66dbc0fa75b1531edc2253e78846b1ec343eecc72998028cbae3",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-05.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-06.json": {
+      "originalSha256": "b4a4b7a168e1cde5d3c0e1d1b80764f512d22192312dbba223c5489d3b9d6348",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-06.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-07.json": {
+      "originalSha256": "899ec0e4096a8f454543e662dc1d51c734e20b5d8ed38cd326f1ddb1f3eb4a56",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-07.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T03-08.json": {
+      "originalSha256": "dfe060de2ca636ccfc29d5bd705a74a8b2f3c9372fdc65c567468b357fb1c76f",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T03-08.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T04-01.json": {
+      "originalSha256": "d620b73cb89eb1182aee194f34285d3ae08ee839ad73fd676baa2bab6cb14e1a",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T04-01.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T04-02.json": {
+      "originalSha256": "46fd9b20912de5c36d4bc74d9380c36444b0b6674a80c16553638bcc375c28c7",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T04-02.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T04-03.json": {
+      "originalSha256": "d548402a94e60eac728cd9047ec930d45147edfc09f3581fd634262b331c6526",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T04-03.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T04-04.json": {
+      "originalSha256": "d998f87d5b81b7655cb7005e056bf16153dee2cd67b848d7d6d86b7ae547a421",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T04-04.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T04-05.json": {
+      "originalSha256": "c7859d50414bd08bde67121f714a64984d4dbbdc104c5a8a79d9c95a1b90b962",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T04-05.json"
+    },
+    "mermaid/mermaid/conductor/.runtime/task-receipts/T04-06.json": {
+      "originalSha256": "2bee3af6f4fb3bb5e37e162af078b6fca4c55e5c3e9ae20a5dddbc2fef94a8a6",
+      "retainedPath": "workspace-evidence/conductor/.runtime/task-receipts/T04-06.json"
+    },
+    "mermaid/mermaid/conductor/context-contracts-report.json": {
+      "originalSha256": "53b35ce7fbcf0789c34e69c62d90ace8a3e0c8566675a9bb3b9a70005547c3d7",
+      "retainedPath": "workspace-evidence/conductor/context-contracts-report.json"
+    },
+    "mermaid/mermaid/conductor/context-route-report.json": {
+      "originalSha256": "dc3f18ad37ec4a7878813967c5d8f868376b526b91c384f036c172cb0997f544",
+      "retainedPath": "workspace-evidence/conductor/context-route-report.json"
+    },
+    "mermaid/mermaid/conductor/grammar-fuzz-report.json": {
+      "originalSha256": "b1ca2f576e5949364067d26348ccd011814c000ea32bf874d737a75ef8f6c416",
+      "retainedPath": "workspace-evidence/conductor/grammar-fuzz-report.json"
+    },
+    "mermaid/mermaid/conductor/grammar-isolation-report.json": {
+      "originalSha256": "ce82fcff6039c64c207ea234320ea138ef7d81869cfab43d0f02dc132f893916",
+      "retainedPath": "workspace-evidence/conductor/grammar-isolation-report.json"
+    }
+  }
+}

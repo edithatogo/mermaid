@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "c5437a2f5f0f4b075f5b4d91d2c4ed223e590021",
+  "defect": "SGR colour sequences prevented recognition of actual passing test counts in hosted T03-06.",
+  "sourceHashes": {
+    "scripts/conductor-task.py": "d164daea1346c18b2927e09a1af69e43bdde88197e91b1cfdb15b17190cbaf60",
+    "tests/test_conductor_tasks.py": "51655ab267aa346f6601a606a1c46d950784d19bce4c70ea63f39a2501d20c21"
+  },
+  "review": {
+    "reviewer": "overlay_acceptance",
+    "scope": "Read-only admission and regression diff review",
+    "status": "no_blocking_findings",
+    "preserved": [
+      "Raw receipt stdout/stderr",
+      "Nonzero process-exit rejection",
+      "Positive test-level count requirement",
+      "Failed/skipped/pending/todo rejection",
+      "Timeouts and source freshness",
+      "All88browser-inclusive tests and30task qualification"
+    ]
+  },
+  "regression": {
+    "testMethodsAdded": 1,
+    "subcases": 12,
+    "initialFailingSubcases": 2,
+    "fullPythonTestsPassed": 57,
+    "redLog": "logs/ansi-admission-red.log.json",
+    "greenLog": "logs/ansi-admission-python-green.log.json"
+  },
+  "hostedQualification": "required on the subsequent published commit; parent run remains failed"
+}

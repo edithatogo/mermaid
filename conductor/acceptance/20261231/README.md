@@ -53,6 +53,30 @@ requires its own hosted full lint, browser, build and task results. The workflow
 retains all 30 task outcomes, including dependent blocks, and accepts only 30
 fresh passing receipts.
 
+## Hosted execution and test-summary repair
+
+On commit `c5437a2f5f0f4b075f5b4d91d2c4ed223e590021`,
+[hosted run 52972844172](https://github.com/edithatogo/mermaid/actions/runs/52972844172)
+passed **all 88 harness tests with actual Chromium and zero skipped cases**, the
+canonical Mermaid build and built-package type check, and **27 of 30** atomic
+task contracts. T02-05 and T02-06 passed on that runner; both earlier local timing
+failures remain retained. The separate
+[full lint run](https://github.com/edithatogo/mermaid/actions/runs/52972844151)
+also passed, including config synchronization, cycles and documentation.
+
+T03-06's two browser invocations each exited zero with eight passing tests, but
+its receipt reader failed to recognize the terminal-coloured summary. T03-07
+and T03-08 consequently remained blocked. The full run is correctly retained as
+failed; [its actual artifacts](hosted/52972844172/README.md) were not rewritten.
+
+The subsequent admission repair removes display-only colour sequences from a
+separate parsing view while retaining exact stdout/stderr in receipts. It counts
+test summaries, so a passing test file cannot satisfy a zero-test run, and rejects
+failed, skipped, pending and todo counts. The discriminating regression failed
+before the repair; all **57 Python tests** passed afterward. Red and green logs
+are retained under `logs/`. The new source still requires fresh hosted task
+receipts; the prior 27 passes are not relabelled as a new 30-task acceptance.
+
 ## What changed
 
 The recovered complete plan, 42 task pages, scripts, isolated TypeScript harness

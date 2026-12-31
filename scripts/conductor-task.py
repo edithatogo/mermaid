@@ -275,12 +275,17 @@ def verify(root: Path, task: dict, mapping: dict[str, dict]) -> dict:
             break
         if task.get('requireTestsRun'):
             output = item['stdout'] + '\n' + item['stderr']
-            positive = (re.search(r'\b([1-9][0-9]*)\s+passed\b', output, re.I) or
-                        re.search(r'\bRan\s+([1-9][0-9]*)\s+tests?\b', output, re.I))
-            skipped = re.search(r'\b[1-9][0-9]*\s+(?:skipped|pending|todo)\b', output, re.I)
-            if not positive or skipped:
+            # Strip display-only SGR sequences from this admission view, keeping
+            # the actual stdout/stderr bytes in the receipt. A passing file is
+            # not evidence that a positive number of tests ran.
+            output = re.sub(r'\x1b\[[0-9;:]*m', '', output)
+            positive = (re.search(r'^\s*Tests\s+([1-9][0-9]*)\s+passed\b', output, re.I | re.M) or
+                        re.search(r'^\s*Ran\s+([1-9][0-9]*)\s+tests?\b', output, re.I | re.M))
+            incomplete = (re.search(r'\b[1-9][0-9]*\s+(?:failed|skipped|pending|todo)\b', output, re.I) or
+                          re.search(r'\b(?:failures|errors|skipped)=[1-9][0-9]*\b', output, re.I))
+            if not positive or incomplete:
                 record['status'] = 'fail'
-                record['diagnostics'].append('Test gate has zero executed passes or contains skipped/pending cases')
+                record['diagnostics'].append('Test gate has zero executed passes or contains failed/skipped/pending/todo cases')
                 break
     else:
         record['status'] = 'pass'

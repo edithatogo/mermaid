@@ -174,6 +174,42 @@ class TaskExecutorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn('skipped', result.stdout)
 
+    def test_coloured_test_counts_preserve_strict_execution_admission(self):
+        # Pinned Vitest on GitHub surrounds counts with SGR display sequences.
+        colour = lambda text: '\x1b[1m\x1b[32m' + text + '\x1b[39m\x1b[22m'
+        files = ' Test Files ' + colour('1 passed') + ' (1)\n'
+        reports = [
+            (files + '\x1b[2m      Tests \x1b[22m ' + colour('8 passed') + ' (8)\n', 0),
+            ('Tests 8 passed (8)\n', 0),
+            (files + 'Tests ' + colour('8 passed') + ' | ' + colour('1 skipped') + '\n', 1),
+            (files + 'Tests ' + colour('8 passed') + ' | ' + colour('1 pending') + '\n', 1),
+            (files + 'Tests ' + colour('8 passed') + ' | ' + colour('1 todo') + '\n', 1),
+            (files + 'Tests ' + colour('8 passed') + ' | ' + colour('1 failed') + '\n', 1),
+            (files + 'Tests ' + colour('0 passed') + ' (0)\n', 1),
+            (files, 1),
+            ('Test Files 1 passed (1)\nTests 0 passed (0)\n', 1),
+            ('Test Files 1 passed (1)\n', 1),
+            ('Ran 1 test in 0.1s\n\nOK\n', 0),
+            ('Ran 1 test in 0.1s\n\nOK (skipped=1)\n', 1),
+        ]
+        fake = self.root / 'node'
+        item = task('T01-01', command=['node', '--version'])
+        item['requireTestsRun'] = True
+        self.write([item])
+        old = os.environ.get('PATH', '')
+        try:
+            os.environ['PATH'] = str(self.root) + os.pathsep + old
+            for output, expected in reports:
+                with self.subTest(output=output):
+                    fake.write_text('#!/usr/bin/env python3\nimport sys\nsys.stdout.write(' + repr(output) + ')\n')
+                    fake.chmod(0o755)
+                    result = self.run_task('--verify', 'T01-01')
+                    self.assertEqual(result.returncode, expected, result.stdout)
+                    receipt = json.loads(result.stdout)
+                    self.assertEqual(receipt['commands'][0]['stdout'], output)
+        finally:
+            os.environ['PATH'] = old
+
     def test_browser_environment_is_forwarded_to_the_check(self):
         fake = self.root / 'node'
         fake.write_text('#!/bin/sh\nif [ "$RUN_BROWSER_TESTS" = "1" ]; then echo "Tests 1 passed"; else echo "Tests 1 skipped"; fi\n')
