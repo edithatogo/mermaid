@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "gate": "context-exemplar",
+  "status": "pass",
+  "startedAt": "2026-11-18T11:01:08.817Z",
+  "finishedAt": "2026-11-18T11:01:08.842Z",
+  "diagnostics": [],
+  "measurements": {
+    "artifact": "conductor/tracks/context_smoke/context-slice.json",
+    "topology": "SequentialGrid",
+    "exemplar": "timeline",
+    "contextBytes": 86551,
+    "files": 4
+  }
+}

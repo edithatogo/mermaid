@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-02",
+  "taskDigest": "f1728665dd7b73457b45b6a959c994e506a822d55326b384f1a2dd6234ab13b4",
+  "at": "2026-12-31T12:39:55.880955+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "7f5fcf611da6efb96c12b1a6d8baaff36238e692586910d961ef625f674c04b3"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "7f5fcf611da6efb96c12b1a6d8baaff36238e692586910d961ef625f674c04b3",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/shadowed-adapter.ts": "528eedfcf84eef7ed21a16953211f77bc10f37f9128a19b76a1d448df621ea3f"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/grammar.test.ts",
+      "-t",
+      "rejects a shadowed token"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t rejects a shadowed token\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 12 skipped (13)\n   Start at  23:39:56\n   Duration  1.38s (transform 169ms, setup 0ms, import 229ms, tests 733ms, environment 0ms)\n\n",
+    "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "rejects a shadowed token"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t rejects a shadowed token\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 12 skipped (13)\n   Start at  23:39:58\n   Duration  1.13s (transform 264ms, setup 0ms, import 318ms, tests 433ms, environment 0ms)\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    }
+  ],
+  "diagnostics": []
+}

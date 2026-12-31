@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "gate": "grammar",
+  "status": "pass",
+  "startedAt": "2026-11-18T11:02:37.988Z",
+  "finishedAt": "2026-11-18T11:02:38.241Z",
+  "diagnostics": [],
+  "measurements": {
+    "diagramId": "harness",
+    "tokenCount": 10,
+    "ruleCount": 2,
+    "coveredFeatures": [
+      "unicode",
+      "emoji",
+      "escaped-quotes",
+      "crlf",
+      "comments",
+      "accTitle",
+      "accDescr"
+    ],
+    "lexicalErrors": 2,
+    "syntacticErrors": 2,
+    "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+    "processTimeoutMs": 60000,
+    "adapterPath": "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts",
+    "adapterSha256": "e66d6d5ddddaefa71535517063a3584b77fe18ed379363f72ddcd5f932c77fbd"
+  }
+}

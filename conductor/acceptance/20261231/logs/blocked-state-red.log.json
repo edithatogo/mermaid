@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "blocked-state-red.log",
+  "sha256": "0720a432f89d37909b05b8f18fc8957ca7864a63bf3fb5089555852ed6494d69",
+  "encoding": "utf-8",
+  "text": "test_blocked_atomic_task_prevents_track_completion (test_conductor_setup.ConductorSetupTests.test_blocked_atomic_task_prevents_track_completion) ... FAIL\n\n======================================================================\nFAIL: test_blocked_atomic_task_prevents_track_completion (test_conductor_setup.ConductorSetupTests.test_blocked_atomic_task_prevents_track_completion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/e734fc994acf/mermaid/tests/test_conductor_setup.py\", line 59, in test_blocked_atomic_task_prevents_track_completion\n    self.assertFalse(module.atomic_plan_complete(root, 'track_01_context_engine_ast'))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)\n"
+}

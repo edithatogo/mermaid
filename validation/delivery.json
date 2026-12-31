@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "codeCommit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+  "mermaidSourceRevision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "conductorRevision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "tests": {
+    "passed": 71,
+    "failed": 0,
+    "skipped": 3,
+    "total": 74
+  },
+  "typecheck": "pass",
+  "rootGateRunnerTypecheck": "pass",
+  "formatting": "pass",
+  "actualMermaidBootstrap": "pass",
+  "actualMermaidContext": "pass",
+  "liveBrowserAcceptance": "blocked",
+  "providerBackedGeneration": "not_run",
+  "admittedDiagrams": [],
+  "scope": "Implemented infrastructure and local fixture qualification; no generated production diagram admission."
+}

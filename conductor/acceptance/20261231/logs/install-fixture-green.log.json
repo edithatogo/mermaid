@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "install-fixture-green.log",
+  "sha256": "ff50cb2f3abe2f6b6561bfd20f6465bdd816bfdeda98a0baa50c02ece1a18d2e",
+  "encoding": "utf-8",
+  "text": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/install.test.ts\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  23:30:19\n   Duration  2.34s (transform 119ms, setup 0ms, import 158ms, tests 1.20s, environment 0ms)\n\n"
+}

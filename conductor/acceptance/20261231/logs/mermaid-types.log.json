@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "mermaid-types.log",
+  "sha256": "ce610e0b250fa8fd35ca9863ffb522c9f8c590fefaebce55fe6c22ff86f4a8db",
+  "encoding": "utf-8",
+  "text": "\n> mermaid-monorepo@10.2.4 test:check:tsc /workspace/scratch/e734fc994acf/mermaid\n> tsx scripts/tsc-check.ts\n\nnode:net:2368\n      const error = new UVExceptionWithHostPort(rval, 'listen', address, port);\n                    ^\n\nError: listen EPERM: operation not permitted /tmp/tsx-1000/18.pipe\n    at Server.setupListenHandle [as _listen2] (node:net:2368:21)\n    at listenInCluster (node:net:2504:12)\n    at Server.listen (node:net:2646:5)\n    at file:///workspace/scratch/e734fc994acf/mermaid/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/cli.mjs:53:31537\n    at new Promise (<anonymous>)\n    at createIpcServer (file:///workspace/scratch/e734fc994acf/mermaid/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/cli.mjs:53:31515)\n    at async file:///workspace/scratch/e734fc994acf/mermaid/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/cli.mjs:55:459 {\n  code: 'EPERM',\n  errno: -1,\n  syscall: 'listen',\n  address: '/tmp/tsx-1000/18.pipe',\n  port: -1\n}\n\nNode.js v24.24.0\n ELIFECYCLE  Command failed with exit code 1.\n"
+}

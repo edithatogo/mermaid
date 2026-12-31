@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-05",
+  "taskDigest": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+  "at": "2026-12-31T12:40:12.894035+00:00",
+  "status": "fail",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts": "29b9d45f09b978073371721f02e49773e1fd1a27e2917848cac4de60b9ee22d3"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts": "29b9d45f09b978073371721f02e49773e1fd1a27e2917848cac4de60b9ee22d3"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/grammar.test.ts",
+      "-t",
+      "checks 1000 valid inputs"
+    ],
+    "exitCode": 1,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t checks 1000 valid inputs\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n \u276f tests/grammar.test.ts (13 tests | 1 failed | 12 skipped) 2102ms\n     \u00d7 checks 1000 valid inputs and 1000 token mutations with deterministic replay 2085ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 12 skipped (13)\n   Start at  23:40:14\n   Duration  3.58s (transform 446ms, setup 0ms, import 571ms, tests 2.10s, environment 0ms)\n\n",
+    "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/grammar.test.ts > Bidirectional property testing > checks 1000 valid inputs and 1000 token mutations with deterministic replay\nAssertionError: [{\"code\":\"VALID_FUZZ_FAILURE\",\"message\":\"Error: Parse latency 25.153 ms is not less than 15 ms.\",\"details\":{\"seed\":20261118,\"path\":\"809\",\"counterexample\":[{\"source\":\"harness\\r\\n%% generated comment\\r\\naccTitle: \\\"\u6f22\\\\\\\"\\\"\\r\\naccDescr: \\\"\\\\t\ud83d\ude00\u6f22\\\\t\\\"\\r\\ntitle: \\\"\\\\\\\"\\\\n\u6f22\\\\\\\\ \\\"\\r\\nnode n0 \\\"\\\\n\u00e9\\\"\\r\\nnode n1 \\\"\\\\\\\\\ud83d\ude00\\\\\\\"az\\\\\\\"\\\"\\r\\nnode n2 \\\"\\\\\\\"\\\"\\r\\nnode n3 \\\"\\\\\\\"\\\\t\u00e9\u00e9\ud83d\ude00\\\\\\\\ \u00e9\\\\t\\\\\\\\\u6f22a\\\"\",\"expected\":{\"nodes\":[{\"id\":\"n0\",\"label\":\"\\n\u00e9\"},{\"id\":\"n1\",\"label\":\"\\\\\ud83d\ude00\\\"az\\\"\"},{\"id\":\"n2\",\"label\":\"\\\"\"},{\"id\":\"n3\",\"label\":\"\\\"\\t\u00e9\u00e9\ud83d\ude00\\\\ \u00e9\\t\\\\\u6f22a\"}],\"accTitle\":\"\u6f22\\\"\",\"accDescr\":\"\\t\ud83d\ude00\u6f22\\t\",\"title\":\"\\\"\\n\u6f22\\\\ \"}}],\"numRuns\":810}}]: expected 'fail' to be 'pass' // Object.is equality\n\nExpected: \"pass\"\nReceived: \"fail\"\n\n \u276f tests/grammar.test.ts:78:63\n     76|   it('checks 1000 valid inputs and 1000 token mutations with determini\u2026\n     77|     const report = await fuzzGrammar(await options('adapter'));\n     78|     expect(report.status, JSON.stringify(report.diagnostics)).toBe('pa\u2026\n       |                                                               ^\n     79|     expect(report.measurements.validCases).toBe(1000);\n     80|     const mutations = report.measurements.mutations as {\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+  },
+  "commands": [],
+  "diagnostics": [
+    "Declared test-first command did not pass; no verification commands were run"
+  ]
+}

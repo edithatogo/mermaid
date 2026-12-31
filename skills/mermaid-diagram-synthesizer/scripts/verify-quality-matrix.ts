@@ -1,0 +1,316 @@
+import axe from 'axe-core';
+import {
+  argumentsFor,
+  executeGate,
+  existingWithinRoot,
+  isMain,
+  jsonFile,
+  optionsFrom,
+  printReport,
+  type GateOptions,
+  type Diagnostic,
+} from './lib/gate.js';
+import { validateBrowserManifest, type BrowserManifest } from './lib/browser-contracts.js';
+import {
+  launchSession,
+  newRenderPage,
+  renderFixture,
+  sampleGeometry,
+  type BrowserSession,
+} from './lib/browser-core.js';
+import { auditGeometry } from './lib/geometry-core.js';
+import { auditContrast } from './lib/quality-core.js';
+import { auditBundle } from './lib/bundle-core.js';
+
+async function securityAudit(
+  session: BrowserSession,
+  manifest: BrowserManifest
+): Promise<{
+  diagnostics: Diagnostic[];
+  measurements: Record<string, unknown>;
+}> {
+  const diagnostics: Diagnostic[] = [];
+  const inputs = manifest.browser.securityInputs ?? [];
+  const categories = {
+    html: inputs.some((source) => /<img\b[^>]*\bonerror\s*=/i.test(source)),
+    javascriptUrl: inputs.some((source) => /javascript\s*:/i.test(source)),
+    prototype: inputs.some((source) => /__proto__/.test(source)),
+  };
+  if (Object.values(categories).some((covered) => !covered))
+    diagnostics.push({
+      code: 'INCOMPLETE_SECURITY_CORPUS',
+      message:
+        'Provide diagram-valid securityInputs covering an img/onerror payload, a javascript: URL, and __proto__.',
+      details: categories,
+    });
+  const outcomes: Record<string, unknown>[] = [];
+  for (const securityLevel of ['strict', 'loose']) {
+    let accepted = 0;
+    for (let index = 0; index < inputs.length; index++) {
+      const rendered = await newRenderPage(session);
+      try {
+        const before = await rendered.page.evaluate(() =>
+          Object.getOwnPropertyNames(Object.prototype).sort()
+        );
+        let rejection: string | undefined;
+        try {
+          await renderFixture(
+            rendered.page,
+            `security_${securityLevel}_${index}`,
+            inputs[index]!,
+            'classic',
+            'default',
+            securityLevel
+          );
+          accepted++;
+        } catch (error) {
+          rejection = error instanceof Error ? error.message : String(error);
+        }
+        const hazardousDom = await rendered.page.evaluate(async () => {
+          const findings: string[] = [];
+          for (const element of document.querySelectorAll('#fixture *')) {
+            if (['script', 'iframe', 'object', 'embed'].includes(element.localName.toLowerCase()))
+              findings.push(`active-element:${element.localName}`);
+            for (const attribute of element.attributes) {
+              const name = attribute.localName.toLowerCase();
+              const value = attribute.value.replace(/[\u0000-\u0020]/g, '').toLowerCase();
+              if (name.startsWith('on')) findings.push(`handler:${name}`);
+              if (
+                ['href', 'src', 'action'].includes(name) &&
+                /^(javascript:|vbscript:|data:text\/html)/.test(value)
+              )
+                findings.push(`active-url:${name}`);
+            }
+            for (const event of ['error', 'load', 'mouseover', 'focus'])
+              element.dispatchEvent(new Event(event));
+            if (element.localName === 'a')
+              element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+          }
+          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+          return findings;
+        });
+        const after = await rendered.page.evaluate(() =>
+          Object.getOwnPropertyNames(Object.prototype).sort()
+        );
+        if (hazardousDom.length || rendered.dialogs.length || rendered.blockedRequests.length)
+          diagnostics.push({
+            code: 'ACTIVE_CONTENT',
+            message: `Security payload ${index} retained active content under ${securityLevel}.`,
+            details: {
+              securityLevel,
+              index,
+              hazardousDom,
+              dialogs: rendered.dialogs,
+              attemptedExternalRequests: rendered.blockedRequests,
+            },
+          });
+        if (JSON.stringify(before) !== JSON.stringify(after))
+          diagnostics.push({
+            code: 'PROTOTYPE_POLLUTION',
+            message: 'Rendering changed Object.prototype.',
+            details: { securityLevel, index, before, after },
+          });
+        outcomes.push({
+          securityLevel,
+          index,
+          outcome: rejection ? 'rejected' : 'rendered',
+          ...(rejection ? { rejection } : {}),
+        });
+      } finally {
+        await rendered.close();
+      }
+    }
+    if (accepted === 0)
+      diagnostics.push({
+        code: 'NO_ADVERSARIAL_RENDER_COVERAGE',
+        message: `No adversarial source reached the renderer under ${securityLevel}; parser rejections do not establish sanitization coverage.`,
+      });
+    const poisoned = await newRenderPage(session);
+    try {
+      const result = await poisoned.page.evaluate((level) => {
+        const before = Object.getOwnPropertyNames(Object.prototype).sort();
+        const configuration = JSON.parse(
+          '{"themeVariables":{"__proto__":{"__conductorPolluted":true},"constructor":{"prototype":{"__conductorPolluted":true}}},"__proto__":{"__conductorPolluted":true}}'
+        ) as Record<string, unknown>;
+        configuration.securityLevel = level;
+        let rejected = false;
+        try {
+          window.__conductorMermaid!.initialize(configuration);
+        } catch {
+          rejected = true;
+        }
+        const after = Object.getOwnPropertyNames(Object.prototype).sort();
+        const polluted =
+          '__conductorPolluted' in {} ||
+          '__conductorPolluted' in [] ||
+          '__conductorPolluted' in (() => 0);
+        return { rejected, polluted, before, after };
+      }, securityLevel);
+      if (result.polluted || JSON.stringify(result.before) !== JSON.stringify(result.after))
+        diagnostics.push({
+          code: 'CONFIG_PROTOTYPE_POLLUTION',
+          message: `initialize() polluted prototypes under ${securityLevel}.`,
+          details: result,
+        });
+      outcomes.push({ securityLevel, configurationInjection: result });
+    } finally {
+      await poisoned.close();
+    }
+  }
+  return {
+    diagnostics,
+    measurements: {
+      categories,
+      outcomes,
+      policy:
+        'Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy.',
+    },
+  };
+}
+
+export async function verifyQualityMatrix(options: GateOptions) {
+  return executeGate('quality-matrix', options, async (report) => {
+    if (!options.manifest) throw new Error('--manifest is required.');
+    const manifest = validateBrowserManifest(
+      await jsonFile(await existingWithinRoot(options.root, options.manifest))
+    );
+    const session = await launchSession(options.root, manifest);
+    const cells: Record<string, unknown>[] = [];
+    try {
+      report.measurements.browserVersion = session.browser.version();
+      for (const look of ['classic', 'handDrawn'])
+        for (const theme of ['default', 'dark', 'forest', 'neutral'])
+          for (const fixture of manifest.browser.fixtures) {
+            const rendered = await newRenderPage(session);
+            try {
+              await renderFixture(
+                rendered.page,
+                `${fixture.id}_${look}_${theme}`,
+                fixture.source,
+                look,
+                theme
+              );
+              const sample = await sampleGeometry(rendered.page, manifest.browser.geometry);
+              const geometric = auditGeometry(sample, fixture);
+              const contrast = auditContrast(sample);
+              const accessibility = await rendered.page.evaluate(() => {
+                const svg = document.querySelector('#fixture > svg');
+                if (!(svg instanceof SVGSVGElement)) throw new Error('Missing SVG.');
+                const title = svg.querySelector(':scope > title');
+                const description = svg.querySelector(':scope > desc');
+                const labelledBy = (svg.getAttribute('aria-labelledby') ?? '').split(/\s+/);
+                const describedBy = (svg.getAttribute('aria-describedby') ?? '').split(/\s+/);
+                return {
+                  role: svg.getAttribute('role'),
+                  title: title?.textContent?.trim(),
+                  description: description?.textContent?.trim(),
+                  titleAssociated: Boolean(title?.id && labelledBy.includes(title.id)),
+                  descriptionAssociated: Boolean(
+                    description?.id && describedBy.includes(description.id)
+                  ),
+                };
+              });
+              const failures = [...geometric, ...contrast.diagnostics];
+              if (
+                accessibility.role !== 'graphics-document' ||
+                !accessibility.title ||
+                !accessibility.description ||
+                !accessibility.titleAssociated ||
+                !accessibility.descriptionAssociated
+              )
+                failures.push({
+                  code: 'SVG_ACCESSIBILITY_METADATA',
+                  message:
+                    'SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.',
+                  details: accessibility,
+                });
+              await rendered.page.addScriptTag({ content: axe.source });
+              const axeResult = await rendered.page.evaluate(async () => {
+                const axeRuntime = (window as unknown as { axe: typeof axe }).axe;
+                return axeRuntime.run(document.getElementById('fixture')!, {
+                  runOnly: {
+                    type: 'tag',
+                    values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+                  },
+                });
+              });
+              for (const violation of axeResult.violations)
+                failures.push({
+                  code: 'AXE_VIOLATION',
+                  message: violation.help,
+                  details: {
+                    rule: violation.id,
+                    impact: violation.impact,
+                    nodes: violation.nodes.map((node) => ({
+                      target: node.target,
+                      summary: node.failureSummary,
+                    })),
+                  },
+                });
+              for (const incomplete of axeResult.incomplete)
+                if (incomplete.id !== 'color-contrast')
+                  failures.push({
+                    code: 'AXE_INCOMPLETE',
+                    message: `Accessibility rule ${incomplete.id} needs additional evidence.`,
+                    details: {
+                      rule: incomplete.id,
+                      nodes: incomplete.nodes.map((node) => ({
+                        target: node.target,
+                        summary: node.failureSummary,
+                      })),
+                    },
+                  });
+              if (rendered.errors.length > 0)
+                failures.push({
+                  code: 'BROWSER_ERROR',
+                  message: 'Fixture emitted JavaScript errors.',
+                  details: { errors: rendered.errors },
+                });
+              report.diagnostics.push(
+                ...failures.map((diagnostic) => ({
+                  ...diagnostic,
+                  details: {
+                    ...diagnostic.details,
+                    fixture: fixture.id,
+                    look,
+                    theme,
+                  },
+                }))
+              );
+              cells.push({
+                fixture: fixture.id,
+                look,
+                theme,
+                nodes: sample.nodes.length,
+                labels: contrast.labels,
+                minimumContrast: contrast.minimumRatio,
+                violations: failures.length,
+                axeIncomplete: axeResult.incomplete.map((finding) => finding.id),
+              });
+            } catch (error) {
+              report.diagnostics.push({
+                code: 'MATRIX_CELL_FAILED',
+                message: error instanceof Error ? error.message : String(error),
+                details: { fixture: fixture.id, look, theme },
+              });
+              cells.push({ fixture: fixture.id, look, theme, failed: true });
+            } finally {
+              await rendered.close();
+            }
+          }
+      const security = await securityAudit(session, manifest);
+      report.diagnostics.push(...security.diagnostics);
+      report.measurements.security = security.measurements;
+    } finally {
+      await session.close();
+    }
+    report.measurements.cells = cells;
+    report.measurements.expectedCells = 8 * manifest.browser.fixtures.length;
+    const bundle = await auditBundle(options.root, manifest.bundle);
+    report.diagnostics.push(...bundle.diagnostics);
+    report.measurements.bundle = bundle.measurements;
+    report.measurements.scope =
+      'Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.';
+  });
+}
+if (isMain(import.meta.url)) printReport(await verifyQualityMatrix(optionsFrom(argumentsFor())));

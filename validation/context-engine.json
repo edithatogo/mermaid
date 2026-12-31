@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "component": "Track01 context engine and bootstrap",
+  "sourceRevision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "conductorRevision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "checks": [
+    {
+      "command": "vitest run tests/context.test.ts",
+      "status": "pass",
+      "tests": 15
+    },
+    {
+      "command": "bash -n scripts/bootstrap-conductor.sh",
+      "status": "pass"
+    },
+    {
+      "command": "python3 -m py_compile scripts/build-gemini-bridge.py",
+      "status": "pass"
+    },
+    {
+      "command": "bash scripts/bootstrap-conductor.sh (isolated Mermaid-shaped Git fixture; twice)",
+      "status": "pass",
+      "assertions": [
+        "pinned upstream submodule installed",
+        "existing AGENTS.md retained",
+        "second run byte-idempotent",
+        "bridge descriptor and six TOML commands generated",
+        "relative extension link preserved"
+      ]
+    },
+    {
+      "command": "extractContracts(pinned Mermaid checkout)",
+      "status": "pass",
+      "contracts": 17,
+      "derivedThemeProperties": 230
+    },
+    {
+      "command": "tsc --noEmit --pretty false after parser/definition contract checks",
+      "status": "pass"
+    },
+    {
+      "command": "Parse all Conductor JSON and resolve local Markdown links",
+      "status": "pass",
+      "markdownFiles": 24,
+      "jsonFiles": 5,
+      "missingLocalLinks": 0
+    },
+    {
+      "command": "Real Git cached-submodule regression with .agents/ ignored",
+      "status": "pass",
+      "networkRequired": false,
+      "gitlinkMode": "160000",
+      "scope": "force-add only the requested Conductor gitlink"
+    }
+  ],
+  "limits": [
+    "No Gemini CLI global extension registration was performed.",
+    "Structural AST rules are not a proof of whole-program state isolation.",
+    "The default ThemeVariables type is inferred from the live JavaScript factory; there is no canonical interface in diagram-api."
+  ]
+}

@@ -1,0 +1,92 @@
+# Installed workspace acceptance — 31 December 2026
+
+## Local execution checkpoint
+
+**T01-04 is complete in an authentic Mermaid checkout. All eight Track 01
+contracts pass. Twenty-five of the 42 original atomic tasks have current passing
+receipts at this prepublication checkpoint.** The source base is Mermaid
+`7a027f757cbecf87d93cb7da591506b66f6f134d`; the real nested Conductor submodule
+is `6e8f9a860bcdd6a2c423473c12e745200688c633` from its official upstream.
+
+The [machine-readable summary](acceptance.json), [freshness check](task-status.json),
+[installed doctor](installed-doctor.json) and [individual receipts](task-receipts/)
+retain the actual commands, declared file hashes, dependency receipts and results.
+Process logs are stored as JSON envelopes with their exact original text and SHA-256,
+including original whitespace. These are execution evidence from this checkout. They are not portable runtime
+receipts for a different clone; receiving checkouts must reverify their own inputs.
+
+| Track | Current passing tasks | Remaining boundary |
+| --- | --- | --- |
+| Context engine and installation | T01-01–08: 8 | Track 01 infrastructure accepted |
+| Grammar harness | T02-01–04, T02-07–08: 6 | T02-05 failed its latency limit; T02-06 is dependent; real diagram implementation and qualification remain open |
+| Geometry and visual quality | T03-01–05: 5 | Three actual browser tasks and two production-diagram tasks remain open |
+| Task and skill orchestration | T04-01–06: 6 | Provider preflight, synthesis and final production archive remain open; T04-10–12 belong to the portable overlay profile |
+
+## What changed
+
+The recovered complete plan, 42 task pages, scripts, isolated TypeScript harness
+and historical evidence are installed alongside genuine pinned Mermaid source.
+The bootstrap creates the actual upstream Conductor Gitlink, six-command Gemini
+bridge and managed instruction pointers. Repeating bootstrap preserved all 11
+managed files byte for byte.
+
+Live TypeScript extraction now preserves an unchanged snapshot across later Git
+commits only when its recorded source revision is a verified ancestor and its
+actual contracts, source hashes, manifests, lockfile and toolchain still match.
+Routing uses the same current-source evidence. Output destinations and their
+ancestors are checked before creation or preservation.
+
+Atomic completion now requires every catalogued task exactly once. Regenerating
+task pages preserves progress only for unchanged full task contracts. The task
+runner accepts the standard `node --import tsx` entrypoint only for its bounded
+owned gate scripts. This supports the current executor without removing any gate.
+Installer/bootstrap test fixtures use real temporary Git histories and isolated
+fixture pins; production source pins remain unchanged.
+
+## Verification and retained limits
+
+- Python regressions: **56 passed**, including completed-track and task-contract
+  state checks. See [the final log](logs/python-regressions-final.log.json).
+- Independent Node source-provenance regressions: **9 passed, zero skipped**.
+- Local TypeScript harness profile: **80 passed, 3 browser tests skipped, 83 total**.
+  Types and formatting passed. Skipped browser tests do not count as acceptance.
+- Full context regression file: **23 passed**; repaired installer fixtures:
+  **5 passed**. Original failures and subsequent regression logs are retained.
+- Exact pinned pnpm dependency installation completed without a lockfile change.
+  Local canonical Mermaid type checking was blocked by the executor's socket
+  restriction. The standard-loader attempt reached the upstream check and then
+  required built package artifacts. Neither attempt is reported as a typecheck pass.
+- Chromium download returned HTTP 403 locally and no usable browser binary was
+  available. Actual browser and full upstream build qualification are delegated to
+  the committed hosted acceptance workflow, with strict zero-skip checking.
+
+T02-05's final atomic execution recorded **25.153 ms** for one valid parse against
+the unchanged exclusive **15 ms** limit. Its semantic oracle reported no mismatch.
+A separate diagnostic run completed 1,000 valid cases and 1,000 mutations with a
+13.813 ms maximum, but it is not a repair and does not replace the failed receipt.
+The failure and GC diagnostic trace remain in `logs/`; T02-06 stays blocked by its
+failed prerequisite. No timing threshold, test population or clock was changed.
+
+The hosted workflow targets all 30 provider-independent installed tasks, installs
+real Chromium, executes the full harness without skipped cases, builds Mermaid,
+typechecks its built packages and retains fresh receipts. **Its configuration is
+not evidence of a hosted pass.** Hosted results and rcagent receiving verification
+are recorded separately against the published commit.
+
+No synthesis provider was invoked, no new production diagram is accepted and no
+release is established by these fixture and infrastructure results.
+
+## Review and reproduction
+
+The panel comprises the integration owner's acceptance review, an
+[evidence-integrity follow-up](review.md), and a
+[safety/privacy review](safety-review.md). All four source-review findings were
+addressed. Agent reviews share tools and context and are not independent human
+validation. [The acceptance disposition](acceptance-review.md) records remaining
+conditions. Each specialist review retains inspected source hashes.
+
+Start with [the installation guide](../../installation.md). Initialise recursively,
+install the exact locked dependencies, run the installed doctor and verify task
+contracts in dependency order. The complete plan remains authoritative for
+unexecuted production/provider work. Historical `validation/` reports retain their
+original identities and are not relabelled as current runs.

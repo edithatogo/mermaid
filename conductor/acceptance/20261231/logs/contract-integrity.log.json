@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "contract-integrity.log",
+  "sha256": "3bc5d448921d969939a4674c046436a85644c8c534abb7ad559130f27f996116",
+  "encoding": "utf-8",
+  "text": "✔ valid complete artifact passes in a non-Git fixture (52.706087ms)\n✔ rejects missing, duplicate, or malformed contract records (18.310789ms)\n✔ rejects altered source content and missing files (19.320892ms)\n✔ rejects changed root and Mermaid package manifests (166.140811ms)\n✔ rejects changed or missing lockfile provenance (171.557627ms)\n✔ rejects unrecorded pnpm lockfile even when package manager metadata is unset (21.402055ms)\n✔ rejects missing manifest hashes and unsafe path traversal (7.060684ms)\n✔ rejects source symlinks that escape the repository (13.745079ms)\n✔ requires an existing Git ancestor when the artifact records a revision (219.041377ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1082.57755\n"
+}

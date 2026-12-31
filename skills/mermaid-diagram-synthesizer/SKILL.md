@@ -1,0 +1,93 @@
+---
+name: mermaid-diagram-synthesizer
+description: Create and qualify new diagram types in the Mermaid monorepo using Conductor context, Chevrotain parsing, instance-owned state, measured SVG geometry, theme and security checks, and lazy-bundle evidence. Use when asked to create a new Mermaid diagram type from a syntax sketch or natural-language description, resume a diagram implementation track, or verify a generated diagram.
+---
+
+# Mermaid diagram synthesizer
+
+Implement new diagram types under `packages/mermaid/src/diagrams/` and keep their specifications, state and evidence in Conductor. Use this repository skill inside a Mermaid checkout containing the companion harness. Do not treat installation of this repository skill as installation in an agent's personal skill catalogue.
+
+## Hydrate the project
+
+Read `conductor/index.md`, `conductor/tech-stack.md`, `conductor/workflow.md`, `conductor/requirements.md`, all three `conductor/code_styleguides/` documents, and `conductor/ast-contracts.json` before generating diagram files. Regenerate the AST artifact if source hashes differ. Inspect Git status and existing track ownership before writing. Preserve unrelated changes.
+
+Use `extract-ast-contracts.ts` to read live declarations, dependency declarations and lockfile hashes. The extracted `ThemeVariables` entry is inferred from the theme implementation when no named interface exists. Do not invent a nominal interface, command, source path or resolved dependency version.
+
+Read [the adapter contract](./references/adapter-contract.md) when implementing the validation adapter. The TypeScript interfaces in `scripts/lib/grammar-contracts.ts` and `scripts/lib/browser-contracts.ts` are authoritative.
+
+## Delegate bounded infrastructure tasks to smaller agents
+
+For Conductor maintenance, read `conductor/tasks/README.md` and run the
+`conductor/task-catalog.json` validator with `python3 scripts/conductor-task.py
+--check`. Use `--next` to select one available task and read exactly its
+`conductor/tasks/Txx-yy.md` page. Do not hand a coding agent an entire phase:
+the page fixes scope, dependencies, allowed edits, test-first command, run
+commands, success evidence and blocker reporting. Call `--verify Txx-yy`
+after implementation, then reevaluate freshness before progressing. The
+source-bound receipts are stricter than checkbox states and are not accepted
+on fixture-only tests for production code.
+
+Run `python3 scripts/conductor-doctor.py --mode installed` to distinguish a
+properly installed pinned upstream submodule and Gemini bridge from a prepared
+overlay. `scripts/acceptance-preflight.py --diagram <id>` separately checks
+browser, provider and package prerequisites, without calling that readiness
+proof of a diagram. Final acceptance requires
+`python3 scripts/verify-production-acceptance.py --diagram <id>` and its
+full source-bound evidence.
+
+## Start or resume automatically
+
+When asked to create a diagram, derive a safe diagram id and run the orchestrator without requiring `/conductor:newTrack` first. A complete command for a specific request is:
+
+```bash
+pnpm tsx skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts \
+  --name assurancegrid \
+  --topology SequentialGrid \
+  --spec 'Create assurancegrid diagrams with named columns, ordered rows, labelled cells, optional row groups, accessibility title and description, and classic and hand-drawn rendering.'
+```
+
+The runner creates a date-and-specification-hash track, records the specification, captures scoped contracts and a bundle baseline, and performs the remaining stages. Supply the exact original specification and `--resume` with the recorded track id to resume. Read the recorded blocker before retrying; five failed repair attempts never become an accepted phase.
+
+Use a configured synthesis provider. The built-in provider uses `GEMINI_API_KEY` and `CONDUCTOR_MODEL`; an alternative worker uses `CONDUCTOR_WORKER_COMMAND`, a JSON array of an executable and arguments. The runner sends a typed request on stdin and accepts a typed JSON file proposal on stdout. Store credentials outside versioned files. Without a provider, record a blocker. Do not substitute a generic diagram template while claiming to have implemented the user's semantics.
+
+## Execute four scoped stages
+
+1. **Context.** Read live TypeScript and repository context. Classify the request as `DirectedGraph`, `ProportionalChart`, `SequentialGrid` or `NestedHierarchy`; route respectively to `usecase`, `pie`, `timeline` or `treemap`. Use an explicit topology when a description is ambiguous. Write `context-slice.json` and verify its source hashes. Capture the unchanged build before adding a detector.
+2. **Grammar.** Supply only the grammar slice, parser/DB guides and adapter contract to the worker. Generate tokens, lexer, parser, visitor, model builder, Chevrotain wrapper, types, database, independent test models and validation adapter. Require actual `runChevrotainParse` use, constructor self-analysis, all seven syntax-coverage cases, at least 1,000 valid cases and 1,000 token mutations, and isolated state including titles/descriptions. Keep rendering context out of the grammar request.
+3. **Layout.** Supply the topology exemplar, live renderer contracts, database/types and rendering guide. Generate styles, renderer, definition and detector, and make scoped orchestration/schema additions. Regenerate configuration types, run diagram tests and repository type checks, build the candidate and audit geometry. Record numerical corrections; do not claim a screenshot alone establishes collision freedom.
+4. **Quality.** Supply the quality slice, current implementation and gate diagnostics. Run both looks against four themes, WCAG contrast, SVG accessibility, adversarial strict/loose rendering, prototype checks and the measured lazy-bundle comparison. Write syntax documentation under `packages/mermaid/src/docs/syntax/` and a changeset. Refresh context and archive only after all gates pass.
+
+These are isolated request contexts, not a claim of OS-level air-gapping. The built-in API worker receives only the stage request and cannot run tools. A configured local worker runs with the caller's permissions. Generated code is executed by verification commands; use the project's normal development sandbox.
+
+## Preserve state correctly
+
+Implement a database class or factory with fresh maps, sets, arrays and accessibility strings per instance. Implement `clear()` to restore the complete initial snapshot. Bind the parser and renderer to the same instance through a diagram-definition factory. An exported singleton must not be the sole evidence for independence between definitions.
+
+The inspected Mermaid `commonDb.ts` has shared metadata strings. Preserve its sanitization and public accessibility behavior without using its shared strings as per-instance storage. A bridge that temporarily uses those helpers must be synchronous, restore previous state and pass interleaving tests. Do not describe direct helper re-exports as isolated.
+
+Wrap both lexer and parser failures with structured positive, source-bounded `line` and `column` fields. A well-formed error message alone does not satisfy the adapter's error contract. Do not call `performSelfAnalysis()` twice on one parser instance.
+
+## Read evidence before advancing
+
+Every gate emits JSON with `schemaVersion`, `gate`, `status`, timestamps, diagnostics and measurements. A command exit of zero is necessary but insufficient: the required reports must exist, match the gate, contain no failure diagnostics and cover the complete phase. Missing dependencies, missing selectors, missing baselines and browser launch failures are blockers.
+
+Update `[ ]` to `[~]` before work. Update to `[x]` only after the fixed verification sequence passes and the phase is committed. Keep failures `[!]` and record the latest diagnostics and retry count. Commit only scoped phase changes. Do not push, publish or merge as a side effect of a generation request.
+
+Conductor's status, implementation, review and revert skills can read the standard index/spec/plan/metadata records. The bootstrap creates a local Gemini command bridge for current plugin packaging. Use the project workflow instead of older interactive phase-checkpoint defaults; this changes local workflow prompts, not tool permissions or platform controls.
+
+## Run individual checks
+
+```bash
+pnpm tsx skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts
+pnpm tsx skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts --name assurancegrid
+pnpm tsx scripts/conductor-gate-runner.ts --name assurancegrid --phase grammar
+pnpm tsx scripts/conductor-gate-runner.ts --name assurancegrid --phase all
+```
+
+The complete gate runner expects the diagram's `validation/manifest.json` and real baseline/candidate build artifacts. The browser gates require Chromium; `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` can select an installed compatible binary. Do not omit live browser acceptance because unit tests passed.
+
+## Report the actual result
+
+Report created files, source revision, phase commits, tested seeds/case counts and measured results. Separate fixture tests from qualification of a real diagram. Finite fuzzing and sampled geometry do not establish universal mathematical correctness. A 15 ms budget describes the observed test hardware and corpus. WCAG and axe checks do not establish every accessibility need. The `loose` security level permits features that `strict` disables; enforce and report the generated diagram's stated security policy rather than assuming the modes are equivalent.
+
+If a gate remains blocked, retain the concrete implementation and evidence, mark the track accurately and name the dependency required to resume. Do not label an untested diagram production-ready.

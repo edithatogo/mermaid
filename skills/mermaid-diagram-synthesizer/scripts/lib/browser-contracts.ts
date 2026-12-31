@@ -1,0 +1,150 @@
+export interface Point {
+  x: number;
+  y: number;
+}
+export interface Bounds {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+}
+export interface GeometrySelectors {
+  nodeSelector: string;
+  labelSelector: string;
+  shapeSelector: string;
+  edgeSelector: string;
+  idAttribute: string;
+  sourceAttribute: string;
+  targetAttribute: string;
+}
+export interface BrowserFixture {
+  id: string;
+  source: string;
+  minNodes?: number;
+  minLabels?: number;
+  minEdges?: number;
+}
+export interface BrowserConfiguration {
+  module: string;
+  fixtures: BrowserFixture[];
+  geometry?: Partial<GeometrySelectors>;
+  securityInputs?: string[];
+  timeoutMs?: number;
+}
+export interface BundleConfiguration {
+  baseline: string;
+  candidate: string;
+  diagramModule: string;
+  detectorModule: string;
+  maxAddedBytes?: number;
+}
+export interface BrowserManifest {
+  schemaVersion: 1;
+  diagramId: string;
+  browser: BrowserConfiguration;
+  bundle?: BundleConfiguration;
+}
+export interface ShapeSample {
+  id: string;
+  nodeId: string;
+  ancestors: string[];
+  polygon: Point[];
+  bounds: Bounds;
+  fill: string;
+  opacity: number;
+  approximate: boolean;
+  approximationErrorPx?: number;
+}
+export interface LabelSample {
+  id: string;
+  nodeId: string | null;
+  text: string;
+  polygon: Point[];
+  bounds: Bounds;
+  fill: string;
+  opacity: number;
+  fontSize: number;
+  fontWeight: number;
+}
+export interface EdgeSample {
+  id: string;
+  source: string;
+  target: string;
+  start: Point;
+  end: Point;
+}
+export interface GeometrySample {
+  viewBox: { x: number; y: number; width: number; height: number };
+  nodes: ShapeSample[];
+  labels: LabelSample[];
+  edges: EdgeSample[];
+  pageBackground: string;
+  svgBackground: string;
+  unsupported: string[];
+}
+export const defaultSelectors: GeometrySelectors = {
+  nodeSelector: '.node',
+  labelSelector: 'text',
+  shapeSelector: 'rect, circle, ellipse, polygon, path',
+  edgeSelector: 'path[data-source][data-target]',
+  idAttribute: 'data-node-id',
+  sourceAttribute: 'data-source',
+  targetAttribute: 'data-target',
+};
+
+export function validateBrowserManifest(input: unknown): BrowserManifest {
+  if (!input || typeof input !== 'object') throw new Error('Manifest must be an object.');
+  const value = input as Partial<BrowserManifest>;
+  if (value.schemaVersion !== 1 || typeof value.diagramId !== 'string' || !value.diagramId) {
+    throw new Error('Manifest requires schemaVersion 1 and a nonempty diagramId.');
+  }
+  const browser = value.browser;
+  if (
+    !browser ||
+    typeof browser.module !== 'string' ||
+    !browser.module ||
+    !Array.isArray(browser.fixtures) ||
+    browser.fixtures.length === 0
+  ) {
+    throw new Error('browser.module and at least one browser.fixtures item are required.');
+  }
+  const ids = new Set<string>();
+  for (const fixture of browser.fixtures) {
+    if (
+      !fixture ||
+      typeof fixture.id !== 'string' ||
+      !/^[a-zA-Z0-9_-]+$/.test(fixture.id) ||
+      ids.has(fixture.id) ||
+      typeof fixture.source !== 'string' ||
+      !fixture.source.trim()
+    ) {
+      throw new Error('Fixtures require unique safe identifiers and nonempty source strings.');
+    }
+    ids.add(fixture.id);
+    for (const key of ['minNodes', 'minLabels', 'minEdges'] as const) {
+      const count = fixture[key];
+      if (count !== undefined && (!Number.isSafeInteger(count) || count < 0))
+        throw new Error(`${key} must be a nonnegative integer.`);
+    }
+  }
+  if (
+    browser.timeoutMs !== undefined &&
+    (!Number.isSafeInteger(browser.timeoutMs) ||
+      browser.timeoutMs < 1 ||
+      browser.timeoutMs > 120000)
+  ) {
+    throw new Error('Browser timeout must be an integer from 1 to 120000 milliseconds.');
+  }
+  if (
+    browser.securityInputs !== undefined &&
+    (!Array.isArray(browser.securityInputs) ||
+      browser.securityInputs.some((source) => typeof source !== 'string'))
+  ) {
+    throw new Error('securityInputs must be source strings.');
+  }
+  for (const [key, selector] of Object.entries(browser.geometry ?? {})) {
+    if (!(key in defaultSelectors) || typeof selector !== 'string' || !selector.trim())
+      throw new Error(`Invalid geometry selector ${key}.`);
+  }
+  return value as BrowserManifest;
+}

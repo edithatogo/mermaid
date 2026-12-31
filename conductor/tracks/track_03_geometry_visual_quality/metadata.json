@@ -1,0 +1,30 @@
+{
+  "track_id": "track_03_geometry_visual_quality",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-11-18T10:52:50.473168Z",
+  "updated_at": "2026-12-31",
+  "description": "Implement SVG geometry, look/theme matrix, accessibility, security, and actual lazy-bundle verification.",
+  "dependencies": [
+    "track_01_context_engine_ast",
+    "track_02_formal_grammar_harness"
+  ],
+  "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "evidence_paths": [
+    "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+    "validation/REPORT.md",
+    "validation/test-results.json",
+    "validation/delivery.json"
+  ],
+  "acceptance": {
+    "infrastructure": "implemented_and_locally_verified",
+    "new_diagram": "not_run",
+    "outstanding": [
+      "Live Chromium execution is blocked by the runtime.",
+      "Qualify a real generated Mermaid diagram with the full browser matrix and actual builds."
+    ]
+  },
+  "delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56"
+}

@@ -1,0 +1,74 @@
+# Mermaid Conductor engineering workspace
+
+This branch carries the complete plan and executable harness for `rcagent`'s
+optional `.agents/workspaces/mermaid-conductor` submodule. Start with
+[the project index](index.md) and [the 42-task catalogue](task-catalog.json).
+These four tracks retain their original identifiers; they do not replace
+`rcagent`'s tracks or its existing external-diagram package.
+
+## Source lineage
+
+| Component | Pinned source |
+| --- | --- |
+| Mermaid | `mermaid-js/mermaid` at `7a027f757cbecf87d93cb7da591506b66f6f134d` |
+| Recovered overlay | `106c7227e9cec62bf9dd0b83e92bcfe063bc0a13` |
+| Original bundle SHA-256 | `9d978153da52f5203380eb13344de9c907266581685747c30f69d6864304ecf4` |
+| Nested Conductor | `gemini-cli-extensions/conductor` at `6e8f9a860bcdd6a2c423473c12e745200688c633` |
+| Workspace remote | `https://github.com/edithatogo/mermaid.git` |
+| Workspace branch | `conductor/mermaid-plan-20261231` |
+
+The plan targets Mermaid 12.3.0. This dedicated branch preserves that baseline;
+the fork's current `develop` and Mermaid v13 contribution branches are separate.
+Installation does not establish v13 compatibility or upstream acceptance.
+
+## Initialise and verify
+
+From `rcagent`:
+
+```bash
+git submodule update --init --recursive -- .agents/workspaces/mermaid-conductor
+cd .agents/workspaces/mermaid-conductor
+bash scripts/bootstrap-conductor.sh
+python3 scripts/conductor-doctor.py --mode installed
+python3 scripts/conductor-task.py --check
+python3 scripts/generate-task-pages.py --check
+```
+
+The installed doctor checks real Mermaid ancestry, the nested mode-160000 Git
+entry, Conductor's stored origin and exact commit, clean plugin content, the
+Gemini bridge and managed context pointers. Global Gemini registration is
+separate and optional.
+
+Use the package manager pinned by Mermaid's manifest:
+
+```bash
+corepack enable
+corepack prepare pnpm@10.30.3 --activate
+pnpm install --frozen-lockfile --ignore-scripts
+npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+npm exec --prefix skills/mermaid-diagram-synthesizer -- playwright install --with-deps chromium
+```
+
+The installed acceptance workflow uses Node 24.24.0, pnpm 10.30.3, actual
+Chromium, the complete harness suite, Mermaid type checking and the full build.
+It verifies 30 infrastructure tasks: T01-01–08, T02-01–08, T03-01–08 and
+T04-01–06. A workflow definition alone is not a passing result; retain the
+executed reports and source-bound receipts.
+
+## Evidence and update procedure
+
+Local task receipts live under ignored `conductor/.runtime/task-receipts/`.
+The verifier checks source and dependency hashes before reusing them. Generate
+the live contract and routing snapshots before verifying T01-05 and T01-06.
+After moving or recloning the checkout, rerun the installed doctor and
+T01-01–04 because the nested submodule's local Git pointer can differ.
+
+The grammar and browser fixtures qualify harness behaviour. Production-diagram
+acceptance still requires a real implementation, grammar/DB/rendering evidence,
+before/after bundle measurements and the complete orchestration sequence.
+The infrastructure workflow does not invoke a synthesis provider. T04-10–12
+maintain the original portable overlay and are not installed-checkout tasks.
+
+Update this dependency by reviewing a new workspace commit, rerunning its checks,
+then committing the new `rcagent` gitlink with its Track 18 evidence. Rollback is
+a normal revert of that receiving gitlink and navigation change.

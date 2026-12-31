@@ -1,0 +1,66 @@
+TAP version 13
+# (node:4018) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valid complete artifact passes in a non-Git fixture
+ok 1 - valid complete artifact passes in a non-Git fixture
+  ---
+  duration_ms: 23.879405
+  type: 'test'
+  ...
+# Subtest: rejects missing, duplicate, or malformed contract records
+ok 2 - rejects missing, duplicate, or malformed contract records
+  ---
+  duration_ms: 7.428493
+  type: 'test'
+  ...
+# Subtest: rejects altered source content and missing files
+ok 3 - rejects altered source content and missing files
+  ---
+  duration_ms: 4.500783
+  type: 'test'
+  ...
+# Subtest: rejects changed root and Mermaid package manifests
+ok 4 - rejects changed root and Mermaid package manifests
+  ---
+  duration_ms: 9.207523
+  type: 'test'
+  ...
+# Subtest: rejects changed or missing lockfile provenance
+ok 5 - rejects changed or missing lockfile provenance
+  ---
+  duration_ms: 5.880248
+  type: 'test'
+  ...
+# Subtest: rejects unrecorded pnpm lockfile even when package manager metadata is unset
+ok 6 - rejects unrecorded pnpm lockfile even when package manager metadata is unset
+  ---
+  duration_ms: 7.985564
+  type: 'test'
+  ...
+# Subtest: rejects missing manifest hashes and unsafe path traversal
+ok 7 - rejects missing manifest hashes and unsafe path traversal
+  ---
+  duration_ms: 9.033243
+  type: 'test'
+  ...
+# Subtest: rejects source symlinks that escape the repository
+ok 8 - rejects source symlinks that escape the repository
+  ---
+  duration_ms: 3.187718
+  type: 'test'
+  ...
+# Subtest: requires an existing Git ancestor when the artifact records a revision
+ok 9 - requires an existing Git ancestor when the artifact records a revision
+  ---
+  duration_ms: 58.46029
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 312.839647

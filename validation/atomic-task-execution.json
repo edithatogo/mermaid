@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-18T11:56:25.117064+00:00",
+  "environment": "isolated overlay checkout",
+  "tasks": [
+    {
+      "taskId": "T01-01",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": [],
+      "commandExitCodes": [
+        0
+      ]
+    },
+    {
+      "taskId": "T01-02",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": [],
+      "commandExitCodes": [
+        0
+      ]
+    },
+    {
+      "taskId": "T01-03",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": [],
+      "commandExitCodes": [
+        0,
+        0
+      ]
+    },
+    {
+      "taskId": "T01-04",
+      "exitCode": 2,
+      "status": "blocked",
+      "diagnostics": [
+        "Missing/unsafe prerequisite: packages/mermaid/package.json",
+        "Missing/unsafe prerequisite: .agents/plugins/conductor/plugin.json",
+        "Missing/unsafe prerequisite: .gitmodules",
+        "Missing/unsafe owned output: .gitmodules",
+        "Missing/unsafe owned output: .agents/plugins/conductor",
+        "Missing/unsafe owned output: .agents/conductor-gemini-bridge"
+      ],
+      "commandExitCodes": []
+    },
+    {
+      "taskId": "T04-01",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": [],
+      "commandExitCodes": [
+        0
+      ]
+    },
+    {
+      "taskId": "T04-02",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": [],
+      "commandExitCodes": [
+        0
+      ]
+    },
+    {
+      "taskId": "T04-03",
+      "exitCode": 0,
+      "status": "pass",
+      "diagnostics": [],
+      "commandExitCodes": [
+        0
+      ]
+    }
+  ]
+}

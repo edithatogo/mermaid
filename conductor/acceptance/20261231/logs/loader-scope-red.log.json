@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "loader-scope-red.log",
+  "sha256": "79d23d4235b8f032944bc3551582f19aa4ecdf7f72ed0313bcf6af38101e893a",
+  "encoding": "utf-8",
+  "text": "test_node_tsx_loader_accepts_only_owned_gate_scripts (test_conductor_tasks.TaskExecutorTests.test_node_tsx_loader_accepts_only_owned_gate_scripts) ... FAIL\n\n======================================================================\nFAIL: test_node_tsx_loader_accepts_only_owned_gate_scripts (test_conductor_tasks.TaskExecutorTests.test_node_tsx_loader_accepts_only_owned_gate_scripts)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/e734fc994acf/mermaid/tests/test_conductor_tasks.py\", line 146, in test_node_tsx_loader_accepts_only_owned_gate_scripts\n    self.assertEqual(self.run_task('--check').returncode, 2)\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.461s\n\nFAILED (failures=1)\n"
+}

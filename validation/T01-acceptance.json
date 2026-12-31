@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-11-18T19:30:28.272362+00:00",
+  "track": "track_01_context_engine_ast",
+  "implementationSource": "local portable overlay; not upstream Mermaid",
+  "sourceMermaidPin": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "sourceConductorPin": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "tests": [
+    {
+      "suite": "tests/test_conductor_tasks.py",
+      "run": 23,
+      "passed": 23,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "other eight tests/test_*.py modules",
+      "run": 36,
+      "passed": 36,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tasks": [
+    {
+      "task": "T01-01",
+      "status": "pass",
+      "taskDigest": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+      "receiptSha256": "e97724307a8e94c86fb54ab940bead9d7461c249d46a3b659568a3aaa72620e6",
+      "testFirstExecuted": true,
+      "verifyCommandsExecuted": 1,
+      "diagnostics": []
+    },
+    {
+      "task": "T01-02",
+      "status": "pass",
+      "taskDigest": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+      "receiptSha256": "2de1fabab046ad7d24f308727b2ef0ff94d73cfe1d4ded4004256f1e86349dd8",
+      "testFirstExecuted": true,
+      "verifyCommandsExecuted": 1,
+      "diagnostics": []
+    },
+    {
+      "task": "T01-03",
+      "status": "pass",
+      "taskDigest": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+      "receiptSha256": "3b6b813b7739fa18c474e4b05f24e56293780b2b8065684188302321c89c604d",
+      "testFirstExecuted": true,
+      "verifyCommandsExecuted": 2,
+      "diagnostics": []
+    },
+    {
+      "task": "T01-04",
+      "status": "blocked",
+      "taskDigest": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+      "receiptSha256": "9ca1147a3eb0aa2292a935f59651f01d08eec9f875ea9cccde9bd736638e6a6d",
+      "testFirstExecuted": false,
+      "verifyCommandsExecuted": 0,
+      "diagnostics": [
+        "Missing/unsafe prerequisite: packages/mermaid/package.json",
+        "Missing/unsafe prerequisite: .agents/plugins/conductor/plugin.json",
+        "Missing/unsafe prerequisite: .gitmodules",
+        "Missing/unsafe owned output: .gitmodules",
+        "Missing/unsafe owned output: .agents/plugins/conductor",
+        "Missing/unsafe owned output: .agents/conductor-gemini-bridge"
+      ]
+    },
+    {
+      "task": "T01-05",
+      "status": "blocked",
+      "taskDigest": "150417b66fb1045a3dfeb4e941f33b743f3a9a51d1eeb1d97ecfc258e5343f4d",
+      "receiptSha256": "4bad17dcf61f064b2de4caaa7bf63598cd08e575b33bdcc4c96e11a9146ca0df",
+      "testFirstExecuted": false,
+      "verifyCommandsExecuted": 0,
+      "diagnostics": [
+        "Unverified dependencies: T01-04",
+        "Missing/unsafe prerequisite: packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+      ]
+    },
+    {
+      "task": "T01-06",
+      "status": "blocked",
+      "taskDigest": "3614907d72ffa18e292271ab092a0b17ffe3e78c86f2a34eec598ef5958857fb",
+      "receiptSha256": "a8450a7b09abb6334ab82c68541bb3b8fd9475d0696f6c818403ade071888b25",
+      "testFirstExecuted": false,
+      "verifyCommandsExecuted": 0,
+      "diagnostics": [
+        "Unverified dependencies: T01-05",
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
+        "Missing/unsafe owned output: conductor/tracks/context_smoke/context-slice.json"
+      ]
+    },
+    {
+      "task": "T01-07",
+      "status": "blocked",
+      "taskDigest": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+      "receiptSha256": "38da36253818c96ed81a6810721ba1c29acacf848cb85be927bdb620c8d02191",
+      "testFirstExecuted": false,
+      "verifyCommandsExecuted": 0,
+      "diagnostics": [
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+      ]
+    },
+    {
+      "task": "T01-08",
+      "status": "blocked",
+      "taskDigest": "289f91524971f3a32b47c5444a6477f7db2f9d33ebb65e37f76d7bc0fc977252",
+      "receiptSha256": "70a8cc721df549a7e49fffe789193c060b8ecc143b7c00c1c956158256f3d1db",
+      "testFirstExecuted": false,
+      "verifyCommandsExecuted": 0,
+      "diagnostics": [
+        "Unverified dependencies: T01-05",
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+      ]
+    }
+  ],
+  "uncompletedAcceptance": [
+    "Actual writable Mermaid checkout at pinned source revision",
+    "Gitlink for upstream Conductor at pinned revision",
+    "Install pinned Node/pnpm/ts-morph/vitest dependencies",
+    "Execute live context extraction, four topology routes, AST lint and stage airgap gates"
+  ],
+  "installedDoctorStatus": "blocked",
+  "interpretation": "Three current task receipts passed in the overlay; five cannot be accepted in this workspace. No production/live Mermaid acceptance claim.",
+  "testLog": "validation/T01-python-tests.log"
+}

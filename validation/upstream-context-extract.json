@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "gate": "context-contracts",
+  "status": "pass",
+  "startedAt": "2026-11-18T11:01:07.380Z",
+  "finishedAt": "2026-11-18T11:01:08.191Z",
+  "diagnostics": [],
+  "measurements": {
+    "artifact": "conductor/ast-contracts.json",
+    "contracts": 17,
+    "sourceRevision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+    "lockfileSha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+    "themeType": "derived from live JS factory; not a claimed upstream interface"
+  }
+}

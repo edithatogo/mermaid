@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-01",
+  "taskDigest": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+  "at": "2026-12-31T12:39:48.020008+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/references/adapter-contract.md": "75738d69612aaf2ec93ecd2950de19f96f48251a370f24cc173bbf29f93b9e0d",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts": "bea70d99eb6f5d4eaa19704fc23583120ed7bf2eef84c81e793376fb2e4ef526"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts": "bea70d99eb6f5d4eaa19704fc23583120ed7bf2eef84c81e793376fb2e4ef526",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts": "e66d6d5ddddaefa71535517063a3584b77fe18ed379363f72ddcd5f932c77fbd"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/grammar.test.ts",
+      "-t",
+      "validates a complete grammar"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t validates a complete grammar\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 12 skipped (13)\n   Start at  23:39:49\n   Duration  2.32s (transform 306ms, setup 0ms, import 415ms, tests 1.22s, environment 0ms)\n\n",
+    "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "validates a complete grammar"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t validates a complete grammar\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 12 skipped (13)\n   Start at  23:39:53\n   Duration  1.84s (transform 158ms, setup 0ms, import 234ms, tests 917ms, environment 0ms)\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    }
+  ],
+  "diagnostics": []
+}

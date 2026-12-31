@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "diagramId": "harness",
+  "grammar": {
+    "adapter": "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts",
+    "cases": 1000,
+    "maxParseMs": 15,
+    "timeoutMs": 60000
+  }
+}

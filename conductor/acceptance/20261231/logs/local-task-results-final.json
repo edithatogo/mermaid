@@ -1,0 +1,82 @@
+[
+  {
+    "task": "T01-01",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T01-02",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T01-03",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T01-04",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T01-05",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T01-06",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T01-07",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T01-08",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T02-01",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T02-02",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T02-03",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T02-04",
+    "exitCode": 0,
+    "status": "pass",
+    "diagnostics": []
+  },
+  {
+    "task": "T02-05",
+    "exitCode": 1,
+    "status": "fail",
+    "diagnostics": [
+      "Declared test-first command did not pass; no verification commands were run"
+    ]
+  }
+]

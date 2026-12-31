@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "atUtc": "2026-11-18T20:35:03.186610+00:00",
+  "scope": "portable Conductor overlay, not installed Mermaid checkout",
+  "sourceMermaidPin": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "sourceConductorPin": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "tests": {
+    "python": {
+      "passed": 60,
+      "failed": 0,
+      "skipped": 0,
+      "runs": [
+        8,
+        8,
+        8,
+        20,
+        16
+      ]
+    },
+    "nodeCore": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "vitest": {
+      "status": "not_run",
+      "reason": "npm dependencies and full Mermaid worktree absent"
+    },
+    "typescriptTypecheck": {
+      "status": "not_run",
+      "reason": "ts-morph and Node project modules unavailable"
+    },
+    "browser": {
+      "status": "not_run",
+      "reason": "not reached in Track 01 local continuation"
+    }
+  },
+  "tasks": [
+    {
+      "id": "T01-01",
+      "status": "pass",
+      "diagnostics": [],
+      "testFirstExecuted": true,
+      "verificationCommandsExecuted": 1,
+      "taskDigest": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+      "receiptSha256": "bf5a5ffc8c6d60774ab16f7b3f0098901edd4dc4545471ca7c1b44975aa75161"
+    },
+    {
+      "id": "T01-02",
+      "status": "pass",
+      "diagnostics": [],
+      "testFirstExecuted": true,
+      "verificationCommandsExecuted": 1,
+      "taskDigest": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+      "receiptSha256": "efec392af262288526af357e4815af7bb5480a77927cad5dc6fc21c237fb70e5"
+    },
+    {
+      "id": "T01-03",
+      "status": "pass",
+      "diagnostics": [],
+      "testFirstExecuted": true,
+      "verificationCommandsExecuted": 2,
+      "taskDigest": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+      "receiptSha256": "6c711d09de5b07b0657082520184b7ae2c4e9a80175754757b40335688209117"
+    },
+    {
+      "id": "T01-04",
+      "status": "blocked",
+      "diagnostics": [
+        "Missing/unsafe prerequisite: packages/mermaid/package.json",
+        "Missing/unsafe prerequisite: .agents/plugins/conductor/plugin.json",
+        "Missing/unsafe prerequisite: .gitmodules",
+        "Missing/unsafe owned output: .gitmodules",
+        "Missing/unsafe owned output: .agents/plugins/conductor",
+        "Missing/unsafe owned output: .agents/conductor-gemini-bridge"
+      ],
+      "testFirstExecuted": false,
+      "verificationCommandsExecuted": 0,
+      "taskDigest": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+      "receiptSha256": "1d645b9934f666a08f0e72375275328107ee94b821890849e9deb870cbb7be77"
+    },
+    {
+      "id": "T01-05",
+      "status": "blocked",
+      "diagnostics": [
+        "Unverified dependencies: T01-04",
+        "Missing/unsafe prerequisite: packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+      ],
+      "testFirstExecuted": false,
+      "verificationCommandsExecuted": 0,
+      "taskDigest": "bc02bdd7f22b8a3da5486dc941678aafdd518af9fbf185eedab929424c17d6eb",
+      "receiptSha256": "e595dea86fad7073db9ccc1c246e73ce9039be36bbebc3c404ca056fafdc6f66"
+    },
+    {
+      "id": "T01-06",
+      "status": "blocked",
+      "diagnostics": [
+        "Unverified dependencies: T01-05",
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
+        "Missing/unsafe owned output: conductor/tracks/context_smoke/context-slice.json"
+      ],
+      "testFirstExecuted": false,
+      "verificationCommandsExecuted": 0,
+      "taskDigest": "896e4679875acde75ccc31cc0104163ccf05cd684bedaaed4eca845cd6e90675",
+      "receiptSha256": "a93348284d4a2bb865ab75cab89be1fcf48e6bbdd50d2fc02b24d360043bbf46"
+    },
+    {
+      "id": "T01-07",
+      "status": "blocked",
+      "diagnostics": [
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+      ],
+      "testFirstExecuted": false,
+      "verificationCommandsExecuted": 0,
+      "taskDigest": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+      "receiptSha256": "f855a1d699807b438f6771dde90c1a1ef5210095f72b381b6b53d031e0699cbe"
+    },
+    {
+      "id": "T01-08",
+      "status": "blocked",
+      "diagnostics": [
+        "Unverified dependencies: T01-05",
+        "Missing/unsafe prerequisite: skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+      ],
+      "testFirstExecuted": false,
+      "verificationCommandsExecuted": 0,
+      "taskDigest": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+      "receiptSha256": "9ced86150ced53ee454d7fcdbe0c6e5ab54e2e3d50722d27ffbac784268f17ef"
+    }
+  ],
+  "releaseAcceptance": "blocked"
+}

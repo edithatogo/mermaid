@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "diagram": "carepath",
+  "providerConfigured": false,
+  "browser": "not_executed",
+  "blockers": [
+    "An authorized synthesis worker or a valid Gemini key and model are required.",
+    "An actual Mermaid checkout with packages/mermaid/package.json is required.",
+    "Pinned Conductor plugin is not installed.",
+    "Gemini bridge is not installed.",
+    "Harness npm ci has not completed.",
+    "Mermaid pnpm dependencies have not been installed.",
+    "pnpm executable is not available."
+  ],
+  "limitations": [
+    "Ready means prerequisites are present, not that grammar, SVG, quality or bundle gates passed."
+  ]
+}

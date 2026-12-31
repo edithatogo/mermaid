@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "completedAt": "2026-11-18T11:00:50.923989+00:00",
+  "scope": "Exact original implicit topology request and message-only grammar adapter replay only; synthetic evidence, not releasegrid qualification.",
+  "inputIntegrity": {
+    "specification": "Create releasegrid diagrams with chronological release rows, labelled milestones and accessibility title and description.",
+    "specificationSource": "preflight-results.json",
+    "messageOnlyAdapterPath": "/workspace/scratch/e734fc994acf/skill-trial/message-only-adapter.mts",
+    "messageOnlyAdapterSha256": "1a5e1cec2c14c9b4e22e54597b182f37a10074cc0e61efccd11aacfeaf2ced9f",
+    "messageOnlyAdapterUnchanged": true,
+    "stockFixtureSha256": "346e23b6c696c63deffea6cab515185acebe528a5285f3dd7ecf1b97a81ddfd5",
+    "stockFixtureUnchanged": true
+  },
+  "implicitTopology": {
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/e734fc994acf/mermaid-conductor/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+      "--input-type=module",
+      "--eval",
+      "import { classifyTopology, topologyExemplars } from \"file:///workspace/scratch/e734fc994acf/mermaid-conductor/skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts\";\nconst spec=\"Create releasegrid diagrams with chronological release rows, labelled milestones and accessibility title and description.\";\ntry { const classified = classifyTopology(spec); console.log(JSON.stringify({status:\"pass\",...classified,exemplar:topologyExemplars[classified.topology]})); } catch(error) { console.log(JSON.stringify({status:\"blocked\",message:String(error)})); process.exitCode=2; }"
+    ],
+    "exitCode": 0,
+    "result": {
+      "status": "pass",
+      "topology": "SequentialGrid",
+      "rule": "\\b(timeline|sequence|sequential|calendar|swimlane|schedule|grid|rows?|columns?|chronological|milestones?)\\b",
+      "exemplar": "timeline"
+    },
+    "matchesWrittenRequirements": true
+  },
+  "messageOnlyGrammar": {
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/e734fc994acf/mermaid-conductor/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+      "/workspace/scratch/e734fc994acf/mermaid-conductor/skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+      "--root",
+      "/workspace/scratch/e734fc994acf",
+      "--manifest",
+      "skill-trial/manifests/message-only-adapter.json",
+      "--seed",
+      "20261118",
+      "--report",
+      "skill-trial/reports/grammar-message-only-post-review.json"
+    ],
+    "exitCode": 1,
+    "result": {
+      "schemaVersion": 1,
+      "gate": "grammar",
+      "status": "fail",
+      "startedAt": "2026-11-18T11:00:50.558Z",
+      "finishedAt": "2026-11-18T11:00:50.914Z",
+      "diagnostics": [
+        {
+          "code": "UNSTRUCTURED_PARSE_ERROR",
+          "message": "Invalid input did not produce a positive line/column location.",
+          "details": {
+            "source": "harness\n@",
+            "error": "Error at line 2, column 1: unexpected character: ->@<- at offset: 8, skipped 1 characters. at line 2, column 1"
+          }
+        },
+        {
+          "code": "UNSTRUCTURED_PARSE_ERROR",
+          "message": "Invalid input did not produce a positive line/column location.",
+          "details": {
+            "source": "harness\nnode n0",
+            "error": "Error at line 2, column 8: Expecting token of type --> StringLiteral <-- but found --> '' <-- at line 2, column 8"
+          }
+        },
+        {
+          "code": "UNSTRUCTURED_PARSE_ERROR",
+          "message": "Invalid input did not produce a positive line/column location.",
+          "details": {
+            "source": "harness\nnode n0 \"unterminated",
+            "error": "Error at line 2, column 9: unexpected character: ->\"<- at offset: 16, skipped 1 characters. at line 2, column 9"
+          }
+        },
+        {
+          "code": "UNSTRUCTURED_PARSE_ERROR",
+          "message": "Invalid input did not produce a positive line/column location.",
+          "details": {
+            "source": "harness\naccTitle:",
+            "error": "Error at line 2, column 10: Expecting token of type --> StringLiteral <-- but found --> '' <-- at line 2, column 10"
+          }
+        }
+      ],
+      "measurements": {
+        "diagramId": "harness",
+        "tokenCount": 10,
+        "ruleCount": 2,
+        "coveredFeatures": [
+          "unicode",
+          "emoji",
+          "escaped-quotes",
+          "crlf",
+          "comments",
+          "accTitle",
+          "accDescr"
+        ],
+        "lexicalErrors": 2,
+        "syntacticErrors": 2,
+        "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+        "processTimeoutMs": 60000,
+        "adapterPath": "skill-trial/message-only-adapter.mts",
+        "adapterSha256": "1a5e1cec2c14c9b4e22e54597b182f37a10074cc0e61efccd11aacfeaf2ced9f"
+      }
+    },
+    "matchesWrittenRequirements": true
+  },
+  "skillPath": "/workspace/scratch/e734fc994acf/mermaid-conductor/skills/mermaid-diagram-synthesizer/SKILL.md"
+}

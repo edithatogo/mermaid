@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "diagramId": "fixture",
+  "browser": {
+    "module": "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs",
+    "timeoutMs": 15000,
+    "fixtures": [
+      {
+        "id": "normal",
+        "source": "fixture",
+        "minNodes": 2,
+        "minLabels": 2,
+        "minEdges": 1
+      }
+    ],
+    "geometry": {
+      "nodeSelector": ".node",
+      "labelSelector": "text",
+      "shapeSelector": "rect",
+      "edgeSelector": "path[data-source][data-target]",
+      "idAttribute": "data-node-id",
+      "sourceAttribute": "data-source",
+      "targetAttribute": "data-target"
+    },
+    "securityInputs": ["<img src=x onerror=alert(1)>", "javascript:alert(1)", "__proto__"]
+  }
+}

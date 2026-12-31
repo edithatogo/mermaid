@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "scope": "This checkout only; receipts are ignored runtime files and must be reverified after transfer.",
+  "phase": "Before final source-manifest verification",
+  "recordedPassingReceipts": [
+    {
+      "id": "T01-01",
+      "receiptSha256": "69ffbb7da49dc7e4613d608f80fd21bf42d94d16dd239419a238f204d3b9f853",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0
+      ]
+    },
+    {
+      "id": "T01-02",
+      "receiptSha256": "e075e0c8738f50114f34dd4c0620b9f30c87d48df873daac7bb33592b262f68e",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0
+      ]
+    },
+    {
+      "id": "T01-03",
+      "receiptSha256": "d58688bd533153d4997f14c24058fd8b3001d7f91e7c70d90f094056534ec237",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "T04-01",
+      "receiptSha256": "ce7c3ad4b94ca426d4f24856cb8e1e0b1d8e406175f53594f7fdd14798e2169f",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0
+      ]
+    },
+    {
+      "id": "T04-02",
+      "receiptSha256": "60379e335180414c200fd299d1c58e5ec6a32f3f9d131c10828a6859959f6323",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0
+      ]
+    },
+    {
+      "id": "T04-03",
+      "receiptSha256": "e5c203baa696a67b336a3937f4d60c7b3110da50087e68edca6eacec2dbf572f",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0
+      ]
+    },
+    {
+      "id": "T04-10",
+      "receiptSha256": "277f63caa219924f5d39c356b206edef1cfb9da0e780b09f53eaa8a722e874c4",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0
+      ]
+    },
+    {
+      "id": "T04-11",
+      "receiptSha256": "7041342759556a5b98dbeb135149a170932fb3424cc2c232f6aa50127abf94f5",
+      "testFirstExit": 0,
+      "verificationExitCodes": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

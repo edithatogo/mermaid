@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "completion-catalogue-red.log",
+  "sha256": "7ac513c9d85dfd4dffff014ad872ba1bd0604d8a22661649ee064ac43ef1dd06",
+  "encoding": "utf-8",
+  "text": "test_completed_plan_requires_every_catalogued_task_exactly_once (test_conductor_setup.ConductorSetupTests.test_completed_plan_requires_every_catalogued_task_exactly_once) ... FAIL\n\n======================================================================\nFAIL: test_completed_plan_requires_every_catalogued_task_exactly_once (test_conductor_setup.ConductorSetupTests.test_completed_plan_requires_every_catalogued_task_exactly_once)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/e734fc994acf/mermaid/tests/test_conductor_setup.py\", line 81, in test_completed_plan_requires_every_catalogued_task_exactly_once\n    self.assertFalse(module.atomic_plan_complete(root, name))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.030s\n\nFAILED (failures=1)\n"
+}

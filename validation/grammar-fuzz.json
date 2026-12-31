@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "gate": "fuzz",
+  "status": "pass",
+  "startedAt": "2026-11-18T11:02:37.447Z",
+  "finishedAt": "2026-11-18T11:02:37.884Z",
+  "diagnostics": [],
+  "measurements": {
+    "diagramId": "harness",
+    "seed": 20261118,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 1000,
+    "mutations": {
+      "accepted": 139,
+      "rejected": 861
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 3153,
+      "maximum": 0.4011169999999993,
+      "p50": 0.013270000000034088,
+      "p95": 0.07685399999996889,
+      "p99": 0.15635299999996732
+    },
+    "runtime": {
+      "node": "v24.22.3",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts",
+    "adapterSha256": "e66d6d5ddddaefa71535517063a3584b77fe18ed379363f72ddcd5f932c77fbd"
+  }
+}

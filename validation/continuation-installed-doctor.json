@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "mode": "installed",
+  "status": "blocked",
+  "diagnostics": [
+    {
+      "path": "packages/mermaid/package.json",
+      "reason": "actual Mermaid checkout is required"
+    },
+    {
+      "path": ".gitmodules",
+      "reason": "Conductor must have exactly one pinned URL/path registration"
+    },
+    {
+      "path": ".agents/plugins/conductor",
+      "reason": "Conductor is not a pinned Git index gitlink (mode 160000)"
+    },
+    {
+      "path": ".agents/plugins/conductor",
+      "reason": "required directory is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/gemini-extension.json",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/GEMINI.md",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/commands/conductor/status.toml",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/commands/conductor/implement.toml",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/commands/conductor/review.toml",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/commands/conductor/revert.toml",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/commands/conductor/newTrack.toml",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".agents/conductor-gemini-bridge/commands/conductor/setup.toml",
+      "reason": "required file is missing"
+    },
+    {
+      "path": ".gemini/extensions/conductor",
+      "reason": "relative Gemini compatibility bridge link missing/mismatched"
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "managed Conductor context pointer missing"
+    },
+    {
+      "path": "GEMINI.md",
+      "reason": "managed Conductor context pointer missing"
+    }
+  ],
+  "limitations": [
+    "No parser, full build, browser, provider or new-diagram acceptance is implied."
+  ]
+}

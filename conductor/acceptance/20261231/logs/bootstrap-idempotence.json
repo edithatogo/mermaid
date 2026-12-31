@@ -1,0 +1,32 @@
+{
+  "exit_code": 0,
+  "unchanged": true,
+  "before": {
+    "AGENTS.md": "50a9e799b896bef31618a187b8813370c7da9843b9201beed491045d383ec2dd",
+    "GEMINI.md": "50a9e799b896bef31618a187b8813370c7da9843b9201beed491045d383ec2dd",
+    ".gitmodules": "aa1c4651d8537fcb00ed7777816f08cdff3deb749309262d731b231f1c61e2df",
+    ".agents/conductor-gemini-bridge/gemini-extension.json": "1d552dd927188b5e8aad2bc79fa5c78ff16d2916511c156b0e9d2e325be83225",
+    ".agents/conductor-gemini-bridge/GEMINI.md": "50a9e799b896bef31618a187b8813370c7da9843b9201beed491045d383ec2dd",
+    ".agents/conductor-gemini-bridge/commands/conductor/revert.toml": "3c47debae0d690c5c347afde5aaae61b2e0031e54a15794e3c90fb73f70f5bfb",
+    ".agents/conductor-gemini-bridge/commands/conductor/newTrack.toml": "5735582d7f2b3a47d26cd2126d6bd0a461dbe431c817b084a0dd0c3d5c322d87",
+    ".agents/conductor-gemini-bridge/commands/conductor/setup.toml": "78d6f2f7ce7415ae74a3564f4bc0db8b81108c4ac8084065c1233163d82cf6c2",
+    ".agents/conductor-gemini-bridge/commands/conductor/status.toml": "0075b85e49d0e5351e65e878c828dd4d038cf68ca739268ff4e71eb1fea8631c",
+    ".agents/conductor-gemini-bridge/commands/conductor/review.toml": "32fc9c53660e56ecf6c2dcfb15275d740c6df97fe78345e8bcaefe2649f77726",
+    ".agents/conductor-gemini-bridge/commands/conductor/implement.toml": "14e79fb2e8a50e1853a029a3cf23ab6b01e71d1770e816c37f676397d0f73b66"
+  },
+  "after": {
+    "AGENTS.md": "50a9e799b896bef31618a187b8813370c7da9843b9201beed491045d383ec2dd",
+    "GEMINI.md": "50a9e799b896bef31618a187b8813370c7da9843b9201beed491045d383ec2dd",
+    ".gitmodules": "aa1c4651d8537fcb00ed7777816f08cdff3deb749309262d731b231f1c61e2df",
+    ".agents/conductor-gemini-bridge/gemini-extension.json": "1d552dd927188b5e8aad2bc79fa5c78ff16d2916511c156b0e9d2e325be83225",
+    ".agents/conductor-gemini-bridge/GEMINI.md": "50a9e799b896bef31618a187b8813370c7da9843b9201beed491045d383ec2dd",
+    ".agents/conductor-gemini-bridge/commands/conductor/revert.toml": "3c47debae0d690c5c347afde5aaae61b2e0031e54a15794e3c90fb73f70f5bfb",
+    ".agents/conductor-gemini-bridge/commands/conductor/newTrack.toml": "5735582d7f2b3a47d26cd2126d6bd0a461dbe431c817b084a0dd0c3d5c322d87",
+    ".agents/conductor-gemini-bridge/commands/conductor/setup.toml": "78d6f2f7ce7415ae74a3564f4bc0db8b81108c4ac8084065c1233163d82cf6c2",
+    ".agents/conductor-gemini-bridge/commands/conductor/status.toml": "0075b85e49d0e5351e65e878c828dd4d038cf68ca739268ff4e71eb1fea8631c",
+    ".agents/conductor-gemini-bridge/commands/conductor/review.toml": "32fc9c53660e56ecf6c2dcfb15275d740c6df97fe78345e8bcaefe2649f77726",
+    ".agents/conductor-gemini-bridge/commands/conductor/implement.toml": "14e79fb2e8a50e1853a029a3cf23ab6b01e71d1770e816c37f676397d0f73b66"
+  },
+  "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"verified\",\n  \"pinnedRevision\": \"7a027f757cbecf87d93cb7da591506b66f6f134d\",\n  \"diagnostics\": []\n}\n{\"bridge\": \".agents/conductor-gemini-bridge\", \"commands\": [\"status\", \"implement\", \"review\", \"revert\", \"newTrack\", \"setup\"], \"globalRegistration\": \"not performed\"}\n{\n  \"schemaVersion\": 1,\n  \"mode\": \"installed\",\n  \"status\": \"installed\",\n  \"diagnostics\": [],\n  \"limitations\": [\n    \"No parser, full build, browser, provider or new-diagram acceptance is implied.\"\n  ]\n}\nConductor submodule pinned to 6e8f9a860bcdd6a2c423473c12e745200688c633.\nContext pointers and the project-local Gemini compatibility bridge are ready.\nThe symlink does not register an extension globally. Use --register-gemini when Gemini CLI is installed.\nInstall the verification toolchain with: npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts\n",
+  "stderr": ""
+}

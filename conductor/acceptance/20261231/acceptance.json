@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "local_prepublication",
+  "requestedClientDate": "2026-12-31",
+  "dateBasis": "Australia/Brisbane client date; individual executions retain UTC timestamps",
+  "status": "partial_acceptance",
+  "sourceBaseCommit": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "sourceCatalogSha256": "652bc815d659597823881a166f792fb8e6ec7dca824d9fc807c91240593529bc",
+  "tasksVerified": [
+    "T01-01",
+    "T01-02",
+    "T01-03",
+    "T01-04",
+    "T01-05",
+    "T01-06",
+    "T01-07",
+    "T01-08",
+    "T02-01",
+    "T02-02",
+    "T02-03",
+    "T02-04",
+    "T02-07",
+    "T02-08",
+    "T03-01",
+    "T03-02",
+    "T03-03",
+    "T03-04",
+    "T03-05",
+    "T04-01",
+    "T04-02",
+    "T04-03",
+    "T04-04",
+    "T04-05",
+    "T04-06"
+  ],
+  "verifiedCount": 25,
+  "taskCount": 42,
+  "installedApplicableCount": 39,
+  "failed": [
+    "T02-05"
+  ],
+  "blockedByFailedPrerequisite": [
+    "T02-06"
+  ],
+  "browserNotExecuted": [
+    "T03-06",
+    "T03-07",
+    "T03-08"
+  ],
+  "productionImplementationAndQualificationPending": [
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T02-12",
+    "T03-09",
+    "T03-10"
+  ],
+  "providerSequencePending": [
+    "T04-07",
+    "T04-08",
+    "T04-09"
+  ],
+  "portableOverlayOnly": [
+    "T04-10",
+    "T04-11",
+    "T04-12"
+  ],
+  "localHarness": {
+    "passed": 80,
+    "failed": 0,
+    "skippedBrowserTests": 3,
+    "total": 83
+  },
+  "nodeProvenanceTests": {
+    "passed": 9,
+    "skipped": 0
+  },
+  "providerInvoked": false,
+  "productionDiagramAcceptance": false,
+  "hostedAcceptance": "not_yet_executed",
+  "receivingRcagentVerification": "recorded_in_rcagent_after_remote_publication",
+  "receiptScope": "Current declared file hashes and dependency receipts in the authentic installed checkout; archived copies are evidence, not runtime receipts in a different checkout.",
+  "pythonRegressions": {
+    "passed": 56,
+    "failed": 0
+  }
+}

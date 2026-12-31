@@ -1,0 +1,7 @@
+{
+  "format": "verbatim-process-log",
+  "originalFileName": "context-provenance-green.log",
+  "sha256": "da206293057841eb8d7879f482d952f307c35701b5d64e7a909b4f3b2d435041",
+  "encoding": "utf-8",
+  "text": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/context.test.ts\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  23 passed (23)\n   Start at  23:26:57\n   Duration  34.64s (transform 1.33s, setup 0ms, import 2.25s, tests 31.01s, environment 0ms)\n\n"
+}

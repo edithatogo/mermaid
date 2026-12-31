@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "conductorRevision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "gitlink": "160000 6e8f9a860bcdd6a2c423473c12e745200688c633 0\t.agents/plugins/conductor",
+  "schemaVersion": 1,
+  "status": "pass",
+  "bootstrapRuns": 2,
+  "registeredGeminiCli": false,
+  "rootGateRunnerTypecheck": "pass",
+  "missingDiagramEntrypointSmoke": "correctly failed closed",
+  "scope": "Actual pinned Mermaid checkout with overlay; no full Mermaid dependency install/build or generated diagram qualification."
+}

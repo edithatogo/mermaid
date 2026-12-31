@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "diagram": "carepath",
+  "track": null,
+  "blockers": [
+    "Expected exactly one archived track for carepath; found 0",
+    "Missing/noncontent production deliverable: packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
+    "Missing/noncontent production deliverable: packages/mermaid/src/diagrams/carepath/carepathDb.ts",
+    "Missing/noncontent production deliverable: packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "Missing/noncontent production deliverable: packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+    "Missing/noncontent production deliverable: packages/mermaid/src/docs/syntax/carepath.md",
+    "Missing/noncontent production deliverable: .changeset/conductor-carepath.md"
+  ],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}

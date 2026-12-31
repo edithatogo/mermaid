@@ -1,0 +1,51 @@
+{
+  "track_id": "track_01_context_engine_ast",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2026-11-18T10:52:50.473168Z",
+  "updated_at": "2026-12-31",
+  "description": "Build pinned Conductor bootstrap, live AST contracts, bounded topology context, and structural anti-pattern checks.",
+  "dependencies": [],
+  "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "evidence_paths": [
+    "validation/context-engine.json",
+    "conductor/ast-contracts.json",
+    "validation/REPORT.md",
+    "validation/test-results.json",
+    "validation/delivery.json",
+    "validation/upstream-context-extract.json",
+    "validation/upstream-context-route.json",
+    "validation/upstream-installation.json",
+    "validation/T01-acceptance.md",
+    "validation/T01-acceptance.json",
+    "validation/T01-python-tests.log",
+    "validation/T01-continuation.md",
+    "validation/T01-continuation-result.json",
+    "validation/T01-contract-integrity-node.log",
+    "conductor/acceptance/20261231/README.md"
+  ],
+  "acceptance": {
+    "infrastructure": "all_eight_atomic_tasks_passed_in_authentic_installed_checkout",
+    "new_diagram": "not_run",
+    "outstanding": [],
+    "receipt_directory": "conductor/acceptance/20261231/task-receipts"
+  },
+  "historical_acceptance": {
+    "updated_at": "2026-11-18T20:35:36.298478+00:00",
+    "status": "in_progress",
+    "acceptance": {
+      "infrastructure": "source_provenance_strengthened_real_checkout_blocked",
+      "new_diagram": "not_run",
+      "outstanding": [
+        "T01-04 must install the pinned submodule in an actual writable Mermaid checkout, verified by the installed doctor.",
+        "T01-05 and T01-06 must regenerate actual-source contracts and route all topologies with installed dependencies.",
+        "T01-07 needs its focused TypeScript AST-linter/Vitest gate.",
+        "T01-08 needs both the standalone Node provenance tests and the focused Vitest stage-isolation gate against the installed checkout.",
+        "Do not mark Track 01 complete without all eight current task receipts passing in the same installed checkout."
+      ]
+    }
+  },
+  "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+  "date_basis": "requested_client_date_Australia_Brisbane"
+}

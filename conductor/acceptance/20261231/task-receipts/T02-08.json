@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-08",
+  "taskDigest": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+  "at": "2026-12-31T12:44:06.342975+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts": "498d3cafe69dbcca584d47958f56093e217120550ec5e403dcf8d6aebb170572"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts": "498d3cafe69dbcca584d47958f56093e217120550ec5e403dcf8d6aebb170572"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/grammar.test.ts",
+      "-t",
+      "Instance state isolation"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t Instance state isolation\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  2 passed | 11 skipped (13)\n   Start at  23:44:08\n   Duration  2.53s (transform 316ms, setup 0ms, import 357ms, tests 1.94s, environment 0ms)\n\n",
+    "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
+        "--root",
+        ".",
+        "--manifest",
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json",
+        "--report",
+        "conductor/grammar-isolation-report.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"isolation\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2026-12-31T12:44:11.546Z\",\n  \"finishedAt\": \"2026-12-31T12:44:12.800Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"diagramId\": \"harness\",\n    \"sequentialParses\": 100,\n    \"concurrentParses\": 50,\n    \"scope\": \"One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.\",\n    \"clearedState\": {\n      \"accDescr\": \"\",\n      \"accTitle\": \"\",\n      \"nodes\": [],\n      \"title\": \"\"\n    },\n    \"processTimeoutMs\": 60000,\n    \"adapterPath\": \"skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts\",\n    \"adapterSha256\": \"e66d6d5ddddaefa71535517063a3584b77fe18ed379363f72ddcd5f932c77fbd\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

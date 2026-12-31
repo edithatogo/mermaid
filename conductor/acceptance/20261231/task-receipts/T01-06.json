@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T01-06",
+  "taskDigest": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+  "at": "2026-12-31T12:39:02.601328+00:00",
+  "status": "pass",
+  "inputs": {
+    "conductor/ast-contracts.json": "824507cc33bf4841d6d3f489fc8b6f4568de87e2b9dc24f61fb7016dde02f368",
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts": "28a76a5dc512e41b501e4de5590d0c3074f8b8047dfcac86aa0834bdb78eee64",
+    "conductor/code_styleguides/chevrotain-parser.md": "a632da2b1bbd8785db7ac569742ce8ffac5429605cd626fc821db4f98c88d0e0"
+  },
+  "outputs": {
+    "conductor/tracks/context_smoke/context-slice.json": "1c9806150758ee835e97af70726469f5424e9331f53099134ebd20745e72fc41",
+    "skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts": "28a76a5dc512e41b501e4de5590d0c3074f8b8047dfcac86aa0834bdb78eee64"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/context.test.ts",
+      "-t",
+      "routes the four topologies"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/context.test.ts -t routes the four topologies\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 22 skipped (23)\n   Start at  23:39:04\n   Duration  3.31s (transform 810ms, setup 0ms, import 2.73s, tests 11ms, environment 0ms)\n\n",
+    "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "routes the four topologies"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/context.test.ts -t routes the four topologies\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  1 passed | 22 skipped (23)\n   Start at  23:39:09\n   Duration  2.63s (transform 678ms, setup 0ms, import 2.13s, tests 29ms, environment 0ms)\n\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts",
+        "--root",
+        ".",
+        "--name",
+        "carepath",
+        "--spec",
+        "A directed graph of labelled steps",
+        "--topology",
+        "DirectedGraph",
+        "--track",
+        "conductor/tracks/context_smoke",
+        "--report",
+        "conductor/context-route-report.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"context-exemplar\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2026-12-31T12:39:14.920Z\",\n  \"finishedAt\": \"2026-12-31T12:39:15.100Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"artifact\": \"conductor/tracks/context_smoke/context-slice.json\",\n    \"topology\": \"DirectedGraph\",\n    \"exemplar\": \"usecase\",\n    \"contextBytes\": 103258,\n    \"files\": 5\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,198 @@
+# This workflow qualifies the installed harness and its synthetic fixtures.
+# It does not qualify a generated production diagram or invoke a provider.
+name: Installed Mermaid Conductor acceptance
+
+on:
+  push:
+    branches:
+      - 'conductor/mermaid-plan-*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mermaid-conductor-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  installed-acceptance:
+    name: Installed plan, live Chromium and source-bound task receipts
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      EVIDENCE: ${{ runner.temp }}/mermaid-conductor-acceptance
+      RUN_BROWSER_TESTS: '1'
+    steps:
+      - name: Check out the actual workspace and pinned Conductor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Set up the exact Node release
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: '24.24.0'
+
+      - name: Set up the package manager pinned by Mermaid
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: '10.30.3'
+          run_install: false
+
+      - name: Record source and tool identities
+        run: |
+          mkdir -p "$EVIDENCE"
+          {
+            git rev-parse HEAD
+            git submodule status --recursive
+            node --version
+            npm --version
+            pnpm --version
+            python3 --version
+          } 2>&1 | tee "$EVIDENCE/environment.log"
+
+      - name: Verify the real installed Conductor and current task contracts
+        run: |
+          bash scripts/bootstrap-conductor.sh 2>&1 | tee "$EVIDENCE/bootstrap.log"
+          python3 scripts/conductor-doctor.py --mode installed \
+            --report "$EVIDENCE/installed-doctor.json"
+          python3 scripts/conductor-task.py --check 2>&1 | tee "$EVIDENCE/catalog.log"
+          python3 scripts/generate-task-pages.py --check 2>&1 | tee "$EVIDENCE/task-pages.log"
+          bash -n scripts/bootstrap-conductor.sh
+
+      - name: Install exact upstream and isolated harness dependencies
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee "$EVIDENCE/mermaid-install.log"
+          npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts \
+            2>&1 | tee "$EVIDENCE/harness-install.log"
+
+      - name: Install real Chromium and its runtime dependencies
+        run: |
+          npm exec --prefix skills/mermaid-diagram-synthesizer -- \
+            playwright install --with-deps chromium 2>&1 | tee "$EVIDENCE/chromium-install.log"
+
+      - name: Run Python and independent source-provenance regressions
+        run: |
+          python3 -m unittest discover -s tests -v 2>&1 | tee "$EVIDENCE/python-tests.log"
+          node --experimental-strip-types --test tests/contract-integrity.test.mts \
+            2>&1 | tee "$EVIDENCE/contract-integrity.log"
+
+      - name: Check harness types and formatting, then execute every test with Chromium
+        run: |
+          npm --prefix skills/mermaid-diagram-synthesizer run typecheck \
+            2>&1 | tee "$EVIDENCE/harness-types.log"
+          npm --prefix skills/mermaid-diagram-synthesizer run format:check \
+            2>&1 | tee "$EVIDENCE/harness-format.log"
+          npm --prefix skills/mermaid-diagram-synthesizer test -- \
+            --reporter=default --reporter=json --outputFile="$EVIDENCE/harness-tests.json" \
+            2>&1 | tee "$EVIDENCE/harness-tests.log"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads((Path(os.environ['EVIDENCE']) / 'harness-tests.json').read_text())
+          total = report.get('numTotalTests')
+          if (report.get('success') is not True or not isinstance(total, int) or total <= 0
+                  or report.get('numPassedTests') != total
+                  or any(report.get(key, 0) != 0 for key in
+                         ('numFailedTests', 'numPendingTests', 'numTodoTests'))):
+              raise SystemExit('Harness acceptance requires positive executed tests and zero failures/skips/todos')
+          print(f'Accepted all {total} executed harness tests; zero skipped cases.')
+          PY
+
+      - name: Build Mermaid and typecheck its built packages
+        run: |
+          pnpm build 2>&1 | tee "$EVIDENCE/mermaid-build.log"
+          pnpm test:check:tsc 2>&1 | tee "$EVIDENCE/mermaid-types.log"
+
+      - name: Generate current source context before immutable receipt checks
+        run: |
+          node --import tsx skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts \
+            --root . --report conductor/context-contracts-report.json \
+            2>&1 | tee "$EVIDENCE/context-extraction.log"
+          node --import tsx skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts \
+            --root . --name carepath --spec 'A directed graph of labelled steps' \
+            --topology DirectedGraph --track conductor/tracks/context_smoke \
+            --report conductor/context-route-report.json \
+            2>&1 | tee "$EVIDENCE/context-routing.log"
+
+      - name: Verify all 30 provider-independent tasks in dependency order
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          evidence = Path(os.environ['EVIDENCE'])
+          catalog = json.loads(Path('conductor/task-catalog.json').read_text())
+          expected = [f'T{track:02d}-{number:02d}'
+                      for track, count in ((1, 8), (2, 8), (3, 8), (4, 6))
+                      for number in range(1, count + 1)]
+          tasks = {task['id']: task for task in catalog['tasks']}
+          completed = set()
+          for task_id in expected:
+              task = tasks[task_id]
+              if not set(task['dependsOn']).issubset(completed):
+                  raise SystemExit(f'{task_id}: dependency order changed; review this workflow')
+              result = subprocess.run(
+                  ['python3', 'scripts/conductor-task.py', '--verify', task_id],
+                  text=True, capture_output=True, check=False)
+              (evidence / f'{task_id}.log').write_text(result.stdout + result.stderr)
+              if result.returncode:
+                  print(result.stdout)
+                  print(result.stderr)
+                  raise SystemExit(result.returncode)
+              receipt_path = Path('conductor/.runtime/task-receipts') / f'{task_id}.json'
+              receipt = json.loads(receipt_path.read_text())
+              if receipt.get('status') != 'pass' or receipt.get('taskId') != task_id:
+                  raise SystemExit(f'{task_id}: missing or mismatched passing receipt')
+              completed.add(task_id)
+              print(f'{task_id}: passed', flush=True)
+          fresh = subprocess.run(
+              ['python3', 'scripts/conductor-task.py', '--list'],
+              text=True, capture_output=True, check=True)
+          (evidence / 'task-status.json').write_text(fresh.stdout)
+          status = {task['id']: task for task in json.loads(fresh.stdout)['tasks']}
+          stale = [task_id for task_id in expected if not status[task_id]['verified']]
+          if stale:
+              raise SystemExit(f'Receipts became stale: {stale}')
+          summary = {
+              'status': 'pass',
+              'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'tasksVerified': expected,
+              'taskCount': len(expected),
+              'scope': 'Installed infrastructure and synthetic harness fixtures',
+              'productionDiagramAcceptance': False,
+              'providerInvoked': False,
+          }
+          (evidence / 'acceptance.json').write_text(json.dumps(summary, indent=2) + '\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
+              output.write('## Installed Mermaid Conductor acceptance\n\n')
+              output.write('All 30 provider-independent tasks passed with fresh source-bound receipts.\n\n')
+              output.write('This qualifies infrastructure and synthetic fixtures; no provider was invoked '
+                           'and no production diagram is accepted.\n')
+          PY
+
+      - name: Retain logs, actual reports and task receipts, including failed runs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: installed-mermaid-conductor-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/mermaid-conductor-acceptance/
+            conductor/.runtime/task-receipts/
+            conductor/context-contracts-report.json
+            conductor/context-route-report.json
+            conductor/grammar-fuzz-report.json
+            conductor/grammar-isolation-report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

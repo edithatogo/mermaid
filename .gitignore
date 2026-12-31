@@ -85,3 +85,16 @@ test-results/
 
 # Copied from packages/mermaid by the build (.esbuild/build.ts); packed into the tiny tarball.
 packages/tiny/THIRD_PARTY_NOTICES
+
+# Mermaid Conductor harness artifacts
+!skills/mermaid-diagram-synthesizer/package-lock.json
+.conductor-lock/
+conductor/.runtime/
+skills/mermaid-diagram-synthesizer/node_modules/
+skills/mermaid-diagram-synthesizer/coverage/
+scripts/__pycache__/
+tests/__pycache__/
+conductor/context-contracts-report.json
+conductor/context-route-report.json
+conductor/grammar-fuzz-report.json
+conductor/grammar-isolation-report.json
