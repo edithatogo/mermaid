@@ -42,6 +42,7 @@ ranksep
 rect
 rects
 refdoc
+releasegrid
 sandboxed
 sentencepiece
 siebling
@@ -57,4 +58,3 @@ visio
 vitepress
 xlink
 xychart
-releasegrid
