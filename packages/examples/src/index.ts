@@ -1,6 +1,7 @@
 import type { DiagramMetadata } from './types.js';
 import flowChart from './examples/flowchart.js';
 import c4 from './examples/c4.js';
+import carepathDiagram from './examples/carepath.js';
 import ishikawaDiagram from './examples/ishikawa.js';
 import kanban from './examples/kanban.js';
 import classDiagram from './examples/class.js';
@@ -36,6 +37,7 @@ import railroadPegDiagram from './examples/railroad-peg.js';
 export const diagramData: DiagramMetadata[] = [
   flowChart,
   c4,
+  carepathDiagram,
   ishikawaDiagram,
   kanban,
   classDiagram,

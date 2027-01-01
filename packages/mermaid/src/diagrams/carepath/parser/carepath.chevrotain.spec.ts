@@ -4,7 +4,7 @@ import { CarepathParseError } from '../carepathTypes.js';
 import { createCarepathParser } from './carepath.chevrotain.js';
 
 const sourceA = [
-  'carepath',
+  'carepath-beta',
   'title: "Graph A"',
   'accTitle: "Accessible A"',
   'accDescr: "Description A"',
@@ -36,22 +36,27 @@ describe('Carepath production parser binding', () => {
     const db = new CarepathDb();
     const parser = createCarepathParser(db);
     parser.parse(sourceA);
-    parser.parse('carepath\nstep next "New graph"');
+    parser.parse('carepath-beta\nstep next "New graph"');
     expect(db.snapshot()).toEqual({
       ...empty,
       nodes: [{ id: 'next', label: 'New graph' }],
     });
-    parser.parse('carepath');
+    parser.parse('carepath-beta');
     expect(db.snapshot()).toEqual(empty);
   });
 
   it.each([
-    { source: 'carepath\r\nstep a "A"\r\n@', line: 3, column: 1, marker: '@' },
-    { source: 'carepath\nstep a "unfinished', line: 2, column: 8, marker: '"' },
-    { source: 'carepath\nstep a', line: 2, column: 7, marker: '' },
+    { source: 'carepath-beta\r\nstep a "A"\r\n@', line: 3, column: 1, marker: '@' },
+    { source: 'carepath-beta\nstep a "unfinished', line: 2, column: 8, marker: '"' },
+    { source: 'carepath-beta\nstep a', line: 2, column: 7, marker: '' },
     // The incomplete LL(2) alternative is diagnosed at its actual first token.
-    { source: 'carepath\rstep a "A"\rstep', line: 3, column: 1, marker: 'step', offset: 20 },
-    { source: 'carepath\nstep a "A"\na --> missing "Next"', line: 3, column: 7, marker: 'missing' },
+    { source: 'carepath-beta\rstep a "A"\rstep', line: 3, column: 1, marker: 'step', offset: 25 },
+    {
+      source: 'carepath-beta\nstep a "A"\na --> missing "Next"',
+      line: 3,
+      column: 7,
+      marker: 'missing',
+    },
   ])('reports real lexical, syntax, semantic and EOF positions: $source', (input) => {
     const db = new CarepathDb();
     const parser = createCarepathParser(db);
@@ -78,8 +83,8 @@ describe('Carepath production parser binding', () => {
     const db = new CarepathDb();
     const parser = createCarepathParser(db);
     for (const source of [
-      'carepath\nstep a "A"\nstep a "Repeated"',
-      'carepath\ntitle: "One"\ntitle: "Two"',
+      'carepath-beta\nstep a "A"\nstep a "Repeated"',
+      'carepath-beta\ntitle: "One"\ntitle: "Two"',
     ]) {
       parser.parse(sourceA);
       expect(() => parser.parse(source)).toThrow(CarepathParseError);
@@ -94,7 +99,9 @@ describe('Carepath production parser binding', () => {
     const secondParser = createCarepathParser(second);
     await Promise.all([
       Promise.resolve().then(() => firstParser.parse(sourceA)),
-      Promise.resolve().then(() => secondParser.parse('carepath\naccTitle: "B"\nstep b "Other"')),
+      Promise.resolve().then(() =>
+        secondParser.parse('carepath-beta\naccTitle: "B"\nstep b "Other"')
+      ),
     ]);
     expect(first.getAccTitle()).toBe('Accessible A');
     expect(second.snapshot()).toEqual({

@@ -75,3 +75,34 @@ scope/privacy. Agent agreement does not establish human or clinical independence
 Advance rcagent's Gitlink after exact-source hosted qualification, followed by
 its own receiving checks. Rollback is a reviewed revert/pin change retaining
 both evidence histories.
+
+## Integration refinements from the first production run
+
+The exact-source [run 53151978611](https://github.com/edithatogo/mermaid/actions/runs/53151978611)
+at `32b4ae66f141de9fe543a61c74780db392a75c5d` passed the four requested
+implementation tasks and 35 of 36 provider-independent tasks. T03-10 stopped
+before geometry measurement because the CLI-transformed browser callback
+referenced a host-only function-name helper. Preserve that original failed
+artifact and exercise the actual CLI serialization boundary in its regression.
+A passing Vitest transform alone does not establish this boundary's correctness.
+
+The separate full upstream unit and PR lint runs found missing examples and
+shared SVG-ID fixtures, the new-diagram beta-header requirement, and stale
+generated documentation. The current unreleased contract is refined to require
+`carepath-beta`; the canonical diagram ID remains `carepath`. Reject the bare
+prototype header, retain `carepath` as a valid step identifier, and reject
+hyphenated identifiers. Update the lexer, grammar, detector, fixtures, examples,
+and both source and generated documentation together. Do not change the frozen
+beta-policy lists or exclude Carepath from existing completeness checks.
+
+T03-09 includes the actual examples, beta-policy, and cross-diagram SVG-ID
+inventory suites in addition to triage and e2e inventory checks. The original
+source commits and their acceptance artifacts remain historical evidence;
+new qualification must bind the revised syntax and complete current source.
+
+The expanded native inventories consume the real built Mermaid package and
+render existing canvas-backed diagrams. T03-09 builds the packages before those
+checks; installed acceptance rebuilds only the already-pinned, allowlisted
+`canvas` dependency after its script-disabled dependency install. The initial
+local run retained its stale-build and missing-native-canvas failures. These
+are environment prerequisites, not reasons to exclude existing diagrams.

@@ -135,7 +135,7 @@ afterAll(() => {
   }
 });
 
-const example = `carepath
+const example = `carepath-beta
 title: "Supplied graph"
 accTitle: "Accessible graph"
 accDescr: "A supplied transition between two steps."
@@ -199,7 +199,7 @@ type XmlTextField = 'node' | 'edge' | 'title' | 'accTitle' | 'accDescr';
 
 function sourceWithText(field: XmlTextField, value: string): string {
   return [
-    'carepath',
+    'carepath-beta',
     ...(['title', 'accTitle', 'accDescr'].includes(field)
       ? [`${field}: ${JSON.stringify(value)}`]
       : []),
@@ -276,7 +276,7 @@ describe('Carepath renderer integration with deterministic jsdom measurements', 
     async (securityLevel) => {
       const nodeLabel = '<b>Alpha</b> & β "quoted"';
       const edgeLabel = '<i>Next</i> & **literal**';
-      const source = `carepath\nstep alpha ${JSON.stringify(nodeLabel)}\nstep beta "Beta"\nalpha --> beta ${JSON.stringify(edgeLabel)}`;
+      const source = `carepath-beta\nstep alpha ${JSON.stringify(nodeLabel)}\nstep beta "Beta"\nalpha --> beta ${JSON.stringify(edgeLabel)}`;
       mermaid.initialize({ startOnLoad: false, securityLevel });
       const svg = parseSvg((await mermaid.render(`carepath-literal-${securityLevel}`, source)).svg);
       expect(svg.querySelector('[data-node-id="alpha"] text')?.textContent).toBe(nodeLabel);
@@ -298,7 +298,7 @@ describe('Carepath renderer integration with deterministic jsdom measurements', 
   )(
     'preserves literal labels in exported $securityLevel SVG: $label',
     async ({ securityLevel, label, index }) => {
-      const source = `carepath
+      const source = `carepath-beta
 title: ${JSON.stringify(label)}
 accTitle: ${JSON.stringify(label)}
 step alpha ${JSON.stringify(label)}
@@ -330,7 +330,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
     'exports quoted directive text unchanged under $securityLevel: $label',
     async ({ securityLevel, label, index }) => {
       mermaid.initialize({ startOnLoad: false, securityLevel, wrap: false });
-      const source = `carepath\nstep alpha ${JSON.stringify(label)}\nalpha --> alpha ${JSON.stringify(label)}`;
+      const source = `carepath-beta\nstep alpha ${JSON.stringify(label)}\nalpha --> alpha ${JSON.stringify(label)}`;
       const svg = parseSvg(
         (await mermaid.render(`carepath-quoted-directive-${securityLevel}-${index}`, source)).svg
       );
@@ -344,7 +344,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
 
   it('exports literal directive text after a leading CR-only comment without enabling wrap', async () => {
     const label = 'Literal %%{wrap}%% label';
-    const source = `%% before\rcarepath\nstep alpha ${JSON.stringify(label)}`;
+    const source = `%% before\rcarepath-beta\nstep alpha ${JSON.stringify(label)}`;
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', wrap: false });
     const svg = parseSvg((await mermaid.render('carepath-cr-comment', source)).svg);
     const node = svg.querySelector('.node')!;
@@ -357,7 +357,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
 
   it('applies an outside init directive while exporting nested quoted directive text literally', async () => {
     const label = 'Literal %%{init: {"wrap": false}}%% and %%{wrap}%% label';
-    const source = `%%{init: {"wrap": true, "theme": "dark"}}%%\ncarepath\nstep alpha ${JSON.stringify(label)}`;
+    const source = `%%{init: {"wrap": true, "theme": "dark"}}%%\ncarepath-beta\nstep alpha ${JSON.stringify(label)}`;
     mermaid.initialize({ startOnLoad: false, wrap: false, theme: 'default' });
     const svg = parseSvg((await mermaid.render('carepath-outside-init', source)).svg);
     const node = svg.querySelector('.node')!;
@@ -368,7 +368,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
 
   it('renders with a real directive following an unmatched quote in an ordinary comment', async () => {
     const source =
-      '%% An unmatched " quote in a comment\n%%{init: {"wrap": true}}%%\ncarepath\nstep alpha "Alpha"';
+      '%% An unmatched " quote in a comment\n%%{init: {"wrap": true}}%%\ncarepath-beta\nstep alpha "Alpha"';
     mermaid.initialize({ startOnLoad: false, wrap: false });
     const svg = parseSvg((await mermaid.render('carepath-comment-quote', source)).svg);
     expect(svg.querySelector('.node text')?.textContent).toBe('Alpha');
@@ -441,7 +441,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
       mermaid.initialize({ startOnLoad: false, securityLevel, look });
       const raw = 'First\r\nSecond\rThird\nLast';
       const displayed = 'First\nSecond\nThird\nLast';
-      const source = `carepath\ntitle: ${JSON.stringify(raw)}\nstep alpha ${JSON.stringify(raw)}\nalpha --> alpha ${JSON.stringify(raw)}`;
+      const source = `carepath-beta\ntitle: ${JSON.stringify(raw)}\nstep alpha ${JSON.stringify(raw)}\nalpha --> alpha ${JSON.stringify(raw)}`;
       const { svg, parsed } = await drawInto(`carepath-newlines-${securityLevel}-${look}`, source);
       const snapshot = (parsed.db as CarepathDb).snapshot();
       expect(snapshot.nodes[0].label).toBe(raw);
@@ -475,7 +475,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
     async (securityLevel) => {
       mermaid.initialize({ startOnLoad: false, securityLevel });
       const label = 'Tab\t and boundaries \uD7FF\uE000\uFFFD \u{10000}\u{10FFFF}';
-      const source = `carepath\nstep alpha ${JSON.stringify(label)}`;
+      const source = `carepath-beta\nstep alpha ${JSON.stringify(label)}`;
       const svg = parseSvg(
         (await mermaid.render(`carepath-valid-xml-${securityLevel}`, source)).svg
       );
@@ -489,7 +489,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
     const label = 'First line\nSecond line with Ω and 😀';
     const { svg, parsed } = await drawInto(
       'carepath-multiline',
-      `carepath\nstep alpha ${JSON.stringify(label)}`
+      `carepath-beta\nstep alpha ${JSON.stringify(label)}`
     );
     const node = svg.querySelector('[data-node-id="alpha"]');
     const text = node?.querySelector<SVGTextElement>('text');
@@ -510,7 +510,7 @@ alpha --> alpha ${JSON.stringify(label)}`;
     'preserves cycles, self-loops, identical parallel edges and isolated nodes in %s',
     async (look) => {
       mermaid.initialize({ startOnLoad: false, look });
-      const source = `carepath
+      const source = `carepath-beta
 step alpha "Alpha"
 step beta "Beta"
 step isolated "Isolated"
@@ -571,7 +571,7 @@ beta --> beta "Other self"`;
     const title = 'A supplied title considerably wider than its short one-node graph '.repeat(3);
     const { svg } = await drawInto(
       'carepath-wide-title',
-      `carepath\ntitle: ${JSON.stringify(title)}\nstep a "A"`
+      `carepath-beta\ntitle: ${JSON.stringify(title)}\nstep a "A"`
     );
     expect([...svg.querySelectorAll('text')].map((text) => text.textContent)).toContain(title);
     const [x, y, width, height] = finiteViewport(svg);
@@ -587,7 +587,7 @@ beta --> beta "Other self"`;
     'returns a finite positive empty viewport in %s',
     async (look) => {
       mermaid.initialize({ startOnLoad: false, look });
-      const svg = parseSvg((await mermaid.render(`carepath-empty-${look}`, 'carepath')).svg);
+      const svg = parseSvg((await mermaid.render(`carepath-empty-${look}`, 'carepath-beta')).svg);
       expect(nodeIds(svg)).toEqual([]);
       expect(edgePaths(svg)).toEqual([]);
       finiteViewport(svg);

@@ -6,12 +6,13 @@ by the author; it does not interpret clinical decisions or implement a clinical
 pathway standard.
 
 This diagram is available in this Conductor workspace contribution. It has not
-been released as a standard Mermaid diagram type.
+been released as a standard Mermaid diagram type. New diagram syntax requires
+the `-beta` suffix; the earlier unreleased `carepath` prototype header is rejected.
 
 ## Basic syntax
 
 ```mermaid
-carepath
+carepath-beta
 title: "Synthetic steps"
 accTitle: "Three labelled steps"
 accDescr: "Alpha leads to Beta, then Gamma."
@@ -22,7 +23,7 @@ alpha --> beta "Next"
 beta --> gamma "Then"
 ```
 
-Start with `carepath`. Put each declaration on its own line. A step has a
+Start with `carepath-beta`. Put each declaration on its own line. A step has a
 unique identifier and a double-quoted label. A transition names its source
 and target followed by a double-quoted label; use `""` for no visible label.
 Identifiers start with a letter or underscore and then contain letters,

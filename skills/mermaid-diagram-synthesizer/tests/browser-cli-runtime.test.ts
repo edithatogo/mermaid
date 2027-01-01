@@ -1,0 +1,187 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+
+// Deterministic DOM measurements only exercise serialization and sampling data
+// flow. The geometry/quality acceptance gates still require live Chromium.
+const browserFixture = String.raw`
+  const shapeSelector = 'rect, circle, ellipse, polygon, path';
+  let rootPresent = true;
+  let rootCount = 1;
+  let invalidTransform = false;
+  class Element {
+    constructor(tagName, id, parentElement = null) {
+      this.tagName = tagName;
+      this.id = id;
+      this.parentElement = parentElement;
+      this.attributes = {};
+      this.style = {
+        display: 'block', visibility: 'visible', opacity: '1', fillOpacity: '1',
+        fill: 'rgb(255, 255, 255)', clipPath: 'none', maskImage: 'none', filter: 'none',
+        fontSize: '16px', fontWeight: '400', backgroundColor: 'rgb(255, 255, 255)',
+      };
+    }
+    getAttribute(name) { return this.attributes[name] ?? null; }
+    matches(selector) { return this === rect && selector === shapeSelector; }
+    closest(selector) {
+      if (selector === '.cli-node') {
+        for (let current = this; current; current = current.parentElement) {
+          if (current === node) return node;
+        }
+      }
+      return null;
+    }
+  }
+  class SVGGraphicsElement extends Element {
+    getBBox() { return this.box; }
+    getCTM() { return this.getScreenCTM(); }
+    getScreenCTM() {
+      return { a: invalidTransform ? NaN : 1, b: 0, c: 0, d: 1, e: 10, f: 20 };
+    }
+  }
+  class SVGSVGElement extends SVGGraphicsElement {}
+  class SVGCircleElement extends SVGGraphicsElement {}
+  class SVGEllipseElement extends SVGGraphicsElement {}
+  class SVGPolygonElement extends SVGGraphicsElement {}
+  class SVGPathElement extends SVGGraphicsElement {
+    getTotalLength() { return 50; }
+    getPointAtLength(length) { return { x: 100, y: 25 + length / 5 }; }
+  }
+  class SVGRectElement extends SVGGraphicsElement {}
+  const body = new Element('body', 'body');
+  const fixture = new Element('main', 'fixture', body);
+  const svg = new SVGSVGElement('svg', 'svg', fixture);
+  svg.viewBox = { baseVal: { x: 0, y: 0, width: 200, height: 120 } };
+  const node = new SVGGraphicsElement('g', 'node', svg);
+  node.attributes['data-node-id'] = 'a';
+  const rect = new SVGRectElement('rect', 'rect', node);
+  rect.box = { x: 0, y: 0, width: 100, height: 50 };
+  rect.rx = rect.ry = { baseVal: { value: 0 } };
+  const label = new SVGGraphicsElement('text', 'label', node);
+  label.box = { x: 20, y: 10, width: 60, height: 15 };
+  label.textContent = 'Clinical β';
+  label.style.fill = 'rgb(0, 0, 0)';
+  const edge = new SVGPathElement('path', 'edge', svg);
+  edge.attributes = { 'data-source': 'a', 'data-target': 'a' };
+  edge.style.fill = 'none';
+  node.querySelector = (selector) => selector === shapeSelector ? rect : null;
+  svg.querySelector = () => null;
+  svg.querySelectorAll = (selector) => {
+    if (selector === '.cli-node') return [node];
+    if (selector === 'text') return [label];
+    if (selector === '.cli-edge') return [edge];
+    if (selector === shapeSelector) return [rect, edge];
+    throw new Error('Unexpected selector: ' + selector);
+  };
+  const document = {
+    body,
+    querySelector: () => rootPresent ? svg : null,
+    querySelectorAll: () => Array.from({ length: rootCount }, () => svg),
+  };
+  const getComputedStyle = (element) => element.style;
+`;
+
+it('samples through the actual tsx CLI and a browser-owned Vite module without host helpers', async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'browser-cli-runtime-'));
+  try {
+    const program = path.join(directory, 'check.mjs');
+    const coreUrl = new URL('../scripts/lib/browser-core.ts', import.meta.url).href;
+    await writeFile(
+      program,
+      String.raw`
+        import assert from 'node:assert/strict';
+        import path from 'node:path';
+        import { fileURLToPath } from 'node:url';
+        import { createContext, runInContext, SourceTextModule } from 'node:vm';
+        const core = await import(${JSON.stringify(coreUrl)});
+        const context = createContext({});
+        runInContext(${JSON.stringify(browserFixture)}, context);
+        const modules = new Map();
+        const server = core.createBrowserServer
+          ? await core.createBrowserServer(${JSON.stringify(directory)}) : undefined;
+        try {
+          await server?.listen();
+          const address = server?.httpServer?.address();
+          const origin = address && typeof address !== 'string'
+            ? 'http://127.0.0.1:' + address.port : undefined;
+          const page = {
+            evaluate(expression, argument) {
+              const source = typeof expression === 'string' ? expression
+                : '(' + expression.toString() + ')(' + JSON.stringify(argument) + ')';
+              return Promise.resolve(runInContext(source, context, {
+                async importModuleDynamically(specifier) {
+                  if (!modules.has(specifier)) {
+                    assert.ok(origin, 'The browser module must use the fixture Vite server.');
+                    const response = await fetch(new URL(specifier, origin));
+                    const code = await response.text();
+                    assert.equal(response.status, 200, code.slice(0, 200));
+                    assert.match(response.headers.get('content-type'), /javascript/);
+                    const module = new SourceTextModule(code, { context, identifier: specifier });
+                    await module.link((dependency) => {
+                      throw new Error('Unexpected browser runtime dependency: ' + dependency);
+                    });
+                    await module.evaluate();
+                    modules.set(specifier, module);
+                  }
+                  return modules.get(specifier);
+                },
+              }));
+            },
+          };
+          const selectors = { nodeSelector: '.cli-node', edgeSelector: '.cli-edge' };
+          const sample = JSON.parse(JSON.stringify(await core.sampleGeometry(page, selectors)));
+          assert.deepEqual(sample.viewBox, { x: 0, y: 0, width: 200, height: 120 });
+          assert.equal(sample.nodes.length, 1);
+          assert.equal(sample.nodes[0].nodeId, 'a');
+          assert.deepEqual(sample.nodes[0].bounds, { minX: 10, minY: 20, maxX: 110, maxY: 70 });
+          assert.equal(sample.labels[0].text, 'Clinical β');
+          assert.equal(sample.labels[0].nodeId, 'a');
+          assert.deepEqual(sample.labels[0].bounds, { minX: 30, minY: 30, maxX: 90, maxY: 45 });
+          assert.deepEqual(sample.edges[0], {
+            id: 'edge', source: 'a', target: 'a', start: { x: 110, y: 45 }, end: { x: 110, y: 55 },
+          });
+          assert.deepEqual(sample.unsupported, []);
+          runInContext('rootPresent = false', context);
+          await assert.rejects(core.sampleGeometry(page, selectors), /one root SVG/);
+          runInContext('rootPresent = true; rootCount = 2', context);
+          await assert.rejects(core.sampleGeometry(page, selectors), /exactly one root SVG/);
+          runInContext('rootCount = 1; invalidTransform = true', context);
+          await assert.rejects(core.sampleGeometry(page, selectors), /non-finite SVG transform/);
+          assert.equal(runInContext('typeof __name', context), 'undefined');
+          assert.equal(modules.size, 1);
+          const outsideFile = fileURLToPath(${JSON.stringify(coreUrl)}).split(path.sep).join('/');
+          const denied = await fetch(new URL('/@fs/' + outsideFile, origin));
+          assert.equal(denied.status, 403, 'The Vite filesystem allowlist must remain restricted.');
+          process.stdout.write(JSON.stringify({
+            sampled: true, rejectionChecks: 3, browserModules: modules.size, outsideRootStatus: denied.status,
+          }));
+        } finally {
+          await server?.close();
+        }
+      `
+    );
+    const result = spawnSync(
+      process.execPath,
+      ['--import', 'tsx', '--experimental-vm-modules', program],
+      {
+        // Resolve the same root tsx loader used by the hosted gate CLI.
+        cwd: fileURLToPath(new URL('../../../', import.meta.url)),
+        encoding: 'utf8',
+        timeout: 30000,
+      }
+    );
+    expect(result.error).toBeUndefined();
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual({
+      sampled: true,
+      rejectionChecks: 3,
+      browserModules: 1,
+      outsideRootStatus: 403,
+    });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});

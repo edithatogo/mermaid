@@ -94,6 +94,8 @@ jobs:
       - name: Install exact upstream and isolated harness dependencies
         run: |
           pnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee "$EVIDENCE/mermaid-install.log"
+          # The native registry suite also renders existing canvas-backed diagrams.
+          pnpm rebuild canvas 2>&1 | tee "$EVIDENCE/canvas-build.log"
           npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts \
             2>&1 | tee "$EVIDENCE/harness-install.log"
 

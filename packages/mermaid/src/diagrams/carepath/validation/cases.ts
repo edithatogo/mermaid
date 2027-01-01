@@ -13,13 +13,13 @@ export type CarepathCase = GrammarCase & { name: string; expected: CarepathModel
 export const positiveCases: CarepathCase[] = [
   {
     name: 'empty-document',
-    source: 'carepath',
+    source: 'carepath-beta',
     expected: { nodes: [], edges: [], title: '', accTitle: '', accDescr: '' },
   },
   {
     name: 'forward-references-and-declaration-order',
     source: [
-      'carepath',
+      'carepath-beta',
       'z --> a "First edge"',
       'a --> z "Return"',
       'z --> a "First edge"',
@@ -46,7 +46,7 @@ export const positiveCases: CarepathCase[] = [
   {
     name: 'keyword-and-prototype-like-identifiers',
     source: [
-      'carepath',
+      'carepath-beta',
       'step step "Step identifier"',
       'step carepath "Header identifier"',
       'step stepper "Longer identifier"',
@@ -76,7 +76,7 @@ export const positiveCases: CarepathCase[] = [
   },
   {
     name: 'unicode',
-    source: 'carepath\nstep A_1 "Café é 漢字 مرحبا"',
+    source: 'carepath-beta\nstep A_1 "Café é 漢字 مرحبا"',
     expected: {
       nodes: [{ id: 'A_1', label: 'Café é 漢字 مرحبا' }],
       edges: [],
@@ -87,7 +87,7 @@ export const positiveCases: CarepathCase[] = [
   },
   {
     name: 'emoji',
-    source: 'carepath\nstep a "🧬 😀"\na --> a "↻ 😀"',
+    source: 'carepath-beta\nstep a "🧬 😀"\na --> a "↻ 😀"',
     expected: {
       nodes: [{ id: 'a', label: '🧬 😀' }],
       edges: [{ source: 'a', target: 'a', label: '↻ 😀' }],
@@ -98,7 +98,7 @@ export const positiveCases: CarepathCase[] = [
   },
   {
     name: 'escaped-quotes',
-    source: 'carepath\nstep a "Say \\"next\\""',
+    source: 'carepath-beta\nstep a "Say \\"next\\""',
     expected: {
       nodes: [{ id: 'a', label: 'Say "next"' }],
       edges: [],
@@ -109,7 +109,7 @@ export const positiveCases: CarepathCase[] = [
   },
   {
     name: 'json-escapes-and-literal-labels',
-    source: String.raw`carepath
+    source: String.raw`carepath-beta
 step a "Line\nTab\tBackslash\\Slash\/Quote\"Unicode\u0061"
 a --> a "<em>Literal label</em> %% text"`,
     expected: {
@@ -122,7 +122,7 @@ a --> a "<em>Literal label</em> %% text"`,
   },
   {
     name: 'crlf',
-    source: 'carepath\r\nstep a "Windows"\r\na --> a "Next"\r\n',
+    source: 'carepath-beta\r\nstep a "Windows"\r\na --> a "Next"\r\n',
     expected: {
       nodes: [{ id: 'a', label: 'Windows' }],
       edges: [{ source: 'a', target: 'a', label: 'Next' }],
@@ -133,7 +133,7 @@ a --> a "<em>Literal label</em> %% text"`,
   },
   {
     name: 'cr-only',
-    source: '\r%% leading comment\rcarepath\rstep a "Carriage return"\r',
+    source: '\r%% leading comment\rcarepath-beta\rstep a "Carriage return"\r',
     expected: {
       nodes: [{ id: 'a', label: 'Carriage return' }],
       edges: [],
@@ -144,7 +144,8 @@ a --> a "<em>Literal label</em> %% text"`,
   },
   {
     name: 'comments',
-    source: '\n%% before header\ncarepath %% after header\n\tstep a "%% literal" %% after step\n\n',
+    source:
+      '\n%% before header\ncarepath-beta %% after header\n\tstep a "%% literal" %% after step\n\n',
     expected: {
       nodes: [{ id: 'a', label: '%% literal' }],
       edges: [],
@@ -155,7 +156,7 @@ a --> a "<em>Literal label</em> %% text"`,
   },
   {
     name: 'accTitle',
-    source: String.raw`carepath
+    source: String.raw`carepath-beta
 accTitle: " \t Accessible title"
 step a "A"`,
     expected: {
@@ -168,7 +169,7 @@ step a "A"`,
   },
   {
     name: 'accDescr',
-    source: String.raw`carepath
+    source: String.raw`carepath-beta
 accDescr: "  First line\n \tSecond line\n\tThird line"`,
     expected: {
       nodes: [],
@@ -180,7 +181,7 @@ accDescr: "  First line\n \tSecond line\n\tThird line"`,
   },
   {
     name: 'metadata-sanitization-and-normalization',
-    source: String.raw`carepath
+    source: String.raw`carepath-beta
 title: "<style>em { color: blue; }</style>Graph"
 accTitle: "   <em>Accessible</em>"
 accDescr: "  First\n   Second"`,
@@ -194,7 +195,7 @@ accDescr: "  First\n   Second"`,
   },
   {
     name: 'case-sensitive-identifiers-and-empty-labels',
-    source: 'carepath\nstep A ""\nstep a "lower"\nA --> a ""',
+    source: 'carepath-beta\nstep A ""\nstep a "lower"\nA --> a ""',
     expected: {
       nodes: [
         { id: 'A', label: '' },
@@ -212,7 +213,7 @@ export const isolationCases: CarepathCase[] = [
   {
     name: 'instance-a',
     source:
-      'carepath\ntitle: "Graph A"\naccTitle: "Title A"\naccDescr: "Description A"\nstep a "Alpha"\na --> a "Loop A"',
+      'carepath-beta\ntitle: "Graph A"\naccTitle: "Title A"\naccDescr: "Description A"\nstep a "Alpha"\na --> a "Loop A"',
     expected: {
       nodes: [{ id: 'a', label: 'Alpha' }],
       edges: [{ source: 'a', target: 'a', label: 'Loop A' }],
@@ -224,7 +225,7 @@ export const isolationCases: CarepathCase[] = [
   {
     name: 'instance-b',
     source:
-      'carepath\ntitle: "Graph B"\naccTitle: "Title B"\naccDescr: "Description B"\nstep b "Beta"\nstep c "Gamma"\nb --> c "Edge B"',
+      'carepath-beta\ntitle: "Graph B"\naccTitle: "Title B"\naccDescr: "Description B"\nstep b "Beta"\nstep c "Gamma"\nb --> c "Edge B"',
     expected: {
       nodes: [
         { id: 'b', label: 'Beta' },
@@ -249,57 +250,80 @@ export const invalidCases: InvalidCase[] = [
   {
     name: 'unexpected-character',
     kind: 'lexical',
-    source: 'carepath\n@',
+    source: 'carepath-beta\n@',
     location: { line: 2, column: 1 },
   },
   {
     name: 'malformed-escape',
     kind: 'lexical',
-    source: String.raw`carepath
+    source: String.raw`carepath-beta
 step a "bad\q"`,
   },
-  { name: 'raw-newline-in-label', kind: 'lexical', source: 'carepath\nstep a "line\nbreak"' },
+  { name: 'raw-newline-in-label', kind: 'lexical', source: 'carepath-beta\nstep a "line\nbreak"' },
   { name: 'empty-source', kind: 'syntactic', source: '', location: { line: 1, column: 1 } },
   { name: 'wrong-header', kind: 'syntactic', source: 'otherpath\nstep a "A"' },
-  { name: 'missing-step-label', kind: 'syntactic', source: 'carepath\nstep a' },
-  { name: 'unquoted-step-label', kind: 'syntactic', source: 'carepath\nstep a label' },
-  { name: 'missing-edge-label', kind: 'syntactic', source: 'carepath\nstep a "A"\na --> a' },
-  { name: 'missing-metadata-colon', kind: 'syntactic', source: 'carepath\naccTitle "A"' },
-  { name: 'same-line-statement', kind: 'syntactic', source: 'carepath step a "A"' },
+  {
+    name: 'bare-prototype-header',
+    kind: 'syntactic',
+    source: 'carepath\nstep a "A"',
+    location: { line: 1, column: 1 },
+  },
+  {
+    name: 'beta-header-as-step-identifier',
+    kind: 'syntactic',
+    source: 'carepath-beta\nstep carepath-beta "Invalid identifier"',
+  },
+  {
+    name: 'beta-header-as-edge-source',
+    kind: 'syntactic',
+    source: 'carepath-beta\nstep a "A"\ncarepath-beta --> a "Invalid source"',
+    location: { line: 3, column: 1 },
+  },
+  {
+    name: 'beta-header-as-edge-target',
+    kind: 'syntactic',
+    source: 'carepath-beta\nstep a "A"\na --> carepath-beta "Invalid target"',
+    location: { line: 3, column: 7 },
+  },
+  { name: 'missing-step-label', kind: 'syntactic', source: 'carepath-beta\nstep a' },
+  { name: 'unquoted-step-label', kind: 'syntactic', source: 'carepath-beta\nstep a label' },
+  { name: 'missing-edge-label', kind: 'syntactic', source: 'carepath-beta\nstep a "A"\na --> a' },
+  { name: 'missing-metadata-colon', kind: 'syntactic', source: 'carepath-beta\naccTitle "A"' },
+  { name: 'same-line-statement', kind: 'syntactic', source: 'carepath-beta step a "A"' },
   {
     name: 'duplicate-step',
     kind: 'semantic',
-    source: 'carepath\nstep a "A"\nstep a "Again"',
+    source: 'carepath-beta\nstep a "A"\nstep a "Again"',
     location: { line: 3, column: 6 },
   },
   {
     name: 'missing-source-reference',
     kind: 'semantic',
-    source: 'carepath\nmissing --> a "Next"\nstep a "A"',
+    source: 'carepath-beta\nmissing --> a "Next"\nstep a "A"',
     location: { line: 2, column: 1 },
   },
   {
     name: 'missing-target-reference',
     kind: 'semantic',
-    source: 'carepath\nstep a "😀"\na --> missing "Next"',
+    source: 'carepath-beta\nstep a "😀"\na --> missing "Next"',
     location: { line: 3, column: 7 },
   },
   {
     name: 'duplicate-title',
     kind: 'semantic',
-    source: 'carepath\ntitle: "A"\ntitle: "B"',
+    source: 'carepath-beta\ntitle: "A"\ntitle: "B"',
     location: { line: 3, column: 1 },
   },
   {
     name: 'duplicate-accessibility-title',
     kind: 'semantic',
-    source: 'carepath\naccTitle: "A"\naccTitle: "B"',
+    source: 'carepath-beta\naccTitle: "A"\naccTitle: "B"',
     location: { line: 3, column: 1 },
   },
   {
     name: 'duplicate-accessibility-description',
     kind: 'semantic',
-    source: 'carepath\naccDescr: "A"\naccDescr: "B"',
+    source: 'carepath-beta\naccDescr: "A"\naccDescr: "B"',
     location: { line: 3, column: 1 },
   },
 ];
@@ -385,7 +409,7 @@ function sourceLines(model: CarepathModel, edgesFirst = false): string[] {
     (edge) => `${edge.source} --> ${edge.target} ${JSON.stringify(edge.label)}`
   );
   return [
-    'carepath',
+    'carepath-beta',
     `title: ${JSON.stringify(model.title)}`,
     `accTitle: ${JSON.stringify(model.accTitle)}`,
     `accDescr: ${JSON.stringify(model.accDescr)}`,

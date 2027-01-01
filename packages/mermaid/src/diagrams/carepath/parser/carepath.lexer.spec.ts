@@ -13,8 +13,9 @@ function tokenImages(source: string): [string, string][] {
 
 describe('carepath v0 production lexer', () => {
   it('keeps exact keywords distinct from longer and case-sensitive identifiers', () => {
-    expect(tokenImages('carepath carepath2 step stepper Step _step A12')).toEqual([
-      ['CarepathHeader', 'carepath'],
+    expect(tokenImages('carepath-beta carepath carepath2 step stepper Step _step A12')).toEqual([
+      ['CarepathHeader', 'carepath-beta'],
+      ['Identifier', 'carepath'],
       ['Identifier', 'carepath2'],
       ['StepKeyword', 'step'],
       ['Identifier', 'stepper'],
@@ -24,10 +25,17 @@ describe('carepath v0 production lexer', () => {
     ]);
   });
 
-  it('allows keyword tokens wherever the parser expects an identifier', () => {
+  it('allows bare carepath and step wherever the parser expects an identifier', () => {
     const result = lexer.tokenize('carepath step alpha');
     expect(result.errors).toEqual([]);
     expect(result.tokens.every((token) => tokenMatcher(token, Identifier))).toBe(true);
+  });
+
+  it('keeps the hyphenated beta header outside the identifier category', () => {
+    const result = lexer.tokenize('carepath-beta');
+    expect(result.errors).toEqual([]);
+    expect(result.tokens).toHaveLength(1);
+    expect(tokenMatcher(result.tokens[0], Identifier)).toBe(false);
   });
 
   it('recognizes the complete transition and metadata markers', () => {
@@ -73,15 +81,15 @@ describe('carepath v0 production lexer', () => {
     ['CRLF', '\r\n'],
     ['CR', '\r'],
   ])('tracks source locations for %s line endings', (_name, newline) => {
-    const source = `carepath${newline}  step alpha "A"${newline}`;
+    const source = `carepath-beta${newline}  step alpha "A"${newline}`;
     const result = lexer.tokenize(source);
     expect(result.errors).toEqual([]);
     expect(result.tokens.filter((token) => token.tokenType.name === 'Newline')).toHaveLength(2);
     expect(result.tokens.find((token) => token.image === 'alpha')).toMatchObject({
       startLine: 2,
       startColumn: 8,
-      startOffset: 'carepath'.length + newline.length + 7,
-      endOffset: 'carepath'.length + newline.length + 11,
+      startOffset: 'carepath-beta'.length + newline.length + 7,
+      endOffset: 'carepath-beta'.length + newline.length + 11,
     });
   });
 

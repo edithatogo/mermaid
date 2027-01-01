@@ -6,7 +6,7 @@ import { preprocessDiagram } from '../../preprocess.js';
 import { CarepathDb } from './carepathDb.js';
 import { createDiagramDefinition } from './carepathDiagram.js';
 
-const source = `carepath
+const source = `carepath-beta
 title: "Supplied graph"
 accTitle: "  Accessible graph"
 accDescr: "First line\\n  Second line"
@@ -50,15 +50,21 @@ describe('Carepath native diagram lifecycle', () => {
     expect(diagram.renderer.draw).toBeTypeOf('function');
   });
 
+  it('rejects the bare prototype header through the public Mermaid entry point', async () => {
+    await expect(mermaid.parse('carepath\nstep alpha "Alpha"')).rejects.toThrow(
+      /No diagram type detected/
+    );
+  });
+
   it('keeps retained diagram databases and parser bindings independent', async () => {
     const first = await Diagram.fromText(source);
-    const second = await Diagram.fromText('carepath\nstep other "Other"');
+    const second = await Diagram.fromText('carepath-beta\nstep other "Other"');
     expect(first.db).not.toBe(second.db);
     expect(first.getParser()).not.toBe(second.getParser());
     expect(database(first).snapshot()).toEqual(expected);
     expect(database(second).getNodes()).toEqual([{ id: 'other', label: 'Other' }]);
 
-    await first.getParser().parse('carepath\nstep replaced "Replacement"');
+    await first.getParser().parse('carepath-beta\nstep replaced "Replacement"');
     expect(database(first).snapshot()).toEqual({
       nodes: [{ id: 'replaced', label: 'Replacement' }],
       edges: [],
@@ -80,7 +86,7 @@ describe('Carepath native diagram lifecycle', () => {
     expect(first.parser.parser?.yy).toBe(first.db);
     expect(second.parser.parser?.yy).toBe(second.db);
     await first.parser.parse(source);
-    await second.parser.parse('carepath\nstep other "Other"');
+    await second.parser.parse('carepath-beta\nstep other "Other"');
     expect((first.db as CarepathDb).snapshot()).toEqual(expected);
     expect((second.db as CarepathDb).getNodes()).toEqual([{ id: 'other', label: 'Other' }]);
     first.db.clear?.();
@@ -90,11 +96,11 @@ describe('Carepath native diagram lifecycle', () => {
   it('does not clear a retained diagram when a later native parse fails', async () => {
     const first = await Diagram.fromText(source);
     await expect(
-      Diagram.fromText('carepath\nstep invalid "Invalid"\ninvalid --> missing "Rejected"')
+      Diagram.fromText('carepath-beta\nstep invalid "Invalid"\ninvalid --> missing "Rejected"')
     ).rejects.toThrow(/missing/);
     expect(database(first).snapshot()).toEqual(expected);
 
-    const empty = await Diagram.fromText('carepath');
+    const empty = await Diagram.fromText('carepath-beta');
     expect(database(empty).snapshot()).toEqual({
       nodes: [],
       edges: [],
@@ -108,7 +114,7 @@ describe('Carepath native diagram lifecycle', () => {
   it('retains source comment positions through the public parsing pipeline', async () => {
     await expect(
       mermaid.parse(
-        '%% supplied comment\ncarepath\n%% another comment\nstep a "A"\na --> absent "Next"'
+        '%% supplied comment\ncarepath-beta\n%% another comment\nstep a "A"\na --> absent "Next"'
       )
     ).rejects.toMatchObject({ name: 'CarepathParseError', line: 5, column: 7 });
   });
@@ -117,7 +123,7 @@ describe('Carepath native diagram lifecycle', () => {
     'preserves JSON label %j verbatim through native preprocessing',
     async (label) => {
       const diagram = await Diagram.fromText(
-        `carepath\nstep alpha ${JSON.stringify(label)}\nalpha --> alpha ${JSON.stringify(label)}`
+        `carepath-beta\nstep alpha ${JSON.stringify(label)}\nalpha --> alpha ${JSON.stringify(label)}`
       );
       expect(database(diagram).getNodes()).toEqual([{ id: 'alpha', label }]);
       expect(database(diagram).getEdges()).toEqual([{ source: 'alpha', target: 'alpha', label }]);
@@ -128,7 +134,7 @@ describe('Carepath native diagram lifecycle', () => {
     'preserves quoted directive text %j through native preprocessing without changing config',
     async (label) => {
       mermaid.initialize({ startOnLoad: false, wrap: false });
-      const source = `carepath\nstep alpha ${JSON.stringify(label)}`;
+      const source = `carepath-beta\nstep alpha ${JSON.stringify(label)}`;
       const diagram = await mermaid.mermaidAPI.getDiagramFromText(source);
       expect(database(diagram).getNodes()).toEqual([{ id: 'alpha', label }]);
       expect(mermaid.mermaidAPI.getConfig().wrap).toBe(false);
@@ -140,7 +146,7 @@ describe('Carepath native diagram lifecycle', () => {
 
   it('preserves literal labels and wrap configuration after a leading CR-only comment', async () => {
     const label = 'Literal %%{wrap}%% label';
-    const source = `%% before\rcarepath\nstep alpha ${JSON.stringify(label)}`;
+    const source = `%% before\rcarepath-beta\nstep alpha ${JSON.stringify(label)}`;
     mermaid.initialize({ startOnLoad: false, wrap: false });
     const diagram = await mermaid.mermaidAPI.getDiagramFromText(source);
     const parsed = await mermaid.parse(source);
@@ -186,7 +192,9 @@ describe('Carepath native diagram lifecycle', () => {
 
   it('continues to apply an actual unquoted wrap directive', async () => {
     mermaid.initialize({ startOnLoad: false, wrap: false });
-    await expect(mermaid.parse('%%{wrap}%%\ncarepath\nstep alpha "Alpha"')).resolves.toMatchObject({
+    await expect(
+      mermaid.parse('%%{wrap}%%\ncarepath-beta\nstep alpha "Alpha"')
+    ).resolves.toMatchObject({
       diagramType: 'carepath',
     });
     expect(mermaid.mermaidAPI.getConfig().wrap).toBe(true);
@@ -194,7 +202,7 @@ describe('Carepath native diagram lifecycle', () => {
 
   it('applies a real init directive with quoted JSON arguments while preserving quoted directive text', async () => {
     const label = 'Literal %%{init: {"wrap": false}}%% and %%{wrap}%% label';
-    const source = `%%{init: {"wrap": true, "theme": "dark"}}%%\ncarepath\nstep alpha ${JSON.stringify(label)}`;
+    const source = `%%{init: {"wrap": true, "theme": "dark"}}%%\ncarepath-beta\nstep alpha ${JSON.stringify(label)}`;
     mermaid.initialize({ startOnLoad: false, wrap: false, theme: 'default' });
     await expect(mermaid.parse(source)).resolves.toMatchObject({
       diagramType: 'carepath',
@@ -207,7 +215,7 @@ describe('Carepath native diagram lifecycle', () => {
 
   it('keeps a real directive after an ordinary comment containing an unmatched quote', async () => {
     const source =
-      '%% An unmatched " quote in a comment\n%%{init: {"wrap": true}}%%\ncarepath\nstep alpha "Alpha"';
+      '%% An unmatched " quote in a comment\n%%{init: {"wrap": true}}%%\ncarepath-beta\nstep alpha "Alpha"';
     mermaid.initialize({ startOnLoad: false, wrap: false });
     await expect(mermaid.parse(source)).resolves.toMatchObject({
       diagramType: 'carepath',
@@ -228,7 +236,7 @@ describe('Carepath native diagram lifecycle', () => {
   });
 
   it('keeps keyword-like and prototype-like identifiers as literal graph data', async () => {
-    const diagram = await Diagram.fromText(`carepath
+    const diagram = await Diagram.fromText(`carepath-beta
 step __proto__ "Prototype"
 step constructor "Constructor"
 step carepath "Header identifier"

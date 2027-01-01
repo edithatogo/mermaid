@@ -6,7 +6,7 @@ export const carepath: ExternalDiagramDefinition = {
   id,
   literalText: true,
   detector(text) {
-    return /^(?:[\t ]*(?:%%[^\n\r]*)?[\n\r])*[\t ]*carepath[\t ]*(?:%%|[\n\r]|$)/.test(text);
+    return /^(?:[\t ]*(?:%%[^\n\r]*)?[\n\r])*[\t ]*carepath-beta[\t ]*(?:%%|[\n\r]|$)/.test(text);
   },
   async loader() {
     return { id, diagram: (await import('./carepathDiagram.js')).diagram };

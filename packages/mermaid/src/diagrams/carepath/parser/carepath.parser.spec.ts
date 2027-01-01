@@ -40,10 +40,10 @@ const empty: CarepathModel = {
 
 describe('carepath v0 production CST grammar', () => {
   it.each([
-    ['header at EOF', 'carepath'],
-    ['leading blank and comment lines', '\n  %% first\r\n\rcarepath'],
-    ['trailing blank and comment lines', 'carepath\n\n%% last\n'],
-    ['trailing header comment', 'carepath %% comment'],
+    ['header at EOF', 'carepath-beta'],
+    ['leading blank and comment lines', '\n  %% first\r\n\rcarepath-beta'],
+    ['trailing blank and comment lines', 'carepath-beta\n\n%% last\n'],
+    ['trailing header comment', 'carepath-beta %% comment'],
   ])('accepts an empty model with %s', (_name, source) => {
     expect(readModel(source)).toEqual(empty);
   });
@@ -53,9 +53,12 @@ describe('carepath v0 production CST grammar', () => {
     ['CRLF', '\r\n'],
     ['CR', '\r'],
   ])('accepts labelled nodes and transitions with %s', (_name, newline) => {
-    const source = ['carepath', 'step alpha "A"', 'step beta "B"', 'alpha --> beta "Next"'].join(
-      newline
-    );
+    const source = [
+      'carepath-beta',
+      'step alpha "A"',
+      'step beta "B"',
+      'alpha --> beta "Next"',
+    ].join(newline);
     expect(readModel(source)).toEqual({
       ...empty,
       nodes: [
@@ -85,36 +88,50 @@ describe('carepath v0 production CST grammar', () => {
   it.each([
     ['empty document', ''],
     ['comments without a header', '%% only\n'],
-    ['uppercase header', 'Carepath'],
+    ['bare prototype header', 'carepath\nstep alpha "A"'],
+    ['uppercase header', 'Carepath-beta'],
     ['keyword prefix as header', 'carepath2'],
-    ['second header', 'carepath\ncarepath'],
-    ['statement on header line', 'carepath step alpha "A"'],
-    ['two statements on one line', 'carepath\nstep alpha "A" step beta "B"'],
-    ['missing step identifier', 'carepath\nstep "A"'],
-    ['missing step label', 'carepath\nstep alpha'],
-    ['unquoted step label', 'carepath\nstep alpha Label'],
-    ['missing transition source', 'carepath\n--> beta "B"'],
-    ['missing transition target', 'carepath\nalpha --> "B"'],
-    ['missing transition label', 'carepath\nalpha --> beta'],
-    ['unquoted transition label', 'carepath\nalpha --> beta Next'],
-    ['missing metadata label', 'carepath\naccTitle:'],
-    ['unquoted metadata', 'carepath\ntitle: Example'],
-    ['unknown statement', 'carepath\nnode alpha "A"'],
-    ['extra tokens after a label', 'carepath\nstep alpha "A" extra'],
-    ['semicolon separator', 'carepath\nstep alpha "A";'],
-    ['literal backslash newline', 'carepath\\nstep alpha "A"'],
-    ['malformed JSON escape', 'carepath\nstep alpha "\\q"'],
-    ['digit-leading identifier', 'carepath\nstep 1alpha "A"'],
+    ['numeric beta suffix', 'carepath-beta2'],
+    ['alphabetic beta suffix', 'carepath-betax'],
+    ['underscore beta suffix', 'carepath-beta_foo'],
+    ['second header', 'carepath-beta\ncarepath-beta'],
+    ['statement on header line', 'carepath-beta step alpha "A"'],
+    ['two statements on one line', 'carepath-beta\nstep alpha "A" step beta "B"'],
+    ['missing step identifier', 'carepath-beta\nstep "A"'],
+    ['missing step label', 'carepath-beta\nstep alpha'],
+    ['unquoted step label', 'carepath-beta\nstep alpha Label'],
+    ['missing transition source', 'carepath-beta\n--> beta "B"'],
+    ['missing transition target', 'carepath-beta\nalpha --> "B"'],
+    ['missing transition label', 'carepath-beta\nalpha --> beta'],
+    ['unquoted transition label', 'carepath-beta\nalpha --> beta Next'],
+    ['missing metadata label', 'carepath-beta\naccTitle:'],
+    ['unquoted metadata', 'carepath-beta\ntitle: Example'],
+    ['unknown statement', 'carepath-beta\nnode alpha "A"'],
+    ['extra tokens after a label', 'carepath-beta\nstep alpha "A" extra'],
+    ['semicolon separator', 'carepath-beta\nstep alpha "A";'],
+    ['literal backslash newline', 'carepath-beta\\nstep alpha "A"'],
+    ['malformed JSON escape', 'carepath-beta\nstep alpha "\\q"'],
+    ['digit-leading identifier', 'carepath-beta\nstep 1alpha "A"'],
   ])('rejects %s', (_name, source) => {
     const result = parseGrammar(source);
     expect(result.lexErrors.length + result.parseErrors.length, source).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ['step identifier', 'carepath-beta\nstep carepath-beta "Header is not an identifier"'],
+    ['transition source', 'carepath-beta\nstep a "A"\ncarepath-beta --> a "Invalid source"'],
+    ['transition target', 'carepath-beta\nstep a "A"\na --> carepath-beta "Invalid target"'],
+  ])('rejects the beta header as a %s in the grammar', (_name, source) => {
+    const result = parseGrammar(source);
+    expect(result.lexErrors).toEqual([]);
+    expect(result.parseErrors.length, source).toBeGreaterThan(0);
   });
 });
 
 describe('carepath v0 production model construction', () => {
   it('retains independent declaration order, metadata and forward references', () => {
     const source = [
-      'carepath',
+      'carepath-beta',
       'beta --> alpha "Forward reference"',
       'accDescr: "A supplied directed graph"',
       'step beta "Beta"',
@@ -140,7 +157,7 @@ describe('carepath v0 production model construction', () => {
 
   it('allows keyword identifiers without confusing declarations and transitions', () => {
     expect(
-      readModel('carepath\nstep step "Step"\nstep carepath "Path"\nstep --> carepath "Next"')
+      readModel('carepath-beta\nstep step "Step"\nstep carepath "Path"\nstep --> carepath "Next"')
     ).toEqual({
       ...empty,
       nodes: [
@@ -154,7 +171,7 @@ describe('carepath v0 production model construction', () => {
   it('keeps case-sensitive and prototype-like identifiers as ordinary data', () => {
     expect(
       readModel(
-        'carepath\nstep __proto__ "One"\nstep constructor "Two"\nstep A "Upper"\nstep a "Lower"\n__proto__ --> constructor "Next"'
+        'carepath-beta\nstep __proto__ "One"\nstep constructor "Two"\nstep A "Upper"\nstep a "Lower"\n__proto__ --> constructor "Next"'
       )
     ).toEqual({
       ...empty,
@@ -171,7 +188,7 @@ describe('carepath v0 production model construction', () => {
   it('preserves cycles, self-loops and repeated parallel transitions', () => {
     expect(
       readModel(
-        'carepath\nstep a "A"\nstep b "B"\na --> b "Go"\nb --> a "Back"\na --> a ""\na --> b "Go"'
+        'carepath-beta\nstep a "A"\nstep b "B"\na --> b "Go"\nb --> a "Back"\na --> a ""\na --> b "Go"'
       ).edges
     ).toEqual([
       { source: 'a', target: 'b', label: 'Go' },
@@ -184,7 +201,7 @@ describe('carepath v0 production model construction', () => {
   it('decodes JSON text exactly while leaving metadata normalization to the DB', () => {
     expect(
       readModel(
-        'carepath\nstep a "Café 漢字 😀 \\"quoted\\" \\\\ \\n \\t %%" %% trailing\naccTitle: "  Title"\naccDescr: "One\\n  Two"\ntitle: "\\u0041"'
+        'carepath-beta\nstep a "Café 漢字 😀 \\"quoted\\" \\\\ \\n \\t %%" %% trailing\naccTitle: "  Title"\naccDescr: "One\\n  Two"\ntitle: "\\u0041"'
       )
     ).toEqual({
       ...empty,
@@ -196,7 +213,7 @@ describe('carepath v0 production model construction', () => {
   });
 
   it('rejects repeated step identifiers at the repeated identifier token', () => {
-    const source = 'carepath\nstep alpha "One"\n  step alpha "One"';
+    const source = 'carepath-beta\nstep alpha "One"\n  step alpha "One"';
     const offset = source.lastIndexOf('alpha');
     expect(semanticError(source)).toMatchObject({
       name: 'CarepathParseError',
@@ -211,7 +228,7 @@ describe('carepath v0 production model construction', () => {
   it.each(['title', 'accTitle', 'accDescr'])(
     'rejects duplicate %s metadata at its marker',
     (field) => {
-      const source = `carepath\n${field}: "One"\n${field}: "Two"`;
+      const source = `carepath-beta\n${field}: "One"\n${field}: "Two"`;
       const offset = source.lastIndexOf(`${field}:`);
       expect(semanticError(source)).toMatchObject({
         name: 'CarepathParseError',
@@ -228,7 +245,7 @@ describe('carepath v0 production model construction', () => {
     ['source', 'missing --> a "Next"', 1],
     ['target', 'a --> missing "Next"', 7],
   ])('rejects an unresolved %s at the actual endpoint token', (_role, edge, column) => {
-    const source = `carepath\nstep a "A"\n${edge}`;
+    const source = `carepath-beta\nstep a "A"\n${edge}`;
     const offset = source.indexOf('missing');
     expect(semanticError(source)).toMatchObject({
       name: 'CarepathParseError',
@@ -241,8 +258,8 @@ describe('carepath v0 production model construction', () => {
   });
 
   it('does not retain model state across visits or independent parser contexts', () => {
-    const first = parseGrammar('carepath\nstep a "A"');
-    const second = parseGrammar('carepath\nstep b "B"');
+    const first = parseGrammar('carepath-beta\nstep a "A"');
+    const second = parseGrammar('carepath-beta\nstep b "B"');
     const visitor = createCarepathVisitor(first.parser);
     const a = visitor.visit(first.cst);
     const b = visitor.visit(second.cst);
