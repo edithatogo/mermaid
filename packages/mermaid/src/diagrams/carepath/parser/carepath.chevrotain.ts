@@ -22,10 +22,10 @@ function sourceSpan(source: string, offset: number, endOffset: number): Carepath
   };
 }
 
-export function createCarepathParser(db: CarepathDb): CarepathParserDefinition {
+export function createCarepathParser(db: CarepathDb, defaultTitle = ''): CarepathParserDefinition {
   const lexer = createCarepathLexer();
   const parser = new CarepathParser();
-  const visitor = createCarepathVisitor(parser);
+  const visitor = createCarepathVisitor(parser, defaultTitle);
 
   return {
     parser: { yy: db },

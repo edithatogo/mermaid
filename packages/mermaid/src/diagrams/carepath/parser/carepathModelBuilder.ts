@@ -1,11 +1,14 @@
 import { CarepathParseError } from '../carepathTypes.js';
 import type { CarepathModel, CarepathStatement } from '../carepathTypes.js';
 
-export function buildCarepathModel(statements: readonly CarepathStatement[]): CarepathModel {
+export function buildCarepathModel(
+  statements: readonly CarepathStatement[],
+  defaultTitle = ''
+): CarepathModel {
   const model: CarepathModel = {
     nodes: [],
     edges: [],
-    title: '',
+    title: defaultTitle,
     accTitle: '',
     accDescr: '',
   };

@@ -51,7 +51,7 @@ function stringValue(ctx: CstChildrenDictionary): string {
   return value;
 }
 
-export function createCarepathVisitor(parser: CarepathParser): CarepathVisitor {
+export function createCarepathVisitor(parser: CarepathParser, defaultTitle = ''): CarepathVisitor {
   const BaseVisitor = parser.getBaseCstVisitorConstructor<
     undefined,
     CarepathModel | CarepathStatement
@@ -67,7 +67,7 @@ export function createCarepathVisitor(parser: CarepathParser): CarepathVisitor {
       const statements = (ctx.statement ?? []).map(
         (statement) => this.visit(statement as CstNode) as CarepathStatement
       );
-      return buildCarepathModel(statements);
+      return buildCarepathModel(statements, defaultTitle);
     }
 
     statement(ctx: CstChildrenDictionary): CarepathStatement {

@@ -108,3 +108,115 @@ describe('Carepath production parser binding', () => {
     expect(second.snapshot()).toEqual(empty);
   });
 });
+
+describe('Carepath document title defaults', () => {
+  it('uses the supplied document title without changing graph or accessibility metadata', () => {
+    const db = new CarepathDb();
+    const parser = createCarepathParser(db, '  Document ¶ß ﬂ°°65¶ß');
+    parser.parse(
+      'carepath\naccTitle: "Accessible"\naccDescr: "Description"\nstep a "Alpha"\na --> a "Again"'
+    );
+    expect(db.snapshot()).toEqual({
+      nodes: [{ id: 'a', label: 'Alpha' }],
+      edges: [{ source: 'a', target: 'a', label: 'Again' }],
+      title: '  Document ¶ß ﬂ°°65¶ß',
+      accTitle: 'Accessible',
+      accDescr: 'Description',
+    });
+  });
+
+  it.each(['Inline title', ''])(
+    'lets an explicit inline title override the default: %j',
+    (title) => {
+      const db = new CarepathDb();
+      const parser = createCarepathParser(db, 'Document default');
+      parser.parse(`carepath\ntitle: ${JSON.stringify(title)}`);
+      expect(db.snapshot()).toEqual({ ...empty, title });
+    }
+  );
+
+  it('applies the existing database sanitization to the document title', () => {
+    const db = new CarepathDb();
+    const parser = createCarepathParser(db, '<style>em { color: blue; }</style>Document');
+    parser.parse('carepath');
+    expect(db.snapshot()).toEqual({ ...empty, title: 'Document' });
+  });
+
+  it('restores only its own default after inline metadata, reuse and explicit clearing', () => {
+    const db = new CarepathDb();
+    const parser = createCarepathParser(db, 'Document default');
+    parser.parse(sourceA);
+    expect(db.getDiagramTitle()).toBe('Graph A');
+    parser.parse('carepath\nstep next "Next"');
+    expect(db.snapshot()).toEqual({
+      ...empty,
+      nodes: [{ id: 'next', label: 'Next' }],
+      title: 'Document default',
+    });
+    parser.parse('carepath\ntitle: ""');
+    expect(db.snapshot()).toEqual(empty);
+    db.clear();
+    db.clear();
+    expect(db.snapshot()).toEqual(empty);
+    parser.parse('carepath');
+    expect(db.snapshot()).toEqual({ ...empty, title: 'Document default' });
+  });
+
+  it.each(['carepath\n@', 'carepath\nstep a', 'carepath\ntitle: ""\ntitle: "Repeated"'])(
+    'leaves no title or graph after a rejected document: %s',
+    (source) => {
+      const db = new CarepathDb();
+      const parser = createCarepathParser(db, 'Document default');
+      parser.parse(sourceA);
+      expect(() => parser.parse(source)).toThrow(CarepathParseError);
+      expect(db.snapshot()).toEqual(empty);
+      parser.parse('carepath');
+      expect(db.snapshot()).toEqual({ ...empty, title: 'Document default' });
+    }
+  );
+
+  it('keeps document defaults isolated across interleaved bindings and clearing', async () => {
+    const first = new CarepathDb();
+    const second = new CarepathDb();
+    const firstParser = createCarepathParser(first, 'First document');
+    const secondParser = createCarepathParser(second, 'Second document');
+    await Promise.all([
+      Promise.resolve().then(() => firstParser.parse('carepath\nstep a "Alpha"')),
+      Promise.resolve().then(() => secondParser.parse('carepath\nstep b "Beta"')),
+    ]);
+    expect(first.snapshot()).toEqual({
+      ...empty,
+      nodes: [{ id: 'a', label: 'Alpha' }],
+      title: 'First document',
+    });
+    expect(second.snapshot()).toEqual({
+      ...empty,
+      nodes: [{ id: 'b', label: 'Beta' }],
+      title: 'Second document',
+    });
+    second.clear();
+    expect(second.snapshot()).toEqual(empty);
+    firstParser.parse('carepath');
+    expect(first.snapshot()).toEqual({ ...empty, title: 'First document' });
+    const untitled = new CarepathDb();
+    createCarepathParser(untitled).parse('carepath');
+    expect(untitled.snapshot()).toEqual(empty);
+  });
+
+  it('preserves directive-shaped text and literal Unicode labels alongside the default title', () => {
+    const db = new CarepathDb();
+    const parser = createCarepathParser(db, 'Literal ¶ß ﬂ°°65¶ß');
+    parser.parse(
+      ['carepath', 'step a "%%{init: {\\"theme\\": \\"dark\\"}}%% ¶ß"', 'a --> a "ﬂ°°65¶ß"'].join(
+        '\n'
+      )
+    );
+    expect(db.snapshot()).toEqual({
+      nodes: [{ id: 'a', label: '%%{init: {"theme": "dark"}}%% ¶ß' }],
+      edges: [{ source: 'a', target: 'a', label: 'ﬂ°°65¶ß' }],
+      title: 'Literal ¶ß ﬂ°°65¶ß',
+      accTitle: '',
+      accDescr: '',
+    });
+  });
+});
