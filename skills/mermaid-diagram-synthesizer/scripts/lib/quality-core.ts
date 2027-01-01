@@ -2,6 +2,13 @@ import type { Diagnostic } from './gate.js';
 import type { GeometrySample } from './browser-contracts.js';
 import { polygonContains } from './geometry-core.js';
 
+// Graphics ARIA defines the ordered "graphics-document document" fallback.
+// This gate conservatively requires graphics-document as the first token.
+// https://www.w3.org/TR/graphics-aria-1.0/#graphics-document
+export function hasPrimaryGraphicsDocumentRole(role: string | null): boolean {
+  return role?.split(/[\t\n\f\r ]+/).find(Boolean) === 'graphics-document';
+}
+
 export interface Rgba {
   r: number;
   g: number;

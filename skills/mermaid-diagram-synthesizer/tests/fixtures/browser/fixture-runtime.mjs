@@ -71,7 +71,7 @@ export default {
       ? '<foreignObject x="0" y="0" width="10" height="10"><div xmlns="http://www.w3.org/1999/xhtml"><img src="x" onerror="alert(1)"/></div></foreignObject>'
       : '';
     return Promise.resolve({
-      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="110" viewBox="0 0 380 110" role="graphics-document" aria-labelledby="${id}_title" aria-describedby="${id}_desc"><title id="${id}_title">Synthetic audit fixture</title><desc id="${id}_desc">Two separated rectangular nodes connected at their perimeters.</desc><g font-family="sans-serif">${nodes}<path data-source="a" data-target="b" d="M${140 + drift} 48 L${secondX} 48" fill="none" stroke="${colors.foreground}"/>${handDrawn}${injection}</g></svg>`,
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="110" viewBox="0 0 380 110" role="graphics-document document" aria-labelledby="${id}_title" aria-describedby="${id}_desc"><title id="${id}_title">Synthetic audit fixture</title><desc id="${id}_desc">Two separated rectangular nodes connected at their perimeters.</desc><g font-family="sans-serif">${nodes}<path data-source="a" data-target="b" d="M${140 + drift} 48 L${secondX} 48" fill="none" stroke="${colors.foreground}"/>${handDrawn}${injection}</g></svg>`,
     });
   },
 };

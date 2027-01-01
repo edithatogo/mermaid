@@ -1202,7 +1202,12 @@
       "description": "Exercise classic and handDrawn against default, dark, forest and neutral; require nonempty nodes, accessible names, contrast and axe results.",
       "dependsOn": ["T03-04", "T03-06"],
       "reads": ["skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"],
-      "writes": ["skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"],
+      "writes": [
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+        "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts"
+      ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
@@ -1213,7 +1218,9 @@
         "skills/mermaid-diagram-synthesizer",
         "test",
         "--",
-        "tests/quality.test.ts"
+        "tests/quality.test.ts",
+        "tests/quality-core.test.ts",
+        "tests/browser-runtime.test.ts"
       ],
       "verify": [
         [
@@ -1222,7 +1229,9 @@
           "skills/mermaid-diagram-synthesizer",
           "test",
           "--",
-          "tests/quality.test.ts"
+          "tests/quality.test.ts",
+          "tests/quality-core.test.ts",
+          "tests/browser-runtime.test.ts"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. Mandatory browser tests must execute (zero skipped); RUN_BROWSER_TESTS=1.",

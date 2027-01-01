@@ -157,3 +157,25 @@ it is exactly `true`. Keep the finite-coefficient, nonzero-determinant and
 unsupported CSS transform checks. Exercise both matrix API shapes, invalid
 matrices and actual affine coordinates through the existing CLI regression;
 the unchanged Chromium cases remain the integration gate.
+
+## Accessible role fallback compatibility
+
+The [run 53163469658](https://github.com/edithatogo/mermaid/actions/runs/53163469658)
+at `94561d4564ff2b2324f79f03d1f1ad62a272c5e4` passed all 120 harness tests,
+294 Carepath tests, the four requested implementation tasks and all four actual
+production geometry fixtures. It retained 35 of 36 passing task receipts because
+the quality checker rejected Mermaid's existing `graphics-document document`
+role value in each of the 32 look/theme/fixture cells. Every cell had associated,
+nonempty title and description metadata. The minimum measured contrast was
+7.8675:1; the actual release comparison added 489 bytes against the strict
+500-byte budget. These results do not turn the failed quality gate into a pass.
+
+The [WAI-ARIA Graphics Module](https://www.w3.org/TR/graphics-aria-1.0/#graphics-document)
+explicitly describes the `document` fallback used by Mermaid's unchanged
+accessibility helper. Role values are ordered token lists, so the quality check
+must preserve the primary `graphics-document` requirement while accepting
+fallback tokens after it. An earlier conflicting role must not be admitted by
+a substring or unordered membership check. Preserve title/description
+association checks, axe results, contrast, geometry and bundle limits. Retain
+the original failed artifact and require fresh hosted qualification after the
+focused role-list regression.
