@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting_provider",
+  "requestSha256": "86eeca14710da4db2cf958eda21772bf466ea95e989a8458d69de16bf6709284",
+  "startedAt": "2027-01-01T15:16:03.321Z",
+  "finishedAt": "2027-01-01T15:16:03.375Z",
+  "requestPath": "conductor/.runtime/provider-requests/aefd701bd0cd48e8b4d0693b8f2c9349/request.json",
+  "message": "The exact outstanding request awaits a live provider response.",
+  "diagramAccepted": false
+}
