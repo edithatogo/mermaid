@@ -1322,7 +1322,7 @@
       "id": "T03-09",
       "track": "track_03_geometry_visual_quality",
       "title": "Real carepath renderer and registration",
-      "description": "Complete the real carepath renderer using existing Dagre, scoped SVG text, measured boxes, theme colours and deterministic Rough.js outlines. Bind isolated diagram instances through the actual Mermaid lifecycle and retain literal labels. Qualify production tests, registration and standards-based graphics accessibility; preserve predecessor grammar. Verify public parse/render preprocessing and final SVG literal fidelity, EOF comments and metadata precedence while preserving legacy diagram preprocessing. Keep packaging repeatable: regenerate parser declarations before the existing API Extractor rollup and verify two real packages with strict declaration checks. Preserve both production renderer/lifecycle histories, exact detector behavior and strict positive test-count admission; rebuild real packages and recheck source declarations.",
+      "description": "Complete the real carepath renderer using existing Dagre, scoped SVG text, measured boxes, theme colours and deterministic Rough.js outlines. Bind isolated diagram instances through the actual Mermaid lifecycle and retain literal labels. Qualify production tests, registration and standards-based graphics accessibility; preserve predecessor grammar. Verify public parse/render preprocessing and final SVG literal fidelity, EOF comments and metadata precedence while preserving legacy diagram preprocessing. Keep packaging repeatable: regenerate parser declarations before the existing API Extractor rollup and verify two real packages with strict declaration checks. Preserve both production renderer/lifecycle histories, exact detector behavior and strict positive test-count admission; rebuild real packages and recheck source declarations. After parser packaging removes internal declarations, cross-diagram consumers must retain their exact types through the public Radar API.",
       "dependsOn": ["T02-12", "T03-02"],
       "reads": [
         "conductor/code_styleguides/d3-rough-renderer.md",
@@ -1330,7 +1330,9 @@
         "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
         "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
         "packages/mermaid/src/Diagram.ts",
-        "packages/mermaid/src/rendering-util/setupViewPortForSVG.ts"
+        "packages/mermaid/src/rendering-util/setupViewPortForSVG.ts",
+        "packages/parser/src/index.ts",
+        "packages/parser/src/language/index.ts"
       ],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
@@ -1377,7 +1379,9 @@
         "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
         "packages/mermaid/src/diagrams/carepath/carepathReceivedDiagram.spec.ts",
         "packages/mermaid/src/diagrams/carepath/carepathReceivedRenderer.spec.ts",
-        "packages/examples/src/example.spec.ts"
+        "packages/examples/src/example.spec.ts",
+        "packages/mermaid/src/diagrams/radar/db.ts",
+        "packages/mermaid/src/diagrams/radar/types.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
@@ -1399,7 +1403,11 @@
         "pnpm-lock.yaml",
         "packages/mermaid/tsconfig.json",
         ".vite/jisonPlugin.ts",
-        "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts"
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+        "packages/mermaid/src/diagrams/radar/db.ts",
+        "packages/mermaid/src/diagrams/radar/types.ts",
+        "packages/parser/src/index.ts",
+        "packages/parser/src/language/index.ts"
       ],
       "testFirst": [
         "pnpm",
