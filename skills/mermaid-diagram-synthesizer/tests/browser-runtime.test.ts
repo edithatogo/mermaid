@@ -51,7 +51,9 @@ describe('serialized browser runtime loading', () => {
       throw new Error('Expected the fixture runtime to be loaded.');
     }
     runtime.initialize({ look: 'classic', theme: 'default' });
-    expect((await runtime.render('loader', 'fixture')).svg).toContain('graphics-document');
+    expect((await runtime.render('loader', 'fixture')).svg).toContain(
+      'role="graphics-document document"'
+    );
   });
 
   it.each([

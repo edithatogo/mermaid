@@ -79,7 +79,8 @@ const DOMPURIFY_ATTR = ['dominant-baseline'];
 function prep(text: string) {
   let prepare: DiagramPreprocessor | undefined;
   try {
-    prepare = detectors[detectType(text, configApi.getConfig())].prep;
+    // Normalize only the detection input; preprocessing still receives the original source.
+    prepare = detectors[detectType(text.replace(/\r\n?/g, '\n'), configApi.getConfig())].prep;
   } catch {
     // Legacy preprocessing supplies the established malformed/unknown-type diagnostics.
   }
@@ -95,7 +96,7 @@ async function setConfigs(text: string) {
   try {
     diagramType = detectType(processed.code.cleaned, configApi.getConfig());
   } catch {
-    diagramType = undefined;
+    // An unknown type keeps the global defaults until parsing reports its error.
   }
   configApi.setDiagramConfigScope(diagramType);
   configApi.addDirective(processed.config ?? {});
@@ -369,7 +370,7 @@ export const cleanUpSvgCode = (
   svgCode = '',
   inSandboxMode: boolean,
   useArrowMarkerUrls: boolean,
-  literalText = false
+  literalText?: boolean
 ): string => {
   let cleanedUpSvg = svgCode;
 

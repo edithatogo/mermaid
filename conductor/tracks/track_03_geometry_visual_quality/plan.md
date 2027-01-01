@@ -12,12 +12,28 @@
 
 ## Required browser acceptance
 
-- [ ] Execute positive and negative geometry fixtures in a functioning Chromium runtime.
-- [ ] Execute every eight-cell look/theme fixture and verify nonempty content, contrast, role, accessible names, and axe-core results.
-- [ ] Execute hostile source cases under both `strict` and `loose` and retain observations.
-- [ ] Run the same gates against a real newly generated Mermaid diagram and genuine baseline/candidate release builds.
+- [x] Execute positive and negative geometry fixtures in a functioning Chromium runtime.
+- [x] Execute every eight-cell look/theme fixture and verify nonempty content, contrast, role, accessible names, and axe-core results.
+- [x] Execute hostile source cases under both `strict` and `loose` and retain observations.
+- [x] Run the same gates against the real manually implemented Carepath diagram and genuine baseline/candidate release builds.
 
-Current blocker: this execution environment does not permit the process/socket operations needed for the live browser run. Browser tests are opt-in for local infrastructure runs; a skipped test is not acceptance. Preserve the failed launch evidence in the aggregate validation report.
+Historical infrastructure checkpoint: this execution environment does not permit the process/socket operations needed for the live browser run. Browser tests are opt-in for local infrastructure runs; a skipped test is not acceptance. Preserve the failed launch evidence in the aggregate validation report.
+
+## Production integration — 1 January 2027
+
+The [production context](./carepath-production-20270101.md) retains the continuation
+from source `1bf6d9851eb8b90faeec0e7c42e0c756839551c4` and every later failed
+attempt. Hosted run `53166687532` qualified all ten T03 tasks at
+`842108e89f36bc0fdc6cc97d4660fff9fae9fd21`, including the renderer, registration,
+native public-entry regressions, actual Chromium and real release builds.
+
+The [manual production checkpoint](../../acceptance/carepath-20270101/README.md)
+retains all four geometry fixtures and all 32 cells (four fixtures, two looks,
+four themes), with zero diagnostics or violations. Minimum computed contrast
+was 7.867507:1. Eager bundle bytes increased from 754,827 to 755,316: 489 added
+bytes against the unchanged strict 500-byte limit. T03-09 and T03-10 are complete
+for that source. The later checkpoint commit and downstream rcagent receiving
+require their own exact-source checks; provider tasks T04-07–09 remain separate.
 
 ## Exact commands
 
@@ -55,14 +71,14 @@ source-bound receipt can justify checking an atomic task off. Select the next re
 with `python3 scripts/conductor-task.py --next`, implement only its allowed files,
 and verify it via `--verify TASK_ID` before proceeding.
 
-- [x] [T03-01 — Exact SVG coordinates and transform tests](../../tasks/T03-01.md) — `python3 scripts/conductor-task.py --verify T03-01`
+- [ ] [T03-01 — Exact SVG coordinates and transform tests](../../tasks/T03-01.md) — `python3 scripts/conductor-task.py --verify T03-01`
 - [x] [T03-02 — R-tree and polygon collision tests](../../tasks/T03-02.md) — `python3 scripts/conductor-task.py --verify T03-02`
 - [x] [T03-03 — Endpoint error envelope](../../tasks/T03-03.md) — `python3 scripts/conductor-task.py --verify T03-03`
 - [x] [T03-04 — WCAG contrast and compositing](../../tasks/T03-04.md) — `python3 scripts/conductor-task.py --verify T03-04`
 - [x] [T03-05 — Real bundle provenance and lazy boundaries](../../tasks/T03-05.md) — `python3 scripts/conductor-task.py --verify T03-05`
 - [ ] [T03-06 — Live Chromium geometry smoke](../../tasks/T03-06.md) — `python3 scripts/conductor-task.py --verify T03-06`
 - [ ] [T03-07 — Eight-cell look/theme matrix](../../tasks/T03-07.md) — `python3 scripts/conductor-task.py --verify T03-07`
-- [ ] [T03-08 — Adversarial XSS and prototype regression](../../tasks/T03-08.md) — `python3 scripts/conductor-task.py --verify T03-08`
+- [x] [T03-08 — Adversarial XSS and prototype regression](../../tasks/T03-08.md) — `python3 scripts/conductor-task.py --verify T03-08`
 - [ ] [T03-09 — Real carepath renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`
 - [ ] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`
 

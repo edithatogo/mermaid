@@ -87,7 +87,7 @@ export function auditContrast(sample: GeometrySample): {
     try {
       let background = canvas;
       // DOM order follows painting order. Only fully containing outlines may provide a label background.
-      const containing = sample.nodes.filter((node) =>
+      const containing = [...sample.nodes, ...(sample.labelContainers ?? [])].filter((node) =>
         polygonContains(node.polygon, label.polygon)
       );
       for (const node of containing) {

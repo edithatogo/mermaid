@@ -307,6 +307,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 look,
                 theme,
                 nodes: sample.nodes.length,
+                labelContainers: sample.labelContainers?.length ?? 0,
                 labels: contrast.labels,
                 labelTexts,
                 minimumContrast: contrast.minimumRatio,

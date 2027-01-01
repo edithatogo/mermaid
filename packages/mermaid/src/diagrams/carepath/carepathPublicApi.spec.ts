@@ -129,8 +129,10 @@ describe('Carepath through the public Mermaid API', () => {
       expect(
         [...svg.querySelectorAll('.carepath-step text')].map((text) => text.textContent)
       ).toEqual([label, 'Second']);
-      expect(svg.querySelector('.carepath-title text')?.textContent).toBe(title);
-      expect(svg.querySelector('.carepath-edge-label text')?.textContent).toBe(edge);
+      expect(svg.querySelectorAll('text.carepath-title')).toHaveLength(1);
+      expect(svg.querySelector('text.carepath-title')?.textContent).toBe(title);
+      expect(svg.querySelectorAll('text.carepath-edge-label')).toHaveLength(1);
+      expect(svg.querySelector('text.carepath-edge-label')?.textContent).toBe(edge);
       expect(svg.querySelector('svg > title')?.textContent).toBe('Accessible ¶ß title');
       expect(svg.querySelector('svg > desc')?.textContent).toBe('Accessible ﬂ°°65¶ß description');
     }

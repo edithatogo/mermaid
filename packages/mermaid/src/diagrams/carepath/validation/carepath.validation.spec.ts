@@ -110,7 +110,7 @@ describe('Independent carepath production validation', () => {
       },
       snapshot: () => empty,
     };
-    expect(() => adapter.parse('carepath', unrelated)).toThrow(TypeError);
+    expect(() => adapter.parse('carepath-beta', unrelated)).toThrow(TypeError);
     expect(cleared).toBe(false);
   });
 
@@ -141,6 +141,13 @@ describe('Independent carepath production validation', () => {
     { nodes: [], edges: [], title: '', accTitle: '' },
     { nodes: [], edges: [], title: '', accTitle: '', accDescr: '', extra: true },
     { nodes: [{ id: 'bad id', label: 'A' }], edges: [], title: '', accTitle: '', accDescr: '' },
+    {
+      nodes: [{ id: 'carepath-beta', label: 'Header is not an identifier' }],
+      edges: [],
+      title: '',
+      accTitle: '',
+      accDescr: '',
+    },
     {
       nodes: [
         { id: 'a', label: 'A' },

@@ -28,9 +28,13 @@ describe('Carepath production browser fixture contract', () => {
       ...(browser.securityInputs ?? []),
     ];
     for (const source of sources) {
-      expect(source).toMatch(/^carepath-beta(?:\s|%%|$)/);
       expect(carepath.detector(source)).toBe(true);
-      expect(parse(source)).toEqual(parse(source.replace(/^carepath-beta/, 'carepath')));
+      // The public detector admits leading comments and blank lines. Replace
+      // only its exact header line, preserving every other supplied fixture byte.
+      const legacy = source.replace(/^([\t ]*)carepath-beta(?=[\t ]*(?:%%|$))/m, '$1carepath');
+      expect(legacy).not.toBe(source);
+      expect(carepath.detector(legacy)).toBe(false);
+      expect(parse(source)).toEqual(parse(legacy));
     }
   });
 
@@ -50,20 +54,27 @@ describe('Carepath production browser fixture contract', () => {
     // The controller replaces this module with its captured production entry.
     expect(browser.module.endsWith('/mermaid.esm.min.mjs')).toBe(true);
     expect(browser.module).not.toContain('/tests/fixtures/');
-    expect(browser.geometry).toEqual(defaultSelectors);
-    expect(browser.fixtures.length).toBeGreaterThanOrEqual(4);
+    expect(browser.geometry).toEqual({
+      ...defaultSelectors,
+      shapeSelector: 'rect.carepath-box',
+    });
+    expect(browser.fixtures.length).toBeGreaterThanOrEqual(8);
     expect(new Set(browser.fixtures.map((fixture) => fixture.source)).size).toBe(
       browser.fixtures.length
     );
   });
 
-  it('sets nonzero audit counts and exact text from independently specified production graphs', () => {
+  it('sets graph audit counts and exact text from independently specified production graphs', () => {
     const { browser } = validateBrowserManifest(manifest());
     const expected = [
       { id: 'ordinary', steps: 3, edges: 2, labels: 6 },
       { id: 'long-multiline-unicode', steps: 2, edges: 1, labels: 4 },
       { id: 'cycles-parallel-disconnected', steps: 4, edges: 5, labels: 10 },
       { id: 'literal-roundtrip', steps: 2, edges: 1, labels: 4 },
+      { id: 'basic', steps: 3, edges: 2, labels: 6 },
+      { id: 'graph-features', steps: 3, edges: 4, labels: 8 },
+      { id: 'wide-title', steps: 1, edges: 0, labels: 2 },
+      { id: 'unicode-multiline', steps: 2, edges: 1, labels: 4 },
     ];
     for (const required of expected) {
       const fixture = browser.fixtures.find(({ id }) => id === required.id);
@@ -77,16 +88,17 @@ describe('Carepath production browser fixture contract', () => {
       expect(model.accTitle.trim()).not.toBe('');
       expect(model.accDescr.trim()).not.toBe('');
       expect([...model.nodes, ...model.edges].every(({ label }) => label.trim())).toBe(true);
-      // Every step, nonempty edge label and title owns a filled audited container.
-      expect(fixture.minNodes).toBe(required.labels);
+      // Graph nodes are distinct from filled edge/title label containers; every
+      // step, nonempty transition label and title remains independently audited.
+      expect(fixture.minNodes).toBe(required.steps);
       expect(fixture.minLabels).toBe(required.labels);
       expect(fixture.minEdges).toBe(required.edges);
       const expectedLabels = [
         ...model.nodes.map(({ label }) => label),
         ...model.edges.map(({ label }) => label).filter(Boolean),
         model.title,
-      ].map((label) => label.replace(/\r\n|\r|\n/g, ''));
-      // The browser reads actual SVG textContent; adjacent text spans concatenate.
+      ].map((label) => label.replace(/\r\n?/g, '\n'));
+      // The SVG text spans retain normalized LF characters in actual textContent.
       expect(fixture).toMatchObject({ expectedLabels });
     }
   });
@@ -131,7 +143,7 @@ describe('Carepath production browser fixture contract', () => {
   it('keeps required security categories as parseable inert labels and identifiers', () => {
     const { browser } = validateBrowserManifest(manifest());
     const sources = browser.securityInputs ?? [];
-    expect(sources).toHaveLength(3);
+    expect(sources).toHaveLength(6);
     expect(sources.some((source) => /<img\b[^>]*\bonerror\s*=/i.test(source))).toBe(true);
     expect(sources.some((source) => /javascript\s*:/i.test(source))).toBe(true);
     expect(sources.some((source) => source.includes('__proto__'))).toBe(true);
@@ -139,6 +151,9 @@ describe('Carepath production browser fixture contract', () => {
     expect(models[0].nodes[0].label).toBe('<img onerror="">');
     expect(models[1].nodes[0].label).toBe('javascript:');
     expect(models[2].nodes.map(({ id }) => id)).toEqual(['__proto__', 'constructor']);
+    expect(models[3].nodes[0].label).toBe("Literal <img src=x onerror='void 0'>");
+    expect(models[4].nodes[0].label).toBe('Literal javascript:void(0) text');
+    expect(models[5].nodes.map(({ id }) => id)).toEqual(['__proto__', 'constructor']);
     expect(models.every((model) => model.nodes.length > 0)).toBe(true);
   });
 

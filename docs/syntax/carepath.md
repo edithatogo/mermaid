@@ -6,9 +6,14 @@
 
 # Carepath
 
+> **Warning**
+> Carepath is in beta. Its syntax and rendering may change between releases.
+
 Carepath is a project-defined notation for synthetic directed graphs. It records supplied steps and labelled relationships. It has no clinical decision semantics and does not implement a clinical pathway, BPMN or NSGC pedigree standard. Its standards scope is the SVG representation and accessibility semantics described below.
 
 Use the `carepath-beta` header while this diagram type is in beta.
+
+This diagram is available in this Conductor workspace contribution. It has not been released as a standard Mermaid diagram type. The public Mermaid API rejects the earlier unreleased `carepath` prototype header; the internal grammar retains that form for its frozen compatibility contracts.
 
 ## A complete example
 
@@ -85,6 +90,8 @@ Labels are measured before their containers are laid out. There is no automatic 
 
 Step and transition labels are plain text. Text such as `<em>Example</em>` appears literally. Metadata passes through Mermaid's text sanitiser; use plain text for titles and descriptions as well.
 
+Rendering follows XML 1.0's character limits. Labels and metadata containing unsupported control characters, unpaired Unicode surrogates, U+FFFE or U+FFFF produce a rendering error naming the field and character. The parser and database retain the original JSON string. Displayed labels and their accessible names normalize escaped CRLF and CR to LF; supported characters are never silently replaced.
+
 ## Cycles, self-loops and parallel transitions
 
 A graph can contain cycles, self-loops, multiple transitions between the same pair of steps and disconnected steps. Repeated identical transition declarations remain separate transitions. An arrow records only the relationship supplied by the author; it does not infer timing, causation or a decision.
@@ -124,6 +131,8 @@ check --> archive "Accept"
 ## Appearance
 
 Carepath provides the `classic` and `handDrawn` looks through Mermaid's existing configuration. Both use measured rectangular label containers. The hand-drawn look adds Rough.js outlines without changing the graph's steps or transitions. Colours come from the active Mermaid theme.
+
+The SVG also uses the selected theme's background. Visible titles and transition labels remain separate from graph nodes, with their own measured containers and explicit ownership. The SVG bounds include the title even when it is wider than the graph.
 
 Layout is automatic and left to right. The syntax does not provide custom node shapes, subgraphs, HTML labels, click handlers or per-step styling.
 

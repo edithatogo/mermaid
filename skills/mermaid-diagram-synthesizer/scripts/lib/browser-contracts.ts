@@ -57,9 +57,17 @@ export interface ShapeSample {
   approximate: boolean;
   approximationErrorPx?: number;
 }
+export type NonNodeLabelOwner = { kind: 'edge'; id: string } | { kind: 'title'; id: string };
+export type LabelContainerSample = Omit<ShapeSample, 'nodeId' | 'ancestors'> & {
+  containerId: string;
+};
 export interface LabelSample {
   id: string;
+  // The actual enclosing node remains authoritative, including for legacy samples.
   nodeId: string | null;
+  owner?: NonNodeLabelOwner;
+  /** A separate visible filled container for an explicitly owned edge/title label. */
+  containerId?: string;
   text: string;
   polygon: Point[];
   bounds: Bounds;
@@ -75,9 +83,17 @@ export interface EdgeSample {
   start: Point;
   end: Point;
 }
+export interface ViewportSample {
+  svgId: string;
+  polygon: Point[];
+  bounds: Bounds;
+}
 export interface GeometrySample {
   viewBox: { x: number; y: number; width: number; height: number };
+  // Required to audit edge/title labels; optional for legacy node-only samples.
+  viewport?: ViewportSample;
   nodes: ShapeSample[];
+  labelContainers?: LabelContainerSample[];
   labels: LabelSample[];
   edges: EdgeSample[];
   pageBackground: string;

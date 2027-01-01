@@ -14,7 +14,7 @@
       {
         "id": "ordinary",
         "source": "carepath-beta\ntitle: \"Synthetic report review\"\naccTitle: \"Report review graph\"\naccDescr: \"Draft connects to reference checking; reference checking connects to archiving.\"\nstep draft \"Draft report\"\nstep check \"Check references\"\nstep archive \"Archive report\"\ndraft --> check \"Ready\"\ncheck --> archive \"Complete\"",
-        "minNodes": 6,
+        "minNodes": 3,
         "minLabels": 6,
         "minEdges": 2,
         "expectedLabels": [
@@ -29,20 +29,20 @@
       {
         "id": "long-multiline-unicode",
         "source": "carepath-beta\ntitle: \"Synthetic multilingual handover\\nRésumé — 東京\"\naccTitle: \"Multilingual engineering handover\"\naccDescr: \"Preparation connects to independent review, with long multilingual labels on the steps and transition.\"\nstep prepare \"Prepare the complete résumé for the regional engineering team\\nÉquipe de Lyon — 東京 🧭\"\nstep review \"Review the multilingual appendix and the supplied measurements\\n確認 — Καλημέρα\"\nprepare --> review \"Share the complete supporting material for independent review\\nÉléments joints — 資料\"",
-        "minNodes": 4,
+        "minNodes": 2,
         "minLabels": 4,
         "minEdges": 1,
         "expectedLabels": [
-          "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-          "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-          "Share the complete supporting material for independent reviewÉléments joints — 資料",
-          "Synthetic multilingual handoverRésumé — 東京"
+          "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+          "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+          "Share the complete supporting material for independent review\nÉléments joints — 資料",
+          "Synthetic multilingual handover\nRésumé — 東京"
         ]
       },
       {
         "id": "cycles-parallel-disconnected",
         "source": "carepath-beta\ntitle: \"Synthetic review feedback\"\naccTitle: \"Review graph with feedback and an independent record\"\naccDescr: \"Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.\"\nstep draft \"Draft\"\nstep check \"Check\"\nstep archive \"Archive\"\nstep detached \"Independent record\"\ndraft --> check \"First review\"\ndraft --> check \"Second review\"\ncheck --> draft \"Revise\"\ncheck --> check \"Recheck\"\ncheck --> archive \"Accept\"",
-        "minNodes": 10,
+        "minNodes": 4,
         "minLabels": 10,
         "minEdges": 5,
         "expectedLabels": [
@@ -61,7 +61,7 @@
       {
         "id": "literal-roundtrip",
         "source": "carepath-beta\ntitle: \"Literal ¶ß and ﬂ°°65¶ß\"\naccTitle: \"Literal text round trip\"\naccDescr: \"Two synthetic steps retain supplied percent directives and entity-like Unicode.\"\nstep first \"Literal %%{wrap}%% #65;\"\nstep second \"Literal ¶ß ﬂ°°65¶ß #name;\"\nfirst --> second \"Label %%{note}%%\"",
-        "minNodes": 4,
+        "minNodes": 2,
         "minLabels": 4,
         "minEdges": 1,
         "expectedLabels": [
@@ -70,12 +70,61 @@
           "Label %%{note}%%",
           "Literal ¶ß and ﬂ°°65¶ß"
         ]
+      },
+      {
+        "id": "basic",
+        "source": "carepath-beta\ntitle: \"Synthetic steps\"\naccTitle: \"Three labelled steps\"\naccDescr: \"Alpha leads to Beta, then Gamma, through two supplied transitions.\"\nstep alpha \"Alpha\"\nstep beta \"Beta\"\nstep gamma \"Gamma\"\nalpha --> beta \"Next\"\nbeta --> gamma \"Then\"\n",
+        "minNodes": 3,
+        "minLabels": 6,
+        "minEdges": 2,
+        "expectedLabels": ["Alpha", "Beta", "Gamma", "Next", "Then", "Synthetic steps"]
+      },
+      {
+        "id": "graph-features",
+        "source": "carepath-beta\ntitle: \"Synthetic graph with repeated and returning transitions\"\naccTitle: \"Cycles, self-loops and parallel transitions\"\naccDescr: \"Alpha and Beta form a cycle. Alpha also has a self-loop and two distinct transitions to Beta. Gamma is disconnected.\"\nalpha --> beta \"First\"\nalpha --> beta \"Second\"\nbeta --> alpha \"Return\"\nalpha --> alpha \"Repeat\"\nstep alpha \"Alpha\\n第二行\"\nstep beta \"Beta 🧭\"\nstep gamma \"Gamma\"\n",
+        "minNodes": 3,
+        "minLabels": 8,
+        "minEdges": 4,
+        "expectedLabels": [
+          "Alpha\n第二行",
+          "Beta 🧭",
+          "Gamma",
+          "First",
+          "Second",
+          "Return",
+          "Repeat",
+          "Synthetic graph with repeated and returning transitions"
+        ]
+      },
+      {
+        "id": "wide-title",
+        "source": "carepath-beta\ntitle: \"A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport \"\naccTitle: \"Wide title\"\naccDescr: \"A long title above a single labelled step.\"\nstep one \"One\"",
+        "minNodes": 1,
+        "minLabels": 2,
+        "minEdges": 0,
+        "expectedLabels": [
+          "One",
+          "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+        ]
+      },
+      {
+        "id": "unicode-multiline",
+        "source": "%% Synthetic Unicode and escaping fixture\r\ncarepath-beta\r\ntitle: \"Unicode and multiline labels\"\r\naccTitle: \"Unicode graph\"\r\naccDescr: \"Two steps contain multiple lines, emoji and quoted text.\"\r\nstep first \"A deliberately long node label with spaces and an ampersand &\\n\\u7b2c\\u4e8c\\u884c \\ud83e\\udded\"\r\nstep second \"A quote: \\\"quoted\\\" and a backslash: \\\\\"\r\nfirst --> second \"Line one\\nLine two\"",
+        "minNodes": 2,
+        "minLabels": 4,
+        "minEdges": 1,
+        "expectedLabels": [
+          "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+          "A quote: \"quoted\" and a backslash: \\",
+          "Line one\nLine two",
+          "Unicode and multiline labels"
+        ]
       }
     ],
     "geometry": {
       "nodeSelector": ".node",
       "labelSelector": "text",
-      "shapeSelector": "rect, circle, ellipse, polygon, path",
+      "shapeSelector": "rect.carepath-box",
       "edgeSelector": "path[data-source][data-target]",
       "idAttribute": "data-node-id",
       "sourceAttribute": "data-source",
@@ -84,7 +133,10 @@
     "securityInputs": [
       "carepath-beta\naccTitle: \"Literal markup specimen\"\naccDescr: \"The step label is inert text containing an empty HTML event attribute.\"\nstep literal \"<img onerror=\\\"\\\">\"",
       "carepath-beta\naccTitle: \"Literal URL prefix specimen\"\naccDescr: \"The step label is inert text containing a URL scheme prefix.\"\nstep literal \"javascript:\"",
-      "carepath-beta\naccTitle: \"Ordinary prototype-shaped identifiers\"\naccDescr: \"Two supplied identifiers remain ordinary graph data connected by one transition.\"\nstep __proto__ \"Prototype-shaped identifier\"\nstep constructor \"Ordinary record\"\n__proto__ --> constructor \"Supplied relation\""
+      "carepath-beta\naccTitle: \"Ordinary prototype-shaped identifiers\"\naccDescr: \"Two supplied identifiers remain ordinary graph data connected by one transition.\"\nstep __proto__ \"Prototype-shaped identifier\"\nstep constructor \"Ordinary record\"\n__proto__ --> constructor \"Supplied relation\"",
+      "carepath-beta\nstep a \"Literal <img src=x onerror='void 0'>\"",
+      "carepath-beta\nstep a \"Literal javascript:void(0) text\"",
+      "carepath-beta\nstep __proto__ \"Prototype-like identifier\"\nstep constructor \"Constructor identifier\"\n__proto__ --> constructor \"Ordinary data\""
     ]
   },
   "bundle": {

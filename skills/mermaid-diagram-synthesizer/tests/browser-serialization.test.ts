@@ -19,16 +19,21 @@ describe('browser callback serialization', () => {
       [
         '--import',
         require.resolve('tsx'),
+        '--experimental-vm-modules',
         '--input-type=module',
         '--eval',
         `
-          import { sampleGeometry } from ${JSON.stringify(moduleUrl)};
-          import { runInNewContext } from 'node:vm';
+          import { createBrowserServer, sampleGeometry } from ${JSON.stringify(moduleUrl)};
+          import { createContext, runInContext, SourceTextModule } from 'node:vm';
           class RootSvg {
+            id = 'fixture-svg';
             viewBox = { baseVal: { x: 0, y: 0, width: 120, height: 80 } };
+            preserveAspectRatio = { baseVal: { align: 6, meetOrSlice: 1 } };
             selectors = [];
             querySelector() { return null; }
             querySelectorAll(selector) { this.selectors.push(selector); return []; }
+            getCTM() { return this.getScreenCTM(); }
+            getScreenCTM() { return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0, is2D: true }; }
           }
           const svg = new RootSvg();
           const document = {
@@ -36,18 +41,44 @@ describe('browser callback serialization', () => {
             querySelectorAll: () => [svg],
             body: {},
           };
-          const page = {
-            evaluate(callback, argument) {
-              const isolated = runInNewContext('(' + callback.toString() + ')', {
-                document,
-                SVGSVGElement: RootSvg,
-                getComputedStyle: () => ({ backgroundColor: 'rgb(255, 255, 255)' }),
-              });
-              return isolated(structuredClone(argument));
-            },
-          };
-          const sample = await sampleGeometry(page, { nodeSelector: '[data-review-node]' });
-          process.stdout.write(JSON.stringify({ sample, selectors: svg.selectors }));
+          const context = createContext({
+            document,
+            SVGSVGElement: RootSvg,
+            getComputedStyle: () => ({
+              backgroundColor: 'rgb(255, 255, 255)', width: '120px', height: '80px',
+              perspective: 'none', transform: 'none',
+              paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px',
+              borderTopWidth: '0px', borderRightWidth: '0px', borderBottomWidth: '0px', borderLeftWidth: '0px',
+            }),
+          });
+          const server = await createBrowserServer(process.cwd());
+          try {
+            const page = {
+              evaluate(expression, argument) {
+                const source = typeof expression === 'string' ? expression
+                  : '(' + expression.toString() + ')(' + JSON.stringify(argument) + ')';
+                return runInContext(source, context, {
+                  async importModuleDynamically(specifier) {
+                    if (specifier !== '/__conductor__/browser-sampling.ts') {
+                      throw new Error('Unexpected browser module: ' + specifier);
+                    }
+                    const transformed = await server.transformRequest(specifier);
+                    if (!transformed) throw new Error('Owned sampler module is missing.');
+                    const module = new SourceTextModule(transformed.code, { context });
+                    await module.link((dependency) => {
+                      throw new Error('Unexpected browser runtime dependency: ' + dependency);
+                    });
+                    await module.evaluate();
+                    return module;
+                  },
+                });
+              },
+            };
+            const sample = await sampleGeometry(page, { nodeSelector: '[data-review-node]' });
+            process.stdout.write(JSON.stringify({ sample, selectors: svg.selectors }));
+          } finally {
+            await server.close();
+          }
         `,
       ],
       { env: { ...process.env, TSX_DISABLE_CACHE: '1' } }
@@ -55,6 +86,16 @@ describe('browser callback serialization', () => {
     const result = JSON.parse(stdout);
     expect(result.sample).toEqual({
       viewBox: { x: 0, y: 0, width: 120, height: 80 },
+      viewport: {
+        svgId: 'fixture-svg',
+        polygon: [
+          { x: 0, y: 0 },
+          { x: 120, y: 0 },
+          { x: 120, y: 80 },
+          { x: 0, y: 80 },
+        ],
+        bounds: { minX: 0, minY: 0, maxX: 120, maxY: 80 },
+      },
       nodes: [],
       labels: [],
       edges: [],

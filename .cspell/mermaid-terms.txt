@@ -24,6 +24,7 @@ gzipped
 handDrawn
 jsobj
 kanban
+labeloffset
 marginx
 marginy
 Markdownish

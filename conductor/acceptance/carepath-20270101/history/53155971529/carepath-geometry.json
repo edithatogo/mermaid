@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "gate": "svg-geometry",
+  "status": "fail",
+  "startedAt": "2027-01-01T15:16:41.597Z",
+  "finishedAt": "2027-01-01T15:16:43.963Z",
+  "diagnostics": [
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "basic",
+        "label": "label-3"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "basic",
+        "label": "label-4"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "basic",
+        "label": "label-5"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "graph-features",
+        "label": "label-3"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "graph-features",
+        "label": "label-4"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "graph-features",
+        "label": "label-5"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "graph-features",
+        "label": "label-6"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "graph-features",
+        "label": "label-7"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "wide-title",
+        "label": "label-1"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "unicode-multiline",
+        "label": "label-2"
+      }
+    },
+    {
+      "code": "UNBOUND_LABEL",
+      "message": "Each audited label must resolve to a node container.",
+      "details": {
+        "fixture": "unicode-multiline",
+        "label": "label-3"
+      }
+    }
+  ],
+  "measurements": {
+    "fixtures": [
+      {
+        "fixture": "basic",
+        "nodes": 3,
+        "labels": 6,
+        "edges": 2,
+        "approximatedOutlines": 0
+      },
+      {
+        "fixture": "graph-features",
+        "nodes": 3,
+        "labels": 8,
+        "edges": 4,
+        "approximatedOutlines": 0
+      },
+      {
+        "fixture": "wide-title",
+        "nodes": 1,
+        "labels": 2,
+        "edges": 0,
+        "approximatedOutlines": 0
+      },
+      {
+        "fixture": "unicode-multiline",
+        "nodes": 2,
+        "labels": 4,
+        "edges": 1,
+        "approximatedOutlines": 0
+      }
+    ],
+    "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+    "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof."
+  }
+}

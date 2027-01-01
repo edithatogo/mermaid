@@ -41,12 +41,20 @@ Read the exact workspace-relative paths from `{task['bundleManifest']}`:
 
 - `bundle.baseline` is a required receipt input. Preserve this baseline snapshot.
 - `bundle.candidate` is a required receipt output. The task may write this candidate snapshot at its manifest-declared path.
+- Each snapshot also binds its adjacent `metafile.json`, `source-inputs.json`, and every emitted output artifact, including lazy chunks.
+- Candidate physical source files are receipt inputs and must match their captured hashes. Historical baseline sources retain their captured identity.
+- `browser.module` must equal the candidate snapshot entry.
 
 Both paths must resolve to regular files within this checkout, without symlinks.
-Changing either path or its file content invalidates the receipt. Missing or
+Changing either path or its file content invalidates the receipt. Artifact,
+source-manifest, or candidate-source drift also invalidates it. Missing or
 malformed bindings block verification; a generated track ID does not change
 these roles.'''
-        edit_scope = 'No source or shared-core files outside the declared paths and manifest-bound candidate artifact may be modified. Other edits require a separately owned task/track update.'
+        edit_scope = 'No source or shared-core files outside the declared paths and manifest-bound candidate artifacts may be modified. Other edits require a separately owned task/track update.'
+    selected_tests = task.get('requireTestsRunFor', [])
+    test_admission = ''
+    if selected_tests:
+        test_admission = '\n\nThe following exact commands additionally require positive executed tests and zero failures, skips, pending cases or todos:\n\n' + paths(shlex.join(command) for command in selected_tests)
     return f'''# {task['id']} — {task['title']}
 
 **Owner track:** `{task['track']}`
@@ -97,7 +105,7 @@ python3 scripts/conductor-task.py --verify {task['id']}
 
 ## Admission and failure
 
-**Success:** {task['success']}
+**Success:** {task['success']}{test_admission}
 
 **Blocked or failed:** {task['blockedAction']}
 

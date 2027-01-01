@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+  "scope": "Actual browser-only preflight probe; not full T04-07 readiness",
+  "browser": "smoke_pass",
+  "diagnostic": null,
+  "providerInvoked": false,
+  "productionDiagramAcceptance": false
+}

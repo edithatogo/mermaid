@@ -18,6 +18,21 @@ T02 owns parsing, semantic validation and database isolation in the pinned
 Mermaid 12.3.0 source. Renderer/registration, actual bundle/browser acceptance
 and provider execution remain T03/T04 work. No new runtime dependency is needed.
 
+## Production registration refinement
+
+The unreleased T03 production integration uses the document header
+`carepath-beta`, as required for new diagrams by Mermaid's unchanged
+[beta registration policy](../../../packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts).
+The canonical diagram ID remains `carepath`. Bare `carepath` is rejected as a
+document header; it remains a valid node identifier. The hyphenated
+`carepath-beta` header is not an identifier and cannot name a node or edge endpoint.
+
+The earlier unregistered T02 prototype used the `carepath` header. Its source
+and historical qualification evidence remain unchanged. The current grammar,
+fixtures and serialization below use the beta header and require fresh
+source-bound validation before production qualification. No stable-header alias
+is introduced by this unreleased integration refinement.
+
 ## Language
 
 ### Public beta header and internal grammar
@@ -41,10 +56,10 @@ is never a step identifier. Existing keyword identifiers such as `carepath` and
 One statement occupies one physical line. Spaces and tabs separate tokens.
 Blank lines and `%%` comments, including trailing comments, are allowed.
 Newlines may be LF, CRLF or CR. Leading blank/comment lines are permitted.
-The first non-comment statement must be exactly the `carepath` header.
+The first non-comment statement must be exactly the `carepath-beta` header.
 
 ```text
-carepath
+carepath-beta
 title: "Synthetic example"
 accTitle: "A two-step graph"
 accDescr: "A supplied transition from Alpha to Beta."
@@ -56,7 +71,7 @@ alpha --> beta "Next"
 The grammar, with insignificant spaces/tabs and comments omitted, is:
 
 ```text
-document   = newline* "carepath" (newline statement?)* EOF
+document   = newline* "carepath-beta" (newline statement?)* EOF
 statement  = "step" identifier string
            | identifier "-->" identifier string
            | "title:" string
@@ -66,10 +81,11 @@ identifier = [A-Za-z_][A-Za-z0-9_]*
 string     = a JSON double-quoted string
 ```
 
-Identifiers are case-sensitive. `carepath` and `step` are accepted as identifiers
-where an identifier is expected; a longer identifier such as `stepper` must not
-be split into a keyword and suffix. Quoted labels support Unicode, emoji, JSON
-escapes and escaped quotes. Unescaped control characters, malformed JSON escapes,
+Identifiers are case-sensitive. Bare `carepath` is an ordinary identifier;
+`step` is also accepted where an identifier is expected. The `carepath-beta`
+header is excluded from the identifier token category. A longer identifier such
+as `stepper` must not be split into a keyword and suffix. Quoted labels support
+Unicode, emoji, JSON escapes and escaped quotes. Unescaped control characters, malformed JSON escapes,
 unquoted labels and incomplete statements are rejected. A quoted `%%` is text.
 Every edge has an explicit quoted label; the empty string is allowed.
 

@@ -77,8 +77,17 @@ describe('Carepath scoped SVG renderer', () => {
     );
     expect(first.querySelectorAll('tspan')).toHaveLength(2);
     const path = svg.querySelector('.carepath-edge')!;
-    expect(path.getAttribute('data-source')).toBe('step:a');
-    expect(path.getAttribute('data-target')).toBe('step:b');
+    expect(path.getAttribute('data-source')).toBe('a');
+    expect(path.getAttribute('data-target')).toBe('b');
+    expect(
+      [...svg.querySelectorAll('.node')].map((node) => node.getAttribute('data-node-id'))
+    ).toEqual(['a', 'b']);
+    expect(svg.querySelectorAll('[data-label-container]')).toHaveLength(2);
+    for (const container of svg.querySelectorAll('[data-label-container]')) {
+      expect(container.closest('.node')).toBeNull();
+      expect(container.querySelector('.carepath-box')).not.toBeNull();
+      expect(container.querySelector('text[data-label-owner]')).not.toBeNull();
+    }
     expect(path.getAttribute('marker-end')).toContain('carepath-test');
     expect(svg.getAttribute('viewBox')?.split(' ').map(Number).every(Number.isFinite)).toBe(true);
     expect(svg.querySelectorAll('.carepath-rough')).toHaveLength(0);

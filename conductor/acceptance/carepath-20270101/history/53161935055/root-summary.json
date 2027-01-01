@@ -1,0 +1,54 @@
+{
+  "sourceCommit": "551ccb403b0f62ff1564940d4de151f288afbe9b",
+  "sourceTree": "042a1db3942fe891f990ebfca8a51bcf89a06a3b",
+  "runId": 53161935055,
+  "jobId": 164624242489,
+  "url": "https://github.com/edithatogo/mermaid/actions/runs/53161935055",
+  "conclusion": "failure",
+  "failedStep": "Check harness types and formatting, then execute every test with Chromium",
+  "harnessTests": {
+    "numTotalTests": 119,
+    "numPassedTests": 114,
+    "numFailedTests": 5,
+    "numPendingTests": 0,
+    "numTodoTests": 0
+  },
+  "failedTests": [
+    "live Chromium browser fixture audits actual edge/title owners and transformed viewport clipping without excluding text",
+    "live Chromium browser fixture does not admit invalid non-node owner annotations in actual SVG text",
+    "live Chromium browser fixture runs geometry positives and negative cases in Chromium",
+    "live Chromium browser fixture runs all eight quality cells and both security levels with real bundle evidence",
+    "live Chromium browser fixture rejects low contrast and executed event handlers"
+  ],
+  "diagnostic": "Missing, non-finite SVG transform, singular transform, or non-2D transform.",
+  "taskSequenceReached": false,
+  "productionMatrixReached": false,
+  "bundleAuditReached": false,
+  "artifact": {
+    "id": 18410073532,
+    "file": "carepath-hosted-53161935055.zip",
+    "sha256": "0b84c63317672b205e0b6af7905333eeb22eae6c691577b633e39ffc272250c7",
+    "githubDigestMatched": true,
+    "bytes": 21489,
+    "members": 17
+  },
+  "artifactMembers": {
+    "_temp/mermaid-conductor-acceptance/bootstrap.log": "b04daf6b64ff7d81b07d061aeec973a5a3f5afd43666622a42449a1d0f783dfc",
+    "_temp/mermaid-conductor-acceptance/browser-preflight.json": "1a78733745d3a072083f6834d98f509aa2fae71b393c97f3f9b125895ffa97af",
+    "_temp/mermaid-conductor-acceptance/browser-preflight.log": "1a78733745d3a072083f6834d98f509aa2fae71b393c97f3f9b125895ffa97af",
+    "_temp/mermaid-conductor-acceptance/canvas-build.log": "2d97594301954e9a8a04c06e61ee388a5b7bb0d1b914e36093e0c522a4f32a91",
+    "_temp/mermaid-conductor-acceptance/catalog.log": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+    "_temp/mermaid-conductor-acceptance/chromium-install.log": "30e4989b2d33861d78617cc98096dfd532ec12843b728fcea765a45c7807d279",
+    "_temp/mermaid-conductor-acceptance/contract-integrity.log": "68d56d2bd20b2e48202b0bf3414e59d0c7ba4e7236ac2e87c99d983606a991b7",
+    "_temp/mermaid-conductor-acceptance/environment.log": "bc6cf0dbed1c6fb1bed97d6198535bb4d923590e887989f62bd751efff22b2de",
+    "_temp/mermaid-conductor-acceptance/harness-format.log": "7ae183a673db935b0a7827aee4a9cc75260bc2f82311112f0d73c76a3626385c",
+    "_temp/mermaid-conductor-acceptance/harness-install.log": "bb9a01de5588a5980235c6319ac53abef2081555891f848f0d215bd9bf4a7ec0",
+    "_temp/mermaid-conductor-acceptance/harness-tests.json": "953b9342dd3353373f40ed0522cd91b9032cfd9f01c476a3189b4ac9b84a4eb2",
+    "_temp/mermaid-conductor-acceptance/harness-tests.log": "e4a7c66d9b17469dbe62a6814797efdfd9a360eee84a485bed5d6f72e4536cc9",
+    "_temp/mermaid-conductor-acceptance/harness-types.log": "fe3833b7fc69bdc8208420fedece28498c6c85269be1a743ea94b069bcbc6619",
+    "_temp/mermaid-conductor-acceptance/installed-doctor.json": "f774f263263c22b2d96c324d37be163bc7de98d972d619a5e890d9bdd1128a49",
+    "_temp/mermaid-conductor-acceptance/mermaid-install.log": "fadf4cf336c7a57243b5965ae561fba97cfa0eda5094aaa59572f6237ee41f22",
+    "_temp/mermaid-conductor-acceptance/python-tests.log": "2dcaa8cf4b4479e96062b18c1c88f63fe6f02f98a3b40f95ec76f6a51f29ff9a",
+    "_temp/mermaid-conductor-acceptance/task-pages.log": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8"
+  }
+}

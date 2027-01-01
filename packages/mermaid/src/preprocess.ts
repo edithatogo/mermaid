@@ -65,13 +65,11 @@ export function preprocessDiagram(
     extract: typeof processDirectives
   ) => ReturnType<typeof processDirectives> = processDirectives
 ) {
-  const rawCode = code;
   const normalizedCode = normalize(code);
   const frontMatterResult = processFrontmatter(normalizedCode);
   const directiveResult = directives(frontMatterResult.text, processDirectives);
   const config = cleanAndMerge(frontMatterResult.config, directiveResult.directive);
   const withComments = directiveResult.text;
-  const cleanedCode = cleanupComments(withComments);
 
   // Compute the number of lines occupied by frontmatter so that Jison @$ positions
   // (which are relative to the post-frontmatter text) can be mapped back to the
@@ -89,8 +87,8 @@ export function preprocessDiagram(
 
   return {
     code: {
-      raw: rawCode,
-      cleaned: cleanedCode,
+      raw: code,
+      cleaned: cleanupComments(withComments),
       withComments,
       frontmatterLineOffset,
     },
