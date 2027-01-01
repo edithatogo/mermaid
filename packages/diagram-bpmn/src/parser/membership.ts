@@ -18,6 +18,13 @@ const SUPPORTED: ReadonlySet<MultipleEventTrigger> = /* @__PURE__ */ new Set([
 const isList = (value: unknown): value is readonly unknown[] => Array.isArray(value);
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+const isMultipleEvent = (e: BpmnElement): e is BpmnEvent =>
+  e.kind === 'event' && (e.trigger === 'multiple' || e.trigger === 'parallel-multiple');
+
+interface BoundTriggerMembers {
+  readonly elements: readonly Ranged<BpmnElement>[];
+  readonly invalidMembers: Set<string>;
+}
 
 /** Bind complete member lists without sharing the caller's arrays or guessing absent members. */
 export function bindTriggerMembers(
@@ -25,15 +32,17 @@ export function bindTriggerMembers(
   declarations: Readonly<Record<string, readonly MultipleEventTrigger[]>> | undefined,
   missing: Range,
   d: Diagnostics
-): readonly Ranged<BpmnElement>[] {
-  if (declarations === undefined) return elements;
+): BoundTriggerMembers {
+  const invalidMembers = new Set<string>();
+  if (declarations === undefined) return { elements, invalidMembers };
   if (!isRecord(declarations)) {
     d.error(
       codes.BPMN_TRIGGER,
       'Multiple-event trigger members must be a map keyed by event id.',
       missing
     );
-    return elements;
+    for (const { item } of elements) if (isMultipleEvent(item)) invalidMembers.add(item.id);
+    return { elements, invalidMembers };
   }
   const byId = new Map(elements.map(({ item, range }) => [item.id, range]));
   for (const id of Object.keys(declarations)) {
@@ -44,10 +53,10 @@ export function bindTriggerMembers(
         missing
       );
   }
-  return elements.map((entry) => {
+  const bound = elements.map((entry) => {
     const { item, range } = entry;
     if (!Object.hasOwn(declarations, item.id)) return entry;
-    if (item.kind !== 'event' || !['multiple', 'parallel-multiple'].includes(item.trigger)) {
+    if (!isMultipleEvent(item)) {
       d.error(
         codes.BPMN_TRIGGER,
         `Trigger members belong to a multiple event; \`${item.id}\` is not one.`,
@@ -62,17 +71,25 @@ export function bindTriggerMembers(
         `Trigger members for \`${item.id}\` must be a complete list.`,
         range
       );
+      invalidMembers.add(item.id);
       return entry;
     }
-    if (members.length < 2)
+    let valid = members.length >= 2;
+    if (!valid)
       d.error(
         codes.BPMN_TRIGGER,
         `A multiple event needs at least two EventDefinitions; \`${item.id}\` has ${members.length}.`,
         range
       );
-    for (const trigger of new Set(members)) checkMember(item, trigger, range, d);
+    for (const trigger of new Set(members))
+      if (!checkMember(item, trigger, range, d)) valid = false;
+    if (!valid) {
+      invalidMembers.add(item.id);
+      return entry;
+    }
     return { ...entry, item: { ...item, triggerMembers: [...members] } };
   });
+  return { elements: bound, invalidMembers };
 }
 
 function checkMember(
@@ -80,18 +97,22 @@ function checkMember(
   trigger: MultipleEventTrigger,
   range: Range,
   d: Diagnostics
-): void {
+): boolean {
   if (!SUPPORTED.has(trigger)) {
     d.error(
       codes.BPMN_TRIGGER,
       `The multiple-event membership profile does not support \`${trigger}\`; use message, timer, conditional, signal, error or escalation members.`,
       range
     );
-  } else if (!TRIGGERS_AT[e.type].includes(trigger)) {
+    return false;
+  }
+  if (!TRIGGERS_AT[e.type].includes(trigger)) {
     d.error(
       codes.BPMN_TRIGGER,
       `A \`${e.type}\` event cannot have the member trigger \`${trigger}\`.`,
       range
     );
+    return false;
   }
+  return true;
 }

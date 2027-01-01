@@ -268,3 +268,82 @@ describe('BPMN message-event membership', () => {
     expect(errors(result).map((diagnostic) => diagnostic.code)).toEqual(['BPMN_CONNECTION']);
   });
 });
+
+describe('invalid BPMN membership declarations', () => {
+  it.each([
+    { name: 'a null map', value: null },
+    { name: 'an array map', value: [] },
+    { name: 'a text map', value: 'message' },
+    { name: 'a null list', value: { e: null } },
+    { name: 'a text list', value: { e: 'message' } },
+    { name: 'an object list', value: { e: {} } },
+    { name: 'an empty list', value: { e: [] } },
+    { name: 'a single signal', value: { e: ['signal'] } },
+    { name: 'a single message', value: { e: ['message'] } },
+    { name: 'an unsupported kind', value: { e: ['message', 'compensation'] } },
+    { name: 'an unknown kind', value: { e: ['message', 'unknown'] } },
+    { name: 'a trigger in the wrong position', value: { e: ['message', 'timer'] } },
+  ])('reports the primary error for $name without inferring membership', ({ value }) => {
+    const result = parseBpmn(collaboration('throw multiple', 'send'), {
+      multipleEventTriggers: value as never,
+    });
+    expect(errors(result).map((diagnostic) => diagnostic.code)).toEqual(['BPMN_TRIGGER']);
+    expect(unverified(result)).toEqual([]);
+    expect(result.model.elements.find((element) => element.kind === 'event')).not.toHaveProperty(
+      'triggerMembers'
+    );
+  });
+
+  it('does not bind a member list whose event placement is invalid', () => {
+    const result = parseBpmn(collaboration('start multiple', 'receive'), {
+      multipleEventTriggers: { e: ['message', 'error'] },
+    });
+    expect(errors(result).map((diagnostic) => diagnostic.code)).toEqual(['BPMN_TRIGGER']);
+    expect(unverified(result)).toEqual([]);
+    expect(result.model.elements.find((element) => element.kind === 'event')).not.toHaveProperty(
+      'triggerMembers'
+    );
+  });
+
+  it.each([
+    {
+      name: 'a wrong sending role',
+      body: 'pool p\n  start multiple e\npool q\ne -.-> q',
+      message: /does not send/,
+    },
+    {
+      name: 'a message inside one pool',
+      body: 'pool p\n  throw multiple e\n  task t\ne -.-> t',
+      message: /between two pools/,
+    },
+    {
+      name: 'a send task at the receiving end',
+      body: 'pool p\n  throw multiple e\npool q\n  send task t\ne -.-> t',
+      message: /send task/,
+    },
+  ])('still diagnoses $name when membership is invalid', ({ body, message }) => {
+    const result = parse(body, { e: [] });
+    const connection = errors(result).find((diagnostic) => diagnostic.code === 'BPMN_CONNECTION');
+    expect(errors(result).map((diagnostic) => diagnostic.code)).toEqual([
+      'BPMN_TRIGGER',
+      'BPMN_CONNECTION',
+    ]);
+    expect(connection?.message).toMatch(message);
+    expect(unverified(result)).toEqual([]);
+  });
+
+  it('keeps a genuinely omitted peer membership distinct from an invalid declaration', () => {
+    const source = 'bpmn\npool p\n  throw multiple e\npool q\n  intermediate multiple f\ne -.-> f';
+    const result = parseBpmn(source, { multipleEventTriggers: { e: [] } });
+    expect(errors(result).map((diagnostic) => diagnostic.code)).toEqual(['BPMN_TRIGGER']);
+    expect(unverified(result)).toEqual([
+      expect.objectContaining({
+        range: { start: source.indexOf('e -.-> f'), end: source.length },
+      }),
+    ]);
+    expect(unverified(result)[0]?.message).toContain('`f`');
+    for (const event of result.model.elements.filter((element) => element.kind === 'event')) {
+      expect(event).not.toHaveProperty('triggerMembers');
+    }
+  });
+});

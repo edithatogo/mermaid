@@ -8,18 +8,25 @@ import { isSubprocess, parentOf, processOf, type ById } from './structure.ts';
 export const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Checks where `e` stands and, when it stands well, what that means for an event. */
-export function checkPlacement(e: BpmnElement, byId: ById, range: Range, d: Diagnostics): void {
+export function checkPlacement(e: BpmnElement, byId: ById, range: Range, d: Diagnostics): boolean {
+  let valid = true;
   const why = misplaced(e, parentOf(e, byId));
-  if (why !== undefined) d.error(codes.BPMN_CONTAINMENT, why, range);
-  else if (e.kind === 'event') {
+  if (why !== undefined) {
+    d.error(codes.BPMN_CONTAINMENT, why, range);
+    valid = false;
+  } else if (e.kind === 'event') {
     const events = [e, ...(e.triggerMembers ?? []).map((trigger) => ({ ...e, trigger }))];
     const process = processOf(e, byId);
     const broken = new Set(
       events.flatMap((event) => [interrupts(event), starts(event, process), cancels(event, byId)])
     );
     for (const message of broken)
-      if (message !== undefined) d.error(codes.BPMN_TRIGGER, message, range);
+      if (message !== undefined) {
+        d.error(codes.BPMN_TRIGGER, message, range);
+        valid = false;
+      }
   }
+  return valid;
 }
 
 type Parent = BpmnElement | undefined;

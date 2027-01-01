@@ -177,15 +177,23 @@ class BpmnParser {
       this.statement(() => this.line());
     }
     checkDepth(this.st.diagnostics, this.depths, this.options.maxDepth);
-    const elements = bindTriggerMembers(
+    const { elements: bound, invalidMembers } = bindTriggerMembers(
       this.elements,
       this.options.multipleEventTriggers,
       { start: this.src.length, end: this.src.length },
       this.st.diagnostics
     );
-    for (const { item, range } of elements)
-      checkPlacement(item, this.byId, range, this.st.diagnostics);
-    checkRules(elements, this.flows, this.members, this.st.diagnostics);
+    const elements = bound.map((entry, index) => {
+      const { item, range } = entry;
+      const valid = checkPlacement(item, this.byId, range, this.st.diagnostics);
+      if (!valid && item.kind === 'event' && item.triggerMembers !== undefined) {
+        invalidMembers.add(item.id);
+        // Binding preserves element order; discard only the supplied members.
+        return this.elements[index]!;
+      }
+      return entry;
+    });
+    checkRules(elements, this.flows, this.members, invalidMembers, this.st.diagnostics);
     this.st.diagnostics.list.sort((a, b) => a.range.start - b.range.start);
     const model: BpmnModel = {
       ...(this.title === undefined ? {} : { title: this.title }),

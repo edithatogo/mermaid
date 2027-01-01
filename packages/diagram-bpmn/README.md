@@ -53,7 +53,7 @@ This parser-only profile supports `message`, `timer`, `conditional`, `signal`, `
 `escalation` members. Each list represents all EventDefinition kinds of that event and must
 contain at least two entries. Repeated kinds represent distinct definitions, so
 `['message', 'message']` is allowed; their identities and payloads are outside this profile.
-The parser copies the supplied arrays and retains them as `triggerMembers` in its model.
+The parser copies valid supplied arrays and retains them as `triggerMembers` in its model.
 It rejects unknown ids, declarations on other elements, unsupported member kinds, and members
 that break the existing event-position or placement rules. Compound `link`, `cancel`,
 `terminate` and `compensation` behavior is not supported by this profile; this restriction
@@ -65,6 +65,11 @@ one without `message` produces a `BPMN_CONNECTION` error. Without a supplied lis
 multiple event remains accepted and its message flow gets a `BPMN_INCOMPLETE` warning that
 membership is unverified. An omitted list is never treated as an empty list or as proof of a
 message constituent.
+
+Invalid declarations keep their own diagnostics and are not retained as authoritative
+members. They do not also produce a missing-membership warning or a membership-absence
+connection error. Independent endpoint-role and pool errors still apply, and another
+endpoint with genuinely unspecified members still receives its warning.
 
 This option is available to callers of `parseBpmn`; it adds no diagram syntax or front-matter
 configuration. The diagram plugin and ordinary text rendering do not supply these lists, so

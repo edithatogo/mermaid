@@ -21,6 +21,7 @@ export function checkRules(
   elements: readonly Ranged<BpmnElement>[],
   flows: readonly Ranged<BpmnFlow>[],
   members: readonly { readonly id: string; readonly range: Range }[],
+  invalidMembers: ReadonlySet<string>,
   d: Diagnostics
 ): void {
   const byId = new Map<string, BpmnElement>();
@@ -37,7 +38,7 @@ export function checkRules(
   const good = joined.filter(({ item, range }) => {
     const why = badFlow(item, byId);
     if (why !== undefined) d.error(codes.BPMN_CONNECTION, why, range);
-    else if (item.kind === 'message') warnUnverifiedMembers(item, byId, range, d);
+    else if (item.kind === 'message') warnUnverifiedMembers(item, byId, invalidMembers, range, d);
     return why === undefined;
   });
   checkDefaults(good, d);
@@ -174,10 +175,21 @@ function badMessageEvent(e: BpmnEvent, does: 'send' | 'receive'): string | undef
     : undefined;
 }
 
-function warnUnverifiedMembers(f: BpmnFlow, byId: ById, range: Range, d: Diagnostics): void {
+function warnUnverifiedMembers(
+  f: BpmnFlow,
+  byId: ById,
+  invalidMembers: ReadonlySet<string>,
+  range: Range,
+  d: Diagnostics
+): void {
   for (const id of [f.source, f.target]) {
     const e = byId.get(id)!;
-    if (e.kind === 'event' && e.trigger !== 'message' && e.triggerMembers === undefined)
+    if (
+      e.kind === 'event' &&
+      e.trigger !== 'message' &&
+      e.triggerMembers === undefined &&
+      !invalidMembers.has(id)
+    )
       d.warning(
         codes.BPMN_INCOMPLETE,
         `The trigger members of \`${id}\` were not supplied; message membership is unverified.`,
