@@ -48,6 +48,14 @@ export default tseslint.config(
     },
   },
   {
+    files: ['packages/mermaid/src/diagrams/carepath/validation/**/*.ts'],
+    languageOptions: {
+      parserOptions: {
+        project: ['./packages/mermaid/tsconfig.validation.json'],
+      },
+    },
+  },
+  {
     files: ['skills/mermaid-diagram-synthesizer/**/*.{ts,mjs}'],
     languageOptions: {
       parserOptions: {
@@ -177,7 +185,12 @@ export default tseslint.config(
   {
     // Lint rules for bundled code only (e.g. what ships in the final bundles)
     files: ['packages/*/src/**/*.{ts,js}'],
-    ignores: ['**/*.spec.{ts,js}', '**/docs/**', '**/__mocks__/**'],
+    ignores: [
+      '**/*.spec.{ts,js}',
+      '**/docs/**',
+      '**/__mocks__/**',
+      'packages/mermaid/src/diagrams/carepath/validation/**',
+    ],
     plugins: {
       // Browser-compatibility lint for web/ES APIs.
       // Follows the browserslist setting in our `package.json`.

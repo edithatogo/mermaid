@@ -12,8 +12,13 @@
 
 ## Production qualification
 
-- [ ] Generate a real diagram parser using the actual Mermaid helper and a factory-bound DB.
-- [ ] Verify its adapter imports production code and independently constructs expectations.
+The `carepath-v0.md` contract now defines the authorised production target.
+The implementation and independent regression suites are present. The retained
+local fuzz runs exceeded the unchanged 15 ms ceiling; hosted qualification is
+required before completing T02-12. See [the dated evidence](../../acceptance/t02-20270101/README.md).
+
+- [x] Generate a real diagram parser using the actual Mermaid helper and a factory-bound DB.
+- [x] Verify its adapter imports production code and independently constructs expectations.
 - [ ] Run all three gates against that diagram, retaining seed, counts, timing, location, and isolation evidence.
 - [ ] Run the diagram's own Vitest tests and repository TypeScript checks.
 
@@ -34,13 +39,16 @@ pnpm exec tsx skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts 
   --manifest skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json --report grammar-isolation-report.json
 ```
 
-After a real `carepath` implementation exists:
+Production `carepath` qualification:
 
 ```bash
 pnpm exec tsx scripts/conductor-gate-runner.ts --root . --name carepath --phase grammar \
   --manifest packages/mermaid/src/diagrams/carepath/validation/manifest.json \
   --report conductor/carepath-grammar-report.json
-pnpm exec vitest run packages/mermaid/src/diagrams/carepath
+pnpm exec vitest run --config packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts
+pnpm exec tsc -p packages/parser/tsconfig.json --emitDeclarationOnly
+pnpm exec tsc -p packages/mermaid/tsconfig.json --noEmit
+pnpm exec tsc -p packages/mermaid/tsconfig.validation.json --noEmit
 pnpm test:check:tsc
 ```
 
@@ -57,7 +65,7 @@ with `python3 scripts/conductor-task.py --next`, implement only its allowed file
 and verify it via `--verify TASK_ID` before proceeding.
 
 - [x] [T02-01 — Define production parser adapter contract](../../tasks/T02-01.md) — `python3 scripts/conductor-task.py --verify T02-01`
-- [x] [T02-02 — Shadowed-token rejection](../../tasks/T02-02.md) — `python3 scripts/conductor-task.py --verify T02-02`
+- [ ] [T02-02 — Shadowed-token rejection](../../tasks/T02-02.md) — `python3 scripts/conductor-task.py --verify T02-02`
 - [x] [T02-03 — LL(k) ambiguity rejection](../../tasks/T02-03.md) — `python3 scripts/conductor-task.py --verify T02-03`
 - [x] [T02-04 — Structured error span enforcement](../../tasks/T02-04.md) — `python3 scripts/conductor-task.py --verify T02-04`
 - [!] [T02-05 — Valid-input fuzz and semantic oracle](../../tasks/T02-05.md) — `python3 scripts/conductor-task.py --verify T02-05`

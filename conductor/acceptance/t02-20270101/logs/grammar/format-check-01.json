@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "prettier",
+    "--check",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:43:11.207303+00:00",
+  "durationSeconds": 2.138355494000052,
+  "exitCode": 0,
+  "stdoutSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+  "sourceHashes": {
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts": "dd3f1c4ff662a8a3c8be8642069fd4853f27fc78ba13c8f6879f00c4e4392997",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts": "2b17c060b1c26115b82b597ae1e1aace09e4c53b794ba882ccccd97ecc2f19a3",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts": "7ac1f0df67a0d70858d4c596c6777a1f46df16333a318188fced18205c6de248",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts": "23dd271f11698b51faca21f296eedbcd0341c1ce182e8669ea25e61387db277b",
+    "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts": "ce4f599ed99391f003ee3aa0ce2c4f82ce1063baaa8e12ba7a8969a0034b864e",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts": "81ceead7971f62425cb19da4cc93d77514dc8859c53aaeaec33a329e35a19bb4",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts": "704926c6570d5958b7d831cbbb5bd10dc131362e0ca9e163a3d4f30c68cbd653",
+    "packages/mermaid/src/diagrams/carepath/carepathTypes.ts": "d2997c3d8896fa82d234b406fdd5751fdb9a1f543b196a5db16556884cc0ac88",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts": "b1b1b6d4768cffa05a8b5b6151ce3b9d82f5a9524703a0f9f4846bac9e08e5e7"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation/stderr-routing-validation.stderr.log",
+  "originalBytes": 87,
+  "originalSha256": "2739cf975076124666dfa82db5bc3a6ab2d67aa4c886da0be5ba26b17ca3cedd",
+  "encoding": "utf-8",
+  "text": "11:48:41 PM [vite] (client) Re-optimizing dependencies because vite config has changed\n"
+}

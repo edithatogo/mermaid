@@ -35,6 +35,9 @@ jobs:
         env:
           CYPRESS_CACHE_FOLDER: .cache/Cypress
 
+      - name: Install isolated Conductor grammar validation dependencies
+        run: npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+
       - name: Run Unit Tests
         run: |
           pnpm test:coverage

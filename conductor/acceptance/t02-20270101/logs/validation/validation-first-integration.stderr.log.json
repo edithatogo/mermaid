@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation/validation-first-integration.stderr.log",
+  "originalBytes": 751,
+  "originalSha256": "b0c4a6850c8958d861651eefca344ff72d94105bdeae68dd550c9b4ae0e1d5c2",
+  "encoding": "utf-8",
+  "text": "\n\u23af\u23af\u23af\u23af\u23af\u23af Failed Suites 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  |carepath-grammar| packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts [ packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts ]\nError: Invariant violation: \"new TextEncoder().encode(\"\") instanceof Uint8Array\" is incorrectly false\n\nThis indicates that your JavaScript environment is broken. You cannot use\nesbuild in this environment because esbuild relies on this invariant. This\nis not a problem with esbuild. You need to fix your environment instead.\n\n \u276f Object.<anonymous> node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:201:9\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+}

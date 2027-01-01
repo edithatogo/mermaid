@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar-gate-02.log",
+  "originalBytes": 902,
+  "originalSha256": "f74c762ff359c3b12e483749d3d8b18dadaa0c7bf3ac43569ef9dbdd38322186",
+  "encoding": "utf-8",
+  "text": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"grammar\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2027-01-01T12:52:44.898Z\",\n  \"finishedAt\": \"2027-01-01T12:52:48.280Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"diagramId\": \"carepath\",\n    \"tokenCount\": 11,\n    \"ruleCount\": 5,\n    \"coveredFeatures\": [\n      \"unicode\",\n      \"emoji\",\n      \"escaped-quotes\",\n      \"crlf\",\n      \"comments\",\n      \"accTitle\",\n      \"accDescr\"\n    ],\n    \"lexicalErrors\": 3,\n    \"syntacticErrors\": 13,\n    \"scope\": \"Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.\",\n    \"processTimeoutMs\": 60000,\n    \"adapterPath\": \"packages/mermaid/src/diagrams/carepath/validation/adapter.ts\",\n    \"adapterSha256\": \"d14f97ced1e3b7520bf18aec87d9ce18250ef2daac45e3043c2d77e8044dab65\",\n    \"workerStderr\": \"11:52:46 PM [vite] (client) Re-optimizing dependencies because vite config has changed\\n\"\n  }\n}\n"
+}

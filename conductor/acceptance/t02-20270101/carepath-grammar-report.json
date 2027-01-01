@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "gate": "grammar",
+  "status": "pass",
+  "startedAt": "2027-01-01T12:52:44.898Z",
+  "finishedAt": "2027-01-01T12:52:48.280Z",
+  "diagnostics": [],
+  "measurements": {
+    "diagramId": "carepath",
+    "tokenCount": 11,
+    "ruleCount": 5,
+    "coveredFeatures": [
+      "unicode",
+      "emoji",
+      "escaped-quotes",
+      "crlf",
+      "comments",
+      "accTitle",
+      "accDescr"
+    ],
+    "lexicalErrors": 3,
+    "syntacticErrors": 13,
+    "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+    "processTimeoutMs": 60000,
+    "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "adapterSha256": "d14f97ced1e3b7520bf18aec87d9ce18250ef2daac45e3043c2d77e8044dab65",
+    "workerStderr": "11:52:46 PM [vite] (client) Re-optimizing dependencies because vite config has changed\n"
+  }
+}

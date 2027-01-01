@@ -1,0 +1,19 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts"
+  ],
+  "exitCode": 1,
+  "scope": "Focused independent production adapter/oracle checks; not full fuzz acceptance",
+  "owned_source_sha256": {
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json": "1120bbb0043b8e966ade87efaed186112e1f8cdf1778b6f6e786075b7b6a8f1a",
+    "packages/mermaid/src/diagrams/carepath/validation/adapter.ts": "9c2b1e739ad8f45876d107b84ea2691962fcfa6cdf06e2c5eb426048984bb052",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts": "151d9a3b0bc4ca3991286cfb17329afa15c9ee53f4f9071d566e552b3ac82092",
+    "packages/mermaid/src/diagrams/carepath/validation/cases.ts": "fdecfc9d96de32338486763cb24850b219166772243d967f0f28a76b63919e98"
+  }
+}

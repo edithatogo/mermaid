@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts",
+    "--reporter=verbose"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:40:23.118472+00:00",
+  "durationSeconds": 3.9060500739999497,
+  "exitCode": 0,
+  "stdoutSha256": "38270b49c147a59ecf250e3f83409e2ca03c612705b7714fc1d5636cfcf3b94d",
+  "testSources": {
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts": "81ceead7971f62425cb19da4cc93d77514dc8859c53aaeaec33a329e35a19bb4",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts": "30e68085917d80c1c9be0621a4442c61a250ea834e586a731193de122c0882cb"
+  },
+  "configurationSha256": "b1b1b6d4768cffa05a8b5b6151ce3b9d82f5a9524703a0f9f4846bac9e08e5e7",
+  "sourceFiles": {
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts": "2b17c060b1c26115b82b597ae1e1aace09e4c53b794ba882ccccd97ecc2f19a3",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts": "ac852e499e132aaf5485695800445044087cefe3cb6a10a25281540962cf4e46",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts": "81ceead7971f62425cb19da4cc93d77514dc8859c53aaeaec33a329e35a19bb4",
+    "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts": "52732e4029877966fcd1d4ba3d6e54b3b5efc9b77f4072e106c3451dce02f296",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts": "15b336a445b6cd0b39d2de9163e0735ace5a6f4a0376c5135de289669477e698",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts": "30e68085917d80c1c9be0621a4442c61a250ea834e586a731193de122c0882cb",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts": "1b658e342159ccb73e5b7f9e3cf2bb3144fe9bd23ba42670f56cb006ba9e5aa1",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts": "7ac1f0df67a0d70858d4c596c6777a1f46df16333a318188fced18205c6de248",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts": "911f1f41d11ed1a8df6b50e6a038f5fe0eef8d9d0070c4d1329bd2fce173c289"
+  }
+}

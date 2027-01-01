@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "prettier",
+    "--write",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts"
+  ],
+  "exitCode": 0
+}

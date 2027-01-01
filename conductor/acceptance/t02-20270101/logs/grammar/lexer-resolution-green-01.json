@@ -1,0 +1,21 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "started_at_utc": "2027-01-01T12:50:41.055362+00:00",
+  "input_sha256": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "949cf4496201a8ec8ef0a210285a0a014ddd68bc01b8bd729cddc726b712523b",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts": "04ecf819204d223e6edf89912f071478a47d20c6aaad75910f559896ba6000ec",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts": "0f103775b78465f55ccab93b00741f7875b7c88dfbabdd013099b541a8b62161"
+  },
+  "returncode": 0,
+  "finished_at_utc": "2027-01-01T12:50:46.602890+00:00"
+}

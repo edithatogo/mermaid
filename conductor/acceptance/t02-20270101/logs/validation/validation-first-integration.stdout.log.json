@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation/validation-first-integration.stdout.log",
+  "originalBytes": 330,
+  "originalSha256": "757a5463f57dcc4cd522d8758296573b815152d75e1b60df9120945863322195",
+  "encoding": "utf-8",
+  "text": "\n RUN  v4.1.12 /workspace/scratch/e734fc994acf/mermaid\n\n \u276f |carepath-grammar| packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts (0 test)\n\n Test Files  1 failed (1)\n      Tests  no tests\n   Start at  23:41:12\n   Duration  1.31s (transform 155ms, setup 90ms, import 0ms, tests 0ms, environment 607ms)\n\n"
+}

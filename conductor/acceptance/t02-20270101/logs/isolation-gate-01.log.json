@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "isolation-gate-01.log",
+  "originalBytes": 750,
+  "originalSha256": "33e96f5b10c99bac77a7b475845fcfbad183fe008fb2b14030520049754ad113",
+  "encoding": "utf-8",
+  "text": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"isolation\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2027-01-01T12:54:42.528Z\",\n  \"finishedAt\": \"2027-01-01T12:54:46.778Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"diagramId\": \"carepath\",\n    \"sequentialParses\": 100,\n    \"concurrentParses\": 50,\n    \"scope\": \"One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.\",\n    \"clearedState\": {\n      \"accDescr\": \"\",\n      \"accTitle\": \"\",\n      \"edges\": [],\n      \"nodes\": [],\n      \"title\": \"\"\n    },\n    \"processTimeoutMs\": 60000,\n    \"adapterPath\": \"packages/mermaid/src/diagrams/carepath/validation/adapter.ts\",\n    \"adapterSha256\": \"d14f97ced1e3b7520bf18aec87d9ce18250ef2daac45e3043c2d77e8044dab65\"\n  }\n}\n"
+}

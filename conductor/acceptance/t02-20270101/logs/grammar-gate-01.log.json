@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar-gate-01.log",
+  "originalBytes": 884,
+  "originalSha256": "1cfdbce0304b6e427cf51a96c6acae9813c9391caff1b9a7609abc5f85cf52e7",
+  "encoding": "utf-8",
+  "text": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"grammar\",\n  \"status\": \"fail\",\n  \"startedAt\": \"2027-01-01T12:47:07.628Z\",\n  \"finishedAt\": \"2027-01-01T12:47:14.209Z\",\n  \"diagnostics\": [\n    {\n      \"code\": \"INVALID_WORKER_REPORT\",\n      \"message\": \"The grammar process did not return a valid JSON report.\",\n      \"details\": {\n        \"exitCode\": 1,\n        \"stderr\": \"\",\n        \"stdout\": \"11:47:11 PM [vite] (client) Re-optimizing dependencies because vite config has changed\\n{\\n  \\\"schemaVersion\\\": 1,\\n  \\\"gate\\\": \\\"grammar\\\",\\n  \\\"status\\\": \\\"fail\\\",\\n  \\\"startedAt\\\": \\\"2027-01-01T12:47:09.045Z\\\",\\n  \\\"finishedAt\\\": \\\"2027-01-01T12:47:14.052Z\\\",\\n  \\\"diagnostics\\\": [\\n    {\\n      \\\"code\\\": \\\"LEXER_DEFINITION_INVALID\\\",\\n      \\\"message\\\": \\\"Cannot read properties of undefined (reading 'tokenTypeIdx')\\\"\\n    }\\n  ],\\n  \\\"measurements\\\": {}\\n}\\n\"\n      }\n    }\n  ],\n  \"measurements\": {}\n}\n"
+}

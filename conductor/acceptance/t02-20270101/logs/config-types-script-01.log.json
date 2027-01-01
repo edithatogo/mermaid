@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "config-types-script-01.log",
+  "originalBytes": 48,
+  "originalSha256": "7d99ac53d93e104d9f28b7ed6e02e7c6292f414a25ad7de66e993bbdfc18d0fc",
+  "encoding": "utf-8",
+  "text": "Writing typescript file to ./src/config.type.ts\n"
+}

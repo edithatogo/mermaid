@@ -1,0 +1,20 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "eslint",
+    ".build/jsonSchema.ts",
+    "eslint.config.js",
+    "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
+    "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
+    "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:51:05.323106+00:00",
+  "finishedAt": "2027-01-01T12:51:30.659356+00:00",
+  "elapsedSeconds": 25.336256336999668,
+  "exitCode": 1
+}

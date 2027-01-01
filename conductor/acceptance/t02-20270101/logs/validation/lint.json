@@ -1,0 +1,11 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "eslint",
+    "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/cases.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts"
+  ],
+  "exitCode": 1
+}

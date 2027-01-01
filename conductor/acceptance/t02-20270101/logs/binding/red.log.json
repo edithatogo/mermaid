@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "binding/red.log",
+  "originalBytes": 248,
+  "originalSha256": "ea6587e9c08b668a54a78f50a68bb718177d7cd50501f2b0060626051e8b6c6d",
+  "encoding": "utf-8",
+  "text": "undefined\n\u2009ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL\u2009 Command was killed with SIGKILL (Forced termination): vitest run packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts\n"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar/red-02-single-worker.log",
+  "originalBytes": 311,
+  "originalSha256": "596b1586f30c0ec1bfdd28b1f4516e8e9ba73f553fe960ee17c76fd0ab9c17a7",
+  "encoding": "utf-8",
+  "text": "undefined\n\u2009ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL\u2009 Command was killed with SIGKILL (Forced termination): vitest run packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts --reporter=verbose --maxWorkers=1 --no-file-parallelism\n"
+}

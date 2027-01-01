@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "node-provenance.log",
+  "originalBytes": 788,
+  "originalSha256": "e1f7c32eb6b196c4fb5e35149c6a4455a820df14b963e29b620c6c7bb12d6441",
+  "encoding": "utf-8",
+  "text": "\u2714 valid complete artifact passes in a non-Git fixture (36.445879ms)\n\u2714 rejects missing, duplicate, or malformed contract records (15.421447ms)\n\u2714 rejects altered source content and missing files (13.74006ms)\n\u2714 rejects changed root and Mermaid package manifests (16.000228ms)\n\u2714 rejects changed or missing lockfile provenance (20.073156ms)\n\u2714 rejects unrecorded pnpm lockfile even when package manager metadata is unset (13.062309ms)\n\u2714 rejects missing manifest hashes and unsafe path traversal (8.244711ms)\n\u2714 rejects source symlinks that escape the repository (9.937471ms)\n\u2714 requires an existing Git ancestor when the artifact records a revision (99.860664ms)\n\u2139 tests 9\n\u2139 suites 0\n\u2139 pass 9\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 498.313101\n"
+}

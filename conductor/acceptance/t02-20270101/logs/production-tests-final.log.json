@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "production-tests-final.log",
+  "originalBytes": 1172,
+  "originalSha256": "ac23e1934cb76737cffe6d61a7268969648160a1a86d74f406bd46a5cb2a66a0",
+  "encoding": "utf-8",
+  "text": "\n RUN  v4.1.12 /workspace/scratch/e734fc994acf/mermaid\n\n11:54:49 PM [vite] (client) Re-optimizing dependencies because vite config has changed\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts (42 tests) 1245ms\n     \u2713 qualifies the production manifest with the Chevrotain installation that owns its tokens  326ms\n     \u2713 parses independently generated models and their canonical serialization  462ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts (42 tests) 276ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts (9 tests) 113ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts (4 tests) 35ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts (19 tests) 14ms\n\n Test Files  5 passed (5)\n      Tests  116 passed (116)\n   Start at  23:54:47\n   Duration  8.34s (transform 1.17s, setup 104ms, import 3.65s, tests 1.68s, environment 1.75s)\n\nJSON report written to /workspace/scratch/e734fc994acf/evidence/t02-local/production-tests-final-results.json\n"
+}

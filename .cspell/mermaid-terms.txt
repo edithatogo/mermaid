@@ -5,6 +5,7 @@ arrowend
 Bendpoints
 bmatrix
 braintree
+carepath
 catmull
 compositTitleSize
 cose

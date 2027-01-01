@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
+    "--root",
+    ".",
+    "--manifest",
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+    "--report",
+    "conductor/carepath-fuzz-report.json",
+    "--seed",
+    "20270101"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:53:22.868077+00:00",
+  "finishedAt": "2027-01-01T12:53:27.467624+00:00",
+  "elapsedSeconds": 4.599553058000311,
+  "exitCode": 1
+}

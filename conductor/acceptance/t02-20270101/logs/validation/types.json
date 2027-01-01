@@ -1,0 +1,12 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "tsc",
+    "-p",
+    "packages/mermaid/tsconfig.validation.json",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": 2
+}

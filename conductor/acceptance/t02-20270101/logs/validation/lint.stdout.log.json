@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation/lint.stdout.log",
+  "originalBytes": 1039,
+  "originalSha256": "c4211cc7a2dfd28dd3a6ce83c0cae654a3785c0156912d2ff23487fd5bbdae3f",
+  "encoding": "utf-8",
+  "text": "\n/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/carepath/validation/adapter.ts\n  0:0  error  Parsing error: \"parserOptions.project\" has been provided for @typescript-eslint/parser.\nThe file was not found in any of the provided project(s): packages/mermaid/src/diagrams/carepath/validation/adapter.ts\n\n/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts\n  0:0  error  Parsing error: \"parserOptions.project\" has been provided for @typescript-eslint/parser.\nThe file was not found in any of the provided project(s): packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts\n\n/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/carepath/validation/cases.ts\n  0:0  error  Parsing error: \"parserOptions.project\" has been provided for @typescript-eslint/parser.\nThe file was not found in any of the provided project(s): packages/mermaid/src/diagrams/carepath/validation/cases.ts\n\n\u2716 3 problems (3 errors, 0 warnings)\n\n"
+}

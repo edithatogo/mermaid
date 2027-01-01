@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation/validation-final.stdout.log",
+  "originalBytes": 227,
+  "originalSha256": "5dea9892871f4221d99f34b47c9b378ce0c2aee32ed3c917c3a047b61abfdfac",
+  "encoding": "utf-8",
+  "text": "\n RUN  v4.1.12 /workspace/scratch/e734fc994acf/mermaid\n\n\n Test Files  1 passed (1)\n      Tests  41 passed (41)\n   Start at  23:46:21\n   Duration  5.16s (transform 209ms, setup 65ms, import 3.02s, tests 1.77s, environment 1ms)\n\n"
+}

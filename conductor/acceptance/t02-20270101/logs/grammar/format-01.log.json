@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar/format-01.log",
+  "originalBytes": 551,
+  "originalSha256": "3c34babd6e7fa3fd9c19be191fcabeee88725fdfdf077814ce10166dc5f72f67",
+  "encoding": "utf-8",
+  "text": "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts 85ms (unchanged)\npackages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts 4ms (unchanged)\npackages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts 21ms (unchanged)\npackages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts 32ms\npackages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts 10ms\npackages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts 15ms (unchanged)\npackages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts 29ms\n"
+}

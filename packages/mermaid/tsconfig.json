@@ -12,5 +12,6 @@
     "src/diagrams/git/gitGraphRenderer.js",
     "src/diagrams/class/classRenderer.js",
     "src/diagrams/eventmodeling/renderer.js"
-  ]
+  ],
+  "exclude": ["./src/diagrams/carepath/validation"]
 }

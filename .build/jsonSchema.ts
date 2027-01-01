@@ -1,6 +1,6 @@
 import { load, JSON_SCHEMA } from 'js-yaml';
 import assert from 'node:assert';
-import Ajv2019, { type JSONSchemaType } from 'ajv/dist/2019.js';
+import { Ajv2019, type JSONSchemaType } from 'ajv/dist/2019.js';
 import type { MermaidConfig, BaseDiagramConfig } from '../packages/mermaid/src/config.type.js';
 
 /**
@@ -65,7 +65,7 @@ function generateDefaults(mermaidConfigSchema: JSONSchemaType<MermaidConfig>) {
 
   // ajv currently doesn't support nested default values, see https://github.com/ajv-validator/ajv/issues/1718
   // (may be fixed in v9) so we need to manually use sub-schemas
-  const mermaidDefaultConfig = {};
+  const mermaidDefaultConfig: Record<string, unknown> = {};
 
   assert.ok(mermaidConfigSchema.$defs);
   const baseDiagramConfig = mermaidConfigSchema.$defs.BaseDiagramConfig;
@@ -83,14 +83,15 @@ function generateDefaults(mermaidConfigSchema: JSONSchemaType<MermaidConfig>) {
 
     const validate = ajv.compile(subSchema);
 
-    mermaidDefaultConfig[key] = {};
+    const diagramDefaults: Record<string, unknown> = {};
+    mermaidDefaultConfig[key] = diagramDefaults;
 
     for (const required of subSchema.required ?? []) {
       if (subSchema.properties[required] === undefined && baseDiagramConfig.properties[required]) {
-        mermaidDefaultConfig[key][required] = baseDiagramConfig.properties[required].default;
+        diagramDefaults[required] = baseDiagramConfig.properties[required].default;
       }
     }
-    if (!validate(mermaidDefaultConfig[key])) {
+    if (!validate(diagramDefaults)) {
       throw new Error(
         `schema for subconfig ${key} does not have valid defaults! Errors were ${JSON.stringify(
           validate.errors,

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts",
+    "--reporter=verbose"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:35:30.269527+00:00",
+  "durationSeconds": 59.56051621500001,
+  "exitCode": 1,
+  "stdoutSha256": "75ff474a3301db9afb96e4018bb4839602c620e619862c028750576df53adcb4",
+  "testSources": {
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts": "81ceead7971f62425cb19da4cc93d77514dc8859c53aaeaec33a329e35a19bb4",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts": "30e68085917d80c1c9be0621a4442c61a250ea834e586a731193de122c0882cb"
+  }
+}

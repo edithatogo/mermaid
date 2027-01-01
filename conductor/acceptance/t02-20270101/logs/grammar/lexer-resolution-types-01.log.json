@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar/lexer-resolution-types-01.log",
+  "originalBytes": 814,
+  "originalSha256": "f90ee9b0e52aab73593db7390c2b9edda1d9530ea5a8d4651404b299250aa9bc",
+  "encoding": "utf-8",
+  "text": "packages/mermaid/src/config.ts(3,19): error TS7016: Could not find a declaration file for module './themes/index.js'. '/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/index.js' implicitly has an 'any' type.\npackages/mermaid/src/defaultConfig.ts(3,19): error TS7016: Could not find a declaration file for module './themes/index.js'. '/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/themes/index.js' implicitly has an 'any' type.\npackages/mermaid/src/diagram-api/diagramAPI.ts(10,57): error TS7016: Could not find a declaration file for module '../setupGraphViewbox.js'. '/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/setupGraphViewbox.js' implicitly has an 'any' type.\npackages/mermaid/src/diagrams/common/common.ts(335,7): error TS2304: Cannot find name 'injected'.\n"
+}

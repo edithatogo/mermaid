@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar/implementation-02.log",
+  "originalBytes": 562,
+  "originalSha256": "19d7c03ec97d609b36a353701fb3a81dccb2b56f34bf0be3f6abdf27395a47b7",
+  "encoding": "utf-8",
+  "text": "\n RUN  v4.1.12 /workspace/scratch/e734fc994acf/mermaid\n\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts (42 tests) 400ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts (19 tests) 14ms\n\n Test Files  2 passed (2)\n      Tests  61 passed (61)\n   Start at  23:43:13\n   Duration  2.62s (transform 388ms, setup 108ms, import 441ms, tests 414ms, environment 1.05s)\n\nJSON report written to /workspace/scratch/e734fc994acf/evidence/t02-local/grammar/implementation-02-vitest.json\n"
+}

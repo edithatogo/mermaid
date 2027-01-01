@@ -1,0 +1,17 @@
+{
+  "command": [
+    "pnpm",
+    "--filter",
+    "mermaid",
+    "exec",
+    "node",
+    "--import",
+    "tsx",
+    "scripts/create-types-from-json-schema.mts"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:45:30.529053+00:00",
+  "finishedAt": "2027-01-01T12:45:34.030473+00:00",
+  "elapsedSeconds": 3.5014646009999524,
+  "exitCode": 0
+}

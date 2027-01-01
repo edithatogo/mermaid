@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "reviewerClass": "AI_agent",
+  "independentReviewers": [
+    "t02_independent_review",
+    "t02_reconciliation"
+  ],
+  "scope": [
+    "grammar_semantics_and_source_spans",
+    "independent_oracle",
+    "database_isolation_and_atomicity",
+    "real_Chevrotain_dependency_resolution",
+    "source_and_validation_boundaries",
+    "configuration_copy_optimization"
+  ],
+  "resolvedFindings": [
+    "cross-installation_token_registry_mismatch",
+    "worker_stdout_log_contamination",
+    "interface_JSON_assignability",
+    "public_sync_parser_return_type_export",
+    "root_compiler_and_runtime_schema_receipt_bindings",
+    "conditional_hosted_qualification_summary"
+  ],
+  "limitations": [
+    "Shared project context and potentially correlated model errors.",
+    "No clinical validation or independent human authority.",
+    "No performance pass inferred from review."
+  ],
+  "hostedAcceptanceRequired": true,
+  "instructions": "Read-only independent review of production semantics, oracle independence, runtime/type boundaries and final Conductor task/CI integration.",
+  "outcome": "No remaining reported correctness or integration blocker after the recorded repairs; performance acceptance remains explicitly pending.",
+  "abstentions": [
+    "No performance pass or hosted acceptance inferred from source review."
+  ]
+}

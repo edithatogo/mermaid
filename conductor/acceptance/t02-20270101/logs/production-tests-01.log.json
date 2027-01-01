@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "production-tests-01.log",
+  "originalBytes": 979,
+  "originalSha256": "b8a624cfcaa9e430cb68f4aa1e72e88775f1aa556732af0cb6a3002da5fce41f",
+  "encoding": "utf-8",
+  "text": "\n RUN  v4.1.12 /workspace/scratch/e734fc994acf/mermaid\n\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts (9 tests) 256ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts (41 tests) 1336ms\n     \u2713 parses independently generated models and their canonical serialization  626ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts (42 tests) 285ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts (4 tests) 101ms\n \u2713 |carepath-grammar| packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts (19 tests) 20ms\n\n Test Files  5 passed (5)\n      Tests  115 passed (115)\n   Start at  23:44:03\n   Duration  9.77s (transform 1.33s, setup 152ms, import 3.66s, tests 2.00s, environment 2.28s)\n\nJSON report written to /workspace/scratch/e734fc994acf/evidence/t02-local/production-tests-01-results.json\n"
+}

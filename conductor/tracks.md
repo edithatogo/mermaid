@@ -9,7 +9,7 @@ These canonical `- [ ] **Track: ...**` entries are discoverable by Conductor's
 blocked work and records the reason in each track's `metadata.json` and plan.
 
 - [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight atomic infrastructure tasks passed in the authentic pinned checkout; see the dated installed acceptance record.
-- [~] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). Fixture gates verified; production parser/DB qualification pending.
+- [~] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). Production carepath grammar/DB implemented; strict hosted qualification remains pending. Rendering/provider acceptance is separate.
 - [~] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). Geometry and quality harness under execution; current receipts distinguish fixture qualification from production-diagram acceptance.
 - [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). Harness verified; real provider-driven execution pending.
 
