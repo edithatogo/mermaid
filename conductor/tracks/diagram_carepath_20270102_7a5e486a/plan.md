@@ -2,7 +2,7 @@
 
 - [x] context: Extract live contracts, route the topology, and capture the unmodified bundle baseline.
 - [x] grammar: Synthesize parser/model/DB and pass grammar, 1000-case fuzzing, state-isolation, AST and repository tests.
-- [ ] layout: Synthesize and wire the renderer, regenerate configuration, type-check, build and pass geometry.
+- [!] layout: Synthesize and wire the renderer, regenerate configuration, type-check, build and pass geometry.
 - [ ] quality: Pass eight theme/look cells, security, accessibility and bundle gates; finish syntax documentation and changeset.
 
 ## Verification records
