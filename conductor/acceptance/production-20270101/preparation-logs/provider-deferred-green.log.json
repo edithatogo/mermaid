@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sourceFilename": "provider-deferred-green.log",
+  "sourceSha256": "f43c376a48399b98d426fa0d00a9348598d4437f662d467b9c8ff905686e3175",
+  "encoding": "utf-8",
+  "content": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.209s\n\nOK\n"
+}

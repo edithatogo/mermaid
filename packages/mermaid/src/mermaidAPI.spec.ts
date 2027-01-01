@@ -124,6 +124,13 @@ describe('mermaidAPI', () => {
   });
 
   describe('cleanUpSvgCode', () => {
+    it('preserves opted-in literal text while retaining marker and break normalization', () => {
+      const source =
+        '<path marker-end="url(http://localhost/#arrow)"></path><text>¶ß ﬂ°°65¶ß</text><br>';
+      expect(cleanUpSvgCode(source, false, false, true)).toBe(
+        '<path marker-end="url(#arrow)"></path><text>¶ß ﬂ°°65¶ß</text><br/>'
+      );
+    });
     it('replaces marker end URLs with just the anchor if not sandboxed and not useMarkerUrls', () => {
       const markerFullUrl = 'marker-end="url(some-URI#that)"';
       let useArrowMarkerUrls = false;

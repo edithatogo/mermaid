@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sourceFilename": "adoption-green.log",
+  "sourceSha256": "accc5a245c97bfa4dbdc3d40db88bed33d8a273d23092a368166e9324ec282f4",
+  "encoding": "utf-8",
+  "content": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/orchestration.test.ts\n\n\n RUN  v4.1.11 /workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  25 passed (25)\n   Start at  00:41:07\n   Duration  7.52s (transform 448ms, setup 0ms, import 1.07s, tests 5.78s, environment 1ms)\n\n"
+}

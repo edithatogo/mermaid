@@ -29,3 +29,10 @@ e2e/platform/state-refactor.html
 # Their SHA-256 inventories are checked by installed acceptance; format authored
 # Markdown and all executable/catalogue source normally.
 conductor/acceptance/**/*.json
+# Native controller protocol records and generated source snapshots bind exact bytes.
+# Keep authored task contracts, control files and Markdown under normal formatting.
+conductor/tracks/diagram_*/**/*.json
+conductor/tracks/archive/diagram_*/**/*.json
+conductor/provider-responses/*.json
+conductor/ast-contracts.json
+conductor/capabilities.json

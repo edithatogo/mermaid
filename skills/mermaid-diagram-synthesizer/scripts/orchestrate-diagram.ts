@@ -19,15 +19,17 @@ import {
   currentStageFiles,
   invokeWorker,
   sha256,
+  validatePendingRequest,
+  WorkerAwaitingProvider,
 } from './lib/worker.js';
 import type { SynthesisStage, WorkerRequest } from './lib/worker.js';
 
 type Phase = 'context' | SynthesisStage;
-type PhaseState = 'pending' | 'in_progress' | 'completed' | 'blocked';
+type PhaseState = 'pending' | 'in_progress' | 'completed' | 'blocked' | 'awaiting_provider';
 interface Metadata {
   track_id: string;
   type: 'feature';
-  status: 'new' | 'in_progress' | 'completed' | 'blocked';
+  status: 'new' | 'in_progress' | 'completed' | 'blocked' | 'awaiting_provider';
   created_at: string;
   updated_at: string;
   description: string;
@@ -37,6 +39,12 @@ interface Metadata {
   commits: { phase: Phase | 'archive'; commit: string }[];
   attempts: Partial<Record<SynthesisStage, number>>;
   pendingChanges?: { path: string; sha256: string | null }[];
+  pendingProvider?: {
+    request: WorkerRequest;
+    requestPath: string;
+    requestSha256: string;
+    attempt: number;
+  };
   blocker?: string;
   adoptedSource?: string;
 }
@@ -73,6 +81,7 @@ function plan(metadata: Metadata): string {
     in_progress: '~',
     completed: 'x',
     blocked: '!',
+    awaiting_provider: '!',
   };
   const descriptions: Record<Phase, string> = {
     context:
@@ -182,7 +191,12 @@ async function syncTrack(root: string, relative: string, metadata: Metadata): Pr
   const text = await readFile(registryPath, 'utf8');
   // Native Conductor status discovers canonical **Track: ...** list entries.
   // Blocked is kept as pending; metadata carries the blocker and no false completion marker.
-  const marker = metadata.status === 'completed' ? 'x' : metadata.status === 'blocked' ? ' ' : '~';
+  const marker =
+    metadata.status === 'completed'
+      ? 'x'
+      : ['blocked', 'awaiting_provider'].includes(metadata.status)
+        ? ' '
+        : '~';
   const entry = `- [${marker}] **Track: ${metadata.track_id}** — ${metadata.diagramId}. [Track](./${relative.slice('conductor/'.length)}/index.md)${metadata.status === 'completed' ? ' · [Accepted capability](./capabilities.json)' : ''}`;
   const lines = text
     .split('\n')
@@ -588,24 +602,6 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           ],
         },
       ];
-      const refreshed = await runGateSequence(
-        gateOptions,
-        refreshCommands,
-        `${relative}/context-${stage}.json`
-      );
-      if (!completeGateSequence(refreshed, refreshCommands)) {
-        throw new Error('Live context refresh failed before synthesis.');
-      }
-      const context = await jsonFile<ContextSlice>(
-        withinRoot(root, `${relative}/context-slice.json`)
-      );
-      if (
-        context.schemaVersion !== 1 ||
-        context.diagramId !== options.name ||
-        !context.stages[stage]
-      ) {
-        throw new Error('Stage context is missing or belongs to a different diagram.');
-      }
       metadata.status = 'in_progress';
       metadata.phases[stage] = 'in_progress';
       delete metadata.blocker;
@@ -614,9 +610,27 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
       let verified = false;
       const changed = new Set<string>((metadata.pendingChanges ?? []).map((file) => file.path));
       for (let attempt = (metadata.attempts[stage] ?? 0) + 1; attempt <= 5; attempt++) {
-        metadata.attempts[stage] = attempt;
-        await syncTrack(root, relative, metadata);
-        const request: WorkerRequest = {
+        // A failed proposal may change generated configuration or other context inputs.
+        // Rebuild its live slice before constructing the next request or checking a saved one.
+        const refreshed = await runGateSequence(
+          gateOptions,
+          refreshCommands,
+          `${relative}/context-${stage}-${attempt}.json`
+        );
+        if (!completeGateSequence(refreshed, refreshCommands)) {
+          throw new Error('Live context refresh failed before synthesis.');
+        }
+        const context = await jsonFile<ContextSlice>(
+          withinRoot(root, `${relative}/context-slice.json`)
+        );
+        if (
+          context.schemaVersion !== 1 ||
+          context.diagramId !== options.name ||
+          !context.stages[stage]
+        ) {
+          throw new Error('Stage context is missing or belongs to a different diagram.');
+        }
+        let request: WorkerRequest = {
           schemaVersion: 1,
           diagramId: options.name,
           stage,
@@ -627,8 +641,29 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           currentFiles: await currentStageFiles(root, options.name, stage),
           diagnostics,
         };
+        if (metadata.pendingProvider) {
+          const pending = metadata.pendingProvider;
+          request.diagnostics = pending.request.diagnostics;
+          if (
+            pending.attempt !== attempt ||
+            JSON.stringify(request) !== JSON.stringify(pending.request)
+          ) {
+            throw new Error(
+              'Pending provider request context/source changed; retain it and reconcile before resuming.'
+            );
+          }
+          await validatePendingRequest(root, pending, pending.request);
+          request = pending.request;
+        }
+        metadata.attempts[stage] = attempt;
+        await syncTrack(root, relative, metadata);
         try {
-          const response = await invokeWorker(request, root);
+          const response = await invokeWorker(
+            request,
+            root,
+            `${relative}/provider-${stage}-${attempt}`
+          );
+          delete metadata.pendingProvider;
           for (const filename of await applyProposal(root, options.name, stage, response)) {
             changed.add(filename);
           }
@@ -694,6 +729,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           await writeJson(withinRoot(root, `${relative}/attempt-${stage}-${attempt}.json`), {
             schemaVersion: 1,
             summary: response.summary,
+            provider: response.invocation,
             reports,
           });
           await writeJson(withinRoot(root, `${relative}/gate-report.json`), {
@@ -712,6 +748,19 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
             break;
           }
         } catch (error) {
+          if (error instanceof WorkerAwaitingProvider) {
+            metadata.attempts[stage] = attempt - 1;
+            metadata.pendingProvider = {
+              request,
+              requestPath: error.requestPath,
+              requestSha256: error.requestSha256,
+              attempt,
+            };
+            throw error;
+          }
+          // The saved request was consumed by a failed response, not left waiting.
+          // Keep its immutable protocol evidence and let the bounded next attempt repair it.
+          delete metadata.pendingProvider;
           const message = error instanceof Error ? error.message : String(error);
           diagnostics = [{ code: 'STAGE_FAILURE', message }];
           await writeJson(withinRoot(root, `${relative}/attempt-${stage}-${attempt}.json`), {
@@ -809,7 +858,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
     if (!metadata) {
       throw error;
     }
-    metadata.status = 'blocked';
+    metadata.status = error instanceof WorkerAwaitingProvider ? 'awaiting_provider' : 'blocked';
     metadata.blocker = blocker;
     for (const phase of Object.keys(metadata.phases) as Phase[]) {
       if (
@@ -817,7 +866,8 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
         (metadata.phases[phase] === 'completed' &&
           !metadata.commits.some((receipt) => receipt.phase === phase))
       ) {
-        metadata.phases[phase] = 'blocked';
+        metadata.phases[phase] =
+          error instanceof WorkerAwaitingProvider ? 'awaiting_provider' : 'blocked';
       }
     }
     metadata.pendingChanges = [];
@@ -856,7 +906,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
       `conductor(${id}): record blocked execution`
     );
     return {
-      status: 'blocked',
+      status: metadata.status,
       track: relative,
       commits: metadata.commits,
       blocker,
@@ -889,7 +939,8 @@ if (isMain(import.meta.url)) {
       adoptExisting: args['adopt-existing'] === true,
     });
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-    process.exitCode = result.status === 'completed' ? 0 : 2;
+    process.exitCode =
+      result.status === 'completed' ? 0 : result.status === 'awaiting_provider' ? 75 : 2;
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 2;

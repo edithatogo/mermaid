@@ -23,6 +23,8 @@ export interface BrowserFixture {
   minNodes?: number;
   minLabels?: number;
   minEdges?: number;
+  /** Exact visible label textContent values, including duplicates; child tspan elements concatenate. */
+  expectedLabels?: string[];
 }
 export interface BrowserConfiguration {
   module: string;
@@ -128,6 +130,13 @@ export function validateBrowserManifest(input: unknown): BrowserManifest {
       if (count !== undefined && (!Number.isSafeInteger(count) || count < 0)) {
         throw new Error(`${key} must be a nonnegative integer.`);
       }
+    }
+    if (
+      fixture.expectedLabels !== undefined &&
+      (!Array.isArray(fixture.expectedLabels) ||
+        fixture.expectedLabels.some((label) => typeof label !== 'string'))
+    ) {
+      throw new Error('expectedLabels must be an array of exact label text strings.');
     }
   }
   if (

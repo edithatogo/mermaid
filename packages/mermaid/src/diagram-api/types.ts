@@ -3,6 +3,7 @@ import type * as d3 from 'd3';
 import type { SetOptional, SetRequired } from 'type-fest';
 import type { Diagram } from '../Diagram.js';
 import type { BaseDiagramConfig, MermaidConfig } from '../config.type.js';
+import type { preprocessDiagram } from '../preprocess.js';
 import type { DiagramOrientation } from '../diagrams/git/gitGraphTypes.js';
 
 export interface DiagramMetadata {
@@ -73,8 +74,8 @@ export interface DiagramDB {
    */
   readonly preserveCommentsWhenParsing?: boolean;
 
-  /** Plain-text grammars may opt out of legacy Mermaid entity encoding. */
-  readonly preserveLiteralEntities?: boolean;
+  /** Plain-text grammars opt out of both legacy source encoding and SVG entity decoding. */
+  readonly literalText?: boolean;
 
   /**
    * Receives the number of lines occupied by YAML frontmatter, which the parser
@@ -126,7 +127,9 @@ export interface DiagramRenderer {
 
 export interface DiagramDefinition {
   /** Create one isolated parser/database/renderer binding for each parsed diagram. */
-  createDiagram?: () => DiagramDefinition;
+  factory?: (metadata?: Pick<DiagramMetadata, 'title'>) => DiagramDefinition;
+  /** Optional language-specific preprocessing for directly registered diagrams. */
+  prep?: DiagramPreprocessor;
   db: DiagramDB;
   renderer: DiagramRenderer;
   parser: ParserDefinition;
@@ -148,11 +151,17 @@ export interface ExternalDiagramDefinition {
   id: string;
   detector: DiagramDetector;
   loader: DiagramLoader;
+  /** Load and run preprocessing only for this language, before legacy text cleanup. */
+  prep?: DiagramPreprocessor;
 }
 
 export type DetectorRecord = SetOptional<Omit<ExternalDiagramDefinition, 'id'>, 'loader'>;
 export type DiagramDetector = (text: string, config?: MermaidConfig) => boolean;
 export type DiagramLoader = () => Promise<{ id: string; diagram: DiagramDefinition }>;
+export type DiagramPreprocessor = (
+  text: string,
+  preprocess: typeof preprocessDiagram
+) => ReturnType<typeof preprocessDiagram> | Promise<ReturnType<typeof preprocessDiagram>>;
 
 /**
  * Type for function draws diagram in the tag with id: id based on the graph definition in text.

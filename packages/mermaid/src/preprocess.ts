@@ -53,13 +53,22 @@ const processDirectives = (code: string) => {
  * capture continue to use `cleaned` and see no behavioural change.
  *
  * @param code - The code to preprocess.
+ * @param normalize - Language-specific normalization; legacy cleanup is the default.
+ * @param directives - Language-specific directive boundaries; extraction/merging stays shared.
  * @returns The object containing the preprocessed code, title, and configuration.
  */
-export function preprocessDiagram(code: string) {
+export function preprocessDiagram(
+  code: string,
+  normalize = cleanupText,
+  directives: (
+    code: string,
+    extract: typeof processDirectives
+  ) => ReturnType<typeof processDirectives> = processDirectives
+) {
   const rawCode = code;
-  const normalizedCode = cleanupText(code);
+  const normalizedCode = normalize(code);
   const frontMatterResult = processFrontmatter(normalizedCode);
-  const directiveResult = processDirectives(frontMatterResult.text);
+  const directiveResult = directives(frontMatterResult.text, processDirectives);
   const config = cleanAndMerge(frontMatterResult.config, directiveResult.directive);
   const withComments = directiveResult.text;
   const cleanedCode = cleanupComments(withComments);

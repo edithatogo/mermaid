@@ -255,6 +255,24 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       required: fixture.minLabels ?? 1,
     });
   }
+  if (fixture.expectedLabels !== undefined) {
+    const expected = [...fixture.expectedLabels].sort();
+    const labelTexts = sample.labels.map((label) => label.text);
+    const actual = [...labelTexts].sort();
+    if (
+      expected.length !== actual.length ||
+      expected.some((text, index) => text !== actual[index])
+    ) {
+      record(
+        'LABEL_TEXT_MISMATCH',
+        'Rendered label text must exactly match the declared values and duplicate counts.',
+        {
+          expectedLabels: fixture.expectedLabels,
+          labelTexts,
+        }
+      );
+    }
+  }
   if (sample.edges.length < (fixture.minEdges ?? 0)) {
     record('MISSING_EDGES', 'Edge count is below the declared fixture minimum.', {
       found: sample.edges.length,

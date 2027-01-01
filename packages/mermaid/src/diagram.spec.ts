@@ -34,7 +34,7 @@ describe('diagram detection', () => {
     const createDiagram = (): DiagramDefinition => {
       let title = '';
       const db = {
-        preserveLiteralEntities: true,
+        literalText: true,
         getDiagramTitle: () => title,
         setDiagramTitle: (value: string) => {
           title = value;
@@ -53,7 +53,7 @@ describe('diagram detection', () => {
         renderer: { draw: () => undefined },
       };
     };
-    registerDiagram('isolated-test', { ...createDiagram(), createDiagram }, (text) =>
+    registerDiagram('isolated-test', { ...createDiagram(), factory: createDiagram }, (text) =>
       text.startsWith('isolated-test')
     );
     const first = await Diagram.fromText('isolated-test #65;');

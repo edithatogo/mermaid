@@ -24,8 +24,13 @@ import * as configApi from './config.js';
 import { getEffectiveHtmlLabels } from './config.js';
 import type { MermaidConfig } from './config.type.js';
 import { addDiagrams } from './diagram-api/diagram-orchestration.js';
-import { detectType } from './diagram-api/detectType.js';
-import type { DiagramCode, DiagramMetadata, DiagramStyleClassDef } from './diagram-api/types.js';
+import { detectType, detectors } from './diagram-api/detectType.js';
+import type {
+  DiagramCode,
+  DiagramMetadata,
+  DiagramPreprocessor,
+  DiagramStyleClassDef,
+} from './diagram-api/types.js';
 import { Diagram } from './Diagram.js';
 import { evaluate } from './diagrams/common/common.js';
 import errorRenderer from './diagrams/error/errorRenderer.js';
@@ -71,8 +76,18 @@ const IFRAME_NOT_SUPPORTED_MSG = 'The "iframe" tag is not supported by your brow
 const DOMPURIFY_TAGS = ['foreignobject'];
 const DOMPURIFY_ATTR = ['dominant-baseline'];
 
-function processAndSetConfigs(text: string) {
-  const processed = preprocessDiagram(text);
+function prep(text: string) {
+  let prepare: DiagramPreprocessor | undefined;
+  try {
+    prepare = detectors[detectType(text, configApi.getConfig())].prep;
+  } catch {
+    // Legacy preprocessing supplies the established malformed/unknown-type diagnostics.
+  }
+  return prepare?.(text, preprocessDiagram) ?? preprocessDiagram(text);
+}
+
+async function setConfigs(text: string) {
+  const processed = await prep(text);
   configApi.reset();
   // The config needs the diagram type to apply that type's appearance defaults. Text
   // matching nothing leaves the global defaults in charge; parse raises the real error.
@@ -102,7 +117,7 @@ async function parse(text: string, parseOptions?: ParseOptions): Promise<ParseRe
 async function parse(text: string, parseOptions?: ParseOptions): Promise<ParseResult | false> {
   addDiagrams();
   try {
-    const { code, config } = processAndSetConfigs(text);
+    const { code, config } = await setConfigs(text);
     // Pass the whole DiagramCode object so diagrams that report source
     // positions see the same text (and frontmatter offset) that render() uses.
     const diagram = await Diagram.fromText(code);
@@ -347,12 +362,14 @@ export const createUserStyles = (
  * @param svgCode - the code to clean up
  * @param inSandboxMode - security level
  * @param useArrowMarkerUrls - should arrow marker's use full urls? (vs. just the anchors)
+ * @param literalText - Preserve plain text that was not encoded with Mermaid's legacy entities.
  * @returns the cleaned up svgCode
  */
 export const cleanUpSvgCode = (
   svgCode = '',
   inSandboxMode: boolean,
-  useArrowMarkerUrls: boolean
+  useArrowMarkerUrls: boolean,
+  literalText = false
 ): string => {
   let cleanedUpSvg = svgCode;
 
@@ -364,7 +381,9 @@ export const cleanUpSvgCode = (
     );
   }
 
-  cleanedUpSvg = decodeEntities(cleanedUpSvg);
+  if (!literalText) {
+    cleanedUpSvg = decodeEntities(cleanedUpSvg);
+  }
 
   // replace old br tags with newer style
   cleanedUpSvg = cleanedUpSvg.replace(/<br>/g, '<br/>');
@@ -486,10 +505,10 @@ const renderDiagram = async function (
     profiler.start('render');
   }
 
-  let processed: ReturnType<typeof processAndSetConfigs> | undefined;
+  let processed: Awaited<ReturnType<typeof setConfigs>> | undefined;
   let preprocessingError: unknown;
   try {
-    processed = processAndSetConfigs(text);
+    processed = await setConfigs(text);
   } catch (error) {
     // Defer the error until the SVG exists, using only the site's configuration.
     preprocessingError = error;
@@ -654,7 +673,12 @@ const renderDiagram = async function (
     let code: string = root.select<HTMLDivElement>(enclosingDivID_selector).node()!.innerHTML;
 
     log.debug('config.arrowMarkerAbsolute', config.arrowMarkerAbsolute);
-    code = cleanUpSvgCode(code, isSandboxed, evaluate(config.arrowMarkerAbsolute));
+    code = cleanUpSvgCode(
+      code,
+      isSandboxed,
+      evaluate(config.arrowMarkerAbsolute),
+      diag.db.literalText
+    );
 
     if (isSandboxed) {
       const svgEl = root.select<SVGSVGElement>(enclosingDivID_selector + ' svg').node()!;
@@ -753,10 +777,10 @@ function initialize(userOptions: MermaidConfig = {}) {
   addDiagrams();
 }
 
-const getDiagramFromText = (text: string, metadata: Pick<DiagramMetadata, 'title'> = {}) => {
-  const { code } = preprocessDiagram(text);
+const getDiagramFromText = async (text: string, metadata: Pick<DiagramMetadata, 'title'> = {}) => {
+  const { code, title } = await prep(text);
   // `code` is now a DiagramCode object; Diagram.fromText accepts either shape.
-  return Diagram.fromText(code, metadata);
+  return Diagram.fromText(code, { title: metadata.title ?? title });
 };
 
 /**

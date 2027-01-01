@@ -8,6 +8,7 @@ import {
   polygonContains,
 } from '../scripts/lib/geometry-core.js';
 import type { GeometrySample, Point } from '../scripts/lib/browser-contracts.js';
+import { validateBrowserManifest } from '../scripts/lib/browser-contracts.js';
 
 const rectangle = (x: number, y: number, width: number, height: number): Point[] => [
   { x, y },
@@ -70,7 +71,101 @@ function sample(): GeometrySample {
     unsupported: [],
   };
 }
+function labelledSample(texts: string[]): GeometrySample {
+  const data = sample();
+  const template = data.labels[0];
+  data.labels = texts.map((text, index) => {
+    const polygon = rectangle(index < 2 ? 5 : 125, index % 2 === 0 ? 5 : 25, 30, 10);
+    return {
+      ...template,
+      id: `label-${index}`,
+      nodeId: index < 2 ? 'a' : 'b',
+      text,
+      polygon,
+      bounds: bounds(polygon),
+    };
+  });
+  return data;
+}
+
+describe('browser fixture label contracts', () => {
+  const manifest = (fixture: unknown) => ({
+    schemaVersion: 1,
+    diagramId: 'sample',
+    browser: { module: 'runtime.mjs', fixtures: [fixture] },
+  });
+  it('rejects a declared label expectation that is not an array of exact strings', () => {
+    for (const expectedLabels of [null, 'Label', {}, [7], ['Label', null]]) {
+      expect(() =>
+        validateBrowserManifest(manifest({ id: 'labels', source: 'sample', expectedLabels }))
+      ).toThrow(/expectedLabels/);
+    }
+  });
+  it('keeps legacy fixtures optional and preserves duplicate, whitespace and concatenated text expectations', () => {
+    expect(
+      validateBrowserManifest(manifest({ id: 'legacy', source: 'sample' })).browser.fixtures[0]
+        .expectedLabels
+    ).toBeUndefined();
+    const expectedLabels = ['Literal ¶ß marker', ' First lineSecond line ', 'Literal ¶ß marker'];
+    expect(
+      validateBrowserManifest(manifest({ id: 'labels', source: 'sample', expectedLabels })).browser
+        .fixtures[0].expectedLabels
+    ).toEqual(expectedLabels);
+  });
+});
+
 describe('geometry audit', () => {
+  it('rejects literal label corruption even when node and label counts still pass', () => {
+    const failures = auditGeometry(labelledSample(['Literal ; marker']), {
+      id: 'literal',
+      source: 'sample',
+      minNodes: 2,
+      minLabels: 1,
+      expectedLabels: ['Literal ¶ß marker'],
+    });
+    expect(failures.map((failure) => failure.code)).toContain('LABEL_TEXT_MISMATCH');
+    expect(
+      failures.some((failure) => ['MISSING_NODES', 'MISSING_LABELS'].includes(failure.code))
+    ).toBe(false);
+  });
+  it.each([
+    { expected: ['Repeated', 'Repeated'], actual: ['Repeated'] },
+    { expected: ['Repeated'], actual: ['Repeated', 'Repeated'] },
+    { expected: ['Repeated', 'Repeated', 'Tail'], actual: ['Repeated', 'Tail', 'Tail'] },
+  ])('rejects changed label multiplicity: $actual versus $expected', ({ expected, actual }) => {
+    expect(
+      auditGeometry(labelledSample(actual), {
+        id: 'multiplicity',
+        source: 'sample',
+        expectedLabels: expected,
+      }).some((failure) => failure.code === 'LABEL_TEXT_MISMATCH')
+    ).toBe(true);
+  });
+  it('matches label values and duplicate counts without normalizing or mutating them', () => {
+    const expectedLabels = ['Literal ¶ß marker', 'Literal ¶ß marker', ' First lineSecond line '];
+    expect(
+      auditGeometry(labelledSample([...expectedLabels].reverse()), {
+        id: 'exact',
+        source: 'sample',
+        expectedLabels,
+      })
+    ).toEqual([]);
+    expect(expectedLabels).toEqual([
+      'Literal ¶ß marker',
+      'Literal ¶ß marker',
+      ' First lineSecond line ',
+    ]);
+    expect(
+      auditGeometry(
+        labelledSample(['Literal ¶ß marker', 'First lineSecond line', 'Literal ¶ß marker']),
+        {
+          id: 'whitespace',
+          source: 'sample',
+          expectedLabels,
+        }
+      ).some((failure) => failure.code === 'LABEL_TEXT_MISMATCH')
+    ).toBe(true);
+  });
   it('rejects self-intersecting outlines rather than assuming a fill rule', () => {
     const data = sample();
     data.nodes[0].polygon = [

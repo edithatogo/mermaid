@@ -10,8 +10,8 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
 import os
+from pathlib import Path, PurePosixPath
 import stat
 import re
 import sys
@@ -107,11 +107,45 @@ def proposal_from(envelope: object, identity: dict) -> dict:
     return response
 
 
+def unfinished_request(directory: Path, payload: bytes) -> tuple[Path, dict] | None:
+    matches: list[tuple[Path, dict]] = []
+    for candidate in directory.iterdir():
+        if candidate.is_symlink():
+            raise ValueError('Provider request directory cannot be a symlink.')
+        final = candidate / 'receipt.json'
+        if not candidate.is_dir() or final.exists() or final.is_symlink():
+            continue
+        pending = candidate / 'pending.json'
+        if pending.is_symlink():
+            raise ValueError('Pending provider record cannot be a symlink.')
+        if not pending.is_file():
+            continue
+        metadata_path = candidate / 'request-metadata.json'
+        request_path = candidate / 'request.json'
+        for path in (metadata_path, request_path):
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > REQUEST_LIMIT:
+                raise ValueError('Pending worker request requires bounded regular files.')
+        identity = json.loads(metadata_path.read_bytes())
+        original = request_path.read_bytes()
+        if (not isinstance(identity, dict) or identity.get('schemaVersion') != 1
+                or not re.fullmatch(r'[a-f0-9]{32}', candidate.name)
+                or identity.get('requestId') != candidate.name
+                or identity.get('requestSha256') != digest(original)):
+            raise ValueError('Pending worker request identity is corrupt.')
+        if original == payload:
+            matches.append((candidate, identity))
+    if len(matches) > 1:
+        raise ValueError('Multiple pending directories match the exact worker request.')
+    return matches[0] if matches else None
+
+
 def run_request(payload: bytes, root: Path, timeout: float = 110,
-                poll_seconds: float = 0.1) -> dict:
+                poll_seconds: float = 0.1, mode: str = 'sync') -> dict:
     request = request_from(payload)
     if not 0 < timeout <= 110 or not 0 < poll_seconds <= 1:
         raise ValueError('Worker deadlines must remain bounded at 110 seconds.')
+    if mode not in ('sync', 'deferred'):
+        raise ValueError('Worker mode must be sync or deferred.')
     root = root.resolve()
     directory = root
     for component in ('conductor', '.runtime', 'provider-requests'):
@@ -119,17 +153,21 @@ def run_request(payload: bytes, root: Path, timeout: float = 110,
         if directory.is_symlink():
             raise ValueError('Provider runtime directory cannot be a symlink.')
         directory.mkdir(exist_ok=True, mode=0o700)
-    request_id = uuid.uuid4().hex
-    directory /= request_id
-    directory.mkdir(mode=0o700)
-    identity = {
-        'schemaVersion': 1, 'requestId': request_id,
-        'requestSha256': digest(payload), 'startedAt': now(),
-        'diagramId': request['diagramId'], 'stage': request['stage'],
-        'timeoutSeconds': timeout,
-    }
-    (directory / 'request.json').write_bytes(payload)
-    save(directory / 'request-metadata.json', identity)
+    previous = unfinished_request(directory, payload) if mode == 'deferred' else None
+    if previous:
+        directory, identity = previous
+    else:
+        request_id = uuid.uuid4().hex
+        directory /= request_id
+        directory.mkdir(mode=0o700)
+        identity = {
+            'schemaVersion': 1, 'requestId': request_id,
+            'requestSha256': digest(payload), 'startedAt': now(),
+            'diagramId': request['diagramId'], 'stage': request['stage'],
+            'timeoutSeconds': timeout, 'mode': mode,
+        }
+        (directory / 'request.json').write_bytes(payload)
+        save(directory / 'request-metadata.json', identity)
     receipt = {**identity, 'status': 'waiting', 'diagramAccepted': False}
     start = time.monotonic()
     try:
@@ -161,14 +199,25 @@ def run_request(payload: bytes, root: Path, timeout: float = 110,
                     'provenanceLimit': 'Identity is reported by the mediating session; verify its live agent dispatch separately. Receiving a response does not establish diagram acceptance.',
                 })
                 return response
+            if mode == 'deferred':
+                pending = {
+                    'schemaVersion': 1, 'status': 'awaiting_provider',
+                    'requestPath': str((directory / 'request.json').relative_to(root)),
+                    'requestSha256': identity['requestSha256'],
+                }
+                receipt['status'] = 'awaiting_provider'
+                if not (directory / 'pending.json').exists():
+                    save(directory / 'pending.json', pending)
+                return pending
             time.sleep(min(poll_seconds, max(0, timeout - (time.monotonic() - start))))
         raise TimeoutError('No live provider response arrived before the worker deadline.')
     except (OSError, ValueError, TimeoutError) as error:
         receipt.update({'status': 'failed', 'error': str(error)})
         raise
     finally:
-        receipt.update({'finishedAt': now(), 'wallSeconds': time.monotonic() - start})
-        save(directory / 'receipt.json', receipt)
+        if receipt['status'] != 'awaiting_provider':
+            receipt.update({'finishedAt': now(), 'wallSeconds': time.monotonic() - start})
+            save(directory / 'receipt.json', receipt)
 
 
 def main() -> int:
@@ -176,12 +225,13 @@ def main() -> int:
     parser.add_argument('--root', type=Path, default=Path.cwd())
     args = parser.parse_args()
     try:
-        response = run_request(sys.stdin.buffer.read(REQUEST_LIMIT + 1), args.root)
+        response = run_request(sys.stdin.buffer.read(REQUEST_LIMIT + 1), args.root,
+                               mode=os.environ.get('CONDUCTOR_AGENT_WORKER_MODE', 'sync'))
     except (OSError, ValueError, TimeoutError) as error:
         print(f'Agent worker blocked: {error}', file=sys.stderr)
         return 2
     print(json.dumps(response))
-    return 0
+    return 75 if response.get('status') == 'awaiting_provider' else 0
 
 
 if __name__ == '__main__':

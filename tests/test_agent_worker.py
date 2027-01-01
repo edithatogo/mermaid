@@ -4,7 +4,11 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -30,6 +34,86 @@ PROPOSAL = {"summary": "Protocol fixture only", "files": [{
 
 
 class AgentWorkerTests(unittest.TestCase):
+    def deferred_reply(self, root, pending):
+        directory = (root / pending['requestPath']).parent
+        metadata = json.loads((directory / 'request-metadata.json').read_text())
+        envelope = {
+            'schemaVersion': 1, 'requestId': metadata['requestId'],
+            'requestSha256': metadata['requestSha256'], 'completedAt': worker.now(),
+            'provider': {
+                'kind': 'chatgpt-collaboration-agent', 'taskName': '/root/unit_test_fixture',
+                'model': 'test fixture; no provider called', 'modelRevision': None,
+            },
+            'response': PROPOSAL,
+        }
+        (directory / 'response.json').write_text(json.dumps(envelope))
+        return directory
+
+    def test_deferred_submission_reuses_pending_then_accepts_bound_response(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            pending = worker.run_request(REQUEST, root, mode='deferred')
+            self.assertEqual(pending['status'], 'awaiting_provider')
+            directory = (root / pending['requestPath']).parent
+            before = (directory / 'request-metadata.json').read_bytes()
+            self.assertTrue((directory / 'pending.json').is_file())
+            self.assertFalse((directory / 'receipt.json').exists())
+            self.assertEqual(worker.run_request(REQUEST, root, mode='deferred'), pending)
+            self.assertEqual((directory / 'request-metadata.json').read_bytes(), before)
+            self.deferred_reply(root, pending)
+            self.assertEqual(worker.run_request(REQUEST, root, mode='deferred'), PROPOSAL)
+            receipt = json.loads((directory / 'receipt.json').read_text())
+            self.assertEqual(receipt['status'], 'response_received')
+
+    def test_deferred_duplicate_pending_identity_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            pending = worker.run_request(REQUEST, root, mode='deferred')
+            directory = (root / pending['requestPath']).parent
+            duplicate = directory.parent / ('f' * 32)
+            shutil.copytree(directory, duplicate)
+            metadata_path = duplicate / 'request-metadata.json'
+            metadata = json.loads(metadata_path.read_text())
+            metadata['requestId'] = duplicate.name
+            metadata_path.write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError, 'Multiple pending'):
+                worker.run_request(REQUEST, root, mode='deferred')
+
+    def test_deferred_completed_directory_is_not_reused_or_overwritten(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            pending = worker.run_request(REQUEST, root, mode='deferred')
+            directory = self.deferred_reply(root, pending)
+            worker.run_request(REQUEST, root, mode='deferred')
+            receipt = (directory / 'receipt.json').read_bytes()
+            next_pending = worker.run_request(REQUEST, root, mode='deferred')
+            self.assertNotEqual(next_pending['requestPath'], pending['requestPath'])
+            self.assertEqual((directory / 'receipt.json').read_bytes(), receipt)
+
+    def test_deferred_changed_source_never_consumes_stale_response(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            pending = worker.run_request(REQUEST, root, mode='deferred')
+            stale_directory = self.deferred_reply(root, pending)
+            changed = json.loads(REQUEST)
+            changed['currentFiles'] = [{'path': 'source.ts', 'content': 'changed',
+                                        'sha256': hashlib.sha256(b'changed').hexdigest()}]
+            next_pending = worker.run_request(json.dumps(changed).encode(), root, mode='deferred')
+            self.assertEqual(next_pending['status'], 'awaiting_provider')
+            self.assertNotEqual(next_pending['requestSha256'], pending['requestSha256'])
+            self.assertNotEqual(next_pending['requestPath'], pending['requestPath'])
+            self.assertFalse((stale_directory / 'receipt.json').exists())
+
+    def test_deferred_cli_returns_exit_75_and_pending_json(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            result = subprocess.run(
+                [sys.executable, str(Path(worker.__file__)), '--root', temporary],
+                input=REQUEST, capture_output=True,
+                env={**os.environ, 'CONDUCTOR_AGENT_WORKER_MODE': 'deferred'}, timeout=5,
+            )
+            self.assertEqual(result.returncode, 75, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['status'], 'awaiting_provider')
+
     def exchange(self, mutate=None):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

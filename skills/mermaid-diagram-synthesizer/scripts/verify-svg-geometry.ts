@@ -33,6 +33,7 @@ export async function verifySvgGeometry(options: GateOptions) {
             fixture: fixture.id,
             nodes: sample.nodes.length,
             labels: sample.labels.length,
+            labelTexts: sample.labels.map((label) => label.text),
             edges: sample.edges.length,
             approximatedOutlines: sample.nodes.filter((node) => node.approximate).length,
           });

@@ -1,10 +1,10 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { lstat, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import ts from 'typescript';
 import { parseDocument } from 'yaml';
 import { command } from './process.js';
-import { existingWithinRoot, withinRoot } from './gate.js';
+import { existingWithinRoot, safeOutputWithinRoot, withinRoot, writeJson } from './gate.js';
 
 export type SynthesisStage = 'grammar' | 'layout' | 'quality';
 export interface ProposedFile {
@@ -15,6 +15,12 @@ export interface ProposedFile {
 export interface WorkerResponse {
   summary: string;
   files: ProposedFile[];
+  invocation?: {
+    directory: string;
+    requestSha256: string;
+    responseSha256: string;
+    receiptSha256: string;
+  };
 }
 export interface WorkerRequest {
   schemaVersion: 1;
@@ -26,6 +32,35 @@ export interface WorkerRequest {
   contracts: Record<string, string>;
   currentFiles: { path: string; content: string; sha256: string }[];
   diagnostics: unknown[];
+}
+
+export class WorkerAwaitingProvider extends Error {
+  constructor(
+    public requestPath: string,
+    public requestSha256: string
+  ) {
+    super('The exact outstanding request awaits a live provider response.');
+    this.name = 'WorkerAwaitingProvider';
+  }
+}
+
+export async function validatePendingRequest(
+  root: string,
+  pending: { requestPath: string; requestSha256: string },
+  request: WorkerRequest
+): Promise<void> {
+  if (
+    !/^conductor\/\.runtime\/provider-requests\/[\da-f]{32}\/request\.json$/.test(
+      pending.requestPath
+    ) ||
+    pending.requestSha256 !== sha256(JSON.stringify(request))
+  ) {
+    throw new Error('Invalid deferred request identity.');
+  }
+  const filename = await safeOutputWithinRoot(root, pending.requestPath);
+  if (sha256(await readFile(filename)) !== pending.requestSha256) {
+    throw new Error('Saved deferred request identity differs from the exact invocation.');
+  }
 }
 
 export function sha256(text: string | Buffer): string {
@@ -490,7 +525,13 @@ export async function currentStageFiles(
   return records;
 }
 
-export async function invokeWorker(request: WorkerRequest, root: string): Promise<WorkerResponse> {
+async function invokeConfiguredWorker(
+  request: WorkerRequest,
+  root: string
+): Promise<{
+  text: string;
+  provider: Record<string, unknown>;
+}> {
   const configured = process.env.CONDUCTOR_WORKER_COMMAND;
   if (configured) {
     const argv: unknown = JSON.parse(configured);
@@ -503,10 +544,30 @@ export async function invokeWorker(request: WorkerRequest, root: string): Promis
     }
     const [executable, ...args] = argv as string[];
     const result = await command(executable, args, root, 120000, JSON.stringify(request));
+    if (result.exitCode === 75 && !result.timedOut) {
+      const pending = JSON.parse(result.stdout) as {
+        schemaVersion?: number;
+        status?: string;
+        requestPath: string;
+        requestSha256: string;
+      };
+      if (pending.schemaVersion !== 1 || pending.status !== 'awaiting_provider') {
+        throw new Error('Invalid deferred request identity.');
+      }
+      await validatePendingRequest(root, pending, request);
+      throw new WorkerAwaitingProvider(pending.requestPath, pending.requestSha256);
+    }
     if (result.exitCode !== 0 || result.timedOut) {
       throw new Error(`Stage worker failed: ${result.stderr.slice(-4000)}`);
     }
-    return parseWorkerResponse(JSON.parse(result.stdout));
+    return {
+      text: result.stdout,
+      provider: {
+        kind: 'command',
+        executable: path.basename(executable),
+        commandSha256: sha256(configured),
+      },
+    };
   }
   const apiKey = process.env.GEMINI_API_KEY;
   const model = process.env.CONDUCTOR_MODEL;
@@ -560,5 +621,91 @@ export async function invokeWorker(request: WorkerRequest, root: string): Promis
   if (text.length > 2 * 1024 * 1024) {
     throw new Error('Synthesis response exceeds 2 MiB.');
   }
-  return parseWorkerResponse(JSON.parse(text));
+  return { text, provider: { kind: 'gemini', model } };
+}
+
+/** Retain actual protocol bytes; these are invocation evidence, not gate acceptance. */
+export async function invokeWorker(
+  request: WorkerRequest,
+  root: string,
+  evidenceDirectory?: string
+): Promise<WorkerResponse> {
+  const payload = JSON.stringify(request);
+  const requestSha256 = sha256(payload);
+  const startedAt = new Date().toISOString();
+  if (evidenceDirectory) {
+    const filename = await safeOutputWithinRoot(root, `${evidenceDirectory}/request.json`);
+    await mkdir(path.dirname(filename), { recursive: true });
+    try {
+      await writeFile(filename, payload, { flag: 'wx' });
+    } catch (error) {
+      if (
+        (error as NodeJS.ErrnoException).code !== 'EEXIST' ||
+        (await readFile(filename, 'utf8')) !== payload
+      ) {
+        throw new Error('Provider attempt already contains a different request.');
+      }
+    }
+    try {
+      await lstat(withinRoot(root, `${evidenceDirectory}/receipt.json`));
+      throw new Error('Provider attempt response was already consumed.');
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        throw error;
+      }
+    }
+  }
+  let receivedResponseSha256: string | undefined;
+  try {
+    const result = await invokeConfiguredWorker(request, root);
+    if (!evidenceDirectory) {
+      return parseWorkerResponse(JSON.parse(result.text));
+    }
+    const responseSha256 = sha256(result.text);
+    receivedResponseSha256 = responseSha256;
+    const responsePath = await safeOutputWithinRoot(root, `${evidenceDirectory}/response.json`);
+    await writeFile(responsePath, result.text, { flag: 'wx' });
+    const response = parseWorkerResponse(JSON.parse(result.text));
+    const receipt = {
+      schemaVersion: 1,
+      status: 'response_received',
+      diagramAccepted: false,
+      diagramId: request.diagramId,
+      stage: request.stage,
+      requestSha256,
+      responseSha256,
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      provider: result.provider,
+    };
+    const receiptPath = await safeOutputWithinRoot(root, `${evidenceDirectory}/receipt.json`);
+    await writeJson(receiptPath, receipt);
+    return {
+      ...response,
+      invocation: {
+        directory: path.posix.basename(evidenceDirectory),
+        requestSha256,
+        responseSha256,
+        receiptSha256: sha256(await readFile(receiptPath)),
+      },
+    };
+  } catch (error) {
+    if (evidenceDirectory) {
+      await writeJson(
+        await safeOutputWithinRoot(root, `${evidenceDirectory}/dispatch-${randomUUID()}.json`),
+        {
+          schemaVersion: 1,
+          status: error instanceof WorkerAwaitingProvider ? 'awaiting_provider' : 'failed',
+          requestSha256,
+          ...(receivedResponseSha256 ? { responseSha256: receivedResponseSha256 } : {}),
+          startedAt,
+          finishedAt: new Date().toISOString(),
+          ...(error instanceof WorkerAwaitingProvider ? { requestPath: error.requestPath } : {}),
+          message: error instanceof Error ? error.message : String(error),
+          diagramAccepted: false,
+        }
+      );
+    }
+    throw error;
+  }
 }

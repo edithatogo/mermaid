@@ -7,6 +7,7 @@ records, actual built artifacts and commits. Missing evidence blocks admission.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import hashlib
 import json
 import math
@@ -107,6 +108,97 @@ def inspect(root: Path, diagram: str, chosen: str | None = None) -> dict:
             record = read(f'{track}/attempt-{phase}-{attempt}.json')
             if not record:
                 continue
+            binding = record.get('provider')
+            expected_provider = f'provider-{phase}-{attempt}'
+            if not isinstance(binding, dict) or binding.get('directory') != expected_provider:
+                flag(f'Missing exact provider invocation binding for {phase}')
+            else:
+                directory = f'{track}/{expected_provider}'
+                request = read(f'{directory}/request.json')
+                response = read(f'{directory}/response.json')
+                receipt = read(f'{directory}/receipt.json')
+                for filename, key in (('request.json', 'requestSha256'),
+                                      ('response.json', 'responseSha256'),
+                                      ('receipt.json', 'receiptSha256')):
+                    file = root / directory / filename
+                    if (file.is_file() and not file.is_symlink()
+                            and hashlib.sha256(file.read_bytes()).hexdigest() != binding.get(key)):
+                        flag(f'Changed provider {filename} bytes for {phase}')
+                if not request or not response or not receipt:
+                    flag(f'Incomplete provider protocol evidence for {phase}')
+                else:
+                    if (request.get('schemaVersion') != 1 or request.get('diagramId') != diagram
+                            or request.get('stage') != phase
+                            or not isinstance(request.get('specification'), str)
+                            or hashlib.sha256(request['specification'].encode()).hexdigest()
+                            != meta.get('specificationHash')):
+                        flag(f'Provider request is not bound to this specification and phase: {phase}')
+                    if (receipt.get('schemaVersion') != 1 or receipt.get('status') != 'response_received'
+                            or receipt.get('diagramAccepted') is not False
+                            or receipt.get('diagramId') != diagram or receipt.get('stage') != phase
+                            or any(receipt.get(key) != binding.get(key)
+                                   for key in ('requestSha256', 'responseSha256'))
+                            or not isinstance(receipt.get('provider'), dict)
+                            or receipt['provider'].get('kind') not in ('command', 'gemini')):
+                        flag(f'Provider receipt does not establish the recorded invocation: {phase}')
+                    try:
+                        start = datetime.fromisoformat(receipt['startedAt'].replace('Z', '+00:00'))
+                        finish = datetime.fromisoformat(receipt['finishedAt'].replace('Z', '+00:00'))
+                        first_gate = datetime.fromisoformat(record['reports'][0]['startedAt'].replace('Z', '+00:00'))
+                        if not start <= finish <= first_gate:
+                            raise ValueError('Provider completion must precede its gates')
+                    except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+                        flag(f'Provider/gate chronology is invalid for {phase}')
+                    current = request.get('currentFiles')
+                    if not isinstance(current, list) or any(
+                        not isinstance(item, dict) or not isinstance(item.get('path'), str)
+                        or not isinstance(item.get('content'), str)
+                        or hashlib.sha256(item['content'].encode()).hexdigest() != item.get('sha256')
+                        for item in current
+                    ):
+                        flag(f'Provider source-input hashes are invalid for {phase}')
+                        current = []
+                    previous = {item['path']: item['sha256'] for item in current}
+                    proposed = response.get('files')
+                    if (not isinstance(response.get('summary'), str) or not response['summary'].strip()
+                            or not isinstance(proposed, list) or not 1 <= len(proposed) <= 40):
+                        flag(f'Provider response contains no bounded full-file proposal for {phase}')
+                        proposed = []
+                    phase_sha = next((entry.get('commit') for entry in (commits if isinstance(commits, list) else [])
+                                      if isinstance(entry, dict) and entry.get('phase') == phase), '')
+                    for item in proposed:
+                        if (not isinstance(item, dict) or not isinstance(item.get('path'), str)
+                                or not isinstance(item.get('content'), str) or not item['content'].strip()
+                                or item.get('previousSha256') != previous.get(item['path'])):
+                            flag(f'Provider proposal has invalid content preconditions for {phase}')
+                            continue
+                        filename = item['path']
+                        if (Path(filename).is_absolute() or '..' in Path(filename).parts
+                                or not isinstance(phase_sha, str) or not re.fullmatch('[a-f0-9]{40}', phase_sha)):
+                            flag(f'Provider proposal cannot be bound to its phase commit: {phase}')
+                            continue
+                        committed = git('show', f'{phase_sha}:{filename}')
+                        if committed is None or committed.returncode != 0:
+                            flag(f'Provider output is absent from its phase commit: {phase}/{filename}')
+                            continue
+                        expected_content = item['content']
+                        actual_content = committed.stdout
+                        if filename == f'packages/mermaid/src/diagrams/{diagram}/validation/manifest.json':
+                            # The controller alone binds built module/snapshot paths after applying the proposal.
+                            try:
+                                expected_manifest = json.loads(expected_content)
+                                actual_manifest = json.loads(actual_content)
+                                for manifest in (expected_manifest, actual_manifest):
+                                    manifest.pop('bundle', None)
+                                    if isinstance(manifest.get('browser'), dict):
+                                        manifest['browser'].pop('module', None)
+                                matches = expected_manifest == actual_manifest
+                            except (ValueError, TypeError, AttributeError):
+                                matches = False
+                        else:
+                            matches = actual_content == expected_content
+                        if not matches:
+                            flag(f'Provider output differs from its phase commit: {phase}/{filename}')
             reports = record.get('reports')
             if not isinstance(reports, list) or not all(isinstance(r, dict) for r in reports) or [r.get('gate') for r in reports] != list(gates):
                 flag(f'Incomplete {phase} gate sequence; expected {list(gates)}')
@@ -123,7 +215,21 @@ def inspect(root: Path, diagram: str, chosen: str | None = None) -> dict:
                 if not isinstance(fixtures, list) or len(fixtures) < 3:
                     flag('Quality validation manifest lacks three independent fixtures')
                     fixtures = []
-                expected = {(fixture.get('id'), look, theme) for fixture in fixtures if isinstance(fixture, dict)
+                label_expectations: dict[str, list[str]] = {}
+                for fixture in fixtures:
+                    if not isinstance(fixture, dict) or not isinstance(fixture.get('id'), str):
+                        flag('Production fixture has no valid identity for expectedLabels')
+                        continue
+                    declared = fixture.get('expectedLabels')
+                    if (not isinstance(declared, list) or not declared
+                            or any(not isinstance(label, str) for label in declared)):
+                        flag(f'Production fixture requires nonempty exact expectedLabels: {fixture["id"]}')
+                    elif fixture['id'] in label_expectations:
+                        flag(f'Duplicate production fixture identity for expectedLabels: {fixture["id"]}')
+                    else:
+                        label_expectations[fixture['id']] = sorted(declared)
+                expected = {(fixture.get('id'), look, theme) for fixture in fixtures
+                            if isinstance(fixture, dict) and isinstance(fixture.get('id'), str)
                             for look in ('classic', 'handDrawn') for theme in ('default', 'dark', 'forest', 'neutral')}
                 cells = quality.get('cells')
                 actual = {(r.get('fixture'), r.get('look'), r.get('theme')) for r in cells if isinstance(r, dict)} if isinstance(cells, list) else set()
@@ -134,6 +240,17 @@ def inspect(root: Path, diagram: str, chosen: str | None = None) -> dict:
                          not isinstance(r.get('labels'), int) or r['labels'] < 1 or
                          r.get('failed', False) for r in cells):
                     flag('Quality matrix contains unverified content or failures')
+                for cell in cells if isinstance(cells, list) else []:
+                    if not isinstance(cell, dict):
+                        continue
+                    observed = cell.get('labelTexts')
+                    fixture_id = cell.get('fixture')
+                    expected_labels = label_expectations.get(fixture_id) if isinstance(fixture_id, str) else None
+                    if (expected_labels is None or not isinstance(observed, list)
+                            or any(not isinstance(label, str) for label in observed)
+                            or sorted(observed) != expected_labels):
+                        flag(f'Quality labelTexts do not match exact expectedLabels: '
+                             f'{fixture_id}/{cell.get("look")}/{cell.get("theme")}')
                 security = quality.get('security', {})
                 categories = security.get('categories', {}) if isinstance(security, dict) else {}
                 if not all(categories.get(key) is True for key in ('html', 'javascriptUrl', 'prototype')):

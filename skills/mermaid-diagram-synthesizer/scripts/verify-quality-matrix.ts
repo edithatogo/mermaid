@@ -198,6 +198,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
         for (const theme of ['default', 'dark', 'forest', 'neutral']) {
           for (const fixture of manifest.browser.fixtures) {
             const rendered = await newRenderPage(session);
+            let labelTexts: string[] | null = null;
             try {
               await renderFixture(
                 rendered.page,
@@ -207,6 +208,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 theme
               );
               const sample = await sampleGeometry(rendered.page, manifest.browser.geometry);
+              labelTexts = sample.labels.map((label) => label.text);
               const geometric = auditGeometry(sample, fixture);
               const contrast = auditContrast(sample);
               const accessibility = await rendered.page.evaluate(() => {
@@ -306,6 +308,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 theme,
                 nodes: sample.nodes.length,
                 labels: contrast.labels,
+                labelTexts,
                 minimumContrast: contrast.minimumRatio,
                 violations: failures.length,
                 axeIncomplete: axeResult.incomplete.map((finding) => finding.id),
@@ -316,7 +319,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 message: error instanceof Error ? error.message : String(error),
                 details: { fixture: fixture.id, look, theme },
               });
-              cells.push({ fixture: fixture.id, look, theme, failed: true });
+              cells.push({ fixture: fixture.id, look, theme, failed: true, labelTexts });
             } finally {
               await rendered.close();
             }

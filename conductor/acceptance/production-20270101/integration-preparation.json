@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "status": "integration_preparation_only",
+  "productionDiagramAcceptance": false,
+  "providerInvoked": false,
+  "mergedConcurrentSource": "8f6f829736941d6a320f16be73e4bf5e212d99bc",
+  "localIntegrationCommit": "66a117e913cba9542e754ec9b305ed52c5c1373e",
+  "verified": {
+    "providerAdapterTests": 14,
+    "genericLifecycleTests": 11
+  },
+  "workflowFindingsResolved": [
+    "runtime evidence paths initialized from RUNNER_TEMP",
+    "completed archived checkpoints can repeat independent qualification without replaying synthesis"
+  ],
+  "pending": [
+    "final source integration and native provider sequence",
+    "actual production Chromium and unchanged fixed gates",
+    "source protected merge and rcagent receiving"
+  ],
+  "preservedExternalChanges": [
+    "bounded provider response reads and canonical paths",
+    "module-load diagnostics",
+    "upstream lint and generated documentation corrections"
+  ],
+  "consumerE2eIntegration": "Restore the concrete carepath fixture and remove the temporary unregistered-stage coverage exemption once native layout registration exists, before final qualification."
+}
