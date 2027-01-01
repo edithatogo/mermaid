@@ -1,4 +1,3 @@
-import { Lexer } from 'chevrotain';
 import * as fc from 'fast-check';
 import { performance } from 'node:perf_hooks';
 import { inspect } from 'node:util';
@@ -8,6 +7,7 @@ import {
   canonical,
   locatedError,
   loadGrammarAdapter,
+  loadGrammarLexerConstructor,
   loadGrammarManifest,
 } from './grammar-loader.js';
 import { requiredGrammarFeatures } from './grammar-contracts.js';
@@ -147,7 +147,8 @@ export async function checkGrammar(options: GateOptions): Promise<GateReport> {
     const adapter = await loadGrammarAdapter(options.root, manifest);
     // Independently reconstruct the lexer so an adapter cannot disable lexical checks.
     try {
-      new Lexer(adapter.tokens, { positionTracking: 'full' });
+      const Lexer = await loadGrammarLexerConstructor(options.root, manifest);
+      new Lexer(adapter.tokens, { positionTracking: 'full', skipValidations: false });
     } catch (error) {
       report.diagnostics.push({
         code: 'LEXER_DEFINITION_INVALID',

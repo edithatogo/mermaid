@@ -1,0 +1,18 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/e734fc994acf/evidence/t02-local/production-tests-01-results.json"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:44:01.778410+00:00",
+  "finishedAt": "2027-01-01T12:44:12.889628+00:00",
+  "elapsedSeconds": 11.111280210999894,
+  "exitCode": 0
+}

@@ -55,9 +55,12 @@ export interface ShapeSample {
   approximate: boolean;
   approximationErrorPx?: number;
 }
+export type NonNodeLabelOwner = { kind: 'edge'; id: string } | { kind: 'title'; id: string };
 export interface LabelSample {
   id: string;
+  // The actual enclosing node remains authoritative, including for legacy samples.
   nodeId: string | null;
+  owner?: NonNodeLabelOwner;
   text: string;
   polygon: Point[];
   bounds: Bounds;
@@ -73,8 +76,15 @@ export interface EdgeSample {
   start: Point;
   end: Point;
 }
+export interface ViewportSample {
+  svgId: string;
+  polygon: Point[];
+  bounds: Bounds;
+}
 export interface GeometrySample {
   viewBox: { x: number; y: number; width: number; height: number };
+  // Required to audit edge/title labels; optional for legacy node-only samples.
+  viewport?: ViewportSample;
   nodes: ShapeSample[];
   labels: LabelSample[];
   edges: EdgeSample[];

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
+    "--root",
+    ".",
+    "--manifest",
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+    "--report",
+    "conductor/carepath-isolation-report.json"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:54:41.980071+00:00",
+  "finishedAt": "2027-01-01T12:54:46.798014+00:00",
+  "elapsedSeconds": 4.817947131999972,
+  "exitCode": 0
+}

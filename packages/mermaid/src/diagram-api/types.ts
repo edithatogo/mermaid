@@ -74,6 +74,14 @@ export interface DiagramDB {
   readonly preserveCommentsWhenParsing?: boolean;
 
   /**
+   * Preserve literal text for grammars with their own string escaping.
+   * Bypass legacy #entity; source encoding and SVG sentinel decoding together.
+   * The renderer must emit text safely; SVG sanitisation remains unchanged.
+   * Unset by existing diagrams to retain their legacy entity behaviour.
+   */
+  readonly literalText?: boolean;
+
+  /**
    * Receives the number of lines occupied by YAML frontmatter, which the parser
    * never sees. Diagrams that report source positions add this to their parser
    * line numbers so the positions refer to the original source.
@@ -143,6 +151,8 @@ export interface ExternalDiagramDefinition {
   id: string;
   detector: DiagramDetector;
   loader: DiagramLoader;
+  /** Preserve quoted text before lazy loading; pair with DiagramDB.literalText. */
+  literalText?: boolean;
 }
 
 export type DetectorRecord = SetOptional<Omit<ExternalDiagramDefinition, 'id'>, 'loader'>;

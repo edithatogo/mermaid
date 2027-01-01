@@ -1,0 +1,17 @@
+{
+  "command": [
+    "env",
+    "CI=1",
+    "pnpm",
+    "exec",
+    "node",
+    "--import",
+    "tsx",
+    ".build/types.ts"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:45:44.933149+00:00",
+  "finishedAt": "2027-01-01T12:46:26.985908+00:00",
+  "elapsedSeconds": 42.052854663999824,
+  "exitCode": 0
+}

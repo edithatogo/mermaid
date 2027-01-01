@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar/lexer-resolution-fixtures-01.log",
+  "originalBytes": 550,
+  "originalSha256": "5e5c253259bda66227fa713ca8c252cb27db29243947f06e6fc4dcbb341be6ae",
+  "encoding": "utf-8",
+  "text": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts --testNamePattern Chevrotain qualification\n\n\n RUN  v4.1.11 /workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  6 passed | 7 skipped (13)\n   Start at  23:51:20\n   Duration  6.91s (transform 268ms, setup 0ms, import 307ms, tests 6.04s, environment 0ms)\n\n"
+}

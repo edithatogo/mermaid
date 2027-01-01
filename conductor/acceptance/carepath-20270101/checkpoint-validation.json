@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-01T16:53:40.735747+00:00",
+  "qualifiedImplementationCommit": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+  "scope": "Local documentation checkpoint formatting, catalogue/task-page consistency and whitespace checks. Hosted runtime acceptance remains bound to the earlier implementation commit.",
+  "formattingTool": {
+    "name": "Prettier",
+    "version": "3.6.2",
+    "source": "Existing locked repository binary; no installation."
+  },
+  "previousAttempt": "checkpoint-validation-initial.json",
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "conductor/index.md",
+        "conductor/tracks.md",
+        "conductor/tracks/track_02_formal_grammar_harness/index.md",
+        "conductor/tracks/track_02_formal_grammar_harness/metadata.json",
+        "conductor/tracks/track_02_formal_grammar_harness/plan.md",
+        "conductor/tracks/track_03_geometry_visual_quality/index.md",
+        "conductor/tracks/track_03_geometry_visual_quality/metadata.json",
+        "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+        "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+        "conductor/acceptance/carepath-20270101/README.md"
+      ],
+      "exitCode": 0,
+      "stdout": "conductor/index.md 79ms (unchanged)\nconductor/tracks.md 20ms (unchanged)\nconductor/tracks/track_02_formal_grammar_harness/index.md 5ms (unchanged)\nconductor/tracks/track_02_formal_grammar_harness/metadata.json 49ms\nconductor/tracks/track_02_formal_grammar_harness/plan.md 28ms (unchanged)\nconductor/tracks/track_03_geometry_visual_quality/index.md 5ms (unchanged)\nconductor/tracks/track_03_geometry_visual_quality/metadata.json 6ms\nconductor/tracks/track_03_geometry_visual_quality/plan.md 19ms (unchanged)\nconductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md 52ms (unchanged)\nconductor/acceptance/carepath-20270101/README.md 27ms (unchanged)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "conductor/index.md",
+        "conductor/tracks.md",
+        "conductor/tracks/track_02_formal_grammar_harness/index.md",
+        "conductor/tracks/track_02_formal_grammar_harness/metadata.json",
+        "conductor/tracks/track_02_formal_grammar_harness/plan.md",
+        "conductor/tracks/track_03_geometry_visual_quality/index.md",
+        "conductor/tracks/track_03_geometry_visual_quality/metadata.json",
+        "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+        "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+        "conductor/acceptance/carepath-20270101/README.md"
+      ],
+      "exitCode": 0,
+      "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/conductor-task.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\": 1, \"status\": \"valid\", \"tasks\": 42}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/generate-task-pages.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"current\",\n  \"tasks\": 42,\n  \"changed\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "authoredFileSha256": {
+    "conductor/index.md": "40dc44ec9d174428ed12338dfa3f2e8eeecc601106f0143275b8de05ae09f145",
+    "conductor/tracks.md": "1c2c60f2c969f149d20da44e1a79c47789a198e5a19f135d3fc7aa41382359a0",
+    "conductor/tracks/track_02_formal_grammar_harness/index.md": "11c767c04db0b1c9b0a7f7fbee7534ae547ec5138054b853797828eca7777b40",
+    "conductor/tracks/track_02_formal_grammar_harness/metadata.json": "2d5241875c385c0487b0b594bc9c5c97ac43e220d2307d017c40e8cb6faf6784",
+    "conductor/tracks/track_02_formal_grammar_harness/plan.md": "20f78747d6582b7211bacc465237d17fa3ccf769ad3fa93991ca35e74a269a48",
+    "conductor/tracks/track_03_geometry_visual_quality/index.md": "8e7211a921f3a43645108dffea6574f3430d9f8affdb3ab3d9866bd12afcf43b",
+    "conductor/tracks/track_03_geometry_visual_quality/metadata.json": "06d41a2ced8d8baa31d88bdee7e2e2ea76057daf41ce831d99c55e89efe67a91",
+    "conductor/tracks/track_03_geometry_visual_quality/plan.md": "09b5b60d85d102445678da976bb877b205db9a57adc61c85c8f663f0d9b6f88d",
+    "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md": "36712fb2cb53e0b673386557e3aecc91282c9f997fdbb735b6f8d8831caad914",
+    "conductor/acceptance/carepath-20270101/README.md": "961c802763de342b6ebcbc9ec473fa8712095d57722d92469220e673f577fd49"
+  }
+}

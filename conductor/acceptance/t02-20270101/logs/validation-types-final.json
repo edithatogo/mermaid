@@ -1,0 +1,15 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "tsc",
+    "-p",
+    "packages/mermaid/tsconfig.validation.json",
+    "--noEmit"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:55:15.682003+00:00",
+  "finishedAt": "2027-01-01T12:55:33.713644+00:00",
+  "elapsedSeconds": 18.031646623000142,
+  "exitCode": 2
+}

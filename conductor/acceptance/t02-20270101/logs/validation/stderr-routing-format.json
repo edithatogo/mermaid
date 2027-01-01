@@ -1,0 +1,20 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "prettier",
+    "--check",
+    "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/cases.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json"
+  ],
+  "exitCode": 0,
+  "files": {
+    "packages/mermaid/src/diagrams/carepath/validation/adapter.ts": "d14f97ced1e3b7520bf18aec87d9ce18250ef2daac45e3043c2d77e8044dab65",
+    "packages/mermaid/src/diagrams/carepath/validation/cases.ts": "e348e0bc2fad4ce3fb79473c608e2516275840607637b51797517d9d43450645",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts": "66fb1d32e46f495738af50afd2f5c42d7c6eaa0da9d401162695a8e655461842",
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json": "1120bbb0043b8e966ade87efaed186112e1f8cdf1778b6f6e786075b7b6a8f1a"
+  },
+  "scope": "Adapter stderr-routing integration fix; full fuzz not run."
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation-types-final.log",
+  "originalBytes": 636,
+  "originalSha256": "ae13b2faca0779c15646c6db6fb67e7f5a8f003827aaf67f37baead41a29fec8",
+  "encoding": "utf-8",
+  "text": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts(80,7): error TS4023: Exported variable 'production' has or is using name 'CarepathParserDefinition' from external module \"/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain\" but cannot be named.\npackages/mermaid/src/diagrams/carepath/validation/adapter.ts(86,12): error TS4029: Public property 'binding' of exported class has or is using name 'CarepathParserDefinition' from external module \"/workspace/scratch/e734fc994acf/mermaid/packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain\" but cannot be named.\n"
+}

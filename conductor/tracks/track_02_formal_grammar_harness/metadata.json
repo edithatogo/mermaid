@@ -1,10 +1,10 @@
 {
   "track_id": "track_02_formal_grammar_harness",
   "type": "feature",
-  "status": "in_progress",
+  "status": "completed",
   "created_at": "2026-11-18T10:52:50.473168Z",
-  "updated_at": "2026-11-18T11:03:10Z",
-  "description": "Implement Chevrotain analysis, independent-model fuzzing, bounded execution, and instance-state isolation.",
+  "updated_at": "2027-01-01T16:45:16Z",
+  "description": "Qualify the production carepath v0 grammar and isolated database with the original Chevrotain analysis, independent-model fuzzing and process-supervision gates.",
   "dependencies": ["track_01_context_engine_ast"],
   "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
   "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
@@ -12,12 +12,52 @@
     "skills/mermaid-diagram-synthesizer/tests/grammar.test.ts",
     "validation/REPORT.md",
     "validation/test-results.json",
-    "validation/delivery.json"
+    "validation/delivery.json",
+    "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+    "packages/mermaid/src/diagrams/carepath",
+    "conductor/acceptance/t02-20270101/README.md",
+    "conductor/acceptance/carepath-20270101/README.md",
+    "conductor/acceptance/carepath-20270101/acceptance.json",
+    "conductor/acceptance/carepath-20270101/source-binding.json",
+    "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts"
   ],
   "acceptance": {
-    "infrastructure": "implemented_and_locally_verified",
-    "new_diagram": "not_run",
-    "outstanding": ["Qualify a real generated Mermaid parser and DB adapter."]
+    "infrastructure": "all_12_atomic_tasks_passed_in_authentic_installed_checkout",
+    "new_diagram": "manually_implemented_carepath_hosted_qualification_passed",
+    "outstanding": [],
+    "receipt_directory": "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts",
+    "production_grammar": "hosted_verified",
+    "production_grammar_acceptance": true,
+    "production_diagram_acceptance": false,
+    "provider_invoked": false
   },
-  "delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56"
+  "historical_acceptance": {
+    "updated_at": "2027-01-01T12:54:00Z",
+    "status": "in_progress",
+    "acceptance": {
+      "infrastructure": "implemented_and_locally_verified",
+      "new_diagram": "renderer_and_provider_acceptance_outside_T02",
+      "outstanding": [
+        "Pass the unchanged 15 ms production fuzz ceiling in hosted acceptance.",
+        "Retain fresh T02-01 through T02-12 and all 34 implemented installed-profile task receipts on the published source."
+      ],
+      "production_grammar": "implemented_hosted_qualification_pending",
+      "production_diagram_acceptance": false,
+      "provider_invoked": false
+    },
+    "note": "State recorded before the successful hosted qualification; preserved without rewriting earlier failures.",
+    "recorded_in_source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21"
+  },
+  "qualified_source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+  "qualified_source_tree": "5e1f7e24821240b720faaed4c1de2039df589994",
+  "qualification_run_id": 53166687532,
+  "qualification_run_url": "https://github.com/edithatogo/mermaid/actions/runs/53166687532",
+  "separate_work": {
+    "provider_tasks": ["T04-07", "T04-08", "T04-09"],
+    "portable_overlay_tasks": ["T04-10", "T04-11", "T04-12"],
+    "provider_lane": "Separate active work; this manual profile does not assess or accept its current state.",
+    "later_checkpoint_ci": "Required on the later published documentation/evidence commit.",
+    "rcagent_receiving": "Separate exact-source receiving checks remain required at checkpoint preparation."
+  },
+  "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56"
 }

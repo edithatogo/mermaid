@@ -1,6 +1,9 @@
 import type { CstParser, Lexer, TokenType } from 'chevrotain';
 import type { Arbitrary } from 'fast-check';
 
+// Production validation adapters reuse this isolated package's locked generator.
+export * as fc from 'fast-check';
+
 export type JsonValue =
   | null
   | boolean

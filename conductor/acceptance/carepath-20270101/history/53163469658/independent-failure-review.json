@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "reviewerClass": "AI_agent",
+  "recordedAt": "2027-01-01T16:23:51.340620+00:00",
+  "status": "original_failed_attempt_confirmed",
+  "sourceCommit": "94561d4564ff2b2324f79f03d1f1ad62a272c5e4",
+  "sourceTree": "b8b9e7f504be7aa06f31e3fbe9402810a6ba5d34",
+  "runId": 53163469658,
+  "artifactOrigin": "artifact-origin.json",
+  "checks": {
+    "archiveBytesAndSha256": "pass",
+    "archiveMemberNamesUnique": "pass",
+    "existingSummaryAcceptanceEqual": "pass",
+    "existingSummaryTestCountsEqual": "pass",
+    "allTaskDigestsMatchSourceCatalogue": "pass",
+    "allCommandArraysMatchSourceCatalogue": "pass",
+    "requestedImplementationTasksAllPass": "pass"
+  },
+  "catalogue": {
+    "total": 42,
+    "installedApplicable": 39,
+    "providerIndependentRequired": 36,
+    "receiptCount": 36,
+    "passed": 35,
+    "failed": [
+      "T03-10"
+    ],
+    "providerTasksExcluded": [
+      "T04-07",
+      "T04-08",
+      "T04-09"
+    ],
+    "portableOverlayTasksExcluded": [
+      "T04-10",
+      "T04-11",
+      "T04-12"
+    ]
+  },
+  "requestedTasks": {
+    "T02-09": {
+      "status": "pass",
+      "taskDigest": "a7c333537747a5f781ff65994599af8172f0b054a98273575067a5ea334098bc"
+    },
+    "T02-10": {
+      "status": "pass",
+      "taskDigest": "88ff2a3905ae7b192e3fe141644af02b3a97de05bf35655888bd3525e560c982"
+    },
+    "T02-11": {
+      "status": "pass",
+      "taskDigest": "b45ab9d3b5a809a88a15d906a4b0b094226c0e4b6433d6039c2c37f31351dbfe"
+    },
+    "T03-09": {
+      "status": "pass",
+      "taskDigest": "c2a1a4e1037e8c929aec85589ebd4ce9a82fcaae54de4bc88cfb1fb9d61ddd6a"
+    }
+  },
+  "tests": {
+    "harness": {
+      "numTotalTestSuites": 28,
+      "numPassedTestSuites": 28,
+      "numFailedTestSuites": 0,
+      "numPendingTestSuites": 0,
+      "numTotalTests": 120,
+      "numPassedTests": 120,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "success": true
+    },
+    "carepath": {
+      "numTotalTestSuites": 17,
+      "numPassedTestSuites": 17,
+      "numFailedTestSuites": 0,
+      "numPendingTestSuites": 0,
+      "numTotalTests": 294,
+      "numPassedTests": 294,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "success": true
+    }
+  },
+  "geometry": {
+    "schemaVersion": 1,
+    "gate": "svg-geometry",
+    "status": "pass",
+    "startedAt": "2027-01-01T16:17:44.754Z",
+    "finishedAt": "2027-01-01T16:17:46.284Z",
+    "diagnostics": [],
+    "measurements": {
+      "fixtures": [
+        {
+          "fixture": "basic",
+          "nodes": 3,
+          "labels": 6,
+          "edges": 2,
+          "approximatedOutlines": 0
+        },
+        {
+          "fixture": "graph-features",
+          "nodes": 3,
+          "labels": 8,
+          "edges": 4,
+          "approximatedOutlines": 0
+        },
+        {
+          "fixture": "wide-title",
+          "nodes": 1,
+          "labels": 2,
+          "edges": 0,
+          "approximatedOutlines": 0
+        },
+        {
+          "fixture": "unicode-multiline",
+          "nodes": 2,
+          "labels": 4,
+          "edges": 1,
+          "approximatedOutlines": 0
+        }
+      ],
+      "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+      "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof."
+    }
+  },
+  "quality": {
+    "status": "fail",
+    "browserVersion": "159.0.8154.6",
+    "actualCells": 32,
+    "expectedCells": 32,
+    "uniqueCells": 32,
+    "minimumContrast": 7.867507073708571,
+    "diagnosticCounts": {
+      "SVG_ACCESSIBILITY_METADATA": 32
+    },
+    "observedRoles": [
+      "graphics-document document"
+    ],
+    "allTitlesAndDescriptionsNonempty": true,
+    "allTitleAndDescriptionAssociationsTrue": true,
+    "onlyRoleEqualityConditionFailed": true,
+    "axeIncomplete": [
+      "color-contrast"
+    ],
+    "bundle": {
+      "baseline": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4:inputs-sha256:ebd42d8bebfb67ab2d7feb2ec24dc3e42390252911915529b0e06686834f45ce",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "candidate": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "94561d4564ff2b2324f79f03d1f1ad62a272c5e4:inputs-sha256:bd79cd40ec04ca54416bc1344d28d84239d141e87d390020673a2fb27d70d58b",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "previousBytes": 754827,
+      "currentBytes": 755316,
+      "addedBytes": 489,
+      "strictBudgetBytes": 500,
+      "diagramChunks": [
+        "conductor/.runtime/carepath-production-20270101/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-KHGFQVRE.mjs"
+      ],
+      "detectorChunks": [
+        "conductor/.runtime/carepath-production-20270101/candidate/chunks/mermaid.esm.min.mjs"
+      ],
+      "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+    }
+  },
+  "T03-10": {
+    "status": "fail",
+    "testFirstExitCode": 0,
+    "testFirstReportStatus": "pass",
+    "verification": [
+      {
+        "argv": [
+          "node",
+          "--import",
+          "tsx",
+          "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+          "--root",
+          ".",
+          "--manifest",
+          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "--report",
+          "conductor/carepath-geometry.json"
+        ],
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "node",
+          "--import",
+          "tsx",
+          "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+          "--root",
+          ".",
+          "--manifest",
+          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "--report",
+          "conductor/carepath-quality.json"
+        ],
+        "exitCode": 1
+      }
+    ],
+    "diagnostics": [
+      "Verification failed: node ['--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts', '--root', '.', '--manifest', 'packages/mermaid/src/diagrams/carepath/validation/manifest.json', '--report', 'conductor/carepath-quality.json']"
+    ]
+  },
+  "sourceFingerprintReview": {
+    "committedReferencedPaths": 656,
+    "committedByteMatches": 655,
+    "generatedRuntimeOutputDifferences": [
+      "conductor/tracks/context_smoke/context-slice.json"
+    ],
+    "archiveReferencedPaths": 227,
+    "archiveByteMismatches": [],
+    "unavailableRawInputPaths": 2018,
+    "inventory": "receipt-source-inventory.json",
+    "limitation": "Dependency installations, directory fingerprints, parser build outputs and the regenerated context-smoke slice are not all raw members of this artifact. Their receipt hashes are retained; this review does not claim independent replay of those absent bytes."
+  },
+  "acceptance": {
+    "productionGrammarAcceptance": true,
+    "productionRenderingAcceptance": false,
+    "productionDiagramAcceptance": false,
+    "providerInvoked": false
+  },
+  "limitations": [
+    "This is review of a failed historical attempt, not acceptance of a later source revision.",
+    "Finite geometry, browser, accessibility and defensive fixtures do not establish universal correctness or clinical validity.",
+    "Role equality is identified from the original reported metadata and the exact source condition; the role-policy correction requires separate review and execution."
+  ]
+}

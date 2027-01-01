@@ -1,0 +1,13 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts"
+  ],
+  "exitCode": 1,
+  "scope": "Independent production validation tests before adapter implementation"
+}

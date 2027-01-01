@@ -44,16 +44,97 @@ class TaskExecutorTests(unittest.TestCase):
         runtime = 'conductor/.runtime/diagram_carepath_20270101_abc123'
         paths = {stage: f'{runtime}/{stage}/bundle-snapshot.json'
                  for stage in ('baseline', 'candidate')}
+        source_names = ('src/entry.ts', 'src/lazy.ts')
+        source_commit = 'a' * 40
+        helper = '.build/jsonSchema.ts'
+        (self.root / helper).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / helper).write_text('export const defaults = {};\n')
         for stage, relative in paths.items():
             file = self.root / relative
             file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_text(json.dumps({'fixture': stage}))
+            inputs = {}
+            meta_inputs = {}
+            for name in source_names:
+                source = f'export const value = {stage!r};\n'.encode()
+                physical = f'packages/mermaid/{name}'
+                if stage == 'candidate':
+                    (self.root / physical).parent.mkdir(parents=True, exist_ok=True)
+                    (self.root / physical).write_bytes(source)
+                inputs[name] = {'sha256': hashlib.sha256(source).hexdigest(), 'bytes': len(source)}
+                meta_inputs[physical] = {'bytes': len(source), 'imports': []}
+            helper_bytes = (self.root / helper).read_bytes()
+            inputs[f'build-helper:{helper}'] = {
+                'sha256': hashlib.sha256(helper_bytes).hexdigest(), 'bytes': len(helper_bytes)}
+            source_hash = hashlib.sha256(json.dumps(
+                inputs, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+            (file.parent / 'source-inputs.json').write_text(json.dumps({
+                'schemaVersion': 1, 'sourceCommit': source_commit,
+                'sourceManifestSha256': source_hash, 'inputs': inputs}))
+            entry = f'{file.parent.relative_to(self.root)}/chunks/mermaid.esm.min.mjs'
+            chunk = f'{file.parent.relative_to(self.root)}/chunks/lazy.mjs'
+            outputs, meta_outputs = {}, {}
+            for name, source_name, content in (
+                (entry, source_names[0], b"export const load = () => import('./lazy.mjs');\n"),
+                (chunk, source_names[1], f'export const stage = {stage!r};\n'.encode()),
+            ):
+                target = self.root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
+                imports = [{'path': chunk, 'kind': 'dynamic'}] if name == entry else []
+                modules = [f'packages/mermaid/{source_name}']
+                outputs[name] = {'bytes': len(content), 'sha256': hashlib.sha256(content).hexdigest(),
+                                 'modules': modules, 'imports': imports}
+                meta_outputs[name] = {
+                    'bytes': len(content), 'inputs': {modules[0]: {'bytesInOutput': len(content)}},
+                    'imports': [{'path': item['path'], 'kind': 'dynamic-import'} for item in imports],
+                }
+            (file.parent / 'metafile.json').write_text(json.dumps({
+                'inputs': meta_inputs, 'outputs': meta_outputs}))
+            file.write_text(json.dumps({
+                'schemaVersion': 1,
+                'build': {'tool': 'esbuild', 'version': 'fixture-1', 'optionsHash': 'b' * 64,
+                          'sourceRevision': f'{source_commit}:inputs-sha256:{source_hash}'},
+                'entry': entry, 'outputs': outputs,
+            }))
         (self.root / manifest).parent.mkdir(parents=True, exist_ok=True)
-        (self.root / manifest).write_text(json.dumps({'schemaVersion': 1, 'bundle': paths}))
+        (self.root / manifest).write_text(json.dumps({
+            'schemaVersion': 1, 'bundle': paths,
+            'browser': {'module': f'{runtime}/candidate/chunks/mermaid.esm.min.mjs'},
+        }))
         item = task('T03-10', inputs=[manifest])
         item['writes'].append(manifest)
         item['bundleManifest'] = manifest
         return item, paths
+
+    def selected_test_task(self):
+        first = ['pnpm', 'exec', 'vitest', 'run', 'first.spec.ts']
+        checks = [
+            ['pnpm', 'exec', 'vitest', 'run', 'all.spec.ts'],
+            ['pnpm', 'exec', 'vitest', 'run', 'inventory.spec.ts'],
+            ['pnpm', 'exec', 'tsc', '--noEmit'],
+            ['node', '--import', 'tsx',
+             'skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts'],
+        ]
+        item = task('T03-09')
+        item['testFirst'] = first
+        item['verify'] = checks
+        item['requireTestsRunFor'] = [first, *checks[:2]]
+        reports = {' '.join(argv[1:]): {'stdout': 'Tests 3 passed (3)\n'}
+                   for argv in item['requireTestsRunFor']}
+        for name in ('pnpm', 'node'):
+            fake = self.root / name
+            fake.write_text(
+                '#!/usr/bin/env python3\nimport json, sys\nfrom pathlib import Path\n'
+                "reports = json.loads(Path('command-results.json').read_text())\n"
+                "report = reports.get(' '.join(sys.argv[1:]), {})\n"
+                "sys.stdout.write(report.get('stdout', ''))\n"
+                "sys.stderr.write(report.get('stderr', ''))\n"
+                "sys.exit(report.get('exitCode', 0))\n")
+            fake.chmod(0o755)
+        previous = os.environ.get('PATH', '')
+        os.environ['PATH'] = str(self.root) + os.pathsep + previous
+        self.addCleanup(os.environ.__setitem__, 'PATH', previous)
+        return item, reports
 
     def test_rejects_cyclic_task_dependencies(self):
         self.write([task('T01-01', ['T01-02']), task('T01-02', ['T01-01'])])
@@ -158,6 +239,204 @@ class TaskExecutorTests(unittest.TestCase):
         self.assertFalse((self.root / 'conductor/.runtime/carepath').exists())
         self.assertEqual(json.loads(self.run_task('--next').stdout)['status'], 'complete')
 
+    def test_bundle_receipt_binds_companions_all_chunks_and_candidate_source(self):
+        item, paths = self.bundle_task()
+        self.write([item])
+        result = self.run_task('--verify', item['id'])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout)
+        for stage, role in (('baseline', 'inputs'), ('candidate', 'outputs')):
+            parent = Path(paths[stage]).parent
+            for suffix in ('metafile.json', 'source-inputs.json',
+                           'chunks/mermaid.esm.min.mjs', 'chunks/lazy.mjs'):
+                relative = str(parent / suffix)
+                with self.subTest(relative=relative):
+                    self.assertEqual(receipt[role].get(relative), hashlib.sha256(
+                        (self.root / relative).read_bytes()).hexdigest())
+        for relative in ('packages/mermaid/src/entry.ts', 'packages/mermaid/src/lazy.ts',
+                         '.build/jsonSchema.ts'):
+            self.assertEqual(receipt['inputs'].get(relative), hashlib.sha256(
+                (self.root / relative).read_bytes()).hexdigest())
+
+    def test_capture_paths_support_loader_queries_dependencies_and_virtual_inputs(self):
+        item, paths = self.bundle_task()
+        directory = self.root / Path(paths['candidate']).parent
+        manifest = json.loads((directory / 'source-inputs.json').read_text())
+        metadata = json.loads((directory / 'metafile.json').read_text())
+        snapshot = json.loads((directory / 'bundle-snapshot.json').read_text())
+        inputs = (
+            ('src/config.yaml?only-defaults=true',
+             'packages/mermaid/src/config.yaml?only-defaults=true', 'packages/mermaid/src/config.yaml'),
+            ('../../node_modules/.pnpm/dep@1/node_modules/dep/index.js',
+             'node_modules/.pnpm/dep@1/node_modules/dep/index.js',
+             'node_modules/.pnpm/dep@1/node_modules/dep/index.js'),
+            ('(virtual):layout', 'packages/mermaid/(virtual):layout', None),
+        )
+        for raw, normalized, physical in inputs:
+            if physical:
+                target = self.root / physical
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'captured source\n')
+                manifest['inputs'][raw] = {'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+                                           'bytes': target.stat().st_size}
+            else:
+                manifest['inputs'][raw] = {'bytes': 42, 'virtual': True}
+            # A loader can emit more bytes than its physical source file.
+            metadata['inputs'][normalized] = {'bytes': 42, 'imports': []}
+            metadata['outputs'][snapshot['entry']]['inputs'][normalized] = {'bytesInOutput': 5}
+            snapshot['outputs'][snapshot['entry']]['modules'].append(normalized)
+        checksum = hashlib.sha256(json.dumps(
+            manifest['inputs'], ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+        manifest['sourceManifestSha256'] = checksum
+        snapshot['build']['sourceRevision'] = f"{manifest['sourceCommit']}:inputs-sha256:{checksum}"
+        for filename, data in (('source-inputs.json', manifest), ('metafile.json', metadata),
+                               ('bundle-snapshot.json', snapshot)):
+            (directory / filename).write_text(json.dumps(data))
+        self.write([item])
+        result = self.run_task('--verify', item['id'])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout)
+        for _, normalized, physical in inputs:
+            if physical:
+                self.assertIn(physical, receipt['inputs'])
+            else:
+                self.assertNotIn(normalized, receipt['inputs'])
+
+    def test_bound_bundle_artifact_or_candidate_source_drift_invalidates_dependents(self):
+        changes = [(stage, suffix) for stage in ('baseline', 'candidate')
+                   for suffix in ('metafile.json', 'source-inputs.json',
+                                  'chunks/mermaid.esm.min.mjs', 'chunks/lazy.mjs')]
+        changes.append(('source', 'packages/mermaid/src/entry.ts'))
+        for stage, suffix in changes:
+            with self.subTest(stage=stage, suffix=suffix):
+                item, paths = self.bundle_task()
+                dependent = task('T03-11', deps=[item['id']])
+                self.write([item, dependent])
+                self.assertEqual(self.run_task('--verify', item['id']).returncode, 0)
+                self.assertEqual(self.run_task('--verify', dependent['id']).returncode, 0)
+                relative = suffix if stage == 'source' else str(Path(paths[stage]).parent / suffix)
+                file = self.root / relative
+                file.write_bytes(file.read_bytes() + b'\n')
+                listed = json.loads(self.run_task('--list').stdout)['tasks']
+                self.assertEqual([entry['verified'] for entry in listed], [False, False])
+                self.assertEqual(self.run_task('--verify', dependent['id']).returncode, 2)
+
+    def test_browser_module_must_be_the_candidate_snapshot_entry(self):
+        for module in (None, '../outside.mjs', 'missing.mjs', 'baseline', 'candidate-chunk'):
+            with self.subTest(module=module):
+                item, paths = self.bundle_task()
+                manifest = self.root / item['bundleManifest']
+                data = json.loads(manifest.read_text())
+                if module == 'baseline':
+                    module = str(Path(paths['baseline']).parent / 'chunks/mermaid.esm.min.mjs')
+                elif module == 'candidate-chunk':
+                    module = str(Path(paths['candidate']).parent / 'chunks/lazy.mjs')
+                data['browser']['module'] = module
+                manifest.write_text(json.dumps(data))
+                self.write([item])
+                result = self.run_task('--verify', item['id'])
+                self.assertEqual(result.returncode, 2, result.stdout)
+                self.assertIsNone(json.loads(result.stdout)['testFirstRun'])
+
+    def test_stale_or_inconsistent_bundle_provenance_cannot_be_verified(self):
+        cases = ('chunk-bytes', 'source-empty', 'source-hash', 'source-identity', 'source-coverage',
+                 'metafile-output', 'snapshot-hash', 'unbound-import', 'physical-as-virtual')
+        for case in cases:
+            with self.subTest(case=case):
+                item, paths = self.bundle_task()
+                directory = self.root / Path(paths['candidate']).parent
+                if case == 'chunk-bytes':
+                    (directory / 'chunks/lazy.mjs').write_text('changed artifact')
+                elif case.startswith('source-') or case == 'physical-as-virtual':
+                    target = directory / 'source-inputs.json'
+                    data = json.loads(target.read_text())
+                    if case == 'source-empty':
+                        data = {}
+                    elif case == 'source-hash':
+                        data['sourceManifestSha256'] = '0' * 64
+                    elif case == 'source-identity':
+                        data['sourceCommit'] = 'c' * 40
+                    elif case == 'source-coverage':
+                        del data['inputs']['src/lazy.ts']
+                    else:
+                        data['inputs']['src/entry.ts'] = {'virtual': True, 'bytes': 10}
+                    if case in ('source-coverage', 'physical-as-virtual'):
+                        checksum = hashlib.sha256(json.dumps(
+                            data['inputs'], ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+                        data['sourceManifestSha256'] = checksum
+                        snapshot = json.loads((directory / 'bundle-snapshot.json').read_text())
+                        snapshot['build']['sourceRevision'] = (
+                            f"{data['sourceCommit']}:inputs-sha256:{checksum}")
+                        (directory / 'bundle-snapshot.json').write_text(json.dumps(snapshot))
+                    target.write_text(json.dumps(data))
+                elif case == 'metafile-output':
+                    target = directory / 'metafile.json'
+                    data = json.loads(target.read_text())
+                    del data['outputs'][str(Path(paths['candidate']).parent / 'chunks/lazy.mjs')]
+                    target.write_text(json.dumps(data))
+                else:
+                    target = self.root / paths['candidate']
+                    data = json.loads(target.read_text())
+                    if case == 'snapshot-hash':
+                        data['outputs'][data['entry']]['sha256'] = '0' * 64
+                    else:
+                        data['outputs'][data['entry']]['imports'][0]['path'] = 'missing-chunk.mjs'
+                    target.write_text(json.dumps(data))
+                self.write([item])
+                result = self.run_task('--verify', item['id'])
+                self.assertEqual(result.returncode, 2, result.stdout)
+                self.assertIsNone(json.loads(result.stdout)['testFirstRun'])
+
+    def test_missing_bundle_companions_keep_input_and_output_roles(self):
+        for stage in ('baseline', 'candidate'):
+            for suffix in ('metafile.json', 'source-inputs.json', 'chunks/lazy.mjs'):
+                with self.subTest(stage=stage, suffix=suffix):
+                    item, paths = self.bundle_task()
+                    relative = str(Path(paths[stage]).parent / suffix)
+                    (self.root / relative).unlink()
+                    self.write([item])
+                    verified = self.run_task('--verify', item['id'])
+                    self.assertEqual(verified.returncode, 2, verified.stdout)
+                    self.assertIn(relative, verified.stdout)
+                    ready = json.loads(self.run_task('--next').stdout)
+                    if stage == 'baseline':
+                        self.assertEqual(ready['status'], 'blocked')
+                        self.assertIn(relative, ready['blockedPrerequisites'])
+                    else:
+                        self.assertEqual(ready['status'], 'ready')
+                        self.assertIn(relative, ready['missingOutputs'])
+
+    def test_candidate_source_symlink_blocks_fresh_provenance(self):
+        item, paths = self.bundle_task()
+        source = self.root / 'packages/mermaid/src/entry.ts'
+        other = self.root / 'same-bytes.ts'
+        source.rename(other)
+        source.symlink_to(other)
+        self.write([item])
+        result = self.run_task('--verify', item['id'])
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIsNone(json.loads(result.stdout)['testFirstRun'])
+
+    def test_verification_cannot_mutate_bound_chunk_or_candidate_source(self):
+        for field in ('chunk', 'source'):
+            with self.subTest(field=field):
+                item, paths = self.bundle_task()
+                relative = (str(Path(paths['candidate']).parent / 'chunks/lazy.mjs')
+                            if field == 'chunk' else 'packages/mermaid/src/entry.ts')
+                module = f'change_{field}'
+                (self.root / f'{module}.py').write_text(
+                    'import unittest\nfrom pathlib import Path\n'
+                    'class MutationTest(unittest.TestCase):\n'
+                    '    def test_change(self):\n'
+                    f'        p = Path({relative!r})\n'
+                    '        p.write_bytes(p.read_bytes() + b"\\n")\n')
+                item['reads'] = [f'{module}.py']
+                item['verify'] = [['python3', '-m', 'unittest', module]]
+                self.write([item])
+                result = self.run_task('--verify', item['id'])
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertEqual(json.loads(result.stdout)['commands'][0]['exitCode'], 0)
+
     def test_bundle_snapshot_drift_invalidates_receipt_and_dependents(self):
         for stage in ('baseline', 'candidate'):
             for change in ('modify', 'move'):
@@ -169,7 +448,8 @@ class TaskExecutorTests(unittest.TestCase):
                     self.assertEqual(self.run_task('--verify', dependent['id']).returncode, 0)
                     file = self.root / paths[stage]
                     if change == 'modify':
-                        file.write_text('{"fixture":"changed"}')
+                        # Valid JSON byte drift still invalidates the captured receipt.
+                        file.write_bytes(file.read_bytes() + b'\n')
                     else:
                         file.rename(file.with_suffix('.moved'))
                     listed = json.loads(self.run_task('--list').stdout)['tasks']
@@ -307,6 +587,73 @@ class TaskExecutorTests(unittest.TestCase):
         item['environment'] = {'NODE_OPTIONS': '--import malicious.mjs'}
         self.write([item])
         self.assertEqual(self.run_task('--check').returncode, 2)
+
+    def test_per_command_test_admission_does_not_apply_to_type_or_ast_checks(self):
+        item, reports = self.selected_test_task()
+        self.write([item])
+        (self.root / 'command-results.json').write_text(json.dumps(reports))
+        result = self.run_task('--verify', item['id'])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout)
+        self.assertEqual(len(receipt['commands']), 4)
+        self.assertEqual(receipt['commands'][2]['stdout'], '')
+        self.assertEqual(receipt['commands'][3]['stdout'], '')
+        self.assertTrue(json.loads(self.run_task('--list').stdout)['tasks'][0]['verified'])
+
+    def test_each_selected_test_command_requires_positive_complete_execution(self):
+        item, reports = self.selected_test_task()
+        self.write([item])
+        rejected = ('Tests 0 passed (0)\n', 'Test Files 1 passed (1)\n',
+                    'Tests 2 passed | 1 skipped (3)\n', 'Tests 2 passed | 1 failed (3)\n',
+                    'Tests 2 passed | 1 pending (3)\n', 'Tests 2 passed | 1 todo (3)\n')
+        for argv in item['requireTestsRunFor']:
+            key = ' '.join(argv[1:])
+            for output in rejected:
+                with self.subTest(argv=argv, output=output):
+                    reports[key] = {'stdout': output}
+                    (self.root / 'command-results.json').write_text(json.dumps(reports))
+                    result = self.run_task('--verify', item['id'])
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    receipt = json.loads(result.stdout)
+                    self.assertIn('Test gate', ' '.join(receipt['diagnostics']))
+                    if argv == item['testFirst']:
+                        self.assertEqual(receipt['commands'], [])
+                    self.assertFalse(json.loads(self.run_task('--list').stdout)['tasks'][0]['verified'])
+            reports[key] = {'stdout': 'Tests 3 passed (3)\n'}
+
+    def test_selected_test_commands_must_be_declared_exact_unambiguous_arguments(self):
+        invalid = (None, True, [], ['pnpm', 'exec', 'vitest', 'run'],
+                   [['pnpm', 'exec', 'vitest', 'run', 'undeclared.spec.ts']])
+        item, _ = self.selected_test_task()
+        cases = [*invalid, [item['testFirst'], item['testFirst']]]
+        for selection in cases:
+            with self.subTest(selection=selection):
+                item['requireTestsRunFor'] = selection
+                self.write([item])
+                result = self.run_task('--check')
+                self.assertEqual(result.returncode, 2, result.stdout)
+
+    def test_receipt_freshness_rechecks_every_declared_test_result(self):
+        item, reports = self.selected_test_task()
+        self.write([item])
+        (self.root / 'command-results.json').write_text(json.dumps(reports))
+        for change in ('test-first-skip', 'verify-skip', 'missing-command', 'wrong-command', 'failed-command'):
+            with self.subTest(change=change):
+                self.assertEqual(self.run_task('--verify', item['id']).returncode, 0)
+                target = self.root / f"conductor/.runtime/task-receipts/{item['id']}.json"
+                receipt = json.loads(target.read_text())
+                if change == 'test-first-skip':
+                    receipt['testFirstRun']['stdout'] = 'Tests 3 passed | 1 skipped (4)\n'
+                elif change == 'verify-skip':
+                    receipt['commands'][1]['stdout'] = 'Tests 3 passed | 1 skipped (4)\n'
+                elif change == 'missing-command':
+                    receipt['commands'].pop()
+                elif change == 'wrong-command':
+                    receipt['commands'][1]['argv'] = ['pnpm', 'exec', 'vitest', 'run', 'other.spec.ts']
+                else:
+                    receipt['commands'][1]['exitCode'] = 1
+                target.write_text(json.dumps(receipt))
+                self.assertFalse(json.loads(self.run_task('--list').stdout)['tasks'][0]['verified'])
 
     def test_reported_skipped_browser_test_cannot_pass(self):
         fake = self.root / 'node'

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "prettier",
+    "--ignore-path",
+    "/dev/null",
+    "--write",
+    "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/cases.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json"
+  ],
+  "exitCode": 0,
+  "note": "The existing unanchored validation/ ignore entry excludes these executable files; explicit empty ignore path admits owned source while root corrects the historical-evidence ignore scope."
+}

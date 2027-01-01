@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "diagramId": "carepath",
+  "grammar": {
+    "adapter": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "cases": 1000,
+    "maxParseMs": 15,
+    "timeoutMs": 60000
+  },
+  "browser": {
+    "module": "conductor/.runtime/carepath-production-20270101/candidate/chunks/mermaid.esm.min.mjs",
+    "fixtures": [
+      {
+        "id": "basic",
+        "source": "carepath-beta\ntitle: \"Synthetic steps\"\naccTitle: \"Three labelled steps\"\naccDescr: \"Alpha leads to Beta, then Gamma, through two supplied transitions.\"\nstep alpha \"Alpha\"\nstep beta \"Beta\"\nstep gamma \"Gamma\"\nalpha --> beta \"Next\"\nbeta --> gamma \"Then\"\n",
+        "minNodes": 3,
+        "minLabels": 6,
+        "minEdges": 2
+      },
+      {
+        "id": "graph-features",
+        "source": "carepath-beta\ntitle: \"Synthetic graph with repeated and returning transitions\"\naccTitle: \"Cycles, self-loops and parallel transitions\"\naccDescr: \"Alpha and Beta form a cycle. Alpha also has a self-loop and two distinct transitions to Beta. Gamma is disconnected.\"\nalpha --> beta \"First\"\nalpha --> beta \"Second\"\nbeta --> alpha \"Return\"\nalpha --> alpha \"Repeat\"\nstep alpha \"Alpha\\n第二行\"\nstep beta \"Beta 🧭\"\nstep gamma \"Gamma\"\n",
+        "minNodes": 3,
+        "minLabels": 8,
+        "minEdges": 4
+      },
+      {
+        "id": "wide-title",
+        "source": "carepath-beta\ntitle: \"A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport \"\naccTitle: \"Wide title\"\naccDescr: \"A long title above a single labelled step.\"\nstep one \"One\"",
+        "minNodes": 1,
+        "minLabels": 2,
+        "minEdges": 0
+      },
+      {
+        "id": "unicode-multiline",
+        "source": "%% Synthetic Unicode and escaping fixture\r\ncarepath-beta\r\ntitle: \"Unicode and multiline labels\"\r\naccTitle: \"Unicode graph\"\r\naccDescr: \"Two steps contain multiple lines, emoji and quoted text.\"\r\nstep first \"A deliberately long node label with spaces and an ampersand &\\n\\u7b2c\\u4e8c\\u884c \\ud83e\\udded\"\r\nstep second \"A quote: \\\"quoted\\\" and a backslash: \\\\\"\r\nfirst --> second \"Line one\\nLine two\"",
+        "minNodes": 2,
+        "minLabels": 4,
+        "minEdges": 1
+      }
+    ],
+    "geometry": {
+      "shapeSelector": ".carepath-node-shape",
+      "edgeSelector": "path.carepath-edge[data-source][data-target]"
+    },
+    "securityInputs": [
+      "carepath-beta\nstep a \"Literal <img src=x onerror='void 0'>\"",
+      "carepath-beta\nstep a \"Literal javascript:void(0) text\"",
+      "carepath-beta\nstep __proto__ \"Prototype-like identifier\"\nstep constructor \"Constructor identifier\"\n__proto__ --> constructor \"Ordinary data\""
+    ],
+    "timeoutMs": 30000
+  },
+  "bundle": {
+    "baseline": "conductor/.runtime/carepath-production-20270101/baseline/bundle-snapshot.json",
+    "candidate": "conductor/.runtime/carepath-production-20270101/candidate/bundle-snapshot.json",
+    "diagramModule": "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
+    "detectorModule": "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
+    "maxAddedBytes": 500
+  }
+}

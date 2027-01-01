@@ -19,7 +19,7 @@ import {
   type BrowserSession,
 } from './lib/browser-core.js';
 import { auditGeometry } from './lib/geometry-core.js';
-import { auditContrast } from './lib/quality-core.js';
+import { auditContrast, hasPrimaryGraphicsDocumentRole } from './lib/quality-core.js';
 import { auditBundle } from './lib/bundle-core.js';
 
 async function securityAudit(
@@ -230,7 +230,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
               });
               const failures = [...geometric, ...contrast.diagnostics];
               if (
-                accessibility.role !== 'graphics-document' ||
+                !hasPrimaryGraphicsDocumentRole(accessibility.role) ||
                 !accessibility.title ||
                 !accessibility.description ||
                 !accessibility.titleAssociated ||

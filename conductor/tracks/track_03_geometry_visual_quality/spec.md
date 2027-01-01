@@ -6,6 +6,15 @@ Implement `verify-svg-geometry.ts` using headless Chromium and the supplied buil
 
 The manifest supplies stable identifiers and selectors. It must contain nonempty fixtures and enough expected counts to reject empty renders. The sampler must identify unsupported and approximate geometry explicitly rather than treating it as proven exact geometry.
 
+Visible text has explicit ownership. Node labels must remain inside their actual
+node shapes. Edge labels refer to actual sampled edge identifiers; a visible
+diagram title refers to its SVG root. Unmarked standalone text, missing owners,
+ambiguous references and contradictory ownership fail. Edge labels and titles
+must fit inside the transformed SVG viewport and must not overlap node shapes.
+Every label remains in the label-count, label-overlap and contrast audits.
+The renderer must identify genuine visible text and geometry; proxy shapes and
+reduced label selectors are not valid substitutes for these relationships.
+
 ## Quality and security
 
 Implement `verify-quality-matrix.ts` for all eight combinations of `classic`/`handDrawn` and `default`/`dark`/`forest`/`neutral`. Inspect actual text/background colours, opacity, accessibility title and description, SVG role, and axe-core results. Exercise hostile source inputs under `strict` and `loose`; detect script execution, dangerous markup and prototype mutation.

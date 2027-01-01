@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "grammar/lexer-resolution-green-01.log",
+  "originalBytes": 228,
+  "originalSha256": "0e196af692ca7deacfd1f5377e8113b5d9dbdc9a743d5a8c01a79fa81056ca46",
+  "encoding": "utf-8",
+  "text": "\n RUN  v4.1.12 /workspace/scratch/e734fc994acf/mermaid\n\n\n Test Files  1 passed (1)\n      Tests  42 passed (42)\n   Start at  23:50:42\n   Duration  4.45s (transform 426ms, setup 145ms, import 2.70s, tests 1.17s, environment 1ms)\n\n"
+}

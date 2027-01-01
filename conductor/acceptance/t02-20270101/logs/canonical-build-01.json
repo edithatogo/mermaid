@@ -1,0 +1,11 @@
+{
+  "command": [
+    "pnpm",
+    "build"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:44:17.217626+00:00",
+  "finishedAt": "2027-01-01T12:44:19.556824+00:00",
+  "elapsedSeconds": 2.3392183640000894,
+  "exitCode": 1
+}

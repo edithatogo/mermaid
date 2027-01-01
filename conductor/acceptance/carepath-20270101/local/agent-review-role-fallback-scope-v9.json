@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "production_scope_delta_final",
+  "reviewedAtUtc": "2027-01-01T16:33:16.686215+00:00",
+  "scope": "Independent narrow review of the ordered ARIA graphics-document fallback compatibility fix, regression evidence and task-contract integrity. The broader acceptance checkpoint remains pending fresh actual Chromium qualification.",
+  "baseCommit": "94561d4564ff2b2324f79f03d1f1ad62a272c5e4",
+  "sourceManifest": "/workspace/scratch/aaf202a267b2/production-evidence/review-inputs-v9.json",
+  "sourceManifestSha256": "a33ffadcdfbf411033378629be3bb58baccc62df04c419112bf990ff004bd699",
+  "filesMapSha256": "060b12badaa4de5eb13ee2e56d626f8aa0ab438cc05f639d2dbd6c5579300781",
+  "verifiedManifestFiles": 84,
+  "allManifestFileHashesMatch": true,
+  "currentDeltaMatchesManifest": true,
+  "reviewedDeltaFilesSha256": {
+    "conductor/task-catalog.json": "b4ba0c34476be01b99cbd173dfc093e5faf51b4fe2cddb4998d99fd17bb70061",
+    "conductor/tasks/T03-07.md": "d3e6d1a4baa50d206f44cfcfe46d60d2812ed53cc337726b33e3e8d8c874e5ee",
+    "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md": "8da6793b2ed659477348f49bb1eba400a80d74778c1ed001a44be9e127aef6c8",
+    "conductor/tracks/track_03_geometry_visual_quality/plan.md": "896bc699b3dc67ff81797bfdc3c94cb454af00f8e960c6ea2f3e974b79ae3438",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts": "b861a6572d14a330365bffd3d59aad42637c83aa9bb89c722cca1fe6193c4ec0",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts": "65c27e44841f202559bcd6b0a16e12f78c30ca7c30be9408881950f8b9b3ce5d",
+    "skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts": "157b56f67d3a290791d81ee44f7c4577bdb7e5060f58f57335095ce4f67507b7",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs": "b5f0e541254328ad4b4362d4e88936fc4e44f1a40dc7bee42591115a8849cd08",
+    "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts": "23cac4cf7b373af0dd5c8ebc1c321643935a3d64ed95ed541379f8bffb959f07"
+  },
+  "verdict": "CONDITIONAL_PASS",
+  "blockingFindings": [],
+  "conclusions": [
+    "The runtime correction adds a small pure role helper and replaces only the exact role predicate. The first nonempty token separated by ASCII TAB/LF/FF/CR/SPACE must equal graphics-document; primary-role ordering, case and exact token boundaries remain enforced.",
+    "Fallback tokens after the primary graphics-document token are accepted. Missing roles, reordered/conflicting/unknown/abstract leading roles, lookalike strings and non-ASCII separators remain rejected. The helper does not use general trim or whitespace normalization.",
+    "All remaining title/description and ARIA-association conditions, axe handling, contrast, geometry, security, fixture minimums and bundle limits are unchanged. The concrete Mermaid renderer, native accessibility helper, production fixture manifest, dependency files and lockfiles are unchanged.",
+    "The new isolated synthetic-response suite exercises the existing verifyQualityMatrix export and its actual metadata callback. Its eight positive role cases, twenty-nine negative role cases and six retained metadata checks are separate from the existing real-browser suite. It does not claim browser or security acceptance.",
+    "The baseline RED reaches the original role check: seven fallback/ASCII positive cases and the strengthened fixture-role assertion fail. Final GREEN passes all forty-eight tests, with identical test bytes and zero pending/todo cases.",
+    "Only T03-07 changes among forty-two task objects. It adds source ownership and required invocations for both changed regression files while preserving quality.test.ts, RUN_BROWSER_TESTS=1 and requireTestsRun=true. The generated task page is synchronized and the plan remains pending.",
+    "Failure-history documentation preserves the actual failed hosted artifact and requires fresh hosted qualification. No completion or provider-capability acceptance is claimed."
+  ],
+  "primarySource": {
+    "url": "https://www.w3.org/TR/graphics-aria-1.0/#graphics-document",
+    "document": "WAI-ARIA Graphics Module, W3C Recommendation 02 October 2018",
+    "observation": "The graphics-document section explicitly describes document as a fallback in role=\"graphics-document document\"."
+  },
+  "hostedFailureEvidence": {
+    "runId": 53163469658,
+    "sourceCommit": "94561d4564ff2b2324f79f03d1f1ad62a272c5e4",
+    "summary": "/workspace/scratch/aaf202a267b2/production-evidence/carepath-hosted-53163469658-summary.json",
+    "summarySha256": "9cbbb41eff0a4984ddf8a91b012e4bd64fbfba0cc9ac43b19db8ec639d0612ea",
+    "artifactSha256": "9dba9f92bf4f26c1c8ba87cfffee96d1abbfa50da6642ca8230b8729dbafc3cd",
+    "tasksPassed": 35,
+    "tasksRequired": 36,
+    "geometryFixturesPassed": 4,
+    "qualityCells": 32,
+    "soleDiagnosticCode": "SVG_ACCESSIBILITY_METADATA",
+    "diagnosticCount": 32,
+    "observedRole": "graphics-document document",
+    "productionAcceptance": false
+  },
+  "redGreenEvidence": {
+    "redReceipt": "/workspace/scratch/aaf202a267b2/production-evidence/role-contract-red.json",
+    "redReceiptSha256": "986d34d7ca78a44a2dc31e1afcc51d304fa3632e2f21dc69798606e8f2202947",
+    "redCounts": {
+      "numTotalTests": 48,
+      "numPassedTests": 40,
+      "numFailedTests": 8,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "success": false
+    },
+    "greenReceipt": "/workspace/scratch/aaf202a267b2/production-evidence/role-contract-final-green.json",
+    "greenReceiptSha256": "eaeeeed5a7f2041b628a522b3021f3692958688daaac843351f07bb06273b22d",
+    "greenCounts": {
+      "numTotalTests": 48,
+      "numPassedTests": 48,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "success": true
+    },
+    "unchangedTestSourceSha256": {
+      "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts": "23cac4cf7b373af0dd5c8ebc1c321643935a3d64ed95ed541379f8bffb959f07",
+      "skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts": "157b56f67d3a290791d81ee44f7c4577bdb7e5060f58f57335095ce4f67507b7"
+    },
+    "finalQualityCoreSha256": "b861a6572d14a330365bffd3d59aad42637c83aa9bb89c722cca1fe6193c4ec0",
+    "scope": "Synthetic metadata and module-loading regressions; not actual Chromium execution."
+  },
+  "staticEvidence": [
+    {
+      "receipt": "/workspace/scratch/aaf202a267b2/production-evidence/role-contract-final-types.json",
+      "sha256": "64f1539e5f5d8f575e2623c7f851918fd6bdb7dce31c0f3dfb56495e0278be37",
+      "exitCode": 0,
+      "inputsUnchanged": true
+    },
+    {
+      "receipt": "/workspace/scratch/aaf202a267b2/production-evidence/role-contract-final-format.json",
+      "sha256": "54b39a2d8490c3474b9058c5b969d0ec7f57533a77f2551cf6e10e57117532c4",
+      "exitCode": 0,
+      "inputsUnchanged": true
+    },
+    {
+      "receipt": "/workspace/scratch/aaf202a267b2/production-evidence/role-contract-final-lint.json",
+      "sha256": "eb5ee4f88245e95a3f0fb464068d56735b4d1460d6885397d9fa5a3d2846062a",
+      "exitCode": 0,
+      "inputsUnchanged": true
+    }
+  ],
+  "protectedScope": {
+    "providerCapabilitiesUnchanged": true,
+    "providerCapabilitiesSha256": "950949a26ba80a0155b02f518dc526ea12ef3cb8691d5c64a05d29debc13dcaa",
+    "providerAcceptanceNotClaimed": true,
+    "pr4MutationsByReviewer": false
+  },
+  "acceptanceConditions": [
+    "Run fresh actual Chromium and source-bound task qualification against the final source.",
+    "Require passing production geometry, all thirty-two fixture/look/theme quality cells, release-bundle checks and affected dependencies before recording concrete production rendering acceptance.",
+    "Keep provider-driven synthesis/archive/capability acceptance separate and preserve the original failed hosted run."
+  ],
+  "reviewOperations": {
+    "heavyChecksRun": false,
+    "repositoryEdits": false,
+    "commitsOrPublication": false,
+    "writtenArtifact": "This receipt only, outside the repository in the explicitly requested production-evidence directory."
+  }
+}

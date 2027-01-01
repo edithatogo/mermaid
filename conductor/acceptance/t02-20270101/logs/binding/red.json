@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts"
+  ],
+  "exitCode": 1,
+  "scope": "Production database and parser binding tests before implementation"
+}

@@ -138,6 +138,113 @@ describe('contrast and bundle assurance', () => {
 });
 
 describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fixture', () => {
+  it('audits actual edge/title owners and transformed viewport clipping without excluding text', async () => {
+    const root = await workspace();
+    const fixtureModule = fileURLToPath(
+      new URL('./fixtures/browser/fixture-runtime.mjs', import.meta.url)
+    );
+    await writeFile(path.join(root, 'runtime.mjs'), await readFile(fixtureModule));
+    const variants = [
+      'ok',
+      'skew',
+      'unbound-edge',
+      'clipped-edge',
+      'clipped-title',
+      'node-overlap',
+      'label-overlap',
+      'slice',
+      'skew-clipped',
+    ];
+    await writeFile(
+      path.join(root, 'manifest.json'),
+      JSON.stringify({
+        schemaVersion: 1,
+        diagramId: 'fixture',
+        browser: {
+          module: 'runtime.mjs',
+          fixtures: variants.map((id) => ({
+            id,
+            source: `fixture owners ${id === 'ok' ? '' : id}`,
+            minNodes: 2,
+            minLabels: 4,
+            minEdges: 1,
+          })),
+        },
+      })
+    );
+    const report = await verifySvgGeometry({ root, manifest: 'manifest.json', seed: 42 });
+    const failures = (id: string) =>
+      report.diagnostics.filter((failure) => failure.details?.fixture === id);
+    expect(report.status).toBe('fail');
+    expect(failures('ok')).toEqual([]);
+    expect(failures('skew')).toEqual([]);
+    expect(failures('unbound-edge').some((failure) => failure.code === 'UNBOUND_LABEL')).toBe(true);
+    for (const variant of ['clipped-edge', 'clipped-title', 'slice', 'skew-clipped']) {
+      expect(
+        failures(variant).some((failure) => failure.code === 'LABEL_VIEWPORT_OVERFLOW'),
+        variant
+      ).toBe(true);
+    }
+    expect(failures('node-overlap').some((failure) => failure.code === 'LABEL_NODE_OVERLAP')).toBe(
+      true
+    );
+    expect(failures('label-overlap').some((failure) => failure.code === 'LABEL_OVERLAP')).toBe(
+      true
+    );
+    expect(report.measurements.fixtures).toEqual(
+      variants.map((fixture) => ({
+        fixture,
+        nodes: 2,
+        labels: 4,
+        edges: 1,
+        approximatedOutlines: 0,
+      }))
+    );
+  }, 60000);
+
+  it('does not admit invalid non-node owner annotations in actual SVG text', async () => {
+    const root = await workspace();
+    await writeFile(
+      path.join(root, 'runtime.mjs'),
+      await readFile(
+        fileURLToPath(new URL('./fixtures/browser/fixture-runtime.mjs', import.meta.url))
+      )
+    );
+    for (const variant of [
+      'missing-edge',
+      'wrong-root',
+      'unknown-owner',
+      'conflicting-node',
+      'duplicate-edge',
+    ]) {
+      await writeFile(
+        path.join(root, 'manifest.json'),
+        JSON.stringify({
+          schemaVersion: 1,
+          diagramId: 'fixture',
+          browser: {
+            module: 'runtime.mjs',
+            fixtures: [
+              {
+                id: variant,
+                source: `fixture owners ${variant}`,
+                minNodes: 2,
+                minLabels: 4,
+                minEdges: 1,
+              },
+            ],
+          },
+        })
+      );
+      const report = await verifySvgGeometry({ root, manifest: 'manifest.json', seed: 42 });
+      expect(['fail', 'blocked'], variant).toContain(report.status);
+      expect(
+        report.diagnostics.some((failure) => failure.message.includes('INVALID_LABEL_OWNER')),
+        variant
+      ).toBe(true);
+    }
+  }, 60000);
+
   it('runs geometry positives and negative cases in Chromium', async () => {
     const root = await workspace();
     const fixtureModule = fileURLToPath(

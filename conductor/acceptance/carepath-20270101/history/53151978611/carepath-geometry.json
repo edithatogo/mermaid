@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "gate": "svg-geometry",
+  "status": "blocked",
+  "startedAt": "2027-01-01T14:37:48.913Z",
+  "finishedAt": "2027-01-01T14:37:49.803Z",
+  "diagnostics": [
+    {
+      "code": "GATE_EXECUTION_ERROR",
+      "message": "page.evaluate: ReferenceError: __name is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:477)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    }
+  ],
+  "measurements": {}
+}

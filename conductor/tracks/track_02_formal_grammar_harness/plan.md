@@ -12,10 +12,22 @@
 
 ## Production qualification
 
-- [ ] Generate a real diagram parser using the actual Mermaid helper and a factory-bound DB.
-- [ ] Verify its adapter imports production code and independently constructs expectations.
-- [ ] Run all three gates against that diagram, retaining seed, counts, timing, location, and isolation evidence.
-- [ ] Run the diagram's own Vitest tests and repository TypeScript checks.
+The `carepath-v0.md` contract defines the authorised production target.
+Hosted run `53166687532` qualified all twelve T02 tasks at source
+`842108e89f36bc0fdc6cc97d4660fff9fae9fd21`. The production suite passed 294 tests;
+grammar analysis, fuzz and DB isolation passed with seed `20270101`, 1,000 valid
+cases, 1,000 mutations and a maximum observed parse latency of 7.718088 ms
+against the unchanged exclusive 15 ms ceiling. See the
+[manual production checkpoint](../../acceptance/carepath-20270101/README.md).
+
+The earlier local fuzz runs exceeded that ceiling and remain failed historical
+attempts in [the dated implementation evidence](../../acceptance/t02-20270101/README.md).
+Manual grammar qualification does not complete provider tasks T04-07–09.
+
+- [x] Generate a real diagram parser using the actual Mermaid helper and a factory-bound DB.
+- [x] Verify its adapter imports production code and independently constructs expectations.
+- [x] Run all three gates against that diagram, retaining seed, counts, timing, location, and isolation evidence.
+- [x] Run the diagram's own Vitest tests and repository TypeScript checks.
 
 ## Exact commands
 
@@ -34,13 +46,16 @@ pnpm exec tsx skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts 
   --manifest skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json --report grammar-isolation-report.json
 ```
 
-After a real `carepath` implementation exists:
+Production `carepath` qualification:
 
 ```bash
 pnpm exec tsx scripts/conductor-gate-runner.ts --root . --name carepath --phase grammar \
   --manifest packages/mermaid/src/diagrams/carepath/validation/manifest.json \
   --report conductor/carepath-grammar-report.json
-pnpm exec vitest run packages/mermaid/src/diagrams/carepath
+pnpm exec vitest run --config packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts
+pnpm exec tsc -p packages/parser/tsconfig.json --emitDeclarationOnly
+pnpm exec tsc -p packages/mermaid/tsconfig.json --noEmit
+pnpm exec tsc -p packages/mermaid/tsconfig.validation.json --noEmit
 pnpm test:check:tsc
 ```
 
@@ -60,13 +75,13 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T02-02 — Shadowed-token rejection](../../tasks/T02-02.md) — `python3 scripts/conductor-task.py --verify T02-02`
 - [x] [T02-03 — LL(k) ambiguity rejection](../../tasks/T02-03.md) — `python3 scripts/conductor-task.py --verify T02-03`
 - [x] [T02-04 — Structured error span enforcement](../../tasks/T02-04.md) — `python3 scripts/conductor-task.py --verify T02-04`
-- [!] [T02-05 — Valid-input fuzz and semantic oracle](../../tasks/T02-05.md) — `python3 scripts/conductor-task.py --verify T02-05`
-- [!] [T02-06 — Single-token mutation safety](../../tasks/T02-06.md) — `python3 scripts/conductor-task.py --verify T02-06`
+- [x] [T02-05 — Valid-input fuzz and semantic oracle](../../tasks/T02-05.md) — `python3 scripts/conductor-task.py --verify T02-05`
+- [x] [T02-06 — Single-token mutation safety](../../tasks/T02-06.md) — `python3 scripts/conductor-task.py --verify T02-06`
 - [x] [T02-07 — Bounded parser process supervisor](../../tasks/T02-07.md) — `python3 scripts/conductor-task.py --verify T02-07`
 - [x] [T02-08 — Instance-scoped accessibility state isolation](../../tasks/T02-08.md) — `python3 scripts/conductor-task.py --verify T02-08`
-- [ ] [T02-09 — Real diagram tokens and lexer](../../tasks/T02-09.md) — `python3 scripts/conductor-task.py --verify T02-09`
-- [ ] [T02-10 — Real diagram CST parser and visitor](../../tasks/T02-10.md) — `python3 scripts/conductor-task.py --verify T02-10`
-- [ ] [T02-11 — Production DB and parser helper binding](../../tasks/T02-11.md) — `python3 scripts/conductor-task.py --verify T02-11`
-- [ ] [T02-12 — Qualify real diagram grammar and DB](../../tasks/T02-12.md) — `python3 scripts/conductor-task.py --verify T02-12`
+- [x] [T02-09 — Real diagram tokens and lexer](../../tasks/T02-09.md) — `python3 scripts/conductor-task.py --verify T02-09`
+- [x] [T02-10 — Real diagram CST parser and visitor](../../tasks/T02-10.md) — `python3 scripts/conductor-task.py --verify T02-10`
+- [x] [T02-11 — Production DB and parser helper binding](../../tasks/T02-11.md) — `python3 scripts/conductor-task.py --verify T02-11`
+- [x] [T02-12 — Qualify real diagram grammar and DB](../../tasks/T02-12.md) — `python3 scripts/conductor-task.py --verify T02-12`
 
 <!-- conductor:atomic-tasks:end -->

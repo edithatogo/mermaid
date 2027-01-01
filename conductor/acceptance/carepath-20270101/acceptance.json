@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-01T16:48:59.807011+00:00",
+  "status": "pass",
+  "profile": "installed_infrastructure_and_manually_implemented_carepath",
+  "sourceCommit": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+  "sourceTree": "5e1f7e24821240b720faaed4c1de2039df589994",
+  "qualificationRunId": 53166687532,
+  "qualifiedTaskCount": 36,
+  "catalogueTaskCount": 42,
+  "installedProfileTaskCount": 39,
+  "tasksVerified": [
+    "T01-01",
+    "T01-02",
+    "T01-03",
+    "T01-04",
+    "T01-05",
+    "T01-06",
+    "T01-07",
+    "T01-08",
+    "T02-01",
+    "T02-02",
+    "T02-03",
+    "T02-04",
+    "T02-05",
+    "T02-06",
+    "T02-07",
+    "T02-08",
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T02-12",
+    "T03-01",
+    "T03-02",
+    "T03-03",
+    "T03-04",
+    "T03-05",
+    "T03-06",
+    "T03-07",
+    "T03-08",
+    "T03-09",
+    "T03-10",
+    "T04-01",
+    "T04-02",
+    "T04-03",
+    "T04-04",
+    "T04-05",
+    "T04-06"
+  ],
+  "requestedImplementationTasks": [
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T03-09"
+  ],
+  "trackCompletion": {
+    "track_02_formal_grammar_harness": {
+      "status": "completed",
+      "qualifiedTasks": 12
+    },
+    "track_03_geometry_visual_quality": {
+      "status": "completed",
+      "qualifiedTasks": 10
+    }
+  },
+  "tests": {
+    "harness": {
+      "numTotalTestSuites": 30,
+      "numPassedTestSuites": 30,
+      "numFailedTestSuites": 0,
+      "numPendingTestSuites": 0,
+      "numTotalTests": 163,
+      "numPassedTests": 163,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "success": true
+    },
+    "carepath": {
+      "numTotalTestSuites": 17,
+      "numPassedTestSuites": 17,
+      "numFailedTestSuites": 0,
+      "numPendingTestSuites": 0,
+      "numTotalTests": 294,
+      "numPassedTests": 294,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "success": true
+    }
+  },
+  "grammar": {
+    "analysis": "pass",
+    "fuzz": "pass",
+    "isolation": "pass",
+    "seed": 20270101,
+    "validCases": 1000,
+    "mutationCases": 1000,
+    "maximumParseMs": 7.71808800000008,
+    "exclusiveParseLimitMs": 15
+  },
+  "geometry": {
+    "status": "pass",
+    "fixtures": [
+      {
+        "fixture": "basic",
+        "nodes": 3,
+        "labels": 6,
+        "edges": 2,
+        "approximatedOutlines": 0
+      },
+      {
+        "fixture": "graph-features",
+        "nodes": 3,
+        "labels": 8,
+        "edges": 4,
+        "approximatedOutlines": 0
+      },
+      {
+        "fixture": "wide-title",
+        "nodes": 1,
+        "labels": 2,
+        "edges": 0,
+        "approximatedOutlines": 0
+      },
+      {
+        "fixture": "unicode-multiline",
+        "nodes": 2,
+        "labels": 4,
+        "edges": 1,
+        "approximatedOutlines": 0
+      }
+    ],
+    "diagnostics": []
+  },
+  "quality": {
+    "status": "pass",
+    "browserVersion": "159.0.8154.6",
+    "cells": 32,
+    "fixtures": 4,
+    "looks": 2,
+    "themes": 4,
+    "minimumContrast": 7.867507073708571,
+    "diagnostics": [],
+    "cellViolations": 0,
+    "axeIncomplete": [
+      "color-contrast"
+    ],
+    "bundle": {
+      "baseline": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4:inputs-sha256:ebd42d8bebfb67ab2d7feb2ec24dc3e42390252911915529b0e06686834f45ce",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "candidate": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21:inputs-sha256:bd79cd40ec04ca54416bc1344d28d84239d141e87d390020673a2fb27d70d58b",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "previousBytes": 754827,
+      "currentBytes": 755316,
+      "addedBytes": 489,
+      "strictBudgetBytes": 500,
+      "diagramChunks": [
+        "conductor/.runtime/carepath-production-20270101/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-KHGFQVRE.mjs"
+      ],
+      "detectorChunks": [
+        "conductor/.runtime/carepath-production-20270101/candidate/chunks/mermaid.esm.min.mjs"
+      ],
+      "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+    }
+  },
+  "workflows": [
+    {
+      "id": 53166687532,
+      "name": "Installed Mermaid Conductor acceptance",
+      "head_sha": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/mermaid/actions/runs/53166687532",
+      "created_at": "2027-01-01T16:33:53Z",
+      "updated_at": "2027-01-01T16:45:16Z"
+    },
+    {
+      "id": 53166687410,
+      "name": "Unit Tests",
+      "head_sha": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/mermaid/actions/runs/53166687410",
+      "created_at": "2027-01-01T16:33:53Z",
+      "updated_at": "2027-01-01T16:40:00Z"
+    },
+    {
+      "id": 53166687520,
+      "name": "Lint",
+      "head_sha": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/edithatogo/mermaid/actions/runs/53166687520",
+      "created_at": "2027-01-01T16:33:53Z",
+      "updated_at": "2027-01-01T16:37:16Z"
+    }
+  ],
+  "acceptance": {
+    "productionGrammarAcceptance": true,
+    "productionRenderingAcceptance": true,
+    "productionDiagramAcceptance": false,
+    "providerInvoked": false
+  },
+  "separateWork": {
+    "providerTasks": [
+      "T04-07",
+      "T04-08",
+      "T04-09"
+    ],
+    "portableOverlayTasks": [
+      "T04-10",
+      "T04-11",
+      "T04-12"
+    ],
+    "providerLane": "Separate active work; this manual qualification does not assess or accept its current state.",
+    "capabilitiesChanged": false,
+    "futureCheckpointQualification": "Required for the later documentation/evidence commit; not represented as completed by this implementation run.",
+    "rcagentReceiving": "Separate exact-source receiving checks remain required at checkpoint preparation."
+  },
+  "evidence": {
+    "origin": "artifact-origin.json",
+    "memberInventory": "archive-members-sha256.json",
+    "sourceBinding": "source-binding.json",
+    "taskReceipts": "hosted/53166687532/task-receipts",
+    "localRecords": {
+      "review-inputs-v9.json": {
+        "retainedPath": "local/review-inputs-v9.json",
+        "bytes": 11910,
+        "sha256": "a33ffadcdfbf411033378629be3bb58baccc62df04c419112bf990ff004bd699"
+      },
+      "agent-review-role-fallback-scope-v9.json": {
+        "retainedPath": "local/agent-review-role-fallback-scope-v9.json",
+        "bytes": 8055,
+        "sha256": "2105e79460e82e2bd5053d0a799ea2e75cf9366b9726975bcd89a23a3790b924"
+      },
+      "role-contract-red.json": {
+        "retainedPath": "local/role-contract-red.json",
+        "bytes": 9656,
+        "sha256": "986d34d7ca78a44a2dc31e1afcc51d304fa3632e2f21dc69798606e8f2202947"
+      },
+      "role-contract-red-vitest.json": {
+        "retainedPath": "local/role-contract-red-vitest.json",
+        "bytes": 23014,
+        "sha256": "ca5df24b106d1db0cf8dc02463d31e6fb29f4ec7f8e5f4658a1d849981a18220"
+      },
+      "role-contract-final-green.json": {
+        "retainedPath": "local/role-contract-final-green.json",
+        "bytes": 9680,
+        "sha256": "eaeeeed5a7f2041b628a522b3021f3692958688daaac843351f07bb06273b22d"
+      },
+      "role-contract-final-green-vitest.json": {
+        "retainedPath": "local/role-contract-final-green-vitest.json",
+        "bytes": 19877,
+        "sha256": "46047d6616bc7f70ccd9183663928b6a3a31586be9ae5f0ab266c74308a17609"
+      },
+      "role-contract-final-types.json": {
+        "retainedPath": "local/role-contract-final-types.json",
+        "bytes": 9062,
+        "sha256": "64f1539e5f5d8f575e2623c7f851918fd6bdb7dce31c0f3dfb56495e0278be37"
+      },
+      "role-contract-final-format.json": {
+        "retainedPath": "local/role-contract-final-format.json",
+        "bytes": 9446,
+        "sha256": "54b39a2d8490c3474b9058c5b969d0ec7f57533a77f2551cf6e10e57117532c4"
+      },
+      "role-contract-final-lint.json": {
+        "retainedPath": "local/role-contract-final-lint.json",
+        "bytes": 9393,
+        "sha256": "eb5ee4f88245e95a3f0fb464068d56735b4d1460d6885397d9fa5a3d2846062a"
+      },
+      "role-catalog-validation.json": {
+        "retainedPath": "local/role-catalog-validation.json",
+        "bytes": 2479,
+        "sha256": "3eb52d0bf31b975a10e2801fc9c68e5f6081473eed98ab2cf0df3bbdd4f7bc8d"
+      },
+      "github-workflows-842108e.json": {
+        "retainedPath": "local/github-workflows-842108e.json",
+        "bytes": 54715,
+        "sha256": "12f3768b2f562a98792fc0a97c8cbb282a310c4ca89896597911388ee7348da8",
+        "normalization": {
+          "change": "Removed one trailing blank line; parsed API data is unchanged.",
+          "originalBytes": 54716,
+          "originalSha256": "3cdd70bd282decbc307108404f3db0f9b0c53de3413b91f3194b264ae2fda20b",
+          "originalRetention": "External production evidence bundle: github-workflows-842108e.json"
+        }
+      },
+      "carepath-hosted-53166687532-summary.json": {
+        "retainedPath": "local/carepath-hosted-53166687532-summary.json",
+        "bytes": 23090,
+        "sha256": "e3dc40d01aac32923c9f4ce3672f62256ace1da60d50bd78947d241247b10526"
+      }
+    },
+    "priorAttempts": "prior-attempts.json"
+  },
+  "limitations": [
+    "Carepath is a project-defined labelled directed multigraph for synthetic engineering examples, with no clinical interpretation or clinical pathway standard.",
+    "Finite property-based samples, browser geometry, accessibility and defensive fixtures do not establish universal correctness, security or aesthetic quality.",
+    "Axe color-contrast incompleteness is retained; independent computed contrast measurements passed.",
+    "Agent reviews share project context and do not constitute independent human or clinical review."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation/stderr-routing-validation.stdout.log",
+  "originalBytes": 227,
+  "originalSha256": "f0776969fe3ed236cce0b42c5f3692cce1dc63ea11062b34f896b3b617bf41c3",
+  "encoding": "utf-8",
+  "text": "\n RUN  v4.1.12 /workspace/scratch/e734fc994acf/mermaid\n\n\n Test Files  1 passed (1)\n      Tests  41 passed (41)\n   Start at  23:48:39\n   Duration  4.33s (transform 171ms, setup 59ms, import 2.72s, tests 1.23s, environment 2ms)\n\n"
+}

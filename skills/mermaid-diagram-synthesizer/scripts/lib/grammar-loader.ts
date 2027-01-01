@@ -1,3 +1,5 @@
+import type { Lexer } from 'chevrotain';
+import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { existingWithinRoot, jsonFile, withinRoot } from './gate.js';
 import type { GateOptions } from './gate.js';
@@ -85,6 +87,20 @@ export async function loadGrammarAdapter(
     throw new Error('At least two distinct isolation cases are required.');
   }
   return adapter as unknown as GrammarAdapter;
+}
+
+/** Use the adapter's installed dependency so token categories retain their owning runtime. */
+export async function loadGrammarLexerConstructor(
+  root: string,
+  manifest: GrammarManifest
+): Promise<typeof Lexer> {
+  const adapterUrl = pathToFileURL(await existingWithinRoot(root, manifest.grammar.adapter));
+  const filename = createRequire(adapterUrl).resolve('chevrotain');
+  const module: unknown = await import(pathToFileURL(filename).href);
+  if (!record(module) || typeof module.Lexer !== 'function') {
+    throw new Error('The adapter Chevrotain dependency must export a Lexer constructor.');
+  }
+  return module.Lexer as typeof Lexer;
 }
 
 /** Canonical JSON rejects hidden non-JSON state instead of silently discarding it. */

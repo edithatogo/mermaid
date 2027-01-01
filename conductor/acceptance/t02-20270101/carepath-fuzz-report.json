@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "gate": "fuzz",
+  "status": "fail",
+  "startedAt": "2027-01-01T12:53:23.302Z",
+  "finishedAt": "2027-01-01T12:53:27.451Z",
+  "diagnostics": [
+    {
+      "code": "VALID_FUZZ_FAILURE",
+      "message": "Error: Parse latency 28.328 ms is not less than 15 ms.",
+      "details": {
+        "seed": 20270101,
+        "path": "50",
+        "counterexample": [
+          {
+            "source": "%% generated leading comment\r\ncarepath %% trailing comment\r\ntitle: \"😀😀\\\\%😀 é😀😀\" %% trailing comment\r\naccTitle: \"😀%😀\" %% trailing comment\r\naccDescr: \"\\tText😀é \\\"a\\\"\\nText\\n  \\t😀a \\\\😀% 漢漢\" %% trailing comment\r\ncarepath --> stepper \"\" %% trailing comment\r\nstepper --> carepath \"\\\\%>\" %% trailing comment\r\ncarepath --> carepath \"><\" %% trailing comment\r\nstep stepper \"\\r\\\"\" %% trailing comment\r\nstep carepath \"漢<\\\\%漢<<\" %% trailing comment\r\nstep step \"\" %% trailing comment",
+            "expected": {
+              "nodes": [
+                {
+                  "id": "stepper",
+                  "label": "\r\""
+                },
+                {
+                  "id": "carepath",
+                  "label": "漢<\\%漢<<"
+                },
+                {
+                  "id": "step",
+                  "label": ""
+                }
+              ],
+              "edges": [
+                {
+                  "source": "carepath",
+                  "target": "stepper",
+                  "label": ""
+                },
+                {
+                  "source": "stepper",
+                  "target": "carepath",
+                  "label": "\\%>"
+                },
+                {
+                  "source": "carepath",
+                  "target": "carepath",
+                  "label": "><"
+                }
+              ],
+              "title": "😀😀\\%😀 é😀😀",
+              "accTitle": "😀%😀",
+              "accDescr": "\tText😀é \"a\"\nText\n😀a \\😀% 漢漢"
+            }
+          }
+        ],
+        "numRuns": 51
+      }
+    }
+  ],
+  "measurements": {
+    "diagramId": "carepath",
+    "seed": 20270101,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 50,
+    "mutations": {
+      "accepted": 0,
+      "rejected": 0
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 115,
+      "maximum": 28.3281750000001,
+      "p50": 0.6335790000002817,
+      "p95": 1.9510679999998501,
+      "p99": 5.1820590000002085
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "adapterSha256": "d14f97ced1e3b7520bf18aec87d9ce18250ef2daac45e3043c2d77e8044dab65"
+  }
+}

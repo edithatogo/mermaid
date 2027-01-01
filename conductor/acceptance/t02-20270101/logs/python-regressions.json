@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:56:29.756611+00:00",
+  "finishedAt": "2027-01-01T12:56:55.176783+00:00",
+  "elapsedSeconds": 25.420178099999703,
+  "exitCode": 0
+}

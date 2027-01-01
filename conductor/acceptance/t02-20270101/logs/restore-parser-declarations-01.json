@@ -1,0 +1,15 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "tsc",
+    "-p",
+    "packages/parser/tsconfig.json",
+    "--emitDeclarationOnly"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:51:23.980479+00:00",
+  "finishedAt": "2027-01-01T12:51:28.903943+00:00",
+  "elapsedSeconds": 4.9234622999997555,
+  "exitCode": 0
+}

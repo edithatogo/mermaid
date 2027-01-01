@@ -1,0 +1,19 @@
+{
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts"
+  ],
+  "exitCode": 0,
+  "scope": "Focused independent production adapter/oracle checks using the standalone Node environment; not full fuzz acceptance",
+  "owned_source_sha256": {
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json": "1120bbb0043b8e966ade87efaed186112e1f8cdf1778b6f6e786075b7b6a8f1a",
+    "packages/mermaid/src/diagrams/carepath/validation/adapter.ts": "9c2b1e739ad8f45876d107b84ea2691962fcfa6cdf06e2c5eb426048984bb052",
+    "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts": "66fb1d32e46f495738af50afd2f5c42d7c6eaa0da9d401162695a8e655461842",
+    "packages/mermaid/src/diagrams/carepath/validation/cases.ts": "fdecfc9d96de32338486763cb24850b219166772243d967f0f28a76b63919e98"
+  }
+}

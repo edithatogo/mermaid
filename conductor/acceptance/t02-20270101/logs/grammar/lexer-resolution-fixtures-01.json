@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "tests/grammar.test.ts",
+    "--testNamePattern",
+    "Chevrotain qualification"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid/skills/mermaid-diagram-synthesizer",
+  "started_at_utc": "2027-01-01T12:51:19.609067+00:00",
+  "returncode": 0,
+  "finished_at_utc": "2027-01-01T12:51:27.741025+00:00"
+}

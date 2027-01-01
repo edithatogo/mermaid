@@ -51,7 +51,7 @@ export const registerDiagram = (
   }
   diagrams[id] = diagram;
   if (detector) {
-    addDetector(id, detector);
+    addDetector(id, detector, undefined, diagram.db.literalText);
   }
   addStylesForDiagram(id, diagram.styles);
 

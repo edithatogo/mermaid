@@ -1,0 +1,68 @@
+{
+  "baseCommit": "94561d4564ff2b2324f79f03d1f1ad62a272c5e4",
+  "inputSha256": {
+    "conductor/task-catalog.json": "b4ba0c34476be01b99cbd173dfc093e5faf51b4fe2cddb4998d99fd17bb70061",
+    "conductor/tasks/T03-07.md": "d3e6d1a4baa50d206f44cfcfe46d60d2812ed53cc337726b33e3e8d8c874e5ee",
+    "conductor/tracks/track_03_geometry_visual_quality/plan.md": "896bc699b3dc67ff81797bfdc3c94cb454af00f8e960c6ea2f3e974b79ae3438",
+    "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md": "8da6793b2ed659477348f49bb1eba400a80d74778c1ed001a44be9e127aef6c8"
+  },
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.024005817000215757,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/conductor-task.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.09858390400040662,
+      "stdout": "{\"schemaVersion\": 1, \"status\": \"valid\", \"tasks\": 42}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/generate-task-pages.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.09373334900010377,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"current\",\n  \"tasks\": 42,\n  \"changed\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "corepack",
+        "pnpm",
+        "exec",
+        "prettier",
+        "--check",
+        "conductor/task-catalog.json",
+        "conductor/tasks/T03-07.md",
+        "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+        "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.5637292599985813,
+      "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+      "stderr": ""
+    }
+  ],
+  "inputAfterSha256": {
+    "conductor/task-catalog.json": "b4ba0c34476be01b99cbd173dfc093e5faf51b4fe2cddb4998d99fd17bb70061",
+    "conductor/tasks/T03-07.md": "d3e6d1a4baa50d206f44cfcfe46d60d2812ed53cc337726b33e3e8d8c874e5ee",
+    "conductor/tracks/track_03_geometry_visual_quality/plan.md": "896bc699b3dc67ff81797bfdc3c94cb454af00f8e960c6ea2f3e974b79ae3438",
+    "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md": "8da6793b2ed659477348f49bb1eba400a80d74778c1ed001a44be9e127aef6c8"
+  },
+  "inputsUnchanged": true
+}

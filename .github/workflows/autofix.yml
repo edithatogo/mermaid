@@ -30,6 +30,9 @@ jobs:
         env:
           CYPRESS_CACHE_FOLDER: .cache/Cypress
 
+      - name: Install isolated Conductor harness dependencies
+        run: npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+
       - name: Fix Linting
         shell: bash
         run: pnpm -w run lint:fix

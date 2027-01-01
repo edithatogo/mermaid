@@ -1,0 +1,16 @@
+{
+  "source": "carepath\rstep a \"A\"\rstep",
+  "diagnostic": [
+    {
+      "name": "NoViableAltException",
+      "message": "Expecting: one of these possible Token sequences:\n  1. [StepKeyword, Identifier]\n  2. [Identifier, Arrow]\n  3. [TitleKeyword]\n  4. [AccTitleKeyword]\n  5. [AccDescrKeyword]\nbut found: 'step'",
+      "token": {
+        "image": "step",
+        "line": 3,
+        "column": 1,
+        "offset": 20,
+        "endOffset": 23
+      }
+    }
+  ]
+}

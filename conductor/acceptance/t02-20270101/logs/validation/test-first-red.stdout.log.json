@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "validation/test-first-red.stdout.log",
+  "originalBytes": 194,
+  "originalSha256": "399068816ac5325fa5fad9b7fe3615bdf1e6ffdcd68956a0a3b6ff7ac074a7ed",
+  "encoding": "utf-8",
+  "text": "undefined\n\u2009ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL\u2009 Command was killed with SIGKILL (Forced termination): vitest run packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts\n"
+}

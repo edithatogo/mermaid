@@ -371,7 +371,8 @@
       "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts",
-        "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/shadowed-adapter.ts"
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/shadowed-adapter.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts"
       ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
@@ -639,27 +640,59 @@
       "title": "Real diagram tokens and lexer",
       "description": "Generate named tokens and lexer for carepath in the actual Mermaid diagrams directory; write failing lexical tests first and avoid JISON. Do not accept fixture-only parser tests; require real Mermaid TypeScript acceptance.",
       "dependsOn": ["T01-05", "T02-03"],
-      "reads": ["conductor/code_styleguides/chevrotain-parser.md"],
+      "reads": [
+        "conductor/code_styleguides/chevrotain-parser.md",
+        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/parser/tsconfig.json"
+      ],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts"
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts"
       ],
       "inputs": [
         "packages/mermaid/package.json",
-        "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+        "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
+        "pnpm-lock.yaml",
+        "packages/mermaid/tsconfig.json",
+        "packages/mermaid/tsconfig.validation.json",
+        "tsconfig.json"
       ],
       "testFirst": [
-        "npm",
-        "--prefix",
-        "skills/mermaid-diagram-synthesizer",
-        "test",
-        "--",
-        "tests/grammar.test.ts",
-        "-t",
-        "validates a complete grammar"
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts"
       ],
-      "verify": [["pnpm", "test:check:tsc"]],
-      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. This is source compile admission only; grammar, fuzz and isolation remain pending until T02-12.",
+      "verify": [
+        [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/grammar.test.ts",
+          "-t",
+          "validates a complete grammar"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts"
+        ],
+        ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
+        ["pnpm", "test:check:tsc"]
+      ],
+      "success": "Production tests and strict source/built-package TypeScript checks pass against current source. Preserve the actual test-first failure separately. Full grammar, fuzz and isolation qualification remains T02-12.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
     {
@@ -668,28 +701,60 @@
       "title": "Real diagram CST parser and visitor",
       "description": "Implement grammar rules, CST visitor and model builder in separately typed modules with negative and Unicode cases.",
       "dependsOn": ["T02-09"],
-      "reads": ["conductor/code_styleguides/chevrotain-parser.md"],
+      "reads": [
+        "conductor/code_styleguides/chevrotain-parser.md",
+        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/parser/tsconfig.json"
+      ],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts"
+        "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts"
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts",
+        "pnpm-lock.yaml",
+        "packages/mermaid/tsconfig.json",
+        "packages/mermaid/tsconfig.validation.json",
+        "tsconfig.json"
       ],
       "testFirst": [
-        "npm",
-        "--prefix",
-        "skills/mermaid-diagram-synthesizer",
-        "test",
-        "--",
-        "tests/grammar.test.ts",
-        "-t",
-        "rejects ambiguous alternatives"
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts"
       ],
-      "verify": [["pnpm", "test:check:tsc"]],
-      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. This is source compile admission only; grammar, fuzz and isolation remain pending until T02-12.",
+      "verify": [
+        [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/grammar.test.ts",
+          "-t",
+          "rejects ambiguous alternatives"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts"
+        ],
+        ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
+        ["pnpm", "test:check:tsc"]
+      ],
+      "success": "Production tests and strict source/built-package TypeScript checks pass against current source. Preserve the actual test-first failure separately. Full grammar, fuzz and isolation qualification remains T02-12.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
     {
@@ -698,29 +763,77 @@
       "title": "Production DB and parser helper binding",
       "description": "Implement instance-owned state, accTitle/accDescr/diagram title, clear(), real runChevrotainParse wrapper and independent adapter snapshots.",
       "dependsOn": ["T02-10"],
-      "reads": ["conductor/code_styleguides/db-state-isolation.md"],
+      "reads": [
+        "conductor/code_styleguides/db-state-isolation.md",
+        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/common/parser/runChevrotainParse.ts",
+        "packages/mermaid/src/diagrams/common/common.ts",
+        "packages/mermaid/src/diagrams/common/commonDb.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts",
+        "packages/parser/tsconfig.json"
+      ],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
         "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts"
+        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/cases.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts"
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
+        "pnpm-lock.yaml",
+        "packages/mermaid/tsconfig.json",
+        "packages/mermaid/tsconfig.validation.json",
+        "tsconfig.json",
+        "packages/mermaid/src/config.ts",
+        "packages/mermaid/src/defaultConfig.ts",
+        "packages/mermaid/src/config.type.ts",
+        "packages/mermaid/src/schemas/config.schema.yaml",
+        "packages/mermaid/src/utils.ts",
+        "packages/mermaid/src/diagrams/common",
+        "packages/mermaid/src/tests/setup.ts"
       ],
       "testFirst": [
-        "npm",
-        "--prefix",
-        "skills/mermaid-diagram-synthesizer",
-        "test",
-        "--",
-        "tests/grammar.test.ts",
-        "-t",
-        "Instance state isolation"
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts"
       ],
-      "verify": [["pnpm", "test:check:tsc"]],
-      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. This is source compile admission only; grammar, fuzz and isolation remain pending until T02-12.",
+      "verify": [
+        [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/grammar.test.ts",
+          "-t",
+          "Instance state isolation"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts"
+        ],
+        ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.validation.json", "--noEmit"],
+        ["pnpm", "test:check:tsc"]
+      ],
+      "success": "Production tests and strict source/built-package TypeScript checks pass against current source. Preserve the actual test-first failure separately. Full grammar, fuzz and isolation qualification remains T02-12.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
     {
@@ -731,27 +844,71 @@
       "dependsOn": ["T02-11"],
       "reads": [
         "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
-        "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts"
+        "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+        "packages/mermaid/src/diagrams/carepath/validation/cases.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
+        "packages/parser/tsconfig.json",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"
       ],
-      "writes": ["packages/mermaid/src/diagrams/carepath/validation/manifest.json"],
+      "writes": [
+        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+        "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/tsconfig.validation.json",
+        ".build/jsonSchema.ts",
+        "packages/mermaid/tsconfig.json",
+        "eslint.config.js",
+        ".prettierignore",
+        ".github/workflows/test.yml",
+        ".github/workflows/mermaid-conductor-acceptance.yml",
+        ".cspell/mermaid-terms.txt"
+      ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
         "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
-        "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json"
+        "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
+        "packages/mermaid/src/diagrams/carepath/parser",
+        "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
+        ".vite/jsonSchemaPlugin.ts",
+        ".build/jsonSchema.ts",
+        "pnpm-lock.yaml",
+        "packages/mermaid/tsconfig.json",
+        "tsconfig.json",
+        "packages/mermaid/src/config.ts",
+        "packages/mermaid/src/defaultConfig.ts",
+        "packages/mermaid/src/config.type.ts",
+        "packages/mermaid/src/schemas/config.schema.yaml",
+        "packages/mermaid/src/utils.ts",
+        "packages/mermaid/src/diagrams/common",
+        "packages/mermaid/src/tests/setup.ts"
       ],
       "testFirst": [
-        "node",
-        "--import",
-        "tsx",
-        "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
-        "--root",
-        ".",
-        "--manifest",
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
-        "--report",
-        "conductor/carepath-grammar-report.json"
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts"
       ],
       "verify": [
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/"
+        ],
+        ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.validation.json", "--noEmit"],
+        ["pnpm", "test:check:tsc"],
         [
           "node",
           "--import",
@@ -774,7 +931,9 @@
           "--manifest",
           "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
           "--report",
-          "conductor/carepath-fuzz-report.json"
+          "conductor/carepath-fuzz-report.json",
+          "--seed",
+          "20270101"
         ],
         [
           "node",
@@ -789,23 +948,29 @@
           "conductor/carepath-isolation-report.json"
         ]
       ],
-      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
+      "success": "All production Vitest tests execute without skips; strict source and validation TypeScript checks, built-package checks, real grammar analysis, at least 1000 valid and 1000 mutated inputs at seed 20270101 within the unchanged 15 ms parse budget, and DB isolation pass. Preserve source-bound receipts and actual reports; this qualifies grammar/DB only, with rendering and provider acceptance remaining separate.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
     {
       "id": "T03-01",
       "track": "track_03_geometry_visual_quality",
       "title": "Exact SVG coordinates and transform tests",
-      "description": "Check getBBox/getCTM geometry, point containment and supported transforms; any unknown effects fail explicitly.",
+      "description": "Check getBBox/getCTM geometry, point containment and supported transforms. Preserve node containment while resolving explicit edge/title ownership, transformed viewport bounds and non-node text collisions; unknown effects and missing or contradictory ownership fail explicitly.",
       "dependsOn": ["T01-01"],
-      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"],
+      "reads": [
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+        "conductor/tracks/track_03_geometry_visual_quality/spec.md"
+      ],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
-        "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts"
       ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts"
       ],
       "testFirst": [
         "npm",
@@ -990,10 +1155,18 @@
       "description": "Start real Playwright Chromium, render positive and negative SVG cases, verify no skipped cases, and record the browser process status.",
       "dependsOn": ["T03-01", "T03-02", "T03-03"],
       "reads": ["skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"],
-      "writes": ["skills/mermaid-diagram-synthesizer/tests/quality.test.ts"],
+      "writes": [
+        "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"
+      ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
-        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
       ],
       "testFirst": [
         "npm",
@@ -1001,7 +1174,8 @@
         "skills/mermaid-diagram-synthesizer",
         "test",
         "--",
-        "tests/quality.test.ts"
+        "tests/quality.test.ts",
+        "tests/browser-cli-runtime.test.ts"
       ],
       "verify": [
         [
@@ -1010,7 +1184,8 @@
           "skills/mermaid-diagram-synthesizer",
           "test",
           "--",
-          "tests/quality.test.ts"
+          "tests/quality.test.ts",
+          "tests/browser-cli-runtime.test.ts"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. Mandatory browser tests must execute (zero skipped); RUN_BROWSER_TESTS=1.",
@@ -1027,7 +1202,12 @@
       "description": "Exercise classic and handDrawn against default, dark, forest and neutral; require nonempty nodes, accessible names, contrast and axe results.",
       "dependsOn": ["T03-04", "T03-06"],
       "reads": ["skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"],
-      "writes": ["skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"],
+      "writes": [
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+        "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts"
+      ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
@@ -1038,7 +1218,9 @@
         "skills/mermaid-diagram-synthesizer",
         "test",
         "--",
-        "tests/quality.test.ts"
+        "tests/quality.test.ts",
+        "tests/quality-core.test.ts",
+        "tests/browser-runtime.test.ts"
       ],
       "verify": [
         [
@@ -1047,7 +1229,9 @@
           "skills/mermaid-diagram-synthesizer",
           "test",
           "--",
-          "tests/quality.test.ts"
+          "tests/quality.test.ts",
+          "tests/quality-core.test.ts",
+          "tests/browser-runtime.test.ts"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. Mandatory browser tests must execute (zero skipped); RUN_BROWSER_TESTS=1.",
@@ -1067,7 +1251,9 @@
       "writes": ["skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts"],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
-        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts"
       ],
       "testFirst": [
         "npm",
@@ -1098,31 +1284,100 @@
       "id": "T03-09",
       "track": "track_03_geometry_visual_quality",
       "title": "Real carepath renderer and registration",
-      "description": "Implement classic and Rough.js views, theme-only colours, measured text, scoped DOM, SVG viewport and preserved detector/config wiring.",
+      "description": "Implement classic and Rough.js views, theme-only colours, measured text, scoped DOM, SVG viewport and preserved detector/config wiring. Build the real packages before exercising native examples and registrations.",
       "dependsOn": ["T02-12", "T03-02"],
-      "reads": ["conductor/code_styleguides/d3-rough-renderer.md"],
+      "reads": [
+        "conductor/code_styleguides/d3-rough-renderer.md",
+        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+        "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+        "packages/mermaid/src/Diagram.ts",
+        "packages/mermaid/src/rendering-util/setupViewPortForSVG.ts"
+      ],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
         "packages/mermaid/src/diagrams/carepath/styles.ts",
         "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
         "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
-        "packages/mermaid/src/diagram-api/diagram-orchestration.ts"
+        "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
+        "vite.config.ts",
+        ".github/triage-labels.json",
+        "e2e/diagrams/carepath/pr-check/basic.mmd",
+        "e2e/diagrams/carepath/nightly-check/graph-features.mmd",
+        "packages/mermaid/src/docs/syntax/carepath.md",
+        ".changeset/carepath-production.md",
+        "packages/mermaid/src/diagram-api/types.ts",
+        "packages/mermaid/src/Diagram.ts",
+        "packages/mermaid/src/mermaidAPI.ts",
+        "packages/mermaid/src/preprocess.ts",
+        "packages/mermaid/src/diagram-api/detectType.ts",
+        "packages/mermaid/src/diagram-api/diagramAPI.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/jison.d.ts",
+        "packages/examples/src/examples/carepath.ts",
+        "packages/examples/src/index.ts",
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+        "docs/syntax/carepath.md",
+        "docs/config/setup/mermaid/interfaces/ExternalDiagramDefinition.md",
+        "docs/config/setup/mermaid/type-aliases/SVG.md",
+        "docs/config/setup/mermaid/type-aliases/SVGGroup.md",
+        "docs/syntax/all-examples.md",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
-        "packages/mermaid/src/schemas/config.schema.yaml"
+        "packages/mermaid/src/schemas/config.schema.yaml",
+        "packages/mermaid/src/diagrams/carepath/parser",
+        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagram-api/types.ts",
+        "pnpm-lock.yaml",
+        "packages/mermaid/tsconfig.json",
+        "packages/parser/tsconfig.json",
+        ".vite/jisonPlugin.ts",
+        "packages/examples/src/example.spec.ts",
+        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts"
       ],
       "testFirst": [
-        "npm",
-        "--prefix",
-        "skills/mermaid-diagram-synthesizer",
-        "test",
-        "--",
-        "tests/context.test.ts",
-        "-t",
-        "requires the exported diagram"
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts"
       ],
       "verify": [
+        ["pnpm", "build"],
+        ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "scripts/triage-labels.spec.ts",
+          "scripts/e2e-diagram-scope.spec.ts",
+          "packages/examples/src/example.spec.ts",
+          "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+          "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+          "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+          "--maxWorkers=1"
+        ],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
         ["pnpm", "test:check:tsc"],
         [
           "node",
@@ -1135,8 +1390,43 @@
           "carepath"
         ]
       ],
-      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
-      "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
+      "success": "All production parser/DB/renderer/registration tests execute with zero failures or skips; native detector and diagram inventory tests, strict source and built-package types and AST lint pass. The real built browser matrix and lazy-bundle gate retain their separate T03-10 receipts. Preserve the original missing-native-registration failure, source-bound results and independent review before marking complete.",
+      "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task.",
+      "requireTestsRunFor": [
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "scripts/triage-labels.spec.ts",
+          "scripts/e2e-diagram-scope.spec.ts",
+          "packages/examples/src/example.spec.ts",
+          "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+          "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+          "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+          "--maxWorkers=1"
+        ]
+      ]
     },
     {
       "id": "T03-10",
@@ -1146,7 +1436,12 @@
       "dependsOn": ["T03-05", "T03-07", "T03-08", "T03-09"],
       "reads": ["skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts"],
       "writes": ["packages/mermaid/src/diagrams/carepath/validation/manifest.json"],
-      "inputs": ["packages/mermaid/src/diagrams/carepath/validation/manifest.json"],
+      "inputs": [
+        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
+      ],
       "bundleManifest": "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
       "testFirst": [
         "node",

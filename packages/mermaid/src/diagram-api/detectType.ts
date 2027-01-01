@@ -64,16 +64,21 @@ export const detectType = function (text: string, config?: MermaidConfig): strin
  * @param diagrams - Diagrams to lazy load, and their detectors, in order of importance.
  */
 export const registerLazyLoadedDiagrams = (...diagrams: ExternalDiagramDefinition[]) => {
-  for (const { id, detector, loader } of diagrams) {
-    addDetector(id, detector, loader);
+  for (const { id, detector, loader, literalText } of diagrams) {
+    addDetector(id, detector, loader, literalText);
   }
 };
 
-export const addDetector = (key: string, detector: DiagramDetector, loader?: DiagramLoader) => {
+export const addDetector = (
+  key: string,
+  detector: DiagramDetector,
+  loader?: DiagramLoader,
+  literalText?: boolean
+) => {
   if (detectors[key]) {
     log.warn(`Detector with key ${key} already exists. Overwriting.`);
   }
-  detectors[key] = { detector, loader };
+  detectors[key] = { detector, loader, literalText };
   log.debug(`Detector with key ${key} added${loader ? ' with loader' : ''}`);
 };
 

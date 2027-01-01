@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "originalFile": "native-type-build-01.log",
+  "originalBytes": 240,
+  "originalSha256": "a1500a27e551c41e7f95218efe1d64c27df12ef40f840ec37c74441a241b595d",
+  "encoding": "utf-8",
+  "text": "Building types for parser\nBuilding types for mermaid\nBuilding types for mermaid-example-diagram\nBuilding types for mermaid-zenuml\nBuilding types for mermaid-layout-elk\nBuilding types for mermaid-layout-tidy-tree\nBuilding types for examples\n"
+}

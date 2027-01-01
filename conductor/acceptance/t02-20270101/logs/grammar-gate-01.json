@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+    "--root",
+    ".",
+    "--manifest",
+    "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+    "--report",
+    "conductor/carepath-grammar-report.json"
+  ],
+  "cwd": "/workspace/scratch/e734fc994acf/mermaid",
+  "startedAt": "2027-01-01T12:47:06.505115+00:00",
+  "finishedAt": "2027-01-01T12:47:14.259422+00:00",
+  "elapsedSeconds": 7.754310915000133,
+  "exitCode": 1
+}
