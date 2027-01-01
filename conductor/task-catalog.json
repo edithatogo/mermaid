@@ -771,7 +771,7 @@
       "id": "T02-11",
       "track": "track_02_formal_grammar_harness",
       "title": "Production DB and parser helper binding",
-      "description": "Implement instance-owned state, accTitle/accDescr/diagram title, clear(), real runChevrotainParse wrapper and independent adapter snapshots.",
+      "description": "Implement instance-owned state, accTitle/accDescr/diagram title, clear(), real runChevrotainParse wrapper and independent adapter snapshots. Require the public carepath-beta header while preserving the frozen internal carepath grammar and keyword identifiers; execute the explicit beta-header regression.",
       "dependsOn": ["T02-10"],
       "reads": [
         "conductor/code_styleguides/db-state-isolation.md",
@@ -1290,7 +1290,7 @@
       "id": "T03-09",
       "track": "track_03_geometry_visual_quality",
       "title": "Real carepath renderer and registration",
-      "description": "Complete the real carepath renderer using existing Dagre, scoped SVG text, measured boxes, theme colours and deterministic Rough.js outlines. Bind isolated diagram instances through the actual Mermaid lifecycle and retain literal labels. Qualify production tests, registration and standards-based graphics accessibility; preserve predecessor grammar. Verify public parse/render preprocessing and final SVG literal fidelity, EOF comments and metadata precedence while preserving legacy diagram preprocessing.",
+      "description": "Complete the real carepath renderer using existing Dagre, scoped SVG text, measured boxes, theme colours and deterministic Rough.js outlines. Bind isolated diagram instances through the actual Mermaid lifecycle and retain literal labels. Qualify production tests, registration and standards-based graphics accessibility; preserve predecessor grammar. Verify public parse/render preprocessing and final SVG literal fidelity, EOF comments and metadata precedence while preserving legacy diagram preprocessing. Keep packaging repeatable: regenerate parser declarations before the existing API Extractor rollup and verify two real packages with strict declaration checks.",
       "dependsOn": ["T02-12", "T03-02"],
       "reads": [
         "conductor/code_styleguides/d3-rough-renderer.md",
@@ -1693,7 +1693,7 @@
       "id": "T04-08",
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Run provider-backed sequential synthesis",
-      "description": "Drive the real carepath track from context to grammar to layout to quality; independently verify gate reports and phase commits before archive.",
+      "description": "Drive the real carepath track from context to grammar to layout to quality; independently verify gate reports and phase commits before archive. Reconcile the existing docs beta registry and canonical source-guide warning, then execute its existing policy tests without changing them. Reopen an accepted quality phase only through the explicit guarded controller path, retaining original attempts and acceptance history.",
       "dependsOn": ["T02-12", "T03-10", "T04-05", "T04-06", "T04-07"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/SKILL.md",
@@ -1703,7 +1703,14 @@
       "writes": [
         "packages/mermaid/src/diagrams/carepath",
         "conductor/tracks/archive",
-        "cspell.config.yaml"
+        "cspell.config.yaml",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
+        "packages/mermaid/src/docs/syntax/carepath.md",
+        ".changeset/conductor-carepath.md",
+        ".github/workflows/mermaid-conductor-synthesis.yml",
+        "tests/test_synthesis_workflow.py",
+        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+        "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts"
       ],
       "inputs": [
         "packages/mermaid/package.json",
@@ -1717,7 +1724,14 @@
         "packages/parser/tsconfig.json",
         "scripts/tsc-check.ts",
         "packages/mermaid/src/docs/syntax/carepath.md",
-        "tsconfig.json"
+        "tsconfig.json",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+        ".github/workflows/mermaid-conductor-synthesis.yml",
+        "tests/test_synthesis_workflow.py",
+        "tests/test_final_admission.py",
+        "scripts/verify-production-acceptance.py",
+        "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts"
       ],
       "testFirst": [
         "npm",
@@ -1730,6 +1744,35 @@
         "State records"
       ],
       "verify": [
+        [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/orchestration.test.ts",
+          "-t",
+          "Quality reopening"
+        ],
+        [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_synthesis_workflow.py",
+          "-v"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+          "--maxWorkers=1"
+        ],
         [
           "node",
           "--import",

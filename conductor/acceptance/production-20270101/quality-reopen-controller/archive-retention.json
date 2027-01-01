@@ -1,0 +1,9 @@
+{
+  "file": "controller-reopen-evidence.zip",
+  "bytes": 62736,
+  "sha256": "ae8debd00b27f0b2129ae790599adcaf1920dcc8426ead081110836f90884542",
+  "members": 20,
+  "libraryFileId": "libfile_fde3_f-8372daf05b288191a99fadfc0a6d377e_605af75a60648191a02355f2b028b722",
+  "sourceCommit": "b788e8c130777326b69a996d955e8512729b8cad",
+  "scope": "Original local TDD/qualification logs, exact committed sources, and one-commit Git bundle. Native production acceptance remains pending."
+}

@@ -1,0 +1,195 @@
+
+ RUN  v4.1.12 /workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor
+
+ ❯ packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts (72 tests | 1 failed) 79ms
+     × shows the beta notice on carepath only if it is beta 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 71 passed (72)
+   Start at  03:49:10
+   Duration  1.89s (transform 141ms, setup 101ms, import 74ms, tests 79ms, environment 1.20s)
+
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-example-diagram/src/exampleDiagramDb.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-example-diagram/src/exampleDiagramRenderer.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-example-diagram/src/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-CM6JP7SO.mjs' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/c4/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/class/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/eventmodeling/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/gantt/ganttDb.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/gantt/ganttRenderer.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/gantt/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/git/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/requirement/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/sankey/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/sequence/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/sequence/svgDraw.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/state/shapes.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/state/stateRenderer.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/state/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/timeline/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/timeline/svgDraw.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/timeline/timelineDb.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/user-journey/journeyDb.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/user-journey/styles.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/diagrams/user-journey/svgDraw.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/insertElementsForSize.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/clusters.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/clusters/swimlane.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/createLabel.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/edges.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/index.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-circle.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-ellipse.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-node.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-polygon.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-rect.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersection-query.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/markers.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/rendering-util/rendering-elements/orthogonalEdgeClipping.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/setupGraphViewbox.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/index.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-base.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-dark.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-default.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-forest.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-helpers.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-neo-dark.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-neo.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-neutral.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-redux-color.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-redux-dark-color.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-redux-dark.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/packages/mermaid/src/themes/theme-redux.js' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/scripts/e2e-diagram-scope.mjs' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/scripts/e2e-tier-scope.mjs' because it would overwrite input file.
+3:49:10 AM [vite] (client) warning: @rollup/plugin-typescript TS5055: Cannot write file '/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/scripts/triage-labels.mjs' because it would overwrite input file.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts > beta notices > shows the beta notice on carepath only if it is beta
+AssertionError: expected '---\ndescription: \'Draw synthetic di…' to match /^```warning\n.+ (?:is|are) in beta\.…/m
+
+- Expected:
+/^```warning\n.+ (?:is|are) in beta\. .+\n```$/m
+
++ Received:
+"---
+description: 'Draw synthetic directed graphs with labelled steps, transitions, Unicode text and accessible descriptions.'
+---
+
+# Carepath
+
+Carepath is a project-defined notation for synthetic directed graphs. It records supplied steps and labelled relationships. It has no clinical decision semantics and does not implement a clinical pathway, BPMN or NSGC pedigree standard. Its standards scope is the SVG representation and accessibility semantics described below.
+
+Use the `carepath-beta` header while this diagram type is in beta.
+
+## A complete example
+
+Start with `carepath-beta`, declare each step with a unique identifier and a quoted label, then connect identifiers using `-->` and a quoted transition label.
+
+```mermaid-example
+carepath-beta
+title: \"Synthetic report review\"
+accTitle: \"Report review graph\"
+accDescr: \"Draft connects to reference checking; reference checking connects to archiving.\"
+step draft \"Draft report\"
+step check \"Check references\"
+step archive \"Archive report\"
+draft --> check \"Ready\"
+check --> archive \"Complete\"
+```
+
+## Statements
+
+Each statement occupies one physical line. Blank lines, spaces, tabs and `%%` comments are allowed. A comment ends at the next line break; `%%` inside a quoted label remains text. LF, CRLF and CR line endings are accepted.
+
+| Statement                            | Meaning                                                     |
+| ------------------------------------ | ----------------------------------------------------------- |
+| `carepath-beta`                      | Required first statement, after any blank or comment lines. |
+| `step id \"Label\"`                    | Declare a step and its visible label.                       |
+| `source --> target \"Label\"`          | Declare a directed transition and its visible label.        |
+| `title: \"Title\"`                     | Set the optional visible diagram title.                     |
+| `accTitle: \"Accessible title\"`       | Set a short accessible name for the graphic.                |
+| `accDescr: \"Accessible description\"` | Explain the graph's content and relationships in text.      |
+
+Identifiers are case-sensitive and follow `[A-Za-z_][A-Za-z0-9_]*`. Labels use JSON double-quoted strings. A step identifier may be declared only once. Both transition endpoints must be declared somewhere in the document; declarations may appear after the transition that references them.
+
+Each metadata statement is optional and may appear at most once. Duplicate metadata, duplicate step identifiers, missing endpoints and incomplete statements are errors. Every transition requires a quoted label; `\"\"` creates a transition without a visible label.
+
+Mermaid frontmatter can provide a default title. A title passed to `mermaid.mermaidAPI.getDiagramFromText(source, { title: \"Title\" })` overrides the frontmatter title. An inline `title:` statement overrides either default; `title: \"\"` suppresses the visible title. Without a supplied title, no visible title is shown.
+
+## Unicode and line breaks
+
+Step, transition and title text can contain Unicode. Use JSON escapes such as `\\\"` for a quotation mark, `\\\\` for a backslash and `\\n` for a line break. Raw line breaks inside quoted strings are invalid.
+
+```mermaid-example
+carepath-beta
+title: \"Synthetic multilingual handover\\nRésumé — 東京\"
+accTitle: \"Multilingual engineering handover\"
+accDescr: \"Preparation connects to independent review, with long multilingual labels on the steps and transition.\"
+step prepare \"Prepare the complete résumé for the regional engineering team\\nÉquipe de Lyon — 東京 🧭\"
+step review \"Review the multilingual appendix and the supplied measurements\\n確認 — Καλημέρα\"
+prepare --> review \"Share the complete supporting material for independent review\\nÉléments joints — 資料\"
+```
+
+Labels are measured before their containers are laid out. There is no automatic line wrapping; add `\\n` where a line should break. The displayed glyphs depend on the fonts available in the browser.
+
+Step and transition labels are plain text. Text such as `<em>Example</em>` appears literally. Metadata passes through Mermaid's text sanitiser; use plain text for titles and descriptions as well.
+
+## Cycles, self-loops and parallel transitions
+
+A graph can contain cycles, self-loops, multiple transitions between the same pair of steps and disconnected steps. Repeated identical transition declarations remain separate transitions. An arrow records only the relationship supplied by the author; it does not infer timing, causation or a decision.
+
+```mermaid-example
+carepath-beta
+title: \"Synthetic review feedback\"
+accTitle: \"Review graph with feedback and an independent record\"
+accDescr: \"Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.\"
+step draft \"Draft\"
+step check \"Check\"
+step archive \"Archive\"
+step detached \"Independent record\"
+draft --> check \"First review\"
+draft --> check \"Second review\"
+check --> draft \"Revise\"
+check --> check \"Recheck\"
+check --> archive \"Accept\"
+```
+
+## Appearance
+
+Carepath provides the `classic` and `handDrawn` looks through Mermaid's existing configuration. Both use measured rectangular label containers. The hand-drawn look adds Rough.js outlines without changing the graph's steps or transitions. Colours come from the active Mermaid theme.
+
+Layout is automatic and left to right. The syntax does not provide custom node shapes, subgraphs, HTML labels, click handlers or per-step styling.
+
+## Accessibility and standards scope
+
+Provide both `accTitle` and `accDescr`. Describe significant branches, repeated transitions, cycles and disconnected components in the description rather than relying on their visual positions.
+
+Mermaid associates the accessible name and description with the generated SVG using `aria-labelledby` and `aria-describedby`. The outer graphic uses `graphics-document`, the structured graphic role defined by the [WAI-ARIA Graphics Module](https://www.w3.org/TR/graphics-aria-1.0/#graphics-document). The SVG `title` and `desc` elements provide descriptive content as defined in the [SVG document structure specification](https://www.w3.org/TR/SVG11/struct.html#DescriptionAndTitleElements). The separate `title:` statement creates visible text; it does not replace an accessible description.
+
+Text and its filled container must have sufficient contrast. [WCAG 2.2, Success Criterion 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) specifies at least 4.5:1 for ordinary text and 3:1 for qualifying large text. Check any custom theme against the actual rendered foreground and background colours.
+
+These SVG, role, description and text-contrast requirements define a rendering profile. They are not a claim of complete WCAG 2.2 conformance or clinical, BPMN or NSGC notation compliance. Browser automation cannot establish the accessibility of every authored graph or embedding page. Review the supplied descriptions, keyboard and screen-reader experience of the surrounding page, custom fonts and styles, and the diagram at the size users will read it.
+
+A header-only document is valid and produces an empty canvas. Add steps and meaningful descriptions to communicate a graph.
+"
+
+ ❯ packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts:36:24
+     34|     const markdown = readFileSync(join(syntaxDir, `${page}.md`), 'utf8…
+     35|     if (betaSyntaxPages.has(page)) {
+     36|       expect(markdown).toMatch(betaNotice);
+       |                        ^
+     37|     } else {
+     38|       expect(markdown).not.toMatch(stabilityClaim);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/reopen-quality-workflow-evidence.zip",
+  "file_id": "file_00000000267491faa631ede415c92125",
+  "library_file_id": "libfile_fde3_f-0b754f7e71008191b71e5021e66c5aa8_605af75a60648191a02355f2b028b722",
+  "file_name": "reopen-quality-workflow-evidence.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 371543,
+  "external_connectors_accessed": false
+}

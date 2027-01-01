@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/acceptance_panel",
+  "status": "approved_controller_component_for_native_requalification",
+  "commit": "b788e8c130777326b69a996d955e8512729b8cad",
+  "tree": "ff7f99ba968f37b881cd66828e4c7de6640c89d9",
+  "baseCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "authorEvidenceManifest": {
+    "path": "/workspace/scratch/14bbcaed3bb8/controller-reopen-evidence/evidence.json",
+    "sha256": "4b1d57f2249fcd953e66a4dd0cdd742b70fc7c71dd182175887ff11d195777af"
+  },
+  "sourceFiles": {
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "140dc2dace298565774723d33a90dce4b1ac817f6f230f76214c4e03e41894ac",
+      "bytes": 48308
+    },
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": {
+      "sha256": "67a65c6a48b319a27c913227dc87e457e938aacc595e9143ca5a46d7439eea74",
+      "bytes": 56989
+    }
+  },
+  "verifiedArtifactCount": 17,
+  "finalChecks": [
+    {
+      "command": "node --import tsx node_modules/vitest/vitest.mjs run tests/orchestration.test.ts",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen/skills/mermaid-diagram-synthesizer",
+      "exitCode": 0,
+      "log": "green-orchestration-final.log",
+      "passed": 58,
+      "logSha256": "2b825fdf920e5262fa0f005361225f7fc58f6d1a5652baf9011baabe957d1c0d"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen/skills/mermaid-diagram-synthesizer",
+      "exitCode": 0,
+      "log": "typecheck-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node node_modules/prettier/bin/prettier.cjs --check scripts/orchestrate-diagram.ts tests/orchestration.test.ts",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen/skills/mermaid-diagram-synthesizer",
+      "exitCode": 0,
+      "log": "format-final.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen",
+      "exitCode": 0,
+      "log": "eslint-final.log",
+      "note": "Only an existing baseline-browser-mapping dependency data-age notice; no ESLint errors.",
+      "logSha256": "4b26e86573abb5abbed064058ad9ba1b377a4eadbd38d84469a6bcecf2160deb"
+    }
+  ],
+  "reviewedBoundaries": {
+    "sameTrackExactOriginalNameDescriptionAndSpecificationHash": true,
+    "cleanWorktreeAndIndexNoActiveTwinNoPendingWork": true,
+    "fourCompletedPhasesOrderedDistinctExistingAncestorCommits": true,
+    "matchingAcceptedCapabilityBeforeWithdrawal": true,
+    "originalFiveAttemptBudgetPreservedQualityTwoBecomesThree": true,
+    "unicodeCodepointReasonBoundMatchesWorkflow": true,
+    "reasonRetainedInPendingProviderRequest": true,
+    "originalMutableReportsAndCapabilityBytesPreservedWithExclusiveCreation": true,
+    "oldAttemptAndProviderFilesPreserved": true,
+    "firstThreeAcceptedPhaseCommitsPreserved": true,
+    "capabilityWithdrawnBeforeSourceRepair": true,
+    "precommitFailureRestoresOriginalBytesAndIndex": true,
+    "laterArchiveFailureWithdrawsWorkingAndStagedAcceptance": true,
+    "qualityGateNamesOrderAndNumericThresholdsUnchanged": true,
+    "existingBetaDocsTestAddedOnlyToQualityDiagramTestCommand": true,
+    "noProviderWriteScopeExpansion": true,
+    "noNewDependencyOrWorkflow": true
+  },
+  "tddEvidence": {
+    "initialRed": {
+      "failed": 8,
+      "passed": 18,
+      "baselineControllerGitExact": true,
+      "uncommittedTestSnapshotRetained": false
+    },
+    "laterArchiveRed": "Actual failing-hook regression observed completed metadata after failure before guard; green verifies blocked metadata and absent capability in worktree and index.",
+    "historicalSourceBindingLimit": "Contemporaneous uncommitted source snapshots/hashes were not retained for the initial test file or late-archive RED. Original logs are retained; the recovered baseline is explicitly Git-derived, not represented as a contemporaneous capture.",
+    "finalGreen": "All58 orchestration tests, including all31 existing tests, pass on the final source identified by this commit and manifest."
+  },
+  "remainingAcceptance": [
+    "Integrate this exact component with the separately reviewed workflow/root preparation changes.",
+    "Run actual native reopen/provider quality3, unchanged ten sequential gates, archive admission, all39 task profile and current-head repository checks.",
+    "Complete protected source receiving and rcagent submodule receiving."
+  ],
+  "scope": "Read-only independent source and receipt integrity review; no tests, builds, browsers, providers or remote writes run by reviewer. State-machine fixture tests do not establish production/provider acceptance."
+}

@@ -60,7 +60,7 @@ jobs:
           if file.is_symlink():
               raise SystemExit('Control must be a regular tracked file')
           control = json.loads(file.read_text())
-          permitted = {'schemaVersion', 'name', 'spec', 'topology', 'track', 'previousRunId', 'response'}
+          permitted = {'schemaVersion', 'name', 'spec', 'topology', 'track', 'previousRunId', 'response', 'reopenQuality'}
           if (not isinstance(control, dict) or set(control) - permitted
               or control.get('schemaVersion') != 1
               or not isinstance(control.get('name'), str)
@@ -77,6 +77,10 @@ jobs:
           if response is not None and (not track or not isinstance(response, str)
               or not re.fullmatch(r'conductor/provider-responses/[a-f0-9]{32}\.json', response)):
               raise SystemExit('Invalid provider response path')
+          reason = control.get('reopenQuality')
+          if 'reopenQuality' in control and (not isinstance(reason, str) or not reason.strip()
+              or len(reason) > 2000 or not track or not previous or 'response' in control):
+              raise SystemExit('Quality reopening requires a bounded reason, exact resume, and no provider response')
           Path(os.environ['SYNTHESIS_EVIDENCE']).mkdir(parents=True, exist_ok=True)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write(f'previous_run={previous or ""}\n')
@@ -113,6 +117,8 @@ jobs:
           subprocess.run(['git', 'merge-base', '--is-ancestor', checkpoint['headCommit'], 'HEAD'], check=True)
           if checkpoint.get('status') == 'completed' and 'response' in control:
               raise SystemExit('A completed checkpoint cannot accept another provider response')
+          if 'reopenQuality' in control and checkpoint.get('status') != 'completed':
+              raise SystemExit('Only a completed checkpoint can explicitly reopen quality')
           target = root / 'conductor/.runtime'
           if target.exists():
               raise SystemExit('Restore requires a fresh runtime directory')
@@ -148,6 +154,8 @@ jobs:
           set -euo pipefail
           test "$(pnpm --version)" = '10.30.3'
           pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --filter mermaid rebuild canvas
+          pnpm --filter mermaid exec node -e "const { createCanvas } = require('canvas'); if (!createCanvas(2, 2).getContext('2d')) throw new Error('Canvas 2D initialization failed'); console.log('Canvas 2D initialized');"
           npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
           npm exec --prefix skills/mermaid-diagram-synthesizer -- playwright install --with-deps chromium
           bash scripts/bootstrap-conductor.sh
@@ -170,7 +178,6 @@ jobs:
           restore = Path(os.environ['SYNTHESIS_RESTORE'])
           checkpoint = json.loads((restore / 'checkpoint.json').read_text()) if control.get('previousRunId') else {}
           if checkpoint.get('status') == 'completed':
-              # Preserve the original archived phases; repeat only independent admission/task qualification.
               outcome = json.loads((restore / 'outcome.json').read_text())
               archived = f"conductor/tracks/archive/{control['track']}"
               if outcome.get('status') != 'completed' or outcome.get('track') != archived:
@@ -178,17 +185,32 @@ jobs:
               metadata = Path(archived) / 'metadata.json'
               if metadata.is_symlink() or not metadata.is_file():
                   raise SystemExit('The original archived track is missing')
-              (evidence / 'qualification-replay.json').write_text(json.dumps({
-                  'schemaVersion': 1, 'originalRunId': control['previousRunId'],
-                  'originalHeadCommit': checkpoint['headCommit'], 'track': archived,
-                  'controllerInvoked': False, 'providerInvoked': False,
-              }, indent=2)+'\n')
-          else:
+              if 'reopenQuality' in control:
+                  # Admit the original archive before the controller can reopen its quality phase.
+                  report = evidence / 'reopen-original-acceptance.json'
+                  audit = subprocess.run(['python3', 'scripts/verify-production-acceptance.py',
+                                          '--diagram', control['name'], '--track', archived,
+                                          '--report', str(report)], text=True, capture_output=True, check=False)
+                  (evidence / 'reopen-original-acceptance.log').write_text(audit.stdout + audit.stderr)
+                  (evidence / 'reopen-original-acceptance-exit.json').write_text(
+                      json.dumps({'exitCode': audit.returncode})+'\n')
+                  if audit.returncode != 0 or json.loads(report.read_text()).get('status') != 'pass':
+                      raise SystemExit('Original archived production acceptance failed; quality reopening is blocked')
+              else:
+                  # Preserve the archived phases; repeat only independent admission/task qualification.
+                  (evidence / 'qualification-replay.json').write_text(json.dumps({
+                      'schemaVersion': 1, 'originalRunId': control['previousRunId'],
+                      'originalHeadCommit': checkpoint['headCommit'], 'track': archived,
+                      'controllerInvoked': False, 'providerInvoked': False,
+                  }, indent=2)+'\n')
+          if checkpoint.get('status') != 'completed' or 'reopenQuality' in control:
               command = ['node', '--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts',
                          '--root', '.', '--name', control['name'], '--spec', control['spec']]
               if control.get('topology'):
                   command += ['--topology', control['topology']]
               command += ['--resume', control['track']] if control.get('track') else ['--adopt-existing']
+              if 'reopenQuality' in control:
+                  command += ['--reopen-quality', control['reopenQuality']]
               process = subprocess.run(command, text=True, capture_output=True, check=False)
               (evidence / 'controller.stdout.log').write_text(process.stdout)
               (evidence / 'controller.stderr.log').write_text(process.stderr)

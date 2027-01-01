@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/acceptance_panel",
+  "status": "confirmed_current_head_upstream_failure",
+  "sourceCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "affectedTasks": [
+    "T04-08",
+    "T04-09"
+  ],
+  "unitRuns": [
+    {
+      "jobId": 164638722705,
+      "runId": 53166529615,
+      "sourceBinding": "original native workflow metadata head SHA and failed conclusion",
+      "logFile": "/workspace/scratch/14bbcaed3bb8/final-functional-review/upstream-ci-e5182677/logs/job-164638722705.log",
+      "logSha256": "71a029d8f3b252a0ad0cf894b533f458ab54219aef6ff804f31805adb1f62587",
+      "logBytes": 691551,
+      "failedTestNames": [
+        " packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts > betaSyntaxPages > marks carepath as beta only if its keyword ends in -beta",
+        " packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts > beta notices > shows the beta notice on carepath only if it is beta"
+      ]
+    },
+    {
+      "jobId": 164638698845,
+      "runId": 53166521765,
+      "sourceBinding": "exact checkout SHA in original push log",
+      "logFile": "/workspace/scratch/14bbcaed3bb8/final-functional-review/upstream-ci-e5182677/logs/job-164638698845.log",
+      "logSha256": "e36c3681d7dfb3ed78ba096ca9a6c1092a7844bd3956ce9acbfdecede35b72d5",
+      "logBytes": 690749,
+      "failedTestNames": [
+        " packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts > betaSyntaxPages > marks carepath as beta only if its keyword ends in -beta",
+        " packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts > beta notices > shows the beta notice on carepath only if it is beta"
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
+      "sha256": "e895b3e8ab4be7ccc1ae9d41fad2838606e7943459c4ebf33e2096172c031973"
+    },
+    {
+      "path": "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+      "sha256": "e478e78f8d098ee125b6fe33a3a58cad7e33bc9c430614b43331c98d224024d9"
+    },
+    {
+      "path": "packages/mermaid/src/docs/syntax/carepath.md",
+      "sha256": "e2915069c9435cfe43eceeee71be45c91054f574f9fc42ed3f9d3e2a90260ade"
+    }
+  ],
+  "finding": "The beta registry omits Carepath, while the raw syntax guide uses mandatory carepath-beta and claims beta status without the canonical warning fence. The unchanged existing test detects the inconsistency.",
+  "repairBoundary": "Preserve original archive/attempt bytes; reopen the same track quality stage through explicit guarded controller transition, keep attempts monotonic, revoke accepted capability while pending, and acquire a fresh actual provider proposal/gates/archive for changed guide bytes. Do not weaken the docs test or claim existing current-head all39 implies merge readiness.",
+  "pending": "Repair, fresh provider quality, exact-head upstream CI, full installed acceptance and protected receiving remain unverified."
+}

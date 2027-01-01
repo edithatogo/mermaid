@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import type * as FsPromises from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +28,27 @@ const state = vi.hoisted(() => ({
   truncateQuality: false,
   configurationContext: false,
   failNextGeometry: false,
+  failNextQuality: false,
+  failReopenWrite: false,
+  gateCommands: [] as { destination: string; gates: GateCommand[] }[],
 }));
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const original = await importOriginal<typeof FsPromises>();
+  return {
+    ...original,
+    writeFile: async (...args: Parameters<typeof original.writeFile>) => {
+      if (
+        state.failReopenWrite &&
+        typeof args[0] === 'string' &&
+        args[0].includes('/quality-reopen-history/attempt-3/capabilities.json')
+      ) {
+        state.failReopenWrite = false;
+        throw new Error('Injected quality history write failure.');
+      }
+      return original.writeFile(...args);
+    },
+  };
+});
 vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
   const original = await importOriginal<typeof RunGates>();
   return {
@@ -36,6 +57,7 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
       if (!state.mockContext) {
         return original.runGateSequence(options, gates, destination);
       }
+      state.gateCommands.push({ destination, gates: structuredClone(gates) });
       const reports: GateReport[] = [];
       for (const gate of gates) {
         if (gate.script === 'extract-ast-contracts.ts') {
@@ -110,7 +132,16 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
           });
           break;
         }
-        reports.push(pass(gate.gate));
+        if (gate.gate === 'quality' && state.failNextQuality) {
+          state.failNextQuality = false;
+          reports.push({
+            ...pass(gate.gate),
+            status: 'fail',
+            diagnostics: [{ code: 'FIXTURE_QUALITY_FAILURE', message: 'Repair quality once.' }],
+          });
+        } else {
+          reports.push(pass(gate.gate));
+        }
       }
       if (state.truncateQuality && gates.some((gate) => gate.gate === 'quality')) {
         reports.pop();
@@ -217,6 +248,9 @@ afterEach(async () => {
   state.truncateQuality = false;
   state.configurationContext = false;
   state.failNextGeometry = false;
+  state.failNextQuality = false;
+  state.failReopenWrite = false;
+  state.gateCommands = [];
   vi.unstubAllEnvs();
   for (const directory of temporaryDirectories.splice(0)) {
     await rm(directory, { recursive: true, force: true });
@@ -524,6 +558,476 @@ describe('Gate admission and process execution', () => {
     );
     expect(result.exitCode).not.toBe(0);
     expect(result.stderr).toContain('8 MiB');
+  });
+});
+
+async function fixtureCommit(root: string): Promise<void> {
+  await mustRun('git', ['add', '--all'], root);
+  await mustRun(
+    'git',
+    [
+      '-c',
+      'user.name=Fixture',
+      '-c',
+      'user.email=fixture@example.invalid',
+      'commit',
+      '-qm',
+      'Reopen fixture state',
+    ],
+    root
+  );
+}
+
+async function treeBytes(root: string, relative: string): Promise<Record<string, string>> {
+  const result: Record<string, string> = {};
+  for (const entry of await readdir(path.join(root, relative), { withFileTypes: true })) {
+    const filename = `${relative}/${entry.name}`;
+    if (entry.isDirectory()) {
+      Object.assign(result, await treeBytes(root, filename));
+    } else {
+      result[filename] = (await readFile(path.join(root, filename))).toString('base64');
+    }
+  }
+  return result;
+}
+
+async function repositoryBytes(root: string): Promise<unknown> {
+  const files: Record<string, string | null> = {};
+  for (const filename of (
+    await mustRun('git', ['ls-files', '-co', '--exclude-standard', '-z'], root)
+  )
+    .split('\0')
+    .filter(Boolean)) {
+    files[filename] = await readFile(path.join(root, filename))
+      .then((bytes) => bytes.toString('base64'))
+      .catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== 'ENOENT') {
+          throw error;
+        }
+        return null;
+      });
+  }
+  return {
+    head: await mustRun('git', ['rev-parse', 'HEAD'], root),
+    index: (await readFile(path.join(root, '.git/index'))).toString('base64'),
+    files,
+  };
+}
+
+async function completedReopenFixture() {
+  const root = await orchestrationRepository();
+  state.mockContext = true;
+  state.failNextQuality = true;
+  configureStateMachineWorker();
+  const options = { root, name: 'sample', spec: 'A directed graph.' };
+  const outcome = await orchestrate(options);
+  expect(outcome.status, JSON.stringify(outcome)).toBe('completed');
+  const metadata = JSON.parse(
+    await readFile(path.join(root, outcome.track, 'metadata.json'), 'utf8')
+  );
+  expect(metadata.attempts.quality).toBe(2);
+  return { root, options, archive: outcome.track, metadata };
+}
+
+describe('Quality reopening', () => {
+  it('preserves the archived bytes and earlier phases, pauses attempt three, and resumes its exact reason without a flag', async () => {
+    const { root, options, archive, metadata: original } = await completedReopenFixture();
+    const oldFiles = await treeBytes(root, archive);
+    const oldCapabilities = await readFile(path.join(root, 'conductor/capabilities.json'));
+    const reason =
+      '  Repair the beta warning and registry consistency. 🧭\nKeep the exact specification.  ';
+    configurePendingWorker();
+    const paused = await orchestrate({
+      ...options,
+      resume: original.track_id,
+      reopenQuality: reason,
+    });
+    expect(paused.status, JSON.stringify(paused)).toBe('awaiting_provider');
+    expect(paused.track).toBe(`conductor/tracks/${original.track_id}`);
+    await expect(readFile(path.join(root, archive, 'metadata.json'))).rejects.toThrow();
+    const current = JSON.parse(
+      await readFile(path.join(root, paused.track, 'metadata.json'), 'utf8')
+    );
+    expect(current.commits).toEqual(original.commits.slice(0, 3));
+    expect(current.attempts).toEqual(original.attempts);
+    expect(current.phases).toEqual({
+      context: 'completed',
+      grammar: 'completed',
+      layout: 'completed',
+      quality: 'awaiting_provider',
+    });
+    expect(current.pendingProvider.attempt).toBe(3);
+    expect(current.pendingProvider.request.specification).toBe(options.spec);
+    expect(current.pendingProvider.request.diagnostics).toEqual([
+      { code: 'QUALITY_REOPEN', message: reason },
+    ]);
+    expect(current.pendingProvider.request.instructions).toContain('betaDiagrams.ts');
+    expect(current.pendingProvider.request.instructions).toContain('```warning');
+    const history = `${paused.track}/quality-reopen-history/attempt-3`;
+    expect((await readFile(path.join(root, history, 'metadata.json'))).toString('base64')).toBe(
+      oldFiles[`${archive}/metadata.json`]
+    );
+    expect(await readFile(path.join(root, history, 'capabilities.json'))).toEqual(oldCapabilities);
+    for (const filename of [
+      'plan.md',
+      'gate-report.json',
+      'context-slice.json',
+      'browser-gates.json',
+      'final-context.json',
+    ]) {
+      expect((await readFile(path.join(root, history, filename))).toString('base64')).toBe(
+        oldFiles[`${archive}/${filename}`]
+      );
+    }
+    const historyBytes = await treeBytes(root, history);
+    for (const [filename, bytes] of Object.entries(oldFiles)) {
+      if (/\/(attempt-|provider-)/.test(filename)) {
+        expect(
+          (await readFile(path.join(root, filename.replace(archive, paused.track)))).toString(
+            'base64'
+          )
+        ).toBe(bytes);
+      }
+    }
+    expect(
+      JSON.parse(await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')).diagrams
+        .sample
+    ).toBeUndefined();
+    expect(await readFile(path.join(root, 'conductor/tracks.md'), 'utf8')).not.toContain(
+      'Accepted capability'
+    );
+    const reopening = await mustRun(
+      'git',
+      ['log', '--format=%H', '--grep=reopen quality', '-1'],
+      root
+    );
+    expect(reopening).toMatch(/^[\da-f]{40}$/);
+    const paths = (
+      await mustRun('git', ['diff-tree', '--no-commit-id', '--name-only', '-r', reopening], root)
+    ).split('\n');
+    expect(paths.some((filename) => filename.startsWith(`${archive}/`))).toBe(true);
+    expect(
+      paths.every(
+        (filename) =>
+          filename.startsWith(`${archive}/`) ||
+          filename.startsWith(`${paused.track}/`) ||
+          ['conductor/tracks.md', 'conductor/capabilities.json'].includes(filename)
+      )
+    ).toBe(true);
+    const originalRequest = await readFile(
+      path.join(root, current.pendingProvider.requestPath),
+      'utf8'
+    );
+    const waiting = await orchestrate({ ...options, resume: original.track_id });
+    expect(waiting.status).toBe('awaiting_provider');
+    const stillPending = JSON.parse(
+      await readFile(path.join(root, waiting.track, 'metadata.json'), 'utf8')
+    );
+    expect(stillPending.pendingProvider).toEqual(current.pendingProvider);
+    configureStateMachineWorker();
+    const accepted = await orchestrate({ ...options, resume: original.track_id });
+    expect(accepted.status, JSON.stringify(accepted)).toBe('completed');
+    expect(accepted.track).toBe(archive);
+    const final = JSON.parse(await readFile(path.join(root, archive, 'metadata.json'), 'utf8'));
+    expect(final.attempts).toEqual({ ...original.attempts, quality: 3 });
+    expect(final.commits.slice(0, 3)).toEqual(original.commits.slice(0, 3));
+    expect(final.commits.map((receipt: { phase: string }) => receipt.phase)).toEqual([
+      'context',
+      'grammar',
+      'layout',
+      'quality',
+      'archive',
+    ]);
+    expect(
+      await readFile(path.join(root, archive, 'provider-quality-3/request.json'), 'utf8')
+    ).toBe(originalRequest);
+    for (const [filename, bytes] of Object.entries(historyBytes)) {
+      expect(
+        (await readFile(path.join(root, filename.replace(paused.track, archive)))).toString(
+          'base64'
+        )
+      ).toBe(bytes);
+    }
+    const capability = JSON.parse(
+      await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')
+    ).diagrams.sample;
+    expect(capability.commits).toEqual(final.commits);
+    expect(capability.specificationHash).toBe(original.specificationHash);
+    const report = JSON.parse(await readFile(path.join(root, archive, 'gate-report.json'), 'utf8'));
+    expect(report.reports.map((entry: GateReport) => entry.gate)).toEqual([
+      'ast',
+      'grammar',
+      'fuzz',
+      'isolation',
+      'config-types',
+      'diagram-tests',
+      'repository-types',
+      'candidate-build',
+      'geometry',
+      'quality',
+    ]);
+    const commands = state.gateCommands.flatMap(({ gates }) =>
+      gates.filter((gate) => gate.gate === 'diagram-tests')
+    );
+    expect(commands[0].args).toEqual([
+      'exec',
+      'vitest',
+      'run',
+      'packages/mermaid/src/diagrams/sample',
+    ]);
+    expect(commands[1].args).toEqual(commands[0].args);
+    for (const gate of commands.slice(2)) {
+      expect(gate.args).toEqual([
+        ...commands[0].args,
+        'packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts',
+      ]);
+    }
+    expect(await mustRun('git', ['status', '--porcelain=v1'], root)).toBe('');
+  });
+
+  it.each(['', ' \n\t', '🧭'.repeat(2001)])(
+    'rejects an empty or oversized reason without changing repository bytes (%#)',
+    async (reopenQuality) => {
+      const { root, options, metadata } = await completedReopenFixture();
+      const before = await repositoryBytes(root);
+      await expect(
+        orchestrate({ ...options, resume: metadata.track_id, reopenQuality })
+      ).rejects.toThrow(/reason|2000|nonblank/i);
+      expect(await repositoryBytes(root)).toEqual(before);
+    }
+  );
+
+  it.each([
+    'missing resume',
+    'wrong diagram',
+    'wrong specification',
+    'dirty tracked',
+    'dirty untracked',
+    'dirty index',
+    'active twin',
+  ])('rejects %s before mutation', async (scenario) => {
+    const { root, options, metadata } = await completedReopenFixture();
+    const supplied = {
+      ...options,
+      resume: metadata.track_id as string | undefined,
+      reopenQuality: 'Repair beta documentation.',
+    };
+    if (scenario === 'missing resume') {
+      supplied.resume = undefined;
+    }
+    if (scenario === 'wrong diagram') {
+      supplied.name = 'another';
+    }
+    if (scenario === 'wrong specification') {
+      supplied.spec += ' Different.';
+    }
+    if (scenario === 'dirty tracked' || scenario === 'dirty index') {
+      await put(root, 'packages/mermaid/src/config.type.ts', 'export const dirty = true;\n');
+    }
+    if (scenario === 'dirty untracked') {
+      await put(root, 'unrelated.txt', 'Do not commit me.\n');
+    }
+    if (scenario === 'dirty index') {
+      await mustRun('git', ['add', 'packages/mermaid/src/config.type.ts'], root);
+    }
+    if (scenario === 'active twin') {
+      await mkdir(path.join(root, 'conductor/tracks', metadata.track_id));
+    }
+    const before = await repositoryBytes(root);
+    await expect(orchestrate(supplied)).rejects.toThrow();
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+
+  it.each([
+    'exhausted',
+    'fractional attempts',
+    'incomplete status',
+    'incomplete phase',
+    'pending changes',
+    'pending provider',
+    'missing receipt',
+    'reordered receipts',
+    'blob receipt',
+    'unrelated commit receipt',
+  ])('rejects an archive with %s without mutating it', async (scenario) => {
+    const { root, options, archive, metadata } = await completedReopenFixture();
+    if (scenario === 'exhausted') {
+      metadata.attempts.quality = 5;
+    }
+    if (scenario === 'fractional attempts') {
+      metadata.attempts.quality = 2.5;
+    }
+    if (scenario === 'incomplete status') {
+      metadata.status = 'blocked';
+    }
+    if (scenario === 'incomplete phase') {
+      metadata.phases.layout = 'pending';
+    }
+    if (scenario === 'pending changes') {
+      metadata.pendingChanges = [];
+    }
+    if (scenario === 'pending provider') {
+      metadata.pendingProvider = {};
+    }
+    if (scenario === 'missing receipt') {
+      metadata.commits.pop();
+    }
+    if (scenario === 'reordered receipts') {
+      [metadata.commits[0], metadata.commits[1]] = [metadata.commits[1], metadata.commits[0]];
+    }
+    if (scenario === 'blob receipt') {
+      metadata.commits[4].commit = await mustRun(
+        'git',
+        ['rev-parse', 'HEAD:conductor/tracks.md'],
+        root
+      );
+    }
+    if (scenario === 'unrelated commit receipt') {
+      const tree = await mustRun('git', ['rev-parse', 'HEAD^{tree}'], root);
+      metadata.commits[4].commit = await mustRun(
+        'git',
+        [
+          '-c',
+          'user.name=Fixture',
+          '-c',
+          'user.email=fixture@example.invalid',
+          'commit-tree',
+          tree,
+          '-m',
+          'Unrelated root commit',
+        ],
+        root
+      );
+    }
+    await put(root, `${archive}/metadata.json`, JSON.stringify(metadata));
+    await fixtureCommit(root);
+    const before = await repositoryBytes(root);
+    await expect(
+      orchestrate({
+        ...options,
+        resume: metadata.track_id,
+        reopenQuality: 'Repair beta documentation.',
+      })
+    ).rejects.toThrow();
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+
+  it.each(['history write', 'git commit'])(
+    'restores the exact archive, registry, capabilities and index after an injected %s failure',
+    async (failure) => {
+      const { root, options, metadata } = await completedReopenFixture();
+      if (failure === 'git commit') {
+        await put(
+          root,
+          '.git/hooks/pre-commit',
+          '#!/bin/sh\nprintf "Injected reopen commit failure.\\n" >&2\nexit 1\n'
+        );
+        await chmod(path.join(root, '.git/hooks/pre-commit'), 0o755);
+      } else {
+        state.failReopenWrite = true;
+      }
+      const before = await repositoryBytes(root);
+      await expect(
+        orchestrate({
+          ...options,
+          resume: metadata.track_id,
+          reopenQuality: 'Repair beta documentation.',
+        })
+      ).rejects.toThrow(/injected|commit/i);
+      expect(await repositoryBytes(root)).toEqual(before);
+      await expect(
+        readdir(path.join(root, 'conductor/tracks', metadata.track_id))
+      ).rejects.toThrow();
+    }
+  );
+
+  it('keeps working and staged acceptance withdrawn if a later archive commit fails', async () => {
+    const { root, options, archive, metadata } = await completedReopenFixture();
+    const oldMetadata = await readFile(path.join(root, archive, 'metadata.json'));
+    await put(
+      root,
+      '.git/hooks/pre-commit',
+      `#!/bin/sh\nif [ -f '${archive}/metadata.json' ]; then\n  rm -- "$0"\n  printf 'Injected later archive commit failure.\\n' >&2\n  exit 1\nfi\n`
+    );
+    await chmod(path.join(root, '.git/hooks/pre-commit'), 0o755);
+    const outcome = await orchestrate({
+      ...options,
+      resume: metadata.track_id,
+      reopenQuality: 'Repair beta documentation.',
+    }).catch((error: Error) => ({ status: 'blocked', blocker: error.message }));
+    expect(outcome.status).toBe('blocked');
+    const blocked = JSON.parse(await readFile(path.join(root, archive, 'metadata.json'), 'utf8'));
+    expect(blocked.status).toBe('blocked');
+    expect(blocked.attempts.quality).toBe(3);
+    expect(blocked.commits.slice(0, 3)).toEqual(metadata.commits.slice(0, 3));
+    expect(
+      await readFile(path.join(root, archive, 'quality-reopen-history/attempt-3/metadata.json'))
+    ).toEqual(oldMetadata);
+    expect(
+      JSON.parse(await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')).diagrams
+        .sample
+    ).toBeUndefined();
+    expect(
+      JSON.parse(await mustRun('git', ['show', ':conductor/capabilities.json'], root)).diagrams
+        .sample
+    ).toBeUndefined();
+    expect(
+      JSON.parse(await mustRun('git', ['show', `:${archive}/metadata.json`], root)).status
+    ).toBe('blocked');
+  });
+
+  it('accepts 2000 Unicode code points, retains the total attempt budget, and leaves no capability when repairs fail', async () => {
+    const { root, options, archive, metadata } = await completedReopenFixture();
+    state.truncateQuality = true;
+    const result = await orchestrate({
+      ...options,
+      resume: metadata.track_id,
+      reopenQuality: '🧭'.repeat(2000),
+    });
+    expect(result.status).toBe('blocked');
+    expect(result.blocker).toContain('quality exhausted five repair attempts');
+    const blocked = JSON.parse(
+      await readFile(path.join(root, result.track, 'metadata.json'), 'utf8')
+    );
+    expect(blocked.attempts.quality).toBe(5);
+    expect(blocked.commits).toEqual(metadata.commits.slice(0, 3));
+    expect(
+      JSON.parse(await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')).diagrams
+        .sample
+    ).toBeUndefined();
+    await expect(readFile(path.join(root, archive, 'metadata.json'))).rejects.toThrow();
+  });
+
+  it('preserves the existing no-flag completed archive resume behavior', async () => {
+    const { root, options, metadata } = await completedReopenFixture();
+    const before = await repositoryBytes(root);
+    await expect(orchestrate({ ...options, resume: metadata.track_id })).rejects.toThrow(/ENOENT/);
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+
+  it('exposes the CLI flag and requires --resume before creating any track', async () => {
+    const root = await orchestrationRepository();
+    const before = await repositoryBytes(root);
+    const result = await command(
+      process.execPath,
+      [
+        '--import',
+        'tsx',
+        fileURLToPath(new URL('../scripts/orchestrate-diagram.ts', import.meta.url)),
+        '--root',
+        root,
+        '--name',
+        'sample',
+        '--spec',
+        'A directed graph.',
+        '--reopen-quality',
+        'Repair beta documentation.',
+      ],
+      fileURLToPath(new URL('..', import.meta.url))
+    );
+    expect(result.exitCode).toBe(2);
+    expect(result.stderr).toMatch(/requires --resume/);
+    expect(await repositoryBytes(root)).toEqual(before);
   });
 });
 

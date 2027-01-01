@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 1,
+  "seconds": 53.20307579099972,
+  "registrySha256": "7bb56e2a44e0e1d9756d28e45973617149d7cf7d482f42a699d1e44587e0fb5b",
+  "guideSha256": "e2915069c9435cfe43eceeee71be45c91054f574f9fc42ed3f9d3e2a90260ade",
+  "purpose": "Registration alone must not satisfy the canonical beta warning requirement; guide remains byte-identical to the prior accepted archive pending an actual provider quality attempt."
+}

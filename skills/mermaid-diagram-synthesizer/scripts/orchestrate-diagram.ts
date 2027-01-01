@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -7,6 +7,7 @@ import {
   isMain,
   jsonFile,
   optionsFrom,
+  safeOutputWithinRoot,
   withinRoot,
   writeJson,
 } from './lib/gate.js';
@@ -47,6 +48,7 @@ interface Metadata {
   };
   blocker?: string;
   adoptedSource?: string;
+  qualityReopen?: { reason: string; attempt: number; history: string };
 }
 interface ContextSlice {
   schemaVersion: 1;
@@ -258,6 +260,208 @@ async function recordCapability(root: string, relative: string, metadata: Metada
   await writeJson(filename, registry);
 }
 
+async function pathExists(filename: string): Promise<boolean> {
+  try {
+    await lstat(filename);
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      return false;
+    }
+    throw error;
+  }
+}
+
+async function reopenQuality(
+  root: string,
+  relative: string,
+  id: string,
+  options: OrchestrateOptions
+): Promise<Metadata> {
+  const archived = `conductor/tracks/archive/${id}`;
+  if ((await dirtyFiles(root)).length) {
+    throw new Error('Quality reopening requires a clean worktree and index.');
+  }
+  if (await pathExists(withinRoot(root, relative))) {
+    throw new Error('Quality reopening requires an archived track with no active twin.');
+  }
+  const metadataPath = await safeOutputWithinRoot(root, `${archived}/metadata.json`);
+  const metadataBytes = await readFile(metadataPath);
+  const metadata = JSON.parse(metadataBytes.toString('utf8')) as Metadata;
+  if (
+    metadata.track_id !== id ||
+    metadata.diagramId !== options.name ||
+    metadata.description !== options.spec ||
+    metadata.specificationHash !== sha256(options.spec)
+  ) {
+    throw new Error(
+      'Quality reopening requires the original track, diagram and exact specification.'
+    );
+  }
+  const phases = ['context', 'grammar', 'layout', 'quality'] as const;
+  if (
+    metadata.type !== 'feature' ||
+    metadata.status !== 'completed' ||
+    !metadata.phases ||
+    Object.keys(metadata.phases).length !== phases.length ||
+    phases.some((phase) => metadata.phases[phase] !== 'completed') ||
+    'pendingChanges' in metadata ||
+    'pendingProvider' in metadata
+  ) {
+    throw new Error('Quality reopening requires all four completed phases and no pending work.');
+  }
+  for (const stage of ['grammar', 'layout', 'quality'] as const) {
+    const count = metadata.attempts?.[stage];
+    if (!Number.isSafeInteger(count) || count! < 1 || count! > (stage === 'quality' ? 4 : 5)) {
+      throw new Error(
+        'Quality reopening requires valid attempt counters and fewer than five quality attempts.'
+      );
+    }
+  }
+  const expectedPhases = [...phases, 'archive'];
+  if (
+    !Array.isArray(metadata.commits) ||
+    metadata.commits.length !== expectedPhases.length ||
+    metadata.commits.some(
+      (receipt, index) =>
+        receipt?.phase !== expectedPhases[index] || !/^[\da-f]{40}$/.test(receipt.commit)
+    ) ||
+    new Set(metadata.commits.map((receipt) => receipt.commit)).size !== expectedPhases.length
+  ) {
+    throw new Error(
+      'Quality reopening requires ordered context, grammar, layout, quality and archive receipts.'
+    );
+  }
+  const head = await mustRun('git', ['rev-parse', 'HEAD'], root);
+  for (const [index, receipt] of metadata.commits.entries()) {
+    if ((await mustRun('git', ['cat-file', '-t', receipt.commit], root)) !== 'commit') {
+      throw new Error('Quality reopening receipts must identify real Git commits.');
+    }
+    await mustRun('git', ['merge-base', '--is-ancestor', receipt.commit, head], root);
+    if (index > 0) {
+      await mustRun(
+        'git',
+        ['merge-base', '--is-ancestor', metadata.commits[index - 1].commit, receipt.commit],
+        root
+      );
+    }
+  }
+  const capabilityPath = await safeOutputWithinRoot(root, 'conductor/capabilities.json');
+  const capabilityBytes = await readFile(capabilityPath);
+  const capabilities = JSON.parse(capabilityBytes.toString('utf8')) as {
+    schemaVersion: number;
+    diagrams: Record<
+      string,
+      { track: string; specificationHash: string; commits: Metadata['commits'] }
+    >;
+  };
+  if (
+    capabilities.schemaVersion !== 1 ||
+    !capabilities.diagrams ||
+    typeof capabilities.diagrams !== 'object' ||
+    Array.isArray(capabilities.diagrams) ||
+    capabilities.diagrams[options.name]?.track !== archived ||
+    capabilities.diagrams[options.name]?.specificationHash !== metadata.specificationHash ||
+    JSON.stringify(capabilities.diagrams[options.name]?.commits) !==
+      JSON.stringify(metadata.commits)
+  ) {
+    throw new Error('Quality reopening requires the matching accepted capability record.');
+  }
+  const nextAttempt = metadata.attempts.quality! + 1;
+  const historyRoot = `${archived}/quality-reopen-history`;
+  const history = `quality-reopen-history/attempt-${nextAttempt}`;
+  await safeOutputWithinRoot(root, `${archived}/${history}/metadata.json`);
+  if (await pathExists(withinRoot(root, `${archived}/${history}`))) {
+    throw new Error('Quality reopening history is immutable; this attempt already has a record.');
+  }
+  const historyRootExisted = await pathExists(withinRoot(root, historyRoot));
+  const originals = new Map<string, Buffer>([['metadata.json', metadataBytes]]);
+  for (const filename of [
+    'plan.md',
+    'gate-report.json',
+    'context-slice.json',
+    'browser-gates.json',
+    'final-context.json',
+    'blocker.json',
+  ]) {
+    const source = await safeOutputWithinRoot(root, `${archived}/${filename}`);
+    if (await pathExists(source)) {
+      originals.set(filename, await readFile(source));
+    } else if (filename === 'plan.md') {
+      throw new Error('Quality reopening requires the existing archive plan.');
+    }
+  }
+  const registryPath = await safeOutputWithinRoot(root, 'conductor/tracks.md');
+  const registryBytes = await readFile(registryPath);
+  const indexPath = path.resolve(
+    root,
+    await mustRun('git', ['rev-parse', '--git-path', 'index'], root)
+  );
+  const indexBytes = await readFile(indexPath);
+  // Finish every eligibility check before withdrawing acceptance or moving the archive.
+  metadata.status = 'in_progress';
+  metadata.phases.quality = 'pending';
+  metadata.commits = metadata.commits.slice(0, 3);
+  metadata.qualityReopen = { reason: options.reopenQuality!, attempt: nextAttempt, history };
+  delete metadata.blocker;
+  delete capabilities.diagrams[options.name];
+  let moved = false;
+  try {
+    await writeJson(capabilityPath, capabilities);
+    await rename(withinRoot(root, archived), withinRoot(root, relative));
+    moved = true;
+    const destination = withinRoot(root, `${relative}/${history}`);
+    await mkdir(destination, { recursive: true });
+    for (const [filename, bytes] of originals) {
+      await writeFile(path.join(destination, filename), bytes, { flag: 'wx' });
+    }
+    await writeFile(path.join(destination, 'capabilities.json'), capabilityBytes, { flag: 'wx' });
+    await writeFile(
+      path.join(destination, 'reopen.json'),
+      `${JSON.stringify({ schemaVersion: 1, track: id, reason: options.reopenQuality, attempt: nextAttempt, previousHead: head }, null, 2)}\n`,
+      { flag: 'wx' }
+    );
+    await syncTrack(root, relative, metadata);
+    await commit(
+      root,
+      [archived, relative, 'conductor/tracks.md', 'conductor/capabilities.json'],
+      `conductor(${id}): reopen quality attempt ${nextAttempt}`
+    );
+    return metadata;
+  } catch (error) {
+    if ((await mustRun('git', ['rev-parse', 'HEAD'], root)) !== head) {
+      throw new Error(
+        'Quality reopening was committed; the active track remains unaccepted. Resume it without --reopen-quality.',
+        { cause: error }
+      );
+    }
+    try {
+      if (moved) {
+        await rename(withinRoot(root, relative), withinRoot(root, archived));
+      }
+      await rm(withinRoot(root, historyRootExisted ? `${archived}/${history}` : historyRoot), {
+        recursive: true,
+        force: true,
+      });
+      await rm(`${metadataPath}.${process.pid}.tmp`, { force: true });
+      await rm(`${capabilityPath}.${process.pid}.tmp`, { force: true });
+      for (const [filename, bytes] of originals) {
+        await writeFile(withinRoot(root, `${archived}/${filename}`), bytes);
+      }
+      await writeFile(registryPath, registryBytes);
+      await writeFile(indexPath, indexBytes);
+      // Restore acceptance last, only after the original track and index are restored.
+      await writeFile(capabilityPath, capabilityBytes);
+    } catch (rollbackError) {
+      throw new AggregateError(
+        [error, rollbackError],
+        'Quality reopening failed and rollback was incomplete; inspect the preserved track before resuming.'
+      );
+    }
+    throw error;
+  }
+}
+
 function stageInstructions(
   name: string,
   stage: SynthesisStage,
@@ -272,7 +476,7 @@ function stageInstructions(
   if (stage === 'layout') {
     return `${common}\nCreate ${name}Renderer.ts, styles.ts, ${name}Diagram.ts and ${name}Detector.ts. Use D3/classic and Rough.js/handDrawn through live helpers, theme-only colours, measured text and setupViewPortForSVG. Wire only the new detector import/registration in packages/mermaid/src/diagram-api/diagram-orchestration.ts and only this diagram's config in packages/mermaid/src/schemas/config.schema.yaml. Name the diagram's schema definition <PascalName>Config or <PascalName>DiagramConfig, and use a $ref to that definition. If its configuration needs base or nested defaults, append only '${name}' to MERMAID_CONFIG_DIAGRAM_KEYS in .build/jsonSchema.ts; preserve every other key and all default-generation logic. This optional third wiring edit is narrowly allowed for the live Mermaid defaults registry. No runtime imports from other diagram folders. Emit data-node-id on each node, data-source/data-target on each edge and a stable containing shape for labels. Update validation/manifest.json browser fixtures for ordinary, long-label and Unicode diagrams, with minimum node/label counts >=1 and expected nonzero edges for directed graphs. Include accTitle/accDescr in rendered examples; accessible SVG role must be graphics-document. Do not put telemetry in product UI. Existing wiring must be preserved except the scoped detector, configuration and default-key additions.`;
   }
-  return `${common}\nHarden the production code against gate diagnostics. Add packages/mermaid/src/docs/syntax/${name}.md with syntax, examples, accessibility and limitations, and .changeset/conductor-${name}.md with a mermaid minor changeset. Add browser.securityInputs containing syntactically valid label payloads for <img src=x onerror=alert(1)>, javascript:, and __proto__. At least one adversarial source must render safely in each strict/loose level. Keep the bundle and browser module paths set by the orchestrator. All eight look/theme cells, contrast, axe, geometry, prototype safety and measured bundle growth must pass. Rendering must not silently claim unsupported transforms, clips or contrast backgrounds were measured.`;
+  return `${common}\nHarden the production code against gate diagnostics. Add packages/mermaid/src/docs/syntax/${name}.md with syntax, examples, accessibility and limitations, and .changeset/conductor-${name}.md with a mermaid minor changeset. Follow the existing packages/mermaid/src/docs/.vitepress/betaDiagrams.ts registry and betaDiagrams.spec.ts contract: beta syntax pages require the canonical fenced warning, with an opening \`\`\`warning fence, a line stating the diagram is in beta and describing the caveat, and a closing \`\`\` fence. Preserve the beta registry and its tests. Add browser.securityInputs containing syntactically valid label payloads for <img src=x onerror=alert(1)>, javascript:, and __proto__. At least one adversarial source must render safely in each strict/loose level. Keep the bundle and browser module paths set by the orchestrator. All eight look/theme cells, contrast, axe, geometry, prototype safety and measured bundle growth must pass. Rendering must not silently claim unsupported transforms, clips or contrast backgrounds were measured.`;
 }
 
 async function manifestFor(
@@ -349,6 +553,7 @@ export interface OrchestrateOptions {
   spec: string;
   topology?: string;
   resume?: string;
+  reopenQuality?: string;
   seed?: number;
   adoptExisting?: boolean;
 }
@@ -360,6 +565,20 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
   blocker?: string;
 }> {
   const root = path.resolve(options.root);
+  if (options.reopenQuality !== undefined) {
+    if (!options.resume) {
+      throw new Error('--reopen-quality requires --resume with the original archived track id.');
+    }
+    if (
+      typeof options.reopenQuality !== 'string' ||
+      !options.reopenQuality.trim() ||
+      [...options.reopenQuality].length > 2000
+    ) {
+      throw new Error(
+        'The quality reopening reason must contain non-whitespace text and at most 2000 Unicode code points.'
+      );
+    }
+  }
   const created = new Date();
   const id = options.resume ?? trackId(options.name, options.spec, created);
   trackId(options.name, options.spec, created);
@@ -452,7 +671,9 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
   });
   let metadata: Metadata | undefined;
   try {
-    if (options.resume) {
+    if (options.reopenQuality !== undefined) {
+      metadata = await reopenQuality(root, relative, id, options);
+    } else if (options.resume) {
       metadata = await jsonFile<Metadata>(withinRoot(root, `${relative}/metadata.json`));
       if (
         metadata.diagramId !== options.name ||
@@ -606,7 +827,10 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
       metadata.phases[stage] = 'in_progress';
       delete metadata.blocker;
       await syncTrack(root, relative, metadata);
-      let diagnostics: unknown[] = [];
+      let diagnostics: unknown[] =
+        stage === 'quality' && metadata.qualityReopen
+          ? [{ code: 'QUALITY_REOPEN', message: metadata.qualityReopen.reason }]
+          : [];
       let verified = false;
       const changed = new Set<string>((metadata.pendingChanges ?? []).map((file) => file.path));
       for (let attempt = (metadata.attempts[stage] ?? 0) + 1; attempt <= 5; attempt++) {
@@ -692,7 +916,15 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           }
           gates.push({
             gate: 'diagram-tests',
-            args: ['exec', 'vitest', 'run', `packages/mermaid/src/diagrams/${options.name}`],
+            args: [
+              'exec',
+              'vitest',
+              'run',
+              `packages/mermaid/src/diagrams/${options.name}`,
+              ...(stage === 'quality'
+                ? ['packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts']
+                : []),
+            ],
           });
           if (stage !== 'grammar') {
             gates.push(
@@ -870,6 +1102,27 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           error instanceof WorkerAwaitingProvider ? 'awaiting_provider' : 'blocked';
       }
     }
+    if (metadata.qualityReopen) {
+      // A failed archive commit can leave staged renames that stop ordinary
+      // blocker bookkeeping. Withdraw acceptance in both the worktree and index first.
+      const capabilityPath = withinRoot(root, 'conductor/capabilities.json');
+      const capabilities = await jsonFile<{ diagrams: Record<string, unknown> }>(capabilityPath);
+      delete capabilities.diagrams[metadata.diagramId];
+      await writeJson(capabilityPath, capabilities);
+      await syncTrack(root, relative, metadata);
+      await mustRun(
+        'git',
+        [
+          'add',
+          '--',
+          `${relative}/metadata.json`,
+          `${relative}/plan.md`,
+          'conductor/tracks.md',
+          'conductor/capabilities.json',
+        ],
+        root
+      );
+    }
     metadata.pendingChanges = [];
     for (const filename of await dirtyFiles(root)) {
       if (filename === 'conductor/tracks.md' || filename.startsWith(`${relative}/`)) {
@@ -902,7 +1155,11 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
     });
     await commit(
       root,
-      [relative, 'conductor/tracks.md'],
+      [
+        relative,
+        'conductor/tracks.md',
+        ...(metadata.qualityReopen ? ['conductor/capabilities.json'] : []),
+      ],
       `conductor(${id}): record blocked execution`
     );
     return {
@@ -922,6 +1179,7 @@ if (isMain(import.meta.url)) {
     spec: { type: 'string' },
     topology: { type: 'string' },
     resume: { type: 'string' },
+    'reopen-quality': { type: 'string' },
     'adopt-existing': { type: 'boolean' },
   });
   if (typeof args.name !== 'string' || typeof args.spec !== 'string') {
@@ -936,6 +1194,8 @@ if (isMain(import.meta.url)) {
       spec: args.spec,
       topology: typeof args.topology === 'string' ? args.topology : undefined,
       resume: typeof args.resume === 'string' ? args.resume : undefined,
+      reopenQuality:
+        typeof args['reopen-quality'] === 'string' ? args['reopen-quality'] : undefined,
       adoptExisting: args['adopt-existing'] === true,
     });
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
