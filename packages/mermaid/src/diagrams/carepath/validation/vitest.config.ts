@@ -1,11 +1,12 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import jsonSchemaPlugin from '../../../../../../.vite/jsonSchemaPlugin.js';
+import jison from '../../../../../../.vite/jisonPlugin.js';
 
 // Keep the production DOM/schema environment. Source types have separate gates.
 export default defineConfig({
   root: fileURLToPath(new URL('../../../../../../', import.meta.url)),
-  plugins: [jsonSchemaPlugin()],
+  plugins: [jsonSchemaPlugin(), jison()],
   test: {
     name: 'carepath-grammar',
     include: ['packages/mermaid/src/diagrams/carepath/**/*.spec.ts'],

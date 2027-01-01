@@ -1,5 +1,5 @@
-# This workflow qualifies installed infrastructure and the production carepath grammar/DB.
-# Rendering and provider-driven diagram acceptance remain separate.
+# This workflow qualifies installed infrastructure and manually implemented Carepath.
+# Provider-driven end-to-end synthesis acceptance remains separate.
 name: Installed Mermaid Conductor acceptance
 
 on:
@@ -197,6 +197,30 @@ jobs:
           print(f'Accepted all {total} production grammar/DB tests; zero skipped cases.')
           PY
 
+      - name: Capture genuine pre-registration and candidate release bundles
+        run: |
+          baseline_dir="$RUNNER_TEMP/carepath-production-baseline"
+          git worktree add --detach "$baseline_dir" 1bf6d9851eb8b90faeec0e7c42e0c756839551c4
+          (
+            cd "$baseline_dir"
+            pnpm install --frozen-lockfile --ignore-scripts
+            npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+            pnpm build:esbuild
+            node --import tsx skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts \
+              --root . --out conductor/.runtime/carepath-production-20270101/baseline \
+              --report conductor/.runtime/carepath-production-20270101/baseline-report.json
+          ) 2>&1 | tee "$EVIDENCE/carepath-baseline-build.log"
+          mkdir -p conductor/.runtime/carepath-production-20270101
+          cp -a "$baseline_dir/conductor/.runtime/carepath-production-20270101/baseline" \
+            conductor/.runtime/carepath-production-20270101/
+          cp "$baseline_dir/conductor/.runtime/carepath-production-20270101/baseline-report.json" \
+            "$EVIDENCE/carepath-baseline-report.json"
+          git worktree remove --force "$baseline_dir"
+          node --import tsx skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts \
+            --root . --out conductor/.runtime/carepath-production-20270101/candidate \
+            --report conductor/.runtime/carepath-production-20270101/candidate-report.json \
+            2>&1 | tee "$EVIDENCE/carepath-candidate-build.log"
+
       - name: Generate current source context before immutable receipt checks
         run: |
           node --import tsx skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts \
@@ -208,7 +232,7 @@ jobs:
             --report conductor/context-route-report.json \
             2>&1 | tee "$EVIDENCE/context-routing.log"
 
-      - name: Verify all 34 provider-independent tasks in dependency order
+      - name: Verify all 36 provider-independent tasks in dependency order
         run: |
           python3 - <<'PY'
           import json
@@ -219,7 +243,7 @@ jobs:
           evidence = Path(os.environ['EVIDENCE'])
           catalog = json.loads(Path('conductor/task-catalog.json').read_text())
           expected = [f'T{track:02d}-{number:02d}'
-                      for track, count in ((1, 8), (2, 12), (3, 8), (4, 6))
+                      for track, count in ((1, 8), (2, 12), (3, 10), (4, 6))
                       for number in range(1, count + 1)]
           tasks = {task['id']: task for task in catalog['tasks']}
           visited = set()
@@ -262,8 +286,9 @@ jobs:
               'verifiedCount': len(verified),
               'outcomes': outcomes,
               'unverifiedTasks': stale,
-              'scope': 'Installed infrastructure, synthetic fixtures and production carepath grammar/DB',
+              'scope': 'Installed infrastructure and manually implemented Carepath grammar/DB/rendering',
               'productionGrammarAcceptance': 'T02-12' in verified,
+              'productionRenderingAcceptance': 'T03-10' in verified,
               'productionDiagramAcceptance': False,
               'providerInvoked': False,
           }
@@ -273,8 +298,9 @@ jobs:
               output.write(f'{len(verified)} of {len(expected)} provider-independent tasks passed '
                            'with fresh source-bound receipts.\n\n')
               if accepted:
-                  output.write('This qualifies the recorded infrastructure and production carepath grammar/DB. '
-                               'Rendering and provider-driven diagram acceptance remain separate.\n')
+                  output.write('This qualifies the recorded infrastructure and manual Carepath implementation, '
+                               'including the real browser matrix and release-bundle comparison. '
+                               'Provider-driven end-to-end synthesis remains separate.\n')
               else:
                   output.write('Acceptance failed. Inspect the per-task outcomes and retained diagnostics; '
                                'this run does not establish complete installed-profile qualification.\n')
@@ -297,6 +323,10 @@ jobs:
             conductor/carepath-grammar-report.json
             conductor/carepath-fuzz-report.json
             conductor/carepath-isolation-report.json
+            conductor/carepath-geometry.json
+            conductor/carepath-quality.json
+            conductor/.runtime/carepath-production-20270101/
+            ${{ runner.temp }}/carepath-production-baseline/conductor/.runtime/carepath-production-20270101/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

@@ -6,6 +6,7 @@ Bendpoints
 bmatrix
 braintree
 carepath
+labeloffset
 catmull
 compositTitleSize
 cose

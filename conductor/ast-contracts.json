@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
-  "extractedAt": "2026-12-31T12:24:52.767Z",
+  "sourceRevision": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4",
+  "extractedAt": "2027-01-01T14:23:33.847Z",
   "contracts": [
     {
       "name": "DiagramDefinition",
       "sourcePath": "packages/mermaid/src/diagram-api/types.ts",
       "kind": "InterfaceDeclaration",
       "signature": "export interface DiagramDefinition {\n  db: DiagramDB;\n  renderer: DiagramRenderer;\n  parser: ParserDefinition;\n  styles?: any;\n  init?: (config: MermaidConfig) => void;\n  injectUtils?: (\n    _log: InjectUtils['_log'],\n    _setLogLevel: InjectUtils['_setLogLevel'],\n    _getConfig: InjectUtils['_getConfig'],\n    _sanitizeText: InjectUtils['_sanitizeText'],\n    _setupGraphViewbox: InjectUtils['_setupGraphViewbox'],\n    _commonDb: InjectUtils['_commonDb'],\n    /** @deprecated as directives will be pre-processed since https://github.com/mermaid-js/mermaid/pull/4759 */\n    _parseDirective: InjectUtils['_parseDirective']\n  ) => void;\n}",
-      "sha256": "e8ad706b880cf4b13991db0c6ca5a4188610f202e54b92389d4129795bcef25b"
+      "sha256": "6591ef177ea63ad36db8e8acd7825f8415d4efa152a6cfe90e75e7ab4a8d68b4"
     },
     {
       "name": "DiagramDB",
       "sourcePath": "packages/mermaid/src/diagram-api/types.ts",
       "kind": "InterfaceDeclaration",
-      "signature": "export interface DiagramDB {\n  // config\n  getConfig?: () => BaseDiagramConfig | undefined;\n\n  // db\n  clear?: () => void;\n  setDiagramTitle?: (title: string) => void;\n  getDiagramTitle?: () => string;\n  setAccTitle?: (title: string) => void;\n  getAccTitle?: () => string;\n  setAccDescription?: (description: string) => void;\n  getAccDescription?: () => string;\n  getDirection?: () => string | undefined;\n  setDirection?: (dir: DiagramOrientation) => void;\n  setDisplayMode?: (title: string) => void;\n  setDiagramId?: (svgElementId: string) => void;\n  bindFunctions?: (element: Element) => void;\n  setErrorMessage?: (message: string) => void;\n  getErrorMessage?: () => string | undefined;\n  validate?: () => void;\n\n  /**\n   * Opt in to source-faithful parsing.\n   *\n   * When `true`, `Diagram.fromText` parses the text with `%%` comments still in\n   * place ({@link DiagramCode.withComments}) instead of the comment-stripped\n   * {@link DiagramCode.cleaned}, so parser positions line up with the source the\n   * author wrote. Only diagrams that report source positions need this; every\n   * other diagram leaves it unset and parses `cleaned` as before.\n   */\n  readonly preserveCommentsWhenParsing?: boolean;\n\n  /**\n   * Receives the number of lines occupied by YAML frontmatter, which the parser\n   * never sees. Diagrams that report source positions add this to their parser\n   * line numbers so the positions refer to the original source.\n   */\n  setFrontmatterLineOffset?: (offset: number) => void;\n}",
-      "sha256": "e8ad706b880cf4b13991db0c6ca5a4188610f202e54b92389d4129795bcef25b"
+      "signature": "export interface DiagramDB {\n  // config\n  getConfig?: () => BaseDiagramConfig | undefined;\n\n  // db\n  clear?: () => void;\n  setDiagramTitle?: (title: string) => void;\n  getDiagramTitle?: () => string;\n  setAccTitle?: (title: string) => void;\n  getAccTitle?: () => string;\n  setAccDescription?: (description: string) => void;\n  getAccDescription?: () => string;\n  getDirection?: () => string | undefined;\n  setDirection?: (dir: DiagramOrientation) => void;\n  setDisplayMode?: (title: string) => void;\n  setDiagramId?: (svgElementId: string) => void;\n  bindFunctions?: (element: Element) => void;\n  setErrorMessage?: (message: string) => void;\n  getErrorMessage?: () => string | undefined;\n  validate?: () => void;\n\n  /**\n   * Opt in to source-faithful parsing.\n   *\n   * When `true`, `Diagram.fromText` parses the text with `%%` comments still in\n   * place ({@link DiagramCode.withComments}) instead of the comment-stripped\n   * {@link DiagramCode.cleaned}, so parser positions line up with the source the\n   * author wrote. Only diagrams that report source positions need this; every\n   * other diagram leaves it unset and parses `cleaned` as before.\n   */\n  readonly preserveCommentsWhenParsing?: boolean;\n\n  /**\n   * Preserve literal text for grammars with their own string escaping.\n   * Bypass legacy #entity; source encoding and SVG sentinel decoding together.\n   * The renderer must emit text safely; SVG sanitisation remains unchanged.\n   * Unset by existing diagrams to retain their legacy entity behaviour.\n   */\n  readonly literalText?: boolean;\n\n  /**\n   * Receives the number of lines occupied by YAML frontmatter, which the parser\n   * never sees. Diagrams that report source positions add this to their parser\n   * line numbers so the positions refer to the original source.\n   */\n  setFrontmatterLineOffset?: (offset: number) => void;\n}",
+      "sha256": "6591ef177ea63ad36db8e8acd7825f8415d4efa152a6cfe90e75e7ab4a8d68b4"
     },
     {
       "name": "DiagramDBBase",
       "sourcePath": "packages/mermaid/src/diagram-api/types.ts",
       "kind": "TypeAliasDeclaration",
       "signature": "export type DiagramDBBase<T extends BaseDiagramConfig> = {\n  getConfig: () => Required<T>;\n} & SetRequired<\n  DiagramDB,\n  | 'clear'\n  | 'getAccTitle'\n  | 'getDiagramTitle'\n  | 'getAccDescription'\n  | 'setAccDescription'\n  | 'setAccTitle'\n  | 'setDiagramTitle'\n>;",
-      "sha256": "e8ad706b880cf4b13991db0c6ca5a4188610f202e54b92389d4129795bcef25b"
+      "sha256": "6591ef177ea63ad36db8e8acd7825f8415d4efa152a6cfe90e75e7ab4a8d68b4"
     },
     {
       "name": "ParserDefinition",
       "sourcePath": "packages/mermaid/src/diagram-api/types.ts",
       "kind": "InterfaceDeclaration",
       "signature": "export interface ParserDefinition {\n  parse: (text: string) => void | Promise<void>;\n  parser?: { yy: DiagramDB };\n}",
-      "sha256": "e8ad706b880cf4b13991db0c6ca5a4188610f202e54b92389d4129795bcef25b"
+      "sha256": "6591ef177ea63ad36db8e8acd7825f8415d4efa152a6cfe90e75e7ab4a8d68b4"
     },
     {
       "name": "DiagramRenderer",
       "sourcePath": "packages/mermaid/src/diagram-api/types.ts",
       "kind": "InterfaceDeclaration",
       "signature": "export interface DiagramRenderer {\n  draw: DrawDefinition;\n  getClasses?: (\n    text: string,\n    diagram: Pick<DiagramDefinition, 'db'>\n  ) => Map<string, DiagramStyleClassDef>;\n}",
-      "sha256": "e8ad706b880cf4b13991db0c6ca5a4188610f202e54b92389d4129795bcef25b"
+      "sha256": "6591ef177ea63ad36db8e8acd7825f8415d4efa152a6cfe90e75e7ab4a8d68b4"
     },
     {
       "name": "ExternalDiagramDefinition",
       "sourcePath": "packages/mermaid/src/diagram-api/types.ts",
       "kind": "InterfaceDeclaration",
-      "signature": "export interface ExternalDiagramDefinition {\n  id: string;\n  detector: DiagramDetector;\n  loader: DiagramLoader;\n}",
-      "sha256": "e8ad706b880cf4b13991db0c6ca5a4188610f202e54b92389d4129795bcef25b"
+      "signature": "export interface ExternalDiagramDefinition {\n  id: string;\n  detector: DiagramDetector;\n  loader: DiagramLoader;\n  /** Preserve quoted text before lazy loading; pair with DiagramDB.literalText. */\n  literalText?: boolean;\n}",
+      "sha256": "6591ef177ea63ad36db8e8acd7825f8415d4efa152a6cfe90e75e7ab4a8d68b4"
     },
     {
       "name": "MermaidConfig",

@@ -17,7 +17,15 @@
 - [ ] Execute hostile source cases under both `strict` and `loose` and retain observations.
 - [ ] Run the same gates against a real newly generated Mermaid diagram and genuine baseline/candidate release builds.
 
-Current blocker: this execution environment does not permit the process/socket operations needed for the live browser run. Browser tests are opt-in for local infrastructure runs; a skipped test is not acceptance. Preserve the failed launch evidence in the aggregate validation report.
+Historical infrastructure checkpoint: this execution environment does not permit the process/socket operations needed for the live browser run. Browser tests are opt-in for local infrastructure runs; a skipped test is not acceptance. Preserve the failed launch evidence in the aggregate validation report.
+
+## Production integration — 1 January 2027
+
+The [current context](./carepath-production-20270101.md) resumes source
+`1bf6d9851eb8b90faeec0e7c42e0c756839551c4` and its hosted infrastructure/grammar
+qualification. Real renderer, registration and public-entry regressions are now
+implemented. Current-source browser, bundle and receiving qualification remain
+required before checking T03-09 or T03-10 complete.
 
 ## Exact commands
 

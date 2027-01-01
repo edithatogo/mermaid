@@ -1,0 +1,11 @@
+carepath
+title: "Synthetic graph with repeated and returning transitions"
+accTitle: "Cycles, self-loops and parallel transitions"
+accDescr: "Alpha and Beta form a cycle. Alpha also has a self-loop and two distinct transitions to Beta. Gamma is disconnected."
+alpha --> beta "First"
+alpha --> beta "Second"
+beta --> alpha "Return"
+alpha --> alpha "Repeat"
+step alpha "Alpha\n第二行"
+step beta "Beta 🧭"
+step gamma "Gamma"

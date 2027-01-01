@@ -347,12 +347,14 @@ export const createUserStyles = (
  * @param svgCode - the code to clean up
  * @param inSandboxMode - security level
  * @param useArrowMarkerUrls - should arrow marker's use full urls? (vs. just the anchors)
+ * @param literalText - whether this diagram uses its own literal string escaping
  * @returns the cleaned up svgCode
  */
 export const cleanUpSvgCode = (
   svgCode = '',
   inSandboxMode: boolean,
-  useArrowMarkerUrls: boolean
+  useArrowMarkerUrls: boolean,
+  literalText = false
 ): string => {
   let cleanedUpSvg = svgCode;
 
@@ -364,7 +366,9 @@ export const cleanUpSvgCode = (
     );
   }
 
-  cleanedUpSvg = decodeEntities(cleanedUpSvg);
+  if (!literalText) {
+    cleanedUpSvg = decodeEntities(cleanedUpSvg);
+  }
 
   // replace old br tags with newer style
   cleanedUpSvg = cleanedUpSvg.replace(/<br>/g, '<br/>');
@@ -654,7 +658,12 @@ const renderDiagram = async function (
     let code: string = root.select<HTMLDivElement>(enclosingDivID_selector).node()!.innerHTML;
 
     log.debug('config.arrowMarkerAbsolute', config.arrowMarkerAbsolute);
-    code = cleanUpSvgCode(code, isSandboxed, evaluate(config.arrowMarkerAbsolute));
+    code = cleanUpSvgCode(
+      code,
+      isSandboxed,
+      evaluate(config.arrowMarkerAbsolute),
+      diag.db.literalText
+    );
 
     if (isSandboxed) {
       const svgEl = root.select<SVGSVGElement>(enclosingDivID_selector + ' svg').node()!;

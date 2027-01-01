@@ -5,8 +5,9 @@ Measure actual SVG content, accessibility, security cases, and eager bundle grow
 - [Specification](./spec.md)
 - [Plan and commands](./plan.md)
 - [Metadata](./metadata.json)
+- [Carepath production integration](./carepath-production-20270101.md)
 - [Browser and bundle contract](../../../skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts)
 - [Geometry regression tests](../../../skills/mermaid-diagram-synthesizer/tests/geometry.test.ts)
 - [Quality and build regression tests](../../../skills/mermaid-diagram-synthesizer/tests/quality.test.ts)
 
-Status: computational infrastructure is implemented; live Chromium acceptance is blocked by this runtime's process/socket restrictions and remains required.
+Current continuation: the real Carepath renderer and native registration are implemented and under source-bound qualification. The existing hosted infrastructure receipt covers live Chromium fixtures; production browser and bundle acceptance must pass for the new source. The historical local browser failure remains recorded in the plan.

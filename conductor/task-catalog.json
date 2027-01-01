@@ -1259,29 +1259,81 @@
       "title": "Real carepath renderer and registration",
       "description": "Implement classic and Rough.js views, theme-only colours, measured text, scoped DOM, SVG viewport and preserved detector/config wiring.",
       "dependsOn": ["T02-12", "T03-02"],
-      "reads": ["conductor/code_styleguides/d3-rough-renderer.md"],
+      "reads": [
+        "conductor/code_styleguides/d3-rough-renderer.md",
+        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+        "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+        "packages/mermaid/src/Diagram.ts",
+        "packages/mermaid/src/rendering-util/setupViewPortForSVG.ts"
+      ],
       "writes": [
         "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
         "packages/mermaid/src/diagrams/carepath/styles.ts",
         "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
         "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
-        "packages/mermaid/src/diagram-api/diagram-orchestration.ts"
+        "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
+        "vite.config.ts",
+        ".github/triage-labels.json",
+        "e2e/diagrams/carepath/pr-check/basic.mmd",
+        "e2e/diagrams/carepath/nightly-check/graph-features.mmd",
+        "packages/mermaid/src/docs/syntax/carepath.md",
+        ".changeset/carepath-production.md",
+        "packages/mermaid/src/diagram-api/types.ts",
+        "packages/mermaid/src/Diagram.ts",
+        "packages/mermaid/src/mermaidAPI.ts",
+        "packages/mermaid/src/preprocess.ts",
+        "packages/mermaid/src/diagram-api/detectType.ts",
+        "packages/mermaid/src/diagram-api/diagramAPI.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/jison.d.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
-        "packages/mermaid/src/schemas/config.schema.yaml"
+        "packages/mermaid/src/schemas/config.schema.yaml",
+        "packages/mermaid/src/diagrams/carepath/parser",
+        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagram-api/types.ts",
+        "pnpm-lock.yaml",
+        "packages/mermaid/tsconfig.json",
+        "packages/parser/tsconfig.json",
+        ".vite/jisonPlugin.ts"
       ],
       "testFirst": [
-        "npm",
-        "--prefix",
-        "skills/mermaid-diagram-synthesizer",
-        "test",
-        "--",
-        "tests/context.test.ts",
-        "-t",
-        "requires the exported diagram"
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts"
       ],
       "verify": [
+        ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "scripts/triage-labels.spec.ts",
+          "scripts/e2e-diagram-scope.spec.ts",
+          "--maxWorkers=1"
+        ],
+        ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
         ["pnpm", "test:check:tsc"],
         [
           "node",
@@ -1294,8 +1346,39 @@
           "carepath"
         ]
       ],
-      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
-      "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
+      "success": "All production parser/DB/renderer/registration tests execute with zero failures or skips; native detector and diagram inventory tests, strict source and built-package types and AST lint pass. The real built browser matrix and lazy-bundle gate retain their separate T03-10 receipts. Preserve the original missing-native-registration failure, source-bound results and independent review before marking complete.",
+      "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task.",
+      "requireTestsRunFor": [
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "scripts/triage-labels.spec.ts",
+          "scripts/e2e-diagram-scope.spec.ts",
+          "--maxWorkers=1"
+        ]
+      ]
     },
     {
       "id": "T03-10",

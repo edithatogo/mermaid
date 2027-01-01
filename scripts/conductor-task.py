@@ -12,6 +12,7 @@ import hashlib
 import os
 import json
 from pathlib import Path, PurePosixPath
+import posixpath
 import re
 import subprocess
 import sys
@@ -114,6 +115,13 @@ def validate(catalog: dict) -> list[dict]:
         checks = t.get('verify')
         if not isinstance(checks, list) or not checks or not all(safe_argv(x) for x in checks):
             raise ValueError(f'{id}: unsafe/missing verification commands')
+        if 'requireTestsRunFor' in t:
+            selected = t['requireTestsRunFor']
+            commands = [t['testFirst'], *checks]
+            if (not isinstance(selected, list) or not selected or
+                    not all(safe_argv(argv) and argv in commands for argv in selected) or
+                    len({tuple(argv) for argv in selected}) != len(selected)):
+                raise ValueError(f'{id}: requireTestsRunFor must select unique declared command arrays')
     mapping = {t['id']: t for t in tasks}
     for task in tasks:
         allowed = {'both': {'both'}, 'overlay': {'both', 'overlay'},
@@ -161,31 +169,191 @@ def file_digest(root: Path, relative: str) -> str | None:
     return None
 
 
+def bundle_bytes(root: Path, relative: str) -> bytes | None:
+    """Read a regular, root-contained artifact, preserving missing-file roles."""
+    if not relpath(relative):
+        raise ValueError(f'Invalid bundle artifact path: {relative}')
+    file = root / relative
+    if not file.resolve().is_relative_to(root) or any(
+        ancestor.is_symlink() for ancestor in [file, *list(file.parents)[:-1]] if ancestor != root
+    ):
+        raise ValueError(f'Unsafe/linked bundle artifact: {relative}')
+    if not file.exists():
+        return None
+    if not file.is_file():
+        raise ValueError(f'Non-file bundle artifact: {relative}')
+    return file.read_bytes()
+
+
+def bundle_json(root: Path, relative: str) -> dict | None:
+    content = bundle_bytes(root, relative)
+    if content is None:
+        return None
+    data = json.loads(content)
+    if not isinstance(data, dict):
+        raise ValueError(f'Invalid bundle JSON object: {relative}')
+    return data
+
+
+def sha256_string(value: object) -> bool:
+    return isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value) is not None
+
+
+def byte_count(value: object) -> bool:
+    return type(value) is int and value >= 0
+
+
+def captured_file(root: Path, relative: str, record: dict, *, current: bool = True) -> None:
+    if (not isinstance(record, dict) or not byte_count(record.get('bytes')) or
+            not sha256_string(record.get('sha256')) or 'virtual' in record):
+        raise ValueError(f'Invalid captured file record: {relative}')
+    if current:
+        content = bundle_bytes(root, relative)
+        if content is not None and (len(content) != record['bytes'] or digest(content) != record['sha256']):
+            raise ValueError(f'Bundle file changed after capture: {relative}')
+
+
+def source_path(name: str) -> str:
+    # esbuild inputs are relative to packages/mermaid, including ../../node_modules.
+    if not isinstance(name, str) or not name or '\\' in name or posixpath.isabs(name):
+        raise ValueError(f'Invalid source-input path: {name}')
+    relative = posixpath.normpath(posixpath.join('packages/mermaid', name))
+    if not relpath(relative):
+        raise ValueError(f'Escaping source-input path: {name}')
+    return relative
+
+
+def bind_source_inputs(root: Path, filename: str, source: dict, snapshot: dict,
+                       metadata: dict | None, *, current: bool) -> list[str]:
+    records = source.get('inputs')
+    commit, checksum = source.get('sourceCommit'), source.get('sourceManifestSha256')
+    if (source.get('schemaVersion') != 1 or not isinstance(records, dict) or not records or
+            not isinstance(commit, str) or re.fullmatch(r'[0-9a-f]{40}', commit) is None or
+            not sha256_string(checksum)):
+        raise ValueError(f'Invalid source-input manifest: {filename}')
+    # Match captureSourceInputs' JSON.stringify byte identity and insertion order.
+    if digest(json.dumps(records, ensure_ascii=False, separators=(',', ':')).encode('utf8')) != checksum:
+        raise ValueError(f'Source-input manifest hash mismatch: {filename}')
+    if snapshot['build']['sourceRevision'] != f'{commit}:inputs-sha256:{checksum}':
+        raise ValueError(f'Source-input identity differs from bundle snapshot: {filename}')
+    if 'build-helper:.build/jsonSchema.ts' not in records:
+        raise ValueError(f'Missing captured build helper: {filename}')
+    sources: list[str] = []
+    normalized: set[str] = set()
+    for name, record in records.items():
+        if name.startswith('build-helper:'):
+            physical = name.removeprefix('build-helper:')
+            if not relpath(physical):
+                raise ValueError(f'Invalid captured build-helper path: {name}')
+        else:
+            key = source_path(name)
+            if key in normalized:
+                raise ValueError(f'Duplicate normalized source-input path: {name}')
+            normalized.add(key)
+            if name.startswith('(') or ':' in name:
+                if (not isinstance(record, dict) or record.get('virtual') is not True or
+                        not byte_count(record.get('bytes')) or 'sha256' in record):
+                    raise ValueError(f'Invalid virtual source-input record: {name}')
+                continue
+            # Loader query suffixes identify metadata inputs, not filesystem names.
+            physical = source_path(name.split('?', 1)[0])
+        captured_file(root, physical, record, current=current)
+        if current and physical not in sources:
+            sources.append(physical)
+    if metadata is not None and normalized != set(metadata['inputs']):
+        raise ValueError(f'Source-input manifest does not cover metafile inputs: {filename}')
+    return sources
+
+
+def bind_bundle_snapshot(root: Path, filename: str, *, current: bool) -> tuple[list[str], list[str], str | None]:
+    directory = str(PurePosixPath(filename).parent)
+    companions = [str(PurePosixPath(directory) / name) for name in ('metafile.json', 'source-inputs.json')]
+    paths = [filename, *companions]
+    snapshot = bundle_json(root, filename)
+    metadata, source = (bundle_json(root, name) for name in companions)
+    if snapshot is None:
+        return paths, [], None
+    build, outputs, entry = snapshot.get('build'), snapshot.get('outputs'), snapshot.get('entry')
+    if (snapshot.get('schemaVersion') != 1 or not isinstance(build, dict) or
+            build.get('tool') != 'esbuild' or not isinstance(build.get('version'), str) or not build['version'] or
+            not sha256_string(build.get('optionsHash')) or not isinstance(build.get('sourceRevision'), str) or
+            not isinstance(outputs, dict) or not outputs or not relpath(entry) or entry not in outputs):
+        raise ValueError(f'Invalid bundle snapshot: {filename}')
+    for name, record in outputs.items():
+        if not relpath(name) or name in paths:
+            raise ValueError(f'Invalid/colliding bundle output path: {name}')
+        captured_file(root, name, record)
+        modules, imports = record.get('modules'), record.get('imports')
+        if (not isinstance(modules, list) or not all(relpath(module) for module in modules) or
+                len(set(modules)) != len(modules) or not isinstance(imports, list)):
+            raise ValueError(f'Invalid bundle output graph: {name}')
+        for dependency in imports:
+            if (not isinstance(dependency, dict) or dependency.get('kind') not in ('static', 'dynamic') or
+                    not isinstance(dependency.get('path'), str) or not dependency['path'] or
+                    type(dependency.get('external', False)) is not bool or
+                    (not dependency.get('external', False) and dependency['path'] not in outputs)):
+                raise ValueError(f'Invalid/unbound bundle import: {name}')
+        paths.append(name)
+    if metadata is not None:
+        meta_inputs, meta_outputs = metadata.get('inputs'), metadata.get('outputs')
+        if (not isinstance(meta_inputs, dict) or not isinstance(meta_outputs, dict) or
+                set(meta_outputs) != set(outputs) or not all(relpath(name) for name in meta_inputs)):
+            raise ValueError(f'Metafile input/output coverage differs from snapshot: {companions[0]}')
+        for name, record in meta_outputs.items():
+            if (not isinstance(record, dict) or not isinstance(record.get('inputs'), dict) or
+                    not isinstance(record.get('imports'), list) or
+                    record.get('bytes') != outputs[name]['bytes'] or
+                    sorted(record['inputs']) != sorted(outputs[name]['modules']) or
+                    not set(record['inputs']).issubset(meta_inputs)):
+                raise ValueError(f'Metafile output differs from snapshot: {name}')
+            imports = []
+            for dependency in record['imports']:
+                if (not isinstance(dependency, dict) or not isinstance(dependency.get('path'), str) or
+                        not isinstance(dependency.get('kind'), str) or
+                        type(dependency.get('external', False)) is not bool):
+                    raise ValueError(f'Invalid metafile import: {name}')
+                imports.append({'path': dependency['path'],
+                                'kind': 'dynamic' if dependency['kind'] == 'dynamic-import' else 'static',
+                                **({'external': True} if dependency.get('external') else {})})
+            if imports != outputs[name]['imports']:
+                raise ValueError(f'Metafile imports differ from snapshot: {name}')
+    # Baseline sources belong to the historical capture. Only candidate sources
+    # must match, and become receipt prerequisites in, the current checkout.
+    sources = (bind_source_inputs(root, companions[1], source, snapshot, metadata, current=current)
+               if source is not None else [])
+    return paths, sources, entry
+
+
 def task_paths(root: Path, task: dict) -> tuple[list[str], list[str]]:
-    """Bind bundle snapshots to the same manifest paths used by the quality gate."""
+    """Bind the complete capture used by the browser and bundle quality gates."""
     inputs, outputs = list(task['inputs']), list(task['writes'])
     if 'bundleManifest' not in task:
         return inputs, outputs
     filename = task['bundleManifest']
-    file = root / filename
-    if not file.is_file() or file_digest(root, filename) is None:
-        raise ValueError(f'Missing/unsafe bundle manifest: {filename}')
-    manifest = json.loads(file.read_text(encoding='utf8'))
-    if (not isinstance(manifest, dict) or manifest.get('schemaVersion') != 1 or
+    manifest = bundle_json(root, filename)
+    if (manifest is None or manifest.get('schemaVersion') != 1 or
             not isinstance(manifest.get('bundle'), dict)):
-        raise ValueError(f'Invalid bundle manifest: {filename}')
+        raise ValueError(f'Missing/invalid bundle manifest: {filename}')
+    browser = manifest.get('browser')
+    if not isinstance(browser, dict) or not relpath(browser.get('module')):
+        raise ValueError(f'Invalid browser.module path in {filename}')
     seen = {filename}
     for stage, paths in (('baseline', inputs), ('candidate', outputs)):
         relative = manifest['bundle'].get(stage)
         if not relpath(relative) or relative in seen:
             raise ValueError(f'Invalid bundle.{stage} snapshot path in {filename}: {relative}')
-        seen.add(relative)
-        snapshot = root / relative
-        if (snapshot.exists() or snapshot.is_symlink()) and (
-                not snapshot.is_file() or file_digest(root, relative) is None):
-            raise ValueError(f'Unsafe/non-file bundle.{stage} snapshot: {relative}')
-        if relative not in paths:
-            paths.append(relative)
+        artifacts, sources, entry = bind_bundle_snapshot(root, relative, current=stage == 'candidate')
+        if stage == 'candidate':
+            if entry is not None and browser['module'] != entry:
+                raise ValueError(f'browser.module must equal bundle.candidate entry: {filename}')
+            if browser['module'] not in artifacts:
+                artifacts.append(browser['module'])
+            bundle_bytes(root, browser['module'])
+        if seen.intersection(artifacts):
+            raise ValueError(f'Colliding bundle.{stage} artifact paths: {filename}')
+        seen.update(artifacts)
+        paths.extend(path for path in artifacts if path not in paths)
+        inputs.extend(path for path in sources if path not in inputs)
     return inputs, outputs
 
 
@@ -195,6 +363,27 @@ def receipt_path(root: Path, id: str) -> Path:
 
 def task_digest(task: dict) -> str:
     return digest(json.dumps(task, sort_keys=True, ensure_ascii=False).encode('utf8'))
+
+
+def requires_tests(task: dict, argv: list[str], *, first: bool = False) -> bool:
+    # Preserve the historical requireTestsRun scope (verification commands only).
+    # Explicit selectors also cover testFirst and allow mixed test/type/AST tasks.
+    return argv in task.get('requireTestsRunFor', []) or (
+        not first and task.get('requireTestsRun', False))
+
+
+def complete_test_run(item: dict) -> bool:
+    stdout, stderr = item.get('stdout'), item.get('stderr')
+    if not isinstance(stdout, str) or not isinstance(stderr, str):
+        return False
+    # Counts may contain Vitest's display-only SGR sequences. A passing file is
+    # not evidence that a positive number of tests executed.
+    output = re.sub(r'\x1b\[[0-9;:]*m', '', stdout + '\n' + stderr)
+    positive = (re.search(r'^\s*Tests\s+([1-9][0-9]*)\s+passed\b', output, re.I | re.M) or
+                re.search(r'^\s*Ran\s+([1-9][0-9]*)\s+tests?\b', output, re.I | re.M))
+    incomplete = (re.search(r'\b[1-9][0-9]*\s+(?:failed|skipped|pending|todo)\b', output, re.I) or
+                  re.search(r'\b(?:failures|errors|skipped)=[1-9][0-9]*\b', output, re.I))
+    return bool(positive) and not incomplete
 
 
 def applicable(root: Path, task: dict) -> bool:
@@ -225,6 +414,16 @@ def accepted(root: Path, task: dict, mapping: dict[str, dict], visiting: set[str
         if (not isinstance(first, dict) or first.get('argv') != task['testFirst']
             or first.get('exitCode') != 0):
             return False
+        if requires_tests(task, task['testFirst'], first=True) and not complete_test_run(first):
+            return False
+        commands = data.get('commands')
+        if not isinstance(commands, list) or len(commands) != len(task['verify']):
+            return False
+        for item, argv in zip(commands, task['verify']):
+            if (not isinstance(item, dict) or item.get('argv') != argv or
+                    item.get('exitCode') != 0 or
+                    (requires_tests(task, argv) and not complete_test_run(item))):
+                return False
         inputs, outputs = task_paths(root, task)
         if data['inputs'] != {p: file_digest(root, p) for p in inputs}:
             return False
@@ -302,6 +501,13 @@ def verify(root: Path, task: dict, mapping: dict[str, dict]) -> dict:
         record['diagnostics'].append('Declared test-first command did not pass; no verification commands were run')
         store(root, record)
         return record
+    if (requires_tests(task, task['testFirst'], first=True) and
+            not complete_test_run(record['testFirstRun'])):
+        record['status'] = 'fail'
+        record['diagnostics'].append(
+            'Test gate has zero executed passes or contains failed/skipped/pending/todo cases: testFirst')
+        store(root, record)
+        return record
 
     for argv in task['verify']:
         item = run_command(argv)
@@ -310,20 +516,11 @@ def verify(root: Path, task: dict, mapping: dict[str, dict]) -> dict:
             record['status'] = 'fail'
             record['diagnostics'].append(f'Verification failed: {argv[0]} {argv[1:]}')
             break
-        if task.get('requireTestsRun'):
-            output = item['stdout'] + '\n' + item['stderr']
-            # Strip display-only SGR sequences from this admission view, keeping
-            # the actual stdout/stderr bytes in the receipt. A passing file is
-            # not evidence that a positive number of tests ran.
-            output = re.sub(r'\x1b\[[0-9;:]*m', '', output)
-            positive = (re.search(r'^\s*Tests\s+([1-9][0-9]*)\s+passed\b', output, re.I | re.M) or
-                        re.search(r'^\s*Ran\s+([1-9][0-9]*)\s+tests?\b', output, re.I | re.M))
-            incomplete = (re.search(r'\b[1-9][0-9]*\s+(?:failed|skipped|pending|todo)\b', output, re.I) or
-                          re.search(r'\b(?:failures|errors|skipped)=[1-9][0-9]*\b', output, re.I))
-            if not positive or incomplete:
-                record['status'] = 'fail'
-                record['diagnostics'].append('Test gate has zero executed passes or contains failed/skipped/pending/todo cases')
-                break
+        if requires_tests(task, argv) and not complete_test_run(item):
+            record['status'] = 'fail'
+            record['diagnostics'].append(
+                f'Test gate has zero executed passes or contains failed/skipped/pending/todo cases: {argv}')
+            break
     else:
         record['status'] = 'pass'
         # Tests are not permitted to mutate their own source inputs unnoticed.
@@ -331,7 +528,7 @@ def verify(root: Path, task: dict, mapping: dict[str, dict]) -> dict:
             inputs, outputs = task_paths(root, task)
         except (OSError, ValueError, TypeError) as error:
             record['status'] = 'fail'
-            record['diagnostics'].append(f'Verification command invalidated bundle bindings: {error}')
+            record['diagnostics'].append(f'Verification command mutated or invalidated bundle bindings: {error}')
         else:
             if record['inputs'] != {p: file_digest(root, p) for p in inputs}:
                 record['status'] = 'fail'

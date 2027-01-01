@@ -21,6 +21,7 @@ const accessibleDescription = (text: string, config?: MermaidConfig): string =>
 
 export class CarepathDb implements DiagramDB {
   readonly preserveCommentsWhenParsing = true;
+  readonly literalText = true;
   private model = emptyModel();
 
   clear(): void {
