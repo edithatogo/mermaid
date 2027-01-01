@@ -127,4 +127,16 @@ describe('Carepath production browser fixture contract', () => {
     expect(models[2].nodes.map(({ id }) => id)).toEqual(['__proto__', 'constructor']);
     expect(models.every((model) => model.nodes.length > 0)).toBe(true);
   });
+
+  it('parses every published syntax example through the production parser', () => {
+    const documentation = readFileSync(
+      resolve(directory, '../../../docs/syntax/carepath.md'),
+      'utf8'
+    );
+    const examples = [...documentation.matchAll(/```mermaid-example\n([\S\s]*?)\n```/g)];
+    expect(examples.length).toBeGreaterThanOrEqual(3);
+    for (const example of examples) {
+      expect(parse(example[1]).nodes.length).toBeGreaterThan(0);
+    }
+  });
 });
