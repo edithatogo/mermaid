@@ -10,7 +10,7 @@
 - [x] Supply positive and negative regression fixtures for each acceptance class.
 - [x] Record the final grammar regression run and aggregate delivery commit in the validation report.
 
-## Production qualification
+## Historical manual production qualification
 
 The `carepath-v0.md` contract defines the authorised production target.
 Hosted run `53166687532` qualified all twelve T02 tasks at source
@@ -28,6 +28,22 @@ Manual grammar qualification does not complete provider tasks T04-07–09.
 - [x] Verify its adapter imports production code and independently constructs expectations.
 - [x] Run all three gates against that diagram, retaining seed, counts, timing, location, and isolation evidence.
 - [x] Run the diagram's own Vitest tests and repository TypeScript checks.
+
+## Reconciled provider qualification
+
+Native run `53185496284` accepted all twelve Track 02 tasks at
+`031ca2280acb34db2d10986f07a89b50ec4dd523`. The current source passed independent
+production parser/DB tests, grammar analysis, 1,000 valid cases and 1,000
+mutations in T02-12, with seed `20270101` and maximum observed parse latency 7.190061 ms
+against the unchanged exclusive 15 ms ceiling. The controller also passed its
+original seed `20261118` run, with maximum 8.093801 ms. The separate T04-08
+six-gate CLI replay used seed `20261118` and reached a maximum 8.941782 ms;
+all three retained production passes satisfied the same limit.
+
+The [current acceptance record](../../acceptance/reconciliation-20270101/README.md) binds the actual provider
+sequence and all 39 installed receipts. Earlier manual and failed local results
+above retain their original sources. The later documentation replay and
+protected receiving remain separate.
 
 ## Exact commands
 
@@ -79,9 +95,9 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T02-06 — Single-token mutation safety](../../tasks/T02-06.md) — `python3 scripts/conductor-task.py --verify T02-06`
 - [x] [T02-07 — Bounded parser process supervisor](../../tasks/T02-07.md) — `python3 scripts/conductor-task.py --verify T02-07`
 - [x] [T02-08 — Instance-scoped accessibility state isolation](../../tasks/T02-08.md) — `python3 scripts/conductor-task.py --verify T02-08`
-- [ ] [T02-09 — Real diagram tokens and lexer](../../tasks/T02-09.md) — `python3 scripts/conductor-task.py --verify T02-09`
-- [ ] [T02-10 — Real diagram CST parser and visitor](../../tasks/T02-10.md) — `python3 scripts/conductor-task.py --verify T02-10`
-- [ ] [T02-11 — Production DB and parser helper binding](../../tasks/T02-11.md) — `python3 scripts/conductor-task.py --verify T02-11`
+- [x] [T02-09 — Real diagram tokens and lexer](../../tasks/T02-09.md) — `python3 scripts/conductor-task.py --verify T02-09`
+- [x] [T02-10 — Real diagram CST parser and visitor](../../tasks/T02-10.md) — `python3 scripts/conductor-task.py --verify T02-10`
+- [x] [T02-11 — Production DB and parser helper binding](../../tasks/T02-11.md) — `python3 scripts/conductor-task.py --verify T02-11`
 - [x] [T02-12 — Qualify real diagram grammar and DB](../../tasks/T02-12.md) — `python3 scripts/conductor-task.py --verify T02-12`
 
 <!-- conductor:atomic-tasks:end -->

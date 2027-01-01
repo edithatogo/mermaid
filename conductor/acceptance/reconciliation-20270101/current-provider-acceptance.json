@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "kind": "reconciled-provider-acceptance",
+  "status": "pass",
+  "qualifiedSourceRevision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+  "qualifiedSourceTree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
+  "qualificationRunId": 53185496284,
+  "qualificationRunUrl": "https://github.com/edithatogo/mermaid/actions/runs/53185496284",
+  "originalArtifact": {
+    "id": 18421230607,
+    "filename": "mermaid-conductor-synthesis-runtime-53185496284.zip",
+    "sha256": "4a0d0151af10a68e2e20ba2aec2f0cfa8d4ab58a5b32a829211bf4b2ee69e7a3",
+    "bytes": 5219711,
+    "members": 384,
+    "libraryFileId": "libfile_fde3_f-fb33525d45748191ad0c48eeb7c55773_605af75a60648191a02355f2b028b722"
+  },
+  "phaseTrack": "diagram_carepath_20270102_7a5e486a",
+  "specificationSha256": "7a5e486ae1e38cd4ad554e277fad8645ebaa8d96973fb11dd351e08e6b2f9df8",
+  "provider": {
+    "invoked": true,
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/quality4_provider",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null,
+    "requestId": "6b3ddf5aeb024166a9da75fcafbc117d",
+    "requestSha256": "6e4e4dbd7c0aa9584392d01e77bb8d959e3d221b6f9f9ed71fbead5dfeec5f49",
+    "responseEnvelopeSha256": "2bc5ff0cadb205b73784c447d4cf36a211fb3dddd1ee2900d4d1dd677887d02a",
+    "mediatedProposalSha256": "a33dcc78b023a96df4afa121dbb46a5950d3e0acc9d899eb8d58349c2130a629",
+    "completedAt": "2027-01-01T19:06:20Z",
+    "originalAttemptBudget": 5,
+    "qualityAttempt": 4,
+    "adoptedFiles": 17,
+    "changedProductionContents": 0
+  },
+  "tasks": {
+    "installedExpected": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T03-09",
+      "T03-10",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06",
+      "T04-07",
+      "T04-08",
+      "T04-09"
+    ],
+    "verified": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T03-09",
+      "T03-10",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06",
+      "T04-07",
+      "T04-08",
+      "T04-09"
+    ],
+    "currentAccepted": true,
+    "overlayExcluded": [
+      "T04-10",
+      "T04-11",
+      "T04-12"
+    ],
+    "taskCatalogSha256": "6b978dd8e74e6466d02902e56608b1a430c9f2df95ef4b42e71c269059d3a3df"
+  },
+  "requiredEvidence": {
+    "grammarCases": 1000,
+    "maxParseMsExclusive": 15,
+    "fixtureIds": [
+      "ordinary",
+      "long-multiline-unicode",
+      "cycles-parallel-disconnected",
+      "literal-roundtrip",
+      "basic",
+      "graph-features",
+      "wide-title",
+      "unicode-multiline"
+    ],
+    "matrixCellsExpected": 64,
+    "finiteRenderingCasesExpected": 12,
+    "maxAddedEagerBytesExclusive": 500,
+    "sequentialGates": "All ten actual ordered gates, matching process exit and report status; preserve failures.",
+    "sourceBinding": "Validate complete candidate bytes and source-inputs; retain distinct original and controller baselines.",
+    "endpointToleranceCssPixels": 2,
+    "contrastMinima": {
+      "normalText": 4.5,
+      "largeText": 3
+    },
+    "configurationChecksExpected": 2
+  },
+  "acceptance": {
+    "productionGrammar": true,
+    "productionRendering": true,
+    "providerBackedProduction": true,
+    "installedAll39": true
+  },
+  "receiving": {
+    "documentationReplayPending": true,
+    "sourceMergeSha": null,
+    "sourceProtectedMergeVerified": false,
+    "rcagentPin": null,
+    "rcagentProtectedMergeVerified": false,
+    "scope": "Pending at this qualification-record update; the later documentation replay, source merge and rcagent receiving have separate evidence."
+  },
+  "historicalReferences": {
+    "manualSource": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+    "manualRun": 53166687532,
+    "providerQualifiedSource": "3eb2d12fa45befd31e26712e764d0f5fb2f026cb",
+    "providerRun": 53172750522
+  },
+  "notes": [
+    "All 39 installed tasks passed at the named checkpoint; this record does not claim acceptance of its own later documentation commit.",
+    "The original 30 infrastructure tasks are preserved and requalified; four reviewed harness contracts include additional bindings or tests, so historical byte identity is not claimed for every contract.",
+    "The original programme and controller-adoption bundle baselines are distinct. Their candidates have the same compiled-input manifest digest and eager-byte total.",
+    "Axe colour-contrast incompleteness remains explicit alongside the passing independent computed-contrast gate.",
+    "Carepath is project-defined synthetic workflow notation with standards-based SVG and Graphics ARIA output; clinical validity and pedigree/BPMN notation compliance are not claimed.",
+    "T04-10 through T04-12 remain portable-overlay work outside installed scope."
+  ],
+  "recordedAtUtc": "2027-01-01T19:28:41Z",
+  "workflowDeliveryRevision": "3c21397eb2723172dfa9197e77d582fa72c5ad42",
+  "profiles": {
+    "originalInfrastructure": 30,
+    "routineProviderIndependent": 36,
+    "installed": 39,
+    "catalogue": 42
+  },
+  "phaseCommits": [
+    {
+      "phase": "context",
+      "commit": "99cfc483075bf5e875b73640e65f7ad5129dc32d"
+    },
+    {
+      "phase": "grammar",
+      "commit": "f180d34bda6c45918fb68e7147e0369d8d7496fd"
+    },
+    {
+      "phase": "layout",
+      "commit": "1b678760b14d7b0c0ab8046b6d74a06184274a4f"
+    },
+    {
+      "phase": "quality",
+      "commit": "29d2ffdddb864e1e321982c4a7c83b4191ce6243"
+    },
+    {
+      "phase": "archive",
+      "commit": "2007d83bdae262ef6bb1c6b13f03461b5eae8e97"
+    }
+  ],
+  "gateReports": [
+    {
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:10:07.530Z",
+      "finishedAt": "2027-01-01T19:10:08.626Z"
+    },
+    {
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:10:08.861Z",
+      "finishedAt": "2027-01-01T19:10:10.766Z"
+    },
+    {
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:10:10.901Z",
+      "finishedAt": "2027-01-01T19:10:26.838Z"
+    },
+    {
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:10:26.972Z",
+      "finishedAt": "2027-01-01T19:10:28.910Z"
+    },
+    {
+      "gate": "config-types",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:10:30.175Z",
+      "finishedAt": "2027-01-01T19:10:30.176Z"
+    },
+    {
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:11:03.321Z",
+      "finishedAt": "2027-01-01T19:11:03.321Z"
+    },
+    {
+      "gate": "repository-types",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:11:21.148Z",
+      "finishedAt": "2027-01-01T19:11:21.148Z"
+    },
+    {
+      "gate": "candidate-build",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:11:21.877Z",
+      "finishedAt": "2027-01-01T19:11:24.633Z"
+    },
+    {
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:11:25.601Z",
+      "finishedAt": "2027-01-01T19:11:29.100Z"
+    },
+    {
+      "gate": "quality",
+      "status": "pass",
+      "startedAt": "2027-01-01T19:11:30.144Z",
+      "finishedAt": "2027-01-01T19:12:10.780Z"
+    }
+  ],
+  "measurements": {
+    "browserVersion": "159.0.8154.6",
+    "geometryFixtureIds": [
+      "ordinary",
+      "long-multiline-unicode",
+      "cycles-parallel-disconnected",
+      "literal-roundtrip",
+      "basic",
+      "graph-features",
+      "wide-title",
+      "unicode-multiline"
+    ],
+    "matrixCells": 64,
+    "violations": 0,
+    "minimumComputedContrast": 10.177451026216767,
+    "axeIncomplete": [
+      "color-contrast"
+    ],
+    "finiteRenderingCases": 12,
+    "configurationChecks": 2,
+    "taskGrammar": {
+      "seed": 20270101,
+      "validCases": 1000,
+      "mutations": {
+        "accepted": 165,
+        "rejected": 835
+      },
+      "maxParseMsExclusive": 15,
+      "latencyMs": {
+        "count": 3179,
+        "maximum": 7.190060999999787,
+        "p50": 0.17152299999906973,
+        "p95": 0.8197069999996529,
+        "p99": 1.2024600000004284
+      }
+    },
+    "controllerGrammar": {
+      "seed": 20261118,
+      "validCases": 1000,
+      "mutations": {
+        "accepted": 195,
+        "rejected": 805
+      },
+      "maxParseMsExclusive": 15,
+      "latencyMs": {
+        "count": 3209,
+        "maximum": 8.093800999999985,
+        "p50": 0.1724369999992632,
+        "p95": 0.8192850000014005,
+        "p99": 1.113803000000189
+      }
+    },
+    "controllerBundle": {
+      "baseline": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302:inputs-sha256:b8824a98d86f8736adfb43556a54f2097978147cc411c29e2b2a852391dde2d3",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "candidate": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "3c21397eb2723172dfa9197e77d582fa72c5ad42:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "previousBytes": 755074,
+      "currentBytes": 755325,
+      "addedBytes": 251,
+      "strictBudgetBytes": 500,
+      "diagramChunks": [
+        "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-W66I5KVX.mjs"
+      ],
+      "detectorChunks": [
+        "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs"
+      ],
+      "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+    },
+    "originalProgrammeBundle": {
+      "qualificationRunId": 53182138770,
+      "qualifiedSourceRevision": "b123428f837a3009d614dd677a5475e8af9b28e6",
+      "originalArtifact": {
+        "runId": 53182138770,
+        "headSha": "b123428f837a3009d614dd677a5475e8af9b28e6",
+        "artifactId": 18419555949,
+        "bytes": 4441156,
+        "sha256": "df40cb39b1dd30feb77efcfcf7a2b632b5d8998cb6d13f29d9cb61c2979e8e82",
+        "members": 341,
+        "status": "success"
+      },
+      "libraryFileId": "libfile_fde3_f-b306fab86f4081919f3c81017705be89_605af75a60648191a02355f2b028b722",
+      "measurements": {
+        "baseline": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4:inputs-sha256:ebd42d8bebfb67ab2d7feb2ec24dc3e42390252911915529b0e06686834f45ce",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "candidate": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "b123428f837a3009d614dd677a5475e8af9b28e6:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "previousBytes": 754827,
+        "currentBytes": 755325,
+        "addedBytes": 498,
+        "strictBudgetBytes": 500,
+        "diagramChunks": [
+          "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-W66I5KVX.mjs"
+        ],
+        "detectorChunks": [
+          "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs"
+        ],
+        "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+      },
+      "candidateCompiledInputManifestMatchesCurrentCapture": true
+    },
+    "taskGrammarTaskId": "T02-12",
+    "t04GateReplay": {
+      "taskId": "T04-08",
+      "status": "pass",
+      "orderedGates": [
+        "lint-diagram-ast",
+        "verify-grammar",
+        "fuzz-grammar",
+        "verify-db-isolation",
+        "verify-svg-geometry",
+        "verify-quality-matrix"
+      ],
+      "fuzzStartedAt": "2027-01-01T19:23:18.241Z",
+      "fuzzFinishedAt": "2027-01-01T19:23:34.191Z",
+      "grammar": {
+        "seed": 20261118,
+        "validCases": 1000,
+        "mutations": {
+          "accepted": 195,
+          "rejected": 805
+        },
+        "maxParseMsExclusive": 15,
+        "latencyMs": {
+          "count": 3209,
+          "maximum": 8.941781999999876,
+          "p50": 0.17791500000021188,
+          "p95": 0.8163180000001375,
+          "p99": 1.1499119999998584
+        }
+      }
+    }
+  },
+  "sourceEvidence": {
+    "checkpoint.json": {
+      "path": "checkpoint.json",
+      "sha256": "d3bd176b2427f62b12675d43d651d63b2f71bf3de7ac825d6463e090ad2138a3"
+    },
+    "task-acceptance.json": {
+      "path": "task-acceptance.json",
+      "sha256": "04ca0f430a35e1d95f4c8274e0ef67571a5a352002255612f26bf66f6620d11d"
+    },
+    "acceptance.json": {
+      "path": "acceptance.json",
+      "sha256": "60ee2892d95d4eb804b3929ac32c147b1b7988bc85d2122cfe55eef63f88d2d6"
+    },
+    "acceptance-exit.json": {
+      "path": "acceptance-exit.json",
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e"
+    },
+    "source-evidence/conductor/carepath-quality.json": {
+      "path": "source-evidence/conductor/carepath-quality.json",
+      "sha256": "95d206949c60cc9a9448c8fbe1b6ebf04223ace1efe69048ef7598f0d418598b"
+    },
+    "source-evidence/conductor/carepath-geometry.json": {
+      "path": "source-evidence/conductor/carepath-geometry.json",
+      "sha256": "e9459b809047d2f70b2853a6996cf1e66ca9c15f4be4a98f27bd217fd30c550d"
+    },
+    "source-evidence/conductor/carepath-fuzz-report.json": {
+      "path": "source-evidence/conductor/carepath-fuzz-report.json",
+      "sha256": "5b3984f635cfdc9457927f11d9af96052a5cd536d3d8f99554f28061fa56e131"
+    },
+    "source-evidence/conductor/carepath-all-gates.json": {
+      "path": "source-evidence/conductor/carepath-all-gates.json",
+      "sha256": "5bf6926c246d1f95e69d3f4b8030a9da3631627c445a510544285e4f672274bd"
+    }
+  }
+}

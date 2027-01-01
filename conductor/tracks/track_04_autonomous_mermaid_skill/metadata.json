@@ -3,7 +3,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2026-11-18T10:52:50.473168Z",
-  "updated_at": "2026-11-18T11:03:10Z",
+  "updated_at": "2027-01-01T19:28:41Z",
   "description": "Implement the repository skill, constrained synthesis protocol, automatic tracks, fixed gates, and verified phase commits.",
   "dependencies": [
     "track_01_context_engine_ast",
@@ -16,15 +16,72 @@
     "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
     "validation/REPORT.md",
     "validation/test-results.json",
-    "validation/delivery.json"
+    "validation/delivery.json",
+    "conductor/acceptance/reconciliation-20270101/README.md",
+    "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json",
+    "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md"
   ],
   "acceptance": {
-    "infrastructure": "implemented_and_locally_verified",
-    "new_diagram": "not_run",
+    "infrastructure": "preserved_and_requalified",
+    "new_diagram": "provider_backed_production_qualified",
     "outstanding": [
-      "Run a complete production generation with a configured provider.",
-      "Execute required live browser and actual Mermaid build gates."
+      "T04-10: portable-overlay CI integration, outside installed profile.",
+      "T04-11: portable-overlay installation regression contract, outside installed profile.",
+      "T04-12: portable-overlay SHA256 source manifest, outside installed profile."
+    ],
+    "production_grammar_acceptance": true,
+    "production_rendering_acceptance": true,
+    "production_diagram_acceptance": true,
+    "current_source_acceptance": true,
+    "provider_invoked": true,
+    "historical_manual_run_id": 53166687532,
+    "historical_provider_run_id": 53172750522,
+    "installed_task_ids": [
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06",
+      "T04-07",
+      "T04-08",
+      "T04-09"
     ]
   },
-  "delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56"
+  "delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+  "historical_acceptance": {
+    "updated_at": "2026-11-18T11:03:10Z",
+    "status": "in_progress",
+    "acceptance": {
+      "infrastructure": "implemented_and_locally_verified",
+      "new_diagram": "not_run",
+      "outstanding": [
+        "Run a complete production generation with a configured provider.",
+        "Execute required live browser and actual Mermaid build gates."
+      ]
+    },
+    "note": "Original infrastructure-only state, retained before native provider qualification."
+  },
+  "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+  "qualified_source_tree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
+  "qualification_run_id": 53185496284,
+  "qualification_run_url": "https://github.com/edithatogo/mermaid/actions/runs/53185496284",
+  "historical_qualifications": [
+    {
+      "source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+      "run_id": 53166687532,
+      "scope": "36-task manual production profile; provider acceptance false."
+    },
+    {
+      "source_revision": "3eb2d12fa45befd31e26712e764d0f5fb2f026cb",
+      "run_id": 53172750522,
+      "scope": "Historical 39-task provider acceptance before reconciliation."
+    }
+  ],
+  "separate_work": {
+    "portable_overlay_tasks": ["T04-10", "T04-11", "T04-12"],
+    "provider_lane": "T04-07\u201309 accepted in the current 39-task installed profile; original manual acceptance remains historical.",
+    "later_checkpoint_ci": "Completed-checkpoint replay and current CI required on the later documentation commit.",
+    "rcagent_receiving": "Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record."
+  }
 }
