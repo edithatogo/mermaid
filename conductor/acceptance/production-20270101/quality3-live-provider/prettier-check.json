@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "node",
+    "/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "packages/mermaid/src/docs/syntax/carepath.md"
+  ],
+  "startedAt": "2027-01-01T17:21:20.425083+00:00",
+  "completedAt": "2027-01-01T17:21:20.769207+00:00",
+  "exitCode": 0,
+  "sourceGuideSha256": "4c051830e6c7d60082b97666e5b144e0da75d9441a315e9a968b2164009b4419",
+  "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+}

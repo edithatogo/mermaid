@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-provider-proposal-check",
+  "phase": "red",
+  "sourceCommit": "9910ebfddf039bbeb91d1739d19c997be0adef02",
+  "argv": [
+    "node",
+    "/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/node_modules/vitest/vitest.mjs",
+    "run",
+    "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+    "--maxWorkers=1"
+  ],
+  "cwd": "/workspace/scratch/14bbcaed3bb8/native-synthesis-evidence/provider-quality3-response-2c626d760d074e5eb6185aeed6f8fcfa/worktree",
+  "startedAt": "2027-01-01T17:19:45.539577+00:00",
+  "completedAt": "2027-01-01T17:20:23.168034+00:00",
+  "exitCode": 1,
+  "sourceGuideSha256": "e2915069c9435cfe43eceeee71be45c91054f574f9fc42ed3f9d3e2a90260ade",
+  "testSha256": "e478e78f8d098ee125b6fe33a3a58cad7e33bc9c430614b43331c98d224024d9",
+  "logSha256": "ae0cec376c61585e00bec3f54aae389010164dfff2a92e28173759074d8697a3",
+  "scope": "Local observation of the unchanged docs beta policy test; not native controller or production acceptance."
+}

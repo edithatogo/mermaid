@@ -6,10 +6,10 @@ Pinned local source: `e286b6c41f6e23747270ab85bc68f05759af17a5`. Tree: `e7e3db7a
 
 ## Verified originals
 
-| Original | Bytes | Members | SHA-256 |
-| --- | ---: | ---: | --- |
-| `mermaid-conductor-synthesis-runtime-53166521808.zip` | 4,576,527 | 363 | `8224c57e8b94638a0e621120c0dd7b20f63e371493e2c8570196e6f0bfa09d8b` |
-| `reopen-quality-workflow-evidence.zip` | 371,543 | 90 | `45e1675186aef113030aefa69b3fda55f465cf54747c8a25d7242a16b1249201` |
+| Original                                              |     Bytes | Members | SHA-256                                                            |
+| ----------------------------------------------------- | --------: | ------: | ------------------------------------------------------------------ |
+| `mermaid-conductor-synthesis-runtime-53166521808.zip` | 4,576,527 |     363 | `8224c57e8b94638a0e621120c0dd7b20f63e371493e2c8570196e6f0bfa09d8b` |
+| `reopen-quality-workflow-evidence.zip`                |   371,543 |      90 | `45e1675186aef113030aefa69b3fda55f465cf54747c8a25d7242a16b1249201` |
 
 Both Library files were materialized read-only and their actual bytes compared with the local originals, source locators and every extracted member. The workflow manifest covers all other 89 original members. The evidence registry remains append-only, and all 74 current entries match their pinned bytes.
 

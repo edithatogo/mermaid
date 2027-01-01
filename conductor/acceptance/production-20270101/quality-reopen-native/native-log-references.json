@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8bf08ff2eb661d8725ee49840e11cef35144a54f",
+  "canvas": {
+    "runId": 53171596183,
+    "jobId": 164654788195,
+    "logSha256": "31770c1c4177405396e7477b69cd829eb530acfa6cf3dff47f381c41766e1ac6",
+    "logBytes": 138507,
+    "observed": "2027-01-01T17:15:25.1234664Z Canvas 2D initialized",
+    "scope": "Native canvas 3.2.3 install and 2D probe passed; cross-diagram tests await final resumed qualification."
+  },
+  "formattingFailure": {
+    "runId": 53171602652,
+    "jobId": 164654808296,
+    "logSha256": "c8e7061aa3686d5770e87347b3d2218eaa2c91d77d90e089363c46f92c276229",
+    "logBytes": 75627,
+    "path": "conductor/acceptance/production-20270101/quality-reopen-workflow/reopen-preparation-evidence-review.md",
+    "scope": "Prettier table layout only; original reviewer bytes preserved before formatting; no gate exclusions changed."
+  }
+}
