@@ -3,7 +3,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2027-01-01T14:52:53.158Z",
-  "updated_at": "2027-01-01T15:29:46.608Z",
+  "updated_at": "2027-01-01T15:29:46.661Z",
   "description": "Complete the adopted carepath v0 production diagram through the existing grammar, layout and quality stages. Preserve the independently qualified grammar/database and its contract in conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md, including exact labels, metadata, isolated parser/database instances and rejection behavior. Use synthetic directed workflows: labelled steps, labelled transitions, title and accessibility metadata, cycles, self-loops, parallel transitions and disconnected components. The notation is project-defined and must not claim clinical validation, BPMN compliance or pedigree nomenclature compliance. Produce standards-based SVG with Graphics ARIA 1.0 roles and accessible names, using the existing Mermaid API and the unchanged accessibility and contrast rules. Reuse installed Dagre, D3, theme variables and Rough.js; measure actual SVG text and retain visible filled containers for every audited node, edge label and title. Preserve text through the new per-diagram factory, prep and literalText lifecycle hooks. Register only a minimal eager detector and lazy implementation. Preserve all existing diagram registrations and dependencies. Qualify at least three independently specified browser fixtures, including normal, long/multiline/Unicode and cyclic/parallel/self-loop/disconnected examples, across both looks and four themes. Keep geometry endpoint tolerance at 2 px, 1000 valid and 1000 mutation grammar trials, the 15 ms parse ceiling, existing strict/loose defensive security corpus, and strictly less than 500 bytes of eager bundle growth. Include complete production tests, syntax documentation and a changeset. Use current source precondition hashes for every proposed file. The controller owns actual build snapshots, sequential gate execution, phase commits and archive evidence; no worker may manufacture acceptance reports or substitute fixtures for the production runtime. Declare exact expectedLabels for every browser fixture, preserving duplicates and the concatenated textContent of multiline SVG tspans. Include a fourth literal-roundtrip fixture with directive-shaped text and the literal Unicode sequences ¶ß and ﬂ°°65¶ß, so final Chromium SVG text is verified as well as the parser model.",
   "diagramId": "carepath",
   "specificationHash": "7a5e486ae1e38cd4ad554e277fad8645ebaa8d96973fb11dd351e08e6b2f9df8",
@@ -21,65 +21,15 @@
     {
       "phase": "grammar",
       "commit": "f180d34bda6c45918fb68e7147e0369d8d7496fd"
+    },
+    {
+      "phase": "layout",
+      "commit": "1b678760b14d7b0c0ab8046b6d74a06184274a4f"
     }
   ],
   "attempts": {
     "grammar": 1,
     "layout": 2
   },
-  "adoptedSource": "30ba6c0857a87c13f521d0dd42025e07eca1a302",
-  "pendingChanges": [
-    {
-      "path": "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
-      "sha256": "05fd89ada3b4b1afbdf6913e0c253c057e20d104d8d667e01014fa48ea52f081"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
-      "sha256": "ab169f4f0a80bbbfc61688f84b19fcf7c927686e19bd297117ee5d1c4be06dd7"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
-      "sha256": "2edff95237206e35c4f90e514e2682a4931ca69ed4cd3e9e460b8e51766d6a8e"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
-      "sha256": "7b71eae210ee79ba27fc8eef8e663668e378e3b90d6de5cb7beb88348b40e821"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
-      "sha256": "7e34bf55ae78a40d54aeaf28f8043792f23bec5cc5daf56dc2dcc330613f3399"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathLayout.ts",
-      "sha256": "86349e6b003e9c58363c302b6427b4a3c15186f3a7d7e6834fcd9248ca1a756c"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathPreprocess.ts",
-      "sha256": "d288e81d8d9c628ac73cab962b84ac7341c41d3a6faf1d9cf346fc2014db0bd4"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts",
-      "sha256": "7220403ce9385bf302223d88a1b5c77c85803a5f0a4a364f51e20da79d2b0275"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
-      "sha256": "d2f1c4178e3ff54614cd69b37e01b7863ca545c5959964187992f4ee578b6516"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
-      "sha256": "e83245945987dd1a0e626c6ae88d635267de8603a019596b6f590dd1d9c54937"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/styles.ts",
-      "sha256": "dc5c5048e4842983156834e617bc7d06b81df8c22d505e2c58c42e9cfe704688"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/validation/carepath.manifest.spec.ts",
-      "sha256": "99c50eb3d69033221c241f959be2e10e8461fd89efa291bd3100f4c04152f867"
-    },
-    {
-      "path": "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
-      "sha256": "43ba6cf3c890122e6682777bcbae56ae7160f93a9fa1fab61a415638a79ef68a"
-    }
-  ]
+  "adoptedSource": "30ba6c0857a87c13f521d0dd42025e07eca1a302"
 }
