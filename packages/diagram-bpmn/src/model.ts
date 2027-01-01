@@ -22,6 +22,15 @@ export type Trigger =
   | 'multiple'
   | 'parallel-multiple';
 
+/** Atomic trigger kinds supported by the explicit multiple-event membership profile. */
+export type MultipleEventTrigger =
+  | 'message'
+  | 'timer'
+  | 'conditional'
+  | 'signal'
+  | 'error'
+  | 'escalation';
+
 export type TaskType = 'user' | 'service' | 'receive' | 'send' | 'manual' | 'script' | 'rule';
 
 export type GatewayType = 'xor' | 'and' | 'or' | 'complex' | 'event-gateway';
@@ -77,6 +86,8 @@ export interface BpmnEvent extends BpmnElementBase {
   readonly kind: 'event';
   readonly type: Position;
   readonly trigger: Trigger;
+  /** Complete caller-supplied EventDefinition kinds; absent means membership is unspecified. */
+  readonly triggerMembers?: readonly MultipleEventTrigger[];
 }
 
 export interface BpmnActivity extends BpmnElementBase {
