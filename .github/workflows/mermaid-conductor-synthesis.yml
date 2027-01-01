@@ -168,7 +168,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, subprocess
+          import json, os, re, shutil, subprocess, tempfile
           from pathlib import Path
 
           evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
@@ -186,10 +186,47 @@ jobs:
               if metadata.is_symlink() or not metadata.is_file():
                   raise SystemExit('The original archived track is missing')
               if 'reopenQuality' in control:
-                  # Admit the original archive before the controller can reopen its quality phase.
+                  # Audit the exact original source; receiving changes still require fresh quality gates.
+                  original = checkpoint.get('headCommit')
+                  if not isinstance(original, str) or not re.fullmatch(r'[a-f0-9]{40}', original):
+                      raise SystemExit('Original checkpoint must name an exact commit')
+                  kind = subprocess.run(['git', 'cat-file', '-t', original], text=True,
+                                        capture_output=True, check=False)
+                  if kind.returncode != 0 or kind.stdout.strip() != 'commit':
+                      raise SystemExit('Original checkpoint commit is unavailable')
+                  if subprocess.run(['git', 'merge-base', '--is-ancestor', original, 'HEAD']).returncode != 0:
+                      raise SystemExit('Original checkpoint commit is not an ancestor of receiving source')
+                  receiving = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+                  proof = [archived, 'conductor/capabilities.json']
+                  changed = subprocess.run(['git', 'diff', '--quiet', original, '--', *proof]).returncode
+                  untracked = subprocess.check_output(['git', 'ls-files', '--others', '--', *proof], text=True)
+                  if changed != 0 or untracked.strip():
+                      raise SystemExit('Original archive or capability bytes changed; quality reopening is blocked')
+                  # Git's text normalization can hide byte drift; compare every original proof blob directly.
+                  original_files = subprocess.check_output(
+                      ['git', 'ls-tree', '-r', '-z', '--name-only', original, '--', *proof], text=True)
+                  for name in filter(None, original_files.split('\0')):
+                      file = Path(name)
+                      blob = subprocess.check_output(['git', 'cat-file', 'blob', f'{original}:{name}'])
+                      if file.is_symlink() or not file.is_file() or file.read_bytes() != blob:
+                          raise SystemExit('Original archive or capability bytes changed; quality reopening is blocked')
+                  # This exclusively owned checkout remains under runner temp; no user work is cleaned.
+                  historical = Path(tempfile.mkdtemp(prefix='mermaid-original-archive-', dir=restore.parent))
+                  subprocess.run(['git', 'worktree', 'add', '--detach', str(historical), original], check=True)
+                  historical_runtime = historical / 'conductor/.runtime'
+                  if ((historical / 'conductor').is_symlink() or not (historical / 'conductor').is_dir()
+                          or historical_runtime.exists() or historical_runtime.is_symlink()):
+                      raise SystemExit('Original source must leave runtime restoration separate from tracked files')
+                  shutil.copytree(restore / 'runtime', historical_runtime)
+                  (evidence / 'reopen-original-source.json').write_text(json.dumps({
+                      'schemaVersion': 1, 'originalRunId': control['previousRunId'], 'track': archived,
+                      'auditedSourceCommit': original, 'receivingSourceCommit': receiving,
+                      'receivingSourceAccepted': False, 'auditRoot': str(historical),
+                      'scope': 'Historical archive only; receiving source requires fresh quality and task acceptance.',
+                  }, indent=2)+'\n')
                   report = evidence / 'reopen-original-acceptance.json'
                   audit = subprocess.run(['python3', 'scripts/verify-production-acceptance.py',
-                                          '--diagram', control['name'], '--track', archived,
+                                          '--root', str(historical), '--diagram', control['name'], '--track', archived,
                                           '--report', str(report)], text=True, capture_output=True, check=False)
                   (evidence / 'reopen-original-acceptance.log').write_text(audit.stdout + audit.stderr)
                   (evidence / 'reopen-original-acceptance-exit.json').write_text(

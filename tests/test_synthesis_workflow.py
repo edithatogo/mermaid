@@ -48,6 +48,21 @@ class SynthesisWorkflowTests(unittest.TestCase):
         self.root = self.base / 'repository'
         self.archived = ADMISSION.FinalAdmissionTests().make_complete_shape_fixture(self.root)
         self.track = Path(self.archived).name
+        # Model native checkpoints: build bytes live only in the retained runtime,
+        # not in the source checkout that will be used for historical admission.
+        for stage in ('baseline', 'candidate'):
+            artifact = self.root / f'conductor/.runtime/{self.track}/{stage}/chunks/output.js'
+            artifact.parent.mkdir(parents=True)
+            artifact.write_bytes((self.root / f'dist/{stage}.js').read_bytes())
+            snapshot = artifact.parent.parent / 'bundle-snapshot.json'
+            original = json.loads(snapshot.read_text())
+            original['outputs'] = {str(artifact.relative_to(self.root)):
+                                   next(iter(original['outputs'].values()))}
+            snapshot.write_text(json.dumps(original))
+        self.git('rm', '-rq', '--cached', '--', 'conductor/.runtime')
+        (self.root / '.gitignore').write_text('conductor/.runtime/\n')
+        self.git('add', '--', '.gitignore')
+        self.git('commit', '-qm', 'Keep native runtime separate from source')
         self.ref = 'refs/heads/conductor/production-completion-fixture'
         self.git('checkout', '-qb', self.ref.removeprefix('refs/heads/'))
         self.remote = self.base / 'origin.git'
@@ -86,7 +101,8 @@ class SynthesisWorkflowTests(unittest.TestCase):
             from pathlib import Path
             evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
             observed = {'argv': sys.argv[1:]}
-            for name in ('reopen-original-acceptance.json', 'reopen-original-acceptance-exit.json'):
+            for name in ('reopen-original-acceptance.json', 'reopen-original-acceptance-exit.json',
+                         'reopen-original-source.json'):
                 file = evidence / name
                 observed[name] = json.loads(file.read_text()) if file.is_file() else None
             (evidence / 'controller-invocation.json').write_text(json.dumps(observed))
@@ -249,8 +265,9 @@ class SynthesisWorkflowTests(unittest.TestCase):
 
     def test_failed_original_audit_is_retained_and_blocks_controller(self):
         self.reopen()
+        (self.restore / f'runtime/{self.track}/candidate/chunks/output.js').write_text(
+            'Changed original build bytes')
         self.assert_passes(self.run_step(RESTORE))
-        (self.root / 'dist/candidate.js').write_text('Changed original build bytes')
         self.assertNotEqual(self.run_step(CONTROLLER).returncode, 0)
         self.assertFalse((self.evidence / 'controller-invocation.json').exists())
         audit = json.loads((self.evidence / 'reopen-original-acceptance.json').read_text())
@@ -259,6 +276,139 @@ class SynthesisWorkflowTests(unittest.TestCase):
         self.assertEqual(json.loads((self.evidence / 'reopen-original-acceptance-exit.json')
                                    .read_text())['exitCode'], 2)
         self.assertTrue((self.evidence / 'reopen-original-acceptance.log').read_text())
+
+    def test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source(self):
+        original_sha = self.checkpoint['headCommit']
+        source = self.root / 'packages/mermaid/src/diagrams/carepath/carepathDb.ts'
+        original = source.read_bytes()
+        source.write_text('// Receiving implementation needs fresh quality gates.\n')
+        self.git('add', '--', str(source.relative_to(self.root)))
+        self.reopen('Requalify received source without rewriting its prior proof.')
+        receiving_sha = self.head
+        self.assertNotEqual(original_sha, receiving_sha)
+        self.assert_passes(self.run_step(RESTORE))
+        self.assert_passes(self.run_step(CONTROLLER))
+        binding = json.loads((self.evidence / 'reopen-original-source.json').read_text())
+        self.assertEqual(binding['auditedSourceCommit'], original_sha)
+        self.assertEqual(binding['receivingSourceCommit'], receiving_sha)
+        self.assertFalse(binding['receivingSourceAccepted'])
+        self.assertEqual(binding['originalRunId'], 42)
+        self.assertEqual(binding['track'], self.archived)
+        historical = Path(binding['auditRoot'])
+        self.assertTrue(historical.is_relative_to(self.base))
+        self.assertNotEqual(historical, self.root)
+        result = subprocess.run(['git', '-C', str(historical), 'symbolic-ref', '-q', 'HEAD'],
+                                capture_output=True, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(subprocess.check_output(['git', '-C', str(historical), 'rev-parse', 'HEAD'],
+                                                text=True).strip(), original_sha)
+        self.assertEqual((historical / source.relative_to(self.root)).read_bytes(), original)
+        for file in (self.restore / 'runtime').rglob('*'):
+            if file.is_file():
+                self.assertEqual((historical / 'conductor/.runtime' /
+                                  file.relative_to(self.restore / 'runtime')).read_bytes(),
+                                 file.read_bytes())
+        self.assertEqual(source.read_text(), '// Receiving implementation needs fresh quality gates.\n')
+        self.assertEqual(self.git('rev-parse', 'HEAD'), receiving_sha)
+        self.assertFalse((self.evidence / 'acceptance.json').exists())
+        self.assertEqual(json.loads((self.evidence / 'outcome.json').read_text())['status'],
+                         'awaiting_provider')
+
+    def test_reopen_rejects_changed_original_archive_bytes(self):
+        self.reopen()
+        file = self.root / self.archived / 'metadata.json'
+        file.write_text(file.read_text() + '\n')
+        changed = file.read_bytes()
+        self.assert_passes(self.run_step(RESTORE))
+        result = self.run_step(CONTROLLER)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Original archive or capability bytes changed', result.stderr)
+        self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+        self.assertEqual(file.read_bytes(), changed)
+
+    def test_reopen_rejects_committed_original_archive_drift(self):
+        file = self.root / self.archived / 'plan.md'
+        file.write_text('Changed original archive plan.\n')
+        self.git('add', '--', str(file.relative_to(self.root)))
+        self.reopen()
+        self.assert_passes(self.run_step(RESTORE))
+        result = self.run_step(CONTROLLER)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Original archive or capability bytes changed', result.stderr)
+        self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+        self.assertEqual(file.read_text(), 'Changed original archive plan.\n')
+
+    def test_reopen_rejects_changed_capability_bytes(self):
+        self.reopen()
+        file = self.root / 'conductor/capabilities.json'
+        file.write_text(file.read_text() + '\n')
+        changed = file.read_bytes()
+        self.assert_passes(self.run_step(RESTORE))
+        result = self.run_step(CONTROLLER)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Original archive or capability bytes changed', result.stderr)
+        self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+        self.assertEqual(file.read_bytes(), changed)
+
+    def test_reopen_rejects_untracked_original_archive_additions(self):
+        self.reopen()
+        file = self.root / self.archived / 'unrecorded.json'
+        file.write_text('{}')
+        self.assert_passes(self.run_step(RESTORE))
+        result = self.run_step(CONTROLLER)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Original archive or capability bytes changed', result.stderr)
+        self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+        self.assertEqual(file.read_text(), '{}')
+
+    def test_reopen_rejects_proof_byte_drift_hidden_by_git_text_normalization(self):
+        file = self.root / 'conductor/capabilities.json'
+        file.write_text(json.dumps(json.loads(file.read_text()), indent=2) + '\n')
+        self.git('add', '--', 'conductor/capabilities.json')
+        self.save_control()
+        self.prepare_checkpoint()
+        self.reopen()
+        (self.root / '.gitattributes').write_text('* text=auto\n')
+        file.write_bytes(file.read_bytes().replace(b'\n', b'\r\n'))
+        changed = file.read_bytes()
+        self.assertEqual(self.git('diff', '--name-only', 'HEAD', '--',
+                                  'conductor/capabilities.json'), '')
+        self.assert_passes(self.run_step(RESTORE))
+        result = self.run_step(CONTROLLER)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Original archive or capability bytes changed', result.stderr)
+        self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+        self.assertEqual(file.read_bytes(), changed)
+
+    def test_reopen_rechecks_exact_commit_identity_and_ancestry_after_restore(self):
+        self.reopen()
+        self.assert_passes(self.run_step(RESTORE))
+        tree = self.git('rev-parse', 'HEAD^{tree}')
+        unrelated = self.git('commit-tree', tree, '-m', 'Unrelated checkpoint fixture')
+        blob = self.git('rev-parse', 'HEAD:conductor/capabilities.json')
+        for sha in ('HEAD', '0' * 40, blob, unrelated):
+            with self.subTest(sha=sha):
+                (self.evidence / 'controller-invocation.json').unlink(missing_ok=True)
+                self.checkpoint['headCommit'] = sha
+                (self.restore / 'checkpoint.json').write_text(json.dumps(self.checkpoint))
+                result = self.run_step(CONTROLLER)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+
+    def test_completed_replay_still_audits_receiving_source(self):
+        source = self.root / 'packages/mermaid/src/diagrams/carepath/carepathDb.ts'
+        source.write_text('// Changed after the original archive.\n')
+        self.git('add', '--', str(source.relative_to(self.root)))
+        self.save_control()
+        self.assert_passes(self.run_step(RESTORE))
+        self.assert_passes(self.run_step(CONTROLLER))
+        audit = json.loads((self.evidence / 'acceptance.json').read_text())
+        self.assertEqual(audit['status'], 'blocked')
+        self.assertTrue(any('Production source differs' in item for item in audit['blockers']))
+        self.assertFalse((self.evidence / 'reopen-original-source.json').exists())
+        self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+        (self.evidence / 'task-acceptance.json').write_text(json.dumps({'status': 'pass'}))
+        self.assertNotEqual(self.run_step(ENFORCE).returncode, 0)
 
     def test_completed_outcome_still_requires_independent_task_acceptance(self):
         self.assert_passes(self.run_step(RESTORE))
