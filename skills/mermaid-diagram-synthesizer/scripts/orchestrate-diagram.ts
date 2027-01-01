@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -38,6 +38,7 @@ interface Metadata {
   attempts: Partial<Record<SynthesisStage, number>>;
   pendingChanges?: { path: string; sha256: string | null }[];
   blocker?: string;
+  adoptedSource?: string;
 }
 interface ContextSlice {
   schemaVersion: 1;
@@ -335,6 +336,7 @@ export interface OrchestrateOptions {
   topology?: string;
   resume?: string;
   seed?: number;
+  adoptExisting?: boolean;
 }
 
 export async function orchestrate(options: OrchestrateOptions): Promise<{
@@ -365,7 +367,49 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
   if (pkg.name !== 'mermaid') {
     throw new Error('The target must be the Mermaid monorepo.');
   }
-  if (!options.resume) {
+  if (!options.resume && options.adoptExisting) {
+    await existingWithinRoot(root, `packages/mermaid/src/diagrams/${options.name}`);
+    await mustRun(
+      'git',
+      ['ls-files', '--error-unmatch', `packages/mermaid/src/diagrams/${options.name}`],
+      root
+    );
+    for (const suffix of ['Diagram', 'Detector', 'Renderer']) {
+      try {
+        await existingWithinRoot(
+          root,
+          `packages/mermaid/src/diagrams/${options.name}/${options.name}${suffix}.ts`
+        );
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+          continue;
+        }
+        throw error;
+      }
+      throw new Error(
+        'Adoption requires unregistered grammar so the baseline excludes the new diagram.'
+      );
+    }
+    for (const directory of ['conductor/tracks', 'conductor/tracks/archive']) {
+      const entries = await readdir(withinRoot(root, directory), { withFileTypes: true }).catch(
+        (error: NodeJS.ErrnoException) => {
+          if (error.code === 'ENOENT') {
+            return [];
+          }
+          throw error;
+        }
+      );
+      if (
+        entries.some(
+          (entry) => entry.isDirectory() && entry.name.startsWith(`diagram_${options.name}_`)
+        )
+      ) {
+        throw new Error(
+          'Resume the existing track for this diagram; adoption cannot create a competing track.'
+        );
+      }
+    }
+  } else if (!options.resume) {
     try {
       await existingWithinRoot(root, `packages/mermaid/src/diagrams/${options.name}`);
       throw new Error(
@@ -429,6 +473,9 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
         },
         commits: [],
         attempts: {},
+        ...(options.adoptExisting
+          ? { adoptedSource: await mustRun('git', ['rev-parse', 'HEAD'], root) }
+          : {}),
       };
       await writeFile(
         withinRoot(root, `${relative}/spec.md`),
@@ -824,6 +871,7 @@ if (isMain(import.meta.url)) {
     spec: { type: 'string' },
     topology: { type: 'string' },
     resume: { type: 'string' },
+    'adopt-existing': { type: 'boolean' },
   });
   if (typeof args.name !== 'string' || typeof args.spec !== 'string') {
     throw new Error('--name and --spec are required.');
@@ -837,6 +885,7 @@ if (isMain(import.meta.url)) {
       spec: args.spec,
       topology: typeof args.topology === 'string' ? args.topology : undefined,
       resume: typeof args.resume === 'string' ? args.resume : undefined,
+      adoptExisting: args['adopt-existing'] === true,
     });
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     process.exitCode = result.status === 'completed' ? 0 : 2;

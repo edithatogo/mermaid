@@ -20,6 +20,8 @@ export default defineConfig({
       ...defaultExclude,
       // This isolated Node project is fully exercised by installed Conductor CI.
       'skills/mermaid-diagram-synthesizer/**',
+      // This Node qualification project has its own mandatory installed-CI test/type gates.
+      'packages/mermaid/src/diagrams/carepath/validation/**',
       'e2e/rendering/**',
       'e2e/other/**',
       './tests/**',

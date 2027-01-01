@@ -73,6 +73,9 @@ export interface DiagramDB {
    */
   readonly preserveCommentsWhenParsing?: boolean;
 
+  /** Plain-text grammars may opt out of legacy Mermaid entity encoding. */
+  readonly preserveLiteralEntities?: boolean;
+
   /**
    * Receives the number of lines occupied by YAML frontmatter, which the parser
    * never sees. Diagrams that report source positions add this to their parser
@@ -122,6 +125,8 @@ export interface DiagramRenderer {
 }
 
 export interface DiagramDefinition {
+  /** Create one isolated parser/database/renderer binding for each parsed diagram. */
+  createDiagram?: () => DiagramDefinition;
   db: DiagramDB;
   renderer: DiagramRenderer;
   parser: ParserDefinition;

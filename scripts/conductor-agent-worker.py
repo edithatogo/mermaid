@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Mediate one live collaboration-agent response through the existing worker API.
+
+This command does not generate content. An authorised orchestration session must
+dispatch the published request to an actual agent and atomically return its reply.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import time
+import uuid
+
+REQUEST_LIMIT = 4 * 1024 * 1024
+RESPONSE_LIMIT = 2 * 1024 * 1024
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+
+
+def digest(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+def save(path: Path, value: object) -> None:
+    """Publish complete metadata, so a mediator never reads a partial JSON file."""
+    pending = path.with_suffix('.tmp')
+    pending.write_text(json.dumps(value, indent=2) + '\n', encoding='utf8')
+    pending.rename(path)
+
+
+def request_from(payload: bytes) -> dict:
+    if len(payload) > REQUEST_LIMIT:
+        raise ValueError('Worker request exceeds the 4 MiB limit.')
+    request = json.loads(payload)
+    if (not isinstance(request, dict) or request.get('schemaVersion') != 1
+            or not isinstance(request.get('diagramId'), str)
+            or not re.fullmatch(r'[a-z][a-z0-9_-]{1,39}', request['diagramId'])
+            or request.get('stage') not in ('grammar', 'layout', 'quality')
+            or not isinstance(request.get('specification'), str)
+            or not request['specification'].strip()
+            or len(request['specification']) > 32000
+            or not isinstance(request.get('instructions'), str)
+            or not isinstance(request.get('contracts'), dict)
+            or not isinstance(request.get('currentFiles'), list)
+            or not isinstance(request.get('diagnostics'), list)
+            or 'context' not in request):
+        raise ValueError('Invalid structured worker request.')
+    return request
+
+
+def proposal_from(envelope: object, identity: dict) -> dict:
+    if (not isinstance(envelope, dict)
+            or set(envelope) != {'schemaVersion', 'requestId', 'requestSha256',
+                                 'completedAt', 'provider', 'response'}
+            or envelope.get('schemaVersion') != 1
+            or any(envelope.get(key) != identity[key]
+                   for key in ('requestId', 'requestSha256'))):
+        raise ValueError('Response identity does not match this request.')
+    try:
+        completed = datetime.fromisoformat(envelope['completedAt'].replace('Z', '+00:00'))
+        started = datetime.fromisoformat(identity['startedAt'].replace('Z', '+00:00'))
+        age = (datetime.now(timezone.utc) - completed).total_seconds()
+        if completed < started or age < -5:
+            raise ValueError('Invalid completion time.')
+    except (KeyError, TypeError, AttributeError, ValueError):
+        raise ValueError('Response completion time is invalid or precedes this request.') from None
+    provider = envelope['provider']
+    if (not isinstance(provider, dict)
+            or set(provider) != {'kind', 'taskName', 'model', 'modelRevision'}
+            or provider['kind'] != 'chatgpt-collaboration-agent'
+            or not isinstance(provider['taskName'], str)
+            or not re.fullmatch(r'/root/[a-z0-9_/]+', provider['taskName'])
+            or any(value is not None and (not isinstance(value, str) or not value.strip())
+                   for value in (provider['model'], provider['modelRevision']))):
+        raise ValueError('Missing or invalid provider provenance.')
+    response = envelope['response']
+    if (not isinstance(response, dict) or set(response) != {'summary', 'files'}
+            or not isinstance(response['summary'], str) or not response['summary'].strip()
+            or not isinstance(response['files'], list) or not 1 <= len(response['files']) <= 40):
+        raise ValueError('Response requires a summary and 1–40 complete proposed files.')
+    paths: set[str] = set()
+    for file in response['files']:
+        if (not isinstance(file, dict) or set(file) != {'path', 'content', 'previousSha256'}
+                or not isinstance(file['path'], str) or not file['path']
+                or not isinstance(file['content'], str) or not file['content'].strip()
+                or file['path'] in paths
+                or (file['previousSha256'] is not None
+                    and (not isinstance(file['previousSha256'], str)
+                         or not re.fullmatch(r'[a-f0-9]{64}', file['previousSha256'])))):
+            raise ValueError('Invalid complete-file proposal.')
+        paths.add(file['path'])
+    return response
+
+
+def run_request(payload: bytes, root: Path, timeout: float = 110,
+                poll_seconds: float = 0.1) -> dict:
+    request = request_from(payload)
+    if not 0 < timeout <= 110 or not 0 < poll_seconds <= 1:
+        raise ValueError('Worker deadlines must remain bounded at 110 seconds.')
+    root = root.resolve()
+    directory = root
+    for component in ('conductor', '.runtime', 'provider-requests'):
+        directory /= component
+        if directory.is_symlink():
+            raise ValueError('Provider runtime directory cannot be a symlink.')
+        directory.mkdir(exist_ok=True, mode=0o700)
+    request_id = uuid.uuid4().hex
+    directory /= request_id
+    directory.mkdir(mode=0o700)
+    identity = {
+        'schemaVersion': 1, 'requestId': request_id,
+        'requestSha256': digest(payload), 'startedAt': now(),
+        'diagramId': request['diagramId'], 'stage': request['stage'],
+        'timeoutSeconds': timeout,
+    }
+    (directory / 'request.json').write_bytes(payload)
+    save(directory / 'request-metadata.json', identity)
+    receipt = {**identity, 'status': 'waiting', 'diagramAccepted': False}
+    start = time.monotonic()
+    try:
+        path = directory / 'response.json'
+        while time.monotonic() - start < timeout:
+            if path.is_symlink():
+                raise ValueError('Provider response must be a regular file, not a symlink.')
+            if path.exists():
+                if not path.is_file() or path.stat().st_size > RESPONSE_LIMIT:
+                    raise ValueError('Provider response must be a regular file of at most 2 MiB.')
+                content = path.read_bytes()
+                if len(content) > RESPONSE_LIMIT:
+                    raise ValueError('Provider response exceeds the 2 MiB limit.')
+                (directory / 'received-response.json').write_bytes(content)
+                receipt['responseSha256'] = digest(content)
+                envelope = json.loads(content)
+                response = proposal_from(envelope, identity)
+                (directory / 'accepted-response.json').write_bytes(content)
+                receipt.update({
+                    'status': 'response_received', 'responseSha256': digest(content),
+                    'proposalSha256': digest(json.dumps(response, sort_keys=True).encode()),
+                    'provider': envelope['provider'], 'providerCompletedAt': envelope['completedAt'],
+                    'provenanceLimit': 'Identity is reported by the mediating session; verify its live agent dispatch separately. Receiving a response does not establish diagram acceptance.',
+                })
+                return response
+            time.sleep(min(poll_seconds, max(0, timeout - (time.monotonic() - start))))
+        raise TimeoutError('No live provider response arrived before the worker deadline.')
+    except (OSError, ValueError, TimeoutError) as error:
+        receipt.update({'status': 'failed', 'error': str(error)})
+        raise
+    finally:
+        receipt.update({'finishedAt': now(), 'wallSeconds': time.monotonic() - start})
+        save(directory / 'receipt.json', receipt)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path.cwd())
+    args = parser.parse_args()
+    try:
+        response = run_request(sys.stdin.buffer.read(REQUEST_LIMIT + 1), args.root)
+    except (OSError, ValueError, TimeoutError) as error:
+        print(f'Agent worker blocked: {error}', file=sys.stderr)
+        return 2
+    print(json.dumps(response))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

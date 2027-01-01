@@ -42,7 +42,8 @@ export class Diagram {
       const { id, diagram } = await loader();
       registerDiagram(id, diagram);
     }
-    const { db, parser, renderer, init } = getDiagram(type);
+    const registered = getDiagram(type);
+    const { db, parser, renderer, init } = registered.createDiagram?.() ?? registered;
     if (parser.parser) {
       // The parser.parser.yy is only present in JISON parsers. So, we'll only set if required.
       parser.parser.yy = db;
@@ -75,7 +76,7 @@ export class Diagram {
         source = code.withComments;
       }
     }
-    const textToParse = encodeEntities(source) + '\n';
+    const textToParse = (db.preserveLiteralEntities ? source : encodeEntities(source)) + '\n';
     // Pass frontmatter line offset so positions can be adjusted to match the
     // original source (which includes frontmatter) shown in the editor.
     if (code.frontmatterLineOffset) {

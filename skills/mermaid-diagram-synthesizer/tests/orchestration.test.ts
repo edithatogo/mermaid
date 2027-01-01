@@ -465,6 +465,74 @@ describe('Gate admission and process execution', () => {
 });
 
 describe('State records, resume integrity and source evidence', () => {
+  it('adopts existing unregistered grammar only when explicitly requested and preserves its source', async () => {
+    const root = await orchestrationRepository();
+    const grammar = 'packages/mermaid/src/diagrams/sample/sampleDb.ts';
+    await put(root, grammar, 'export const existing = true;\n');
+    await mustRun('git', ['add', grammar], root);
+    await mustRun(
+      'git',
+      [
+        '-c',
+        'user.name=Fixture',
+        '-c',
+        'user.email=fixture@example.invalid',
+        'commit',
+        '-qm',
+        'Existing grammar',
+      ],
+      root
+    );
+    await expect(orchestrate({ root, name: 'sample', spec: 'A directed graph.' })).rejects.toThrow(
+      'already exists'
+    );
+    state.mockContext = true;
+    vi.stubEnv('CONDUCTOR_WORKER_COMMAND', '');
+    vi.stubEnv('GEMINI_API_KEY', '');
+    const outcome = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'A directed graph.',
+      adoptExisting: true,
+    });
+    expect(outcome.status).toBe('blocked');
+    expect(outcome.blocker).toContain('No synthesis provider');
+    expect(await readFile(path.join(root, grammar), 'utf8')).toBe(
+      'export const existing = true;\n'
+    );
+    const metadata = JSON.parse(
+      await readFile(path.join(root, outcome.track, 'metadata.json'), 'utf8')
+    );
+    expect(metadata.phases.context).toBe('completed');
+    expect(metadata.adoptedSource).toMatch(/^[\da-f]{40}$/);
+    expect(metadata.attempts.grammar).toBe(0);
+    await expect(
+      orchestrate({ root, name: 'sample', spec: 'A directed graph.', adoptExisting: true })
+    ).rejects.toThrow('existing track');
+  });
+
+  it('refuses adoption after a renderer exists because its baseline would already include the diagram', async () => {
+    const root = await orchestrationRepository();
+    await put(root, 'packages/mermaid/src/diagrams/sample/sampleDetector.ts', 'export {};\n');
+    await mustRun('git', ['add', '.'], root);
+    await mustRun(
+      'git',
+      [
+        '-c',
+        'user.name=Fixture',
+        '-c',
+        'user.email=fixture@example.invalid',
+        'commit',
+        '-qm',
+        'Registered target',
+      ],
+      root
+    );
+    await expect(
+      orchestrate({ root, name: 'sample', spec: 'A directed graph.', adoptExisting: true })
+    ).rejects.toThrow('unregistered grammar');
+  });
+
   it('archives accepted state and persists all receipts and capability records with controlled gates', async () => {
     const root = await orchestrationRepository();
     configureStateMachineWorker();
