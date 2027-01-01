@@ -5,14 +5,14 @@
       "schemaVersion": 1,
       "gate": "geometry",
       "status": "pass",
-      "startedAt": "2027-01-01T17:26:03.836Z",
-      "finishedAt": "2027-01-01T17:26:05.367Z",
+      "startedAt": "2027-01-01T19:11:25.601Z",
+      "finishedAt": "2027-01-01T19:11:29.100Z",
       "diagnostics": [],
       "measurements": {
         "fixtures": [
           {
             "fixture": "ordinary",
-            "nodes": 6,
+            "nodes": 3,
             "labels": 6,
             "labelTexts": [
               "Draft report",
@@ -27,20 +27,20 @@
           },
           {
             "fixture": "long-multiline-unicode",
-            "nodes": 4,
+            "nodes": 2,
             "labels": 4,
             "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
             ],
             "edges": 1,
             "approximatedOutlines": 0
           },
           {
             "fixture": "cycles-parallel-disconnected",
-            "nodes": 10,
+            "nodes": 4,
             "labels": 10,
             "labelTexts": [
               "Draft",
@@ -59,13 +59,69 @@
           },
           {
             "fixture": "literal-roundtrip",
-            "nodes": 4,
+            "nodes": 2,
             "labels": 4,
             "labelTexts": [
               "Literal %%{wrap}%% #65;",
               "Literal ¶ß ﬂ°°65¶ß #name;",
               "Label %%{note}%%",
               "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "basic",
+            "nodes": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "graph-features",
+            "nodes": 3,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "edges": 4,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "wide-title",
+            "nodes": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "edges": 0,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "unicode-multiline",
+            "nodes": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
             ],
             "edges": 1,
             "approximatedOutlines": 0
@@ -80,8 +136,8 @@
       "schemaVersion": 1,
       "gate": "quality",
       "status": "pass",
-      "startedAt": "2027-01-01T17:26:06.069Z",
-      "finishedAt": "2027-01-01T17:26:20.364Z",
+      "startedAt": "2027-01-01T19:11:30.144Z",
+      "finishedAt": "2027-01-01T19:12:10.780Z",
       "diagnostics": [],
       "measurements": {
         "browserVersion": "159.0.8154.6",
@@ -105,6 +161,21 @@
             {
               "securityLevel": "strict",
               "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 4,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 5,
               "outcome": "rendered"
             },
             {
@@ -155,6 +226,21 @@
             {
               "securityLevel": "loose",
               "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 4,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 5,
               "outcome": "rendered"
             },
             {
@@ -200,7 +286,8 @@
             "fixture": "ordinary",
             "look": "classic",
             "theme": "default",
-            "nodes": 6,
+            "nodes": 3,
+            "labelContainers": 3,
             "labels": 6,
             "labelTexts": [
               "Draft report",
@@ -220,13 +307,14 @@
             "fixture": "long-multiline-unicode",
             "look": "classic",
             "theme": "default",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
             ],
             "minimumContrast": 16.067218215231033,
             "violations": 0,
@@ -238,7 +326,8 @@
             "fixture": "cycles-parallel-disconnected",
             "look": "classic",
             "theme": "default",
-            "nodes": 10,
+            "nodes": 4,
+            "labelContainers": 6,
             "labels": 10,
             "labelTexts": [
               "Draft",
@@ -262,13 +351,94 @@
             "fixture": "literal-roundtrip",
             "look": "classic",
             "theme": "default",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
               "Literal %%{wrap}%% #65;",
               "Literal ¶ß ﬂ°°65¶ß #name;",
               "Label %%{note}%%",
               "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
             ],
             "minimumContrast": 16.067218215231033,
             "violations": 0,
@@ -280,7 +450,8 @@
             "fixture": "ordinary",
             "look": "classic",
             "theme": "dark",
-            "nodes": 6,
+            "nodes": 3,
+            "labelContainers": 3,
             "labels": 6,
             "labelTexts": [
               "Draft report",
@@ -300,13 +471,14 @@
             "fixture": "long-multiline-unicode",
             "look": "classic",
             "theme": "dark",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
             ],
             "minimumContrast": 12.281084627016352,
             "violations": 0,
@@ -318,7 +490,8 @@
             "fixture": "cycles-parallel-disconnected",
             "look": "classic",
             "theme": "dark",
-            "nodes": 10,
+            "nodes": 4,
+            "labelContainers": 6,
             "labels": 10,
             "labelTexts": [
               "Draft",
@@ -342,13 +515,94 @@
             "fixture": "literal-roundtrip",
             "look": "classic",
             "theme": "dark",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
               "Literal %%{wrap}%% #65;",
               "Literal ¶ß ﬂ°°65¶ß #name;",
               "Label %%{note}%%",
               "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
             ],
             "minimumContrast": 12.281084627016352,
             "violations": 0,
@@ -360,7 +614,8 @@
             "fixture": "ordinary",
             "look": "classic",
             "theme": "forest",
-            "nodes": 6,
+            "nodes": 3,
+            "labelContainers": 3,
             "labels": 6,
             "labelTexts": [
               "Draft report",
@@ -380,13 +635,14 @@
             "fixture": "long-multiline-unicode",
             "look": "classic",
             "theme": "forest",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
             ],
             "minimumContrast": 10.177451026216767,
             "violations": 0,
@@ -398,7 +654,8 @@
             "fixture": "cycles-parallel-disconnected",
             "look": "classic",
             "theme": "forest",
-            "nodes": 10,
+            "nodes": 4,
+            "labelContainers": 6,
             "labels": 10,
             "labelTexts": [
               "Draft",
@@ -422,13 +679,94 @@
             "fixture": "literal-roundtrip",
             "look": "classic",
             "theme": "forest",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
               "Literal %%{wrap}%% #65;",
               "Literal ¶ß ﬂ°°65¶ß #name;",
               "Label %%{note}%%",
               "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
             ],
             "minimumContrast": 10.177451026216767,
             "violations": 0,
@@ -440,7 +778,8 @@
             "fixture": "ordinary",
             "look": "classic",
             "theme": "neutral",
-            "nodes": 6,
+            "nodes": 3,
+            "labelContainers": 3,
             "labels": 6,
             "labelTexts": [
               "Draft report",
@@ -460,13 +799,14 @@
             "fixture": "long-multiline-unicode",
             "look": "classic",
             "theme": "neutral",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
             ],
             "minimumContrast": 16.275267230207366,
             "violations": 0,
@@ -478,327 +818,8 @@
             "fixture": "cycles-parallel-disconnected",
             "look": "classic",
             "theme": "neutral",
-            "nodes": 10,
-            "labels": 10,
-            "labelTexts": [
-              "Draft",
-              "Check",
-              "Archive",
-              "Independent record",
-              "First review",
-              "Second review",
-              "Revise",
-              "Recheck",
-              "Accept",
-              "Synthetic review feedback"
-            ],
-            "minimumContrast": 16.275267230207366,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "literal-roundtrip",
-            "look": "classic",
-            "theme": "neutral",
             "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Literal %%{wrap}%% #65;",
-              "Literal ¶ß ﬂ°°65¶ß #name;",
-              "Label %%{note}%%",
-              "Literal ¶ß and ﬂ°°65¶ß"
-            ],
-            "minimumContrast": 16.275267230207366,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "default",
-            "nodes": 6,
-            "labels": 6,
-            "labelTexts": [
-              "Draft report",
-              "Check references",
-              "Archive report",
-              "Ready",
-              "Complete",
-              "Synthetic report review"
-            ],
-            "minimumContrast": 16.067218215231033,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "default",
-            "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
-            ],
-            "minimumContrast": 16.067218215231033,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "default",
-            "nodes": 10,
-            "labels": 10,
-            "labelTexts": [
-              "Draft",
-              "Check",
-              "Archive",
-              "Independent record",
-              "First review",
-              "Second review",
-              "Revise",
-              "Recheck",
-              "Accept",
-              "Synthetic review feedback"
-            ],
-            "minimumContrast": 16.067218215231033,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "literal-roundtrip",
-            "look": "handDrawn",
-            "theme": "default",
-            "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Literal %%{wrap}%% #65;",
-              "Literal ¶ß ﬂ°°65¶ß #name;",
-              "Label %%{note}%%",
-              "Literal ¶ß and ﬂ°°65¶ß"
-            ],
-            "minimumContrast": 16.067218215231033,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "dark",
-            "nodes": 6,
-            "labels": 6,
-            "labelTexts": [
-              "Draft report",
-              "Check references",
-              "Archive report",
-              "Ready",
-              "Complete",
-              "Synthetic report review"
-            ],
-            "minimumContrast": 12.281084627016352,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "dark",
-            "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
-            ],
-            "minimumContrast": 12.281084627016352,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "dark",
-            "nodes": 10,
-            "labels": 10,
-            "labelTexts": [
-              "Draft",
-              "Check",
-              "Archive",
-              "Independent record",
-              "First review",
-              "Second review",
-              "Revise",
-              "Recheck",
-              "Accept",
-              "Synthetic review feedback"
-            ],
-            "minimumContrast": 12.281084627016352,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "literal-roundtrip",
-            "look": "handDrawn",
-            "theme": "dark",
-            "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Literal %%{wrap}%% #65;",
-              "Literal ¶ß ﬂ°°65¶ß #name;",
-              "Label %%{note}%%",
-              "Literal ¶ß and ﬂ°°65¶ß"
-            ],
-            "minimumContrast": 12.281084627016352,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "forest",
-            "nodes": 6,
-            "labels": 6,
-            "labelTexts": [
-              "Draft report",
-              "Check references",
-              "Archive report",
-              "Ready",
-              "Complete",
-              "Synthetic report review"
-            ],
-            "minimumContrast": 10.177451026216767,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "forest",
-            "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
-            ],
-            "minimumContrast": 10.177451026216767,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "forest",
-            "nodes": 10,
-            "labels": 10,
-            "labelTexts": [
-              "Draft",
-              "Check",
-              "Archive",
-              "Independent record",
-              "First review",
-              "Second review",
-              "Revise",
-              "Recheck",
-              "Accept",
-              "Synthetic review feedback"
-            ],
-            "minimumContrast": 10.177451026216767,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "literal-roundtrip",
-            "look": "handDrawn",
-            "theme": "forest",
-            "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Literal %%{wrap}%% #65;",
-              "Literal ¶ß ﬂ°°65¶ß #name;",
-              "Label %%{note}%%",
-              "Literal ¶ß and ﬂ°°65¶ß"
-            ],
-            "minimumContrast": 10.177451026216767,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "neutral",
-            "nodes": 6,
-            "labels": 6,
-            "labelTexts": [
-              "Draft report",
-              "Check references",
-              "Archive report",
-              "Ready",
-              "Complete",
-              "Synthetic report review"
-            ],
-            "minimumContrast": 16.275267230207366,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "neutral",
-            "nodes": 4,
-            "labels": 4,
-            "labelTexts": [
-              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
-              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
-              "Share the complete supporting material for independent reviewÉléments joints — 資料",
-              "Synthetic multilingual handoverRésumé — 東京"
-            ],
-            "minimumContrast": 16.275267230207366,
-            "violations": 0,
-            "axeIncomplete": [
-              "color-contrast"
-            ]
-          },
-          {
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "neutral",
-            "nodes": 10,
+            "labelContainers": 6,
             "labels": 10,
             "labelTexts": [
               "Draft",
@@ -820,15 +841,752 @@
           },
           {
             "fixture": "literal-roundtrip",
-            "look": "handDrawn",
+            "look": "classic",
             "theme": "neutral",
-            "nodes": 4,
+            "nodes": 2,
+            "labelContainers": 2,
             "labels": 4,
             "labelTexts": [
               "Literal %%{wrap}%% #65;",
               "Literal ¶ß ﬂ°°65¶ß #name;",
               "Label %%{note}%%",
               "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα",
+              "Share the complete supporting material for independent review\nÉléments joints — 資料",
+              "Synthetic multilingual handover\nRésumé — 東京"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 6,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "basic",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 3,
+            "labels": 6,
+            "labelTexts": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Next",
+              "Then",
+              "Synthetic steps"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "graph-features",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 5,
+            "labels": 8,
+            "labelTexts": [
+              "Alpha\n第二行",
+              "Beta 🧭",
+              "Gamma",
+              "First",
+              "Second",
+              "Return",
+              "Repeat",
+              "Synthetic graph with repeated and returning transitions"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "wide-title",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 1,
+            "labelContainers": 1,
+            "labels": 2,
+            "labelTexts": [
+              "One",
+              "A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport A deliberately wide supplied title that must remain inside the complete diagram viewport "
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "unicode-multiline",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 2,
+            "labelContainers": 2,
+            "labels": 4,
+            "labelTexts": [
+              "A deliberately long node label with spaces and an ampersand &\n第二行 🧭",
+              "A quote: \"quoted\" and a backslash: \\",
+              "Line one\nLine two",
+              "Unicode and multiline labels"
             ],
             "minimumContrast": 16.275267230207366,
             "violations": 0,
@@ -837,7 +1595,7 @@
             ]
           }
         ],
-        "expectedCells": 32,
+        "expectedCells": 64,
         "bundle": {
           "baseline": {
             "tool": "esbuild",
@@ -848,7 +1606,7 @@
           "candidate": {
             "tool": "esbuild",
             "version": "0.28.2",
-            "sourceRevision": "caa6a478154cd7aff36cd887148cbe916fdcb709:inputs-sha256:7d94d6ced9bb2a8decfe28e5fd8f24139e4db4df7d81f5a7cb64239db6a8968a",
+            "sourceRevision": "3c21397eb2723172dfa9197e77d582fa72c5ad42:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
             "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
           },
           "previousBytes": 755074,
@@ -856,7 +1614,7 @@
           "addedBytes": 251,
           "strictBudgetBytes": 500,
           "diagramChunks": [
-            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-PESDDEE5.mjs"
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-W66I5KVX.mjs"
           ],
           "detectorChunks": [
             "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs"
