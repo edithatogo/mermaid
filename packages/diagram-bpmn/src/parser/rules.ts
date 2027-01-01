@@ -37,6 +37,7 @@ export function checkRules(
   const good = joined.filter(({ item, range }) => {
     const why = badFlow(item, byId);
     if (why !== undefined) d.error(codes.BPMN_CONNECTION, why, range);
+    else if (item.kind === 'message') warnUnverifiedMembers(item, byId, range, d);
     return why === undefined;
   });
   checkDefaults(good, d);
@@ -166,9 +167,23 @@ function badMessageEvent(e: BpmnEvent, does: 'send' | 'receive'): string | undef
   const throws = e.type === 'throw' || e.type === 'end';
   if (throws !== (does === 'send'))
     return `${capital(describe(e))} does not ${does} messages: it ${throws ? 'sends' : 'receives'} them.`;
-  return MESSAGES.has(e.trigger)
-    ? undefined
-    : `\`${e.id}\` has no message trigger: write \`${e.type} message ${e.id}\`.`;
+  if (!MESSAGES.has(e.trigger))
+    return `\`${e.id}\` has no message trigger: write \`${e.type} message ${e.id}\`.`;
+  return e.triggerMembers !== undefined && !e.triggerMembers.includes('message')
+    ? `The complete trigger members of \`${e.id}\` contain no message, so it cannot ${does} one.`
+    : undefined;
+}
+
+function warnUnverifiedMembers(f: BpmnFlow, byId: ById, range: Range, d: Diagnostics): void {
+  for (const id of [f.source, f.target]) {
+    const e = byId.get(id)!;
+    if (e.kind === 'event' && e.trigger !== 'message' && e.triggerMembers === undefined)
+      d.warning(
+        codes.BPMN_INCOMPLETE,
+        `The trigger members of \`${id}\` were not supplied; message membership is unverified.`,
+        range
+      );
+  }
 }
 
 function badAssociation(a: BpmnElement, b: BpmnElement): string | undefined {

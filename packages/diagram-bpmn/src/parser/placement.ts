@@ -12,7 +12,11 @@ export function checkPlacement(e: BpmnElement, byId: ById, range: Range, d: Diag
   const why = misplaced(e, parentOf(e, byId));
   if (why !== undefined) d.error(codes.BPMN_CONTAINMENT, why, range);
   else if (e.kind === 'event') {
-    const broken = [interrupts(e), starts(e, processOf(e, byId)), cancels(e, byId)];
+    const events = [e, ...(e.triggerMembers ?? []).map((trigger) => ({ ...e, trigger }))];
+    const process = processOf(e, byId);
+    const broken = new Set(
+      events.flatMap((event) => [interrupts(event), starts(event, process), cancels(event, byId)])
+    );
     for (const message of broken)
       if (message !== undefined) d.error(codes.BPMN_TRIGGER, message, range);
   }

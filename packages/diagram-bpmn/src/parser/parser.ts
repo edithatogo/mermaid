@@ -36,12 +36,14 @@ import type {
   FlowKind,
   GatewayType,
   Modifier,
+  MultipleEventTrigger,
   Position,
   TaskType,
   Trigger,
 } from '../model.ts';
 import type { BpmnDocument, BpmnStatementNode } from './ast.ts';
 import { lex } from './lexer.ts';
+import { bindTriggerMembers } from './membership.ts';
 import { describe, FLOW_MODIFIERS, MODIFIERS, REPEATS, TRIGGERS_AT } from './notation.ts';
 import { checkPlacement } from './placement.ts';
 import { checkRules, type Ranged } from './rules.ts';
@@ -52,6 +54,8 @@ export interface BpmnParseOptions extends ParseOptions {
   readonly maxEdges?: number;
   /** How deep an element may be nested; one at the top is 0 deep. */
   readonly maxDepth?: number;
+  /** Complete EventDefinition kinds by multiple-event id; repeated kinds denote distinct definitions. */
+  readonly multipleEventTriggers?: Readonly<Record<string, readonly MultipleEventTrigger[]>>;
 }
 
 export type BpmnParseResult = ParseResult<BpmnModel, BpmnDocument>;
@@ -173,14 +177,22 @@ class BpmnParser {
       this.statement(() => this.line());
     }
     checkDepth(this.st.diagnostics, this.depths, this.options.maxDepth);
-    checkRules(this.elements, this.flows, this.members, this.st.diagnostics);
+    const elements = bindTriggerMembers(
+      this.elements,
+      this.options.multipleEventTriggers,
+      { start: this.src.length, end: this.src.length },
+      this.st.diagnostics
+    );
+    for (const { item, range } of elements)
+      checkPlacement(item, this.byId, range, this.st.diagnostics);
+    checkRules(elements, this.flows, this.members, this.st.diagnostics);
     this.st.diagnostics.list.sort((a, b) => a.range.start - b.range.start);
     const model: BpmnModel = {
       ...(this.title === undefined ? {} : { title: this.title }),
       accTitle: this.accTitle,
       accDescr: this.accDescr,
       direction: this.direction,
-      elements: this.elements.map((e) => e.item),
+      elements: elements.map((e) => e.item),
       flows: this.flows.map((f) => f.item),
     };
     const doc = { start: this.pre.bodyStart, end: this.src.length, children: this.children };
@@ -396,7 +408,6 @@ class BpmnParser {
     this.checkModifiers(element, words);
     const range = { start, end: c.tokens.end[this.lastRead(first)] ?? start };
     this.define(element, nameRange, range, keyword);
-    checkPlacement(element, this.byId, range, this.st.diagnostics);
     this.depths.push({ depth: this.open.length, range });
     this.open.push({ indent, element });
     this.endOfLine();
