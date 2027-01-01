@@ -21,18 +21,16 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 const isMultipleEvent = (e: BpmnElement): e is BpmnEvent =>
   e.kind === 'event' && (e.trigger === 'multiple' || e.trigger === 'parallel-multiple');
 
-interface BoundTriggerMembers {
-  readonly elements: readonly Ranged<BpmnElement>[];
-  readonly invalidMembers: Set<string>;
-}
-
 /** Bind complete member lists without sharing the caller's arrays or guessing absent members. */
 export function bindTriggerMembers(
   elements: readonly Ranged<BpmnElement>[],
   declarations: Readonly<Record<string, readonly MultipleEventTrigger[]>> | undefined,
   missing: Range,
   d: Diagnostics
-): BoundTriggerMembers {
+): {
+  readonly elements: readonly Ranged<BpmnElement>[];
+  readonly invalidMembers: Set<string>;
+} {
   const invalidMembers = new Set<string>();
   if (declarations === undefined) return { elements, invalidMembers };
   if (!isRecord(declarations)) {
