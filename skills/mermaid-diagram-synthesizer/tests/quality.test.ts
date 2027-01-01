@@ -225,6 +225,7 @@ describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fix
         fixture,
         nodes: 2,
         labels: 4,
+        labelTexts: ['Input', 'Output', 'Next', 'Diagram title'],
         edges: 1,
         approximatedOutlines: 0,
       }))
