@@ -232,7 +232,7 @@ export async function sampleGeometry(
       // Named local functions gain a module-scoped __name helper which is lost
       // when Playwright serializes this callback into the browser realm.
       const { polygonBounds, transform, boxPolygon, visible, opacity, checkEffects, nodeId } = {
-        polygonBounds(points: { x: number; y: number }[]) {
+        polygonBounds(this: void, points: { x: number; y: number }[]) {
           return {
             minX: Math.min(...points.map((p) => p.x)),
             minY: Math.min(...points.map((p) => p.y)),
@@ -240,7 +240,7 @@ export async function sampleGeometry(
             maxY: Math.max(...points.map((p) => p.y)),
           };
         },
-        transform(element: SVGGraphicsElement, points: { x: number; y: number }[]) {
+        transform(this: void, element: SVGGraphicsElement, points: { x: number; y: number }[]) {
           const ctm = element.getCTM();
           const screen = element.getScreenCTM();
           if (
@@ -268,7 +268,7 @@ export async function sampleGeometry(
             y: screen.b * point.x + screen.d * point.y + screen.f,
           }));
         },
-        boxPolygon(element: SVGGraphicsElement) {
+        boxPolygon(this: void, element: SVGGraphicsElement) {
           const box = element.getBBox();
           return transform(element, [
             { x: box.x, y: box.y },
@@ -277,7 +277,7 @@ export async function sampleGeometry(
             { x: box.x, y: box.y + box.height },
           ]);
         },
-        visible(element: Element) {
+        visible(this: void, element: Element) {
           for (let current: Element | null = element; current; current = current.parentElement) {
             const style = getComputedStyle(current);
             if (
@@ -290,7 +290,7 @@ export async function sampleGeometry(
           }
           return true;
         },
-        opacity(element: Element, property: 'fillOpacity') {
+        opacity(this: void, element: Element, property: 'fillOpacity') {
           let value = Number(getComputedStyle(element)[property]);
           for (
             let ancestor: Element | null = element;
@@ -301,7 +301,7 @@ export async function sampleGeometry(
           }
           return value;
         },
-        checkEffects(element: Element) {
+        checkEffects(this: void, element: Element) {
           for (
             let ancestor: Element | null = element;
             ancestor && ancestor !== svg.parentElement;
@@ -324,7 +324,7 @@ export async function sampleGeometry(
             }
           }
         },
-        nodeId(element: Element) {
+        nodeId(this: void, element: Element) {
           return element.getAttribute(selectors.idAttribute) ?? element.id;
         },
       };

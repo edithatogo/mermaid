@@ -2,6 +2,12 @@ import type { Diagnostic } from './gate.js';
 import type { GeometrySample } from './browser-contracts.js';
 import { polygonContains } from './geometry-core.js';
 
+// WAI-ARIA defines role as an ordered token list. Preserve the required primary
+// graphics role while allowing Mermaid's standards-defined document fallback.
+export function hasGraphicsDocumentRole(role: string | null): boolean {
+  return role !== null && /^[\t\n\f\r ]*graphics-document(?:[\t\n\f\r ]|$)/.test(role);
+}
+
 export interface Rgba {
   r: number;
   g: number;

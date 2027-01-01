@@ -214,6 +214,20 @@ union A, B`,
     Login("Sign in")
     User --> Login`,
 
+  carepath: `carepath-beta
+title: "Synthetic review feedback"
+accTitle: "Review graph with feedback and an independent record"
+accDescr: "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions."
+step draft "Draft"
+step check "Check"
+step archive "Archive"
+step detached "Independent record"
+draft --> check "First review"
+draft --> check "Second review"
+check --> draft "Revise"
+check --> check "Recheck"
+check --> archive "Accept"`,
+
   swimlane: `swimlane-beta LR
     subgraph sales[Sales]
       a[Draft quote]

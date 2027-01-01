@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   composite,
   contrastRatio,
+  hasGraphicsDocumentRole,
   parseColor,
   relativeLuminance,
 } from '../scripts/lib/quality-core.js';
@@ -78,6 +79,34 @@ async function bundleFixture(root: string) {
     detectorModule: 'detector.mjs',
   };
 }
+
+describe('SVG accessibility role fallback lists', () => {
+  it.each([
+    'graphics-document',
+    'graphics-document document',
+    '  graphics-document  document  ',
+    'graphics-document\tdocument',
+    'graphics-document\ndocument',
+  ])('accepts the required primary role in %j', (role) => {
+    expect(hasGraphicsDocumentRole(role)).toBe(true);
+  });
+  it.each([
+    null,
+    '',
+    ' ',
+    'document',
+    'document graphics-document',
+    'img graphics-document',
+    'graphics-documentary',
+    'GRAPHICS-DOCUMENT',
+    'unknown graphics-document',
+    'graphics-document\u00a0document',
+    '\u00a0graphics-document',
+    'graphics-document\vdocument',
+  ])('rejects a missing or different primary role in %j', (role) => {
+    expect(hasGraphicsDocumentRole(role)).toBe(false);
+  });
+});
 
 describe('contrast and bundle assurance', () => {
   it('matches WCAG reference ratios and alpha composition', () => {
@@ -216,7 +245,10 @@ describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fix
         diagramId: 'fixture',
         browser: {
           module: 'runtime.mjs',
-          fixtures: [{ id: 'low', source: 'fixture contrast' }],
+          fixtures: [
+            { id: 'low', source: 'fixture contrast' },
+            { id: 'role', source: 'fixture wrong-role' },
+          ],
           securityInputs: [
             'unsafe:<img src=x onerror=alert(1)>',
             'javascript:alert(1)',
@@ -233,6 +265,9 @@ describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fix
     });
     expect(report.status).toBe('fail');
     expect(report.diagnostics.some((failure) => failure.code === 'TEXT_CONTRAST')).toBe(true);
+    expect(
+      report.diagnostics.some((failure) => failure.code === 'SVG_ACCESSIBILITY_METADATA')
+    ).toBe(true);
     expect(report.diagnostics.some((failure) => failure.code === 'ACTIVE_CONTENT')).toBe(true);
   }, 120000);
 });

@@ -1151,13 +1151,16 @@
       "reads": ["skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"],
       "writes": [
         "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
-        "skills/mermaid-diagram-synthesizer/tests/browser-serialization.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/browser-serialization.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"
       ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
-        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"
       ],
       "testFirst": [
         "npm",
@@ -1295,14 +1298,19 @@
         "packages/mermaid/src/preprocess.ts",
         "packages/mermaid/src/preprocess.spec.ts",
         "packages/mermaid/src/mermaidAPI.ts",
-        "packages/mermaid/src/mermaidAPI.spec.ts"
+        "packages/mermaid/src/mermaidAPI.spec.ts",
+        "packages/examples/src/examples/carepath.ts",
+        "packages/examples/src/index.ts",
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
         "packages/mermaid/src/schemas/config.schema.yaml",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts"
+        "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
+        "packages/examples/src/example.spec.ts",
+        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts"
       ],
       "testFirst": [
         "pnpm",
@@ -1349,6 +1357,9 @@
           "scripts/e2e-diagram-scope.spec.ts",
           "scripts/triage-labels.spec.ts",
           "packages/mermaid/src/preprocess.spec.ts",
+          "packages/examples/src/example.spec.ts",
+          "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+          "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
           "--maxWorkers=1"
         ]
       ],

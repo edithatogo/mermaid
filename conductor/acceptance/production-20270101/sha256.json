@@ -38,5 +38,8 @@
   "preparation-logs/qualification-build.log.json": "1c171a2c3bcbadaaff62fdc7a9185c914b18e6f5e5ad29fa86e816e6a4161d3a",
   "preparation-logs/qualification-carepath-all.log.json": "0b01d50527ce644905ab9e989571f378170a18b6d083602c047e2239bbcad7e3",
   "preparation.json": "4d67f2c31b756412ff98bad5daaf997a751b76e73da3391619ffdd35df22cbd6",
-  "quality-live-provider-5ea9913ad81a42eba50d70b0f46f478f.zip": "f63723d66cea376eab590585415e1507089087b8920c83597ca372d5b208a5e1"
+  "quality-harness-independent-review-20270101.zip": "96111d7005d6f8dfdf0ffae1bc189b1fc26f27e33032fb80526bdbac682d2a4e",
+  "quality-harness-repair-20270101.zip": "e3ac78fecba7f059b4ececcffe989e002b8d1f9e29b03d60a7887dfefa52ee37",
+  "quality-live-provider-5ea9913ad81a42eba50d70b0f46f478f.zip": "f63723d66cea376eab590585415e1507089087b8920c83597ca372d5b208a5e1",
+  "quality-repair-live-provider-75763b0bb3cb445c96d75818bcb0c432.zip": "e1e01c686c41dfc35fe2c699ebf8512bbae5d3523dd8972c023ebb0704feef2d"
 }
