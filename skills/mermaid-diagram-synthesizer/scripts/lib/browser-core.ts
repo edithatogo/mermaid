@@ -228,87 +228,105 @@ export async function sampleGeometry(
           'SVG foreignObject content requires an HTML layout and contrast adapter; it is not covered by SVG text bounds.'
         );
       }
-      const polygonBounds = (points: { x: number; y: number }[]) => ({
-        minX: Math.min(...points.map((p) => p.x)),
-        minY: Math.min(...points.map((p) => p.y)),
-        maxX: Math.max(...points.map((p) => p.x)),
-        maxY: Math.max(...points.map((p) => p.y)),
-      });
-      const transform = (element: SVGGraphicsElement, points: { x: number; y: number }[]) => {
-        const ctm = element.getCTM();
-        const screen = element.getScreenCTM();
-        if (
-          !ctm ||
-          !screen ||
-          ![
-            ctm.a,
-            ctm.b,
-            ctm.c,
-            ctm.d,
-            ctm.e,
-            ctm.f,
-            screen.a,
-            screen.b,
-            screen.c,
-            screen.d,
-            screen.e,
-            screen.f,
-          ].every(Number.isFinite)
-        ) {
-          throw new Error('Missing or non-finite SVG transform.');
-        }
-        return points.map((point) => ({
-          x: screen.a * point.x + screen.c * point.y + screen.e,
-          y: screen.b * point.x + screen.d * point.y + screen.f,
-        }));
-      };
-      const boxPolygon = (element: SVGGraphicsElement) => {
-        const box = element.getBBox();
-        return transform(element, [
-          { x: box.x, y: box.y },
-          { x: box.x + box.width, y: box.y },
-          { x: box.x + box.width, y: box.y + box.height },
-          { x: box.x, y: box.y + box.height },
-        ]);
-      };
-      const visible = (element: Element) => {
-        for (let current: Element | null = element; current; current = current.parentElement) {
-          const style = getComputedStyle(current);
+      // Object methods stay self-contained when tsx preserves function names.
+      // Named local functions gain a module-scoped __name helper which is lost
+      // when Playwright serializes this callback into the browser realm.
+      const { polygonBounds, transform, boxPolygon, visible, opacity, checkEffects, nodeId } = {
+        polygonBounds(points: { x: number; y: number }[]) {
+          return {
+            minX: Math.min(...points.map((p) => p.x)),
+            minY: Math.min(...points.map((p) => p.y)),
+            maxX: Math.max(...points.map((p) => p.x)),
+            maxY: Math.max(...points.map((p) => p.y)),
+          };
+        },
+        transform(element: SVGGraphicsElement, points: { x: number; y: number }[]) {
+          const ctm = element.getCTM();
+          const screen = element.getScreenCTM();
           if (
-            style.display === 'none' ||
-            style.visibility === 'hidden' ||
-            Number(style.opacity) <= 0
+            !ctm ||
+            !screen ||
+            ![
+              ctm.a,
+              ctm.b,
+              ctm.c,
+              ctm.d,
+              ctm.e,
+              ctm.f,
+              screen.a,
+              screen.b,
+              screen.c,
+              screen.d,
+              screen.e,
+              screen.f,
+            ].every(Number.isFinite)
           ) {
-            return false;
+            throw new Error('Missing or non-finite SVG transform.');
           }
-        }
-        return true;
-      };
-      const opacity = (element: Element, property: 'fillOpacity') => {
-        let value = Number(getComputedStyle(element)[property]);
-        for (let ancestor: Element | null = element; ancestor; ancestor = ancestor.parentElement) {
-          value *= Number(getComputedStyle(ancestor).opacity);
-        }
-        return value;
-      };
-      const checkEffects = (element: Element) => {
-        for (
-          let ancestor: Element | null = element;
-          ancestor && ancestor !== svg.parentElement;
-          ancestor = ancestor.parentElement
-        ) {
-          const style = getComputedStyle(ancestor);
-          if (ancestor !== element && Number(style.opacity) !== 1) {
-            unsupported.push(
-              `Group opacity requires a compositing-aware fixture adapter: ${element.tagName}#${element.id}`
-            );
+          return points.map((point) => ({
+            x: screen.a * point.x + screen.c * point.y + screen.e,
+            y: screen.b * point.x + screen.d * point.y + screen.f,
+          }));
+        },
+        boxPolygon(element: SVGGraphicsElement) {
+          const box = element.getBBox();
+          return transform(element, [
+            { x: box.x, y: box.y },
+            { x: box.x + box.width, y: box.y },
+            { x: box.x + box.width, y: box.y + box.height },
+            { x: box.x, y: box.y + box.height },
+          ]);
+        },
+        visible(element: Element) {
+          for (let current: Element | null = element; current; current = current.parentElement) {
+            const style = getComputedStyle(current);
+            if (
+              style.display === 'none' ||
+              style.visibility === 'hidden' ||
+              Number(style.opacity) <= 0
+            ) {
+              return false;
+            }
           }
-          if (style.clipPath !== 'none' || style.maskImage !== 'none' || style.filter !== 'none') {
-            unsupported.push(
-              `Clipping, masks, or filters require an explicit fixture-specific audit: ${element.tagName}#${element.id}`
-            );
+          return true;
+        },
+        opacity(element: Element, property: 'fillOpacity') {
+          let value = Number(getComputedStyle(element)[property]);
+          for (
+            let ancestor: Element | null = element;
+            ancestor;
+            ancestor = ancestor.parentElement
+          ) {
+            value *= Number(getComputedStyle(ancestor).opacity);
           }
-        }
+          return value;
+        },
+        checkEffects(element: Element) {
+          for (
+            let ancestor: Element | null = element;
+            ancestor && ancestor !== svg.parentElement;
+            ancestor = ancestor.parentElement
+          ) {
+            const style = getComputedStyle(ancestor);
+            if (ancestor !== element && Number(style.opacity) !== 1) {
+              unsupported.push(
+                `Group opacity requires a compositing-aware fixture adapter: ${element.tagName}#${element.id}`
+              );
+            }
+            if (
+              style.clipPath !== 'none' ||
+              style.maskImage !== 'none' ||
+              style.filter !== 'none'
+            ) {
+              unsupported.push(
+                `Clipping, masks, or filters require an explicit fixture-specific audit: ${element.tagName}#${element.id}`
+              );
+            }
+          }
+        },
+        nodeId(element: Element) {
+          return element.getAttribute(selectors.idAttribute) ?? element.id;
+        },
       };
       const allNodes = [...svg.querySelectorAll(selectors.nodeSelector)].filter(visible);
       for (const shape of svg.querySelectorAll('rect, circle, ellipse, polygon, path')) {
@@ -326,8 +344,6 @@ export async function sampleGeometry(
           );
         }
       }
-      const nodeId = (element: Element) =>
-        element.getAttribute(selectors.idAttribute) ?? element.id;
       const nodes = allNodes.map((node, index) => {
         const id = nodeId(node);
         if (!id) {

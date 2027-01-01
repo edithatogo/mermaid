@@ -1146,13 +1146,18 @@
       "id": "T03-06",
       "track": "track_03_geometry_visual_quality",
       "title": "Live Chromium geometry smoke",
-      "description": "Start real Playwright Chromium, render positive and negative SVG cases, verify no skipped cases, and record the browser process status.",
+      "description": "Start real Playwright Chromium, render positive and negative SVG cases, verify no skipped cases, and record the browser process status. Verify the actual CLI TypeScript-loader callback serialization boundary in a separate regression; only the real Chromium cases establish browser acceptance.",
       "dependsOn": ["T03-01", "T03-02", "T03-03"],
       "reads": ["skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"],
-      "writes": ["skills/mermaid-diagram-synthesizer/tests/quality.test.ts"],
+      "writes": [
+        "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/browser-serialization.test.ts"
+      ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
-        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json"
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts"
       ],
       "testFirst": [
         "npm",
@@ -1160,7 +1165,8 @@
         "skills/mermaid-diagram-synthesizer",
         "test",
         "--",
-        "tests/quality.test.ts"
+        "tests/quality.test.ts",
+        "tests/browser-serialization.test.ts"
       ],
       "verify": [
         [
@@ -1169,7 +1175,8 @@
           "skills/mermaid-diagram-synthesizer",
           "test",
           "--",
-          "tests/quality.test.ts"
+          "tests/quality.test.ts",
+          "tests/browser-serialization.test.ts"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. Mandatory browser tests must execute (zero skipped); RUN_BROWSER_TESTS=1.",
