@@ -180,7 +180,6 @@ function propertyName(expression: Expression): string | undefined {
   return undefined;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents -- ts-morph is installed in the isolated skill package
 function propertyReceiver(expression: Expression): Expression | undefined {
   if (Node.isPropertyAccessExpression(expression) || Node.isElementAccessExpression(expression)) {
     return expression.getExpression();

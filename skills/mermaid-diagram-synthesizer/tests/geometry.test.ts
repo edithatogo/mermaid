@@ -222,10 +222,18 @@ describe('geometry audit', () => {
       'rejects %s label-container associations',
       (variant) => {
         const data = boxedLabelSample();
-        if (variant === 'orphan') delete data.labels[1].containerId;
-        if (variant === 'duplicate') data.labelContainers!.push({ ...data.labelContainers![0] });
-        if (variant === 'unknown') data.labels[1].containerId = 'absent';
-        if (variant === 'node-owned') data.labels[0].containerId = 'edge';
+        if (variant === 'orphan') {
+          delete data.labels[1].containerId;
+        }
+        if (variant === 'duplicate') {
+          data.labelContainers!.push({ ...data.labelContainers![0] });
+        }
+        if (variant === 'unknown') {
+          data.labels[1].containerId = 'absent';
+        }
+        if (variant === 'node-owned') {
+          data.labels[0].containerId = 'edge';
+        }
         expect(
           auditGeometry(data, fixture).some((failure) => failure.code === 'INVALID_LABEL_CONTAINER')
         ).toBe(true);
@@ -254,7 +262,9 @@ describe('geometry audit', () => {
 
     it('measures contrast against the actual filled label containers', () => {
       const data = boxedLabelSample();
-      for (const container of data.labelContainers!) container.fill = 'rgb(0,0,0)';
+      for (const container of data.labelContainers!) {
+        container.fill = 'rgb(0,0,0)';
+      }
       const report = auditContrast(data);
       expect(report.minimumRatio).toBe(1);
       expect(

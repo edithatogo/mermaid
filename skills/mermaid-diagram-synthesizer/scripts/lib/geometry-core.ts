@@ -571,7 +571,9 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
     }
     for (const candidate of shapeIndex.search(label.bounds)) {
       const node = auditedShapes[candidate.index];
-      if ('containerId' in node && node.containerId === label.containerId) continue;
+      if ('containerId' in node && node.containerId === label.containerId) {
+        continue;
+      }
       if (polygonsOverlap(label.polygon, node.polygon)) {
         record(
           'nodeId' in node ? 'LABEL_NODE_OVERLAP' : 'LABEL_CONTAINER_OVERLAP',
