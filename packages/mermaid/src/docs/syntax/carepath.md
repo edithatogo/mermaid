@@ -4,6 +4,10 @@ description: 'Draw synthetic directed graphs with labelled steps, transitions, U
 
 # Carepath
 
+```warning
+Carepath is in beta. Its syntax and rendering may change between releases.
+```
+
 Carepath is a project-defined notation for synthetic directed graphs. It records supplied steps and labelled relationships. It has no clinical decision semantics and does not implement a clinical pathway, BPMN or NSGC pedigree standard. Its standards scope is the SVG representation and accessibility semantics described below.
 
 Use the `carepath-beta` header while this diagram type is in beta.
