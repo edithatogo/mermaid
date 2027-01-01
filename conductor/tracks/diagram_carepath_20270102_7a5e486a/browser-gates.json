@@ -4,16 +4,75 @@
     {
       "schemaVersion": 1,
       "gate": "geometry",
-      "status": "blocked",
-      "startedAt": "2027-01-01T15:16:00.536Z",
-      "finishedAt": "2027-01-01T15:16:01.468Z",
-      "diagnostics": [
-        {
-          "code": "GATE_EXECUTION_ERROR",
-          "message": "page.evaluate: ReferenceError: __name is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:477)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
-        }
-      ],
+      "status": "pass",
+      "startedAt": "2027-01-01T15:29:44.760Z",
+      "finishedAt": "2027-01-01T15:29:46.563Z",
+      "diagnostics": [],
       "measurements": {
+        "fixtures": [
+          {
+            "fixture": "ordinary",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
         "reportedGate": "svg-geometry"
       }
     }
