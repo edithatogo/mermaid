@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "track": "diagram_carepath_20270102_7a5e486a",
+  "reason": "Upstream Unit Tests at e5182677 failed the existing beta documentation registry and canonical notice contract. The registry is corrected before this attempt. Add the required fenced beta warning to the Carepath source guide while preserving its syntax, runtime and original specification, then rerun the complete unchanged quality thresholds and the existing docs beta policy tests. Preserve all prior attempts, phase commits and receipts; retain the original quality attempt budget.",
+  "attempt": 3,
+  "previousHead": "8bf08ff2eb661d8725ee49840e11cef35144a54f"
+}
