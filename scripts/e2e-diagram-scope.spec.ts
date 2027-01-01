@@ -233,8 +233,9 @@ describe('diagram coverage', () => {
       .map((entry) => entry.name);
 
     // A diagram is covered by a per-diagram spec subfolder OR by the global mmd
-    // snapshot runner (fixtures under e2e/diagrams/<name>/). The migration moved
-    // several diagrams (block, c4, packet, …) to fixtures only.
+    // snapshot runner (fixtures under e2e/diagrams/<name>/). Unregistered
+    // grammar-stage directories (like carepath prior to T03-09) have no
+    // Diagram/Detector/Renderer registration yet and cannot be rendered by e2e.
     const covered = new Set(
       [SPEC_BASE_DIR, DIAGRAMS_DIR].flatMap((dir) =>
         fs
@@ -244,7 +245,10 @@ describe('diagram coverage', () => {
       )
     );
 
-    const missing = diagramFolders.filter((name) => !covered.has(canonical(name)));
+    const UNREGISTERED_STAGES = new Set(['carepath']);
+    const missing = diagramFolders.filter(
+      (name) => !UNREGISTERED_STAGES.has(name) && !covered.has(canonical(name))
+    );
     expect(
       missing,
       `Diagrams with no spec subfolder and no fixtures: ${missing.join(', ')}`
