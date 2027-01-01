@@ -136,3 +136,24 @@ registry and its standard source/generated warning,
 then include the unchanged beta documentation consistency test in T03-09. Its
 retained local RED/GREEN pair changes from 71 passed/one failed to 72 passed,
 with the same test bytes and no skipped cases.
+
+## SVG matrix API compatibility
+
+The [run 53161935055](https://github.com/edithatogo/mermaid/actions/runs/53161935055)
+at `551ccb403b0f62ff1564940d4de151f288afbe9b` reached actual Chromium but
+stopped in the harness suite: 114 tests passed and five browser cases failed
+because valid SVG transforms were rejected before geometry checks. The native
+Carepath suite passed 294 tests locally, the rebuilt native inventories passed
+245, and the separate full upstream unit and lint workflows passed. Preserve
+the failed browser artifact; no production task or matrix result was reached
+in that hosted attempt.
+
+Chromium's [SVG interface](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/core/svg/svg_graphics_element.idl)
+declares `getCTM()` and `getScreenCTM()` as returning the legacy six-coefficient
+[`SVGMatrix`](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/core/svg/svg_matrix.idl),
+which has no `is2D` property. The
+compatibility check must accept that API while rejecting a present flag unless
+it is exactly `true`. Keep the finite-coefficient, nonzero-determinant and
+unsupported CSS transform checks. Exercise both matrix API shapes, invalid
+matrices and actual affine coordinates through the existing CLI regression;
+the unchanged Chromium cases remain the integration gate.

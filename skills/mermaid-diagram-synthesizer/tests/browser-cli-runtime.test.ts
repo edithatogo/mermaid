@@ -12,6 +12,17 @@ const browserFixture = String.raw`
   let rootPresent = true;
   let rootCount = 1;
   let invalidTransform = false;
+  let ctmOverride;
+  let screenOverride;
+  // SVGMatrix exposes a-f without is2D. DOMMatrix exposes an inherited boolean.
+  function fixtureMatrix(overrides = {}) {
+    const coefficients = {
+      a: invalidTransform ? NaN : 1, b: 0, c: 0, d: 1, e: 10, f: 20, ...overrides,
+    };
+    return matrixApi === 'DOMMatrix'
+      ? Object.assign(Object.create({ get is2D() { return true; } }), coefficients)
+      : coefficients;
+  }
   class Element {
     constructor(tagName, id, parentElement = null) {
       this.tagName = tagName;
@@ -40,9 +51,9 @@ const browserFixture = String.raw`
   }
   class SVGGraphicsElement extends Element {
     getBBox() { return this.box; }
-    getCTM() { return this.getScreenCTM(); }
+    getCTM() { return ctmOverride === undefined ? fixtureMatrix() : ctmOverride; }
     getScreenCTM() {
-      return { a: invalidTransform ? NaN : 1, b: 0, c: 0, d: 1, e: 10, f: 20, is2D: true };
+      return screenOverride === undefined ? fixtureMatrix() : screenOverride;
     }
   }
   class SVGSVGElement extends SVGGraphicsElement {}
@@ -101,20 +112,22 @@ const browserFixture = String.raw`
   const getComputedStyle = (element) => element.style;
 `;
 
-it('samples through the actual tsx CLI and a browser-owned Vite module without host helpers', async () => {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'browser-cli-runtime-'));
-  try {
-    const program = path.join(directory, 'check.mjs');
-    const coreUrl = new URL('../scripts/lib/browser-core.ts', import.meta.url).href;
-    await writeFile(
-      program,
-      String.raw`
+it.each(['DOMMatrix', 'SVGMatrix'])(
+  'samples through the actual tsx CLI and a browser-owned Vite module without host helpers (%s)',
+  async (matrixApi) => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'browser-cli-runtime-'));
+    try {
+      const program = path.join(directory, 'check.mjs');
+      const coreUrl = new URL('../scripts/lib/browser-core.ts', import.meta.url).href;
+      await writeFile(
+        program,
+        String.raw`
         import assert from 'node:assert/strict';
         import path from 'node:path';
         import { fileURLToPath } from 'node:url';
         import { createContext, runInContext, SourceTextModule } from 'node:vm';
         const core = await import(${JSON.stringify(coreUrl)});
-        const context = createContext({});
+        const context = createContext({ matrixApi: ${JSON.stringify(matrixApi)} });
         runInContext(${JSON.stringify(browserFixture)}, context);
         const modules = new Map();
         const server = core.createBrowserServer
@@ -149,6 +162,11 @@ it('samples through the actual tsx CLI and a browser-owned Vite module without h
             },
           };
           const selectors = { nodeSelector: '.cli-node', edgeSelector: '.cli-edge' };
+          for (const getter of ['getCTM', 'getScreenCTM']) {
+            assert.equal(runInContext('"is2D" in svg.' + getter + '()', context), ${JSON.stringify(matrixApi)} === 'DOMMatrix');
+            assert.equal(runInContext('Object.hasOwn(svg.' + getter + '(), "is2D")', context), false);
+            assert.equal(runInContext('Object.keys(svg.' + getter + '()).sort().join(",")', context), 'a,b,c,d,e,f');
+          }
           const sample = JSON.parse(JSON.stringify(await core.sampleGeometry(page, selectors)));
           assert.deepEqual(sample.viewBox, { x: 0, y: 0, width: 200, height: 120 });
           assert.deepEqual(sample.viewport, {
@@ -179,6 +197,40 @@ it('samples through the actual tsx CLI and a browser-owned Vite module without h
           await assert.rejects(core.sampleGeometry(page, selectors), /exactly one root SVG/);
           runInContext('rootCount = 1; invalidTransform = true', context);
           await assert.rejects(core.sampleGeometry(page, selectors), /non-finite SVG transform/);
+          runInContext('invalidTransform = false', context);
+          const invalidMatrices = [
+            ['missing matrix', 'null'],
+            ['non-finite x translation', 'fixtureMatrix({ e: NaN })'],
+            ['non-finite y translation', 'fixtureMatrix({ f: Infinity })'],
+            ['singular matrix', 'fixtureMatrix({ a: 1, b: 2, c: 2, d: 4 })'],
+            ['overflowing determinant', 'fixtureMatrix({ a: Number.MAX_VALUE, d: Number.MAX_VALUE })'],
+            ['explicit non-2D flag', '({ ...fixtureMatrix(), is2D: false })'],
+            ['inherited non-2D flag', 'Object.assign(Object.create({ get is2D() { return false; } }), fixtureMatrix())'],
+            ['flag with wrong type', '({ ...fixtureMatrix(), is2D: "true" })'],
+            ['inherited flag with wrong type', 'Object.assign(Object.create({ is2D: 1 }), fixtureMatrix())'],
+            ['present undefined flag', '({ ...fixtureMatrix(), is2D: undefined })'],
+          ];
+          let matrixRejectionChecks = 0;
+          for (const override of ['ctmOverride', 'screenOverride']) {
+            for (const [description, expression] of invalidMatrices) {
+              runInContext(override + ' = ' + expression, context);
+              await assert.rejects(core.sampleGeometry(page, selectors), /SVG transform/, override + ': ' + description);
+              matrixRejectionChecks++;
+            }
+            runInContext(override + ' = undefined', context);
+          }
+          runInContext('screenOverride = fixtureMatrix({ a: 2, b: 1, c: 0.5, d: 3 })', context);
+          const affineSample = JSON.parse(JSON.stringify(await core.sampleGeometry(page, selectors)));
+          assert.deepEqual(affineSample.viewport.polygon, [
+            { x: 10, y: 20 }, { x: 410, y: 220 }, { x: 470, y: 580 }, { x: 70, y: 380 },
+          ]);
+          assert.deepEqual(affineSample.nodes[0].bounds, { minX: 10, minY: 20, maxX: 235, maxY: 270 });
+          assert.deepEqual(affineSample.labels[0].bounds, { minX: 55, minY: 70, maxX: 182.5, maxY: 175 });
+          assert.deepEqual(affineSample.edges[0], {
+            id: 'edge', source: 'a', target: 'a', start: { x: 222.5, y: 195 }, end: { x: 227.5, y: 225 },
+          });
+          assert.deepEqual(affineSample.unsupported, []);
+          runInContext('screenOverride = undefined', context);
           assert.equal(runInContext('typeof __name', context), 'undefined');
           assert.equal(modules.size, 1);
           const outsideFile = fileURLToPath(${JSON.stringify(coreUrl)}).split(path.sep).join('/');
@@ -186,31 +238,36 @@ it('samples through the actual tsx CLI and a browser-owned Vite module without h
           assert.equal(denied.status, 403, 'The Vite filesystem allowlist must remain restricted.');
           process.stdout.write(JSON.stringify({
             sampled: true, rejectionChecks: 3, browserModules: modules.size, outsideRootStatus: denied.status,
+            matrixApi: ${JSON.stringify(matrixApi)}, matrixRejectionChecks, affineMappingChecks: 1,
           }));
         } finally {
           await server?.close();
         }
       `
-    );
-    const result = spawnSync(
-      process.execPath,
-      ['--import', 'tsx', '--experimental-vm-modules', program],
-      {
-        // Resolve the same root tsx loader used by the hosted gate CLI.
-        cwd: fileURLToPath(new URL('../../../', import.meta.url)),
-        encoding: 'utf8',
-        timeout: 30000,
-      }
-    );
-    expect(result.error).toBeUndefined();
-    expect(result.status, result.stderr).toBe(0);
-    expect(JSON.parse(result.stdout)).toEqual({
-      sampled: true,
-      rejectionChecks: 3,
-      browserModules: 1,
-      outsideRootStatus: 403,
-    });
-  } finally {
-    await rm(directory, { recursive: true, force: true });
+      );
+      const result = spawnSync(
+        process.execPath,
+        ['--import', 'tsx', '--experimental-vm-modules', program],
+        {
+          // Resolve the same root tsx loader used by the hosted gate CLI.
+          cwd: fileURLToPath(new URL('../../../', import.meta.url)),
+          encoding: 'utf8',
+          timeout: 30000,
+        }
+      );
+      expect(result.error).toBeUndefined();
+      expect(result.status, result.stderr).toBe(0);
+      expect(JSON.parse(result.stdout)).toEqual({
+        sampled: true,
+        rejectionChecks: 3,
+        matrixApi,
+        matrixRejectionChecks: 20,
+        affineMappingChecks: 1,
+        browserModules: 1,
+        outsideRootStatus: 403,
+      });
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
   }
-});
+);

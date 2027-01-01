@@ -30,11 +30,13 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
   const transform = (element: SVGGraphicsElement, points: { x: number; y: number }[]) => {
     const ctm = element.getCTM();
     const screen = element.getScreenCTM();
+    // SVGMatrix has six affine coefficients without DOMMatrix's is2D flag.
+    // When the API supplies that flag, require an explicit 2D result.
     if (
       !ctm ||
       !screen ||
-      !ctm.is2D ||
-      !screen.is2D ||
+      ('is2D' in ctm && ctm.is2D !== true) ||
+      ('is2D' in screen && screen.is2D !== true) ||
       !Number.isFinite(ctm.a * ctm.d - ctm.b * ctm.c) ||
       !Number.isFinite(screen.a * screen.d - screen.b * screen.c) ||
       ctm.a * ctm.d - ctm.b * ctm.c === 0 ||
