@@ -1,9 +1,9 @@
 {
   "track_id": "track_03_geometry_visual_quality",
   "type": "feature",
-  "status": "completed",
+  "status": "in_progress",
   "created_at": "2026-11-18T10:52:50.473168Z",
-  "updated_at": "2027-01-01T16:45:16Z",
+  "updated_at": "2027-01-01T18:08:52.515344Z",
   "description": "Implement SVG geometry, look/theme matrix, accessibility, security, and actual lazy-bundle verification.",
   "dependencies": ["track_01_context_engine_ast", "track_02_formal_grammar_harness"],
   "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
@@ -22,16 +22,17 @@
     "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts"
   ],
   "acceptance": {
-    "infrastructure": "all_10_atomic_tasks_passed_in_authentic_installed_checkout",
-    "new_diagram": "manually_implemented_carepath_hosted_qualification_passed",
-    "outstanding": [],
-    "receipt_directory": "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts",
-    "production_grammar": "hosted_verified",
-    "production_grammar_acceptance": true,
+    "infrastructure": "historical_receipts_retained_current_contracts_require_requalification",
+    "new_diagram": "combined_implementation_native_qualification_pending",
+    "outstanding": [
+      "Run the reconciled source through every affected installed task and retain fresh source-bound receipts."
+    ],
+    "production_grammar_acceptance": false,
+    "production_rendering_acceptance": false,
     "production_diagram_acceptance": false,
-    "provider_invoked": false,
-    "production_rendering": "hosted_geometry_quality_and_real_bundle_verified",
-    "production_rendering_acceptance": true
+    "current_source_acceptance": false,
+    "historical_manual_run_id": 53166687532,
+    "historical_provider_run_id": 53172750522
   },
   "historical_acceptance": {
     "updated_at": "2027-01-01",
@@ -59,5 +60,11 @@
     "later_checkpoint_ci": "Required on the later published documentation/evidence commit.",
     "rcagent_receiving": "Separate exact-source receiving checks remain required at checkpoint preparation."
   },
-  "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56"
+  "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+  "requalification": {
+    "reason": "Receiving c33f3c86 combines new implementation and stricter granular contracts with the provider-qualified 3eb2d12f; historical qualification cannot accept the combined source.",
+    "receiving_candidate": "15c7e337605e6f39bdc88b3ab8cd8dfc57666d25",
+    "historical_state": "conductor/acceptance/reconciliation-20270101/received-track-state.json",
+    "required_tasks": ["T03-01", "T03-06", "T03-07", "T03-08", "T03-09", "T03-10"]
+  }
 }

@@ -78,7 +78,8 @@ jobs:
                        Path('conductor/acceptance/20270101'),
                        Path('conductor/acceptance/t02-20270101'),
                        Path('conductor/acceptance/production-20270101'),
-                       Path('conductor/acceptance/carepath-20270101')):
+                       Path('conductor/acceptance/carepath-20270101'),
+                       Path('conductor/acceptance/reconciliation-20270101')):
               inventory = root / 'sha256.json'
               expected = json.loads(inventory.read_text())
               actual_paths = {str(path.relative_to(root)) for path in root.rglob('*')

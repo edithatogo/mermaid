@@ -25,6 +25,8 @@ This directory is the versioned source of project intent, interface evidence, ac
 
 ## Operating position
 
+The received implementations are being reconciled on the current branch. Tracks 02 and 03 are in progress until fresh native receipts qualify their combined source and granular contracts. The accepted revisions below remain historical checkpoints.
+
 The installed infrastructure and manually implemented Carepath grammar, database, renderer and native registration passed the 36-task hosted profile at source `842108e89f36bc0fdc6cc97d4660fff9fae9fd21`. Track 02's twelve tasks and Track 03's ten tasks are complete against that source. The [Carepath checkpoint](./acceptance/carepath-20270101/README.md) retains all 36 receipts, actual Chromium geometry and quality results, and the release-bundle comparison.
 
 Carepath is a project-defined labelled directed multigraph for synthetic engineering examples; it establishes no clinical interpretation or clinical pathway standard. Manual production grammar and rendering acceptance are true. Provider invocation and broad provider-driven production-diagram acceptance remain false for this profile. T04-07–09 and the separate provider lane retain their own acceptance requirements; the capability registry and provider archive are unchanged by this checkpoint. T04-10–12 remain portable-overlay work.
