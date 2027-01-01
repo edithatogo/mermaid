@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Retain failed attempts as historical evidence; no later pass rewrites their outcomes.",
+  "earlierGrammarEvidence": "../t02-20270101/README.md",
+  "integrationHistory": "../../tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+  "attempts": [
+    {
+      "runId": 53151978611,
+      "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53151978611",
+      "sourceCommit": "32b4ae66f141de9fe543a61c74780db392a75c5d",
+      "outcome": "fail",
+      "recordedReason": "CLI browser callback referred to a host-only function-name helper; 35 of 36 tasks passed.",
+      "archiveFilename": "carepath-hosted-53151978611.zip",
+      "archiveBytes": 4362809,
+      "archiveSha256": "47f14a835891c3c081723f8c3f1c9fe3a35d98be1ea8c11b0c6fc7d323ecc899",
+      "selectedOriginalMembers": {
+        "_temp/mermaid-conductor-acceptance/acceptance.json": {
+          "retainedPath": "history/53151978611/acceptance.json",
+          "bytes": 5720,
+          "sha256": "e1e128132ba62b69a3b2a27bf6c0b6b5c8d8ec03c6f241ae875a92b4ff4a8231"
+        },
+        "mermaid/mermaid/conductor/carepath-geometry.json": {
+          "retainedPath": "history/53151978611/carepath-geometry.json",
+          "bytes": 495,
+          "sha256": "bd1af588116b58370742b98c844182f5cf30d6279cc200603a39190278e6be15"
+        },
+        "mermaid/mermaid/conductor/.runtime/task-receipts/T03-10.json": {
+          "retainedPath": "history/53151978611/T03-10.json",
+          "bytes": 431690,
+          "sha256": "6a83e564ea79738ce7cc223d24fd1242b2e20e5bd72b065e30e05b14f5e34e93"
+        }
+      },
+      "archiveMemberCount": 338
+    },
+    {
+      "runId": 53155971529,
+      "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53155971529",
+      "sourceCommit": "fe4ff83d4d7ffb9b94f907e68f528996c80a9f17",
+      "outcome": "fail",
+      "recordedReason": "Four rendered fixtures produced eleven UNBOUND_LABEL diagnostics: seven edge labels and four visible titles; 35 of 36 tasks passed.",
+      "archiveFilename": "carepath-hosted-53155971529.zip",
+      "archiveBytes": 4375328,
+      "archiveSha256": "46150d5c4b249c706b37a8ae96a877739a1ac78d91ccf59520e639c6a64698d5",
+      "selectedOriginalMembers": {
+        "_temp/mermaid-conductor-acceptance/acceptance.json": {
+          "retainedPath": "history/53155971529/acceptance.json",
+          "bytes": 5720,
+          "sha256": "1416b837674bdc097c9c357e1ff1aa1c96f1dda06d9784dc8c80c49320970a31"
+        },
+        "mermaid/mermaid/conductor/carepath-geometry.json": {
+          "retainedPath": "history/53155971529/carepath-geometry.json",
+          "bytes": 3435,
+          "sha256": "401bb668a010a6bd8affb5a34fb4fc25b65ec31d7a4600acb7dfc2d26c358a4f"
+        }
+      },
+      "archiveMemberCount": 339,
+      "summary": {
+        "retainedPath": "history/53155971529/root-summary.json",
+        "bytes": 15631,
+        "sha256": "855881344caee8cc25d73cb87b042f087bcbb18065a44982bf7f10f67cf423fc"
+      }
+    },
+    {
+      "runId": 53161935055,
+      "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53161935055",
+      "sourceCommit": "551ccb403b0f62ff1564940d4de151f288afbe9b",
+      "outcome": "fail",
+      "recordedReason": "Harness stopped with 114 passing and five failing browser tests because legacy SVGMatrix lacked is2D; production task sequence was not reached.",
+      "archiveFilename": "carepath-hosted-53161935055.zip",
+      "archiveBytes": 21489,
+      "archiveSha256": "0b84c63317672b205e0b6af7905333eeb22eae6c691577b633e39ffc272250c7",
+      "selectedOriginalMembers": {
+        "_temp/mermaid-conductor-acceptance/harness-tests.json": {
+          "retainedPath": "history/53161935055/harness-tests.json",
+          "bytes": 42902,
+          "sha256": "953b9342dd3353373f40ed0522cd91b9032cfd9f01c476a3189b4ac9b84a4eb2"
+        }
+      },
+      "archiveMemberCount": 17,
+      "summary": {
+        "retainedPath": "history/53161935055/root-summary.json",
+        "bytes": 3721,
+        "sha256": "c058102774d0d63d4ab42d9f32370f0937f002193c9b9d0313750ebdad8a4368"
+      }
+    },
+    {
+      "runId": 53163469658,
+      "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53163469658",
+      "sourceCommit": "94561d4564ff2b2324f79f03d1f1ad62a272c5e4",
+      "outcome": "fail",
+      "recordedReason": "All four geometry fixtures passed; 32 matrix role-equality diagnostics left T03-10 failed and 35 of 36 tasks passed.",
+      "archiveFilename": "carepath-hosted-53163469658.zip",
+      "archiveBytes": 4383493,
+      "archiveSha256": "9dba9f92bf4f26c1c8ba87cfffee96d1abbfa50da6642ca8230b8729dbafc3cd",
+      "selectedOriginalMembers": {
+        "_temp/mermaid-conductor-acceptance/acceptance.json": {
+          "retainedPath": "history/53163469658/acceptance.json",
+          "bytes": 5904,
+          "sha256": "fb02e2606029af5d88ce2ad0fb78e364978421a925f4d293feaeccd950797eed"
+        },
+        "mermaid/mermaid/conductor/carepath-geometry.json": {
+          "retainedPath": "history/53163469658/carepath-geometry.json",
+          "bytes": 1170,
+          "sha256": "f7802b3143a76db7f42b8f1406865b3735ca4e19f3cba0c8052350d6164a6669"
+        },
+        "mermaid/mermaid/conductor/carepath-quality.json": {
+          "retainedPath": "history/53163469658/carepath-quality.json",
+          "bytes": 31719,
+          "sha256": "188db799c0a2137ea55e5834064f5afac56cb23c438593061872fc87bbe79ad4"
+        }
+      },
+      "archiveMemberCount": 340,
+      "summary": {
+        "retainedPath": "history/53163469658/root-summary.json",
+        "bytes": 42561,
+        "sha256": "9cbbb41eff0a4984ddf8a91b012e4bd64fbfba0cc9ac43b19db8ec639d0612ea"
+      },
+      "independentReview": {
+        "retainedPath": "history/53163469658/independent-failure-review.json",
+        "bytes": 7727,
+        "sha256": "d01b20b256554eb6dab1d74f4621dcb207549d1bfc13be7f7e6d6a931015dcca"
+      }
+    }
+  ],
+  "fullArchives": "Original ZIP files remain outside Git in the production evidence bundle."
+}

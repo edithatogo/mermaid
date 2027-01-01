@@ -1,9 +1,37 @@
 # Carepath production integration — 1 January 2027
 
+## Qualified manual production checkpoint
+
+Hosted [run 53166687532](https://github.com/edithatogo/mermaid/actions/runs/53166687532)
+passed all 36 provider-independent tasks at
+`842108e89f36bc0fdc6cc97d4660fff9fae9fd21` (tree
+`5e1f7e24821240b720faaed4c1de2039df589994`). The four requested implementation
+tasks, all twelve T02 tasks and all ten T03 tasks are complete against that source.
+The [dated checkpoint](../../acceptance/carepath-20270101/README.md) retains the
+original selected reports and all 36 receipts, source fingerprints, member hashes,
+review evidence and failed-attempt references.
+
+Actual Chromium passed four geometry fixtures and all 32 look/theme/fixture
+cells with zero diagnostics or violations; minimum measured contrast was
+7.867507:1. The actual release comparison added 489 bytes against the unchanged
+strict 500-byte budget. All 163 harness tests and 294 Carepath tests passed without
+failed, pending or todo cases. Separate Unit Tests and Lint workflows also passed
+at that exact source.
+
+Manual production grammar and rendering acceptance are true. Provider invocation
+and broad provider-driven production-diagram acceptance remain false for this
+profile. Provider tasks T04-07–09, the separate provider lane and its archive retain
+their own requirements; T04-10–12 remain portable-overlay work. This checkpoint
+does not change the capability registry or establish clinical semantics.
+
+The qualified revision above precedes this documentation checkpoint. Publication
+of the later checkpoint commit and downstream rcagent receiving require their own
+exact-source checks. The earlier attempts below remain historical failures.
+
 ## Scope and source
 
 The owner requested T02-09, T02-10, T02-11 and T03-09: connect the tooling
-to a concrete production diagram. Continue the existing implementation at
+to a concrete production diagram. This continuation began from the implementation at
 `1bf6d9851eb8b90faeec0e7c42e0c756839551c4` and its
 [v0 contract](../track_02_formal_grammar_harness/carepath-v0.md).
 Carepath is a project-defined labelled directed graph for synthetic engineering

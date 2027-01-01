@@ -9,11 +9,18 @@ These canonical `- [ ] **Track: ...**` entries are discoverable by Conductor's
 blocked work and records the reason in each track's `metadata.json` and plan.
 
 - [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight atomic infrastructure tasks passed in the authentic pinned checkout; see the dated installed acceptance record.
-- [~] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). Production Carepath grammar/DB passed hosted acceptance at `1bf6d985`; its renderer continuation requires fresh current-source receipts. Provider acceptance remains separate.
-- [~] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). Carepath renderer and native integration implemented; real browser/bundle qualification and current receipts remain in progress.
+- [x] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). All twelve tasks passed at `842108e89f36bc0fdc6cc97d4660fff9fae9fd21`, including the production Carepath lexer, parser, DB and unchanged grammar/fuzz/isolation gates. See the [manual production checkpoint](./acceptance/carepath-20270101/README.md).
+- [x] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). All ten tasks passed at the same qualified source, including native registration, four actual Chromium geometry fixtures, 32 look/theme/fixture cells and the real release-bundle comparison.
 - [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). Harness verified; real provider-driven execution pending.
 
 ## User-triggered diagram tracks
+
+The manual Carepath checkpoint completes the requested implementation tasks T02-09,
+T02-10, T02-11 and T03-09 and the provider-independent qualification profile. It
+does not accept provider tasks T04-07–09 or change the separate provider lane,
+capability registry or provider archive. T04-10–12 remain portable-overlay tasks.
+The checkpoint's implementation revision and the later documentation/receiving
+revisions have separate evidence.
 
 The controller appends a registry entry for each accepted request. It derives a unique `diagram_` track identifier from the diagram name, time, and specification hash, then creates its specification, plan, metadata, context slice, and gate report. No diagram track has been accepted by this initial infrastructure delivery.
 

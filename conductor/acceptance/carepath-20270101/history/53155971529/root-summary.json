@@ -1,0 +1,575 @@
+{
+  "acceptance": {
+    "outcomes": [
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-01"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-02"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-03"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-04"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-05"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-06"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-07"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T01-08"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-01"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-02"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-03"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-04"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-05"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-06"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-07"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-08"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-09"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-10"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-11"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T02-12"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-01"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-02"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-03"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-04"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-05"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-06"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-07"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-08"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T03-09"
+      },
+      {
+        "diagnostics": [
+          "Declared test-first command did not pass; no verification commands were run"
+        ],
+        "exitCode": 1,
+        "passed": false,
+        "status": "fail",
+        "taskId": "T03-10"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T04-01"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T04-02"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T04-03"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T04-04"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T04-05"
+      },
+      {
+        "diagnostics": [],
+        "exitCode": 0,
+        "passed": true,
+        "status": "pass",
+        "taskId": "T04-06"
+      }
+    ],
+    "productionDiagramAcceptance": false,
+    "productionGrammarAcceptance": true,
+    "productionRenderingAcceptance": false,
+    "providerInvoked": false,
+    "scope": "Installed infrastructure and manually implemented Carepath grammar/DB/rendering",
+    "sourceCommit": "fe4ff83d4d7ffb9b94f907e68f528996c80a9f17",
+    "status": "fail",
+    "taskCount": 36,
+    "tasksVerified": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T03-09",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06"
+    ],
+    "unverifiedTasks": [
+      "T03-10"
+    ],
+    "verifiedCount": 35
+  },
+  "artifact": {
+    "bytes": 4375328,
+    "digestVerified": true,
+    "downloadedSha256": "46150d5c4b249c706b37a8ae96a877739a1ac78d91ccf59520e639c6a64698d5",
+    "id": 18409326335,
+    "localPath": "/workspace/scratch/aaf202a267b2/production-evidence/carepath-hosted-53155971529.zip",
+    "members": 339,
+    "name": "installed-mermaid-conductor-fe4ff83d4d7ffb9b94f907e68f528996c80a9f17",
+    "publishedSha256": "46150d5c4b249c706b37a8ae96a877739a1ac78d91ccf59520e639c6a64698d5"
+  },
+  "bundleAuditExecuted": false,
+  "capturedBundles": {
+    "baseline": {
+      "build": {
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4",
+        "sourceRevision": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4:inputs-sha256:ebd42d8bebfb67ab2d7feb2ec24dc3e42390252911915529b0e06686834f45ce",
+        "tool": "esbuild",
+        "version": "0.28.2"
+      },
+      "byteAndHashMismatches": [],
+      "derivedStaticClosureBytes": 754827,
+      "derivedStaticClosureChunks": 19,
+      "dynamicCarepathEntryImports": [],
+      "eagerCarepathModules": [],
+      "outputCount": 109,
+      "snapshotMember": "mermaid/mermaid/conductor/.runtime/carepath-production-20270101/baseline/bundle-snapshot.json",
+      "sourceCommit": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4",
+      "sourceInputCount": 2550,
+      "sourceManifestSha256": "ebd42d8bebfb67ab2d7feb2ec24dc3e42390252911915529b0e06686834f45ce"
+    },
+    "candidate": {
+      "build": {
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4",
+        "sourceRevision": "fe4ff83d4d7ffb9b94f907e68f528996c80a9f17:inputs-sha256:6cb04b512d84c3ae09de1529409cbaaadb0997652f814f53f0f2e69feef07df7",
+        "tool": "esbuild",
+        "version": "0.28.2"
+      },
+      "byteAndHashMismatches": [],
+      "derivedStaticClosureBytes": 755316,
+      "derivedStaticClosureChunks": 19,
+      "dynamicCarepathEntryImports": [
+        "conductor/.runtime/carepath-production-20270101/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-J2OZ6M7N.mjs"
+      ],
+      "eagerCarepathModules": [
+        "packages/mermaid/src/diagrams/carepath/carepathDetector.ts"
+      ],
+      "outputCount": 112,
+      "snapshotMember": "mermaid/mermaid/conductor/.runtime/carepath-production-20270101/candidate/bundle-snapshot.json",
+      "sourceCommit": "fe4ff83d4d7ffb9b94f907e68f528996c80a9f17",
+      "sourceInputCount": 2562,
+      "sourceManifestSha256": "6cb04b512d84c3ae09de1529409cbaaadb0997652f814f53f0f2e69feef07df7"
+    }
+  },
+  "derivedEagerByteDelta": 489,
+  "event": "push",
+  "failedTaskReceipt": {
+    "diagnostics": [
+      "Declared test-first command did not pass; no verification commands were run"
+    ],
+    "inputCount": 2677,
+    "member": "mermaid/mermaid/conductor/.runtime/task-receipts/T03-10.json",
+    "outputCount": 116,
+    "status": "fail",
+    "taskDigest": "349f1b43f6614a12b3058fc3ed9f1c83e16223d7bda76c8119e879b3b72059e7",
+    "testFirstArgv": [
+      "node",
+      "--import",
+      "tsx",
+      "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "--root",
+      ".",
+      "--manifest",
+      "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+      "--report",
+      "conductor/carepath-geometry.json"
+    ],
+    "testFirstExitCode": 1,
+    "verificationCommandsRun": 0
+  },
+  "geometry": {
+    "member": "mermaid/mermaid/conductor/carepath-geometry.json",
+    "report": {
+      "diagnostics": [
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "basic",
+            "label": "label-3"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "basic",
+            "label": "label-4"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "basic",
+            "label": "label-5"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "graph-features",
+            "label": "label-3"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "graph-features",
+            "label": "label-4"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "graph-features",
+            "label": "label-5"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "graph-features",
+            "label": "label-6"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "graph-features",
+            "label": "label-7"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "wide-title",
+            "label": "label-1"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "unicode-multiline",
+            "label": "label-2"
+          },
+          "message": "Each audited label must resolve to a node container."
+        },
+        {
+          "code": "UNBOUND_LABEL",
+          "details": {
+            "fixture": "unicode-multiline",
+            "label": "label-3"
+          },
+          "message": "Each audited label must resolve to a node container."
+        }
+      ],
+      "finishedAt": "2027-01-01T15:16:43.963Z",
+      "gate": "svg-geometry",
+      "measurements": {
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "fixtures": [
+          {
+            "approximatedOutlines": 0,
+            "edges": 2,
+            "fixture": "basic",
+            "labels": 6,
+            "nodes": 3
+          },
+          {
+            "approximatedOutlines": 0,
+            "edges": 4,
+            "fixture": "graph-features",
+            "labels": 8,
+            "nodes": 3
+          },
+          {
+            "approximatedOutlines": 0,
+            "edges": 0,
+            "fixture": "wide-title",
+            "labels": 2,
+            "nodes": 1
+          },
+          {
+            "approximatedOutlines": 0,
+            "edges": 1,
+            "fixture": "unicode-multiline",
+            "labels": 4,
+            "nodes": 2
+          }
+        ],
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof."
+      },
+      "schemaVersion": 1,
+      "startedAt": "2027-01-01T15:16:41.597Z",
+      "status": "fail"
+    }
+  },
+  "jobId": 164605584331,
+  "productionLookThemeMatrixExecuted": false,
+  "recordType": "read-only-hosted-evidence-summary",
+  "repository": "edithatogo/mermaid",
+  "runId": 53155971529,
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53155971529",
+  "schemaVersion": 1,
+  "scopeNotes": [
+    "T03-10 stopped after the failing geometry test-first command; matrix and bundle audit did not execute.",
+    "Static-closure byte counts and chunk hashes were independently derived from retained captures; these observations do not substitute for the declared bundle audit.",
+    "Read-only same-model review with inherited context; not independent human or clinical validation."
+  ],
+  "sourceCommit": "fe4ff83d4d7ffb9b94f907e68f528996c80a9f17",
+  "sourceTree": "4f6632b83f1f72bf1232fdcb0cc15cbb0abf9029",
+  "tests": {
+    "carepath-tests.json": {
+      "assertionStatuses": {
+        "passed": 285
+      },
+      "counts": {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 17,
+        "numPassedTests": 285,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTestSuites": 17,
+        "numTotalTests": 285
+      },
+      "member": "_temp/mermaid-conductor-acceptance/carepath-tests.json",
+      "success": true
+    },
+    "harness-tests.json": {
+      "assertionStatuses": {
+        "passed": 96
+      },
+      "counts": {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 27,
+        "numPassedTests": 96,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTestSuites": 27,
+        "numTotalTests": 96
+      },
+      "member": "_temp/mermaid-conductor-acceptance/harness-tests.json",
+      "success": true
+    }
+  },
+  "workflow": "Installed Mermaid Conductor acceptance"
+}

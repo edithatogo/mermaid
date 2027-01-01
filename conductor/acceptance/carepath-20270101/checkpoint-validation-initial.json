@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-01T16:51:56.035527+00:00",
+  "qualifiedImplementationCommit": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+  "scope": "Local formatting, catalogue consistency and whitespace verification of the later documentation checkpoint; not hosted runtime acceptance.",
+  "commands": [
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "--write",
+        "conductor/index.md",
+        "conductor/tracks.md",
+        "conductor/tracks/track_02_formal_grammar_harness/index.md",
+        "conductor/tracks/track_02_formal_grammar_harness/metadata.json",
+        "conductor/tracks/track_02_formal_grammar_harness/plan.md",
+        "conductor/tracks/track_03_geometry_visual_quality/index.md",
+        "conductor/tracks/track_03_geometry_visual_quality/metadata.json",
+        "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+        "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+        "conductor/acceptance/carepath-20270101/README.md"
+      ],
+      "exitCode": 1,
+      "stdout": "Scope: all 13 workspace projects\n[ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY] Aborted removal of modules directory due to no TTY\n\nIf you are running pnpm in CI, set the CI environment variable to \"true\", or set \"confirmModulesPurge\" to \"false\".\n[ERROR] Command failed with exit code 1: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node /opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/bin/pnpm.mjs install\n\npnpm: Command failed with exit code 1: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node /opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/bin/pnpm.mjs install\n    at getFinalError (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:89986:14)\n    at makeError (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:92293:21)\n    at getSyncResult (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:94137:10)\n    at spawnSubprocessSync (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:94097:14)\n    at execaCoreSync (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:94027:23)\n    at callBoundExeca (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:96555:23)\n    at boundExeca (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:96532:49)\n    at sync2 (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:96691:10)\n    at runPnpmCli (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:276904:5)\n    at runDepsStatusCheck (file:///opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pnpm/dist/pnpm.mjs:278122:7)\n",
+      "stderr": "[WARN] The \"pnpm\" field in package.json is no longer read by pnpm. The following keys were ignored: \"pnpm.overrides\", \"pnpm.patchedDependencies\", \"pnpm.onlyBuiltDependencies\". See https://pnpm.io/settings for the new home of each setting.\n[WARN] The \"pnpm\" field in package.json is no longer read by pnpm. The following keys were ignored: \"pnpm.overrides\", \"pnpm.patchedDependencies\", \"pnpm.onlyBuiltDependencies\". See https://pnpm.io/settings for the new home of each setting.\n"
+    }
+  ],
+  "authoredFileSha256": {
+    "conductor/index.md": "40dc44ec9d174428ed12338dfa3f2e8eeecc601106f0143275b8de05ae09f145",
+    "conductor/tracks.md": "1c2c60f2c969f149d20da44e1a79c47789a198e5a19f135d3fc7aa41382359a0",
+    "conductor/tracks/track_02_formal_grammar_harness/index.md": "11c767c04db0b1c9b0a7f7fbee7534ae547ec5138054b853797828eca7777b40",
+    "conductor/tracks/track_02_formal_grammar_harness/metadata.json": "8ff4ed10066de32a19d538a241e84d48c3bd87ff53b74b755e21fd0bd075e800",
+    "conductor/tracks/track_02_formal_grammar_harness/plan.md": "20f78747d6582b7211bacc465237d17fa3ccf769ad3fa93991ca35e74a269a48",
+    "conductor/tracks/track_03_geometry_visual_quality/index.md": "8e7211a921f3a43645108dffea6574f3430d9f8affdb3ab3d9866bd12afcf43b",
+    "conductor/tracks/track_03_geometry_visual_quality/metadata.json": "15fba27519c6d1fa4a3f5dab2d29602e5c36cdfadb8861689cc82eb9b6eb2617",
+    "conductor/tracks/track_03_geometry_visual_quality/plan.md": "09b5b60d85d102445678da976bb877b205db9a57adc61c85c8f663f0d9b6f88d",
+    "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md": "36712fb2cb53e0b673386557e3aecc91282c9f997fdbb735b6f8d8831caad914",
+    "conductor/acceptance/carepath-20270101/README.md": "8dd58942293227e53cd4d45f8fc3f269b53284789b771cbd2b02c75991597e7f"
+  }
+}

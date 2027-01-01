@@ -76,7 +76,8 @@ jobs:
 
           for root in (Path('validation'), Path('conductor/acceptance/20261231'),
                        Path('conductor/acceptance/20270101'),
-                       Path('conductor/acceptance/t02-20270101')):
+                       Path('conductor/acceptance/t02-20270101'),
+                       Path('conductor/acceptance/carepath-20270101')):
               inventory = root / 'sha256.json'
               expected = json.loads(inventory.read_text())
               actual_paths = {str(path.relative_to(root)) for path in root.rglob('*')
@@ -320,6 +321,7 @@ jobs:
             conductor/.runtime/task-receipts/
             conductor/context-contracts-report.json
             conductor/context-route-report.json
+            conductor/tracks/context_smoke/context-slice.json
             conductor/grammar-fuzz-report.json
             conductor/grammar-isolation-report.json
             conductor/carepath-grammar-report.json

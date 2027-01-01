@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-01T16:54:17.598158+00:00",
+  "status": "pass",
+  "qualifiedImplementationCommit": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+  "scope": "Independent local byte-preservation and documentation-scope checks; not qualification of a future commit.",
+  "selectedHostedMembersByteEqual": 58,
+  "freshTaskReceipts": 36,
+  "selectedHistoricalMembersByteEqual": 9,
+  "localRecordsHashMatched": 12,
+  "jsonFilesParsedBeforeThisReceipt": 91,
+  "completedTrackTaskCounts": {
+    "T02": 12,
+    "T03": 10
+  },
+  "historicalAcceptanceObjectsPreserved": true,
+  "protectedSourceCatalogueTaskPagesTrack04AndCapabilitiesUnchanged": true,
+  "ownedTrackedPaths": [
+    "conductor/index.md",
+    "conductor/tracks.md",
+    "conductor/tracks/track_02_formal_grammar_harness/index.md",
+    "conductor/tracks/track_02_formal_grammar_harness/metadata.json",
+    "conductor/tracks/track_02_formal_grammar_harness/plan.md",
+    "conductor/tracks/track_03_geometry_visual_quality/index.md",
+    "conductor/tracks/track_03_geometry_visual_quality/metadata.json",
+    "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+    "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md"
+  ],
+  "separateRootOwnedPath": ".github/workflows/mermaid-conductor-acceptance.yml",
+  "binaryArchivesCopiedIntoGit": false
+}

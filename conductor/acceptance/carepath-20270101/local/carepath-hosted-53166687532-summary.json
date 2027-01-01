@@ -1,0 +1,913 @@
+{
+  "sourceCommit": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+  "runId": 53166687532,
+  "jobId": 164639222275,
+  "artifactId": 18412943425,
+  "artifactBytes": 4383834,
+  "artifactSha256": "70fe1f3134baa50d4d6a645b050a5a2acfdaf95fc0b4850e2e8b719ecd3cd416",
+  "memberCount": 340,
+  "acceptance": {
+    "status": "pass",
+    "sourceCommit": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+    "tasksVerified": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T03-09",
+      "T03-10",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06"
+    ],
+    "taskCount": 36,
+    "verifiedCount": 36,
+    "outcomes": [
+      {
+        "taskId": "T01-01",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T01-02",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T01-03",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T01-04",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T01-05",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T01-06",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T01-07",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T01-08",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-01",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-02",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-03",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-04",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-05",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-06",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-07",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-08",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-09",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-10",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-11",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T02-12",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-01",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-02",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-03",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-04",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-05",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-06",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-07",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-08",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-09",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T03-10",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T04-01",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T04-02",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T04-03",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T04-04",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T04-05",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      },
+      {
+        "taskId": "T04-06",
+        "exitCode": 0,
+        "status": "pass",
+        "passed": true,
+        "diagnostics": []
+      }
+    ],
+    "unverifiedTasks": [],
+    "scope": "Installed infrastructure and manually implemented Carepath grammar/DB/rendering",
+    "productionGrammarAcceptance": true,
+    "productionRenderingAcceptance": true,
+    "productionDiagramAcceptance": false,
+    "providerInvoked": false
+  },
+  "harness": {
+    "numTotalTestSuites": 30,
+    "numPassedTestSuites": 30,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 163,
+    "numPassedTests": 163,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true
+  },
+  "carepath": {
+    "numTotalTestSuites": 17,
+    "numPassedTestSuites": 17,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 294,
+    "numPassedTests": 294,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true
+  },
+  "geometry": {
+    "schemaVersion": 1,
+    "gate": "svg-geometry",
+    "status": "pass",
+    "startedAt": "2027-01-01T16:44:15.650Z",
+    "finishedAt": "2027-01-01T16:44:17.466Z",
+    "diagnostics": [],
+    "measurements": {
+      "fixtures": [
+        {
+          "fixture": "basic",
+          "nodes": 3,
+          "labels": 6,
+          "edges": 2,
+          "approximatedOutlines": 0
+        },
+        {
+          "fixture": "graph-features",
+          "nodes": 3,
+          "labels": 8,
+          "edges": 4,
+          "approximatedOutlines": 0
+        },
+        {
+          "fixture": "wide-title",
+          "nodes": 1,
+          "labels": 2,
+          "edges": 0,
+          "approximatedOutlines": 0
+        },
+        {
+          "fixture": "unicode-multiline",
+          "nodes": 2,
+          "labels": 4,
+          "edges": 1,
+          "approximatedOutlines": 0
+        }
+      ],
+      "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+      "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof."
+    }
+  },
+  "quality": {
+    "schemaVersion": 1,
+    "gate": "quality-matrix",
+    "status": "pass",
+    "startedAt": "2027-01-01T16:44:18.485Z",
+    "finishedAt": "2027-01-01T16:44:35.770Z",
+    "diagnostics": [],
+    "measurements": {
+      "browserVersion": "159.0.8154.6",
+      "security": {
+        "categories": {
+          "html": true,
+          "javascriptUrl": true,
+          "prototype": true
+        },
+        "outcomes": [
+          {
+            "securityLevel": "strict",
+            "index": 0,
+            "outcome": "rendered"
+          },
+          {
+            "securityLevel": "strict",
+            "index": 1,
+            "outcome": "rendered"
+          },
+          {
+            "securityLevel": "strict",
+            "index": 2,
+            "outcome": "rendered"
+          },
+          {
+            "securityLevel": "strict",
+            "configurationInjection": {
+              "rejected": true,
+              "polluted": false,
+              "before": [
+                "__defineGetter__",
+                "__defineSetter__",
+                "__lookupGetter__",
+                "__lookupSetter__",
+                "__proto__",
+                "constructor",
+                "hasOwnProperty",
+                "isPrototypeOf",
+                "propertyIsEnumerable",
+                "toLocaleString",
+                "toString",
+                "valueOf"
+              ],
+              "after": [
+                "__defineGetter__",
+                "__defineSetter__",
+                "__lookupGetter__",
+                "__lookupSetter__",
+                "__proto__",
+                "constructor",
+                "hasOwnProperty",
+                "isPrototypeOf",
+                "propertyIsEnumerable",
+                "toLocaleString",
+                "toString",
+                "valueOf"
+              ]
+            }
+          },
+          {
+            "securityLevel": "loose",
+            "index": 0,
+            "outcome": "rendered"
+          },
+          {
+            "securityLevel": "loose",
+            "index": 1,
+            "outcome": "rendered"
+          },
+          {
+            "securityLevel": "loose",
+            "index": 2,
+            "outcome": "rendered"
+          },
+          {
+            "securityLevel": "loose",
+            "configurationInjection": {
+              "rejected": true,
+              "polluted": false,
+              "before": [
+                "__defineGetter__",
+                "__defineSetter__",
+                "__lookupGetter__",
+                "__lookupSetter__",
+                "__proto__",
+                "constructor",
+                "hasOwnProperty",
+                "isPrototypeOf",
+                "propertyIsEnumerable",
+                "toLocaleString",
+                "toString",
+                "valueOf"
+              ],
+              "after": [
+                "__defineGetter__",
+                "__defineSetter__",
+                "__lookupGetter__",
+                "__lookupSetter__",
+                "__proto__",
+                "constructor",
+                "hasOwnProperty",
+                "isPrototypeOf",
+                "propertyIsEnumerable",
+                "toLocaleString",
+                "toString",
+                "valueOf"
+              ]
+            }
+          }
+        ],
+        "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+      },
+      "cells": [
+        {
+          "fixture": "basic",
+          "look": "classic",
+          "theme": "default",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "classic",
+          "theme": "default",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "classic",
+          "theme": "default",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "classic",
+          "theme": "default",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "basic",
+          "look": "classic",
+          "theme": "dark",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "classic",
+          "theme": "dark",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "classic",
+          "theme": "dark",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "classic",
+          "theme": "dark",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "basic",
+          "look": "classic",
+          "theme": "forest",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "classic",
+          "theme": "forest",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "classic",
+          "theme": "forest",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "classic",
+          "theme": "forest",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "basic",
+          "look": "classic",
+          "theme": "neutral",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "classic",
+          "theme": "neutral",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "classic",
+          "theme": "neutral",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "classic",
+          "theme": "neutral",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "basic",
+          "look": "handDrawn",
+          "theme": "default",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "handDrawn",
+          "theme": "default",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "handDrawn",
+          "theme": "default",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "handDrawn",
+          "theme": "default",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 12.63465434445799,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "basic",
+          "look": "handDrawn",
+          "theme": "dark",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "handDrawn",
+          "theme": "dark",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "handDrawn",
+          "theme": "dark",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "handDrawn",
+          "theme": "dark",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 7.867507073708571,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "basic",
+          "look": "handDrawn",
+          "theme": "forest",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "handDrawn",
+          "theme": "forest",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "handDrawn",
+          "theme": "forest",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "handDrawn",
+          "theme": "forest",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 10.177451026216767,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "basic",
+          "look": "handDrawn",
+          "theme": "neutral",
+          "nodes": 3,
+          "labels": 6,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "graph-features",
+          "look": "handDrawn",
+          "theme": "neutral",
+          "nodes": 3,
+          "labels": 8,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "wide-title",
+          "look": "handDrawn",
+          "theme": "neutral",
+          "nodes": 1,
+          "labels": 2,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "fixture": "unicode-multiline",
+          "look": "handDrawn",
+          "theme": "neutral",
+          "nodes": 2,
+          "labels": 4,
+          "minimumContrast": 16.275267230207366,
+          "violations": 0,
+          "axeIncomplete": [
+            "color-contrast"
+          ]
+        }
+      ],
+      "expectedCells": 32,
+      "bundle": {
+        "baseline": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "1bf6d9851eb8b90faeec0e7c42e0c756839551c4:inputs-sha256:ebd42d8bebfb67ab2d7feb2ec24dc3e42390252911915529b0e06686834f45ce",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "candidate": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21:inputs-sha256:bd79cd40ec04ca54416bc1344d28d84239d141e87d390020673a2fb27d70d58b",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "previousBytes": 754827,
+        "currentBytes": 755316,
+        "addedBytes": 489,
+        "strictBudgetBytes": 500,
+        "diagramChunks": [
+          "conductor/.runtime/carepath-production-20270101/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-KHGFQVRE.mjs"
+        ],
+        "detectorChunks": [
+          "conductor/.runtime/carepath-production-20270101/candidate/chunks/mermaid.esm.min.mjs"
+        ],
+        "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+      },
+      "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof."
+    }
+  }
+}
