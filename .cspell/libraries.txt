@@ -53,6 +53,7 @@ monocart
 Nextra
 nodenext
 npmjs
+oxlint
 pageview
 pathe
 phpbb
@@ -60,6 +61,7 @@ pixelmatch
 Podlite
 presetAttributify
 pyplot
+rbush
 rectpacking
 redmine
 rehype
@@ -89,5 +91,3 @@ vite
 vitest
 webtoolz
 Zune
-oxlint
-rbush

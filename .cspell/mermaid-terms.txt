@@ -6,7 +6,6 @@ Bendpoints
 bmatrix
 braintree
 carepath
-labeloffset
 catmull
 compositTitleSize
 cose
@@ -25,6 +24,7 @@ gzipped
 handDrawn
 jsobj
 kanban
+labeloffset
 marginx
 marginy
 Markdownish
@@ -43,6 +43,7 @@ ranksep
 rect
 rects
 refdoc
+releasegrid
 sandboxed
 sentencepiece
 siebling
@@ -58,4 +59,3 @@ visio
 vitepress
 xlink
 xychart
-releasegrid

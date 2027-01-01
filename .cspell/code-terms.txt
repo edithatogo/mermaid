@@ -12,6 +12,7 @@ bary
 Bigdecimal
 birel
 BIREL
+blockedbyclient
 bqstring
 BQUOTE
 bramp
@@ -32,6 +33,7 @@ controlx
 controly
 cplusplus
 CSSCLASS
+currentcolor
 curv
 CYLINDEREND
 CYLINDERSTART
@@ -66,7 +68,9 @@ forwardable
 frontmatter
 funs
 gantt
+GAST
 GENERICTYPE
+gitlink
 grammr
 graphtype
 halign
@@ -105,9 +109,13 @@ Naur
 NIKOLOV
 NODECOUNT
 NODIR
+Noncanonical
+nonfinite
 nonterminal
 NSTR
 outdir
+pathlib
+pycache
 Qcontrolx
 QSTR
 raykov
@@ -119,6 +127,7 @@ reqs
 resetframe
 rewritelinks
 rgba
+rglob
 RIGHTOF
 roughjs
 RPAREN
@@ -143,6 +152,7 @@ stringifying
 struct
 STYLECLASS
 STYLEDEF
+styleguides
 STYLEOPTS
 subcomponent
 subcomponents
@@ -160,6 +170,7 @@ TESTSTR
 TEXTDATA
 TEXTLENGTH
 titlevalue
+tomllib
 topbar
 TRAPEND
 TRAPSTART
@@ -185,14 +196,3 @@ yaxis
 yfunc
 yytext
 zenuml
-blockedbyclient
-currentcolor
-GAST
-gitlink
-Noncanonical
-nonfinite
-pathlib
-pycache
-rglob
-styleguides
-tomllib
