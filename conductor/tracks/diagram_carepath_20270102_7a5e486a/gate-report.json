@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "extract-ast-contracts",
+      "status": "pass",
+      "startedAt": "2027-01-01T14:52:53.680Z",
+      "finishedAt": "2027-01-01T14:52:54.491Z",
+      "diagnostics": [],
+      "measurements": {
+        "artifact": "conductor/ast-contracts.json",
+        "contracts": 17,
+        "sourceRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302",
+        "checkoutRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302",
+        "lockfileSha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+        "themeType": "derived from live JS factory; not a claimed upstream interface",
+        "reportedGate": "context-contracts"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "route-exemplar",
+      "status": "pass",
+      "startedAt": "2027-01-01T14:52:54.986Z",
+      "finishedAt": "2027-01-01T14:52:55.017Z",
+      "diagnostics": [],
+      "measurements": {
+        "artifact": "conductor/tracks/diagram_carepath_20270102_7a5e486a/context-slice.json",
+        "topology": "DirectedGraph",
+        "exemplar": "usecase",
+        "contextBytes": 106558,
+        "files": 5,
+        "reportedGate": "context-exemplar"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "capture-baseline",
+      "status": "pass",
+      "startedAt": "2027-01-01T14:52:55.599Z",
+      "finishedAt": "2027-01-01T14:52:57.492Z",
+      "diagnostics": [],
+      "measurements": {
+        "entry": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/baseline/chunks/mermaid.esm.min.mjs",
+        "snapshot": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/baseline/bundle-snapshot.json",
+        "sourceManifest": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/baseline/source-inputs.json",
+        "sourceManifestSha256": "b8824a98d86f8736adfb43556a54f2097978147cc411c29e2b2a852391dde2d3",
+        "outputCount": 109,
+        "build": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302:inputs-sha256:b8824a98d86f8736adfb43556a54f2097978147cc411c29e2b2a852391dde2d3",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "reportedGate": "capture-mermaid-bundle"
+      }
+    }
+  ]
+}
