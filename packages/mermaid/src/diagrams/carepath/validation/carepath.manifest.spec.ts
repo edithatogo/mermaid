@@ -7,6 +7,7 @@ import {
   validateBrowserManifest,
 } from '../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.js';
 import { CarepathDb } from '../carepathDb.js';
+import { carepath } from '../carepathDetector.js';
 import { createCarepathParser } from '../parser/carepath.chevrotain.js';
 
 const directory = dirname(fileURLToPath(import.meta.url));
@@ -20,6 +21,19 @@ const parse = (source: string) => {
 };
 
 describe('Carepath production browser fixture contract', () => {
+  it('uses public beta fixtures without changing their legacy internal graph models', () => {
+    const { browser } = validateBrowserManifest(manifest());
+    const sources = [
+      ...browser.fixtures.map(({ source }) => source),
+      ...(browser.securityInputs ?? []),
+    ];
+    for (const source of sources) {
+      expect(source).toMatch(/^carepath-beta(?:\s|%%|$)/);
+      expect(carepath.detector(source)).toBe(true);
+      expect(parse(source)).toEqual(parse(source.replace(/^carepath-beta/, 'carepath')));
+    }
+  });
+
   it('retains grammar thresholds and audits every visible label and containing shape', () => {
     const input = manifest();
     expect(input).toMatchObject({
@@ -136,6 +150,7 @@ describe('Carepath production browser fixture contract', () => {
     const examples = [...documentation.matchAll(/```mermaid-example\n([\S\s]*?)\n```/g)];
     expect(examples.length).toBeGreaterThanOrEqual(3);
     for (const example of examples) {
+      expect(carepath.detector(example[1])).toBe(true);
       expect(parse(example[1]).nodes.length).toBeGreaterThan(0);
     }
   });

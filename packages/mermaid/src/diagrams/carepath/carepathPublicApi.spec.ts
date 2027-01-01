@@ -21,9 +21,21 @@ beforeEach(() => {
   mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true });
 });
 
-const sourceFor = (label: string) => `carepath\nstep a ${JSON.stringify(label)}`;
+const sourceFor = (label: string) => `carepath-beta\nstep a ${JSON.stringify(label)}`;
 
 describe('Carepath through the public Mermaid API', () => {
+  it.each([
+    'carepath',
+    'carepath\nstep a "A"',
+    '\n%% leading\r\ncarepath\r\nstep a "A"',
+    '---\ntitle: Default title\n---\ncarepath\nstep a "A"',
+  ])('rejects the legacy bare header at both public entry points: %j', async (source) => {
+    await expect(mermaid.parse(source)).rejects.toThrow('No diagram type detected');
+    await expect(mermaid.mermaidAPI.getDiagramFromText(source)).rejects.toThrow(
+      'No diagram type detected'
+    );
+  });
+
   it.each([
     'Literal %%{wrap}%% marker',
     'Literal %%{note}%% marker',
@@ -39,7 +51,7 @@ describe('Carepath through the public Mermaid API', () => {
     expect((diagram.db as CarepathDb).getNodes()).toEqual([{ id: 'a', label }]);
   });
 
-  it.each(['carepath%% trailing', 'carepath%% trailing\nstep a "A"'])(
+  it.each(['carepath-beta%% trailing', 'carepath-beta%% trailing\nstep a "A"'])(
     'accepts the grammar-valid adjacent comment in %j',
     async (source) => {
       await expect(mermaid.parse(source)).resolves.toMatchObject({ diagramType: 'carepath' });
@@ -104,7 +116,7 @@ describe('Carepath through the public Mermaid API', () => {
       const title = 'Title ¶ß ﬂ°°65¶ß';
       const edge = 'Edge ¶ß #name;';
       const source = [
-        'carepath',
+        'carepath-beta',
         `title: ${JSON.stringify(title)}`,
         'accTitle: "Accessible ¶ß title"',
         'accDescr: "Accessible ﬂ°°65¶ß description"',
@@ -126,7 +138,7 @@ describe('Carepath through the public Mermaid API', () => {
 
   it('retains the bounded comment fallback without altering a quoted label', async () => {
     mermaid.initialize({ startOnLoad: false, maxTextSize: 100 });
-    const source = `carepath\n%% ${'comment '.repeat(100)}\nstep a "Literal %%{wrap}%% marker"`;
+    const source = `carepath-beta\n%% ${'comment '.repeat(100)}\nstep a "Literal %%{wrap}%% marker"`;
     const diagram = await mermaid.mermaidAPI.getDiagramFromText(source);
     expect(diagram.text.length).toBeLessThanOrEqual(101);
     expect((diagram.db as CarepathDb).getNodes()[0].label).toBe('Literal %%{wrap}%% marker');

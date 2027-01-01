@@ -19,12 +19,20 @@ describe('Carepath production definition', () => {
   });
 
   it('detects the exact first meaningful header and loads the native definition lazily', async () => {
-    expect(carepath.detector('carepath\nstep a "A"')).toBe(true);
-    expect(carepath.detector('\n  %% comment\r\n carepath\r\n')).toBe(true);
+    expect(carepath.detector('carepath-beta')).toBe(true);
+    expect(carepath.detector('carepath-beta\nstep a "A"')).toBe(true);
+    expect(carepath.detector('\n  %% comment\r\n carepath-beta\r\n')).toBe(true);
+    expect(carepath.detector('%% first\r%% second\n\tcarepath-beta%% trailing')).toBe(true);
+    expect(carepath.detector('carepath')).toBe(false);
+    expect(carepath.detector('carepath\nstep a "A"')).toBe(false);
     expect(carepath.detector('carepathology')).toBe(false);
+    expect(carepath.detector('carepath-beta2')).toBe(false);
+    expect(carepath.detector('carepath-beta_extra')).toBe(false);
+    expect(carepath.detector('carepath-beta:')).toBe(false);
+    expect(carepath.detector('Carepath-beta')).toBe(false);
     expect(carepath.detector('step carepath "A"')).toBe(false);
-    expect(carepath.detector('%% carepath')).toBe(false);
-    expect(carepath.detector('%% carepath\r%% carepath\n')).toBe(false);
+    expect(carepath.detector('%% carepath-beta')).toBe(false);
+    expect(carepath.detector('%% carepath-beta\r%% carepath-beta\n')).toBe(false);
     expect(carepath.detector('carepath:')).toBe(false);
     const loaded = await carepath.loader();
     expect(loaded.id).toBe('carepath');

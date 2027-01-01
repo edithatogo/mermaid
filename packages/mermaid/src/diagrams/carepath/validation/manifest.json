@@ -13,7 +13,7 @@
     "fixtures": [
       {
         "id": "ordinary",
-        "source": "carepath\ntitle: \"Synthetic report review\"\naccTitle: \"Report review graph\"\naccDescr: \"Draft connects to reference checking; reference checking connects to archiving.\"\nstep draft \"Draft report\"\nstep check \"Check references\"\nstep archive \"Archive report\"\ndraft --> check \"Ready\"\ncheck --> archive \"Complete\"",
+        "source": "carepath-beta\ntitle: \"Synthetic report review\"\naccTitle: \"Report review graph\"\naccDescr: \"Draft connects to reference checking; reference checking connects to archiving.\"\nstep draft \"Draft report\"\nstep check \"Check references\"\nstep archive \"Archive report\"\ndraft --> check \"Ready\"\ncheck --> archive \"Complete\"",
         "minNodes": 6,
         "minLabels": 6,
         "minEdges": 2,
@@ -28,7 +28,7 @@
       },
       {
         "id": "long-multiline-unicode",
-        "source": "carepath\ntitle: \"Synthetic multilingual handover\\nRésumé — 東京\"\naccTitle: \"Multilingual engineering handover\"\naccDescr: \"Preparation connects to independent review, with long multilingual labels on the steps and transition.\"\nstep prepare \"Prepare the complete résumé for the regional engineering team\\nÉquipe de Lyon — 東京 🧭\"\nstep review \"Review the multilingual appendix and the supplied measurements\\n確認 — Καλημέρα\"\nprepare --> review \"Share the complete supporting material for independent review\\nÉléments joints — 資料\"",
+        "source": "carepath-beta\ntitle: \"Synthetic multilingual handover\\nRésumé — 東京\"\naccTitle: \"Multilingual engineering handover\"\naccDescr: \"Preparation connects to independent review, with long multilingual labels on the steps and transition.\"\nstep prepare \"Prepare the complete résumé for the regional engineering team\\nÉquipe de Lyon — 東京 🧭\"\nstep review \"Review the multilingual appendix and the supplied measurements\\n確認 — Καλημέρα\"\nprepare --> review \"Share the complete supporting material for independent review\\nÉléments joints — 資料\"",
         "minNodes": 4,
         "minLabels": 4,
         "minEdges": 1,
@@ -41,7 +41,7 @@
       },
       {
         "id": "cycles-parallel-disconnected",
-        "source": "carepath\ntitle: \"Synthetic review feedback\"\naccTitle: \"Review graph with feedback and an independent record\"\naccDescr: \"Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.\"\nstep draft \"Draft\"\nstep check \"Check\"\nstep archive \"Archive\"\nstep detached \"Independent record\"\ndraft --> check \"First review\"\ndraft --> check \"Second review\"\ncheck --> draft \"Revise\"\ncheck --> check \"Recheck\"\ncheck --> archive \"Accept\"",
+        "source": "carepath-beta\ntitle: \"Synthetic review feedback\"\naccTitle: \"Review graph with feedback and an independent record\"\naccDescr: \"Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.\"\nstep draft \"Draft\"\nstep check \"Check\"\nstep archive \"Archive\"\nstep detached \"Independent record\"\ndraft --> check \"First review\"\ndraft --> check \"Second review\"\ncheck --> draft \"Revise\"\ncheck --> check \"Recheck\"\ncheck --> archive \"Accept\"",
         "minNodes": 10,
         "minLabels": 10,
         "minEdges": 5,
@@ -60,7 +60,7 @@
       },
       {
         "id": "literal-roundtrip",
-        "source": "carepath\ntitle: \"Literal ¶ß and ﬂ°°65¶ß\"\naccTitle: \"Literal text round trip\"\naccDescr: \"Two synthetic steps retain supplied percent directives and entity-like Unicode.\"\nstep first \"Literal %%{wrap}%% #65;\"\nstep second \"Literal ¶ß ﬂ°°65¶ß #name;\"\nfirst --> second \"Label %%{note}%%\"",
+        "source": "carepath-beta\ntitle: \"Literal ¶ß and ﬂ°°65¶ß\"\naccTitle: \"Literal text round trip\"\naccDescr: \"Two synthetic steps retain supplied percent directives and entity-like Unicode.\"\nstep first \"Literal %%{wrap}%% #65;\"\nstep second \"Literal ¶ß ﬂ°°65¶ß #name;\"\nfirst --> second \"Label %%{note}%%\"",
         "minNodes": 4,
         "minLabels": 4,
         "minEdges": 1,
@@ -82,9 +82,9 @@
       "targetAttribute": "data-target"
     },
     "securityInputs": [
-      "carepath\naccTitle: \"Literal markup specimen\"\naccDescr: \"The step label is inert text containing an empty HTML event attribute.\"\nstep literal \"<img onerror=\\\"\\\">\"",
-      "carepath\naccTitle: \"Literal URL prefix specimen\"\naccDescr: \"The step label is inert text containing a URL scheme prefix.\"\nstep literal \"javascript:\"",
-      "carepath\naccTitle: \"Ordinary prototype-shaped identifiers\"\naccDescr: \"Two supplied identifiers remain ordinary graph data connected by one transition.\"\nstep __proto__ \"Prototype-shaped identifier\"\nstep constructor \"Ordinary record\"\n__proto__ --> constructor \"Supplied relation\""
+      "carepath-beta\naccTitle: \"Literal markup specimen\"\naccDescr: \"The step label is inert text containing an empty HTML event attribute.\"\nstep literal \"<img onerror=\\\"\\\">\"",
+      "carepath-beta\naccTitle: \"Literal URL prefix specimen\"\naccDescr: \"The step label is inert text containing a URL scheme prefix.\"\nstep literal \"javascript:\"",
+      "carepath-beta\naccTitle: \"Ordinary prototype-shaped identifiers\"\naccDescr: \"Two supplied identifiers remain ordinary graph data connected by one transition.\"\nstep __proto__ \"Prototype-shaped identifier\"\nstep constructor \"Ordinary record\"\n__proto__ --> constructor \"Supplied relation\""
     ]
   },
   "bundle": {

@@ -6,12 +6,14 @@ description: 'Draw synthetic directed graphs with labelled steps, transitions, U
 
 Carepath is a project-defined notation for synthetic directed graphs. It records supplied steps and labelled relationships. It has no clinical decision semantics and does not implement a clinical pathway, BPMN or NSGC pedigree standard. Its standards scope is the SVG representation and accessibility semantics described below.
 
+Use the `carepath-beta` header while this diagram type is in beta.
+
 ## A complete example
 
-Start with `carepath`, declare each step with a unique identifier and a quoted label, then connect identifiers using `-->` and a quoted transition label.
+Start with `carepath-beta`, declare each step with a unique identifier and a quoted label, then connect identifiers using `-->` and a quoted transition label.
 
 ```mermaid-example
-carepath
+carepath-beta
 title: "Synthetic report review"
 accTitle: "Report review graph"
 accDescr: "Draft connects to reference checking; reference checking connects to archiving."
@@ -28,7 +30,7 @@ Each statement occupies one physical line. Blank lines, spaces, tabs and `%%` co
 
 | Statement                            | Meaning                                                     |
 | ------------------------------------ | ----------------------------------------------------------- |
-| `carepath`                           | Required first statement, after any blank or comment lines. |
+| `carepath-beta`                      | Required first statement, after any blank or comment lines. |
 | `step id "Label"`                    | Declare a step and its visible label.                       |
 | `source --> target "Label"`          | Declare a directed transition and its visible label.        |
 | `title: "Title"`                     | Set the optional visible diagram title.                     |
@@ -46,7 +48,7 @@ Mermaid frontmatter can provide a default title. A title passed to `mermaid.merm
 Step, transition and title text can contain Unicode. Use JSON escapes such as `\"` for a quotation mark, `\\` for a backslash and `\n` for a line break. Raw line breaks inside quoted strings are invalid.
 
 ```mermaid-example
-carepath
+carepath-beta
 title: "Synthetic multilingual handover\nRésumé — 東京"
 accTitle: "Multilingual engineering handover"
 accDescr: "Preparation connects to independent review, with long multilingual labels on the steps and transition."
@@ -64,7 +66,7 @@ Step and transition labels are plain text. Text such as `<em>Example</em>` appea
 A graph can contain cycles, self-loops, multiple transitions between the same pair of steps and disconnected steps. Repeated identical transition declarations remain separate transitions. An arrow records only the relationship supplied by the author; it does not infer timing, causation or a decision.
 
 ```mermaid-example
-carepath
+carepath-beta
 title: "Synthetic review feedback"
 accTitle: "Review graph with feedback and an independent record"
 accDescr: "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions."

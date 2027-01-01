@@ -5,8 +5,8 @@
       "schemaVersion": 1,
       "gate": "geometry",
       "status": "pass",
-      "startedAt": "2027-01-01T15:41:34.079Z",
-      "finishedAt": "2027-01-01T15:41:35.986Z",
+      "startedAt": "2027-01-01T16:07:54.905Z",
+      "finishedAt": "2027-01-01T16:07:56.482Z",
       "diagnostics": [],
       "measurements": {
         "fixtures": [
@@ -79,459 +79,10 @@
     {
       "schemaVersion": 1,
       "gate": "quality",
-      "status": "fail",
-      "startedAt": "2027-01-01T15:41:36.873Z",
-      "finishedAt": "2027-01-01T15:41:54.500Z",
-      "diagnostics": [
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "classic",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "classic",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "classic",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "classic",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "classic",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "classic",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "classic",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "classic",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "classic",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "classic",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "classic",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "classic",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "classic",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "classic",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "classic",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "classic",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Report review graph",
-            "description": "Draft connects to reference checking; reference checking connects to archiving.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "ordinary",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Multilingual engineering handover",
-            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "long-multiline-unicode",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Review graph with feedback and an independent record",
-            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "cycles-parallel-disconnected",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "SVG_ACCESSIBILITY_METADATA",
-          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
-          "details": {
-            "role": "graphics-document document",
-            "title": "Literal text round trip",
-            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
-            "titleAssociated": true,
-            "descriptionAssociated": true,
-            "fixture": "literal-roundtrip",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        }
-      ],
+      "status": "pass",
+      "startedAt": "2027-01-01T16:07:57.182Z",
+      "finishedAt": "2027-01-01T16:08:11.914Z",
+      "diagnostics": [],
       "measurements": {
         "browserVersion": "159.0.8154.6",
         "security": {
@@ -660,7 +211,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -678,7 +229,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -702,7 +253,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -720,7 +271,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -740,7 +291,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -758,7 +309,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -782,7 +333,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -800,7 +351,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -820,7 +371,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -838,7 +389,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -862,7 +413,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -880,7 +431,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -900,7 +451,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -918,7 +469,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -942,7 +493,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -960,7 +511,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -980,7 +531,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -998,7 +549,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1022,7 +573,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1040,7 +591,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1060,7 +611,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1078,7 +629,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1102,7 +653,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1120,7 +671,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 12.281084627016352,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1140,7 +691,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1158,7 +709,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1182,7 +733,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1200,7 +751,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1220,7 +771,7 @@
               "Synthetic report review"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1238,7 +789,7 @@
               "Synthetic multilingual handoverRésumé — 東京"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1262,7 +813,7 @@
               "Synthetic review feedback"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1280,7 +831,7 @@
               "Literal ¶ß and ﬂ°°65¶ß"
             ],
             "minimumContrast": 16.275267230207366,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1297,7 +848,7 @@
           "candidate": {
             "tool": "esbuild",
             "version": "0.28.2",
-            "sourceRevision": "eef5c523e753c58b720e520b8dc1e46f97ce04de:inputs-sha256:a0b4d13721f730f9c24275101a2607288b821b323d88c5fd6fa4f85b532833f9",
+            "sourceRevision": "e1ad2c76d8185ff645b6f6ff1c051c91161c2232:inputs-sha256:7d94d6ced9bb2a8decfe28e5fd8f24139e4db4df7d81f5a7cb64239db6a8968a",
             "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
           },
           "previousBytes": 755074,
@@ -1305,7 +856,7 @@
           "addedBytes": 251,
           "strictBudgetBytes": 500,
           "diagramChunks": [
-            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-MPPHNTVS.mjs"
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-PESDDEE5.mjs"
           ],
           "detectorChunks": [
             "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs"

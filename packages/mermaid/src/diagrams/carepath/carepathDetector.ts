@@ -4,7 +4,7 @@ const loader = () => import('./carepathDiagram.js');
 
 export const carepath: ExternalDiagramDefinition = {
   id: 'carepath',
-  detector: (source) => /^(\s*%%[^\n\r]*[\n\r])*\s*carepath(?=\s|%%|$)/.test(source),
+  detector: (source) => /^(\s|%%[^\n\r]*[\n\r])*carepath-beta(\s|%%|$)/.test(source),
   loader,
   prep: async (text, preprocess) => (await loader()).prep(text, preprocess),
 };

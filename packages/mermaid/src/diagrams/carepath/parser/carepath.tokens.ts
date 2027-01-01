@@ -24,6 +24,12 @@ export const Identifier = createToken({
   pattern: /[A-Z_a-z]\w*/,
 });
 
+// The public beta header contains a hyphen, so it is never an identifier.
+export const BetaHeader = createToken({
+  name: 'BetaHeader',
+  pattern: /carepath-beta/,
+});
+
 // Keywords also match the Identifier category in declaration and edge positions.
 // longer_alt prevents a keyword prefix from splitting identifiers such as stepper.
 export const CarepathHeader = createToken({
@@ -56,6 +62,7 @@ export const carepathTokens: TokenType[] = [
   WhiteSpace,
   Comment,
   Newline,
+  BetaHeader,
   CarepathHeader,
   StepKeyword,
   TitleKeyword,
