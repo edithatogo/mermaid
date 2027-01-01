@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/acceptance_panel",
+  "status": "approved_for_bounded_publication_and_native_requalification",
+  "sourceBase": "b734e356da6b1afd4ebe88f29253ba7f397f5c9f",
+  "repairCommit": "0277690b5c64b72bda45541db0b44991fb9f985d",
+  "repairTree": "98bccc2bd3e1b89caa431ddd732926c4ab88109f",
+  "mainCherryPick": "a312ccc92",
+  "reviewedFilesSha256": {
+    "packages/parser/package.json": "6ff662b18dd1642e86493ee7b4f77aef2ca20600aff770bb5ac63eb748f207d9",
+    "packages/parser/tests/prepack.test.ts": "e2d56e4129db5cf6df3337d4c07663f1e812bb1e4190c14a9cea6fd6d4ee92bd"
+  },
+  "allowedChangedPaths": [
+    "packages/parser/package.json",
+    "packages/parser/tests/prepack.test.ts"
+  ],
+  "productChange": "Only parser package prepack lifecycle changes: emit fresh locked-TypeScript declarations before the existing API Extractor rollup.",
+  "regressionChange": "Add isolated real two-pack regression with strict declaration compilation after each pack and declaration hash equality.",
+  "localValidation": {
+    "green-final": {
+      "exitCode": 0,
+      "logSha256": "79dc25f2e1d066b7f533a27b758e5cf5ceb5ae0b9058195eba3a4dc186a9035b",
+      "startedAt": "2027-01-01T16:28:10.655393+00:00",
+      "finishedAt": "2027-01-01T16:29:04.094515+00:00"
+    },
+    "prettier-final": {
+      "exitCode": 0,
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "startedAt": "2027-01-01T16:29:04.106379+00:00",
+      "finishedAt": "2027-01-01T16:29:05.410884+00:00"
+    },
+    "eslint-final": {
+      "exitCode": 0,
+      "logSha256": "4b26e86573abb5abbed064058ad9ba1b377a4eadbd38d84469a6bcecf2160deb",
+      "startedAt": "2027-01-01T16:29:05.414149+00:00",
+      "finishedAt": "2027-01-01T16:29:21.684521+00:00"
+    },
+    "whitespace-final": {
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startedAt": "2027-01-01T16:29:21.685753+00:00",
+      "finishedAt": "2027-01-01T16:29:21.702999+00:00"
+    }
+  },
+  "finalCommands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/node_modules/.pnpm/typescript@5.8.3/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--emitDeclarationOnly"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "pnpm",
+        "pack",
+        "--pack-destination",
+        "/tmp/mermaid-parser-prepack-3WCej7/artifacts/first"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "tar",
+        "-xOf",
+        "/tmp/mermaid-parser-prepack-3WCej7/artifacts/first/mermaid-js-parser-2.0.1.tgz",
+        "package/dist/src/index.d.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/node_modules/.pnpm/typescript@5.8.3/node_modules/typescript/bin/tsc",
+        "-p",
+        "/tmp/mermaid-parser-prepack-3WCej7/project/packages/parser/first-consumer/tsconfig.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "pnpm",
+        "pack",
+        "--pack-destination",
+        "/tmp/mermaid-parser-prepack-3WCej7/artifacts/second"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "tar",
+        "-xOf",
+        "/tmp/mermaid-parser-prepack-3WCej7/artifacts/second/mermaid-js-parser-2.0.1.tgz",
+        "package/dist/src/index.d.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/14bbcaed3bb8/rcagent/.agents/workspaces/mermaid-conductor/node_modules/.pnpm/typescript@5.8.3/node_modules/typescript/bin/tsc",
+        "-p",
+        "/tmp/mermaid-parser-prepack-3WCej7/project/packages/parser/second-consumer/tsconfig.json"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "originalTarballs": {
+    "first": {
+      "tarballSha256": "653ac36b8f1ab525d15932248aefbf189a2d650a7be639eec1926361ee6a7379",
+      "tarballBytes": 94948,
+      "declarationSha256": "1cd6c85fc312e224de3261620b6d130189c1c0fafee547e3385559ec0720c401",
+      "declarationBytes": 445103
+    },
+    "second": {
+      "tarballSha256": "653ac36b8f1ab525d15932248aefbf189a2d650a7be639eec1926361ee6a7379",
+      "tarballBytes": 94948,
+      "declarationSha256": "1cd6c85fc312e224de3261620b6d130189c1c0fafee547e3385559ec0720c401",
+      "declarationBytes": 445103
+    }
+  },
+  "findings": [
+    "The target RED reproduces the accepted-source failure mode: first strict consumer succeeds; second strict consumer fails after the in-place rollup is packed again.",
+    "Final formatted source hashes match the fresh green, ESLint, Prettier and whitespace execution records.",
+    "Both final actual pack outputs preserve the previously valid first-pack declarations exactly.",
+    "The test operates in a fresh temporary parser tree, links existing dependency directories, and does not write shared dist or install dependencies.",
+    "The independent consumer retains strict:true and skipLibCheck:false; a failure from any real child process rejects the test.",
+    "No parser runtime, renderer, configuration type, model, lockfile, dependency version, security gate or acceptance limit changes.",
+    "Existing T03-09 owns the repair/regression and retains its original renderer, AST, shared-suite and strict packaged-consumer checks."
+  ],
+  "blockers": [],
+  "acceptanceLimits": [
+    "This recommendation authorizes publication for actual native requalification; it is not all39 acceptance or merge qualification.",
+    "Final native39 tasks and whole-repository CI on the exact published head remain mandatory.",
+    "Final Conductor reconciliation and protected source/rcagent receiving remain pending."
+  ],
+  "reviewActions": "Read-only source and retained-evidence integrity review; no builds, tests, browser or remote writes executed."
+}

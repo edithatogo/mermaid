@@ -27,6 +27,12 @@ ignorePaths:
 dictionaries:
   - misc-terms
 overrides:
+  - filename: packages/mermaid/src/docs/syntax/carepath.md
+    words:
+      - NSGC
+      - Équipe
+      - Καλημέρα
+      - Éléments
   - filename:
       - '**/*.{jison,ts,mts,cjs,mjs,js,json,yaml,yml,md,html}'
       - 'run'

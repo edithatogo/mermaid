@@ -657,7 +657,12 @@
         "pnpm-lock.yaml",
         "packages/mermaid/tsconfig.json",
         "packages/mermaid/tsconfig.validation.json",
-        "tsconfig.json"
+        "tsconfig.json",
+        "packages/parser/package.json",
+        "packages/parser/scripts/prepack.ts",
+        "packages/parser/api-extractor.json",
+        "packages/parser/tsconfig.json",
+        "scripts/tsc-check.ts"
       ],
       "testFirst": [
         "pnpm",
@@ -719,7 +724,12 @@
         "pnpm-lock.yaml",
         "packages/mermaid/tsconfig.json",
         "packages/mermaid/tsconfig.validation.json",
-        "tsconfig.json"
+        "tsconfig.json",
+        "packages/parser/package.json",
+        "packages/parser/scripts/prepack.ts",
+        "packages/parser/api-extractor.json",
+        "packages/parser/tsconfig.json",
+        "scripts/tsc-check.ts"
       ],
       "testFirst": [
         "pnpm",
@@ -780,6 +790,7 @@
         "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
         "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts",
         "packages/mermaid/src/diagrams/carepath/validation/cases.ts"
       ],
       "inputs": [
@@ -795,7 +806,12 @@
         "packages/mermaid/src/schemas/config.schema.yaml",
         "packages/mermaid/src/utils.ts",
         "packages/mermaid/src/diagrams/common",
-        "packages/mermaid/src/tests/setup.ts"
+        "packages/mermaid/src/tests/setup.ts",
+        "packages/parser/package.json",
+        "packages/parser/scripts/prepack.ts",
+        "packages/parser/api-extractor.json",
+        "packages/parser/tsconfig.json",
+        "scripts/tsc-check.ts"
       ],
       "testFirst": [
         "pnpm",
@@ -805,7 +821,8 @@
         "--config",
         "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
         "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts"
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts"
       ],
       "verify": [
         [
@@ -826,7 +843,8 @@
           "--config",
           "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
           "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts"
+          "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts"
         ],
         ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
         ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
@@ -884,7 +902,12 @@
         "packages/mermaid/src/schemas/config.schema.yaml",
         "packages/mermaid/src/utils.ts",
         "packages/mermaid/src/diagrams/common",
-        "packages/mermaid/src/tests/setup.ts"
+        "packages/mermaid/src/tests/setup.ts",
+        "packages/parser/package.json",
+        "packages/parser/scripts/prepack.ts",
+        "packages/parser/api-extractor.json",
+        "packages/parser/tsconfig.json",
+        "scripts/tsc-check.ts"
       ],
       "testFirst": [
         "pnpm",
@@ -1301,7 +1324,9 @@
         "packages/mermaid/src/mermaidAPI.spec.ts",
         "packages/examples/src/examples/carepath.ts",
         "packages/examples/src/index.ts",
-        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+        "packages/parser/package.json",
+        "packages/parser/tests/prepack.test.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
@@ -1310,7 +1335,12 @@
         "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
         "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
         "packages/examples/src/example.spec.ts",
-        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts"
+        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+        "packages/parser/scripts/prepack.ts",
+        "packages/parser/api-extractor.json",
+        "packages/parser/tsconfig.json",
+        "scripts/tsc-check.ts",
+        "tsconfig.json"
       ],
       "testFirst": [
         "pnpm",
@@ -1336,6 +1366,14 @@
           "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
           "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
           "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "packages/parser/tests/prepack.test.ts",
+          "--maxWorkers=1"
         ],
         ["pnpm", "test:check:tsc"],
         [
@@ -1662,13 +1700,24 @@
         "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
         "conductor/agent-provider.md"
       ],
-      "writes": ["packages/mermaid/src/diagrams/carepath", "conductor/tracks/archive"],
+      "writes": [
+        "packages/mermaid/src/diagrams/carepath",
+        "conductor/tracks/archive",
+        "cspell.config.yaml"
+      ],
       "inputs": [
         "packages/mermaid/package.json",
         "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "scripts/conductor-agent-worker.py",
-        "tests/test_agent_worker.py"
+        "tests/test_agent_worker.py",
+        "packages/parser/package.json",
+        "packages/parser/scripts/prepack.ts",
+        "packages/parser/api-extractor.json",
+        "packages/parser/tsconfig.json",
+        "scripts/tsc-check.ts",
+        "packages/mermaid/src/docs/syntax/carepath.md",
+        "tsconfig.json"
       ],
       "testFirst": [
         "npm",
