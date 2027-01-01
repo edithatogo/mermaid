@@ -244,7 +244,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 });
               }
               await rendered.page.addScriptTag({ content: axe.source });
-              const axeResult = await rendered.page.evaluate(async () => {
+              const axeResult = await rendered.page.evaluate(() => {
                 const axeRuntime = (window as unknown as { axe: typeof axe }).axe;
                 return axeRuntime.run(document.getElementById('fixture')!, {
                   runOnly: {

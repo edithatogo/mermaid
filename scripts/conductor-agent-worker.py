@@ -10,7 +10,9 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import os
+import stat
 import re
 import sys
 import time
@@ -76,7 +78,7 @@ def proposal_from(envelope: object, identity: dict) -> dict:
             or set(provider) != {'kind', 'taskName', 'model', 'modelRevision'}
             or provider['kind'] != 'chatgpt-collaboration-agent'
             or not isinstance(provider['taskName'], str)
-            or not re.fullmatch(r'/root/[a-z0-9_/]+', provider['taskName'])
+            or not re.fullmatch(r'/root/[a-z0-9_]+(?:/[a-z0-9_]+)*', provider['taskName'])
             or any(value is not None and (not isinstance(value, str) or not value.strip())
                    for value in (provider['model'], provider['modelRevision']))):
         raise ValueError('Missing or invalid provider provenance.')
@@ -87,15 +89,21 @@ def proposal_from(envelope: object, identity: dict) -> dict:
         raise ValueError('Response requires a summary and 1–40 complete proposed files.')
     paths: set[str] = set()
     for file in response['files']:
+        file_path = file.get('path') if isinstance(file, dict) else None
+        raw_parts = file_path.split('/') if isinstance(file_path, str) else []
+        posix_path = PurePosixPath(file_path) if isinstance(file_path, str) and file_path else None
         if (not isinstance(file, dict) or set(file) != {'path', 'content', 'previousSha256'}
-                or not isinstance(file['path'], str) or not file['path']
+                or not isinstance(file_path, str) or not file_path
+                or '\x00' in file_path or '\\' in file_path
+                or posix_path is None or posix_path.is_absolute()
+                or any(part in ('', '.', '..') for part in raw_parts)
                 or not isinstance(file['content'], str) or not file['content'].strip()
-                or file['path'] in paths
+                or file_path in paths
                 or (file['previousSha256'] is not None
                     and (not isinstance(file['previousSha256'], str)
                          or not re.fullmatch(r'[a-f0-9]{64}', file['previousSha256'])))):
             raise ValueError('Invalid complete-file proposal.')
-        paths.add(file['path'])
+        paths.add(file_path)
     return response
 
 
@@ -130,9 +138,15 @@ def run_request(payload: bytes, root: Path, timeout: float = 110,
             if path.is_symlink():
                 raise ValueError('Provider response must be a regular file, not a symlink.')
             if path.exists():
-                if not path.is_file() or path.stat().st_size > RESPONSE_LIMIT:
-                    raise ValueError('Provider response must be a regular file of at most 2 MiB.')
-                content = path.read_bytes()
+                flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+                try:
+                    fd = os.open(path, flags)
+                except OSError as open_error:
+                    raise ValueError('Provider response must be a regular file, not a symlink.') from open_error
+                with os.fdopen(fd, 'rb') as handle:
+                    if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+                        raise ValueError('Provider response must be a regular file of at most 2 MiB.')
+                    content = handle.read(RESPONSE_LIMIT + 1)
                 if len(content) > RESPONSE_LIMIT:
                     raise ValueError('Provider response exceeds the 2 MiB limit.')
                 (directory / 'received-response.json').write_bytes(content)

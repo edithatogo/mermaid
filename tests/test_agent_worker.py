@@ -95,7 +95,7 @@ class AgentWorkerTests(unittest.TestCase):
         for key in ("requestId", "requestSha256"):
             with self.subTest(key=key):
                 with self.assertRaisesRegex(ValueError, "identity"):
-                    self.exchange(lambda envelope, _: envelope.__setitem__(key, "0" * 64))
+                    self.exchange(lambda envelope, _, k=key: envelope.__setitem__(k, "0" * 64))
 
     def test_pre_request_completion_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "completion time"):
@@ -119,7 +119,27 @@ class AgentWorkerTests(unittest.TestCase):
         for key, value in (("response", {"summary": "empty", "files": []}), ("provider", {})):
             with self.subTest(key=key):
                 with self.assertRaises(ValueError):
-                    self.exchange(lambda envelope, _: envelope.__setitem__(key, value))
+                    self.exchange(lambda envelope, _, k=key, v=value: envelope.__setitem__(k, v))
+
+    def test_path_traversal_in_task_name_or_proposed_path_is_rejected(self):
+        for bad_task in ("/root/../etc", "/root/a//b", "/root/a/./b", "/root/"):
+            with self.subTest(taskName=bad_task):
+                with self.assertRaisesRegex(ValueError, "provenance"):
+                    self.exchange(
+                        lambda envelope, _, t=bad_task: envelope["provider"].__setitem__("taskName", t)
+                    )
+        for bad_path in (
+            "../../.github/workflows/test.yml",
+            "/etc/passwd",
+            "packages/../escape.ts",
+            "./packages/file.ts",
+            "packages\\file.ts",
+        ):
+            with self.subTest(path=bad_path):
+                with self.assertRaisesRegex(ValueError, "proposal"):
+                    self.exchange(
+                        lambda envelope, _, p=bad_path: envelope["response"]["files"][0].__setitem__("path", p)
+                    )
 
     def test_symlink_response_is_rejected(self):
         def link(envelope, directory):

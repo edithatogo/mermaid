@@ -375,16 +375,17 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
       root
     );
     for (const suffix of ['Diagram', 'Detector', 'Renderer']) {
+      const candidatePath = `packages/mermaid/src/diagrams/${options.name}/${options.name}${suffix}.ts`;
       try {
-        await existingWithinRoot(
-          root,
-          `packages/mermaid/src/diagrams/${options.name}/${options.name}${suffix}.ts`
-        );
+        await existingWithinRoot(root, candidatePath);
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
           continue;
         }
-        throw error;
+        throw new Error(
+          `Adoption pre-check could not verify ${candidatePath}: ${error instanceof Error ? error.message : String(error)}`,
+          { cause: error }
+        );
       }
       throw new Error(
         'Adoption requires unregistered grammar so the baseline excludes the new diagram.'
