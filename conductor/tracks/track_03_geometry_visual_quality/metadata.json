@@ -19,10 +19,11 @@
   ],
   "acceptance": {
     "infrastructure": "implemented_and_locally_verified",
-    "new_diagram": "implemented_current_source_qualification_pending",
+    "new_diagram": "implemented_geometry_label_ownership_refinement_in_progress",
     "outstanding": [
-      "Complete exact-source hosted production grammar, renderer, browser and release-bundle qualification.",
-      "Retain reviewed task receipts and rcagent submodule receiving evidence."
+      "Qualify explicit edge/title ownership against all four unchanged production fixtures after the original eleven UNBOUND_LABEL diagnostics.",
+      "Complete the actual eight-cell production look/theme/accessibility matrix and unchanged release-bundle gate.",
+      "Retain fresh current-source task receipts and normal rcagent protected receiving evidence."
     ]
   },
   "delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56"

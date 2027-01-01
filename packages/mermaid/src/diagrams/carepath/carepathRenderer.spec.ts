@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Diagram } from '../../Diagram.js';
 import { addDiagrams } from '../../diagram-api/diagram-orchestration.js';
+import { getConfig } from '../../config.js';
 import type { MermaidConfig } from '../../config.type.js';
 import mermaid from '../../mermaid.js';
 import type { CarepathDb } from './carepathDb.js';
@@ -228,6 +229,82 @@ describe('Carepath renderer integration with deterministic jsdom measurements', 
     document.body.replaceChildren();
     mermaid.initialize({ startOnLoad: false });
   });
+
+  it.each(['default', 'dark', 'forest', 'neutral'] as const)(
+    'exports the actual configured SVG background for the %s theme',
+    async (theme) => {
+      mermaid.initialize({ startOnLoad: false, theme });
+      const expected = document.createElement('span');
+      expected.style.backgroundColor = String(getConfig().themeVariables?.background);
+      expect(expected.style.backgroundColor).not.toBe('');
+      const svg = parseSvg((await mermaid.render(`carepath-background-${theme}`, example)).svg);
+      expect(svg.style.backgroundColor).toBe(expected.style.backgroundColor);
+      expect(svg.querySelectorAll('text')).toHaveLength(4);
+      expect(svg.querySelectorAll('rect')).toHaveLength(2);
+      expect(nodeIds(svg)).toEqual(['alpha', 'beta']);
+      expect(edgePaths(svg)).toHaveLength(1);
+    }
+  );
+
+  it('uses a caller-supplied background on the SVG itself', async () => {
+    const background = 'rgb(17, 34, 51)';
+    mermaid.initialize({ startOnLoad: false, theme: 'dark', themeVariables: { background } });
+    const svg = parseSvg((await mermaid.render('carepath-custom-background', example)).svg);
+    expect(svg.style.backgroundColor).toBe(background);
+    expect(svg.querySelectorAll('rect')).toHaveLength(2);
+    expect(svg.querySelectorAll('text')).toHaveLength(4);
+  });
+
+  it.each(
+    (['classic', 'handDrawn'] as const).flatMap((look) =>
+      (['strict', 'loose'] as const).map((securityLevel) => ({ look, securityLevel }))
+    )
+  )(
+    'binds exported edge and title text to genuine owners in $look/$securityLevel',
+    async ({ look, securityLevel }) => {
+      mermaid.initialize({ startOnLoad: false, look, securityLevel });
+      const id = `carepath-owned-labels-${look}-${securityLevel}`;
+      const source = `carepath-beta
+title: "Owned text"
+step alpha "Alpha"
+step beta "Beta"
+alpha --> beta "Parallel"
+alpha --> beta "Parallel"
+alpha --> alpha "Loop"`;
+      const svg = parseSvg((await mermaid.render(id, source)).svg);
+      const edges = edgePaths(svg);
+      const edgeLabels = [...svg.querySelectorAll('text.carepath-edge-label')];
+      const title = svg.querySelector('text.carepath-title')!;
+      expect(svg.querySelectorAll('.node')).toHaveLength(2);
+      expect(svg.querySelectorAll('.carepath-node-shape')).toHaveLength(2);
+      expect(edges).toHaveLength(3);
+      expect(edgeLabels.map((label) => label.textContent)).toEqual([
+        'Parallel',
+        'Parallel',
+        'Loop',
+      ]);
+      expect(svg.querySelectorAll('text')).toHaveLength(6);
+      for (const [index, label] of edgeLabels.entries()) {
+        expect(label.closest('.node')).toBeNull();
+        expect(label.getAttribute('data-label-owner')).toBe('edge');
+        expect(label.getAttribute('data-label-owner-id')).toBe(edges[index].id);
+        expect(
+          svg.querySelectorAll(`[id="${label.getAttribute('data-label-owner-id')}"]`)
+        ).toHaveLength(1);
+        expect(edges[index].getAttribute('d')).toBeTruthy();
+      }
+      expect(title).not.toBeNull();
+      expect(title.closest('.node')).toBeNull();
+      expect(title.textContent).toBe('Owned text');
+      expect(title.getAttribute('data-label-owner')).toBe('title');
+      expect(title.getAttribute('data-label-owner-id')).toBe(svg.id);
+      expect(svg.id).toBe(id);
+      for (const label of svg.querySelectorAll('.node text')) {
+        expect(label.getAttribute('data-label-owner')).toBeNull();
+        expect(label.getAttribute('data-label-owner-id')).toBeNull();
+      }
+    }
+  );
 
   it.each(
     (['classic', 'handDrawn'] as const).flatMap((look) =>

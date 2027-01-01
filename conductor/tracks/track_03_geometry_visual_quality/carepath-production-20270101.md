@@ -106,3 +106,33 @@ checks; installed acceptance rebuilds only the already-pinned, allowlisted
 `canvas` dependency after its script-disabled dependency install. The initial
 local run retained its stale-build and missing-native-canvas failures. These
 are environment prerequisites, not reasons to exclude existing diagrams.
+
+## Label ownership refinement from actual Chromium
+
+The [run 53155971529](https://github.com/edithatogo/mermaid/actions/runs/53155971529)
+at `fe4ff83d4d7ffb9b94f907e68f528996c80a9f17` passed 35 of 36 tasks,
+including the four requested implementation tasks. Chromium rendered all four
+production fixtures and sampled every expected node, label and edge. The CLI
+loading defect was resolved. Geometry then rejected seven edge labels and four
+visible titles because its original ownership model assumed every text element
+was inside a node. Node labels passed; all eleven diagnostics were
+`UNBOUND_LABEL`. The original failed artifact remains evidence, and the later
+matrix and bundle-audit commands did not run in that attempt.
+
+The revised geometry contract distinguishes node, edge and diagram-title
+ownership. Preserve node-label containment, actual edge endpoints, every
+visible label, the original fixture counts and all numerical budgets. Explicit
+edge/title references must resolve to their real sampled owners; their text is
+bounded by the measured SVG viewport and checked against node shapes and other
+labels. Missing or contradictory ownership remains a failure. New arithmetic,
+CLI-sampling and renderer regressions establish the behavior before fresh
+hosted production qualification. Synthetic or VM checks do not replace the
+actual Chromium gate.
+
+At the same source commit, the separate
+[Unit Tests run 53155971523](https://github.com/edithatogo/mermaid/actions/runs/53155971523)
+found the missing beta documentation registry entry. Add Carepath to that
+registry and its standard source/generated warning,
+then include the unchanged beta documentation consistency test in T03-09. Its
+retained local RED/GREEN pair changes from 71 passed/one failed to 72 passed,
+with the same test bytes and no skipped cases.

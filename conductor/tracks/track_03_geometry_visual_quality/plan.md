@@ -63,15 +63,15 @@ source-bound receipt can justify checking an atomic task off. Select the next re
 with `python3 scripts/conductor-task.py --next`, implement only its allowed files,
 and verify it via `--verify TASK_ID` before proceeding.
 
-- [x] [T03-01 — Exact SVG coordinates and transform tests](../../tasks/T03-01.md) — `python3 scripts/conductor-task.py --verify T03-01`
-- [x] [T03-02 — R-tree and polygon collision tests](../../tasks/T03-02.md) — `python3 scripts/conductor-task.py --verify T03-02`
-- [x] [T03-03 — Endpoint error envelope](../../tasks/T03-03.md) — `python3 scripts/conductor-task.py --verify T03-03`
-- [x] [T03-04 — WCAG contrast and compositing](../../tasks/T03-04.md) — `python3 scripts/conductor-task.py --verify T03-04`
-- [x] [T03-05 — Real bundle provenance and lazy boundaries](../../tasks/T03-05.md) — `python3 scripts/conductor-task.py --verify T03-05`
-- [ ] [T03-06 — Live Chromium geometry smoke](../../tasks/T03-06.md) — `python3 scripts/conductor-task.py --verify T03-06`
-- [ ] [T03-07 — Eight-cell look/theme matrix](../../tasks/T03-07.md) — `python3 scripts/conductor-task.py --verify T03-07`
-- [ ] [T03-08 — Adversarial XSS and prototype regression](../../tasks/T03-08.md) — `python3 scripts/conductor-task.py --verify T03-08`
-- [ ] [T03-09 — Real carepath renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`
-- [ ] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`
+- [~] [T03-01 — Exact SVG coordinates and transform tests](../../tasks/T03-01.md) — `python3 scripts/conductor-task.py --verify T03-01`
+- [~] [T03-02 — R-tree and polygon collision tests](../../tasks/T03-02.md) — `python3 scripts/conductor-task.py --verify T03-02`
+- [~] [T03-03 — Endpoint error envelope](../../tasks/T03-03.md) — `python3 scripts/conductor-task.py --verify T03-03`
+- [~] [T03-04 — WCAG contrast and compositing](../../tasks/T03-04.md) — `python3 scripts/conductor-task.py --verify T03-04`
+- [~] [T03-05 — Real bundle provenance and lazy boundaries](../../tasks/T03-05.md) — `python3 scripts/conductor-task.py --verify T03-05`
+- [~] [T03-06 — Live Chromium geometry smoke](../../tasks/T03-06.md) — `python3 scripts/conductor-task.py --verify T03-06`
+- [~] [T03-07 — Eight-cell look/theme matrix](../../tasks/T03-07.md) — `python3 scripts/conductor-task.py --verify T03-07`
+- [~] [T03-08 — Adversarial XSS and prototype regression](../../tasks/T03-08.md) — `python3 scripts/conductor-task.py --verify T03-08`
+- [~] [T03-09 — Real carepath renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`
+- [~] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`
 
 <!-- conductor:atomic-tasks:end -->

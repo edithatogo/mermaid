@@ -1,5 +1,9 @@
 # Carepath
 
+```warning
+Carepath is in beta. Diagrams start with the `carepath-beta` keyword, and the syntax may still change in a backwards-incompatible way before it is declared stable.
+```
+
 Carepath displays a labelled directed graph. Declare named steps and the
 transitions between them. It represents the labels and relationships supplied
 by the author; it does not interpret clinical decisions or implement a clinical
@@ -66,7 +70,8 @@ explain the graph's purpose and relationships to readers using assistive tools.
 Carepath uses Mermaid's global font, theme and look settings. The `classic`
 look draws SVG shapes and the `handDrawn` look uses Rough.js. Both use the same
 graph layout and text measurements. Node identifiers and transitions retain
-their meaning across looks. No Carepath-specific configuration block is needed.
+their meaning across looks. The SVG uses the selected theme's background as
+well as its node and text colours. No Carepath-specific configuration block is needed.
 
 ## Diagnostics
 

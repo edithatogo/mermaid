@@ -955,16 +955,22 @@
       "id": "T03-01",
       "track": "track_03_geometry_visual_quality",
       "title": "Exact SVG coordinates and transform tests",
-      "description": "Check getBBox/getCTM geometry, point containment and supported transforms; any unknown effects fail explicitly.",
+      "description": "Check getBBox/getCTM geometry, point containment and supported transforms. Preserve node containment while resolving explicit edge/title ownership, transformed viewport bounds and non-node text collisions; unknown effects and missing or contradictory ownership fail explicitly.",
       "dependsOn": ["T01-01"],
-      "reads": ["skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"],
+      "reads": [
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+        "conductor/tracks/track_03_geometry_visual_quality/spec.md"
+      ],
       "writes": [
         "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
-        "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts"
       ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts"
       ],
       "testFirst": [
         "npm",
@@ -1152,13 +1158,15 @@
       "writes": [
         "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
-        "skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs"
       ],
       "inputs": [
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
-        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts"
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
       ],
       "testFirst": [
         "npm",
@@ -1306,7 +1314,8 @@
         "docs/config/setup/mermaid/interfaces/ExternalDiagramDefinition.md",
         "docs/config/setup/mermaid/type-aliases/SVG.md",
         "docs/config/setup/mermaid/type-aliases/SVGGroup.md",
-        "docs/syntax/all-examples.md"
+        "docs/syntax/all-examples.md",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
@@ -1320,7 +1329,8 @@
         "packages/parser/tsconfig.json",
         ".vite/jisonPlugin.ts",
         "packages/examples/src/example.spec.ts",
-        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts"
+        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts"
       ],
       "testFirst": [
         "pnpm",
@@ -1354,6 +1364,7 @@
           "scripts/e2e-diagram-scope.spec.ts",
           "packages/examples/src/example.spec.ts",
           "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+          "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
           "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
           "--maxWorkers=1"
         ],
@@ -1402,6 +1413,7 @@
           "scripts/e2e-diagram-scope.spec.ts",
           "packages/examples/src/example.spec.ts",
           "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+          "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
           "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
           "--maxWorkers=1"
         ]
@@ -1418,7 +1430,8 @@
       "inputs": [
         "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
-        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts"
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
       ],
       "bundleManifest": "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
       "testFirst": [

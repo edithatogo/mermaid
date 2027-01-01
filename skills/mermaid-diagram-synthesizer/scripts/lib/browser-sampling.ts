@@ -1,4 +1,9 @@
-import type { GeometrySample, GeometrySelectors } from './browser-contracts.js';
+import type {
+  GeometrySample,
+  GeometrySelectors,
+  NonNodeLabelOwner,
+  ViewportSample,
+} from './browser-contracts.js';
 
 // Loaded as a complete browser module; host transpiler helpers never cross
 // Playwright's callback serialization boundary.
@@ -28,6 +33,12 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     if (
       !ctm ||
       !screen ||
+      !ctm.is2D ||
+      !screen.is2D ||
+      !Number.isFinite(ctm.a * ctm.d - ctm.b * ctm.c) ||
+      !Number.isFinite(screen.a * screen.d - screen.b * screen.c) ||
+      ctm.a * ctm.d - ctm.b * ctm.c === 0 ||
+      screen.a * screen.d - screen.b * screen.c === 0 ||
       ![
         ctm.a,
         ctm.b,
@@ -43,7 +54,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         screen.f,
       ].every(Number.isFinite)
     ) {
-      throw new Error('Missing or non-finite SVG transform.');
+      throw new Error(
+        'Missing, non-finite SVG transform, singular transform, or non-2D transform.'
+      );
     }
     return points.map((point) => ({
       x: screen.a * point.x + screen.c * point.y + screen.e,
@@ -92,8 +105,96 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           `Clipping, masks, or filters require an explicit fixture-specific audit: ${element.tagName}#${element.id}`
         );
       }
+      if (style.perspective !== 'none' || style.transform.startsWith('matrix3d(')) {
+        unsupported.push(
+          `Perspective or 3D transforms require an explicit fixture-specific audit: ${element.tagName}#${element.id}`
+        );
+      }
     }
   };
+  const viewBox = svg.viewBox.baseVal;
+  let viewport: ViewportSample | undefined;
+  try {
+    const pixels = (value: string): number => {
+      if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?px$/i.test(value)) {
+        throw new Error('Viewport dimensions must be resolved CSS pixel values.');
+      }
+      const parsed = Number(value.slice(0, -2));
+      if (!Number.isFinite(parsed)) {
+        throw new Error('Viewport dimensions must be finite.');
+      }
+      return parsed;
+    };
+    const style = getComputedStyle(svg);
+    const width = pixels(style.width);
+    const height = pixels(style.height);
+    if (
+      width <= 0 ||
+      height <= 0 ||
+      ![viewBox.x, viewBox.y, viewBox.width, viewBox.height].every(Number.isFinite) ||
+      viewBox.width <= 0 ||
+      viewBox.height <= 0
+    ) {
+      throw new Error('Viewport and viewBox dimensions must be finite and positive.');
+    }
+    for (const property of [
+      'paddingTop',
+      'paddingRight',
+      'paddingBottom',
+      'paddingLeft',
+      'borderTopWidth',
+      'borderRightWidth',
+      'borderBottomWidth',
+      'borderLeftWidth',
+    ] as const) {
+      if (pixels(style[property]) !== 0) {
+        throw new Error('SVG padding or borders require an explicit viewport adapter.');
+      }
+    }
+    for (let ancestor: Element | null = svg; ancestor; ancestor = ancestor.parentElement) {
+      const ancestorStyle = getComputedStyle(ancestor);
+      if (ancestorStyle.perspective !== 'none' || ancestorStyle.transform.startsWith('matrix3d(')) {
+        throw new Error('Perspective or 3D transforms require an explicit viewport adapter.');
+      }
+    }
+    const { align, meetOrSlice } = svg.preserveAspectRatio.baseVal;
+    if (
+      !Number.isInteger(align) ||
+      align < 1 ||
+      align > 10 ||
+      (align !== 1 && meetOrSlice !== 1 && meetOrSlice !== 2)
+    ) {
+      throw new Error('Unsupported preserveAspectRatio mapping.');
+    }
+    let scaleX = width / viewBox.width;
+    let scaleY = height / viewBox.height;
+    if (align !== 1) {
+      scaleX = scaleY = meetOrSlice === 1 ? Math.min(scaleX, scaleY) : Math.max(scaleX, scaleY);
+    }
+    // Invert the SVG viewBox fit before applying getScreenCTM. Transforming the
+    // viewBox alone would overstate a slice viewport and omit unused meet margins.
+    // SVG alignment values 2..10 enumerate xMin/xMid/xMax for each Y alignment.
+    const offsetX =
+      -viewBox.x * scaleX +
+      (align === 1 ? 0 : (((align - 2) % 3) * (width - viewBox.width * scaleX)) / 2);
+    const offsetY =
+      -viewBox.y * scaleY +
+      (align === 1 ? 0 : (Math.floor((align - 2) / 3) * (height - viewBox.height * scaleY)) / 2);
+    const polygon = transform(svg, [
+      { x: -offsetX / scaleX, y: -offsetY / scaleY },
+      { x: (width - offsetX) / scaleX, y: -offsetY / scaleY },
+      { x: (width - offsetX) / scaleX, y: (height - offsetY) / scaleY },
+      { x: -offsetX / scaleX, y: (height - offsetY) / scaleY },
+    ]);
+    if (polygon.some((point) => !Number.isFinite(point.x) || !Number.isFinite(point.y))) {
+      throw new Error('Viewport mapping produced non-finite screen coordinates.');
+    }
+    viewport = { svgId: svg.id, polygon, bounds: polygonBounds(polygon) };
+  } catch (error) {
+    unsupported.push(
+      `SVG viewport mapping is unsupported: ${error instanceof Error ? error.message : String(error)}`
+    );
+  }
   const allNodes = [...svg.querySelectorAll(selectors.nodeSelector)].filter(visible);
   for (const shape of svg.querySelectorAll('rect, circle, ellipse, polygon, path')) {
     if (
@@ -241,6 +342,28 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       approximationErrorPx,
     };
   });
+  const edgeElements = [...svg.querySelectorAll(selectors.edgeSelector)].filter(visible);
+  const edges = edgeElements.map((element, index) => {
+    if (!(element instanceof SVGPathElement)) {
+      throw new Error('Edge selector must match SVG paths.');
+    }
+    const source = element.getAttribute(selectors.sourceAttribute);
+    const target = element.getAttribute(selectors.targetAttribute);
+    if (!source || !target) {
+      throw new Error(`Edge ${index} is missing source/target metadata.`);
+    }
+    const length = element.getTotalLength();
+    const start = element.getPointAtLength(0);
+    const end = element.getPointAtLength(length);
+    const points = transform(element, [start, end]);
+    return {
+      id: element.id || `edge-${index}`,
+      source,
+      target,
+      start: points[0],
+      end: points[1],
+    };
+  });
   const labels = [...svg.querySelectorAll(selectors.labelSelector)]
     .filter(visible)
     .map((element, index) => {
@@ -252,10 +375,40 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       checkEffects(element);
       const polygon = boxPolygon(element);
       const style = getComputedStyle(element);
-      const owner = element.closest(selectors.nodeSelector);
+      const enclosingNode = element.closest(selectors.nodeSelector);
+      const labelId = element.id || `label-${index}`;
+      const kind = element.getAttribute('data-label-owner');
+      const ownerId = element.getAttribute('data-label-owner-id');
+      let owner: NonNodeLabelOwner | undefined;
+      if (kind !== null || ownerId !== null) {
+        if (
+          enclosingNode ||
+          (kind !== 'edge' && kind !== 'title') ||
+          !ownerId ||
+          ownerId.trim() !== ownerId
+        ) {
+          throw new Error(
+            `INVALID_LABEL_OWNER: Label ${labelId} has incomplete or conflicting ownership.`
+          );
+        }
+        const matches = [svg, ...svg.querySelectorAll('[id]')].filter(
+          (candidate) => candidate.id === ownerId
+        );
+        if (
+          matches.length !== 1 ||
+          (kind === 'edge' && !edgeElements.includes(matches[0])) ||
+          (kind === 'title' && matches[0] !== svg)
+        ) {
+          throw new Error(
+            `INVALID_LABEL_OWNER: Label ${labelId} must reference one actual ${kind} owner ${ownerId}.`
+          );
+        }
+        owner = { kind, id: ownerId };
+      }
       return {
-        id: element.id || `label-${index}`,
-        nodeId: owner ? nodeId(owner) : null,
+        id: labelId,
+        nodeId: enclosingNode ? nodeId(enclosingNode) : null,
+        ...(owner ? { owner } : {}),
         text: element.textContent ?? '',
         polygon,
         bounds: polygonBounds(polygon),
@@ -266,30 +419,6 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           Number.parseFloat(style.fontWeight) || (style.fontWeight === 'bold' ? 700 : 400),
       };
     });
-  const edges = [...svg.querySelectorAll(selectors.edgeSelector)]
-    .filter(visible)
-    .map((element, index) => {
-      if (!(element instanceof SVGPathElement)) {
-        throw new Error('Edge selector must match SVG paths.');
-      }
-      const source = element.getAttribute(selectors.sourceAttribute);
-      const target = element.getAttribute(selectors.targetAttribute);
-      if (!source || !target) {
-        throw new Error(`Edge ${index} is missing source/target metadata.`);
-      }
-      const length = element.getTotalLength();
-      const start = element.getPointAtLength(0);
-      const end = element.getPointAtLength(length);
-      const points = transform(element, [start, end]);
-      return {
-        id: element.id || `edge-${index}`,
-        source,
-        target,
-        start: points[0],
-        end: points[1],
-      };
-    });
-  const viewBox = svg.viewBox.baseVal;
   return {
     viewBox: {
       x: viewBox.x,
@@ -297,6 +426,7 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       width: viewBox.width,
       height: viewBox.height,
     },
+    ...(viewport ? { viewport } : {}),
     nodes,
     labels,
     edges,

@@ -84,6 +84,7 @@ const drawLabel = (parent: SVGGroup, label: string, className: string, fontSize:
     `translate(${-bounds.x - bounds.width / 2},${-bounds.y - bounds.height / 2})`
   );
   return {
+    text,
     width: bounds.width,
     height: Math.max(bounds.height, Math.ceil(parts.length / 2) * lineHeight),
   };
@@ -194,6 +195,10 @@ const draw: DrawDefinition = (_text, id, _version, diagram) => {
   const edgeLabels = model.edges.map((edge, index) => {
     const group = labelLayer.append('g').attr('id', `${id}-carepath-edge-label-${index}`);
     const label = drawLabel(group, edge.label, 'carepath-edge-label', fontSize);
+    label.text
+      .attr('id', `${id}-carepath-edge-label-text-${index}`)
+      .attr('data-label-owner', 'edge')
+      .attr('data-label-owner-id', `${id}-carepath-edge-${index}`);
     graph.setEdge(
       layoutKeys.get(edge.source)!,
       layoutKeys.get(edge.target)!,
@@ -290,6 +295,10 @@ const draw: DrawDefinition = (_text, id, _version, diagram) => {
     const graphBounds = root.node()!.getBBox();
     const title = root.append('g').attr('class', 'carepath-title-group');
     const titleBounds = drawLabel(title, model.title, 'carepath-title', fontSize);
+    titleBounds.text
+      .attr('id', `${id}-carepath-title-text`)
+      .attr('data-label-owner', 'title')
+      .attr('data-label-owner-id', svg.attr('id'));
     title.attr(
       'transform',
       `translate(${graphBounds.x + graphBounds.width / 2},${graphBounds.y - 24 - titleBounds.height / 2})`

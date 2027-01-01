@@ -22,6 +22,9 @@ const browserFixture = String.raw`
         display: 'block', visibility: 'visible', opacity: '1', fillOpacity: '1',
         fill: 'rgb(255, 255, 255)', clipPath: 'none', maskImage: 'none', filter: 'none',
         fontSize: '16px', fontWeight: '400', backgroundColor: 'rgb(255, 255, 255)',
+        perspective: 'none', transform: 'none',
+        paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px',
+        borderTopWidth: '0px', borderRightWidth: '0px', borderBottomWidth: '0px', borderLeftWidth: '0px',
       };
     }
     getAttribute(name) { return this.attributes[name] ?? null; }
@@ -39,7 +42,7 @@ const browserFixture = String.raw`
     getBBox() { return this.box; }
     getCTM() { return this.getScreenCTM(); }
     getScreenCTM() {
-      return { a: invalidTransform ? NaN : 1, b: 0, c: 0, d: 1, e: 10, f: 20 };
+      return { a: invalidTransform ? NaN : 1, b: 0, c: 0, d: 1, e: 10, f: 20, is2D: true };
     }
   }
   class SVGSVGElement extends SVGGraphicsElement {}
@@ -55,6 +58,9 @@ const browserFixture = String.raw`
   const fixture = new Element('main', 'fixture', body);
   const svg = new SVGSVGElement('svg', 'svg', fixture);
   svg.viewBox = { baseVal: { x: 0, y: 0, width: 200, height: 120 } };
+  svg.preserveAspectRatio = { baseVal: { align: 6, meetOrSlice: 1 } };
+  svg.style.width = '200px';
+  svg.style.height = '120px';
   const node = new SVGGraphicsElement('g', 'node', svg);
   node.attributes['data-node-id'] = 'a';
   const rect = new SVGRectElement('rect', 'rect', node);
@@ -67,12 +73,23 @@ const browserFixture = String.raw`
   const edge = new SVGPathElement('path', 'edge', svg);
   edge.attributes = { 'data-source': 'a', 'data-target': 'a' };
   edge.style.fill = 'none';
+  const edgeLabel = new SVGGraphicsElement('text', 'edge-label', svg);
+  edgeLabel.attributes = { 'data-label-owner': 'edge', 'data-label-owner-id': 'edge' };
+  edgeLabel.box = { x: 110, y: 60, width: 60, height: 15 };
+  edgeLabel.textContent = 'Next';
+  edgeLabel.style.fill = 'rgb(0, 0, 0)';
+  const titleLabel = new SVGGraphicsElement('text', 'title-label', svg);
+  titleLabel.attributes = { 'data-label-owner': 'title', 'data-label-owner-id': 'svg' };
+  titleLabel.box = { x: 20, y: 90, width: 100, height: 15 };
+  titleLabel.textContent = 'Diagram title';
+  titleLabel.style.fill = 'rgb(0, 0, 0)';
   node.querySelector = (selector) => selector === shapeSelector ? rect : null;
   svg.querySelector = () => null;
   svg.querySelectorAll = (selector) => {
     if (selector === '.cli-node') return [node];
-    if (selector === 'text') return [label];
+    if (selector === 'text') return [label, edgeLabel, titleLabel];
     if (selector === '.cli-edge') return [edge];
+    if (selector === '[id]') return [node, rect, label, edge, edgeLabel, titleLabel];
     if (selector === shapeSelector) return [rect, edge];
     throw new Error('Unexpected selector: ' + selector);
   };
@@ -134,12 +151,24 @@ it('samples through the actual tsx CLI and a browser-owned Vite module without h
           const selectors = { nodeSelector: '.cli-node', edgeSelector: '.cli-edge' };
           const sample = JSON.parse(JSON.stringify(await core.sampleGeometry(page, selectors)));
           assert.deepEqual(sample.viewBox, { x: 0, y: 0, width: 200, height: 120 });
+          assert.deepEqual(sample.viewport, {
+            svgId: 'svg',
+            polygon: [{ x: 10, y: 20 }, { x: 210, y: 20 }, { x: 210, y: 140 }, { x: 10, y: 140 }],
+            bounds: { minX: 10, minY: 20, maxX: 210, maxY: 140 },
+          });
           assert.equal(sample.nodes.length, 1);
           assert.equal(sample.nodes[0].nodeId, 'a');
           assert.deepEqual(sample.nodes[0].bounds, { minX: 10, minY: 20, maxX: 110, maxY: 70 });
           assert.equal(sample.labels[0].text, 'Clinical β');
           assert.equal(sample.labels[0].nodeId, 'a');
           assert.deepEqual(sample.labels[0].bounds, { minX: 30, minY: 30, maxX: 90, maxY: 45 });
+          assert.equal(sample.labels.length, 3);
+          assert.equal(sample.labels[1].nodeId, null);
+          assert.deepEqual(sample.labels[1].owner, { kind: 'edge', id: 'edge' });
+          assert.equal(sample.labels[1].text, 'Next');
+          assert.equal(sample.labels[2].nodeId, null);
+          assert.deepEqual(sample.labels[2].owner, { kind: 'title', id: 'svg' });
+          assert.equal(sample.labels[2].text, 'Diagram title');
           assert.deepEqual(sample.edges[0], {
             id: 'edge', source: 'a', target: 'a', start: { x: 110, y: 45 }, end: { x: 110, y: 55 },
           });
