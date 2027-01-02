@@ -5,8 +5,8 @@
       "schemaVersion": 1,
       "gate": "geometry",
       "status": "pass",
-      "startedAt": "2027-01-02T11:10:34.507Z",
-      "finishedAt": "2027-01-02T11:10:47.612Z",
+      "startedAt": "2027-01-02T12:00:53.104Z",
+      "finishedAt": "2027-01-02T12:01:01.529Z",
       "diagnostics": [],
       "measurements": {
         "fixtures": [
@@ -16,10 +16,10 @@
             "labels": 5,
             "labelTexts": [
               "Manage catalog",
+              "Customer",
               "Administrator",
               "Browse catalog",
-              "Place order",
-              "Customer"
+              "Place order"
             ],
             "edges": 3,
             "approximatedOutlines": 4
@@ -50,10 +50,10 @@
               "«include»",
               "«extend»",
               "Checkout",
-              "Person",
               "Process payment",
+              "Apply coupon",
               "Admin",
-              "Apply coupon"
+              "Person"
             ],
             "edges": 4,
             "approximatedOutlines": 5
@@ -63,14 +63,14 @@
             "nodes": 6,
             "labels": 8,
             "labelTexts": [
-              "Normal actor",
               "Manage catalog",
+              "Awesome actor",
               "Icon actor",
               "?",
-              "Hollow actor",
-              "Awesome actor",
               "Missing icon fallback",
-              "?"
+              "?",
+              "Normal actor",
+              "Hollow actor"
             ],
             "edges": 5,
             "approximatedOutlines": 6
@@ -81,7 +81,6 @@
             "labels": 16,
             "labelTexts": [
               "Inspect payload",
-              "Analyst",
               "Payload",
               "2",
               "second in source",
@@ -95,7 +94,8 @@
               "items[0].name",
               "Book",
               "empty",
-              "{}"
+              "{}",
+              "Analyst"
             ],
             "edges": 2,
             "approximatedOutlines": 2
@@ -120,10 +120,10 @@
             "nodes": 4,
             "labels": 5,
             "labelTexts": [
-              "Customer account administrator responsible for international catalogue access and scheduled order management",
-              "Réviser le catalogue — Δοκιμή — 注文",
-              "Zoë — Αθήνα — 東京",
               "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
               "International account review"
             ],
             "edges": 2,
@@ -139,66 +139,113 @@
       "schemaVersion": 1,
       "gate": "quality",
       "status": "fail",
-      "startedAt": "2027-01-02T11:10:48.755Z",
-      "finishedAt": "2027-01-02T11:14:27.290Z",
+      "startedAt": "2027-01-02T12:01:02.203Z",
+      "finishedAt": "2027-01-02T12:03:26.949Z",
       "diagnostics": [
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "code": "INVALID_COMPOSITE_GEOMETRY",
+          "message": "Composite nodes require real visible painted parts with finite geometry and bounded sampling; an enclosing polygon cannot substitute for their paint.",
           "details": {
-            "fixture": "01-basic-use-cases",
+            "fixture": "03-actor-variants",
+            "node": "Manage",
             "look": "handDrawn",
             "theme": "default"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "code": "LABEL_OVERFLOW",
+          "message": "An internal composite-node label must fit one actual filled part.",
           "details": {
-            "fixture": "01-basic-use-cases",
+            "fixture": "03-actor-variants",
+            "label": "label-3",
+            "node": "Manage",
             "look": "handDrawn",
             "theme": "default"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
           "details": {
-            "fixture": "02-system-boundaries",
+            "label": "label-0",
+            "fixture": "03-actor-variants",
             "look": "handDrawn",
             "theme": "default"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
           "details": {
-            "fixture": "02-system-boundaries",
+            "label": "label-1",
+            "fixture": "03-actor-variants",
             "look": "handDrawn",
             "theme": "default"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
           "details": {
-            "fixture": "06-uml-relationships",
+            "label": "label-2",
+            "fixture": "03-actor-variants",
             "look": "handDrawn",
             "theme": "default"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
           "details": {
-            "fixture": "06-uml-relationships",
+            "label": "label-3",
+            "fixture": "03-actor-variants",
             "look": "handDrawn",
             "theme": "default"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-4",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-5",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-6",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-7",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "NO_CONTRAST_SAMPLES",
+          "message": "No nonempty text labels were measured.",
           "details": {
             "fixture": "03-actor-variants",
             "look": "handDrawn",
@@ -206,372 +253,69 @@
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
           "details": {
-            "fixture": "03-actor-variants",
+            "fixture": "06-uml-relationships",
+            "edge": "usecase-conductor_06-uml-relationships_handDrawn_dark-edge-1",
+            "end": "source",
+            "node": "Checkout",
+            "point": {
+              "x": 507.7967969487556,
+              "y": 219.66427352945743
+            },
+            "distancePx": 2.033283940686923,
+            "requiredCorrectionPx": 0.033283940686922975,
+            "nearestPerimeter": {
+              "x": 505.11454102683007,
+              "y": 219.73746961992154
+            },
+            "deltaPx": {
+              "x": -2.6822559219255595,
+              "y": 0.07319609046410847
+            },
             "look": "handDrawn",
-            "theme": "default"
+            "theme": "dark"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "08-json-table",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
           "details": {
             "fixture": "09-business-and-stereotypes",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "default"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "01-basic-use-cases",
+            "edge": "usecase-conductor_09-business-and-stereotypes_handDrawn_dark-edge-1",
+            "end": "target",
+            "node": "Quote",
+            "point": {
+              "x": 165.82678764292578,
+              "y": 196.8217382614006
+            },
+            "distancePx": 2.202245826103173,
+            "requiredCorrectionPx": 0.202245826103173,
+            "nearestPerimeter": {
+              "x": 168.38291114337684,
+              "y": 195.55628538883235
+            },
+            "deltaPx": {
+              "x": 2.556123500451065,
+              "y": -1.265452872568261
+            },
             "look": "handDrawn",
             "theme": "dark"
           }
         },
         {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "01-basic-use-cases",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "code": "EDGE_ENDPOINT_UNCERTAIN",
+          "message": "Endpoint lies within the outline error envelope at the two-pixel acceptance boundary.",
           "details": {
             "fixture": "02-system-boundaries",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "02-system-boundaries",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "06-uml-relationships",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "06-uml-relationships",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "03-actor-variants",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "03-actor-variants",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "08-json-table",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "09-business-and-stereotypes",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "dark"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "01-basic-use-cases",
+            "edge": "usecase-conductor_02-system-boundaries_handDrawn_forest-edge-3",
+            "end": "source",
+            "node": "Order",
+            "distancePx": 1.9855520845329109,
+            "approximationErrorPx": 0.02469298096331181,
             "look": "handDrawn",
             "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "01-basic-use-cases",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "02-system-boundaries",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "02-system-boundaries",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "06-uml-relationships",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "06-uml-relationships",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "03-actor-variants",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "03-actor-variants",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "08-json-table",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "09-business-and-stereotypes",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "forest"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "01-basic-use-cases",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "01-basic-use-cases",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "02-system-boundaries",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "02-system-boundaries",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "06-uml-relationships",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "06-uml-relationships",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "03-actor-variants",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "03-actor-variants",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "08-json-table",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "09-business-and-stereotypes",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "neutral"
-          }
-        },
-        {
-          "code": "UNSUPPORTED_SVG_GEOMETRY",
-          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
-          "details": {
-            "fixture": "long-and-unicode-labels",
-            "look": "handDrawn",
-            "theme": "neutral"
           }
         }
       ],
@@ -709,8 +453,8 @@
               "Manage catalog",
               "Administrator",
               "Browse catalog",
-              "Place order",
-              "Customer"
+              "Customer",
+              "Place order"
             ],
             "minimumContrast": 16.067218215231033,
             "violations": 0,
@@ -733,8 +477,8 @@
               "Admin Panel",
               "Process orders",
               "Handle returns",
-              "Support agent",
-              "Customer"
+              "Customer",
+              "Support agent"
             ],
             "minimumContrast": 12.400483244911284,
             "violations": 0,
@@ -753,10 +497,10 @@
               "«include»",
               "«extend»",
               "Checkout",
-              "Person",
               "Process payment",
+              "Apply coupon",
               "Admin",
-              "Apply coupon"
+              "Person"
             ],
             "minimumContrast": 15.94588770863576,
             "violations": 0,
@@ -772,14 +516,14 @@
             "labelContainers": 0,
             "labels": 8,
             "labelTexts": [
-              "Normal actor",
               "Manage catalog",
+              "Awesome actor",
               "Icon actor",
               "?",
-              "Hollow actor",
-              "Awesome actor",
               "Missing icon fallback",
-              "?"
+              "?",
+              "Normal actor",
+              "Hollow actor"
             ],
             "minimumContrast": 16.067218215231033,
             "violations": 0,
@@ -848,9 +592,9 @@
             "labels": 5,
             "labelTexts": [
               "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
-              "Zoë — Αθήνα — 東京",
               "Réviser le catalogue — Δοκιμή — 注文",
               "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
               "International account review"
             ],
             "minimumContrast": 12.63465434445799,
@@ -870,8 +614,8 @@
               "Manage catalog",
               "Browse catalog",
               "Customer",
-              "Administrator",
-              "Place order"
+              "Place order",
+              "Administrator"
             ],
             "minimumContrast": 8.440016937194008,
             "violations": 0,
@@ -915,9 +659,9 @@
               "«extend»",
               "Checkout",
               "Admin",
-              "Person",
               "Apply coupon",
-              "Process payment"
+              "Process payment",
+              "Person"
             ],
             "minimumContrast": 5.349398888896999,
             "violations": 0,
@@ -933,14 +677,14 @@
             "labelContainers": 0,
             "labels": 8,
             "labelTexts": [
-              "Awesome actor",
+              "Icon actor",
+              "?",
               "Normal actor",
-              "Manage catalog",
+              "Awesome actor",
               "Hollow actor",
               "Missing icon fallback",
               "?",
-              "Icon actor",
-              "?"
+              "Manage catalog"
             ],
             "minimumContrast": 8.440016937194008,
             "violations": 0,
@@ -1008,10 +752,10 @@
             "labelContainers": 0,
             "labels": 5,
             "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
               "Customer account administrator responsible for international catalogue access and scheduled order management",
               "Réviser le catalogue — Δοκιμή — 注文",
               "Zoë — Αθήνα — 東京",
-              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
               "International account review"
             ],
             "minimumContrast": 7.867507073708571,
@@ -1030,9 +774,9 @@
             "labelTexts": [
               "Manage catalog",
               "Administrator",
-              "Browse catalog",
               "Customer",
-              "Place order"
+              "Place order",
+              "Browse catalog"
             ],
             "minimumContrast": 10.177451026216767,
             "violations": 0,
@@ -1075,9 +819,9 @@
               "«include»",
               "«extend»",
               "Apply coupon",
-              "Process payment",
               "Person",
               "Admin",
+              "Process payment",
               "Checkout"
             ],
             "minimumContrast": 10.177451026216767,
@@ -1094,14 +838,14 @@
             "labelContainers": 0,
             "labels": 8,
             "labelTexts": [
-              "Missing icon fallback",
-              "?",
-              "Manage catalog",
+              "Hollow actor",
               "Icon actor",
               "?",
-              "Hollow actor",
               "Normal actor",
-              "Awesome actor"
+              "Awesome actor",
+              "Manage catalog",
+              "Missing icon fallback",
+              "?"
             ],
             "minimumContrast": 10.177451026216767,
             "violations": 0,
@@ -1170,9 +914,9 @@
             "labels": 5,
             "labelTexts": [
               "Zoë — Αθήνα — 東京",
-              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
               "Customer account administrator responsible for international catalogue access and scheduled order management",
               "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
               "International account review"
             ],
             "minimumContrast": 10.177451026216767,
@@ -1191,9 +935,9 @@
             "labelTexts": [
               "Manage catalog",
               "Administrator",
-              "Browse catalog",
               "Customer",
-              "Place order"
+              "Place order",
+              "Browse catalog"
             ],
             "minimumContrast": 12.63465434445799,
             "violations": 0,
@@ -1236,9 +980,9 @@
               "«include»",
               "«extend»",
               "Person",
-              "Checkout",
-              "Admin",
               "Process payment",
+              "Admin",
+              "Checkout",
               "Apply coupon"
             ],
             "minimumContrast": 12.63465434445799,
@@ -1255,14 +999,14 @@
             "labelContainers": 0,
             "labels": 8,
             "labelTexts": [
-              "Hollow actor",
               "Manage catalog",
-              "Awesome actor",
+              "Missing icon fallback",
+              "?",
+              "Hollow actor",
               "Normal actor",
               "Icon actor",
               "?",
-              "Missing icon fallback",
-              "?"
+              "Awesome actor"
             ],
             "minimumContrast": 10.88977979803735,
             "violations": 0,
@@ -1310,9 +1054,9 @@
             "labels": 6,
             "labelTexts": [
               "«Record»Archive quote",
+              "Broker",
               "Sales agent",
               "«Employee»",
-              "Broker",
               "Prepare quote",
               "«Core»"
             ],
@@ -1331,9 +1075,9 @@
             "labels": 5,
             "labelTexts": [
               "Zoë — Αθήνα — 東京",
-              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
-              "Customer account administrator responsible for international catalogue access and scheduled order management",
               "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
               "International account review"
             ],
             "minimumContrast": 12.63465434445799,
@@ -1352,12 +1096,12 @@
             "labelTexts": [
               "Manage catalog",
               "Customer",
-              "Administrator",
               "Place order",
-              "Browse catalog"
+              "Browse catalog",
+              "Administrator"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1377,11 +1121,11 @@
               "Admin Panel",
               "Process orders",
               "Handle returns",
-              "Customer",
-              "Support agent"
+              "Support agent",
+              "Customer"
             ],
             "minimumContrast": 12.400483244911284,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1397,13 +1141,13 @@
               "«include»",
               "«extend»",
               "Admin",
-              "Person",
               "Process payment",
               "Checkout",
-              "Apply coupon"
+              "Apply coupon",
+              "Person"
             ],
             "minimumContrast": 15.94588770863576,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1414,19 +1158,19 @@
             "theme": "default",
             "nodes": 6,
             "labelContainers": 0,
-            "labels": 8,
+            "labels": 0,
             "labelTexts": [
-              "Hollow actor",
+              "Normal actor",
               "Icon actor",
               "?",
-              "Awesome actor",
-              "Normal actor",
               "Manage catalog",
+              "Awesome actor",
               "Missing icon fallback",
-              "?"
+              "?",
+              "Hollow actor"
             ],
-            "minimumContrast": 16.067218215231033,
-            "violations": 2,
+            "minimumContrast": null,
+            "violations": 11,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1453,11 +1197,11 @@
               "Book",
               "empty",
               "{}",
-              "Inspect payload",
-              "Analyst"
+              "Analyst",
+              "Inspect payload"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1471,14 +1215,14 @@
             "labels": 6,
             "labelTexts": [
               "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
               "Sales agent",
               "«Employee»",
-              "Broker",
-              "Prepare quote",
-              "«Core»"
+              "Broker"
             ],
             "minimumContrast": 16.067218215231033,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1492,13 +1236,13 @@
             "labels": 5,
             "labelTexts": [
               "Zoë — Αθήνα — 東京",
-              "Réviser le catalogue — Δοκιμή — 注文",
               "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
               "Customer account administrator responsible for international catalogue access and scheduled order management",
               "International account review"
             ],
             "minimumContrast": 12.63465434445799,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1512,13 +1256,13 @@
             "labels": 5,
             "labelTexts": [
               "Manage catalog",
-              "Administrator",
-              "Place order",
+              "Browse catalog",
               "Customer",
-              "Browse catalog"
+              "Administrator",
+              "Place order"
             ],
             "minimumContrast": 8.440016937194008,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1542,7 +1286,7 @@
               "Support agent"
             ],
             "minimumContrast": 8.440016937194008,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1557,14 +1301,14 @@
             "labelTexts": [
               "«include»",
               "«extend»",
-              "Admin",
-              "Process payment",
-              "Checkout",
               "Apply coupon",
-              "Person"
+              "Checkout",
+              "Admin",
+              "Person",
+              "Process payment"
             ],
             "minimumContrast": 5.349398888896999,
-            "violations": 2,
+            "violations": 1,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1577,17 +1321,17 @@
             "labelContainers": 0,
             "labels": 8,
             "labelTexts": [
-              "Normal actor",
-              "Icon actor",
-              "?",
-              "Awesome actor",
               "Missing icon fallback",
               "?",
+              "Awesome actor",
+              "Manage catalog",
+              "Normal actor",
               "Hollow actor",
-              "Manage catalog"
+              "Icon actor",
+              "?"
             ],
             "minimumContrast": 8.440016937194008,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1600,7 +1344,6 @@
             "labelContainers": 0,
             "labels": 16,
             "labelTexts": [
-              "Inspect payload",
               "Analyst",
               "Payload",
               "2",
@@ -1615,10 +1358,11 @@
               "items[0].name",
               "Book",
               "empty",
-              "{}"
+              "{}",
+              "Inspect payload"
             ],
             "minimumContrast": 8.440016937194008,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1652,14 +1396,14 @@
             "labelContainers": 0,
             "labels": 5,
             "labelTexts": [
-              "Customer account administrator responsible for international catalogue access and scheduled order management",
-              "Réviser le catalogue — Δοκιμή — 注文",
               "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
               "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
               "International account review"
             ],
             "minimumContrast": 7.867507073708571,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1674,12 +1418,12 @@
             "labelTexts": [
               "Manage catalog",
               "Customer",
+              "Administrator",
               "Browse catalog",
-              "Place order",
-              "Administrator"
+              "Place order"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1699,11 +1443,11 @@
               "Admin Panel",
               "Process orders",
               "Handle returns",
-              "Support agent",
-              "Customer"
+              "Customer",
+              "Support agent"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 2,
+            "violations": 1,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1718,14 +1462,14 @@
             "labelTexts": [
               "«include»",
               "«extend»",
-              "Person",
-              "Checkout",
               "Admin",
               "Apply coupon",
+              "Person",
+              "Checkout",
               "Process payment"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1738,17 +1482,17 @@
             "labelContainers": 0,
             "labels": 8,
             "labelTexts": [
+              "Normal actor",
               "Missing icon fallback",
               "?",
-              "Normal actor",
-              "Awesome actor",
+              "Hollow actor",
               "Manage catalog",
+              "Awesome actor",
               "Icon actor",
-              "?",
-              "Hollow actor"
+              "?"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1761,8 +1505,6 @@
             "labelContainers": 0,
             "labels": 16,
             "labelTexts": [
-              "Inspect payload",
-              "Analyst",
               "Payload",
               "2",
               "second in source",
@@ -1776,10 +1518,12 @@
               "items[0].name",
               "Book",
               "empty",
-              "{}"
+              "{}",
+              "Analyst",
+              "Inspect payload"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1793,14 +1537,14 @@
             "labels": 6,
             "labelTexts": [
               "«Record»Archive quote",
-              "Broker",
               "Sales agent",
               "«Employee»",
               "Prepare quote",
-              "«Core»"
+              "«Core»",
+              "Broker"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1813,14 +1557,14 @@
             "labelContainers": 0,
             "labels": 5,
             "labelTexts": [
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
               "Zoë — Αθήνα — 東京",
               "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
-              "Customer account administrator responsible for international catalogue access and scheduled order management",
               "Réviser le catalogue — Δοκιμή — 注文",
               "International account review"
             ],
             "minimumContrast": 10.177451026216767,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1834,13 +1578,13 @@
             "labels": 5,
             "labelTexts": [
               "Manage catalog",
-              "Administrator",
+              "Place order",
               "Browse catalog",
               "Customer",
-              "Place order"
+              "Administrator"
             ],
             "minimumContrast": 12.63465434445799,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1864,7 +1608,7 @@
               "Support agent"
             ],
             "minimumContrast": 12.315121413949878,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1879,14 +1623,14 @@
             "labelTexts": [
               "«include»",
               "«extend»",
-              "Person",
-              "Checkout",
               "Admin",
               "Apply coupon",
+              "Person",
+              "Checkout",
               "Process payment"
             ],
             "minimumContrast": 12.63465434445799,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1899,17 +1643,17 @@
             "labelContainers": 0,
             "labels": 8,
             "labelTexts": [
-              "Hollow actor",
-              "Awesome actor",
-              "Manage catalog",
               "Normal actor",
               "Missing icon fallback",
               "?",
+              "Hollow actor",
+              "Manage catalog",
+              "Awesome actor",
               "Icon actor",
               "?"
             ],
             "minimumContrast": 10.88977979803735,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1922,6 +1666,7 @@
             "labelContainers": 0,
             "labels": 16,
             "labelTexts": [
+              "Analyst",
               "Payload",
               "2",
               "second in source",
@@ -1936,11 +1681,10 @@
               "Book",
               "empty",
               "{}",
-              "Inspect payload",
-              "Analyst"
+              "Inspect payload"
             ],
             "minimumContrast": 12.63465434445799,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1954,14 +1698,14 @@
             "labels": 6,
             "labelTexts": [
               "«Record»Archive quote",
-              "Broker",
               "Sales agent",
               "«Employee»",
               "Prepare quote",
-              "«Core»"
+              "«Core»",
+              "Broker"
             ],
             "minimumContrast": 12.63465434445799,
-            "violations": 1,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1974,14 +1718,14 @@
             "labelContainers": 0,
             "labels": 5,
             "labelTexts": [
-              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
               "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
               "Customer account administrator responsible for international catalogue access and scheduled order management",
-              "Réviser le catalogue — Δοκιμή — 注文",
+              "Zoë — Αθήνα — 東京",
               "International account review"
             ],
             "minimumContrast": 12.63465434445799,
-            "violations": 2,
+            "violations": 0,
             "axeIncomplete": [
               "color-contrast"
             ]
@@ -1998,7 +1742,7 @@
           "candidate": {
             "tool": "esbuild",
             "version": "0.28.2",
-            "sourceRevision": "fb6f75195bfced90d402dfc6bb8260d7cb960c42:inputs-sha256:835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
+            "sourceRevision": "d1efc87ee51758a05e8c77b16b6209a8c6d40c07:inputs-sha256:7335bb0a5b30742dc24a43c69b18841107d30903b17b9bc82b08b214c7bba74d",
             "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
           },
           "previousBytes": 755325,
@@ -2006,7 +1750,7 @@
           "addedBytes": -877,
           "strictBudgetBytes": 500,
           "diagramChunks": [
-            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-LCQKWGWV.mjs"
+            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs"
           ],
           "detectorChunks": [
             "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
