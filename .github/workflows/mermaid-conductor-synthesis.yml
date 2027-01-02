@@ -476,7 +476,8 @@ jobs:
               try:
                   raw = regular_bytes(filename)
                   emit('original-json', path=label, bytes=len(raw),
-                       sha256=hashlib.sha256(raw).hexdigest(), data=json.loads(raw))
+                       sha256=hashlib.sha256(raw).hexdigest(), data=json.loads(raw),
+                       content=raw.decode('utf8'))
               except (OSError, ValueError) as error:
                   emit('unavailable-json', path=label, error=str(error))
 
@@ -497,6 +498,8 @@ jobs:
                       data = json.loads(raw)
                       if not isinstance(data, dict):
                           raise ValueError('Task receipt must be an object')
+                      emit('original-task-receipt', path=name, bytes=len(raw),
+                           sha256=hashlib.sha256(raw).hexdigest(), content=raw.decode('utf8'))
                       entry.update({'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
                                     'receiptTaskId': data.get('taskId'), 'status': data.get('status'),
                                     'taskDigest': data.get('taskDigest'), 'at': data.get('at')})
@@ -510,6 +513,8 @@ jobs:
                       entry.update({'status': 'unavailable', 'error': str(error)})
                   receipts.append(entry)
           emit('task-receipt-index', expectedCount=39, receipts=receipts,
+               totalReceiptBytes=sum(item.get('bytes', 0) for item in receipts),
+               largestReceiptBytes=max((item.get('bytes', 0) for item in receipts), default=0),
                scope='Available artifact receipt bytes only; current task-acceptance and fresh task-status decide qualification.')
 
           markdown_files = (
