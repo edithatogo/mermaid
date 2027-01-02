@@ -7,7 +7,9 @@ import type {
   UsecaseLayoutEdge,
   UsecaseLayoutNode,
 } from './usecaseTypes.js';
-import { db } from './usecaseDb.js';
+import { createUsecaseDb } from './usecaseDb.js';
+
+const db = createUsecaseDb();
 import {
   getUsecaseBoundaryAccessibleName,
   getUsecaseEdgeAccessibleName,

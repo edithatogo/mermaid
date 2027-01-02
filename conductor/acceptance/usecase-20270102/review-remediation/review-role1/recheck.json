@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T02:15:01.383990+00:00",
+  "role": "Independent implementation/correctness review, role 1",
+  "reviewer": "/root/upstream_feedback",
+  "sourceAuthorship": "No implementation edits by reviewer.",
+  "baseCommit": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "testedWorkspaceHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "revisionStatus": "Uncommitted preparation sources; exact reviewed/tested bytes identified below. Later changes require recheck.",
+  "status": "changes_requested",
+  "scope": [
+    "Final admission source/build provenance",
+    "Historical reopening generated-input restoration",
+    "Hosted initial bootstrap and later build/type sequencing",
+    "Native Usecase source-to-browser-fixture binding",
+    "T03-10 wiring and narrow task-runner admission"
+  ],
+  "productionAcceptance": false,
+  "providerExecutionClaimed": false,
+  "browserExecutionClaimed": false,
+  "sourceFiles": {
+    "scripts/verify-production-acceptance.py": {
+      "sha256": "163e26fe9fb5fab042e300204ef478d04dcb5c286d76ab62709946d95efc521a",
+      "bytes": 28037
+    },
+    "scripts/conductor-task.py": {
+      "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+      "bytes": 31153
+    },
+    "tests/test_final_admission.py": {
+      "sha256": "042d7c2bfccf2293427d4fa851743686820a6e6edef74906d61edbbfa76c0cfe",
+      "bytes": 35106
+    },
+    ".github/workflows/mermaid-conductor-synthesis.yml": {
+      "sha256": "050e370a7c86d0efcb1248e4df1f36945a2ba7a2c2456282839cc277a6d20b3e",
+      "bytes": 31375
+    },
+    "tests/test_synthesis_workflow.py": {
+      "sha256": "223ba4cf3e9b8984bbdc62af8e6a32cb60643c61a6fadbb88b46c06100f34566",
+      "bytes": 24924
+    },
+    "scripts/verify-native-examples.py": {
+      "sha256": "2f11dbf781e36bf1a68cf2158a95f61133c864cc73da2e8c5f08a46faf15b943",
+      "bytes": 9273
+    },
+    "tests/test_native_example_binding.py": {
+      "sha256": "488feff2fe77f37a8b8d43f98c4e56f902e819aae8ef8103aaa84a2402e1703b",
+      "bytes": 10018
+    },
+    "package.json": {
+      "sha256": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+      "bytes": 8305
+    },
+    ".build/types.ts": {
+      "sha256": "2f093d094cdc1bc2308bc79014f2f4080b073f4df903ee99eb93907206331318",
+      "bytes": 809
+    },
+    "packages/mermaid/tsconfig.json": {
+      "sha256": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+      "bytes": 490
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "95e0414171c2f1a3ec7f6da657e386de68c3d6f9bf868ab369b7ad7847c2b39f",
+      "bytes": 53807
+    },
+    "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd": {
+      "sha256": "6654579942a4defa90c8aabb465cf1d0fa38a21fde7189824bf1291ddfb75e9d",
+      "bytes": 437
+    },
+    "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd": {
+      "sha256": "2797e73a07aae40711cd3e108f135c1fef1232fc6285c3e1b3d646f1a4b657cb",
+      "bytes": 695
+    },
+    "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd": {
+      "sha256": "35540af431ef1fefb99040aa0ce75c487e4fa4db49a755c61cbfbd04fe37bcef",
+      "bytes": 460
+    },
+    "conductor/task-catalog.json": {
+      "sha256": "b343e3b1f2587659ef7687d9b7e5fbf20a15ab9dbda44407cdf3203b0095a4ea",
+      "bytes": 89265
+    },
+    "conductor/tasks/T03-10.md": {
+      "sha256": "e2f6ac40985bcd5a27bb3807eab3c3367ea3fef80d85e213b80f23e24ea6a765",
+      "bytes": 6059
+    },
+    "tests/test_production_target.py": {
+      "sha256": "525ba5b4166454fa896a43c9ae22622eaaef5f1efb3aff75ebcc04ae993c5516",
+      "bytes": 3359
+    }
+  },
+  "sourceStableDuringSettledDependentSuites": true,
+  "initialRunSourceChange": {
+    "file": "scripts/conductor-task.py",
+    "reason": "Owner added only the named native-example helper to safe_argv while initial suites were running; dependent suites were repeated on settled hashes."
+  },
+  "tests": [
+    {
+      "name": "test_final_admission",
+      "scope": "Independent bounded contract test; not production/provider/browser acceptance.",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_final_admission.py",
+        "-v"
+      ],
+      "startedAt": "2027-01-02T02:12:01.133261+00:00",
+      "finishedAt": "2027-01-02T02:12:48.722038+00:00",
+      "durationSeconds": 47.589,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/settled-test_final_admission.log",
+      "logSha256": "fbba71bb8ef9ee4bc3df5907852efa49b7c6d23b84e7c84d84fa4b86bc1a56a5",
+      "testCount": 29
+    },
+    {
+      "name": "test_synthesis_workflow",
+      "scope": "Independent bounded contract test; not production/provider/browser acceptance.",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_synthesis_workflow.py",
+        "-v"
+      ],
+      "startedAt": "2027-01-02T02:12:01.133779+00:00",
+      "finishedAt": "2027-01-02T02:12:30.698783+00:00",
+      "durationSeconds": 29.565,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/settled-test_synthesis_workflow.log",
+      "logSha256": "a921513b453bc640c6efd6d0bd3c77a02818bf7ecef658c4a853f888f07fbb56",
+      "testCount": 21
+    },
+    {
+      "name": "test_production_target",
+      "scope": "Independent bounded contract test; not production/provider/browser acceptance.",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_production_target.py",
+        "-v"
+      ],
+      "startedAt": "2027-01-02T02:12:01.135290+00:00",
+      "finishedAt": "2027-01-02T02:12:01.449011+00:00",
+      "durationSeconds": 0.314,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/settled-test_production_target.log",
+      "logSha256": "6c332e1743541f1bff7f5171b483fe296ca155af569eb93af7064b81668f1939",
+      "testCount": 5
+    },
+    {
+      "name": "test_native_example_binding",
+      "scope": "Independent bounded contract test run; not production or browser acceptance.",
+      "startedAt": "2027-01-02T02:09:06.936901+00:00",
+      "finishedAt": "2027-01-02T02:09:12.671202+00:00",
+      "durationSeconds": 5.734,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_example_binding.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/test_native_example_binding.log",
+      "logSha256": "09e07c844dd5ec9d1044f7a5874c9413ec525f07aa85f6390f095a2c5af9bfbf",
+      "testCount": 12
+    }
+  ],
+  "totalNamedTests": 67,
+  "extraBehavioralChecks": {
+    "historicalGeneratedInputRestoration": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/historical-restoration-recheck.json",
+      "sha256": "4669508a917763dff300363c585f8cad31b7bfa82dc635923accb53d73d31229",
+      "cases": 3,
+      "passed": true
+    },
+    "missingDeclarationCompilerProbe": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/esbuild-only-type-probe.json",
+      "sha256": "f1627a58786d13b91274e60b957fac8c486a14baee243b1153a32c8f812c88c6",
+      "compilerExit": 2,
+      "confirmedMissingDeclaration": true,
+      "scope": "Bounded real TypeScript packaging diagnostic using exact Mermaid package metadata and a minimal synthetic JS module, with declarations absent. Isolated contract probe only; no native build, provider run or production acceptance."
+    }
+  },
+  "resolvedPriorFindings": [
+    {
+      "id": "R1-1",
+      "severity": "P1",
+      "status": "resolved_in_reviewed_bytes",
+      "issue": "Incomplete authoritative/shared runtime source binding.",
+      "evidence": "29 admission tests pass, including added/changed/deleted/later-committed themes, utilities, accessibility, parser and build inputs; ignored captured generated source drift and missing snapshot companions are rejected. Historical exact generated bytes restore; changed/missing generated bytes block before controller invocation."
+    },
+    {
+      "id": "R1-2",
+      "severity": "P1",
+      "status": "original_pre_provider_failure_resolved_follow_on_tracked_as_R1-3",
+      "issue": "Full bootstrap build would reject deliberately RED factory imports before provider invocation.",
+      "evidence": "Hosted bootstrap now explicitly invokes build:esbuild; provider/runtime boundary and all 21 workflow tests pass. Mandatory complete native acceptance still exists in task catalog, but the controller needs the earlier build prerequisite described in R1-3."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1-3",
+      "severity": "P1",
+      "status": "open_owner_accepted_repair_pending_independent_recheck",
+      "location": "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts:1062; .github/workflows/mermaid-conductor-synthesis.yml:166",
+      "title": "Generate current declarations before the controller checks downstream package types.",
+      "issue": "esbuild-only initialization cleans dist and produces JavaScript without Mermaid declarations. The layout and quality repository-types gate invokes test:check:tsc before a full build. That script packs current dist, while Mermaid package.json requires dist/mermaid.d.ts. Complete pnpm build commands in T03-09/T04-08 run only after controller archive and cannot repair the earlier prerequisite.",
+      "evidence": "Direct source/control-flow trace plus an isolated real TypeScript probe using exact package metadata and minimal JS (no declarations) returned exit2 TS7016. The implementation owner independently confirmed the sequencing issue.",
+      "repair": "Retain esbuild-only pre-provider initialization. Add mandatory native-build (pnpm build) after diagram-tests and before repository-types in layout/quality; keep browser/quality/type gates and update exact admission gate sequence plus ordering/missing-build regressions.",
+      "productionImpact": "A clean hosted run cannot reach accepted layout/quality with the current sequence."
+    }
+  ],
+  "nativeExampleBindingAssessment": {
+    "actionableDefectsFound": [],
+    "observed": "12 helper tests and 5 target/wiring tests pass. Canonical actors, labels, relationships, system boundaries, frontmatter and unique fixture bindings are preserved; omitted/changed statements and directives are rejected. Only the named Python helper was added to safe_argv.",
+    "boundary": "Static source binding only. T03-10 verify commands run the binding before geometry/quality verification; the separately declared existing testFirst geometry command still runs earlier. No parser/browser/visual acceptance is inferred."
+  },
+  "limitations": [
+    "No full native build, real provider execution or production browser run was performed by this review.",
+    "Native factory-dependent source tests remain intentionally failing pending provider implementation.",
+    "The newly announced mandatory native-build gate and shared Usecase rendering ownership changes were not yet part of the reviewed/tested hashes."
+  ]
+}

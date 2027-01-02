@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "checks": [
+    "CRLF, multiline metadata with trailing comma, literal AST source and factory title",
+    "Located syntax error includes frontmatter lines and clears all published state",
+    "Same parser recovers without stale input, metadata offset or previous declarations",
+    "Nonfinite JSON rejection has the actual source location and atomic reset",
+    "Detached semantic/AST snapshots and complete reset of a separate instance"
+  ],
+  "runtimeScope": "Targeted production parser/DB probes only; no fuzz performance or browser qualification"
+}

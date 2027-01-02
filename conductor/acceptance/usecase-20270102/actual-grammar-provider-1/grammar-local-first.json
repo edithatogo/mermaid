@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+    "--root",
+    "/workspace/scratch/275e81ef0fff/usecase-provider-grammar2",
+    "--manifest",
+    "packages/mermaid/src/diagrams/usecase/validation/manifest.json"
+  ],
+  "cwd": "/workspace/scratch/275e81ef0fff/usecase-provider-grammar2",
+  "startedAt": "2027-01-02T02:16:16.164034+00:00",
+  "completedAt": "2027-01-02T02:16:25.327868+00:00",
+  "exitCode": 0,
+  "classification": "local grammar diagnostic, not hosted phase acceptance"
+}

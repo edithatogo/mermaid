@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "scope": "AG-01 effective CSS path geometry and AG-02 actual nested SVG text-run paint remediation",
+  "observedAtUtc": "2027-01-02T02:58:53.787297+00:00",
+  "workspaceHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "sourceState": "Uncommitted working-tree component source, frozen and hashed; no commit, push or remote write by this lane.",
+  "productionAcceptance": false,
+  "independentReview": false,
+  "independentRecheckPending": true,
+  "independentFindings": {
+    "reportPath": "/workspace/scratch/275e81ef0fff/acceptance-review/final-geometry-review.json",
+    "reportSha256": "d258b5400cfa74a9acfee9b57373321e036610e11529bc56cc7377cd3d0148f6",
+    "findings": [
+      "AG-01",
+      "AG-02"
+    ]
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "playwright": "1.65.1",
+    "browser": "159.0.8154.6",
+    "requestedExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-cache/chromium-1255/chrome-linux64/chrome",
+    "browserCache": "/workspace/scratch/275e81ef0fff/browser-runtime-cache"
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "sha256": "c847bb9b989bac6b1db25bd3026096ce8ae57c2568c548a50ca7419a08bc657c",
+      "priorSha256": "c847bb9b989bac6b1db25bd3026096ce8ae57c2568c548a50ca7419a08bc657c",
+      "changed": false
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "9f3e68a90747d3db4d6f9f48edc0390c0bcb53a23cb3efad0403bd52e2de6479",
+      "priorSha256": "cdb2f5842ead38112e3646298e8bc0e68b177551dd7015315167fda77806f62a",
+      "changed": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "sha256": "64540cec4bf90991d8e1f73d3e055cd2697b49a8ae381bd69e3607250d2caaa1",
+      "priorSha256": "64540cec4bf90991d8e1f73d3e055cd2697b49a8ae381bd69e3607250d2caaa1",
+      "changed": false
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "sha256": "9b38d1ea7e9f69b793fd1b9e6d8ab385465c3742d3c8c0451bd63134af8e77bb",
+      "priorSha256": "9b38d1ea7e9f69b793fd1b9e6d8ab385465c3742d3c8c0451bd63134af8e77bb",
+      "changed": false
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "sha256": "1bade3ee02b48c1f7b776c16c1b150c0a14f0abf5a937505f8114e5ee4e5bbc4",
+      "priorSha256": "2d42d6ab82b01d68b2e151754b4dc6a35807df09e347767bb75ee23bac4a2efa",
+      "changed": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts",
+      "sha256": "f8d2d7d5aff3faff0391bdf70d6175a45b6c2e68a3cdda55f63073fc693bbd73",
+      "priorSha256": "4b85e62f50c096b84a542c19280ab34bab97d5d9680cf6eb172d9067a7e1d3ab",
+      "changed": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
+      "sha256": "fd3af097f0a7f81a1cc100d3e545cd63aed786d1844edaf93f7c51810fd4f377",
+      "priorSha256": "fd3af097f0a7f81a1cc100d3e545cd63aed786d1844edaf93f7c51810fd4f377",
+      "changed": false
+    },
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+      "priorSha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+      "changed": false
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "sha256": "bc06a743ab689f6c6546aa93c3ca649538e947a776d95dcf7b4ceffa4966ee49",
+      "priorSha256": "bc06a743ab689f6c6546aa93c3ca649538e947a776d95dcf7b4ceffa4966ee49",
+      "changed": false
+    }
+  ],
+  "additionalExecutionInputs": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+      "sha256": "7ed2a59747e2741c665c0a0e12428d0c8aa13fe6442c95ae4a15a49f8f6d8441"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+      "sha256": "23cac4cf7b373af0dd5c8ebc1c321643935a3d64ed95ed541379f8bffb959f07"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-serialization.test.ts",
+      "sha256": "132aa9702c624b59f04101a38f070ce72af14dc12f361c82a0bc60fe1a6dd560"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+      "sha256": "12112fb6532a6e735c1961c78ecd96230f9532642f5273c761f81c4abc217153"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "sha256": "b6688fdb57c92e54e8a4f5479444a57468d92039b5c26e91f7ac94838fe920f7"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/package.json",
+      "sha256": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/package-lock.json",
+      "sha256": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tsconfig.json",
+      "sha256": "021f8ac4779e85515973257f98a8734db258ead049f10668588dbb6cdd6219bf"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/vitest.config.ts",
+      "sha256": "5833e039cc484b33458c9c4f2d8a18fbbd175cf549a50a30925cb0c9b37b9e0b"
+    }
+  ],
+  "changes": {
+    "AG-01": "The shared path reader uses the actual computed CSS d for legacy outline validation, composite subpaths and markers; unknown computed forms fail. CSS d:none never falls back to attribute paint. The existing absolute-source composite limitation remains enforced.",
+    "AG-02": "Every descendant SVG text node is retained for exact text. Its actual effective fill, opacity, font size/weight/family/style is sampled. Homogeneous nested tspans use those actual values; heterogeneous, hidden, unpainted, zero-size or stroked text and unsupported text effects fail explicitly. The complete actual SVG text bbox remains the geometry.",
+    "mock": "The VM-only direct-text fixture implements NodeFilter.SHOW_TEXT, createTreeWalker and default text paint style fields. Its assertion body is byte-identical to the prior freeze."
+  },
+  "tdd": {
+    "initialChromiumRed": {
+      "log": "red.log",
+      "testsFailed": 14,
+      "testsPassed": 28,
+      "durationSeconds": 15.52
+    },
+    "firstImplementation": {
+      "log": "first-green-attempt.log",
+      "testsFailed": 1,
+      "testsPassed": 71,
+      "remainingFailure": "Computed CSS d normalized relative attributes; the preexisting absolute-source rejection was restored without changing its assertion."
+    },
+    "vmMockApiRed": {
+      "log": "vm-api-red.log",
+      "testsFailed": 2,
+      "error": "NodeFilter is not defined in deterministic VM DOM fixture; this is serialization/mock evidence, not browser acceptance."
+    },
+    "newContractCases": 16
+  },
+  "verification": {
+    "command": "RUN_BROWSER_TESTS=1 PLAYWRIGHT_BROWSERS_PATH=/workspace/scratch/275e81ef0fff/browser-runtime-cache npm test -- --reporter=verbose tests/composite-geometry.test.ts tests/marker-geometry.test.ts tests/geometry.test.ts tests/quality-core.test.ts tests/browser-serialization.test.ts tests/quality.test.ts tests/browser-cli-runtime.test.ts",
+    "cwd": "/workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer",
+    "filesPassed": 7,
+    "testsPassed": 196,
+    "testsSkipped": 0,
+    "durationSeconds": 60.18,
+    "typecheck": "pass",
+    "scopedPrettier": "pass",
+    "scopedGitDiffCheck": "pass",
+    "actualBrowser": "Pinned Chromium ran the 26 composite browser cases, 30 marker contract cases, and 5 existing live qualification tests including all eight cells and both security levels. Pure unit and two VM serialization tests are included in the total but are not real-browser acceptance."
+  },
+  "replayedIndependentProbes": {
+    "source": {
+      "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-live-probes.mts",
+      "sha256": "b692ac6a0309398f454bfd43eb18fbd25678ee473613aea2c0058052fbafbdc6"
+    },
+    "replay": "replayed-independent-probes.mts",
+    "output": "replayed-independent-probes.json",
+    "provenance": "Reviewer-authored probes replayed by the implementation lane; only output destination changed. This replay is not independent approval.",
+    "control": {
+      "geometryDiagnostics": [],
+      "contrastDiagnostics": [],
+      "minimumContrastRatio": 21
+    },
+    "shiftedCssPath": {
+      "actualLocalPathStartX": 150,
+      "sampledPaintBoundsShiftPx": 100,
+      "geometryDiagnostics": [
+        "NODE_OVERLAP",
+        "EDGE_ENDPOINT_DRIFT"
+      ]
+    },
+    "whiteDescendantText": {
+      "sampledFill": "rgb(255, 255, 255)",
+      "minimumContrastRatio": 1,
+      "contrastDiagnostics": [
+        "TEXT_CONTRAST"
+      ]
+    }
+  },
+  "preservedGates": [
+    "2px endpoint tolerance",
+    "4.5:1 normal and 3:1 qualifying large text contrast",
+    "all eight theme/look cells",
+    "fixed performance and bundle budgets",
+    "actual Chromium requirement",
+    "complete label ownership and text checks",
+    "unsupported paint/transform/clip failures"
+  ],
+  "integrity": {
+    "allFrozenSourcesMatchWorkingTree": true,
+    "originalIndependentEvidenceAnd180PassFreezeUnchanged": true,
+    "cliAssertionsBodyUnchanged": true,
+    "priorCompositeContractsUnchangedOnlyNewCasesAdded": true,
+    "replayedProbeOnlyChangesOutputDestination": true,
+    "providerInterfacesAndContractDocsUnchanged": true
+  },
+  "notes": [
+    "Only browser-sampling.ts, composite-geometry.test.ts and the bounded CLI DOM mock changed from the prior freeze.",
+    "Browser contracts, geometry/contrast cores, marker tests, adapter contract and renderer style guide are byte-for-byte unchanged.",
+    "No production renderer, controller, task catalogue or admission auditor edit; no dependency added.",
+    "Original 180-pass and independent RED evidence remain untouched.",
+    "Synthetic contract cases qualify the harness; actual production acceptance, independent recheck and publication remain parent-owned."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-green.log",
+      "sha256": "a21aaa70142c269f137bc36220280a908234e12be567ee436e094ea8fcd3c42e"
+    },
+    {
+      "path": "first-green-attempt.log",
+      "sha256": "a2ab890d9a2dd573ce52b61781c57a7257a7488dcf93dbcca17256304f6a2474"
+    },
+    {
+      "path": "format-check.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "format-write.log",
+      "sha256": "fc84a39947254ccf920b00601035ff67df3473f57edb82a1ee1db4df8b3c6285"
+    },
+    {
+      "path": "integrity.json",
+      "sha256": "75b852803618c66114397dd3b1caed5ec78d699512f8bc7ad940e515d15630fd"
+    },
+    {
+      "path": "original-evidence-hashes.json",
+      "sha256": "6553c4fd4cf62a2549aa0dcb61adf2eb6c961e384dc2a1873f184ebb6fecc60e"
+    },
+    {
+      "path": "red.log",
+      "sha256": "8e5cb3fefef8012065f6e3ede1f27df6af0676f395469106c98f168ead12777f"
+    },
+    {
+      "path": "replayed-independent-probes.json",
+      "sha256": "007ca234a27e35813784257104873c2c15cd92fc14618ac8231fe44b7896d49e"
+    },
+    {
+      "path": "replayed-independent-probes.log",
+      "sha256": "0ec9115c009ddd91b553a28154d13ac7f87b15baeeff17469296c05fd37d8c6c"
+    },
+    {
+      "path": "replayed-independent-probes.mts",
+      "sha256": "a163cacb580a2676789be5aa568fa09f29c551e31b9a85b6add9eac6f4d213cd"
+    },
+    {
+      "path": "runtime.json",
+      "sha256": "abb7f0574dbe9a7b47b9e928679014c475aff5f9cf1a3cbe445f9c84e292a9a8"
+    },
+    {
+      "path": "source-delta.patch",
+      "sha256": "ffcd283f317e99be513dad500c21f4ae8c93371e089dcbd9f6426eef6308a069"
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "833c9762db981ffbd6ae4bf55cce1c08a979de5128ceef8f906711e31c833d6b"
+    },
+    {
+      "path": "typecheck.log",
+      "sha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618"
+    },
+    {
+      "path": "vm-api-red.log",
+      "sha256": "4110afcd2482893bb8ec2bc9c23144d03a09f6163d38e3564117360dfcbdb6be"
+    }
+  ]
+}

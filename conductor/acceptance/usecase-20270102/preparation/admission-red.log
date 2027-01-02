@@ -1,0 +1,289 @@
+test_a_provider_reply_cannot_postdate_the_gates_it_claims (test_final_admission.FinalAdmissionTests.test_a_provider_reply_cannot_postdate_the_gates_it_claims) ... ok
+test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) ... 
+  test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) (filename='packages/mermaid/src/diagrams/carepath/parser/new-production.ts') ... FAIL
+  test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) (filename='packages/mermaid/src/diagram-api/new-wiring.ts') ... FAIL
+  test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) (filename='packages/mermaid/src/preprocess.ts') ... FAIL
+test_committing_later_runtime_changes_does_not_requalify_old_archive (test_final_admission.FinalAdmissionTests.test_committing_later_runtime_changes_does_not_requalify_old_archive) ... FAIL
+test_complete_consistent_contract_fixture_passes_structural_audit (test_final_admission.FinalAdmissionTests.test_complete_consistent_contract_fixture_passes_structural_audit) ... ok
+test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) ... 
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts', change='modify') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts', change='delete') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts', change='modify') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts', change='delete') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/carepathRenderer.ts', change='modify') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/carepathRenderer.ts', change='delete') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/styles.ts', change='modify') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/styles.ts', change='delete') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagram-api/diagram-orchestration.ts', change='modify') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagram-api/diagram-orchestration.ts', change='delete') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/Diagram.ts', change='modify') ... FAIL
+  test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/Diagram.ts', change='delete') ... FAIL
+test_completed_metadata_alone_is_not_a_pass (test_final_admission.FinalAdmissionTests.test_completed_metadata_alone_is_not_a_pass) ... ok
+test_each_production_fixture_requires_declared_exact_labels (test_final_admission.FinalAdmissionTests.test_each_production_fixture_requires_declared_exact_labels) ... ok
+test_incomplete_browser_reports_fail_even_with_phases_marked_done (test_final_admission.FinalAdmissionTests.test_incomplete_browser_reports_fail_even_with_phases_marked_done) ... ok
+test_missing_provider_execution_binding_cannot_pass (test_final_admission.FinalAdmissionTests.test_missing_provider_execution_binding_cannot_pass) ... ok
+test_missing_quality_label_measurement_cannot_pass (test_final_admission.FinalAdmissionTests.test_missing_quality_label_measurement_cannot_pass) ... ok
+test_mutated_bundle_artifact_invalidates_structural_admission (test_final_admission.FinalAdmissionTests.test_mutated_bundle_artifact_invalidates_structural_admission) ... ok
+test_no_generated_track_is_not_a_pass (test_final_admission.FinalAdmissionTests.test_no_generated_track_is_not_a_pass) ... ok
+test_nonfinite_bundle_budget_cannot_be_accepted (test_final_admission.FinalAdmissionTests.test_nonfinite_bundle_budget_cannot_be_accepted) ... ok
+test_out_of_order_phase_commits_must_not_pass_ancestry_check (test_final_admission.FinalAdmissionTests.test_out_of_order_phase_commits_must_not_pass_ancestry_check) ... ok
+test_provider_response_byte_drift_invalidates_admission (test_final_admission.FinalAdmissionTests.test_provider_response_byte_drift_invalidates_admission) ... ok
+test_quality_label_corruption_cannot_pass_with_positive_counts_and_zero_violations (test_final_admission.FinalAdmissionTests.test_quality_label_corruption_cannot_pass_with_positive_counts_and_zero_violations) ... ok
+test_quality_label_measurements_may_have_a_different_dom_order (test_final_admission.FinalAdmissionTests.test_quality_label_measurements_may_have_a_different_dom_order) ... ok
+test_quality_label_multiplicity_cannot_be_reduced_to_a_set (test_final_admission.FinalAdmissionTests.test_quality_label_multiplicity_cannot_be_reduced_to_a_set) ... ok
+test_rehashed_provider_proposal_must_still_match_its_phase_commit (test_final_admission.FinalAdmissionTests.test_rehashed_provider_proposal_must_still_match_its_phase_commit) ... ok
+test_uncommitted_production_files_cannot_pass_on_empty_commit_receipts (test_final_admission.FinalAdmissionTests.test_uncommitted_production_files_cannot_pass_on_empty_commit_receipts) ... ok
+test_wrong_shape_capability_registry_cannot_silently_pass (test_final_admission.FinalAdmissionTests.test_wrong_shape_capability_registry_cannot_silently_pass) ... ok
+
+======================================================================
+FAIL: test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) (filename='packages/mermaid/src/diagrams/carepath/parser/new-production.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 166, in test_additions_to_owning_source_and_shared_wiring_invalidate_admission
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) (filename='packages/mermaid/src/diagram-api/new-wiring.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 166, in test_additions_to_owning_source_and_shared_wiring_invalidate_admission
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) (filename='packages/mermaid/src/preprocess.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 166, in test_additions_to_owning_source_and_shared_wiring_invalidate_admission
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_committing_later_runtime_changes_does_not_requalify_old_archive (test_final_admission.FinalAdmissionTests.test_committing_later_runtime_changes_does_not_requalify_old_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 178, in test_committing_later_runtime_changes_does_not_requalify_old_archive
+    self.assertEqual(self.call(root).returncode,2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts', change='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts', change='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts', change='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts', change='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/carepathRenderer.ts', change='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/carepathRenderer.ts', change='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/styles.ts', change='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagrams/carepath/styles.ts', change='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagram-api/diagram-orchestration.ts', change='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/diagram-api/diagram-orchestration.ts', change='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/Diagram.ts', change='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) (filename='packages/mermaid/src/Diagram.ts', change='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 151, in test_complete_runtime_source_closure_is_bound_to_archive
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+----------------------------------------------------------------------
+Ran 21 tests in 20.333s
+
+FAILED (failures=16)

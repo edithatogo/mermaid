@@ -34,7 +34,7 @@ This track remains `in_progress` overall: T04-10–12 are pending portable-overl
 contracts outside the installed profile. Completion of the later documentation
 replay and source and rcagent receiving has separate evidence.
 
-## Quality5 installed acceptance
+## Historical Carepath quality5 installed acceptance
 
 Native run `53233919341` accepted installed tasks T04-01–09 at
 `11c7e48ecb8a6888e2685cc33a0e6db92f089cb7`, with all 39 installed tasks passing in dependency order.
@@ -87,9 +87,9 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T04-04 — Bound worker response and file mutation](../../tasks/T04-04.md) — `python3 scripts/conductor-task.py --verify T04-04`
 - [x] [T04-05 — Resume exact failed stage](../../tasks/T04-05.md) — `python3 scripts/conductor-task.py --verify T04-05`
 - [x] [T04-06 — Reject incomplete gate sequences](../../tasks/T04-06.md) — `python3 scripts/conductor-task.py --verify T04-06`
-- [x] [T04-07 — Verify provider and browser preflight](../../tasks/T04-07.md) — `python3 scripts/conductor-task.py --verify T04-07`
-- [x] [T04-08 — Run provider-backed sequential synthesis](../../tasks/T04-08.md) — `python3 scripts/conductor-task.py --verify T04-08`
-- [x] [T04-09 — Archive and publish acceptance evidence](../../tasks/T04-09.md) — `python3 scripts/conductor-task.py --verify T04-09`
+- [ ] [T04-07 — Verify provider and browser preflight](../../tasks/T04-07.md) — `python3 scripts/conductor-task.py --verify T04-07`
+- [ ] [T04-08 — Run provider-backed sequential synthesis](../../tasks/T04-08.md) — `python3 scripts/conductor-task.py --verify T04-08`
+- [ ] [T04-09 — Archive and publish acceptance evidence](../../tasks/T04-09.md) — `python3 scripts/conductor-task.py --verify T04-09`
 - [ ] [T04-10 — Enforce pinned CI integration without skipped browser tests](../../tasks/T04-10.md) — `python3 scripts/conductor-task.py --verify T04-10`
 - [ ] [T04-11 — Install regression tests and isolate overlay-only tasks](../../tasks/T04-11.md) — `python3 scripts/conductor-task.py --verify T04-11`
 - [ ] [T04-12 — Reconcile complete SHA-256 overlay source manifest](../../tasks/T04-12.md) — `python3 scripts/conductor-task.py --verify T04-12`

@@ -1,0 +1,129 @@
+{
+  "recordedAt": "2027-01-02T02:59:09.083238+00:00",
+  "runId": 53237308460,
+  "artifactId": 18440667474,
+  "artifactSha256": "13868273e10a22d6f116e4031c013a5acf61488db4696380869c09d5a0039b92",
+  "sourceCommit": "09e3d4e6b59478dd1dd7607968cb14e4b4757bb7",
+  "grammarCommit": "dba9721f2c628c49c95bbd38dd9824d946c8dbd8",
+  "checkpointCommit": "77f2544ca1cec14bc8bdbd7ff624955bf1699265",
+  "phase": "grammar",
+  "phasePassed": true,
+  "productionAccepted": false,
+  "nextStage": "layout",
+  "nextRequestId": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+  "nextRequestSha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+  "metrics": {
+    "ast": {
+      "status": "pass",
+      "measurements": {
+        "diagramId": "usecase",
+        "checkedFiles": 23,
+        "scope": "structural anti-patterns; not a whole-program soundness proof",
+        "reportedGate": "diagram-ast"
+      }
+    },
+    "grammar": {
+      "status": "pass",
+      "measurements": {
+        "diagramId": "usecase",
+        "tokenCount": 69,
+        "ruleCount": 47,
+        "coveredFeatures": [
+          "unicode",
+          "emoji",
+          "escaped-quotes",
+          "crlf",
+          "comments",
+          "accTitle",
+          "accDescr"
+        ],
+        "lexicalErrors": 1,
+        "syntacticErrors": 10,
+        "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+        "processTimeoutMs": 120000,
+        "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+        "reportedGate": "grammar"
+      }
+    },
+    "fuzz": {
+      "status": "pass",
+      "measurements": {
+        "diagramId": "usecase",
+        "seed": 20261118,
+        "requiredCasesPerFamily": 1000,
+        "validCases": 1000,
+        "mutations": {
+          "accepted": 217,
+          "rejected": 783
+        },
+        "maxParseMsExclusive": 15,
+        "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+        "latencyMs": {
+          "count": 3231,
+          "maximum": 9.231197000000066,
+          "p50": 1.4812329999986105,
+          "p95": 2.0997320000005857,
+          "p99": 5.187841999999364
+        },
+        "runtime": {
+          "node": "v24.24.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "processTimeoutMs": 120000,
+        "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+        "reportedGate": "fuzz"
+      }
+    },
+    "isolation": {
+      "status": "pass",
+      "measurements": {
+        "diagramId": "usecase",
+        "sequentialParses": 100,
+        "concurrentParses": 50,
+        "scope": "One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.",
+        "clearedState": {
+          "accDescription": "",
+          "accTitle": "",
+          "actors": [],
+          "ast": null,
+          "classDefs": [],
+          "config": {
+            "actorFontFamily": "\"Open Sans\", sans-serif",
+            "actorFontSize": 14,
+            "actorFontWeight": "normal",
+            "colorScheme": "role",
+            "diagramPadding": 20,
+            "look": "neo",
+            "minNodeWidth": 120,
+            "nodeSpacing": 50,
+            "rankSpacing": 50,
+            "theme": "redux-color",
+            "useMaxWidth": true,
+            "usecaseFontFamily": "\"Open Sans\", sans-serif",
+            "usecaseFontSize": 12,
+            "usecaseFontWeight": "normal",
+            "wrappingWidth": 120
+          },
+          "diagramTitle": "",
+          "direction": "LR",
+          "frontmatterLineOffset": 0,
+          "jsonNodes": [],
+          "noteCounter": 0,
+          "notes": [],
+          "relationshipCounter": 0,
+          "relationships": [],
+          "symbols": [],
+          "systemBoundaries": [],
+          "useCases": []
+        },
+        "processTimeoutMs": 120000,
+        "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+        "reportedGate": "isolation"
+      }
+    }
+  }
+}

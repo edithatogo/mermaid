@@ -1,0 +1,330 @@
+--- prior-marker-freeze/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts
++++ ag01-ag02-remediation/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts
+@@ -249,6 +249,16 @@
+     !/^rgba\([^)]*,\s*0(?:\.0*)?\s*\)$/.test(color) &&
+     !/^rgba?\([^)]*\/\s*0(?:\.0*)?%?\s*\)$/.test(color) &&
+     alpha > 0;
++  const pathData = (element: SVGPathElement) => {
++    // CSS d overrides the presentation attribute. Subpath reconstruction and
++    // closed-path validation must use the same effective geometry as the browser.
++    const value = getComputedStyle(element).getPropertyValue('d').trim();
++    if (value === 'none') return '';
++    if (!value) return element.getAttribute('d') ?? '';
++    const match = /^path\((["'])([^"'\\]*)\1\)$/.exec(value);
++    if (!match) throw new Error('Unsupported effective SVG path data.');
++    return match[2];
++  };
+   const sampleOutline = (node: Element, id: string, containerSelector: string) => {
+     const selected = node.matches(selectors.shapeSelector)
+       ? node
+@@ -316,7 +326,7 @@
+         })
+       );
+     } else if (shape instanceof SVGPathElement) {
+-      const description = shape.getAttribute('d') ?? '';
++      const description = pathData(shape);
+       if (!/[Zz]\s*$/.test(description) || (description.match(/[Mm]/g) ?? []).length !== 1) {
+         unsupported.push(
+           `Node ${id} has an open or compound outline; annotate a single closed audit outline.`
+@@ -422,8 +432,10 @@
+       }
+       const geometries: { geometry: SVGGeometryElement; closed: boolean; canFill: boolean }[] = [];
+       if (element instanceof SVGPathElement) {
+-        const d = element.getAttribute('d') ?? '';
+-        if (/m/.test(d) || !/^\s*M/.test(d)) {
++        const d = pathData(element);
++        // Preserve the bounded adapter's absolute-source contract even when
++        // computed d normalizes a relative presentation attribute to absolute.
++        if (/m/.test(d) || /m/.test(element.getAttribute('d') ?? '') || !/^\s*M/.test(d)) {
+           unsupported.push(
+             `Composite ${id} requires absolute compound moveto coordinates for independent painted subpaths.`
+           );
+@@ -645,11 +657,6 @@
+     const normalize = (v: V) => {
+       const size = Math.hypot(v.x, v.y);
+       return size > 0 ? { x: v.x / size, y: v.y / size } : undefined;
+-    };
+-    const pathData = (element: SVGPathElement) => {
+-      const value = getComputedStyle(element).getPropertyValue('d');
+-      const match = /^path\(["'](.*)["']\)$/.exec(value);
+-      return match ? match[1] : value === 'none' ? '' : (element.getAttribute('d') ?? '');
+     };
+     const parsePath = (data: string): Subpath[] => {
+       const pattern = /[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g;
+@@ -1297,6 +1304,76 @@
+       );
+     }
+   }
++  const sampleSvgLabel = (element: SVGGraphicsElement) => {
++    const text: string[] = [];
++    const styles: string[] = [];
++    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
++    for (let child = walker.nextNode(); child; child = walker.nextNode()) {
++      const content = child.textContent ?? '';
++      text.push(content);
++      if (!content) continue;
++      const parent = child.parentElement;
++      if (!parent || !visible(parent))
++        throw new Error('SVG label contains hidden text; no descendant text may be omitted.');
++      const style = getComputedStyle(parent);
++      const fillOpacity = opacity(parent, 'fillOpacity');
++      const fontSize = Number.parseFloat(style.fontSize);
++      if (
++        style.visibility !== 'visible' ||
++        !visiblePaint(style.fill, fillOpacity) ||
++        !/^rgba?\(/.test(style.fill) ||
++        !Number.isFinite(fillOpacity) ||
++        !Number.isFinite(fontSize) ||
++        fontSize <= 0 ||
++        visiblePaint(style.stroke, opacity(parent, 'strokeOpacity'))
++      ) {
++        throw new Error(
++          'SVG label needs visible solid filled text with positive font metrics and no text stroke.'
++        );
++      }
++      checkEffects(parent);
++      for (
++        let ancestor: Element | null = parent;
++        ancestor && ancestor !== element.parentElement;
++        ancestor = ancestor.parentElement
++      ) {
++        const paint = getComputedStyle(ancestor);
++        if (
++          paint.textShadow !== 'none' ||
++          paint.textDecorationLine !== 'none' ||
++          paint.textTransform !== 'none' ||
++          paint.webkitTextStrokeWidth !== '0px'
++        ) {
++          throw new Error(
++            'SVG label contains unsupported descendant text paint or transformed text.'
++          );
++        }
++      }
++      styles.push(
++        JSON.stringify([
++          style.fill,
++          fillOpacity,
++          fontSize,
++          Number.parseFloat(style.fontWeight) || (style.fontWeight === 'bold' ? 700 : 400),
++          style.fontFamily,
++          style.fontStyle,
++        ])
++      );
++    }
++    if (!styles.length || text.join('') !== (element.textContent ?? ''))
++      throw new Error('SVG label has no complete measured text runs.');
++    if (new Set(styles).size !== 1)
++      throw new Error('Heterogeneous SVG text runs require an explicit per-run paint adapter.');
++    const first = JSON.parse(styles[0]) as [string, number, number, number, string, string];
++    return {
++      polygon: boxPolygon(element),
++      text: text.join(''),
++      fill: first[0],
++      opacity: first[1],
++      fontSize: first[2],
++      fontWeight: first[3],
++    };
++  };
+   const sampleHtmlLabel = (element: HTMLElement) => {
+     const foreign = element.closest('foreignObject');
+     if (!(foreign instanceof SVGGraphicsElement))
+@@ -1476,8 +1553,8 @@
+     if (labelElements.some((other) => other !== element && other.contains(element)))
+       throw new Error('Nested label selections duplicate the same visible text.');
+     const html = element instanceof HTMLElement ? sampleHtmlLabel(element) : undefined;
+-    const polygon = html ? html.polygon : boxPolygon(element as SVGGraphicsElement);
+-    const style = getComputedStyle(element);
++    const measured = html ?? sampleSvgLabel(element as SVGGraphicsElement);
++    const polygon = measured.polygon;
+     const enclosingNode = element.closest(selectors.nodeSelector);
+     const labelId = element.id || `label-${index}`;
+     const kind = element.getAttribute('data-label-owner');
+@@ -1536,15 +1613,13 @@
+       ...(owner ? { owner } : {}),
+       ...(containerId ? { containerId } : {}),
+       ...(placement === 'external' ? { placement: 'external' as const } : {}),
+-      text: html ? html.text : (element.textContent ?? ''),
++      text: measured.text,
+       polygon,
+       bounds: polygonBounds(polygon),
+-      fill: html ? html.fill : style.fill,
+-      opacity: html ? html.opacity : opacity(element, 'fillOpacity'),
+-      fontSize: html ? html.fontSize : Number.parseFloat(style.fontSize),
+-      fontWeight: html
+-        ? html.fontWeight
+-        : Number.parseFloat(style.fontWeight) || (style.fontWeight === 'bold' ? 700 : 400),
++      fill: measured.fill,
++      opacity: measured.opacity,
++      fontSize: measured.fontSize,
++      fontWeight: measured.fontWeight,
+       ...(html ? { htmlBackgrounds: html.htmlBackgrounds } : {}),
+     };
+   });
+--- prior-marker-freeze/skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts
++++ ag01-ag02-remediation/skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts
+@@ -285,6 +285,133 @@
+     }, svg);
+     return sampleGeometry(page, { labelSelector });
+   }
++  it('AG-01 measures a CSS d override that moves actual composite paint 100 pixels', async () => {
++    const control = await sample(actorSvg());
++    const shifted =
++      'M 150 35 C 163 35 163 15 150 15 C 137 15 137 35 150 35 Z M 150 35 L 150 65 M 133 44 H 167 M 150 65 L 135 85 M 150 65 L 165 85';
++    const measured = await sample(
++      actorSvg().replace('<path d=', `<path style="d:path('${shifted}')" d=`)
++    );
++    const actualStart = await page
++      .locator('.node path')
++      .evaluate((element) => (element as SVGPathElement).getPointAtLength(0).x);
++    expect(actualStart).toBe(150);
++    expect(measured.nodes[0].bounds.minX - control.nodes[0].bounds.minX).toBeCloseTo(100, 4);
++    expect(measured.nodes[0].parts).toHaveLength(6);
++    const codes = auditGeometry(measured, fixture).map((diagnostic) => diagnostic.code);
++    expect(codes).toContain('EDGE_ENDPOINT_DRIFT');
++    expect(codes).toContain('NODE_OVERLAP');
++  });
++  it('AG-01 does not substitute attribute paint when CSS d suppresses the actual path', async () => {
++    await expect(sample(actorSvg().replace('<path d=', '<path style="d:none" d='))).rejects.toThrow(
++      /visible painted geometry|effective SVG path/i
++    );
++  });
++  it('AG-02 supports ordinary homogeneous nested native tspans and complete literal text', async () => {
++    const measured = await sample(
++      actorSvg(
++        '<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan class="text-outer-tspan"><tspan class="text-inner-tspan" font-weight="normal">Act</tspan><tspan class="text-inner-tspan" font-weight="normal">or</tspan></tspan></text>'
++      )
++    );
++    expect(measured.labels[0].text).toBe('Actor');
++    expect(measured.labels[0].fill).toBe('rgb(0, 0, 0)');
++    expect(auditGeometry(measured, fixture)).toEqual([]);
++    expect(auditContrast(measured).diagnostics).toEqual([]);
++  });
++  it.each([
++    '<tspan fill="white">Actor</tspan>',
++    '<tspan><tspan fill="white">Actor</tspan></tspan>',
++  ])(
++    'AG-02 measures actual white descendant paint instead of the black parent: %s',
++    async (content) => {
++      const measured = await sample(
++        actorSvg(
++          `<text data-label-placement="external" x="50" y="108" text-anchor="middle">${content}</text>`
++        )
++      );
++      expect(measured.labels[0].text).toBe('Actor');
++      expect(measured.labels[0].fill).toBe('rgb(255, 255, 255)');
++      const contrast = auditContrast(measured);
++      expect(contrast.diagnostics.some((diagnostic) => diagnostic.code === 'TEXT_CONTRAST')).toBe(
++        true
++      );
++      expect(contrast.minimumRatio).toBe(1);
++    }
++  );
++  it('AG-02 rejects heterogeneous visible SVG text runs without dropping any text', async () => {
++    await expect(
++      sample(
++        actorSvg(
++          '<text data-label-placement="external" x="50" y="108" text-anchor="middle">Act<tspan fill="white">or</tspan></text>'
++        )
++      )
++    ).rejects.toThrow(/heterogeneous SVG|SVG.*heterogeneous/i);
++  });
++  it.each([
++    'display:none',
++    'visibility:hidden',
++    'opacity:0',
++    'font-size:0',
++    'fill-opacity:0',
++    'stroke:white;stroke-width:6',
++  ])('AG-02 rejects hidden or unsupported descendant paint: %s', async (style) => {
++    await expect(
++      sample(
++        actorSvg(
++          `<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan>Act</tspan><tspan style="${style}">or</tspan></text>`
++        )
++      )
++    ).rejects.toThrow(/SVG label|SVG text/i);
++  });
++  it('AG-02 measures actual small descendant font metrics and retains 4.5:1', async () => {
++    const measured = await sample(
++      actorSvg(
++        '<text data-label-placement="external" x="50" y="108" text-anchor="middle" font-size="32"><tspan font-size="12" fill="#888">Actor</tspan></text>'
++      )
++    );
++    expect(measured.labels[0].fontSize).toBe(12);
++    expect(auditContrast(measured).diagnostics).toContainEqual(
++      expect.objectContaining({
++        code: 'TEXT_CONTRAST',
++        details: expect.objectContaining({ required: 4.5 }),
++      })
++    );
++  });
++  it('AG-02 retains the 3:1 threshold for homogeneous qualifying large descendant text', async () => {
++    const measured = await sample(
++      actorSvg(
++        '<text data-label-placement="external" x="50" y="125" text-anchor="middle"><tspan font-size="24" fill="#888">Actor</tspan></text>'
++      )
++    );
++    expect(measured.labels[0].fontSize).toBe(24);
++    expect(auditGeometry(measured, fixture)).toEqual([]);
++    const contrast = auditContrast(measured);
++    expect(contrast.minimumRatio).toBeGreaterThan(3);
++    expect(contrast.minimumRatio).toBeLessThan(4.5);
++    expect(contrast.diagnostics).toEqual([]);
++  });
++  it('AG-02 measures descendant fill opacity in contrast', async () => {
++    const measured = await sample(
++      actorSvg(
++        '<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan fill-opacity="0.5">Actor</tspan></text>'
++      )
++    );
++    expect(measured.labels[0].opacity).toBe(0.5);
++    expect(
++      auditContrast(measured).diagnostics.some((diagnostic) => diagnostic.code === 'TEXT_CONTRAST')
++    ).toBe(true);
++  });
++  it('AG-02 still rejects visible SVG labels omitted from selection', async () => {
++    const measured = await sample(actorSvg(), 'text:not([data-label-placement])');
++    expect(
++      measured.unsupported.some((message) => /outside the audited label selector/.test(message))
++    ).toBe(true);
++    expect(
++      auditGeometry(measured, fixture).some(
++        (diagnostic) => diagnostic.code === 'LABEL_TEXT_MISMATCH'
++      )
++    ).toBe(true);
++  });
+   it('measures all subpaths and excludes the genuinely invisible layout rectangle', async () => {
+     const measured = await sample(actorSvg());
+     expect(measured.nodes[0].parts).toHaveLength(6);
+--- prior-marker-freeze/skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts
++++ ag01-ag02-remediation/skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts
+@@ -35,6 +35,8 @@
+         display: 'block', visibility: 'visible', opacity: '1', fillOpacity: '1',
+         fill: 'rgb(255, 255, 255)', clipPath: 'none', maskImage: 'none', filter: 'none',
+         fontSize: '16px', fontWeight: '400', backgroundColor: 'rgb(255, 255, 255)',
++        fontFamily: 'Arial', fontStyle: 'normal', stroke: 'none', strokeOpacity: '1',
++        textShadow: 'none', textDecorationLine: 'none', textTransform: 'none', webkitTextStrokeWidth: '0px',
+         perspective: 'none', transform: 'none', mixBlendMode: 'normal',
+         paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px',
+         borderTopWidth: '0px', borderRightWidth: '0px', borderBottomWidth: '0px', borderLeftWidth: '0px',
+@@ -135,10 +137,20 @@
+     if (selector === shapeSelector) return [rect, edge, ...(labelContainersEnabled ? [edgeBox, titleBox] : []), ...(orphanFilledShape ? [orphanBox] : [])];
+     throw new Error('Unexpected selector: ' + selector);
+   };
++  const NodeFilter = { SHOW_TEXT: 4 };
+   const document = {
+     body,
+     querySelector: () => rootPresent ? svg : null,
+     querySelectorAll: () => Array.from({ length: rootCount }, () => svg),
++    createTreeWalker: (root, whatToShow) => {
++      if (whatToShow !== NodeFilter.SHOW_TEXT) throw new Error('Unexpected tree walker filter');
++      let read = false;
++      return { nextNode() {
++        if (read || !root.textContent) return null;
++        read = true;
++        return { parentElement: root, textContent: root.textContent };
++      } };
++    },
+   };
+   const getComputedStyle = (element) => element.style;
+ `;

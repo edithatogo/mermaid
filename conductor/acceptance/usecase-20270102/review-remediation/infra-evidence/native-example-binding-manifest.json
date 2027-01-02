@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2027-01-02T02:07:22.058220+00:00",
+  "repositoryHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "scope": "Independent static native Usecase example preservation; no provider/parser/browser execution.",
+  "files": {
+    "scripts/verify-native-examples.py": "2f11dbf781e36bf1a68cf2158a95f61133c864cc73da2e8c5f08a46faf15b943",
+    "tests/test_native_example_binding.py": "488feff2fe77f37a8b8d43f98c4e56f902e819aae8ef8103aaa84a2402e1703b"
+  },
+  "red": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_native_example_binding.py",
+      "-v"
+    ],
+    "exitCode": 1,
+    "reason": "Required standalone verifier does not exist yet. Rejection contracts are specified before implementation.",
+    "startedAt": "2027-01-02T02:05:41.846877+00:00",
+    "finishedAt": "2027-01-02T02:05:42.757325+00:00"
+  },
+  "green": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_native_example_binding.py",
+      "-v"
+    ],
+    "exitCode": 0,
+    "startedAt": "2027-01-02T02:06:48.393541+00:00",
+    "finishedAt": "2027-01-02T02:06:51.121980+00:00"
+  }
+}

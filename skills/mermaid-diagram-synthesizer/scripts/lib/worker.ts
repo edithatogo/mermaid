@@ -147,7 +147,28 @@ export function parseWorkerResponse(value: unknown): WorkerResponse {
   return { summary: object.summary, files };
 }
 
-export function assertAllowedPath(name: string, stage: SynthesisStage, filename: string): void {
+const nativeUsecaseRendering = [
+  'usecaseActor.ts',
+  'usecaseActorHollow.ts',
+  'usecaseActorAwesome.ts',
+  'usecaseActorIcon.ts',
+  'usecaseEllipse.ts',
+  'usecaseJsonTable.ts',
+  'usecaseBusiness.ts',
+  'usecaseShapes.spec.ts',
+].map((filename) => `packages/mermaid/src/rendering-util/rendering-elements/shapes/${filename}`);
+
+/** Existing production ownership is explicit; shared helpers are not a general edit surface. */
+export function existingProductionRenderingFiles(name: string): readonly string[] {
+  return name === 'usecase' ? nativeUsecaseRendering : [];
+}
+
+export function assertAllowedPath(
+  name: string,
+  stage: SynthesisStage,
+  filename: string,
+  existingProduction = false
+): void {
   if (!/^[a-z][\d_a-z-]{1,39}$/.test(name)) {
     throw new Error('Invalid diagram id.');
   }
@@ -170,7 +191,8 @@ export function assertAllowedPath(name: string, stage: SynthesisStage, filename:
       stage === 'grammar' &&
       !(
         /^(parser|validation)\//.test(local) ||
-        /(?:Types|Db|ModelBuilder)(?:\.spec)?\.ts$/.test(local)
+        /(?:Types|Db|ModelBuilder)(?:\.spec)?\.ts$/.test(local) ||
+        (existingProduction && (local === `${name}Diagram.ts` || local.endsWith('.spec.ts')))
       )
     ) {
       throw new Error(`Grammar worker cannot edit rendering files: ${filename}`);
@@ -183,6 +205,13 @@ export function assertAllowedPath(name: string, stage: SynthesisStage, filename:
     '.build/jsonSchema.ts',
   ];
   if (stage !== 'grammar' && wiring.includes(filename)) {
+    return;
+  }
+  if (
+    existingProduction &&
+    stage !== 'grammar' &&
+    existingProductionRenderingFiles(name).includes(filename)
+  ) {
     return;
   }
   if (
@@ -405,11 +434,12 @@ export async function applyProposal(
   root: string,
   name: string,
   stage: SynthesisStage,
-  response: WorkerResponse
+  response: WorkerResponse,
+  existingProduction = false
 ): Promise<string[]> {
   const validated: { absolute: string; file: ProposedFile }[] = [];
   for (const file of response.files) {
-    assertAllowedPath(name, stage, file.path);
+    assertAllowedPath(name, stage, file.path, existingProduction);
     const absolute = withinRoot(root, file.path);
     let cursor = path.dirname(absolute);
     while (cursor !== path.resolve(root)) {
@@ -461,7 +491,8 @@ export async function applyProposal(
 export async function currentStageFiles(
   root: string,
   name: string,
-  stage: SynthesisStage
+  stage: SynthesisStage,
+  existingProduction = false
 ): Promise<WorkerRequest['currentFiles']> {
   const prefix = `packages/mermaid/src/diagrams/${name}`;
   const paths: string[] = [];
@@ -489,7 +520,7 @@ export async function currentStageFiles(
         await walk(next);
       } else if (entry.isFile()) {
         try {
-          assertAllowedPath(name, stage, next);
+          assertAllowedPath(name, stage, next, existingProduction);
           paths.push(next);
         } catch {
           /* Another stage owns this file. */
@@ -504,6 +535,9 @@ export async function currentStageFiles(
       'packages/mermaid/src/schemas/config.schema.yaml',
       '.build/jsonSchema.ts'
     );
+    if (existingProduction) {
+      paths.push(...existingProductionRenderingFiles(name));
+    }
   }
   if (stage === 'quality') {
     paths.push(`packages/mermaid/src/docs/syntax/${name}.md`, `.changeset/conductor-${name}.md`);

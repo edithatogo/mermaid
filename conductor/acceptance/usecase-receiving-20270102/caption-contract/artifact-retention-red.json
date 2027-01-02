@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "purpose": "RED: standalone installed artifact upload omits the real caption/docs evidence directory",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_synthesis_workflow.py",
+    "-k",
+    "test_installed_upload_retains_caption_documentation_evidence_on_failure",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/usecase-caption-contract-repair",
+  "startedAt": "2027-01-02T06:52:36.412196+00:00",
+  "completedAt": "2027-01-02T06:52:36.602549+00:00",
+  "elapsedSeconds": 0.19035665200135554,
+  "exitCode": 1,
+  "source": {
+    "tests/test_synthesis_workflow.py": "cd7a2f56e90530a3d57ad078244503756d2a6fd780ae9c2cba9323a4b0408557",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "fe76a6680170605bc8a0109cd12b110735f4ff146e81415a714b3cbd1849c5fc"
+  },
+  "logSha256": "f9ad98a07abf5f7c5c636cbe2d3607804d28849d123d58ddc610636e198678bc"
+}

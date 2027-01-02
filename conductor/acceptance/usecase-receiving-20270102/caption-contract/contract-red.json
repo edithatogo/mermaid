@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "purpose": "RED: missing mandatory eight-cell caption/docs execution and missing exact command admission",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_production_target.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/usecase-caption-contract-repair",
+  "startedAt": "2027-01-02T06:46:50.247278+00:00",
+  "completedAt": "2027-01-02T06:46:50.445892+00:00",
+  "elapsedSeconds": 0.19861121400026605,
+  "exitCode": 1,
+  "source": {
+    "tests/test_production_target.py": "2fa75690ff196ec0aa9706f2478dcacce2364e4b15589fbcdadfe0fc29670842",
+    "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+    "conductor/task-catalog.json": "15315f4ce3166f7e0677b23d6cd0e59c084ff15eab620210bd130436cfa05089"
+  },
+  "logSha256": "89ed530543c736fec984db85a5c725ce23897b74569ee168a1b882d4f1890337"
+}

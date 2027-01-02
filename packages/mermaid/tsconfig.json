@@ -13,5 +13,5 @@
     "src/diagrams/class/classRenderer.js",
     "src/diagrams/eventmodeling/renderer.js"
   ],
-  "exclude": ["./src/diagrams/carepath/validation"]
+  "exclude": ["./src/diagrams/carepath/validation", "./src/diagrams/usecase/validation"]
 }

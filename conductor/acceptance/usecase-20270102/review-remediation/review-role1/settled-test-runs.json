@@ -1,0 +1,211 @@
+{
+  "recordedAt": "2027-01-02T02:12:48.730759+00:00",
+  "headCommit": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "sourceBefore": {
+    "scripts/verify-production-acceptance.py": {
+      "sha256": "163e26fe9fb5fab042e300204ef478d04dcb5c286d76ab62709946d95efc521a",
+      "bytes": 28037
+    },
+    "scripts/conductor-task.py": {
+      "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+      "bytes": 31153
+    },
+    "tests/test_final_admission.py": {
+      "sha256": "042d7c2bfccf2293427d4fa851743686820a6e6edef74906d61edbbfa76c0cfe",
+      "bytes": 35106
+    },
+    ".github/workflows/mermaid-conductor-synthesis.yml": {
+      "sha256": "050e370a7c86d0efcb1248e4df1f36945a2ba7a2c2456282839cc277a6d20b3e",
+      "bytes": 31375
+    },
+    "tests/test_synthesis_workflow.py": {
+      "sha256": "223ba4cf3e9b8984bbdc62af8e6a32cb60643c61a6fadbb88b46c06100f34566",
+      "bytes": 24924
+    },
+    "scripts/verify-native-examples.py": {
+      "sha256": "2f11dbf781e36bf1a68cf2158a95f61133c864cc73da2e8c5f08a46faf15b943",
+      "bytes": 9273
+    },
+    "tests/test_native_example_binding.py": {
+      "sha256": "488feff2fe77f37a8b8d43f98c4e56f902e819aae8ef8103aaa84a2402e1703b",
+      "bytes": 10018
+    },
+    "package.json": {
+      "sha256": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+      "bytes": 8305
+    },
+    ".build/types.ts": {
+      "sha256": "2f093d094cdc1bc2308bc79014f2f4080b073f4df903ee99eb93907206331318",
+      "bytes": 809
+    },
+    "packages/mermaid/tsconfig.json": {
+      "sha256": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+      "bytes": 490
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "95e0414171c2f1a3ec7f6da657e386de68c3d6f9bf868ab369b7ad7847c2b39f",
+      "bytes": 53807
+    },
+    "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd": {
+      "sha256": "6654579942a4defa90c8aabb465cf1d0fa38a21fde7189824bf1291ddfb75e9d",
+      "bytes": 437
+    },
+    "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd": {
+      "sha256": "2797e73a07aae40711cd3e108f135c1fef1232fc6285c3e1b3d646f1a4b657cb",
+      "bytes": 695
+    },
+    "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd": {
+      "sha256": "35540af431ef1fefb99040aa0ce75c487e4fa4db49a755c61cbfbd04fe37bcef",
+      "bytes": 460
+    },
+    "conductor/task-catalog.json": {
+      "sha256": "b343e3b1f2587659ef7687d9b7e5fbf20a15ab9dbda44407cdf3203b0095a4ea",
+      "bytes": 89265
+    },
+    "conductor/tasks/T03-10.md": {
+      "sha256": "e2f6ac40985bcd5a27bb3807eab3c3367ea3fef80d85e213b80f23e24ea6a765",
+      "bytes": 6059
+    },
+    "tests/test_production_target.py": {
+      "sha256": "525ba5b4166454fa896a43c9ae22622eaaef5f1efb3aff75ebcc04ae993c5516",
+      "bytes": 3359
+    }
+  },
+  "sourceAfter": {
+    "scripts/verify-production-acceptance.py": {
+      "sha256": "163e26fe9fb5fab042e300204ef478d04dcb5c286d76ab62709946d95efc521a",
+      "bytes": 28037
+    },
+    "scripts/conductor-task.py": {
+      "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+      "bytes": 31153
+    },
+    "tests/test_final_admission.py": {
+      "sha256": "042d7c2bfccf2293427d4fa851743686820a6e6edef74906d61edbbfa76c0cfe",
+      "bytes": 35106
+    },
+    ".github/workflows/mermaid-conductor-synthesis.yml": {
+      "sha256": "050e370a7c86d0efcb1248e4df1f36945a2ba7a2c2456282839cc277a6d20b3e",
+      "bytes": 31375
+    },
+    "tests/test_synthesis_workflow.py": {
+      "sha256": "223ba4cf3e9b8984bbdc62af8e6a32cb60643c61a6fadbb88b46c06100f34566",
+      "bytes": 24924
+    },
+    "scripts/verify-native-examples.py": {
+      "sha256": "2f11dbf781e36bf1a68cf2158a95f61133c864cc73da2e8c5f08a46faf15b943",
+      "bytes": 9273
+    },
+    "tests/test_native_example_binding.py": {
+      "sha256": "488feff2fe77f37a8b8d43f98c4e56f902e819aae8ef8103aaa84a2402e1703b",
+      "bytes": 10018
+    },
+    "package.json": {
+      "sha256": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+      "bytes": 8305
+    },
+    ".build/types.ts": {
+      "sha256": "2f093d094cdc1bc2308bc79014f2f4080b073f4df903ee99eb93907206331318",
+      "bytes": 809
+    },
+    "packages/mermaid/tsconfig.json": {
+      "sha256": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+      "bytes": 490
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "95e0414171c2f1a3ec7f6da657e386de68c3d6f9bf868ab369b7ad7847c2b39f",
+      "bytes": 53807
+    },
+    "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd": {
+      "sha256": "6654579942a4defa90c8aabb465cf1d0fa38a21fde7189824bf1291ddfb75e9d",
+      "bytes": 437
+    },
+    "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd": {
+      "sha256": "2797e73a07aae40711cd3e108f135c1fef1232fc6285c3e1b3d646f1a4b657cb",
+      "bytes": 695
+    },
+    "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd": {
+      "sha256": "35540af431ef1fefb99040aa0ce75c487e4fa4db49a755c61cbfbd04fe37bcef",
+      "bytes": 460
+    },
+    "conductor/task-catalog.json": {
+      "sha256": "b343e3b1f2587659ef7687d9b7e5fbf20a15ab9dbda44407cdf3203b0095a4ea",
+      "bytes": 89265
+    },
+    "conductor/tasks/T03-10.md": {
+      "sha256": "e2f6ac40985bcd5a27bb3807eab3c3367ea3fef80d85e213b80f23e24ea6a765",
+      "bytes": 6059
+    },
+    "tests/test_production_target.py": {
+      "sha256": "525ba5b4166454fa896a43c9ae22622eaaef5f1efb3aff75ebcc04ae993c5516",
+      "bytes": 3359
+    }
+  },
+  "sourcesUnchanged": true,
+  "results": [
+    {
+      "name": "test_final_admission",
+      "scope": "Independent bounded contract test; not production/provider/browser acceptance.",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_final_admission.py",
+        "-v"
+      ],
+      "startedAt": "2027-01-02T02:12:01.133261+00:00",
+      "finishedAt": "2027-01-02T02:12:48.722038+00:00",
+      "durationSeconds": 47.589,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/settled-test_final_admission.log",
+      "logSha256": "fbba71bb8ef9ee4bc3df5907852efa49b7c6d23b84e7c84d84fa4b86bc1a56a5"
+    },
+    {
+      "name": "test_synthesis_workflow",
+      "scope": "Independent bounded contract test; not production/provider/browser acceptance.",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_synthesis_workflow.py",
+        "-v"
+      ],
+      "startedAt": "2027-01-02T02:12:01.133779+00:00",
+      "finishedAt": "2027-01-02T02:12:30.698783+00:00",
+      "durationSeconds": 29.565,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/settled-test_synthesis_workflow.log",
+      "logSha256": "a921513b453bc640c6efd6d0bd3c77a02818bf7ecef658c4a853f888f07fbb56"
+    },
+    {
+      "name": "test_production_target",
+      "scope": "Independent bounded contract test; not production/provider/browser acceptance.",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_production_target.py",
+        "-v"
+      ],
+      "startedAt": "2027-01-02T02:12:01.135290+00:00",
+      "finishedAt": "2027-01-02T02:12:01.449011+00:00",
+      "durationSeconds": 0.314,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/settled-test_production_target.log",
+      "logSha256": "6c332e1743541f1bff7f5171b483fe296ca155af569eb93af7064b81668f1939"
+    }
+  ],
+  "repeatReason": "conductor-task.py allowlist changed during initial dependent suites; recheck settled exact hashes plus newly wired task contracts."
+}

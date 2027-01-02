@@ -56,9 +56,29 @@ export interface ShapeSample {
   opacity: number;
   approximate: boolean;
   approximationErrorPx?: number;
+  /** Opt-in composite nodes use real painted parts; polygon must be empty, never a proxy outline. */
+  parts?: PaintedGeometryPart[];
+}
+export interface PaintedGeometryPart {
+  id: string;
+  kind: 'fill' | 'stroke';
+  points: Point[];
+  /** One actual path fill operation. Points is empty; all contours retain implicit closure. */
+  region?: {
+    fillRule: 'nonzero' | 'evenodd';
+    contours: Point[][];
+  };
+  closed: boolean;
+  bounds: Bounds;
+  color: string;
+  opacity: number;
+  /** Screen-space width of a solid round-cap, round-join stroke under a similarity transform. */
+  strokeWidthPx?: number;
+  approximate: boolean;
+  approximationErrorPx: number;
 }
 export type NonNodeLabelOwner = { kind: 'edge'; id: string } | { kind: 'title'; id: string };
-export type LabelContainerSample = Omit<ShapeSample, 'nodeId' | 'ancestors'> & {
+export type LabelContainerSample = Omit<ShapeSample, 'nodeId' | 'ancestors' | 'parts'> & {
   containerId: string;
 };
 export interface LabelSample {
@@ -75,6 +95,10 @@ export interface LabelSample {
   opacity: number;
   fontSize: number;
   fontWeight: number;
+  /** Explicit external label of its enclosing composite node; all collision/viewport checks remain. */
+  placement?: 'external';
+  /** Measured solid CSS backgrounds, from outermost to innermost, for supported HTML labels. */
+  htmlBackgrounds?: { color: string; polygon: Point[]; bounds: Bounds }[];
 }
 export interface EdgeSample {
   id: string;
@@ -82,6 +106,19 @@ export interface EdgeSample {
   target: string;
   start: Point;
   end: Point;
+  /** Actual rendered marker terminal paint; path endpoints remain available above. */
+  startMarker?: MarkerEndpointSample;
+  endMarker?: MarkerEndpointSample;
+}
+export interface MarkerEndpointSample {
+  markerId: string;
+  point: Point;
+  /** Actual clipped painted polygons, including stroke caps and joins, in screen pixels. */
+  parts: PaintedGeometryPart[];
+  bounds: Bounds;
+  approximationErrorPx: number;
+  orientationDegrees: number;
+  markerUnits: 'strokeWidth' | 'userSpaceOnUse';
 }
 export interface ViewportSample {
   svgId: string;

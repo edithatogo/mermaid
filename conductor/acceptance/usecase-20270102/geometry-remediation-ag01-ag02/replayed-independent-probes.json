@@ -1,0 +1,276 @@
+{
+  "browserVersion": "159.0.8154.6",
+  "results": [
+    {
+      "name": "control",
+      "live": {
+        "computedD": "path(\"M 50 35 C 63 35 63 15 50 15 C 37 15 37 35 50 35 Z M 50 35 L 50 65 M 33 44 H 67 M 50 65 L 35 85 M 50 65 L 65 85\")",
+        "screenBounds": {
+          "minX": 41,
+          "minY": 23,
+          "maxX": 75,
+          "maxY": 93
+        },
+        "localBounds": {
+          "x": 33,
+          "y": 15,
+          "width": 34,
+          "height": 70
+        },
+        "livePathStart": {
+          "x": 50,
+          "y": 35
+        },
+        "labelTspanFill": null
+      },
+      "sampledActorBounds": {
+        "minX": 40,
+        "minY": 22.00021266937256,
+        "maxX": 76,
+        "maxY": 94
+      },
+      "sampledLabel": {
+        "id": "label-0",
+        "nodeId": "actor",
+        "placement": "external",
+        "text": "Actor",
+        "polygon": [
+          {
+            "x": 39.328125,
+            "y": 102
+          },
+          {
+            "x": 77.34375,
+            "y": 102
+          },
+          {
+            "x": 77.34375,
+            "y": 119
+          },
+          {
+            "x": 39.328125,
+            "y": 119
+          }
+        ],
+        "bounds": {
+          "minX": 39.328125,
+          "minY": 102,
+          "maxX": 77.34375,
+          "maxY": 119
+        },
+        "fill": "rgb(0, 0, 0)",
+        "opacity": 1,
+        "fontSize": 16,
+        "fontWeight": 400
+      },
+      "unsupported": [],
+      "geometryDiagnostics": [],
+      "contrast": {
+        "diagnostics": [],
+        "minimumRatio": 21,
+        "labels": 2
+      }
+    },
+    {
+      "name": "css-d-shifts-visible-composite-100px",
+      "live": {
+        "computedD": "path(\"M 150 35 C 163 35 163 15 150 15 C 137 15 137 35 150 35 Z M 150 35 L 150 65 M 133 44 H 167 M 150 65 L 135 85 M 150 65 L 165 85\")",
+        "screenBounds": {
+          "minX": 141,
+          "minY": 23,
+          "maxX": 175,
+          "maxY": 93
+        },
+        "localBounds": {
+          "x": 133,
+          "y": 15,
+          "width": 34,
+          "height": 70
+        },
+        "livePathStart": {
+          "x": 150,
+          "y": 35
+        },
+        "labelTspanFill": null
+      },
+      "sampledActorBounds": {
+        "minX": 140,
+        "minY": 22.00021266937256,
+        "maxX": 176,
+        "maxY": 94
+      },
+      "sampledLabel": {
+        "id": "label-0",
+        "nodeId": "actor",
+        "placement": "external",
+        "text": "Actor",
+        "polygon": [
+          {
+            "x": 39.328125,
+            "y": 102
+          },
+          {
+            "x": 77.34375,
+            "y": 102
+          },
+          {
+            "x": 77.34375,
+            "y": 119
+          },
+          {
+            "x": 39.328125,
+            "y": 119
+          }
+        ],
+        "bounds": {
+          "minX": 39.328125,
+          "minY": 102,
+          "maxX": 77.34375,
+          "maxY": 119
+        },
+        "fill": "rgb(0, 0, 0)",
+        "opacity": 1,
+        "fontSize": 16,
+        "fontWeight": 400
+      },
+      "unsupported": [],
+      "geometryDiagnostics": [
+        {
+          "code": "NODE_OVERLAP",
+          "message": "Unrelated audited containers overlap.",
+          "details": {
+            "fixture": "independent-actor-contract",
+            "node": "actor",
+            "other": "task",
+            "separatingTranslationPx": {
+              "x": -18,
+              "y": 0
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "independent-actor-contract",
+            "edge": "association",
+            "end": "source",
+            "node": "actor",
+            "point": {
+              "x": 59,
+              "y": 63
+            },
+            "distancePx": 81.73451516749222,
+            "requiredCorrectionPx": 79.73451516749222,
+            "nearestPerimeter": {
+              "x": 141,
+              "y": 52
+            },
+            "deltaPx": {
+              "x": 82,
+              "y": -11
+            }
+          }
+        }
+      ],
+      "contrast": {
+        "diagnostics": [],
+        "minimumRatio": 21,
+        "labels": 2
+      }
+    },
+    {
+      "name": "svg-label-tspan-color-override",
+      "live": {
+        "computedD": "path(\"M 50 35 C 63 35 63 15 50 15 C 37 15 37 35 50 35 Z M 50 35 L 50 65 M 33 44 H 67 M 50 65 L 35 85 M 50 65 L 65 85\")",
+        "screenBounds": {
+          "minX": 41,
+          "minY": 23,
+          "maxX": 75,
+          "maxY": 93
+        },
+        "localBounds": {
+          "x": 33,
+          "y": 15,
+          "width": 34,
+          "height": 70
+        },
+        "livePathStart": {
+          "x": 50,
+          "y": 35
+        },
+        "labelTspanFill": "rgb(255, 255, 255)"
+      },
+      "sampledActorBounds": {
+        "minX": 40,
+        "minY": 22.00021266937256,
+        "maxX": 76,
+        "maxY": 94
+      },
+      "sampledLabel": {
+        "id": "label-0",
+        "nodeId": "actor",
+        "placement": "external",
+        "text": "Actor",
+        "polygon": [
+          {
+            "x": 39.328125,
+            "y": 102
+          },
+          {
+            "x": 77.34375,
+            "y": 102
+          },
+          {
+            "x": 77.34375,
+            "y": 119
+          },
+          {
+            "x": 39.328125,
+            "y": 119
+          }
+        ],
+        "bounds": {
+          "minX": 39.328125,
+          "minY": 102,
+          "maxX": 77.34375,
+          "maxY": 119
+        },
+        "fill": "rgb(255, 255, 255)",
+        "opacity": 1,
+        "fontSize": 16,
+        "fontWeight": 400
+      },
+      "unsupported": [],
+      "geometryDiagnostics": [],
+      "contrast": {
+        "diagnostics": [
+          {
+            "code": "TEXT_CONTRAST",
+            "message": "Label label-0 contrast 1.000 is below 4.5:1.",
+            "details": {
+              "label": "label-0",
+              "text": "Actor",
+              "ratio": 1,
+              "required": 4.5,
+              "foreground": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "background": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              }
+            }
+          }
+        ],
+        "minimumRatio": 1,
+        "labels": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "final-workflow-followup",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_synthesis_workflow.CheckpointValidatorTests",
+    "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_restores_exact_parser_distribution_inputs",
+    "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_or_missing_parser_distribution_inputs",
+    "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_original_archive_bytes",
+    "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source"
+  ],
+  "cwd": "/workspace/scratch/275e81ef0fff/mermaid/tests",
+  "startedAt": "2027-01-02T02:37:43.861937+00:00",
+  "finishedAt": "2027-01-02T02:37:48.893107+00:00",
+  "durationSeconds": 5.031,
+  "exitCode": 0,
+  "sourcesUnchanged": true,
+  "sourceBefore": {
+    ".github/workflows/mermaid-conductor-synthesis.yml": "18a253411b87be07e7ac501e15bd40b6fce2d2984bad7bba037ee0e7186fa80f",
+    "tests/test_synthesis_workflow.py": "2f92f8aa13933ed937c467593573be279bcb80c4caaa5c10f72c884497f7f344",
+    "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+    "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+    "tests/test_final_admission.py": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e"
+  },
+  "sourceAfter": {
+    ".github/workflows/mermaid-conductor-synthesis.yml": "18a253411b87be07e7ac501e15bd40b6fce2d2984bad7bba037ee0e7186fa80f",
+    "tests/test_synthesis_workflow.py": "2f92f8aa13933ed937c467593573be279bcb80c4caaa5c10f72c884497f7f344",
+    "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+    "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+    "tests/test_final_admission.py": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e"
+  },
+  "log": "/workspace/scratch/275e81ef0fff/review-role1/final-workflow-followup.log",
+  "logSha256": "98c1b345f64ea2da4c6eaf5fddf88c2bc08875689894bf9e2aa16f0ec7a7046f"
+}

@@ -35,12 +35,20 @@ const browserFixture = String.raw`
         display: 'block', visibility: 'visible', opacity: '1', fillOpacity: '1',
         fill: 'rgb(255, 255, 255)', clipPath: 'none', maskImage: 'none', filter: 'none',
         fontSize: '16px', fontWeight: '400', backgroundColor: 'rgb(255, 255, 255)',
-        perspective: 'none', transform: 'none',
+        fontFamily: 'Arial', fontStyle: 'normal', stroke: 'none', strokeOpacity: '1',
+        textShadow: 'none', textDecorationLine: 'none', textTransform: 'none', webkitTextStrokeWidth: '0px',
+        perspective: 'none', transform: 'none', mixBlendMode: 'normal',
         paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px',
         borderTopWidth: '0px', borderRightWidth: '0px', borderBottomWidth: '0px', borderLeftWidth: '0px',
       };
     }
     getAttribute(name) { return this.attributes[name] ?? null; }
+    contains(element) {
+      for (let current = element; current; current = current.parentElement) {
+        if (current === this) return true;
+      }
+      return false;
+    }
     matches(selector) { return this instanceof SVGRectElement && selector === shapeSelector; }
     closest(selector) {
       if (selector === '.cli-node') {
@@ -56,6 +64,7 @@ const browserFixture = String.raw`
       return null;
     }
   }
+  class HTMLElement extends Element {}
   class SVGGraphicsElement extends Element {
     getBBox() { return this.box; }
     getCTM() { return ctmOverride === undefined ? fixtureMatrix() : ctmOverride; }
@@ -119,6 +128,7 @@ const browserFixture = String.raw`
   node.querySelector = (selector) => selector === shapeSelector ? rect : null;
   svg.querySelector = () => null;
   svg.querySelectorAll = (selector) => {
+    if (selector === 'foreignObject') return [];
     if (selector === '.cli-node') return [node];
     if (selector === 'g[data-label-container]') return labelContainersEnabled ? [edgeContainer, titleContainer] : [];
     if (selector === 'text') return [label, edgeLabel, titleLabel];
@@ -127,10 +137,20 @@ const browserFixture = String.raw`
     if (selector === shapeSelector) return [rect, edge, ...(labelContainersEnabled ? [edgeBox, titleBox] : []), ...(orphanFilledShape ? [orphanBox] : [])];
     throw new Error('Unexpected selector: ' + selector);
   };
+  const NodeFilter = { SHOW_TEXT: 4 };
   const document = {
     body,
     querySelector: () => rootPresent ? svg : null,
     querySelectorAll: () => Array.from({ length: rootCount }, () => svg),
+    createTreeWalker: (root, whatToShow) => {
+      if (whatToShow !== NodeFilter.SHOW_TEXT) throw new Error('Unexpected tree walker filter');
+      let read = false;
+      return { nextNode() {
+        if (read || !root.textContent) return null;
+        read = true;
+        return { parentElement: root, textContent: root.textContent };
+      } };
+    },
   };
   const getComputedStyle = (element) => element.style;
 `;

@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/production-worker.test.ts
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:42:29
+   Duration  2.98s (transform 953ms, setup 0ms, import 2.02s, tests 274ms, environment 0ms)
+

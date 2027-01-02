@@ -1,0 +1,77 @@
+FFFF
+======================================================================
+FAIL: test_existing_production_mode_reaches_checkpoint_validator (tests.test_synthesis_workflow.CheckpointValidatorTests.test_existing_production_mode_reaches_checkpoint_validator) (kind='existing-production')
+Run the workflow's real Node wrapper against a recording module.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 75, in test_existing_production_mode_reaches_checkpoint_validator
+    self.assertEqual(observed, [str(root), 'usecase', [], expected])
+AssertionError: Lists differ: ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []] != ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], True]
+
+Second list contains 1 additional elements.
+First extra element 3:
+True
+
+- ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []]
++ ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], True]
+?                                                     ++++++
+
+
+======================================================================
+FAIL: test_existing_production_mode_reaches_checkpoint_validator (tests.test_synthesis_workflow.CheckpointValidatorTests.test_existing_production_mode_reaches_checkpoint_validator) (kind='new-diagram')
+Run the workflow's real Node wrapper against a recording module.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 75, in test_existing_production_mode_reaches_checkpoint_validator
+    self.assertEqual(observed, [str(root), 'usecase', [], expected])
+AssertionError: Lists differ: ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []] != ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], False]
+
+Second list contains 1 additional elements.
+First extra element 3:
+False
+
+- ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []]
++ ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], False]
+?                                                     +++++++
+
+
+======================================================================
+FAIL: test_existing_production_mode_reaches_checkpoint_validator (tests.test_synthesis_workflow.CheckpointValidatorTests.test_existing_production_mode_reaches_checkpoint_validator) (kind='adopted-grammar')
+Run the workflow's real Node wrapper against a recording module.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 75, in test_existing_production_mode_reaches_checkpoint_validator
+    self.assertEqual(observed, [str(root), 'usecase', [], expected])
+AssertionError: Lists differ: ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []] != ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], False]
+
+Second list contains 1 additional elements.
+First extra element 3:
+False
+
+- ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []]
++ ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], False]
+?                                                     +++++++
+
+
+======================================================================
+FAIL: test_existing_production_mode_reaches_checkpoint_validator (tests.test_synthesis_workflow.CheckpointValidatorTests.test_existing_production_mode_reaches_checkpoint_validator) (kind=None)
+Run the workflow's real Node wrapper against a recording module.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 75, in test_existing_production_mode_reaches_checkpoint_validator
+    self.assertEqual(observed, [str(root), 'usecase', [], expected])
+AssertionError: Lists differ: ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []] != ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], False]
+
+Second list contains 1 additional elements.
+First extra element 3:
+False
+
+- ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', []]
++ ['/tmp/checkpoint-validator-ef6cgm5e', 'usecase', [], False]
+?                                                     +++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.849s
+
+FAILED (failures=4)

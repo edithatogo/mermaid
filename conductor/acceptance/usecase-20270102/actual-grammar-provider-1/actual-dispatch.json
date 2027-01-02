@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T02:04:34.936866+00:00",
+  "providerTask": "/root/usecase_grammar_provider",
+  "requestSha256": "7d3a28f711704f41c14b765f8b26cfc66f0a79dcfc880eb4480d89a813c6ab99",
+  "requestId": "14bb3ff95ba54c8b8c1378e1dc8dafbb",
+  "nativeRun": 53232710535,
+  "sourceCommit": "379433c1caa099d4d53da9fb88827d351a1c3563",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "scope": "Actual collaboration.spawn_agent dispatch with complete live deferred request; response and phase acceptance pending."
+}

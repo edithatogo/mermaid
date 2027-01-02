@@ -1,0 +1,40 @@
+test_each_rendering_phase_requires_full_native_build_before_consumer_types (test_final_admission.FinalAdmissionTests.test_each_rendering_phase_requires_full_native_build_before_consumer_types) ... 
+  test_each_rendering_phase_requires_full_native_build_before_consumer_types (test_final_admission.FinalAdmissionTests.test_each_rendering_phase_requires_full_native_build_before_consumer_types) (phase='layout') ... FAIL
+  test_each_rendering_phase_requires_full_native_build_before_consumer_types (test_final_admission.FinalAdmissionTests.test_each_rendering_phase_requires_full_native_build_before_consumer_types) (phase='quality') ... FAIL
+
+======================================================================
+FAIL: test_each_rendering_phase_requires_full_native_build_before_consumer_types (test_final_admission.FinalAdmissionTests.test_each_rendering_phase_requires_full_native_build_before_consumer_types) (phase='layout')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 182, in test_each_rendering_phase_requires_full_native_build_before_consumer_types
+    self.assertEqual(result.returncode, 2, result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_each_rendering_phase_requires_full_native_build_before_consumer_types (test_final_admission.FinalAdmissionTests.test_each_rendering_phase_requires_full_native_build_before_consumer_types) (phase='quality')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 182, in test_each_rendering_phase_requires_full_native_build_before_consumer_types
+    self.assertEqual(result.returncode, 2, result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.037s
+
+FAILED (failures=2)

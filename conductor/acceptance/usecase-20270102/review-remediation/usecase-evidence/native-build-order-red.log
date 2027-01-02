@@ -1,0 +1,47 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/orchestration.test.ts -t retains the exact baseline
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ ❯ tests/orchestration.test.ts (66 tests | 1 failed | 65 skipped) 2099ms
+     × retains the exact baseline and mode through sequential provider phases and archive 2096ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/orchestration.test.ts > Existing production requalification > retains the exact baseline and mode through sequential provider phases and archive
+AssertionError: expected { gate: 'diagram-tests', …(1) } to deeply equal { gate: 'native-build', …(1) }
+
+- Expected
++ Received
+
+  {
+    "args": [
+-     "build",
++     "exec",
++     "vitest",
++     "run",
++     "packages/mermaid/src/diagrams/sample",
+    ],
+-   "gate": "native-build",
++   "gate": "diagram-tests",
+  }
+
+ ❯ tests/orchestration.test.ts:672:36
+    670|     for (const { gates } of nativeStages) {
+    671|       const typeIndex = gates.findIndex(({ gate }) => gate === 'reposi…
+    672|       expect(gates[typeIndex - 1]).toEqual({ gate: 'native-build', arg…
+       |                                    ^
+    673|       expect(gates[typeIndex - 2].gate).toBe('diagram-tests');
+    674|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 skipped (66)
+   Start at  13:14:13
+   Duration  4.78s (transform 1.17s, setup 0ms, import 2.09s, tests 2.10s, environment 0ms)
+

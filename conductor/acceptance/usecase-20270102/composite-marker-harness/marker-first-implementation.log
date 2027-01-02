@@ -1,0 +1,39 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run --reporter=verbose tests/marker-geometry.test.ts
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the native point tip instead of its correctly shortened centerline 608ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > derives changed marker size and reference from actual DOM geometry, without a trim table 133ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the actual native start triangle 105ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors auto-start-reverse for one marker shared at both ends 88ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies markerUnits strokeWidth using the actual edge style 77ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMaxYMin meet alignment 43ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMinYMax slice alignment 48ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and none alignment 68ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > transforms the measured tip through the actual edge CTM 50ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses the exact final cubic tangent for auto orientation 49ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors a fixed numeric marker orientation 35ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > clips marker paint to the actual default marker viewport 43ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses unclipped paint when marker overflow is explicitly visible 47ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native extension including its actual miter stroke and viewport clipping 28ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures native circle marker paint including viewport-clipped stroke 81ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native cross with relative line commands 32ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2 28ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2.001 46ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 0 36ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 1 42ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 2 25ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 3 28ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 4 40ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 5 46ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 6 23ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  13:26:12
+   Duration  4.61s (transform 366ms, setup 0ms, import 1.60s, tests 2.50s, environment 4ms)
+

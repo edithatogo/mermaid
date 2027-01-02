@@ -62,13 +62,15 @@ jobs:
           if file.is_symlink():
               raise SystemExit('Control must be a regular tracked file')
           control = json.loads(file.read_text())
-          permitted = {'schemaVersion', 'name', 'spec', 'topology', 'track', 'previousRunId', 'response', 'reopenQuality'}
+          permitted = {'schemaVersion', 'name', 'spec', 'topology', 'track', 'previousRunId', 'response', 'reopenQuality', 'requalifyExisting'}
           if (not isinstance(control, dict) or set(control) - permitted
               or control.get('schemaVersion') != 1
               or not isinstance(control.get('name'), str)
               or not re.fullmatch(r'[a-z][a-z0-9_-]{1,39}', control['name'])
               or not isinstance(control.get('spec'), str) or not 1 <= len(control['spec'].strip()) <= 32000):
               raise SystemExit('Invalid synthesis control')
+          if 'requalifyExisting' in control and type(control['requalifyExisting']) is not bool:
+              raise SystemExit('Existing-production mode must be a boolean')
           track = control.get('track')
           previous = control.get('previousRunId')
           if track is not None and (not isinstance(track, str) or not re.fullmatch(r'diagram_[a-z0-9_-]+', track)):
@@ -161,7 +163,9 @@ jobs:
           npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
           npm exec --prefix skills/mermaid-diagram-synthesizer -- playwright install --with-deps chromium
           bash scripts/bootstrap-conductor.sh
-          pnpm build
+          # Test-first source may deliberately require the provider's missing factories.
+          # Bootstrap runtime bundles only; full native types/build remain phase and task gates.
+          pnpm build:esbuild
           git config user.name 'Conductor Automation'
           git config user.email 'conductor@users.noreply.github.com'
 
@@ -170,7 +174,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, re, shutil, subprocess, tempfile
+          import hashlib, importlib.util, json, os, re, shutil, subprocess, tempfile
           from pathlib import Path
 
           evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
@@ -220,6 +224,39 @@ jobs:
                           or historical_runtime.exists() or historical_runtime.is_symlink()):
                       raise SystemExit('Original source must leave runtime restoration separate from tracked files')
                   shutil.copytree(restore / 'runtime', historical_runtime)
+                  # Restore only actual captured generated/dependency inputs whose bytes
+                  # remain available unchanged. Never copy receiving source over Git history.
+                  spec = importlib.util.spec_from_file_location('historical_bundle_inputs',
+                                                               Path('scripts/conductor-task.py'))
+                  binding = importlib.util.module_from_spec(spec)
+                  spec.loader.exec_module(binding)
+                  capture = json.loads((historical_runtime / control['track'] / 'candidate/source-inputs.json').read_text())
+                  restored_sources = []
+                  for name, record in capture['inputs'].items():
+                      if name.startswith('(') or (':' in name and not name.startswith('build-helper:')):
+                          continue
+                      relative = (name.removeprefix('build-helper:') if name.startswith('build-helper:')
+                                  else binding.source_path(name.split('?', 1)[0]))
+                      target = historical / relative
+                      if target.is_file():
+                          continue
+                      if not (relative.startswith('packages/parser/src/language/generated/')
+                              or relative.startswith('packages/parser/dist/')
+                              or 'node_modules' in Path(relative).parts):
+                          raise SystemExit(f'Missing authoritative historical source: {relative}')
+                      content = binding.bundle_bytes(Path.cwd(), relative)
+                      if (content is None or len(content) != record.get('bytes')
+                              or hashlib.sha256(content).hexdigest() != record.get('sha256')):
+                          raise SystemExit(f'Exact historical generated/dependency input unavailable: {relative}')
+                      if not target.resolve().is_relative_to(historical.resolve()) or target.is_symlink():
+                          raise SystemExit('Unsafe historical source-input destination')
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(content)
+                      restored_sources.append({'path': relative, 'sha256': record['sha256'], 'bytes': len(content)})
+                  (evidence / 'reopen-restored-source-inputs.json').write_text(json.dumps({
+                      'scope': 'Identical captured generated/dependency bytes only; authoritative source comes from Git.',
+                      'inputs': restored_sources,
+                  }, indent=2)+'\n')
                   (evidence / 'reopen-original-source.json').write_text(json.dumps({
                       'schemaVersion': 1, 'originalRunId': control['previousRunId'], 'track': archived,
                       'auditedSourceCommit': original, 'receivingSourceCommit': receiving,
@@ -247,7 +284,12 @@ jobs:
                          '--root', '.', '--name', control['name'], '--spec', control['spec']]
               if control.get('topology'):
                   command += ['--topology', control['topology']]
-              command += ['--resume', control['track']] if control.get('track') else ['--adopt-existing']
+              if control.get('track'):
+                  command += ['--resume', control['track']]
+              if control.get('requalifyExisting'):
+                  command += ['--requalify-existing']
+              elif not control.get('track'):
+                  command += ['--adopt-existing']
               if 'reopenQuality' in control:
                   command += ['--reopen-quality', control['reopenQuality']]
               process = subprocess.run(command, text=True, capture_output=True, check=False)
@@ -287,7 +329,8 @@ jobs:
           import { readFile } from 'node:fs/promises';
           import { validateResumeChanges } from './skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts';
           const metadata = JSON.parse(await readFile(`${process.argv[1]}/metadata.json`, 'utf8'));
-          await validateResumeChanges(process.cwd(), metadata.diagramId, metadata.pendingChanges);
+          await validateResumeChanges(process.cwd(), metadata.diagramId, metadata.pendingChanges,
+            metadata.qualificationKind === 'existing-production');
           """
           subprocess.run(['node', '--import', 'tsx', '--input-type=module', '--eval', validator,
                           outcome['track']], check=True)

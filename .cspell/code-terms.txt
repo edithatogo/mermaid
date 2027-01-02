@@ -124,6 +124,8 @@ readmodel
 reinit
 rels
 reqs
+requalification
+requalify
 resetframe
 rewritelinks
 rgba

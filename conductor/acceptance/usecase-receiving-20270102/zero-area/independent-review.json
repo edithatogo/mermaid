@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T06:41:12.016021+00:00",
+  "reviewer": {
+    "agent": "/root/provider_review",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null,
+    "independence": "Separate reviewer; no original author source edits. Exact external semantic delta copied only into isolated review tree."
+  },
+  "verdict": "qualified_minimal_zero_area_fail_closed_patch",
+  "blockingFindings": [],
+  "genuineMeasurementDefect": true,
+  "currentlyDemonstratedProductionBlocker": false,
+  "scope": {
+    "files": [
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "previousSha256": "43ff5829a75bd80ed6685a2ddb8cbe571652cc0e01a0d5deab650818000b594a",
+        "sha256": "5ae127e53eada32169f8917516ef864d3870a6706ca7fb90431a9dd24abbc03e"
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+        "previousSha256": "3aca235294f4513f2d9030fd9776491600fba45a7d7e5a3c86df10a702364547",
+        "sha256": "28faf989d0c1a40cb19f0eda397832124bfb680ab8e6afefd3aae424990f10e7"
+      }
+    ],
+    "patchSha256": "a32bf38af57f251782c84a7252bb39f257cf05028553d7f45035b19c3ba0a517",
+    "externalFrozenSource": "/workspace/scratch/275e81ef0fff/rough-fill-geometry-evidence/final-source-attempt-1",
+    "localReviewRoot": "/workspace/scratch/3ba0dbd6c5e0/mermaid-zero-area-review",
+    "mainAndExternalWorkspacesReadOnly": true,
+    "rootApplyCheckPassed": true,
+    "providerInvocation": false,
+    "phaseAcceptance": false
+  },
+  "findings": [
+    {
+      "id": "ZERO-AREA-01",
+      "fact": "A closed collinear cubic has nonzero x/y bounds but no two-dimensional filled interior. Existing simple-fill classification accepted it; independent actual Chromium probes on either side were false while the geometry rejection assertion failed.",
+      "rootCause": "Self-crossing-only region classification leaves a zero-area simple polygon on the ordinary polygon route, which validates nonzero bounds but does not certify nonzero fill paint.",
+      "evidence": "independent-red.log; first failed assertion follows successful native isPointInFill controls."
+    },
+    {
+      "id": "ZERO-AREA-02",
+      "fact": "A 0.0004-coordinate cubic offset creates a real thin fill that Chromium reports painted at the independent probe, while computed/rounded sampling can be collinear. Existing audit incorrectly accepted the uncertifiable sampled fill.",
+      "rootCause": "The same zero-area sampled contour bypasses the region uncertainty checks. Dropping it as no paint would also be incorrect, because the native thin fill exists.",
+      "evidence": "independent-red.log; second failed assertion follows successful native isPointInFill true control."
+    }
+  ],
+  "repairAssessment": {
+    "minimalSemanticDelta": "Rename the existing classification helper to needsFillRegion; retain its existing proper-crossing test, then calculate translated doubled signed area and route exact zero-area contours through the existing region validator. The contour remains represented; no bounds or hull replace its paint.",
+    "correctness": "Region validation fails closed on coincident/reversing segments or lack of a certifiable visible boundary. Existing nonzero simple contours and existing compound/self-crossing routes retain their behavior. Exact-zero detection adds conservative rejection; it does not make unsupported geometry pass.",
+    "limits": "This is a bounded repair for sampled exact-zero area, not a universal proof for all near-degenerate contours. Existing verified browser-profile and serialization assumptions remain."
+  },
+  "preservation": {
+    "endpointPx": 2,
+    "maximumApproximationPx": 0.1,
+    "curveAndRegionPointCap": 4096,
+    "regionContourCap": 256,
+    "regionIntersectionCap": 4096,
+    "unchangedCoreFiles": {
+      "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+      "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+      "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05",
+      "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts": "02e4ba670e532bdeea8fa5f97e1be69deda8454aa1a57dc320b9717e2ab6b0b4"
+    },
+    "existingWindingTestsBytePreserved": true,
+    "addedTests": 2,
+    "existingCompositeTestsBytePreserved": true,
+    "holesWindingOpacity": "Original hole/cancellation, self-crossing lobes, internal seam, single-paint opacity and separate-paint opacity cases all pass in the 109-case run. No opacity, winding arithmetic, boundary witness, contrast, visibility, ownership or marker policy code changed.",
+    "adversarialControls": "Full original focused corpus retained: real 1.9/2.1 and 2/2.001 endpoint boundaries, 0.1 precision/4096 exhaustion, serialization/profile failures, coincident/reversing/contact cases, effective CSS paint, hidden labels and unsupported transforms/dashes."
+  },
+  "execution": {
+    "red": {
+      "receipt": "independent-red-execution.json",
+      "receiptSha256": "82a477e4654040bb491836ba63f517b4fb0c0efc7d7d9718d3733bedc6d244ca",
+      "failed": 2,
+      "skipped": 27,
+      "scope": "Only the two new regressions; both native controls pass before rejection assertions fail."
+    },
+    "green": {
+      "receipt": "independent-green-execution.json",
+      "receiptSha256": "0bef89c876aa431a71027a7a5116aaf0c0325b581e6538848370f418281a67b7",
+      "passed": 109,
+      "failed": 0,
+      "skipped": 0,
+      "suites": [
+        {
+          "file": "composite-geometry.test.ts",
+          "passed": 80,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "file": "winding-geometry.test.ts",
+          "passed": 29,
+          "failed": 0,
+          "pending": 0
+        }
+      ],
+      "sourceUnchanged": true
+    },
+    "browser": "chromium/159.0.8154.6",
+    "vitest": "4.1.11",
+    "fullQualityMatrixRun": false,
+    "fuzzRun": false,
+    "optionalTestsRemain": false
+  },
+  "standards": {
+    "url": "https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty",
+    "sections": [
+      "13.4.1",
+      "13.4.2"
+    ],
+    "observed": "SVG fill is determined from shape outlines and the fill rule across subpaths, not from a nonzero bounding rectangle. The zero-width mathematical outline itself is included in the abstract fill area; the tests independently distinguish absent off-contour interior from an actual thin filled interior.",
+    "retrievalReference": "turn879955742view0"
+  },
+  "receivingLimits": [
+    "This review qualifies the exact two-file guarded harness delta only. It does not revise the already frozen 27-file provider response or claim any Conductor phase accepted.",
+    "The current native production candidate was not shown to fail because of this zero-area issue; no new production blocker is asserted. This corrects a demonstrated acceptance-oracle defect.",
+    "Parent owns integration, hosted sequential qualification, panel/required checks and protected receiving."
+  ]
+}

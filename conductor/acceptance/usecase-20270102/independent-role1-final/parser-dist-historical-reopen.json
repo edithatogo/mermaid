@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T02:34:33.278446+00:00",
+  "scope": "Independent structural/workflow fixture with actual hosted input path shape; not a production or provider execution claim.",
+  "sourceSha256": {
+    ".github/workflows/mermaid-conductor-synthesis.yml": "56247a2b4893a100d8d3a4e708da2f569f0f3ead462eb57e9a265c5a29d47158",
+    "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+    "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+    "tests/test_synthesis_workflow.py": "69239aa9bcbaf3149876973c833d9a2b1983aa9c124f8b7ee15711162f8eebb1",
+    "tests/test_final_admission.py": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e"
+  },
+  "actualHostedSourceManifest": "/workspace/scratch/275e81ef0fff/usecase-hosted/53232710535/runtime/diagram_usecase_20270102_78011916/baseline/source-inputs.json",
+  "actualManifestSha256": "a303d1dad10d974c9def5dca3c7623937fc40b327f0f8a9d7de69e9ef820b5c1",
+  "actualParserDistInputCount": 32,
+  "actualExampleInput": "../parser/dist/mermaid-parser.core.mjs",
+  "fixtureCaptureValidBeforeReopen": true,
+  "fixtureAdmissionExit": 0,
+  "fixtureAdmissionResult": {
+    "schemaVersion": 1,
+    "status": "pass",
+    "diagram": "carepath",
+    "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+    "blockers": [],
+    "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+  },
+  "restoreExit": 0,
+  "controllerExit": 1,
+  "controllerInvoked": false,
+  "stderr": "Preparing worktree (detached HEAD 00de1bc)\nMissing authoritative historical source: packages/parser/dist/mermaid-parser.core.mjs\n",
+  "confirmed": true
+}

@@ -48,7 +48,10 @@ export default tseslint.config(
     },
   },
   {
-    files: ['packages/mermaid/src/diagrams/carepath/validation/**/*.ts'],
+    files: [
+      'packages/mermaid/src/diagrams/carepath/validation/**/*.ts',
+      'packages/mermaid/src/diagrams/usecase/validation/**/*.ts',
+    ],
     languageOptions: {
       parserOptions: {
         project: ['./packages/mermaid/tsconfig.validation.json'],
@@ -190,6 +193,7 @@ export default tseslint.config(
       '**/docs/**',
       '**/__mocks__/**',
       'packages/mermaid/src/diagrams/carepath/validation/**',
+      'packages/mermaid/src/diagrams/usecase/validation/**',
     ],
     plugins: {
       // Browser-compatibility lint for web/ES APIs.

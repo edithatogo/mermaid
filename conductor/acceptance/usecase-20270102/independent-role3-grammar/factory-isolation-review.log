@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /workspace/scratch/275e81ef0fff/usecase-provider-grammar2
+
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  13:43:26
+   Duration  14.96s (transform 7.70s, setup 180ms, import 10.81s, tests 1.01s, environment 2.01s)
+

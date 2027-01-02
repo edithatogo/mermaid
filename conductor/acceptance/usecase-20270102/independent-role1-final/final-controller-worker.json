@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "name": "final-controller-worker",
+  "scope": "Independent bounded infrastructure contracts; no native build, provider, browser or production acceptance.",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "tests/production-worker.test.ts",
+    "tests/orchestration.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/275e81ef0fff/review-role1/final-controller-results.json"
+  ],
+  "cwd": "/workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer",
+  "startedAt": "2027-01-02T02:34:55.146726+00:00",
+  "finishedAt": "2027-01-02T02:37:07.539133+00:00",
+  "durationSeconds": 132.393,
+  "exitCode": 0,
+  "log": "/workspace/scratch/275e81ef0fff/review-role1/final-controller-worker.log",
+  "logSha256": "429e07e3d28f9906ebdbc80e6cbbc33ddee21f0bfef7f241fa697a7314c3cb1e",
+  "sourceBefore": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": {
+      "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+      "bytes": 25807
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+      "bytes": 54924
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts": {
+      "sha256": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33",
+      "bytes": 5131
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/lib/process.ts": {
+      "sha256": "5a710643484f63a00db51ba84937dd438621cffb15e6fded9d15fd3b64f8a336",
+      "bytes": 2639
+    },
+    "skills/mermaid-diagram-synthesizer/tests/production-worker.test.ts": {
+      "sha256": "cc9611679ff493717c84e79205691db1d2607b57d68d8b008c0de4150d01cb78",
+      "bytes": 5070
+    },
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": {
+      "sha256": "046a4aaab0c1f949167ca682edf3a762c376dda936be4a4a93346f753a5eefaf",
+      "bytes": 65415
+    }
+  },
+  "sourceAfter": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": {
+      "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+      "bytes": 25807
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+      "bytes": 54924
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts": {
+      "sha256": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33",
+      "bytes": 5131
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/lib/process.ts": {
+      "sha256": "5a710643484f63a00db51ba84937dd438621cffb15e6fded9d15fd3b64f8a336",
+      "bytes": 2639
+    },
+    "skills/mermaid-diagram-synthesizer/tests/production-worker.test.ts": {
+      "sha256": "cc9611679ff493717c84e79205691db1d2607b57d68d8b008c0de4150d01cb78",
+      "bytes": 5070
+    },
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": {
+      "sha256": "046a4aaab0c1f949167ca682edf3a762c376dda936be4a4a93346f753a5eefaf",
+      "bytes": 65415
+    }
+  },
+  "sourcesUnchanged": true
+}

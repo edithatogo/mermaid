@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Bounded caption/docs contract qualification; no production-browser acceptance claimed",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_production_target.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/usecase-caption-contract-repair",
+  "startedAt": "2027-01-02T06:48:22.217340+00:00",
+  "completedAt": "2027-01-02T06:48:22.425749+00:00",
+  "elapsedSeconds": 0.2084363529975235,
+  "exitCode": 0,
+  "sourceBefore": {
+    "tests/test_production_target.py": "2fa75690ff196ec0aa9706f2478dcacce2364e4b15589fbcdadfe0fc29670842",
+    "scripts/conductor-task.py": "28f7b125acfb30c094a99196e4efb152f1c598c1cea731cda75066050cf9df3c",
+    "conductor/task-catalog.json": "d64c9c55eac35f66644ac485dbbdd254972678a63b075f756056801ef3da5d48",
+    "conductor/tasks/T03-10.md": "5df96d8b5744c62dd472c1073b364f3e5b0fa94b63f0ebbdbca658e68c8d17d6"
+  },
+  "sourceAfter": {
+    "tests/test_production_target.py": "2fa75690ff196ec0aa9706f2478dcacce2364e4b15589fbcdadfe0fc29670842",
+    "scripts/conductor-task.py": "28f7b125acfb30c094a99196e4efb152f1c598c1cea731cda75066050cf9df3c",
+    "conductor/task-catalog.json": "d64c9c55eac35f66644ac485dbbdd254972678a63b075f756056801ef3da5d48",
+    "conductor/tasks/T03-10.md": "5df96d8b5744c62dd472c1073b364f3e5b0fa94b63f0ebbdbca658e68c8d17d6"
+  },
+  "sourceStable": true,
+  "logSha256": "2e97d081ce33b9836728ae817b104c55360e0460c7f6669cf9dccb8795b3b466"
+}

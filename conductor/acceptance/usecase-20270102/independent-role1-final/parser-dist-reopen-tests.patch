@@ -1,0 +1,80 @@
+--- a/tests/test_synthesis_workflow.py
++++ b/tests/test_synthesis_workflow.py
+@@ -206,6 +206,77 @@
+     def assert_passes(self, result):
+         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+ 
++    def capture_parser_distribution_input(self):
++        """Model the physical parser/dist inputs emitted by the real hosted build."""
++        old_key = '../parser/src/language/generated/module.ts'
++        new_key = '../parser/dist/mermaid-parser.core.mjs'
++        old_path = 'packages/parser/src/language/generated/module.ts'
++        new_path = 'packages/parser/dist/mermaid-parser.core.mjs'
++        runtime = self.restore / 'runtime' / self.track / 'candidate'
++        source_file = runtime / 'source-inputs.json'
++        source = json.loads(source_file.read_text())
++        source['inputs'][new_key] = source['inputs'].pop(old_key)
++        checksum = hashlib.sha256(json.dumps(source['inputs'], ensure_ascii=False,
++                                             separators=(',', ':')).encode()).hexdigest()
++        source['sourceManifestSha256'] = checksum
++        source_file.write_text(json.dumps(source))
++        metafile = runtime / 'metafile.json'
++        metadata = json.loads(metafile.read_text())
++        metadata['inputs'][new_path] = metadata['inputs'].pop(old_path)
++        for output in metadata['outputs'].values():
++            output['inputs'][new_path] = output['inputs'].pop(old_path)
++        metafile.write_text(json.dumps(metadata))
++        snapshot_file = runtime / 'bundle-snapshot.json'
++        snapshot = json.loads(snapshot_file.read_text())
++        snapshot['build']['sourceRevision'] = source['sourceCommit'] + ':inputs-sha256:' + checksum
++        for output in snapshot['outputs'].values():
++            output['modules'] = [new_path if name == old_path else name
++                                 for name in output['modules']]
++        snapshot_file.write_text(json.dumps(snapshot))
++        target = self.root / new_path
++        target.parent.mkdir(parents=True, exist_ok=True)
++        content = (self.root / old_path).read_bytes()
++        target.write_bytes(content)
++        return new_path, content
++
++    def test_reopen_restores_exact_parser_distribution_inputs(self):
++        relative, content = self.capture_parser_distribution_input()
++        self.reopen('Requalify with the original exact parser package output.')
++        self.assert_passes(self.run_step(RESTORE))
++        # The complete input/output graph is valid before the historical replay.
++        audit = ADMISSION.FinalAdmissionTests().call(self.root)
++        self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
++        self.assert_passes(self.run_step(CONTROLLER))
++        restored = json.loads((self.evidence / 'reopen-restored-source-inputs.json').read_text())
++        self.assertIn({'path': relative, 'sha256': hashlib.sha256(content).hexdigest(),
++                       'bytes': len(content)}, restored['inputs'])
++        history = json.loads((self.evidence / 'reopen-original-source.json').read_text())
++        self.assertEqual((Path(history['auditRoot']) / relative).read_bytes(), content)
++        self.assertEqual((self.root / relative).read_bytes(), content)
++        self.assertTrue((self.evidence / 'controller-invocation.json').is_file())
++
++    def test_reopen_rejects_changed_or_missing_parser_distribution_inputs(self):
++        relative, content = self.capture_parser_distribution_input()
++        self.reopen('Keep parser package provenance exact.')
++        self.assert_passes(self.run_step(RESTORE))
++        target = self.root / relative
++        for change in ('modified', 'missing'):
++            with self.subTest(change=change):
++                receiving = b'// receiving parser build differs from captured bytes\n'
++                if change == 'modified':
++                    target.write_bytes(receiving)
++                else:
++                    target.unlink()
++                result = self.run_step(CONTROLLER)
++                self.assertNotEqual(result.returncode, 0)
++                self.assertIn('Exact historical generated/dependency input unavailable: ' + relative,
++                              result.stderr)
++                self.assertFalse((self.evidence / 'controller-invocation.json').exists())
++                if change == 'modified':
++                    self.assertEqual(target.read_bytes(), receiving)
++                else:
++                    self.assertFalse(target.exists())
++
+     def reopen(self, reason='Repair the required beta documentation.'):
+         self.control['reopenQuality'] = reason
+         self.save_control()

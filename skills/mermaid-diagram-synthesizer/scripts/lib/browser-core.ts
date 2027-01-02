@@ -241,11 +241,15 @@ export async function sampleGeometry(
   page: Page,
   overrides: Partial<GeometrySelectors> = {}
 ): Promise<GeometrySample> {
+  const browser = typeof page.context === 'function' ? page.context().browser?.() : null;
+  const browserProfile = browser
+    ? `${browser.browserType().name()}/${browser.version()}`
+    : undefined;
   // Keep this import in browser-owned source, as with loadBrowserRuntime.
   // Serializing a host-transformed callback can retain free helpers such as
   // tsx's __name, even when every authored dependency appears local.
   return page.evaluate(`(async () => {
     const sampler = await import(${JSON.stringify(samplingModuleUrl)});
-    return sampler.sampleGeometry(${JSON.stringify({ ...defaultSelectors, ...overrides })});
+    return sampler.sampleGeometry(${JSON.stringify({ ...defaultSelectors, ...overrides })}, ${JSON.stringify(browserProfile)});
   })()`);
 }

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "scope": "Test-first preparation and infrastructure regressions. Production Usecase factories deliberately absent at this checkpoint.",
+  "productionAccepted": false,
+  "providerExecuted": false,
+  "observed": {
+    "instanceIsolationRed": {
+      "failed": 4
+    },
+    "catalogTargetRed": {
+      "tests": 3,
+      "failingSubcases": 11
+    },
+    "catalogTargetGreen": {
+      "passed": 3
+    },
+    "workerScopeRed": {
+      "passed": 6,
+      "failed": 4
+    },
+    "workerScopeGreen": {
+      "passed": 10
+    },
+    "hostedModeRed": {
+      "passed": 1,
+      "failed": 1
+    },
+    "hostedModeGreen": {
+      "passed": 21
+    },
+    "controllerFullBeforeFinalRegression": {
+      "passed": 65
+    },
+    "controllerFinalSelection": {
+      "passed": 8,
+      "filtered": 58
+    },
+    "admissionFinal": {
+      "passed": 23
+    }
+  },
+  "limitations": [
+    "No production grammar/browser/bundle acceptance at preparation.",
+    "Controller full65 result preceded one additional worker integration regression; final8 selected mode tests cover that change.",
+    "Pinned dependency install failed in native prepare with esbuild EPIPE; full native build remains required."
+  ]
+}

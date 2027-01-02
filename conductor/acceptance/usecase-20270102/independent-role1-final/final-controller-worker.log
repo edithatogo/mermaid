@@ -1,0 +1,65 @@
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/production-worker.test.ts tests/orchestration.test.ts --reporter=default --reporter=json --outputFile=/workspace/scratch/275e81ef0fff/review-role1/final-controller-results.json
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ ✓ tests/orchestration.test.ts (66 tests) 125568ms
+     ✓ passes requests through an argv worker without shell interpolation  1390ms
+     ✓ retains exact provider bytes and refuses to consume the same attempt twice  726ms
+     ✓ recognizes a deferred request only when its saved bytes match the exact invocation  660ms
+     ✓ resolves the actual tsx loader and executes the real grammar gate  1237ms
+     ✓ rejects oversized output even if a process races to a zero exit  315ms
+     ✓ retains the exact baseline and mode through sequential provider phases and archive  3012ms
+     ✓ rejects conflicting creation modes without changing the repository  344ms
+     ✓ rejects unregistered source before creating a track  560ms
+     ✓ rejects missing parser source before creating a track  535ms
+     ✓ rejects untracked detector source before creating a track  1043ms
+     ✓ resumes its recorded mode without a flag and rejects explicit mode drift or competing tracks  5484ms
+     ✓ rejects changed baseline identity even when metadata was committed  1616ms
+     ✓ rejects removed baseline identity even when metadata was committed  1066ms
+     ✓ preserves the archived bytes and earlier phases, pauses attempt three, and resumes its exact reason without a flag  5654ms
+     ✓ rejects an empty or oversized reason without changing repository bytes (0)  3250ms
+     ✓ rejects an empty or oversized reason without changing repository bytes (1)  4167ms
+     ✓ rejects an empty or oversized reason without changing repository bytes (2)  3579ms
+     ✓ rejects missing resume before mutation  3764ms
+     ✓ rejects wrong diagram before mutation  1943ms
+     ✓ rejects wrong specification before mutation  2952ms
+     ✓ rejects dirty tracked before mutation  2936ms
+     ✓ rejects dirty untracked before mutation  2577ms
+     ✓ rejects dirty index before mutation  2885ms
+     ✓ rejects active twin before mutation  2395ms
+     ✓ rejects an archive with exhausted without mutating it  3285ms
+     ✓ rejects an archive with fractional attempts without mutating it  3203ms
+     ✓ rejects an archive with incomplete status without mutating it  3315ms
+     ✓ rejects an archive with incomplete phase without mutating it  2989ms
+     ✓ rejects an archive with pending changes without mutating it  2762ms
+     ✓ rejects an archive with pending provider without mutating it  2957ms
+     ✓ rejects an archive with missing receipt without mutating it  4427ms
+     ✓ rejects an archive with reordered receipts without mutating it  2386ms
+     ✓ rejects an archive with blob receipt without mutating it  2165ms
+     ✓ rejects an archive with unrelated commit receipt without mutating it  2812ms
+     ✓ restores the exact archive, registry, capabilities and index after an injected history write failure  2513ms
+     ✓ restores the exact archive, registry, capabilities and index after an injected git commit failure  3220ms
+     ✓ keeps working and staged acceptance withdrawn if a later archive commit fails  3779ms
+     ✓ accepts 2000 Unicode code points, retains the total attempt budget, and leaves no capability when repairs fail  4725ms
+     ✓ preserves the existing no-flag completed archive resume behavior  2014ms
+     ✓ exposes the CLI flag and requires --resume before creating any track  3240ms
+     ✓ refreshes configuration context before a failed layout repair pauses, then resumes the exact request  4580ms
+     ✓ retains a rejected deferred response and uses the next bounded repair attempt  4957ms
+     ✓ checkpoints an outstanding provider without accepting a phase or consuming a repair, then resumes its exact request  2688ms
+     ✓ rejects committed source drift while a provider request is outstanding  1418ms
+     ✓ adopts existing unregistered grammar only when explicitly requested and preserves its source  863ms
+     ✓ archives accepted state and persists all receipts and capability records with controlled gates  2412ms
+     ✓ blocks an incomplete quality-gate sequence after five attempts  2655ms
+     ✓ records a blocked missing-provider state and durable context commit receipt without consuming a repair  1061ms
+ ✓ tests/production-worker.test.ts (13 tests) 73ms
+
+ Test Files  2 passed (2)
+      Tests  79 passed (79)
+   Start at  13:34:57
+   Duration  129.87s (transform 1.65s, setup 0ms, import 3.26s, tests 125.64s, environment 0ms)
+
+JSON report written to /workspace/scratch/275e81ef0fff/review-role1/final-controller-results.json
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

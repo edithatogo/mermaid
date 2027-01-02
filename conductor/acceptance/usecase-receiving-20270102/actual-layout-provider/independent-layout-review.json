@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-actual-layout-provider-review",
+  "reviewer": "/root/workflow_review",
+  "recordedAt": "2027-01-02T06:42:23.639098+00:00",
+  "verdict": "approve_proposal_for_ordered_qualification_with_acceptance_hold",
+  "programmeOrPhaseAcceptanceClaimed": false,
+  "scope": {
+    "sourceEdits": false,
+    "githubWrites": false,
+    "newBrowserOrProductTestRuns": false,
+    "method": "Read-only manual source/contract review, exact request/response comparison, retained receipt inspection and independent SHA-256 verification.",
+    "excluded": "This review does not certify the separately authored harness/lint changes, all programme tasks, standards beyond the declared Usecase UML subset, or protected receiving."
+  },
+  "identity": {
+    "requestId": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+    "requestSha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+    "requestMetadataSha256": "f13df5545a78bf7f4125a1b5fa1d21ad541e93a79af991fe3e0039280fcb08d5",
+    "responseSha256": "9a857cd7271dfef23619fe54c6ab1a40e27033dfcb46d067ec8a04a9598cdbb1",
+    "responseBytes": 224900,
+    "responseFileCount": 27,
+    "responseFileManifestSha256": "d0f157a10ccc67890b1b453f6e5021125d933eefcc261adc95bc539ca0c86551",
+    "completionProvenanceSha256": "242372d0f4b10de286aa1805e59965c1e67eae67da9e43bf6ad2e6f2038d161c",
+    "dispatchSha256": "efbde6d60d99bea830947edae7ceacddd2078ff9509fc43cc2d533beb6eb05ae",
+    "canonicalBuildSourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+    "sourceBaseCommit": "cd257fdd7440ca86484ccd8a1bacdfb578d943fd",
+    "receivingEnvelopeSha256": "d404460005cf813a79068b8cf003f9b5acb34b08836d9d664ae71a2aa9577320",
+    "envelopeResponseEqualsFrozenResponse": true,
+    "publicationReportedByRoot": {
+      "commit": "87bed2012a33df6d880714c8e8eaedc57ee87847",
+      "tree": "3d69f455d974ce7823f3c612792b0ab311533738",
+      "independentlyVerifiedOnGitHubInThisReview": false
+    }
+  },
+  "checks": [
+    {
+      "name": "Exact response and scope",
+      "result": "pass",
+      "detail": "All 27 complete-file contents match the reviewed candidate. All 18 existing-file SHA preconditions match the original request; nine new paths have null preconditions. All 49 original request content hashes verify. The other 31 requested paths remain byte-identical. No harness, unrelated diagram, detector/configuration or registration change is proposed."
+    },
+    {
+      "name": "Existing model, parser and instance isolation",
+      "result": "preserved_by_source_comparison",
+      "detail": "Production tokens, parser, visitor, model builder, DB, definition factory, shared parsing helper binding and isolation tests remain unchanged. Legacy AST publication now aliases the existing canonical parser publisher; its only semantic difference from the duplicate is null-prototype key maps, and an added regression checks detached snapshots. No new global model/metadata storage was introduced."
+    },
+    {
+      "name": "Existing syntax and examples",
+      "result": "pass",
+      "detail": "The three original browser fixture source strings are exact and minimum counts never decrease; boundary node count rises from 7 to 9. Four further fixtures add native actor variants, JSON, business/stereotype and long/Unicode coverage. The canonical documentation page is unchanged from the reviewed base and all 24 snippet hashes match the independent inventory. Expected labels include duplicates and Unicode."
+    },
+    {
+      "name": "Valid underscore identity repair",
+      "result": "pass",
+      "detail": "The actual lexer admits word identifiers. usecaseDomFragment now preserves already safe fragments, including leading/trailing underscores. Parsed actor and explicit relationship IDs remain distinct through layout and owner annotation. Retained native RED/GREEN used identical tests; actual Chromium RED/GREEN compare complete identity/name/source/target tuples with unchanged cardinality and uniqueness checks."
+    },
+    {
+      "name": "Missing-icon fallback paint repair",
+      "result": "pass",
+      "detail": "The extra stroke:none applies only to the unavailable-icon fallback rectangle, whose original inline stroke-width is already 0px. Question-mark text, inherited theme fill and outer icon frame remain. The exact final shape-spec hash was used for both RED and final GREEN; all seven geometry fixture counts and label multisets remain identical after this fix."
+    },
+    {
+      "name": "Real paint, attachments and shared helpers",
+      "result": "no_blocking_semantic_defect_found",
+      "detail": "Actor glyph paths/dimensions, hollow variant, silhouette contours, business markers and registered-icon handling remain. Hidden layout rectangles remain solely layout bounds; attachment uses visible measured glyph paint and native SVG tests. Attachment repair retains interior ports, semantic edges, native curve/marker construction and fails after two unsuccessful reconstructions. Ellipse fitting expands real label containment, empty JSON key text removal preserves row data, and visible Rough body fills retain theme-derived colors/outlines. Shared actor implementation is lazily loaded with the target-owned geometry module."
+    },
+    {
+      "name": "Acceptance tests and thresholds",
+      "result": "no_relaxation_found",
+      "detail": "No added skip/only/todo/expected-failure control or test suppression was found. Existing renderer assertions remain. Documentation SVG assertions and factory assertions remain equivalent. The former invisible-layout-rectangle intersection assertion is replaced by four-direction actual-paint tests for all four actor variants while preserving equal-footprint checks, consistent with the explicit request. Grammar remains 1000 cases per family, exclusive 15ms, timeout120000; existing eight look/theme cells, 2px clearance, 0.1px envelope, 4096 geometry cap and strict <500 eager-byte growth are not changed by this response. Production attachment sampling is not a replacement certificate for the independent geometry gate."
+    },
+    {
+      "name": "Build binding",
+      "result": "pass",
+      "detail": "Independently hashed all 2567 captured physical inputs and 115 candidate outputs. All nine compiled proposal runtime files match the frozen response. The legacy AST compatibility export and validation/test-only files are correctly outside the release entry build. Verified all 112 retained baseline outputs, equal builder/options identities, and recalculated transitive static eager bytes: baseline755325, candidate754448, delta-877."
+    }
+  ],
+  "verifiedDevelopmentEvidence": {
+    "nativeTests": {
+      "files": 3,
+      "passed": 58,
+      "skipped": 0,
+      "receipt": "final-native-layout-regressions.json"
+    },
+    "geometry": {
+      "fixtures": 7,
+      "look": "classic",
+      "theme": "default",
+      "browser": "chromium/159.0.8154.6",
+      "status": "pass",
+      "diagnostics": 0,
+      "receipt": "native-geometry-final2-diagnostic.json"
+    },
+    "lintAndFormat": {
+      "scope": "Four newly edited provider files only",
+      "status": "pass",
+      "receipts": [
+        "final-four-file-eslint.json",
+        "final-four-file-prettier.json"
+      ]
+    },
+    "bundle": {
+      "baselineBytes": 755325,
+      "candidateBytes": 754448,
+      "deltaBytes": -877,
+      "strictGrowthLimitBytes": 500,
+      "receipt": "final2-bundle-diagnostic.json"
+    },
+    "sameTestRedGreen": {
+      "identifier": true,
+      "fallback": true
+    },
+    "provenance": "Dispatch/completion records bind the original request to the existing authorized collaboration provider; they report zero additional paid invocations. This reviewer made no provider or billing API call."
+  },
+  "findings": [
+    {
+      "id": "ACTUAL_LAYOUT_REVIEW_001",
+      "severity": "acceptance_hold",
+      "taskIds": [
+        "T03-10",
+        "T04-08",
+        "T04-09"
+      ],
+      "artifact": "caption-wiring-finding.json"
+    }
+  ],
+  "specificUnresolvedAcceptanceRequirements": [
+    {
+      "taskIds": [
+        "T02-12",
+        "T04-08"
+      ],
+      "requirement": "Fresh ordered grammar/fuzz/isolation receipts on the applied proposal; do not reuse prior task passes.",
+      "retainedFailure": "mermaid-usecase/conductor/.runtime/receiving-candidate5/gates.json records VALID_FUZZ_FAILURE: 569.619ms is not less than15ms, after one valid generated case. No claim is made that this proposal resolved or reproduced that timing failure."
+    },
+    {
+      "taskIds": [
+        "T03-09"
+      ],
+      "requirement": "Strict final typecheck, complete required native/integration checks and hosted full-scope qualification for the actual integrated source. The 58 local tests are not a typecheck or all-repository receipt."
+    },
+    {
+      "taskIds": [
+        "T03-10",
+        "T04-08"
+      ],
+      "requirement": "All seven fixtures in all eight existing look/theme cells, actual accessibility/axe, defensive checks and unchanged geometry/bundle gates; plus enforced real caption/docs receipts identified in ACTUAL_LAYOUT_REVIEW_001. The single classic/default diagnostic does not cover the full matrix."
+    },
+    {
+      "taskIds": [
+        "T04-07",
+        "T04-08",
+        "T04-09"
+      ],
+      "requirement": "Controller must apply the exact response against original preconditions, execute the full ordered phase gates, retain failed and successful receipts, bind them to the actual accepted source and archive completion. The initial published commit intentionally retains request bytes and is not itself the final applied product snapshot."
+    }
+  ],
+  "reviewArtifacts": {
+    "source-binding.json": "30bcb460429cd920eb4a11b6e7151f60004d8411086e25b585b0725dcae57c39",
+    "build-binding.json": "2e720c225c6fc6871b6c1b09dc558822dd6fab1ce488039b961ecbcfab5e3b1d",
+    "baseline-binding.json": "f31b7b1d685c40a44383eecbba81333cfd84f7c1b21d02a880752381fc4aa8e5",
+    "receipt-binding.json": "c8e303250911d68e30ec2687fe3895cf3a2a430bb476d86eea16b43b7b7fae0f",
+    "test-delta.json": "d39d25434accebad10e1d51bed97af83abaeb732c79702c2cae874d997e8d1d0",
+    "caption-wiring-finding.json": "38dcce757d2da46d9b3b9dad1c454e3c1cbb02124a970f59d70b255f953844d8"
+  }
+}

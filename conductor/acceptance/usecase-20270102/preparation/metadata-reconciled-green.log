@@ -1,0 +1,8 @@
+test_overlay_can_be_checked_without_a_conductor_installation (test_conductor_setup.ConductorSetupTests.test_overlay_can_be_checked_without_a_conductor_installation) ... ok
+test_bootstrap_accepts_pinned_conductor_from_local_git_mirror (test_conductor_setup.ConductorSetupTests.test_bootstrap_accepts_pinned_conductor_from_local_git_mirror)
+The registered URL must remain the trusted upstream, despite a local transport mirror. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.133s
+
+OK

@@ -1,0 +1,18 @@
+test_explicit_existing_production_mode_is_admitted_and_forwarded (test_synthesis_workflow.SynthesisWorkflowTests.test_explicit_existing_production_mode_is_admitted_and_forwarded) ... FAIL
+test_existing_production_mode_rejects_non_boolean_values (test_synthesis_workflow.SynthesisWorkflowTests.test_existing_production_mode_rejects_non_boolean_values) ... ok
+
+======================================================================
+FAIL: test_explicit_existing_production_mode_is_admitted_and_forwarded (test_synthesis_workflow.SynthesisWorkflowTests.test_explicit_existing_production_mode_is_admitted_and_forwarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 192, in test_explicit_existing_production_mode_is_admitted_and_forwarded
+    self.assert_passes(self.run_step(ADMIT))
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 164, in assert_passes
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Invalid synthesis control
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.121s
+
+FAILED (failures=1)

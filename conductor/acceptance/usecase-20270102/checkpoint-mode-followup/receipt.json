@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-02T02:29:52.403161+00:00",
+  "scope": "Hosted checkpoint wrapper propagates existing-production ownership mode to the unchanged validator; wrapper fixture only.",
+  "red": {
+    "testCases": 1,
+    "failedSubcases": 4
+  },
+  "green": {
+    "testCases": 1,
+    "passedSubcases": 4
+  },
+  "productionAccepted": false,
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "sha256": "56247a2b4893a100d8d3a4e708da2f569f0f3ead462eb57e9a265c5a29d47158"
+    },
+    {
+      "path": "tests/test_synthesis_workflow.py",
+      "sha256": "69239aa9bcbaf3149876973c833d9a2b1983aa9c124f8b7ee15711162f8eebb1"
+    }
+  ]
+}

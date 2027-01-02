@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T02:22:44.208542+00:00",
+  "sourceBase": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "scope": "Independent review and test-first infrastructure remediation; actual production acceptance remains pending.",
+  "sourceSha256": {
+    "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+    "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+    "scripts/verify-native-examples.py": "2f11dbf781e36bf1a68cf2158a95f61133c864cc73da2e8c5f08a46faf15b943",
+    "tests/test_final_admission.py": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e",
+    "tests/test_native_example_binding.py": "488feff2fe77f37a8b8d43f98c4e56f902e819aae8ef8103aaa84a2402e1703b",
+    "tests/test_production_target.py": "525ba5b4166454fa896a43c9ae22622eaaef5f1efb3aff75ebcc04ae993c5516",
+    "tests/test_synthesis_workflow.py": "223ba4cf3e9b8984bbdc62af8e6a32cb60643c61a6fadbb88b46c06100f34566",
+    ".github/workflows/mermaid-conductor-synthesis.yml": "050e370a7c86d0efcb1248e4df1f36945a2ba7a2c2456282839cc277a6d20b3e",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+    "skills/mermaid-diagram-synthesizer/tests/production-worker.test.ts": "cc9611679ff493717c84e79205691db1d2607b57d68d8b008c0de4150d01cb78",
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": "046a4aaab0c1f949167ca682edf3a762c376dda936be4a4a93346f753a5eefaf",
+    "conductor/task-catalog.json": "cb8e31cb67804069b64cbf57b685f2020b5ab0679f273bbc58d58ce61ab4e3e8"
+  },
+  "observed": {
+    "sourceAdmission": {
+      "passed": 30
+    },
+    "controllerAndWorker": {
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0
+    },
+    "sourceClosureWorkflow": {
+      "passed": 21
+    },
+    "nativeExampleBinding": {
+      "passed": 12
+    },
+    "productionTargetAndAllowlist": {
+      "passed": 5
+    },
+    "earlierFullPython": {
+      "passed": 155,
+      "note": "Precedes the added native-build admission regression and one task-runner test; not the final current-source full suite."
+    }
+  },
+  "independentReview": {
+    "role1": "Source-provenance repair verified; native-build follow-on finding repaired after the included changes-requested report and awaiting independent recheck."
+  },
+  "productionAccepted": false,
+  "grammarProviderResponseAccepted": false
+}

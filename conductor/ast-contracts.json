@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302",
-  "extractedAt": "2027-01-01T14:52:54.446Z",
+  "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430",
+  "extractedAt": "2027-01-02T02:01:00.320Z",
   "contracts": [
     {
       "name": "DiagramDefinition",

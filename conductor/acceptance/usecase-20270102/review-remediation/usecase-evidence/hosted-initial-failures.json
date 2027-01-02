@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "headCommit": "1dae2e49f92d1349abedcad78015e37cc3da3430",
+  "repository": "edithatogo/mermaid",
+  "runs": [
+    {
+      "id": 53232714668,
+      "name": "Dependency Review",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 45,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714668/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714668/logs",
+      "workflow_id": 472835067
+    },
+    {
+      "id": 53232714744,
+      "name": "Triage labels",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 39,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714744/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714744/logs",
+      "workflow_id": 476745479
+    },
+    {
+      "id": 53232714718,
+      "name": "autofix.ci",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 40,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714718/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714718/logs",
+      "workflow_id": 476745477
+    },
+    {
+      "id": 53232714745,
+      "name": "Build Vitepress docs",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 42,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714745/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714745/logs",
+      "workflow_id": 472835071
+    },
+    {
+      "id": 53232714784,
+      "name": "Lint",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 83,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714784/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714784/logs",
+      "workflow_id": 471567669
+    },
+    {
+      "id": 53232714696,
+      "name": "Unit Tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 83,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714696/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714696/logs",
+      "workflow_id": 471567670
+    },
+    {
+      "id": 53232714670,
+      "name": "E2E",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 40,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714670/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714670/logs",
+      "workflow_id": 476745482
+    },
+    {
+      "id": 53232714695,
+      "name": "Installed Mermaid Conductor acceptance",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 81,
+      "jobs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714695/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/mermaid/actions/runs/53232714695/logs",
+      "workflow_id": 475640341
+    }
+  ],
+  "records": [
+    {
+      "jobId": 164849306626,
+      "url": "https://github.com/edithatogo/mermaid/actions",
+      "errors": [
+        "2027-01-02T02:01:45.9835464Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(2,10): error TS2305: Module '\"./usecaseDb.js\"' has no exported member 'createUsecaseDb'.",
+        "2027-01-02T02:01:45.9845231Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(3,10): error TS2305: Module '\"./parser/usecase.chevrotain.js\"' has no exported member 'createUsecaseParser'.",
+        "2027-01-02T02:01:45.9848548Z . prepare: Error: Failed to build types for mermaid",
+        "2027-01-02T02:01:46.1446794Z ##[error]Process completed with exit code 1."
+      ],
+      "scope": "Original hosted failure, before actual provider implemented the missing factories."
+    },
+    {
+      "jobId": 164849306549,
+      "url": "https://github.com/edithatogo/mermaid/actions",
+      "errors": [
+        "2027-01-02T02:01:37.0724651Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(2,10): error TS2305: Module '\"./usecaseDb.js\"' has no exported member 'createUsecaseDb'.",
+        "2027-01-02T02:01:37.0740130Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(3,10): error TS2305: Module '\"./parser/usecase.chevrotain.js\"' has no exported member 'createUsecaseParser'.",
+        "2027-01-02T02:01:37.0743651Z . prepare: Error: Failed to build types for mermaid",
+        "2027-01-02T02:01:37.2341756Z ##[error]Process completed with exit code 1."
+      ],
+      "scope": "Original hosted failure, before actual provider implemented the missing factories."
+    },
+    {
+      "jobId": 164849306866,
+      "url": "https://github.com/edithatogo/mermaid/actions",
+      "errors": [
+        "2027-01-02T02:02:52.2271042Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(2,10): error TS2305: Module '\"./usecaseDb.js\"' has no exported member 'createUsecaseDb'.",
+        "2027-01-02T02:02:52.2282067Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(3,10): error TS2305: Module '\"./parser/usecase.chevrotain.js\"' has no exported member 'createUsecaseParser'.",
+        "2027-01-02T02:02:52.2286792Z . prepare: Error: Failed to build types for mermaid",
+        "2027-01-02T02:02:52.3450055Z ##[error]Process completed with exit code 1."
+      ],
+      "scope": "Original hosted failure, before actual provider implemented the missing factories."
+    },
+    {
+      "jobId": 164849306504,
+      "url": "https://github.com/edithatogo/mermaid/actions",
+      "errors": [
+        "2027-01-02T02:02:13.9468966Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(2,10): error TS2305: Module '\"./usecaseDb.js\"' has no exported member 'createUsecaseDb'.",
+        "2027-01-02T02:02:13.9479342Z ##[error]. prepare: packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(3,10): error TS2305: Module '\"./parser/usecase.chevrotain.js\"' has no exported member 'createUsecaseParser'.",
+        "2027-01-02T02:02:13.9489424Z . prepare: Error: Failed to build types for mermaid",
+        "2027-01-02T02:02:14.1055694Z ##[error]Process completed with exit code 1."
+      ],
+      "scope": "Original hosted failure, before actual provider implemented the missing factories."
+    },
+    {
+      "jobId": 164849306468,
+      "url": "https://github.com/edithatogo/mermaid/actions",
+      "errors": [
+        "2027-01-02T02:05:23.0657501Z ##[error]packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(2,10): error TS2305: Module '\"./usecaseDb.js\"' has no exported member 'createUsecaseDb'.",
+        "2027-01-02T02:05:23.0672063Z ##[error]packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts(3,10): error TS2305: Module '\"./parser/usecase.chevrotain.js\"' has no exported member 'createUsecaseParser'.",
+        "2027-01-02T02:05:23.0676337Z Error: Failed to build types for mermaid",
+        "2027-01-02T02:05:23.1410189Z ##[error]Process completed with exit code 1."
+      ],
+      "scope": "Original hosted failure, before actual provider implemented the missing factories."
+    }
+  ]
+}

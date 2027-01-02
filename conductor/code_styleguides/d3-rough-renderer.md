@@ -42,6 +42,65 @@ these labels from selectors to obtain a passing audit.
 
 Audits must compare transformed polygons where supported, not infer arbitrary shape containment from axis-aligned bounds alone. Report approximate or unsupported geometry honestly. Edge endpoints must lie within 2 px of referenced shape perimeters. Intentional hierarchy containment is distinct from unintended sibling overlap.
 
+### Compound glyphs and external node text
+
+A node such as a Usecase actor may consist of actual filled and stroked primitives
+with a label outside the glyph. Mark its existing semantic node container
+with `data-geometry="composite"`. The sampler measures every visible owned
+primitive, including all supported path subpaths. Its aggregate bounds are
+only a search index; an invisible layout rectangle, convex hull or enclosing
+proxy is never a painted outline. Preserve the actor glyph.
+
+Mark each externally positioned visible label with
+`data-label-placement="external"`. It must remain inside its actual composite
+node in the DOM. This changes only its containment rule: every label and any
+painted HTML background must fit the measured SVG viewport, avoid all sibling
+paint and other labels, and remain in exact-text, count and contrast checks.
+External text cannot redefine a node's connection boundary. Attach edges to
+actual glyph paint within the unchanged 2 px tolerance; a layout-rectangle
+intersection does not qualify.
+
+Composite strokes require solid computed colors, positive pixel widths, round
+caps and joins, and a finite similarity transform. Path subpaths use absolute
+moveto coordinates and bounded screen-space sampling error. Multiple filled
+subpaths in one path need a fill-rule-aware union/hole adapter and currently
+fail. Dashed paint, markers, gradients, masks, clipping, filters and unsupported
+transforms likewise fail instead of disappearing from the measurements.
+
+If labels use `foreignObject`, explicitly include their actual plain HTML label
+elements in `labelSelector`, for example `text, [data-audit-html-label]`. The
+marker is a renderer annotation, not a second label or an invisible duplicate.
+The sampler measures live DOM text ranges and solid rectangular CSS
+backgrounds. Homogeneous text styling, positive axis-aligned SVG scaling and
+unclipped plain HTML are supported. Unselected visible text, embedded imagery,
+pseudo-element paint, unmeasured decoration or heterogeneous backgrounds block
+acceptance. Native node ownership and explicit edge/title ownership remain
+mandatory; selecting fewer labels is not a supported workaround.
+
+### Visible marker endpoints
+
+Keep the production renderer's normal marker pull-back. The edge sampler retains
+the actual path start/end and separately measures referenced marker terminal
+paint. Acceptance uses that visible tip with the same 2 px tolerance, adding
+both node and marker approximation envelopes at the boundary. Moving the path
+into a node or adding a fixed trim offset to measured evidence is not a valid
+substitute.
+
+The bounded marker adapter resolves the actual unique local marker, its computed
+paint and path data, marker units, reference point, viewBox, aspect alignment,
+orientation and edge screen transform. It measures clipped convex fills and
+stroke rectangles/caps/joins, including the native point, extension, circle and
+cross shapes. Circular paint carries a finite sampling envelope. The selected
+tip is checked against the browser's actual fill/stroke hit-test API.
+
+Default rectangular marker-viewport clipping and explicit visible overflow are
+supported. External marker references, arbitrary clip paths/masks/filters,
+gradient/pattern paint, gapped strokes, unsupported child transforms, curved
+marker paths and unsupported terminal tangent commands fail closed. These are
+measurement limits, not permission to remove native markers or change their
+semantics. The implementation follows the coordinate and clipping rules in
+[SVG 2 marker rendering](https://www.w3.org/TR/SVG2/painting.html#RenderingMarkers).
+
 Supply accessible title and description content and the expected `graphics-document` role. Test actual rendered DOM with axe-core and the dedicated SVG checks. Verify hostile labels under both supported security policies without treating `loose` mode as permission to execute injected script.
 
 Run all eight combinations of `classic`/`handDrawn` and `default`/`dark`/`forest`/`neutral`. Browser unavailability blocks acceptance; it never converts the matrix to a pass.

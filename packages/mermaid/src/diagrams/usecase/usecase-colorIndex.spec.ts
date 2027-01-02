@@ -26,7 +26,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Diagram } from '../../Diagram.js';
 import { addDiagrams } from '../../diagram-api/diagram-orchestration.js';
-import { db } from './usecaseDb.js';
+import type { UsecaseDB } from './usecaseTypes.js';
 
 beforeAll(async () => {
   // Registers the use case diagram so `Diagram.fromText` can resolve it.
@@ -35,8 +35,10 @@ beforeAll(async () => {
 });
 
 const colorIndexById = async (text: string) => {
-  await Diagram.fromText(text);
-  return new Map(db.getData().nodes.map((node) => [node.id, node.colorIndex]));
+  const diagram = await Diagram.fromText(text);
+  return new Map(
+    (diagram.db as UsecaseDB).getData().nodes.map((node) => [node.id, node.colorIndex])
+  );
 };
 
 describe('usecase diagram colour slots', () => {

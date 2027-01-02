@@ -6,6 +6,7 @@ controller are process fixtures so this suite needs only the Python standard lib
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.util
 import json
@@ -20,10 +21,12 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / '.github/workflows/mermaid-conductor-synthesis.yml'
+ACCEPTANCE_WORKFLOW = ROOT / '.github/workflows/mermaid-conductor-acceptance.yml'
 ADMIT = 'Admit the exact control record and writable leaf branch'
 RESTORE = 'Validate the checkpoint and deliver only its matching live response'
 CONTROLLER = 'Execute the actual provider/controller sequence and fixed gates'
 ENFORCE = 'Enforce the observed controller outcome'
+CHECKPOINT = 'Preserve the exact checkpoint and unaccepted source, then push only this leaf'
 
 SPEC = importlib.util.spec_from_file_location(
     'workflow_admission_fixture', Path(__file__).with_name('test_final_admission.py'))
@@ -38,6 +41,97 @@ def inline_python(step: str) -> str:
     section = section.split('\n      - ', 1)[0]
     return textwrap.dedent(section.split("          python3 - <<'PY'\n", 1)[1]
                           .split('          PY\n', 1)[0])
+
+
+class AcceptanceContextTests(unittest.TestCase):
+    def test_installed_upload_retains_caption_documentation_evidence_on_failure(self):
+        step = 'Retain logs, actual reports and task receipts, including failed runs'
+        section = ACCEPTANCE_WORKFLOW.read_text().split(f'      - name: {step}\n', 1)[1]
+        section = section.split('\n      - ', 1)[0]
+        self.assertIn('        if: always()\n', section)
+        self.assertIn('          include-hidden-files: true\n', section)
+        self.assertIn('          if-no-files-found: error\n', section)
+        self.assertIn('          retention-days: 30\n', section)
+        block = section.split('          path: |\n', 1)[1]
+        block = block.split('          include-hidden-files:', 1)[0]
+        paths = [line.strip() for line in block.splitlines() if line.strip()]
+        for path in ('conductor/.runtime/task-receipts/',
+                     'conductor/.runtime/diagram_usecase_*/',
+                     'conductor/.runtime/usecase-caption-clearance/'):
+            with self.subTest(path=path):
+                self.assertEqual(paths.count(path), 1)
+
+    def test_preparation_executes_exact_immutable_task_requests(self):
+        """Run the real preparation step; record only its external Node boundary."""
+        step = 'Generate current source context before immutable receipt checks'
+        section = ACCEPTANCE_WORKFLOW.read_text().split(f'      - name: {step}\n', 1)[1]
+        script = textwrap.dedent(section.split('\n      - ', 1)[0].split('        run: |\n', 1)[1])
+        catalog = json.loads((ROOT / 'conductor/task-catalog.json').read_text())
+        tasks = {task['id']: task for task in catalog['tasks']}
+        expected = [command for task_id in ('T01-05', 'T01-06')
+                    for command in tasks[task_id]['verify'] if command[0] == 'node']
+        with tempfile.TemporaryDirectory(prefix='acceptance-context-') as directory:
+            root = Path(directory)
+            (root / 'conductor').mkdir()
+            (root / 'conductor/task-catalog.json').write_text(json.dumps(catalog))
+            evidence = root / 'evidence'
+            evidence.mkdir()
+            binary = root / 'bin'
+            binary.mkdir()
+            node = binary / 'node'
+            node.write_text(f'#!{sys.executable}\n' + textwrap.dedent("""
+                import json, sys
+                from pathlib import Path
+                with Path('commands.jsonl').open('a') as output:
+                    output.write(json.dumps(['node', *sys.argv[1:]]) + '\\n')
+                print('{}')
+            """))
+            node.chmod(0o755)
+            result = subprocess.run(
+                ['bash', '-e', '-o', 'pipefail', '-c', script], cwd=root,
+                env={**os.environ, 'EVIDENCE': str(evidence),
+                     'PATH': str(binary) + os.pathsep + os.environ['PATH']},
+                capture_output=True, text=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            observed = [json.loads(line) for line in (root / 'commands.jsonl').read_text().splitlines()]
+            self.assertEqual(observed, expected)
+            self.assertEqual([command[command.index('--track') + 1] for command in observed
+                              if '--track' in command], ['conductor/tracks/context_smoke'])
+            for name in ('context-extraction.log', 'context-routing.log'):
+                self.assertEqual((evidence / name).read_text(), '{}\n')
+
+
+class CheckpointValidatorTests(unittest.TestCase):
+    def test_existing_production_mode_reaches_checkpoint_validator(self):
+        """Run the workflow's real Node wrapper against a recording module."""
+        script = ast.parse(inline_python(CHECKPOINT))
+        validator = next(
+            node.value.value for node in ast.walk(script)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == 'validator'
+                    for target in node.targets)
+            and isinstance(node.value, ast.Constant))
+        with tempfile.TemporaryDirectory(prefix='checkpoint-validator-') as directory:
+            root = Path(directory)
+            module = root / 'skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts'
+            module.parent.mkdir(parents=True)
+            module.write_text(
+                "import { writeFileSync } from 'node:fs';\n"
+                "export async function validateResumeChanges(...args) {\n"
+                "  writeFileSync('observed.json', JSON.stringify(args));\n}\n")
+            track = root / 'track'
+            track.mkdir()
+            for kind, expected in [('existing-production', True), ('new-diagram', False),
+                                   ('adopted-grammar', False), (None, False)]:
+                with self.subTest(kind=kind):
+                    metadata = {'diagramId': 'usecase', 'pendingChanges': []}
+                    if kind is not None:
+                        metadata['qualificationKind'] = kind
+                    (track / 'metadata.json').write_text(json.dumps(metadata))
+                    subprocess.run(['node', '--input-type=module', '--eval', validator,
+                                    str(track)], cwd=root, check=True, capture_output=True)
+                    observed = json.loads((root / 'observed.json').read_text())
+                    self.assertEqual(observed, [str(root), 'usecase', [], expected])
 
 
 class SynthesisWorkflowTests(unittest.TestCase):
@@ -58,11 +152,18 @@ class SynthesisWorkflowTests(unittest.TestCase):
             original = json.loads(snapshot.read_text())
             original['outputs'] = {str(artifact.relative_to(self.root)):
                                    next(iter(original['outputs'].values()))}
+            original['entry'] = str(artifact.relative_to(self.root))
             snapshot.write_text(json.dumps(original))
-        self.git('rm', '-rq', '--cached', '--', 'conductor/.runtime')
-        (self.root / '.gitignore').write_text('conductor/.runtime/\n')
+            metafile = snapshot.parent / 'metafile.json'
+            if metafile.is_file():
+                metadata = json.loads(metafile.read_text())
+                metadata['outputs'] = {str(artifact.relative_to(self.root)):
+                                       next(iter(metadata['outputs'].values()))}
+                metafile.write_text(json.dumps(metadata))
+        self.git('rm', '-rq', '--cached', '--ignore-unmatch', '--', 'conductor/.runtime')
+        self.assertIn('conductor/.runtime/', (self.root / '.gitignore').read_text())
         self.git('add', '--', '.gitignore')
-        self.git('commit', '-qm', 'Keep native runtime separate from source')
+        self.git('commit', '-qm', 'Keep native runtime separate from source', '--allow-empty')
         self.ref = 'refs/heads/conductor/production-completion-fixture'
         self.git('checkout', '-qb', self.ref.removeprefix('refs/heads/'))
         self.remote = self.base / 'origin.git'
@@ -83,6 +184,7 @@ class SynthesisWorkflowTests(unittest.TestCase):
         scripts = self.root / 'scripts'
         scripts.mkdir()
         shutil.copy2(ROOT / 'scripts/verify-production-acceptance.py', scripts)
+        shutil.copy2(ROOT / 'scripts/conductor-task.py', scripts)
         (scripts / 'acceptance-preflight.py').write_text(
             '# Process fixture: prerequisite checks are outside this workflow-control test.\n')
         self.git('add', '--', 'scripts')
@@ -108,7 +210,7 @@ class SynthesisWorkflowTests(unittest.TestCase):
             (evidence / 'controller-invocation.json').write_text(json.dumps(observed))
             control = json.loads(Path('conductor/synthesis-control.json').read_text())
             print(json.dumps({'status': 'awaiting_provider',
-                              'track': 'conductor/tracks/' + control['track']}))
+                              'track': 'conductor/tracks/' + control.get('track', 'diagram_fixture_new')}))
             sys.exit(75)
         """))
         node.chmod(0o755)
@@ -163,6 +265,77 @@ class SynthesisWorkflowTests(unittest.TestCase):
     def assert_passes(self, result):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def capture_parser_distribution_input(self):
+        """Model the physical parser/dist inputs emitted by the real hosted build."""
+        old_key = '../parser/src/language/generated/module.ts'
+        new_key = '../parser/dist/mermaid-parser.core.mjs'
+        old_path = 'packages/parser/src/language/generated/module.ts'
+        new_path = 'packages/parser/dist/mermaid-parser.core.mjs'
+        runtime = self.restore / 'runtime' / self.track / 'candidate'
+        source_file = runtime / 'source-inputs.json'
+        source = json.loads(source_file.read_text())
+        source['inputs'][new_key] = source['inputs'].pop(old_key)
+        checksum = hashlib.sha256(json.dumps(source['inputs'], ensure_ascii=False,
+                                             separators=(',', ':')).encode()).hexdigest()
+        source['sourceManifestSha256'] = checksum
+        source_file.write_text(json.dumps(source))
+        metafile = runtime / 'metafile.json'
+        metadata = json.loads(metafile.read_text())
+        metadata['inputs'][new_path] = metadata['inputs'].pop(old_path)
+        for output in metadata['outputs'].values():
+            output['inputs'][new_path] = output['inputs'].pop(old_path)
+        metafile.write_text(json.dumps(metadata))
+        snapshot_file = runtime / 'bundle-snapshot.json'
+        snapshot = json.loads(snapshot_file.read_text())
+        snapshot['build']['sourceRevision'] = source['sourceCommit'] + ':inputs-sha256:' + checksum
+        for output in snapshot['outputs'].values():
+            output['modules'] = [new_path if name == old_path else name
+                                 for name in output['modules']]
+        snapshot_file.write_text(json.dumps(snapshot))
+        target = self.root / new_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = (self.root / old_path).read_bytes()
+        target.write_bytes(content)
+        return new_path, content
+
+    def test_reopen_restores_exact_parser_distribution_inputs(self):
+        relative, content = self.capture_parser_distribution_input()
+        self.reopen('Requalify with the original exact parser package output.')
+        self.assert_passes(self.run_step(RESTORE))
+        # The complete input/output graph is valid before the historical replay.
+        audit = ADMISSION.FinalAdmissionTests().call(self.root)
+        self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
+        self.assert_passes(self.run_step(CONTROLLER))
+        restored = json.loads((self.evidence / 'reopen-restored-source-inputs.json').read_text())
+        self.assertIn({'path': relative, 'sha256': hashlib.sha256(content).hexdigest(),
+                       'bytes': len(content)}, restored['inputs'])
+        history = json.loads((self.evidence / 'reopen-original-source.json').read_text())
+        self.assertEqual((Path(history['auditRoot']) / relative).read_bytes(), content)
+        self.assertEqual((self.root / relative).read_bytes(), content)
+        self.assertTrue((self.evidence / 'controller-invocation.json').is_file())
+
+    def test_reopen_rejects_changed_or_missing_parser_distribution_inputs(self):
+        relative, content = self.capture_parser_distribution_input()
+        self.reopen('Keep parser package provenance exact.')
+        self.assert_passes(self.run_step(RESTORE))
+        target = self.root / relative
+        for change in ('modified', 'missing'):
+            with self.subTest(change=change):
+                receiving = b'// receiving parser build differs from captured bytes\n'
+                if change == 'modified':
+                    target.write_bytes(receiving)
+                else:
+                    target.unlink()
+                result = self.run_step(CONTROLLER)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('Exact historical generated/dependency input unavailable: ' + relative,
+                              result.stderr)
+                self.assertFalse((self.evidence / 'controller-invocation.json').exists())
+                if change == 'modified':
+                    self.assertEqual(target.read_bytes(), receiving)
+                else:
+                    self.assertFalse(target.exists())
+
     def reopen(self, reason='Repair the required beta documentation.'):
         self.control['reopenQuality'] = reason
         self.save_control()
@@ -183,6 +356,25 @@ class SynthesisWorkflowTests(unittest.TestCase):
                 self.assert_passes(self.run_step(ADMIT))
                 self.assertEqual(json.loads((self.root / 'conductor/synthesis-control.json')
                                             .read_text())['reopenQuality'], reason)
+
+    def test_explicit_existing_production_mode_is_admitted_and_forwarded(self):
+        self.control.pop('track')
+        self.control.pop('previousRunId')
+        self.control['requalifyExisting'] = True
+        self.save_control()
+        self.assert_passes(self.run_step(ADMIT))
+        self.assert_passes(self.run_step(CONTROLLER))
+        invocation = json.loads((self.evidence / 'controller-invocation.json').read_text())
+        self.assertIn('--requalify-existing', invocation['argv'])
+        self.assertNotIn('--adopt-existing', invocation['argv'])
+        self.assertNotIn('--resume', invocation['argv'])
+
+    def test_existing_production_mode_rejects_non_boolean_values(self):
+        for value in (None, 0, 1, 'true', [], {}):
+            with self.subTest(value=value):
+                self.control['requalifyExisting'] = value
+                self.save_control()
+                self.assertNotEqual(self.run_step(ADMIT).returncode, 0)
 
     def test_reopen_requires_bounded_reason_exact_resume_and_no_response(self):
         original = dict(self.control)
@@ -272,7 +464,8 @@ class SynthesisWorkflowTests(unittest.TestCase):
         self.assertFalse((self.evidence / 'controller-invocation.json').exists())
         audit = json.loads((self.evidence / 'reopen-original-acceptance.json').read_text())
         self.assertEqual(audit['status'], 'blocked')
-        self.assertTrue(any('Changed candidate build artifact' in item for item in audit['blockers']))
+        self.assertTrue(any('candidate/chunks/output.js' in item and 'changed' in item.lower()
+                            for item in audit['blockers']))
         self.assertEqual(json.loads((self.evidence / 'reopen-original-acceptance-exit.json')
                                    .read_text())['exitCode'], 2)
         self.assertTrue((self.evidence / 'reopen-original-acceptance.log').read_text())

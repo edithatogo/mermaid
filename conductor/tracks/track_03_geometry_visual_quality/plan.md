@@ -53,7 +53,7 @@ recorded alongside the passing independent computed-contrast check.
 See the [historical quality4 acceptance record](../../acceptance/reconciliation-20270101/README.md) for source bindings,
 original artifacts and the remaining later-documentation/receiving boundaries.
 
-## Quality5 production qualification
+## Historical Carepath quality5 production qualification
 
 Native run `53233919341` accepted all ten Track 03 tasks at
 `11c7e48ecb8a6888e2685cc33a0e6db92f089cb7`. Actual Chromium 159.0.8154.6 passed all eight
@@ -118,7 +118,7 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T03-06 — Live Chromium geometry smoke](../../tasks/T03-06.md) — `python3 scripts/conductor-task.py --verify T03-06`
 - [x] [T03-07 — Eight-cell look/theme matrix](../../tasks/T03-07.md) — `python3 scripts/conductor-task.py --verify T03-07`
 - [x] [T03-08 — Adversarial XSS and prototype regression](../../tasks/T03-08.md) — `python3 scripts/conductor-task.py --verify T03-08`
-- [x] [T03-09 — Real carepath renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`
-- [x] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`
+- [ ] [T03-09 — Real usecase renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`
+- [ ] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`
 
 <!-- conductor:atomic-tasks:end -->

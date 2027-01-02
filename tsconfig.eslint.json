@@ -12,6 +12,7 @@
     "./.vite/*.ts",
     "./playwright.config.ts",
     "./tests",
+    "./conductor/acceptance/usecase-20270102/independent-role2-geometry/independent-live-probes.mts",
     "./scripts",
     "./e2e",
     "./__mocks__",

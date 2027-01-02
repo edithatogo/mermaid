@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-caption-documentation-contract-repair",
+  "author": "/root/workflow_review",
+  "recordedAt": "2027-01-02T06:55:13.544308+00:00",
+  "finding": "ACTUAL_LAYOUT_REVIEW_001",
+  "status": "qualified_for_parent_integration",
+  "taskIds": [
+    "T03-10",
+    "T04-08",
+    "T04-09"
+  ],
+  "sourceCommit": "87bed2012a33df6d880714c8e8eaedc57ee87847",
+  "patch": "repair-with-artifacts.patch",
+  "patchSha256": "1385a5f2c10700dfba64813bd2d83c0809d881d1127a843d8c8e08db3981d517",
+  "fileGuards": "repair-with-artifacts-guards.json",
+  "workflowOnlyPatch": "artifact-retention.patch",
+  "workflowOnlyPatchSha256": "ded09dce1febff06c2dfde5ba1c3092ac95bfa291ad6ca4e6618edb7e8e07834",
+  "originalFourFilePatchRetained": "repair.patch",
+  "originalFourFilePatchSha256": "34f8b4aa1331fcb4aacc539c5c75a51a8040f07a6b602b392c7ffd04becef25e",
+  "preservationRecords": [
+    "preservation.json",
+    "preservation-with-artifacts.json"
+  ],
+  "changes": [
+    "T03-10 appends eight actual source-bound caption/docs commands after its original three checks. All 41 other task objects, including the original 30 infrastructure contracts, remain unchanged.",
+    "Exact verifier, snippet inventory and canonical documentation become explicit receipt inputs.",
+    "Only the named Node/tsx verifier, exact manifest, eight existing cells and matching runtime output folders are newly allowlisted.",
+    "Installed Actions upload adds exactly conductor/.runtime/usecase-caption-clearance/. always(), include-hidden-files:true, if-no-files-found:error, retention-days:30 and existing paths are unchanged.",
+    "Runtime gate evidence remains separate from immutable product writes. No new task, duplicate harness, product/provider edit or threshold change."
+  ],
+  "qualification": {
+    "contractRED": "9 tests; 12 expected failing subcases",
+    "retentionRED": "1 test; expected missing-path failure",
+    "green": {
+      "productionContractTests": 9,
+      "taskRunnerTests": 45,
+      "taskPageTests": 3,
+      "workflowControlTests": 26,
+      "total": 83,
+      "skipped": 0
+    },
+    "retentionTestUnchangedRedGreen": true,
+    "catalogue": "42 tasks valid",
+    "generatedPages": "current; regeneration changed only T03-10.md",
+    "format": "Configured JSON/Markdown and workflow Prettier pass",
+    "originalFourFileApplyCheck": "Read-only check passed with all four before hashes matching.",
+    "combinedIntegrationCheck": "Parent will run the bounded integrated check before publication; no extra optional test run was started."
+  },
+  "receipts": {
+    "contract-red": {
+      "receiptSha256": "b7cc8e696c3693b3528ee63f113063162fd79e86dd595634602c64c80382ec13",
+      "logSha256": "89ed530543c736fec984db85a5c725ce23897b74569ee168a1b882d4f1890337",
+      "logMatches": true,
+      "exitCode": 1
+    },
+    "contract-green": {
+      "receiptSha256": "eedb71bdbc04251050d8688cd5246e8fbbb408d8a8c5ad4a1432d6407fc723a0",
+      "logSha256": "2e97d081ce33b9836728ae817b104c55360e0460c7f6669cf9dccb8795b3b466",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "task-runner-regressions": {
+      "receiptSha256": "516f6a669903c66e4556a275b66f7fa9c2132d77705a799cacc7c282de04f6c8",
+      "logSha256": "679b8903749101b00c0d5f1b6fe67ec283915d54dcfb7d101d818223dd2bcd00",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "task-page-regressions": {
+      "receiptSha256": "0c980ed102fb01f6a69dbf68b7f222c6f37b15c5c577bf56c2c7622e45fa75be",
+      "logSha256": "3102014493f353b18780a2dd8023cd57dc193b0dc9c775021918d6ba93f1522c",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "catalog-check": {
+      "receiptSha256": "54fb7999ac79c7ff921c0dca59d6c0dca94bcb6d80dc5e7b5d572e864a972108",
+      "logSha256": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "generated-pages-check": {
+      "receiptSha256": "0a54678922fefa822b426b8b94a88db1de3deffc1841e0fe384495d0a562af72",
+      "logSha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "format-check": {
+      "receiptSha256": "a729f671de8704e66fe273c197f6f1c1843d5ddaafbd5861a9b3e68bc31b8fca",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "patch-whitespace-check": {
+      "receiptSha256": "8e230b71e5a9e657132bab4b285e5c41aeec77da2b41e2397c30ba542a8869ff",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "receiving-applicability": {
+      "receiptSha256": "3653f4181f8354a9f872a0ddb33e49528235042a6f115b48a68bbbb93e51e0bb",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "artifact-retention-red": {
+      "receiptSha256": "74bbcd870451a536d2fb7578f12b8d19a81336e00ee031c9bd3e1c6acad8e93a",
+      "logSha256": "f9ad98a07abf5f7c5c636cbe2d3607804d28849d123d58ddc610636e198678bc",
+      "logMatches": true,
+      "exitCode": 1
+    },
+    "artifact-retention-green": {
+      "receiptSha256": "e1b53df782c924a528ec8519f61477774181bfdf9dddde9e98620c28cf69e344",
+      "logSha256": "4d678c31c35b765bdf3afa8d5a12206cbca78765ec61c31d0ddec02fbf0a40f1",
+      "logMatches": true,
+      "exitCode": 0
+    },
+    "workflow-format-check": {
+      "receiptSha256": "ee86ab51d50af1c5ffe7074470ae7a5610633cb637382e5a0244d9a4bb0e6942",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "logMatches": true,
+      "exitCode": 0
+    }
+  },
+  "independentReview": "Root reviewed the original four-file logic/allowlist/eight-cell repair as acceptable and requested the exact artifact-retention extension.",
+  "sourceEditsOutsideOwnedCopy": false,
+  "githubWrites": false,
+  "frozenProviderProposalChanged": false,
+  "actualBrowserAcceptanceClaimed": false,
+  "next": "Integrate with exact before hashes at the safe checkpoint, run T03-10 against the applied provider source/captured bundle, and retain failed and successful Actions artifacts. Existing task receipts must be refreshed where changed runner or contract hashes require it."
+}

@@ -1,0 +1,8 @@
+{
+  "allFrozenSourcesMatchWorkingTree": true,
+  "originalIndependentEvidenceAnd180PassFreezeUnchanged": true,
+  "cliAssertionsBodyUnchanged": true,
+  "priorCompositeContractsUnchangedOnlyNewCasesAdded": true,
+  "replayedProbeOnlyChangesOutputDestination": true,
+  "providerInterfacesAndContractDocsUnchanged": true
+}

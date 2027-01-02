@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-02T02:33:21.543271+00:00",
+  "responseSha256": "7c0afd30d0f41e2d507497c92d2c18a07ce642e4e30b637ba724ec2fb769507f",
+  "preconditions": {
+    "files": 28,
+    "allMatched": true
+  },
+  "pendingSourceAndContextInputs": {
+    "count": 38,
+    "allUnchanged": true
+  },
+  "providerParserPreflight": {
+    "exitCode": 1,
+    "message": "Unimplemented content in packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+    "reason": "Existing TODO comment at line49 in a modified native test file; no assertion changed.",
+    "sourceApplied": false,
+    "deliveredToHostedController": false
+  }
+}

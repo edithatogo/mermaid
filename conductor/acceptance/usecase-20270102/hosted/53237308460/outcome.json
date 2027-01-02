@@ -1,0 +1,15 @@
+{
+  "status": "awaiting_provider",
+  "track": "conductor/tracks/diagram_usecase_20270102_78011916",
+  "commits": [
+    {
+      "phase": "context",
+      "commit": "818a7c8d7072912b9faa056c2a08b30c1548c879"
+    },
+    {
+      "phase": "grammar",
+      "commit": "dba9721f2c628c49c95bbd38dd9824d946c8dbd8"
+    }
+  ],
+  "blocker": "The exact outstanding request awaits a live provider response."
+}

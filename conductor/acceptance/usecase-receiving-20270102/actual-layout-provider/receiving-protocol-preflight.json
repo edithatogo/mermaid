@@ -1,0 +1,17 @@
+{
+  "validatedAt": "2027-01-02T06:32:12.298272+00:00",
+  "requestId": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+  "requestSha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+  "responsePath": "conductor/provider-responses/e7d0c9f5ca1e49e696e3e35802fa45a9.json",
+  "responseSha256": "d404460005cf813a79068b8cf003f9b5acb34b08836d9d664ae71a2aa9577320",
+  "proposalSha256": "9a857cd7271dfef23619fe54c6ab1a40e27033dfcb46d067ec8a04a9598cdbb1",
+  "actualProviderCompletedAt": "2027-01-02T06:31:17.648549+00:00",
+  "previousNativeRunId": 53237308460,
+  "originalCheckpointAncestor": "77f2544ca1cec14bc8bdbd7ff624955bf1699265",
+  "sameNativeLeafRequired": "refs/heads/conductor/production-completion-usecase-20270102",
+  "originalSpecificationSha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+  "all49OriginalRequestInputsPreserved": true,
+  "proposedFilePreconditionsVerified": 27,
+  "nativeWorkerEnvelopeAdmission": "pass",
+  "orderedAcceptance": false
+}

@@ -1,0 +1,22 @@
+{
+  "purpose": "Independent complete focused Chromium winding/composite qualification; not production/phase acceptance",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/winding-geometry.test.ts",
+    "tests/composite-geometry.test.ts",
+    "--reporter=verbose",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/zero-area-review/independent-green-tests.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-zero-area-review/skills/mermaid-diagram-synthesizer",
+  "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+  "startedAt": "2027-01-02T06:39:18.069062+00:00",
+  "sourceManifestSha256": "d045d71bf028e3b12a11380c45c1e18e08fdca8cc3998fe9d3d255541932a93c",
+  "exitCode": 0,
+  "completedAt": "2027-01-02T06:39:54.088109+00:00",
+  "elapsedSeconds": 36.01814024600026,
+  "logSha256": "2213fb502e3466e21382e297dc42bb7f0dfe91c8498d70fa80a543ee02db44e8",
+  "sourceUnchanged": true
+}

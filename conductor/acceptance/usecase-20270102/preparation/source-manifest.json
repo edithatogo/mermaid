@@ -1,0 +1,122 @@
+{
+  "recordedAt": "2027-01-02T01:44:16.392851+00:00",
+  "repositoryHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "scope": "Uncommitted infrastructure implementation and regression tests; no production execution claim.",
+  "files": {
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "95e0414171c2f1a3ec7f6da657e386de68c3d6f9bf868ab369b7ad7847c2b39f",
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": "6f53480ec5ff8d37882478bd9d891fd230914043adcffd29b91a65f497c5ac6d",
+    "scripts/verify-production-acceptance.py": "8133c9f47d067c31f622d9540a0190b69d15315c89cdb80035f593c0ea175d7a",
+    "tests/test_final_admission.py": "0476a810f82d5675d6fd0976a1d14937a027ee3a8861670861a36242e7980ac6"
+  },
+  "receipts": {
+    "admission-final.json": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_final_admission.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "startedAt": "2027-01-02T01:39:59.535764+00:00",
+      "finishedAt": "2027-01-02T01:40:36.717617+00:00"
+    },
+    "admission-green-attempt-1.json": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_final_admission.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2027-01-02T01:38:17.132846+00:00"
+    },
+    "admission-red.json": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_final_admission.py",
+        "-v"
+      ],
+      "exitCode": 1,
+      "finishedAt": "2027-01-02T01:35:57.215943+00:00"
+    },
+    "controller-final.json": {
+      "command": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Existing production requalification"
+      ],
+      "exitCode": 0,
+      "startedAt": "2027-01-02T01:43:51.651006+00:00",
+      "finishedAt": "2027-01-02T01:44:10.525800+00:00"
+    },
+    "controller-green-attempt-1.json": {
+      "command": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2027-01-02T01:42:44.413200+00:00"
+    },
+    "controller-red.json": {
+      "command": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Existing production requalification"
+      ],
+      "exitCode": 1,
+      "finishedAt": "2027-01-02T01:35:45.397382+00:00"
+    },
+    "infra-typecheck-final.json": {
+      "command": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2027-01-02T01:44:05.153202+00:00"
+    },
+    "infra-typecheck.json": {
+      "command": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2027-01-02T01:39:37.177413+00:00"
+    }
+  }
+}

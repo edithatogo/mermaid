@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { getAccDescription, getAccTitle } from '../common/commonDb.js';
-import { parser } from './parser/usecase.chevrotain.js';
-import { db } from './usecaseDb.js';
+import { createUsecaseParser } from './parser/usecase.chevrotain.js';
+import { createUsecaseDb } from './usecaseDb.js';
 import { ARROW_TYPE } from './usecaseTypes.js';
+
+const db = createUsecaseDb();
+const parser = createUsecaseParser(db);
+const { getAccDescription, getAccTitle } = db;
 
 const sortedEntries = <T>(entries: ReadonlyMap<string, T>): [string, T][] =>
   [...entries].sort(([left], [right]) => left.localeCompare(right));
@@ -128,7 +131,7 @@ describe('usecase parser publication and normalized AST', () => {
     });
   });
 
-  it('publishes accessibility text through common DB and normalized AST transactionally', async () => {
+  it('publishes accessibility text through the instance DB and normalized AST transactionally', async () => {
     const source = `usecase-beta
 accTitle: Authentication use cases
 accDescr {
@@ -194,7 +197,7 @@ note for Missing "invalid"`,
     ]);
   });
 
-  it('isolates success, clear, failure, and a second success across singleton reuse', async () => {
+  it('isolates success, clear, failure, and a second success across bound parser reuse', async () => {
     await parser.parse(`usecase-beta
 actor First
 First --> Login

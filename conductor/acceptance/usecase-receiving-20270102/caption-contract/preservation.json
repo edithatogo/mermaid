@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T06:49:19.036279+00:00",
+  "sourceCommit": "87bed2012a33df6d880714c8e8eaedc57ee87847",
+  "changedTaskIds": [
+    "T03-10"
+  ],
+  "unchangedT03_10Fields": [
+    "id",
+    "track",
+    "title",
+    "dependsOn",
+    "reads",
+    "writes",
+    "bundleManifest",
+    "testFirst",
+    "success",
+    "blockedAction"
+  ],
+  "checks": {
+    "onlyT03_10Changed": true,
+    "exactlyExpectedFieldsChanged": true,
+    "all41OtherTaskObjectsUnchanged": true,
+    "all3OriginalVerifyCommandsRetainedInOrder": true,
+    "originalTestFirstUnchanged": true,
+    "originalInputsRetainedInOrder": true,
+    "descriptionPreservesOriginalContract": true,
+    "noProductWriteScopeExpansion": true,
+    "fixedEightCells": true,
+    "identicalTestBytesRedGreen": true,
+    "frozenProviderProposalUnchanged": true
+  },
+  "fileGuards": [
+    {
+      "path": "conductor/task-catalog.json",
+      "beforeSha256": "15315f4ce3166f7e0677b23d6cd0e59c084ff15eab620210bd130436cfa05089",
+      "afterSha256": "d64c9c55eac35f66644ac485dbbdd254972678a63b075f756056801ef3da5d48",
+      "beforeBytes": 92201,
+      "afterBytes": 95756
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "beforeSha256": "e2f6ac40985bcd5a27bb3807eab3c3367ea3fef80d85e213b80f23e24ea6a765",
+      "afterSha256": "5df96d8b5744c62dd472c1073b364f3e5b0fa94b63f0ebbdbca658e68c8d17d6",
+      "beforeBytes": 6059,
+      "afterBytes": 8705
+    },
+    {
+      "path": "scripts/conductor-task.py",
+      "beforeSha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+      "afterSha256": "28f7b125acfb30c094a99196e4efb152f1c598c1cea731cda75066050cf9df3c",
+      "beforeBytes": 31153,
+      "afterBytes": 31681
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "beforeSha256": "a613a27dbc6af54936757fe78c0673e938115620ea345c2c0da955e292918eb3",
+      "afterSha256": "2fa75690ff196ec0aa9706f2478dcacce2364e4b15589fbcdadfe0fc29670842",
+      "beforeBytes": 4020,
+      "afterBytes": 8304
+    }
+  ],
+  "patchSha256": "34f8b4aa1331fcb4aacc539c5c75a51a8040f07a6b602b392c7ffd04becef25e",
+  "cliArgumentOrder": [
+    "out",
+    "manifestPath",
+    "look",
+    "theme"
+  ],
+  "runtimeEvidenceRoot": "conductor/.runtime/usecase-caption-clearance",
+  "artifactRetention": "Preserve this complete directory with each receiving run before rerunning. Evidence is deliberately not added to immutable product writes: its actual command writes timestamped summaries and files, as existing gate receipts do.",
+  "scope": "Contract/allowlist qualification only; no actual browser execution or T03-10 acceptance claimed."
+}
