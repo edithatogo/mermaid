@@ -152,4 +152,104 @@ describe('rendered Usecase contact precision', () => {
       expect(nativeEdge).toHaveBeenCalledTimes(jitter ? 2 : 1);
     }
   );
+
+  it.each([true, false])(
+    'replaces the repeated start=%s repair without accumulating leads or losing the accepted opposite lead',
+    (repeatStart) => {
+      document.body.innerHTML = `<svg id="stable-spine"><g id="source"><g class="usecase-actor-glyph"><circle r="10" style="fill:black;fill-opacity:1;stroke:none;stroke-opacity:1;opacity:1"/></g></g><g id="target"><g class="usecase-actor-glyph"><circle cx="60" r="10" style="fill:black;fill-opacity:1;stroke:none;stroke-opacity:1;opacity:1"/></g></g><g id="edges"><path id="original" data-et="edge" data-id="relationship"/></g></svg>`;
+      const nodes = [
+        { id: 'source', center: 0 },
+        { id: 'target', center: 60 },
+      ].map(({ id, center }) => {
+        const owner = document.getElementById(id) as unknown as SVGGElement;
+        const glyph = owner.querySelector('g')!;
+        const circle = glyph.querySelector('circle')!;
+        // The real contact and paint helpers use analytic SVG primitive methods,
+        // as above; only the edge constructor supplies controlled terminal drift.
+        Object.assign(circle, {
+          getTotalLength: () => 20 * Math.PI,
+          getPointAtLength: (offset: number) => ({
+            x: center + 10 * Math.cos(offset / 10),
+            y: 10 * Math.sin(offset / 10),
+          }),
+          isPointInFill: ({ x, y }: Point) => Math.hypot(x - center, y) <= 10,
+          isPointInStroke: () => false,
+        });
+        const node = {
+          id,
+          domId: id,
+          shape: 'usecaseActor',
+          look: 'handDrawn',
+          isGroup: false,
+          labelType: 'text',
+          x: 0,
+          y: 0,
+          width: 80,
+          height: 40,
+        } as UsecaseLayoutNode;
+        node.intersect = (point) => intersectUsecasePaint(node, owner, glyph, point);
+        return node;
+      });
+      const nominalStart = { x: 12, y: 0 };
+      const spine = [
+        { x: 30, y: 0 },
+        { x: 40, y: 0 },
+      ];
+      const nominalEnd = { x: 48, y: 0 };
+      const points = [nominalStart, ...spine, nominalEnd];
+      const edge = {
+        id: 'relationship',
+        source: 'source',
+        target: 'target',
+        start: 'source',
+        end: 'target',
+        arrowTypeStart: 'none',
+        arrowTypeEnd: 'none',
+        points,
+        curve: 'linear',
+      } as UsecaseLayoutEdge;
+      const original = document.getElementById('original') as unknown as SVGPathElement;
+      original.setAttribute('data-points', btoa(JSON.stringify(points)));
+      measureEdge(original, { x: 12.2, y: 0 }, { x: 47.8, y: 0 });
+      const data: UsecaseLayoutData = {
+        ...createUsecaseDb().getData(),
+        nodes,
+        edges: [edge],
+        diagramId: 'stable-spine',
+        layoutAlgorithm: 'elk',
+      };
+      nativeEdge.mockImplementation((parent, rebuilt) => {
+        const path = parent.append('path').attr('data-et', 'edge').attr('data-id', rebuilt.id);
+        const first = rebuilt.points[0] as Point;
+        const last = rebuilt.points.at(-1) as Point;
+        measureEdge(
+          path.node(),
+          { x: first.x + (repeatStart ? 2.2 : 0), y: first.y },
+          { x: last.x - (repeatStart ? 0 : 2.2), y: last.y }
+        );
+      });
+
+      repairUsecaseActorAttachments(select('#stable-spine') as unknown as SVG, data);
+
+      expect(nativeEdge).toHaveBeenCalledTimes(2);
+      const firstRoute = nativeEdge.mock.calls[0][1].points as Point[];
+      const repairedRoute = nativeEdge.mock.calls[1][1].points as Point[];
+      expect(repairedRoute).toHaveLength(6);
+      expect(repairedRoute.slice(2, -2)).toEqual(spine);
+      expect(repeatStart ? repairedRoute.slice(-2) : repairedRoute.slice(0, 2)).toEqual(
+        repeatStart ? firstRoute.slice(-2) : firstRoute.slice(0, 2)
+      );
+      expect(repairedRoute).not.toContainEqual(repeatStart ? nominalStart : nominalEnd);
+      expect(points).toEqual([nominalStart, ...spine, nominalEnd]);
+      const replacement = document.querySelector<SVGPathElement>('#edges path')!;
+      const actualStart = replacement.getPointAtLength(0);
+      const actualEnd = replacement.getPointAtLength(replacement.getTotalLength());
+      expect(actualStart.x).toBeCloseTo(10, 5);
+      expect(actualStart.y).toBeCloseTo(0, 3);
+      expect(actualEnd.x).toBeCloseTo(50, 5);
+      expect(actualEnd.y).toBeCloseTo(0, 3);
+      repairUsecaseActorAttachments(select('#stable-spine') as unknown as SVG, data);
+      expect(nativeEdge).toHaveBeenCalledTimes(2);
+    }
+  );
 });
