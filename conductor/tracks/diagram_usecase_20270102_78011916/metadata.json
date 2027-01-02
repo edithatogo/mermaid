@@ -3,7 +3,7 @@
   "type": "feature",
   "status": "awaiting_provider",
   "created_at": "2027-01-02T02:00:58.457Z",
-  "updated_at": "2027-01-02T10:09:26.369Z",
+  "updated_at": "2027-01-02T11:14:30.100Z",
   "description": "# Existing usecase production qualification\n\nThe current owner instruction excludes illustrative Carepath acceptance and\nsynthetic fixtures as production qualification. The existing `usecase-beta`\nimplementation at `bfb0c59d8f3d566841357c5dddba847cae9493e5` is the selected real\nproduction diagram. Previous Carepath receipts remain historical evidence.\n\n## Frozen production contract\n\nPreserve the existing usecase syntax, model semantics, documentation and native\ntests. Preserve actors, use cases, system boundaries, all supported UML\nrelationships, notes, JSON nodes, styling, directions and accessibility metadata.\nDo not replace this supported UML subset with a generic graph or claim complete\nUML conformance. Existing examples are independent acceptance inputs.\n\nEach definition must own an independent DB, parser and visitor. Keep model and\nmetadata state inside the DB instance; reset every field exactly. Parse through\nthe existing shared Chevrotain helper. Report real finite positive source line\nand column for lexical and syntactic failures. Failed parses leave no partial\nstate. Independent snapshots and round-trip semantics must be checked.\n\nUse the existing documented basic, system-boundary and UML-relationship examples\nin addition to generated grammar cases. Browser acceptance must include actual\nactor glyphs, usecase shapes, boundaries and labelled relationships. Do not omit\nlabels, hide actors or substitute proxy geometry to satisfy a gate.\n\n## Unchanged acceptance requirements\n\nQualify all nine applicable production tasks against this target. Preserve the\n1,000 valid / 1,000 mutation minimum, strict 15 ms parse budget, all seven syntax\nfeatures, all eight look/theme cells, all visible label ownership, contrast,\naccessibility, security and geometry requirements. Retain exact pre-change and\ncandidate release-build identities, lazy loading and the strict 500-byte eager\ngrowth limit. Actual provider calls and sequential gates are mandatory; maximum\nfive attempts per phase. An unavailable gate is a blocker, never a pass.\n\nThe new isolation regression is test-first work for real production factories,\ninterleaved parsing, metadata, complete reset and located failures. A passing\ntest or this specification alone does not qualify the production diagram.\n",
   "diagramId": "usecase",
   "specificationHash": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
@@ -32,20 +32,20 @@
   "attempts": {
     "grammar": 1,
     "layout": 2,
-    "quality": 1
+    "quality": 2
   },
   "pendingChanges": [
     {
-      "path": ".changeset/conductor-usecase.md",
-      "sha256": "d295bb6b7af69ab92f666d0d8a58543c8d1d8998653a321d682480250321cdfc"
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "sha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77"
     },
     {
-      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
-      "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68"
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56"
     },
     {
-      "path": "packages/mermaid/src/docs/syntax/usecase.md",
-      "sha256": "2875c66f8dc907257e189b8e582f1f37ba9976644d7c6302c08d12c5f17956d1"
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6"
     }
   ],
   "pendingProvider": {
@@ -486,9 +486,14 @@
           "sha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4"
         },
         {
+          "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+          "content": "import { afterEach, describe, expect, it, vi } from 'vitest';\nimport type { Node } from '../../rendering-util/types.js';\nimport type { Point } from '../../types.js';\nimport { intersectUsecasePaint } from './usecasePaintGeometry.js';\n\n// Only native SVG/CSS primitives are analytic here. The production paint helper\n// executes without module replacements; real browser qualification is separate.\nconst matrix = (scale = 1, x = 0, y = 0): DOMMatrix =>\n  ({\n    a: scale,\n    b: 0,\n    c: 0,\n    d: scale,\n    e: x,\n    f: y,\n    inverse: () => matrix(1 / scale, -x / scale, -y / scale),\n    multiply: (other: DOMMatrix) =>\n      matrix(scale * other.a, x + scale * other.e, y + scale * other.f),\n  }) as DOMMatrix;\n\nconst circleData = (radius: number, center = 0) =>\n  `M ${center + radius} 0 A ${radius} ${radius} 0 1 1 ${center - radius} 0 A ${radius} ${radius} 0 1 1 ${center + radius} 0`;\n\nconst fixture = (length = 120) => {\n  const radius = length / (2 * Math.PI);\n  const state = {\n    center: 0,\n    data: circleData(radius),\n    computedData: '',\n    localName: 'path',\n    animated: false,\n    smil: false,\n    display: 'inline',\n    ownerMatrix: matrix(),\n    elementMatrix: matrix(),\n  };\n  const svg = { ownerSVGElement: null, querySelector: () => (state.smil ? {} : null) };\n  const owner = {\n    parentElement: {},\n    ownerSVGElement: svg,\n    getScreenCTM: () => state.ownerMatrix,\n  } as unknown as SVGGElement;\n  const pointAtLength = vi.fn((offset: number) => ({\n    x: state.center + radius * Math.cos(offset / radius),\n    y: radius * Math.sin(offset / radius),\n  }));\n  const element = {\n    get localName() {\n      return state.localName;\n    },\n    parentElement: owner,\n    ownerSVGElement: svg,\n    closest: () => null,\n    getAnimations: () => (state.animated ? [{}] : []),\n    getAttribute: (name: string) => (name === 'd' ? state.data : null),\n    getScreenCTM: () => state.elementMatrix,\n    getTotalLength: () => length,\n    getPointAtLength: pointAtLength,\n    isPointInFill: ({ x, y }: Point) => Math.hypot(x - state.center, y) <= radius,\n    isPointInStroke: () => false,\n  } as unknown as SVGGeometryElement;\n  const glyph = { querySelectorAll: () => [element] } as unknown as SVGGElement;\n  const style = {\n    get display() {\n      return state.display;\n    },\n    visibility: 'visible',\n    opacity: '1',\n    fill: 'black',\n    fillOpacity: '1',\n    stroke: 'none',\n    strokeOpacity: '1',\n    strokeWidth: '0',\n    getPropertyValue: (name: string) =>\n      name === 'd' ? state.computedData || `path(\"${state.data}\")` : '',\n  };\n  vi.stubGlobal('getComputedStyle', () => style);\n  const node = { id: 'actor', x: 0, y: 0 } as Node;\n  const intersect = (point = { x: radius * 3, y: 0 }) =>\n    intersectUsecasePaint(node, owner, glyph, point);\n  return { state, node, radius, element, pointAtLength, intersect };\n};\n\nafterEach(() => vi.unstubAllGlobals());\n\ndescribe('native Usecase path sampling reuse', () => {\n  it('resamples unobservable contour changes when the animation API is unavailable', () => {\n    const { state, element, radius, pointAtLength, intersect } = fixture();\n    intersect();\n    const animationProperty = Object.getOwnPropertyDescriptor(element, 'getAnimations');\n    if (!animationProperty) {\n      throw new Error('The native fixture requires its animation API');\n    }\n    Reflect.deleteProperty(element, 'getAnimations');\n    pointAtLength.mockClear();\n    state.center = radius * 4;\n    const next = intersect({ x: 0, y: radius * 2 });\n    expect(next.x).toBeCloseTo(state.center - (radius * 4) / Math.sqrt(20), 3);\n    expect(next.y).toBeCloseTo((radius * 2) / Math.sqrt(20), 3);\n    expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);\n    Object.defineProperty(element, 'getAnimations', animationProperty);\n    pointAtLength.mockClear();\n    expect(intersect({ x: 0, y: radius * 2 })).toEqual(next);\n    expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);\n  });\n\n  it.each([\n    { length: 1, samples: 32 },\n    { length: 120, samples: 160 },\n    { length: 8000, samples: 4096 },\n  ])('retains the $samples coarse samples and all refinements', ({ length, samples }) => {\n    const { radius, pointAtLength, intersect } = fixture(length);\n    const first = intersect();\n    expect(first.x).toBeCloseTo(radius, 5);\n    expect(first.y).toBeCloseTo(0, 3);\n    // count + 1 coarse points, 24 refinement pairs and one final point.\n    expect(pointAtLength).toHaveBeenCalledTimes(samples + 1 + 49);\n    pointAtLength.mockClear();\n    expect(intersect()).toEqual(first);\n    expect(pointAtLength).toHaveBeenCalledTimes(49);\n  });\n\n  it.each(['attribute', 'computed CSS'])(\n    'invalidates changed %s path data at the same length',\n    (kind) => {\n      const { state, radius, pointAtLength, intersect } = fixture();\n      intersect();\n      pointAtLength.mockClear();\n      state.center = radius * 4;\n      if (kind === 'attribute') {\n        state.data = circleData(radius, state.center);\n      } else {\n        state.computedData = `path(\"${circleData(radius, state.center)}\")`;\n      }\n      const next = intersect({ x: radius * 8, y: 0 });\n      expect(next.x).toBeCloseTo(state.center + radius, 5);\n      expect(next.y).toBeCloseTo(0, 3);\n      expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);\n    }\n  );\n\n  it('uses current node positions, matrices, targets and visibility with cached local points', () => {\n    const { state, node, radius, pointAtLength, intersect } = fixture();\n    intersect();\n    pointAtLength.mockClear();\n    node.x = 100;\n    node.y = 50;\n    state.ownerMatrix = matrix(2, 300, 150);\n    state.elementMatrix = state.ownerMatrix.multiply(matrix(3, 20, 10));\n    const next = intersect({ x: 500, y: 60 });\n    expect(next.x).toBeCloseTo(100 + 20 + radius * 3, 5);\n    expect(next.y).toBeCloseTo(60, 3);\n    expect(pointAtLength).toHaveBeenCalledTimes(49);\n    state.display = 'none';\n    expect(() => intersect()).toThrow('no measurable visible glyph');\n  });\n\n  it.each(['animation', 'SMIL', 'circle', 'unresolved CSS'])(\n    'does not cache %s geometry',\n    (kind) => {\n      const { state, radius, pointAtLength, intersect } = fixture();\n      if (kind === 'animation') {\n        state.animated = true;\n      } else if (kind === 'SMIL') {\n        state.smil = true;\n      } else if (kind === 'circle') {\n        state.localName = 'circle';\n      } else {\n        state.computedData = 'none';\n      }\n      intersect();\n      pointAtLength.mockClear();\n      // Live native geometry may change without stable serializable path data.\n      state.center = radius * 4;\n      const next = intersect({ x: radius * 8, y: 0 });\n      expect(next.x).toBeCloseTo(state.center + radius, 5);\n      expect(next.y).toBeCloseTo(0, 3);\n      expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);\n    }\n  );\n});\n",
+          "sha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77"
+        },
+        {
           "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
-          "content": "import { color as parseColor } from 'd3';\nimport { getConfig } from '../../diagram-api/diagramAPI.js';\nimport { stampColorSlot } from '../common/colorThemeGate.js';\nimport { styles2String } from '../../rendering-util/rendering-elements/shapes/handDrawnShapeStyles.js';\nimport {\n  getNodeClasses,\n  insertLabel,\n  labelHelper,\n  updateNodeBounds,\n} from '../../rendering-util/rendering-elements/shapes/util.js';\nimport type {\n  UsecaseActorNode,\n  UsecaseActorVariant,\n} from '../../rendering-util/rendering-elements/shapes/usecaseActor.js';\nimport type { D3Selection, Point } from '../../types.js';\nimport type { Node } from '../../rendering-util/types.js';\n\n/** Fit padded rectangular label corners inside the visible oval. */\nexport const fitUsecaseEllipse = (width: number, height: number, padding: number) => {\n  const minimumRadiusX = width / 2 + padding * 2;\n  const minimumRadiusY = height / 2 + padding * 2;\n  const clearance = Math.max(4, padding / 2);\n  const fit = Math.max(\n    1,\n    Math.hypot((width / 2 + clearance) / minimumRadiusX, (height / 2 + clearance) / minimumRadiusY)\n  );\n  return { radiusX: minimumRadiusX * fit, radiusY: minimumRadiusY * fit };\n};\n\n/** Keep paint and labels on their semantic node; the layout box is not painted geometry. */\nexport const prepareUsecasePaint = (shape: D3Selection<SVGGElement>) => {\n  shape.attr('data-geometry', 'composite');\n  shape\n    .selectAll<SVGGeometryElement, unknown>('path,circle,ellipse,rect,line,polyline,polygon')\n    .attr('stroke-linecap', 'round')\n    .attr('stroke-linejoin', 'round')\n    .each(function () {\n      const dash = this.getAttribute('stroke-dasharray');\n      if (dash?.split(/[\\s,]+/).every((value) => Number(value) === 0)) {\n        this.setAttribute('stroke-dasharray', 'none');\n      }\n    });\n};\n\nexport const markExternalLabel = (label: D3Selection<SVGGElement>) => {\n  label.selectAll('text').attr('data-label-placement', 'external');\n  label\n    .selectAll('foreignObject span.nodeLabel, foreignObject span.edgeLabel')\n    .attr('data-audit-html-label', '')\n    .attr('data-label-placement', 'external');\n};\n\nconst transformPoint = (matrix: DOMMatrix, point: Point): Point => ({\n  x: matrix.a * point.x + matrix.c * point.y + matrix.e,\n  y: matrix.b * point.x + matrix.d * point.y + matrix.f,\n});\n\nconst visibleGlyphElement = (element: SVGGeometryElement, owner: SVGGElement) => {\n  if (element.closest('defs,clipPath,mask,marker,pattern,symbol')) {\n    return false;\n  }\n  for (\n    let current: Element | null = element;\n    current !== owner.parentElement;\n    current = current?.parentElement ?? null\n  ) {\n    if (!current) {\n      return false;\n    }\n    const style = getComputedStyle(current);\n    if (\n      style.display === 'none' ||\n      style.visibility === 'hidden' ||\n      Number.parseFloat(style.opacity) === 0\n    ) {\n      return false;\n    }\n  }\n  return true;\n};\n\nconst hasPaintColor = (paint: string): boolean => {\n  if (paint === 'none') {\n    return false;\n  }\n  const color = parseColor(paint);\n  if (color) {\n    return color.opacity > 0;\n  }\n  // Computed CSS Color 4 functions retain a slash alpha; CSS variables are\n  // already resolved. Paint servers retain their native SVG behavior.\n  const alpha = /\\/\\s*([+-]?\\d*\\.?\\d+(?:e[+-]?\\d+)?%?)\\s*\\)$/i.exec(paint);\n  return alpha ? Number.parseFloat(alpha[1]) > 0 : true;\n};\n\n/**\n * Attach to the nearest actual glyph paint. Native geometry APIs preserve curves, icon\n * transforms and Rough.js strokes without treating the unpainted label footprint as a body.\n */\nexport const intersectUsecasePaint = (\n  node: Node,\n  owner: SVGGElement,\n  glyph: SVGGElement,\n  point: Point\n): Point => {\n  const ownerMatrix = owner.getScreenCTM();\n  if (!ownerMatrix) {\n    throw new Error('Usecase actor geometry requires an attached SVG node');\n  }\n  const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };\n  let nearest: Point | undefined;\n  let nearestDistance = Number.POSITIVE_INFINITY;\n  for (const element of glyph.querySelectorAll<SVGGeometryElement>(\n    'path,circle,ellipse,rect,line,polyline,polygon'\n  )) {\n    if (!visibleGlyphElement(element, owner)) {\n      continue;\n    }\n    const style = getComputedStyle(element);\n    const filled = hasPaintColor(style.fill) && Number(style.fillOpacity) > 0;\n    const stroked =\n      hasPaintColor(style.stroke) &&\n      Number(style.strokeOpacity) > 0 &&\n      Number.parseFloat(style.strokeWidth) > 0;\n    if (!filled && !stroked) {\n      continue;\n    }\n    const matrix = element.getScreenCTM();\n    if (!matrix) {\n      continue;\n    }\n    const toOwner = ownerMatrix.inverse().multiply(matrix);\n    const toElement = toOwner.inverse();\n    const targetInsideFill = filled && element.isPointInFill(transformPoint(toElement, target));\n    const length = element.getTotalLength();\n    if (!Number.isFinite(length) || length <= 0) {\n      continue;\n    }\n    const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));\n    const step = length / count;\n    const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));\n    const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);\n    let bestOffset = 0;\n    let bestDistance = Number.POSITIVE_INFINITY;\n    for (let index = 0; index <= count; index++) {\n      const offset = index * step;\n      const candidateDistance = distance(atLength(offset));\n      if (candidateDistance < bestDistance) {\n        bestOffset = offset;\n        bestDistance = candidateDistance;\n      }\n    }\n    let low = Math.max(0, bestOffset - step);\n    let high = Math.min(length, bestOffset + step);\n    for (let iteration = 0; iteration < 24; iteration++) {\n      const first = low + (high - low) / 3;\n      const second = high - (high - low) / 3;\n      if (distance(atLength(first)) < distance(atLength(second))) {\n        high = second;\n      } else {\n        low = first;\n      }\n    }\n    const origin = atLength((low + high) / 2);\n    const originDistance = distance(origin);\n    if (originDistance === 0) {\n      return point;\n    }\n    const direction = {\n      x: (target.x - origin.x) / originDistance,\n      y: (target.y - origin.y) / originDistance,\n    };\n    const atDistance = (offset: number) => ({\n      x: origin.x + direction.x * offset,\n      y: origin.y + direction.y * offset,\n    });\n    const painted = (offset: number) => {\n      const local = transformPoint(toElement, atDistance(offset));\n      return (\n        (!targetInsideFill && filled && element.isPointInFill(local)) ||\n        (stroked && element.isPointInStroke(local))\n      );\n    };\n    // A filled contour without a stroke may classify its exact boundary outside.\n    // The contour remains the boundary when the target is inside the fill: expanding\n    // through that interior would mistake an inward miss for an attached terminal.\n    // Only expand toward the target through an actual stroke in that case.\n    let inside = 0;\n    let outside = 1;\n    if (painted(0)) {\n      while (outside < originDistance && painted(outside)) {\n        inside = outside;\n        outside = Math.min(originDistance, outside * 2);\n      }\n      for (let iteration = 0; iteration < 24; iteration++) {\n        const middle = (inside + outside) / 2;\n        if (painted(middle)) {\n          inside = middle;\n        } else {\n          outside = middle;\n        }\n      }\n    }\n    const candidate = atDistance(inside);\n    const candidateDistance = distance(candidate);\n    if (candidateDistance < nearestDistance) {\n      nearest = candidate;\n      nearestDistance = candidateDistance;\n    }\n  }\n  if (!nearest) {\n    throw new Error('Usecase actor has no measurable visible glyph');\n  }\n  return { x: nearest.x + (node.x ?? 0), y: nearest.y + (node.y ?? 0) };\n};\n\nconst ACTOR_FIGURE_WIDTH = 56;\nconst ACTOR_FIGURE_HEIGHT = 72;\n\nconst ACTOR_LABEL_GAP = 8;\nconst STEREOTYPE_LABEL_GAP = 2;\nconst DEFAULT_ACTOR_PADDING = 8;\n\nconst variantClass: Record<UsecaseActorVariant, string> = {\n  normal: 'usecase-actor-shape usecase-actor-normal',\n  hollow: 'usecase-actor-hollow',\n  awesome: 'usecase-actor-awesome',\n  icon: 'usecase-actor-icon',\n};\n\nconst BUSINESS_MARKER_ANGLE = Math.PI / 3;\nconst BUSINESS_MARKER_OFFSET_RATIO = 0.6;\n\nconst businessMarkerPathForCircle = (centerY: number, radius: number): string => {\n  const centerOffset = radius * BUSINESS_MARKER_OFFSET_RATIO;\n  const halfChord = radius * Math.sqrt(1 - BUSINESS_MARKER_OFFSET_RATIO ** 2);\n  const directionX = Math.cos(BUSINESS_MARKER_ANGLE);\n  const directionY = -Math.sin(BUSINESS_MARKER_ANGLE);\n  const centerX = centerOffset * -directionY;\n  const markerCenterY = centerY + centerOffset * directionX;\n  const deltaX = halfChord * directionX;\n  const deltaY = halfChord * directionY;\n\n  return `M ${centerX - deltaX} ${markerCenterY - deltaY} L ${centerX + deltaX} ${\n    markerCenterY + deltaY\n  }`;\n};\n\nconst businessMarkerPath: Record<UsecaseActorVariant, string> = {\n  normal: businessMarkerPathForCircle(-24, 12),\n  hollow: businessMarkerPathForCircle(-23, 9),\n  awesome: businessMarkerPathForCircle(-21, 13),\n  icon: 'M 12 -8 L 26 -26',\n};\n\ninterface MeasuredBox {\n  width: number;\n  height: number;\n  x?: number;\n  y?: number;\n  left?: number;\n  top?: number;\n}\n\nexport type ActorGlyphRenderer = (\n  group: D3Selection<SVGGElement>,\n  node: UsecaseActorNode\n) => void | Promise<void>;\n\nconst positionLabel = (label: D3Selection<SVGGElement>, bbox: MeasuredBox, centerY: number) => {\n  const originX = (bbox.x ?? 0) - (bbox.left ?? 0);\n  const originY = (bbox.y ?? 0) - (bbox.top ?? 0);\n  label.attr(\n    'transform',\n    `translate(${-bbox.width / 2 - originX},${centerY - bbox.height / 2 - originY})`\n  );\n};\n\nconst appendBusinessActorMarker = (\n  group: D3Selection<SVGGElement>,\n  node: UsecaseActorNode,\n  variant: UsecaseActorVariant\n) => {\n  if (!node.business) {\n    return;\n  }\n\n  group\n    .append('path')\n    .attr('class', 'usecase-business-marker usecase-actor-business-marker')\n    .attr('d', businessMarkerPath[variant])\n    .attr('fill', 'none')\n    .attr('style', 'stroke: inherit !important; stroke-width: inherit !important');\n};\n\nexport async function renderUsecaseActor<T extends SVGGraphicsElement>(\n  parent: D3Selection<T>,\n  node: UsecaseActorNode,\n  variant: UsecaseActorVariant,\n  drawGlyph: ActorGlyphRenderer\n): Promise<D3Selection<SVGGElement>> {\n  const { labelStyles, nodeStyles } = styles2String(node);\n  node.labelStyle = labelStyles;\n  // Actor icons render their own frame, and actor stereotypes render in a dedicated label below.\n  // Remove those fields before measurement so the generic helper does not add icon decoration or\n  // switch to the C4 multi-section label renderer.\n  const labelNode: Node =\n    variant === 'icon' || node.stereotype !== undefined\n      ? {\n          ...node,\n          icon: variant === 'icon' ? undefined : node.icon,\n          stereotype: undefined,\n        }\n      : node;\n  const {\n    shapeSvg,\n    bbox: labelBox,\n    label,\n  } = await labelHelper(\n    parent,\n    labelNode,\n    getNodeClasses(node, `usecase-actor-variant usecase-actor-${variant}`)\n  );\n\n  // `role=\"img\"` without a name is worse than no role at all, so fall back to the\n  // label and skip the role entirely when neither is available.\n  const accessibleName = node.accessibleName ?? node.label;\n  if (accessibleName) {\n    shapeSvg.attr('role', 'img').attr('aria-label', accessibleName);\n  }\n\n  label.attr('class', 'label actor-label usecase-actor-label');\n\n  // Per-item colour slot, stamped once here so all four actor variants share it.\n  const { theme, themeVariables } = getConfig();\n  stampColorSlot(shapeSvg, node.colorIndex, theme, themeVariables.borderColorArray);\n\n  let stereotypeLabel: D3Selection<SVGGElement> | undefined;\n  let stereotypeBox: MeasuredBox | undefined;\n  if (node.stereotype) {\n    const stereotype = await insertLabel(shapeSvg, `«${node.stereotype}»`, {\n      labelStyle: labelStyles,\n      useHtmlLabels: node.useHtmlLabels,\n      padding: 0,\n      centerLabel: true,\n      width: node.wrappingWidth,\n    });\n    stereotypeLabel = stereotype.label.attr('class', 'label usecase-stereotype');\n    stereotypeBox = stereotype.bbox;\n  }\n\n  const actorGroup = shapeSvg\n    .append('g')\n    .attr('class', `usecase-actor-glyph ${variantClass[variant]}`)\n    .attr('style', nodeStyles || null);\n  await drawGlyph(actorGroup, node);\n  appendBusinessActorMarker(actorGroup, node, variant);\n\n  const padding = node.padding ?? DEFAULT_ACTOR_PADDING;\n  const stereotypeHeight = stereotypeBox?.height ?? 0;\n  const contentHeight =\n    ACTOR_FIGURE_HEIGHT +\n    ACTOR_LABEL_GAP +\n    labelBox.height +\n    (stereotypeBox ? stereotypeHeight + STEREOTYPE_LABEL_GAP : 0);\n  const totalWidth =\n    Math.max(ACTOR_FIGURE_WIDTH, labelBox.width, stereotypeBox?.width ?? 0) + padding * 2;\n  const totalHeight = contentHeight + padding * 2;\n  const contentTop = -contentHeight / 2;\n\n  actorGroup.attr('transform', `translate(0,${contentTop + ACTOR_FIGURE_HEIGHT / 2})`);\n\n  let nextLabelCenter = contentTop + ACTOR_FIGURE_HEIGHT + ACTOR_LABEL_GAP;\n  if (stereotypeLabel && stereotypeBox) {\n    nextLabelCenter += stereotypeHeight / 2;\n    positionLabel(stereotypeLabel, stereotypeBox, nextLabelCenter);\n    nextLabelCenter += stereotypeHeight / 2 + STEREOTYPE_LABEL_GAP;\n  }\n  positionLabel(label, labelBox, nextLabelCenter + labelBox.height / 2);\n  markExternalLabel(label);\n  if (stereotypeLabel) {\n    markExternalLabel(stereotypeLabel);\n  }\n\n  const outline = shapeSvg\n    .insert('rect', ':first-child')\n    .attr('class', 'usecase-actor-outline')\n    .attr('x', -totalWidth / 2)\n    .attr('y', -totalHeight / 2)\n    .attr('width', totalWidth)\n    .attr('height', totalHeight)\n    .attr('opacity', 0)\n    .attr('aria-hidden', 'true');\n\n  updateNodeBounds(node, outline);\n  prepareUsecasePaint(shapeSvg);\n  node.intersect = (point) =>\n    intersectUsecasePaint(node, shapeSvg.node()!, actorGroup.node()!, point);\n\n  return shapeSvg;\n}\n",
-          "sha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b"
+          "content": "import { color as parseColor } from 'd3';\nimport { getConfig } from '../../diagram-api/diagramAPI.js';\nimport { stampColorSlot } from '../common/colorThemeGate.js';\nimport { styles2String } from '../../rendering-util/rendering-elements/shapes/handDrawnShapeStyles.js';\nimport {\n  getNodeClasses,\n  insertLabel,\n  labelHelper,\n  updateNodeBounds,\n} from '../../rendering-util/rendering-elements/shapes/util.js';\nimport type {\n  UsecaseActorNode,\n  UsecaseActorVariant,\n} from '../../rendering-util/rendering-elements/shapes/usecaseActor.js';\nimport type { D3Selection, Point } from '../../types.js';\nimport type { Node } from '../../rendering-util/types.js';\n\n/** Fit padded rectangular label corners inside the visible oval. */\nexport const fitUsecaseEllipse = (width: number, height: number, padding: number) => {\n  const minimumRadiusX = width / 2 + padding * 2;\n  const minimumRadiusY = height / 2 + padding * 2;\n  const clearance = Math.max(4, padding / 2);\n  const fit = Math.max(\n    1,\n    Math.hypot((width / 2 + clearance) / minimumRadiusX, (height / 2 + clearance) / minimumRadiusY)\n  );\n  return { radiusX: minimumRadiusX * fit, radiusY: minimumRadiusY * fit };\n};\n\n/** Keep paint and labels on their semantic node; the layout box is not painted geometry. */\nexport const prepareUsecasePaint = (shape: D3Selection<SVGGElement>) => {\n  shape.attr('data-geometry', 'composite');\n  shape\n    .selectAll<SVGGeometryElement, unknown>('path,circle,ellipse,rect,line,polyline,polygon')\n    .attr('stroke-linecap', 'round')\n    .attr('stroke-linejoin', 'round')\n    .each(function () {\n      const dash = this.getAttribute('stroke-dasharray');\n      if (dash?.split(/[\\s,]+/).every((value) => Number(value) === 0)) {\n        this.setAttribute('stroke-dasharray', 'none');\n      }\n    });\n};\n\nexport const markExternalLabel = (label: D3Selection<SVGGElement>) => {\n  label.selectAll('text').attr('data-label-placement', 'external');\n  label\n    .selectAll('foreignObject span.nodeLabel, foreignObject span.edgeLabel')\n    .attr('data-audit-html-label', '')\n    .attr('data-label-placement', 'external');\n};\n\nconst transformPoint = (matrix: DOMMatrix, point: Point): Point => ({\n  x: matrix.a * point.x + matrix.c * point.y + matrix.e,\n  y: matrix.b * point.x + matrix.d * point.y + matrix.f,\n});\n\nconst visibleGlyphElement = (element: SVGGeometryElement, owner: SVGGElement) => {\n  if (element.closest('defs,clipPath,mask,marker,pattern,symbol')) {\n    return false;\n  }\n  for (\n    let current: Element | null = element;\n    current !== owner.parentElement;\n    current = current?.parentElement ?? null\n  ) {\n    if (!current) {\n      return false;\n    }\n    const style = getComputedStyle(current);\n    if (\n      style.display === 'none' ||\n      style.visibility === 'hidden' ||\n      Number.parseFloat(style.opacity) === 0\n    ) {\n      return false;\n    }\n  }\n  return true;\n};\n\nconst hasPaintColor = (paint: string): boolean => {\n  if (paint === 'none') {\n    return false;\n  }\n  const color = parseColor(paint);\n  if (color) {\n    return color.opacity > 0;\n  }\n  // Computed CSS Color 4 functions retain a slash alpha; CSS variables are\n  // already resolved. Paint servers retain their native SVG behavior.\n  const alpha = /\\/\\s*([+-]?\\d*\\.?\\d+(?:e[+-]?\\d+)?%?)\\s*\\)$/i.exec(paint);\n  return alpha ? Number.parseFloat(alpha[1]) > 0 : true;\n};\n\ninterface CachedPathSamples {\n  data: string;\n  attribute: string | null;\n  pathLength: string | null;\n  length: number;\n  points: Point[];\n}\n\n// One bounded local-coordinate sample set per live path; no model or transformed\n// geometry is shared. Weak keys release samples with their rendered SVG elements.\nconst pathSamples = new WeakMap<SVGGeometryElement, CachedPathSamples>();\n\nconst coarsePaintPoints = (\n  element: SVGGeometryElement,\n  style: CSSStyleDeclaration,\n  length: number,\n  count: number,\n  hasSmilAnimation: boolean\n): Point[] => {\n  const data = element.localName === 'path' ? style.getPropertyValue('d') : '';\n  const reusable =\n    data.startsWith('path(') &&\n    !hasSmilAnimation &&\n    typeof element.getAnimations === 'function' &&\n    element.getAnimations().length === 0;\n  if (!reusable) {\n    // An unobservable change must not survive a later return to cacheable geometry.\n    pathSamples.delete(element);\n  }\n  const attribute = element.getAttribute('d');\n  const pathLength = element.getAttribute('pathLength');\n  const cached = reusable ? pathSamples.get(element) : undefined;\n  if (\n    cached &&\n    cached.data === data &&\n    cached.attribute === attribute &&\n    cached.pathLength === pathLength &&\n    cached.length === length &&\n    cached.points.length === count + 1\n  ) {\n    return cached.points;\n  }\n  const step = length / count;\n  const points = Array.from({ length: count + 1 }, (_, index) => {\n    const { x, y } = element.getPointAtLength(index * step);\n    return { x, y };\n  });\n  if (reusable) {\n    pathSamples.set(element, { data, attribute, pathLength, length, points });\n  }\n  return points;\n};\n\n/**\n * Attach to the nearest actual glyph paint. Native geometry APIs preserve curves, icon\n * transforms and Rough.js strokes without treating the unpainted label footprint as a body.\n */\nexport const intersectUsecasePaint = (\n  node: Node,\n  owner: SVGGElement,\n  glyph: SVGGElement,\n  point: Point\n): Point => {\n  const ownerMatrix = owner.getScreenCTM();\n  if (!ownerMatrix) {\n    throw new Error('Usecase actor geometry requires an attached SVG node');\n  }\n  let svg = owner.ownerSVGElement;\n  while (svg?.ownerSVGElement) {\n    svg = svg.ownerSVGElement;\n  }\n  const hasSmilAnimation = Boolean(\n    svg?.querySelector('animate,animateMotion,animateTransform,set')\n  );\n  const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };\n  let nearest: Point | undefined;\n  let nearestDistance = Number.POSITIVE_INFINITY;\n  for (const element of glyph.querySelectorAll<SVGGeometryElement>(\n    'path,circle,ellipse,rect,line,polyline,polygon'\n  )) {\n    if (!visibleGlyphElement(element, owner)) {\n      continue;\n    }\n    const style = getComputedStyle(element);\n    const filled = hasPaintColor(style.fill) && Number(style.fillOpacity) > 0;\n    const stroked =\n      hasPaintColor(style.stroke) &&\n      Number(style.strokeOpacity) > 0 &&\n      Number.parseFloat(style.strokeWidth) > 0;\n    if (!filled && !stroked) {\n      continue;\n    }\n    const matrix = element.getScreenCTM();\n    if (!matrix) {\n      continue;\n    }\n    const toOwner = ownerMatrix.inverse().multiply(matrix);\n    const toElement = toOwner.inverse();\n    const targetInsideFill = filled && element.isPointInFill(transformPoint(toElement, target));\n    const length = element.getTotalLength();\n    if (!Number.isFinite(length) || length <= 0) {\n      continue;\n    }\n    const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));\n    const step = length / count;\n    const samples = coarsePaintPoints(element, style, length, count, hasSmilAnimation);\n    const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));\n    const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);\n    let bestOffset = 0;\n    let bestDistance = Number.POSITIVE_INFINITY;\n    for (let index = 0; index <= count; index++) {\n      const offset = index * step;\n      const candidateDistance = distance(transformPoint(toOwner, samples[index]));\n      if (candidateDistance < bestDistance) {\n        bestOffset = offset;\n        bestDistance = candidateDistance;\n      }\n    }\n    let low = Math.max(0, bestOffset - step);\n    let high = Math.min(length, bestOffset + step);\n    for (let iteration = 0; iteration < 24; iteration++) {\n      const first = low + (high - low) / 3;\n      const second = high - (high - low) / 3;\n      if (distance(atLength(first)) < distance(atLength(second))) {\n        high = second;\n      } else {\n        low = first;\n      }\n    }\n    const origin = atLength((low + high) / 2);\n    const originDistance = distance(origin);\n    if (originDistance === 0) {\n      return point;\n    }\n    const direction = {\n      x: (target.x - origin.x) / originDistance,\n      y: (target.y - origin.y) / originDistance,\n    };\n    const atDistance = (offset: number) => ({\n      x: origin.x + direction.x * offset,\n      y: origin.y + direction.y * offset,\n    });\n    const painted = (offset: number) => {\n      const local = transformPoint(toElement, atDistance(offset));\n      return (\n        (!targetInsideFill && filled && element.isPointInFill(local)) ||\n        (stroked && element.isPointInStroke(local))\n      );\n    };\n    // A filled contour without a stroke may classify its exact boundary outside.\n    // The contour remains the boundary when the target is inside the fill: expanding\n    // through that interior would mistake an inward miss for an attached terminal.\n    // Only expand toward the target through an actual stroke in that case.\n    let inside = 0;\n    let outside = 1;\n    if (painted(0)) {\n      while (outside < originDistance && painted(outside)) {\n        inside = outside;\n        outside = Math.min(originDistance, outside * 2);\n      }\n      for (let iteration = 0; iteration < 24; iteration++) {\n        const middle = (inside + outside) / 2;\n        if (painted(middle)) {\n          inside = middle;\n        } else {\n          outside = middle;\n        }\n      }\n    }\n    const candidate = atDistance(inside);\n    const candidateDistance = distance(candidate);\n    if (candidateDistance < nearestDistance) {\n      nearest = candidate;\n      nearestDistance = candidateDistance;\n    }\n  }\n  if (!nearest) {\n    throw new Error('Usecase actor has no measurable visible glyph');\n  }\n  return { x: nearest.x + (node.x ?? 0), y: nearest.y + (node.y ?? 0) };\n};\n\nconst ACTOR_FIGURE_WIDTH = 56;\nconst ACTOR_FIGURE_HEIGHT = 72;\n\nconst ACTOR_LABEL_GAP = 8;\nconst STEREOTYPE_LABEL_GAP = 2;\nconst DEFAULT_ACTOR_PADDING = 8;\n\nconst variantClass: Record<UsecaseActorVariant, string> = {\n  normal: 'usecase-actor-shape usecase-actor-normal',\n  hollow: 'usecase-actor-hollow',\n  awesome: 'usecase-actor-awesome',\n  icon: 'usecase-actor-icon',\n};\n\nconst BUSINESS_MARKER_ANGLE = Math.PI / 3;\nconst BUSINESS_MARKER_OFFSET_RATIO = 0.6;\n\nconst businessMarkerPathForCircle = (centerY: number, radius: number): string => {\n  const centerOffset = radius * BUSINESS_MARKER_OFFSET_RATIO;\n  const halfChord = radius * Math.sqrt(1 - BUSINESS_MARKER_OFFSET_RATIO ** 2);\n  const directionX = Math.cos(BUSINESS_MARKER_ANGLE);\n  const directionY = -Math.sin(BUSINESS_MARKER_ANGLE);\n  const centerX = centerOffset * -directionY;\n  const markerCenterY = centerY + centerOffset * directionX;\n  const deltaX = halfChord * directionX;\n  const deltaY = halfChord * directionY;\n\n  return `M ${centerX - deltaX} ${markerCenterY - deltaY} L ${centerX + deltaX} ${\n    markerCenterY + deltaY\n  }`;\n};\n\nconst businessMarkerPath: Record<UsecaseActorVariant, string> = {\n  normal: businessMarkerPathForCircle(-24, 12),\n  hollow: businessMarkerPathForCircle(-23, 9),\n  awesome: businessMarkerPathForCircle(-21, 13),\n  icon: 'M 12 -8 L 26 -26',\n};\n\ninterface MeasuredBox {\n  width: number;\n  height: number;\n  x?: number;\n  y?: number;\n  left?: number;\n  top?: number;\n}\n\nexport type ActorGlyphRenderer = (\n  group: D3Selection<SVGGElement>,\n  node: UsecaseActorNode\n) => void | Promise<void>;\n\nconst positionLabel = (label: D3Selection<SVGGElement>, bbox: MeasuredBox, centerY: number) => {\n  const originX = (bbox.x ?? 0) - (bbox.left ?? 0);\n  const originY = (bbox.y ?? 0) - (bbox.top ?? 0);\n  label.attr(\n    'transform',\n    `translate(${-bbox.width / 2 - originX},${centerY - bbox.height / 2 - originY})`\n  );\n};\n\nconst appendBusinessActorMarker = (\n  group: D3Selection<SVGGElement>,\n  node: UsecaseActorNode,\n  variant: UsecaseActorVariant\n) => {\n  if (!node.business) {\n    return;\n  }\n\n  group\n    .append('path')\n    .attr('class', 'usecase-business-marker usecase-actor-business-marker')\n    .attr('d', businessMarkerPath[variant])\n    .attr('fill', 'none')\n    .attr('style', 'stroke: inherit !important; stroke-width: inherit !important');\n};\n\nexport async function renderUsecaseActor<T extends SVGGraphicsElement>(\n  parent: D3Selection<T>,\n  node: UsecaseActorNode,\n  variant: UsecaseActorVariant,\n  drawGlyph: ActorGlyphRenderer\n): Promise<D3Selection<SVGGElement>> {\n  const { labelStyles, nodeStyles } = styles2String(node);\n  node.labelStyle = labelStyles;\n  // Actor icons render their own frame, and actor stereotypes render in a dedicated label below.\n  // Remove those fields before measurement so the generic helper does not add icon decoration or\n  // switch to the C4 multi-section label renderer.\n  const labelNode: Node =\n    variant === 'icon' || node.stereotype !== undefined\n      ? {\n          ...node,\n          icon: variant === 'icon' ? undefined : node.icon,\n          stereotype: undefined,\n        }\n      : node;\n  const {\n    shapeSvg,\n    bbox: labelBox,\n    label,\n  } = await labelHelper(\n    parent,\n    labelNode,\n    getNodeClasses(node, `usecase-actor-variant usecase-actor-${variant}`)\n  );\n\n  // `role=\"img\"` without a name is worse than no role at all, so fall back to the\n  // label and skip the role entirely when neither is available.\n  const accessibleName = node.accessibleName ?? node.label;\n  if (accessibleName) {\n    shapeSvg.attr('role', 'img').attr('aria-label', accessibleName);\n  }\n\n  label.attr('class', 'label actor-label usecase-actor-label');\n\n  // Per-item colour slot, stamped once here so all four actor variants share it.\n  const { theme, themeVariables } = getConfig();\n  stampColorSlot(shapeSvg, node.colorIndex, theme, themeVariables.borderColorArray);\n\n  let stereotypeLabel: D3Selection<SVGGElement> | undefined;\n  let stereotypeBox: MeasuredBox | undefined;\n  if (node.stereotype) {\n    const stereotype = await insertLabel(shapeSvg, `«${node.stereotype}»`, {\n      labelStyle: labelStyles,\n      useHtmlLabels: node.useHtmlLabels,\n      padding: 0,\n      centerLabel: true,\n      width: node.wrappingWidth,\n    });\n    stereotypeLabel = stereotype.label.attr('class', 'label usecase-stereotype');\n    stereotypeBox = stereotype.bbox;\n  }\n\n  const actorGroup = shapeSvg\n    .append('g')\n    .attr('class', `usecase-actor-glyph ${variantClass[variant]}`)\n    .attr('style', nodeStyles || null);\n  await drawGlyph(actorGroup, node);\n  appendBusinessActorMarker(actorGroup, node, variant);\n\n  const padding = node.padding ?? DEFAULT_ACTOR_PADDING;\n  const stereotypeHeight = stereotypeBox?.height ?? 0;\n  const contentHeight =\n    ACTOR_FIGURE_HEIGHT +\n    ACTOR_LABEL_GAP +\n    labelBox.height +\n    (stereotypeBox ? stereotypeHeight + STEREOTYPE_LABEL_GAP : 0);\n  const totalWidth =\n    Math.max(ACTOR_FIGURE_WIDTH, labelBox.width, stereotypeBox?.width ?? 0) + padding * 2;\n  const totalHeight = contentHeight + padding * 2;\n  const contentTop = -contentHeight / 2;\n\n  actorGroup.attr('transform', `translate(0,${contentTop + ACTOR_FIGURE_HEIGHT / 2})`);\n\n  let nextLabelCenter = contentTop + ACTOR_FIGURE_HEIGHT + ACTOR_LABEL_GAP;\n  if (stereotypeLabel && stereotypeBox) {\n    nextLabelCenter += stereotypeHeight / 2;\n    positionLabel(stereotypeLabel, stereotypeBox, nextLabelCenter);\n    nextLabelCenter += stereotypeHeight / 2 + STEREOTYPE_LABEL_GAP;\n  }\n  positionLabel(label, labelBox, nextLabelCenter + labelBox.height / 2);\n  markExternalLabel(label);\n  if (stereotypeLabel) {\n    markExternalLabel(stereotypeLabel);\n  }\n\n  const outline = shapeSvg\n    .insert('rect', ':first-child')\n    .attr('class', 'usecase-actor-outline')\n    .attr('x', -totalWidth / 2)\n    .attr('y', -totalHeight / 2)\n    .attr('width', totalWidth)\n    .attr('height', totalHeight)\n    .attr('opacity', 0)\n    .attr('aria-hidden', 'true');\n\n  updateNodeBounds(node, outline);\n  prepareUsecasePaint(shapeSvg);\n  node.intersect = (point) =>\n    intersectUsecasePaint(node, shapeSvg.node()!, actorGroup.node()!, point);\n\n  return shapeSvg;\n}\n",
+          "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56"
         },
         {
           "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
@@ -522,8 +527,8 @@
         },
         {
           "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
-          "content": "// @vitest-environment node\nimport { createHash } from 'node:crypto';\nimport { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';\nimport { tmpdir } from 'node:os';\nimport path from 'node:path';\nimport { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { nativeExamples } from './native-examples.js';\nimport { runActorCaptionClearance } from './verify-actor-caption-clearance.js';\n\n// Unit doubles isolate CLI failure handling; these tests are not browser evidence.\nconst state = vi.hoisted(() => ({\n  pages: 0,\n  renders: vi.fn(),\n  launch: vi.fn(),\n  acquire: vi.fn(),\n  closePage: vi.fn(),\n  closeSession: vi.fn(),\n}));\nvi.mock('../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.js', () => ({\n  launchSession: state.launch,\n  newRenderPage: state.acquire,\n  renderFixture: state.renders,\n  sampleGeometry: () => Promise.resolve({ nodes: [], edges: [], labels: [], unsupported: [] }),\n}));\nvi.mock(\n  '../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.js',\n  () => ({ auditGeometry: () => [] })\n);\nvi.mock('../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.js', () => ({\n  auditContrast: () => ({ diagnostics: [] }),\n}));\n\nconst docPath = 'packages/mermaid/src/docs/syntax/usecase.md';\nconst hash = (value: string) => createHash('sha256').update(value).digest('hex');\nconst causes = (error: unknown): unknown[] =>\n  error instanceof AggregateError ? error.errors.flatMap(causes) : [error];\n\ndescribe('required caption/docs CLI failure controls', () => {\n  let root: string;\n  let markdown: string;\n  let manifest: Record<string, unknown>;\n  beforeEach(async () => {\n    state.pages = 0;\n    state.renders.mockReset();\n    state.closePage.mockReset().mockResolvedValue(undefined);\n    state.closeSession.mockReset().mockResolvedValue(undefined);\n    state.launch.mockReset().mockResolvedValue({\n      browser: { version: () => 'unit-browser-double' },\n      close: state.closeSession,\n    });\n    state.acquire.mockReset().mockImplementation(() => {\n      const ordinal = state.pages++;\n      let calls = 0;\n      return Promise.resolve({\n        page: {\n          evaluate: () => Promise.resolve(ordinal === 0 && calls++ === 1 ? [] : '<svg></svg>'),\n          screenshot: () => Promise.resolve(),\n        },\n        errors: [],\n        dialogs: [],\n        blockedRequests: [],\n        close: () => state.closePage(ordinal),\n      });\n    });\n    markdown = await readFile(new URL('../../../docs/syntax/usecase.md', import.meta.url), 'utf8');\n    root = await mkdtemp(path.join(tmpdir(), 'caption-cli-'));\n    await mkdir(path.join(root, path.dirname(docPath)), { recursive: true });\n    await writeFile(path.join(root, docPath), markdown);\n    const module = 'export default {};\\n';\n    await writeFile(path.join(root, 'candidate.mjs'), module);\n    await writeFile(\n      path.join(root, 'candidate.json'),\n      JSON.stringify({\n        schemaVersion: 1,\n        entry: 'candidate.mjs',\n        build: {\n          tool: 'esbuild',\n          version: 'unit',\n          optionsHash: hash('unit'),\n          sourceRevision: 'unit-source',\n        },\n        outputs: {\n          'candidate.mjs': {\n            bytes: Buffer.byteLength(module),\n            sha256: hash(module),\n            imports: [],\n            modules: [],\n          },\n        },\n      })\n    );\n    manifest = {\n      schemaVersion: 1,\n      diagramId: 'usecase',\n      browser: { module: 'candidate.mjs', fixtures: structuredClone(nativeExamples) },\n      bundle: {\n        baseline: 'baseline.json',\n        candidate: 'candidate.json',\n        diagramModule: 'diagram.ts',\n        detectorModule: 'detector.ts',\n      },\n    };\n  });\n  afterEach(async () => {\n    vi.restoreAllMocks();\n    await rm(root, { recursive: true, force: true });\n  });\n\n  const run = async () => {\n    await writeFile(path.join(root, 'manifest.json'), JSON.stringify(manifest));\n    const args = process.argv,\n      priorExit = process.exitCode;\n    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(root);\n    process.argv = [\n      args[0],\n      args[1],\n      path.join(root, 'evidence'),\n      'manifest.json',\n      'classic',\n      'default',\n    ];\n    process.exitCode = undefined;\n    let error: unknown;\n    let exit: typeof process.exitCode;\n    try {\n      await runActorCaptionClearance();\n    } catch (caught) {\n      error = caught;\n    } finally {\n      exit = process.exitCode;\n      process.argv = args;\n      process.exitCode = priorExit;\n      cwd.mockRestore();\n    }\n    const report = await readFile(path.join(root, 'evidence/summary.json'), 'utf8')\n      .then((text) => JSON.parse(text))\n      .catch(() => null);\n    return { accepted: !error && exit === 0 && report?.passed === true, report, error, exit };\n  };\n\n  it('grants success only after all 24 bound examples render', async () => {\n    const result = await run();\n    expect(result.accepted).toBe(true);\n    expect(result.report.documentation).toMatchObject({ expected: 24, rendered: 24 });\n    expect(state.renders).toHaveBeenCalledTimes(25);\n  });\n  it('rejects a thrown docs output-setup error after successful caption checks', async () => {\n    await mkdir(path.join(root, 'evidence'), { recursive: true });\n    await writeFile(path.join(root, 'evidence/documentation'), 'not a directory');\n    expect((await run()).accepted).toBe(false);\n  });\n  it('rejects missing documentation', async () => {\n    await rm(path.join(root, docPath));\n    expect((await run()).accepted).toBe(false);\n  });\n  it.each(['zero', 'removed', 'changed', 'duplicated'])(\n    'rejects %s canonical coverage',\n    async (mutation) => {\n      const block = /^```mermaid-example[^\\n]*\\r?\\n[\\S\\s]*?\\r?\\n```/m;\n      const modified =\n        mutation === 'zero'\n          ? 'No examples'\n          : mutation === 'removed'\n            ? markdown.replace(block, '')\n            : mutation === 'changed'\n              ? markdown.replace(block, (source) =>\n                  source.replace('usecase-beta', 'usecase-beta\\n%% modified')\n                )\n              : markdown + '\\n' + block.exec(markdown)![0];\n      await writeFile(path.join(root, docPath), modified);\n      expect((await run()).accepted).toBe(false);\n    }\n  );\n  it('rejects an absent captured candidate binding', async () => {\n    delete manifest.bundle;\n    expect((await run()).accepted).toBe(false);\n  });\n\n  it('reports failed session acquisition without attempting unacquired cleanup', async () => {\n    const failure = new Error('Session acquisition failed');\n    state.launch.mockRejectedValueOnce(failure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({ passed: false, error: String(failure) });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.acquire).not.toHaveBeenCalled();\n    expect.soft(state.closePage).not.toHaveBeenCalled();\n    expect.soft(state.closeSession).not.toHaveBeenCalled();\n  });\n\n  it('closes the session and reports failure when the first page cannot be acquired', async () => {\n    const failure = new Error('Page acquisition failed');\n    state.acquire.mockRejectedValueOnce(failure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({ passed: false, error: String(failure) });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n    expect.soft(state.closePage).not.toHaveBeenCalled();\n    expect.soft(state.renders).not.toHaveBeenCalled();\n  });\n\n  it('still closes the session and records failure when the caption page close rejects', async () => {\n    const failure = new Error('Caption page close failed');\n    state.closePage.mockImplementation(async (ordinal: number) => {\n      if (ordinal === 0) {\n        throw failure;\n      }\n    });\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      documentation: { expected: 24, rendered: 24 },\n      cleanupErrors: [{ resource: 'page', error: String(failure) }],\n    });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.closePage).toHaveBeenCalledTimes(25);\n    expect.soft(state.closePage).toHaveBeenCalledWith(0);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('records session close failure instead of issuing a successful receipt', async () => {\n    const failure = new Error('Session close failed');\n    state.closeSession.mockRejectedValueOnce(failure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      documentation: { expected: 24, rendered: 24 },\n      cleanupErrors: [{ resource: 'session', error: String(failure) }],\n    });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.closePage).toHaveBeenCalledTimes(25);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('retains the work failure and both cleanup failures after attempting every close', async () => {\n    const workFailure = new Error('Caption render failed');\n    const pageFailure = new Error('Caption page close failed');\n    const sessionFailure = new Error('Session close failed');\n    state.renders.mockRejectedValueOnce(workFailure);\n    state.closePage.mockRejectedValueOnce(pageFailure);\n    state.closeSession.mockRejectedValueOnce(sessionFailure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      error: String(workFailure),\n      cleanupErrors: [\n        { resource: 'page', error: String(pageFailure) },\n        { resource: 'session', error: String(sessionFailure) },\n      ],\n    });\n    expect.soft(causes(result.error)).toEqual([workFailure, pageFailure, sessionFailure]);\n    expect.soft(state.closePage).toHaveBeenCalledTimes(1);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('retains page acquisition and session cleanup failures in the final failed summary', async () => {\n    const acquisitionFailure = new Error('Page acquisition failed');\n    const sessionFailure = new Error('Session close failed');\n    state.acquire.mockRejectedValueOnce(acquisitionFailure);\n    state.closeSession.mockRejectedValueOnce(sessionFailure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      error: String(acquisitionFailure),\n      cleanupErrors: [{ resource: 'session', error: String(sessionFailure) }],\n    });\n    expect.soft(causes(result.error)).toEqual([acquisitionFailure, sessionFailure]);\n    expect.soft(state.closePage).not.toHaveBeenCalled();\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('closes resources and keeps a non-success outcome when the summary cannot be written', async () => {\n    await mkdir(path.join(root, 'evidence/summary.json'), { recursive: true });\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toBeNull();\n    expect.soft(causes(result.error)).toEqual(\n      expect.arrayContaining([expect.objectContaining({ code: 'EISDIR' })])\n    );\n    expect.soft(state.closePage).toHaveBeenCalledTimes(25);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n});\n",
-          "sha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a"
+          "content": "// @vitest-environment node\nimport { createHash } from 'node:crypto';\nimport { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';\nimport { tmpdir } from 'node:os';\nimport path from 'node:path';\nimport { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { nativeExamples } from './native-examples.js';\nimport { runActorCaptionClearance } from './verify-actor-caption-clearance.js';\n\n// Unit doubles isolate CLI failure handling; these tests are not browser evidence.\nconst state = vi.hoisted(() => ({\n  pages: 0,\n  renders: vi.fn(),\n  launch: vi.fn(),\n  acquire: vi.fn(),\n  closePage: vi.fn(),\n  closeSession: vi.fn(),\n}));\nvi.mock('../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.js', () => ({\n  launchSession: state.launch,\n  newRenderPage: state.acquire,\n  renderFixture: state.renders,\n  sampleGeometry: () => Promise.resolve({ nodes: [], edges: [], labels: [], unsupported: [] }),\n}));\nvi.mock(\n  '../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.js',\n  () => ({ auditGeometry: () => [] })\n);\nvi.mock('../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.js', () => ({\n  auditContrast: () => ({ diagnostics: [] }),\n}));\n\nconst docPath = 'packages/mermaid/src/docs/syntax/usecase.md';\nconst hash = (value: string) => createHash('sha256').update(value).digest('hex');\nconst causes = (error: unknown): unknown[] =>\n  error instanceof AggregateError ? error.errors.flatMap(causes) : [error];\n\ndescribe('required caption/docs CLI failure controls', () => {\n  let root: string;\n  let markdown: string;\n  let manifest: Record<string, unknown>;\n  beforeEach(async () => {\n    state.pages = 0;\n    state.renders.mockReset();\n    state.closePage.mockReset().mockResolvedValue(undefined);\n    state.closeSession.mockReset().mockResolvedValue(undefined);\n    state.launch.mockReset().mockResolvedValue({\n      browser: { version: () => 'unit-browser-double' },\n      close: state.closeSession,\n    });\n    state.acquire.mockReset().mockImplementation(() => {\n      const ordinal = state.pages++;\n      let calls = 0;\n      return Promise.resolve({\n        page: {\n          evaluate: () => Promise.resolve(ordinal === 0 && calls++ === 1 ? [] : '<svg></svg>'),\n          screenshot: () => Promise.resolve(),\n        },\n        errors: [],\n        dialogs: [],\n        blockedRequests: [],\n        close: () => state.closePage(ordinal),\n      });\n    });\n    markdown = await readFile(new URL('../../../docs/syntax/usecase.md', import.meta.url), 'utf8');\n    root = await mkdtemp(path.join(tmpdir(), 'caption-cli-'));\n    await mkdir(path.join(root, path.dirname(docPath)), { recursive: true });\n    await writeFile(path.join(root, docPath), markdown);\n    const module = 'export default {};\\n';\n    await writeFile(path.join(root, 'candidate.mjs'), module);\n    await writeFile(\n      path.join(root, 'candidate.json'),\n      JSON.stringify({\n        schemaVersion: 1,\n        entry: 'candidate.mjs',\n        build: {\n          tool: 'esbuild',\n          version: 'unit',\n          optionsHash: hash('unit'),\n          sourceRevision: 'unit-source',\n        },\n        outputs: {\n          'candidate.mjs': {\n            bytes: Buffer.byteLength(module),\n            sha256: hash(module),\n            imports: [],\n            modules: [],\n          },\n        },\n      })\n    );\n    manifest = {\n      schemaVersion: 1,\n      diagramId: 'usecase',\n      browser: { module: 'candidate.mjs', fixtures: structuredClone(nativeExamples) },\n      bundle: {\n        baseline: 'baseline.json',\n        candidate: 'candidate.json',\n        diagramModule: 'diagram.ts',\n        detectorModule: 'detector.ts',\n      },\n    };\n  });\n  afterEach(async () => {\n    vi.restoreAllMocks();\n    await rm(root, { recursive: true, force: true });\n  });\n\n  const run = async () => {\n    await writeFile(path.join(root, 'manifest.json'), JSON.stringify(manifest));\n    const args = process.argv,\n      priorExit = process.exitCode;\n    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(root);\n    process.argv = [\n      args[0],\n      args[1],\n      path.join(root, 'evidence'),\n      'manifest.json',\n      'classic',\n      'default',\n    ];\n    process.exitCode = undefined;\n    let error: unknown;\n    let exit: typeof process.exitCode;\n    try {\n      await runActorCaptionClearance();\n    } catch (caught) {\n      error = caught;\n    } finally {\n      exit = process.exitCode;\n      process.argv = args;\n      process.exitCode = priorExit;\n      cwd.mockRestore();\n    }\n    const report = await readFile(path.join(root, 'evidence/summary.json'), 'utf8')\n      .then((text) => JSON.parse(text))\n      .catch(() => null);\n    return { accepted: !error && exit === 0 && report?.passed === true, report, error, exit };\n  };\n\n  it('grants success only after all 24 bound examples render', async () => {\n    const result = await run();\n    expect(result.accepted).toBe(true);\n    expect(result.report.documentation).toMatchObject({ expected: 24, rendered: 24 });\n    expect(state.renders).toHaveBeenCalledTimes(25);\n  });\n  it('rejects a thrown docs output-setup error after successful caption checks', async () => {\n    await mkdir(path.join(root, 'evidence'), { recursive: true });\n    await writeFile(path.join(root, 'evidence/documentation'), 'not a directory');\n    expect((await run()).accepted).toBe(false);\n  });\n  it('rejects missing documentation', async () => {\n    await rm(path.join(root, docPath));\n    expect((await run()).accepted).toBe(false);\n  });\n  it.each(['zero', 'removed', 'changed', 'duplicated'])(\n    'rejects %s canonical coverage',\n    async (mutation) => {\n      const block = /^```mermaid-example[^\\n]*\\r?\\n[\\S\\s]*?\\r?\\n```/m;\n      const modified =\n        mutation === 'zero'\n          ? 'No examples'\n          : mutation === 'removed'\n            ? markdown.replace(block, '')\n            : mutation === 'changed'\n              ? markdown.replace(block, (source) =>\n                  source.replace('usecase-beta', 'usecase-beta\\n%% modified')\n                )\n              : markdown + '\\n' + block.exec(markdown)![0];\n      await writeFile(path.join(root, docPath), modified);\n      expect((await run()).accepted).toBe(false);\n    }\n  );\n  it('rejects an absent captured candidate binding', async () => {\n    delete manifest.bundle;\n    expect((await run()).accepted).toBe(false);\n  });\n\n  it('reports failed session acquisition without attempting unacquired cleanup', async () => {\n    const failure = new Error('Session acquisition failed');\n    state.launch.mockRejectedValueOnce(failure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({ passed: false, error: String(failure) });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.acquire).not.toHaveBeenCalled();\n    expect.soft(state.closePage).not.toHaveBeenCalled();\n    expect.soft(state.closeSession).not.toHaveBeenCalled();\n  });\n\n  it('closes the session and reports failure when the first page cannot be acquired', async () => {\n    const failure = new Error('Page acquisition failed');\n    state.acquire.mockRejectedValueOnce(failure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({ passed: false, error: String(failure) });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n    expect.soft(state.closePage).not.toHaveBeenCalled();\n    expect.soft(state.renders).not.toHaveBeenCalled();\n  });\n\n  it('still closes the session and records failure when the caption page close rejects', async () => {\n    const failure = new Error('Caption page close failed');\n    state.closePage.mockImplementation((ordinal: number) =>\n      ordinal === 0 ? Promise.reject(failure) : Promise.resolve()\n    );\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      documentation: { expected: 24, rendered: 24 },\n      cleanupErrors: [{ resource: 'page', error: String(failure) }],\n    });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.closePage).toHaveBeenCalledTimes(25);\n    expect.soft(state.closePage).toHaveBeenCalledWith(0);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('records session close failure instead of issuing a successful receipt', async () => {\n    const failure = new Error('Session close failed');\n    state.closeSession.mockRejectedValueOnce(failure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      documentation: { expected: 24, rendered: 24 },\n      cleanupErrors: [{ resource: 'session', error: String(failure) }],\n    });\n    expect.soft(causes(result.error)).toContain(failure);\n    expect.soft(state.closePage).toHaveBeenCalledTimes(25);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('retains the work failure and both cleanup failures after attempting every close', async () => {\n    const workFailure = new Error('Caption render failed');\n    const pageFailure = new Error('Caption page close failed');\n    const sessionFailure = new Error('Session close failed');\n    state.renders.mockRejectedValueOnce(workFailure);\n    state.closePage.mockRejectedValueOnce(pageFailure);\n    state.closeSession.mockRejectedValueOnce(sessionFailure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      error: String(workFailure),\n      cleanupErrors: [\n        { resource: 'page', error: String(pageFailure) },\n        { resource: 'session', error: String(sessionFailure) },\n      ],\n    });\n    expect.soft(causes(result.error)).toEqual([workFailure, pageFailure, sessionFailure]);\n    expect.soft(state.closePage).toHaveBeenCalledTimes(1);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('retains page acquisition and session cleanup failures in the final failed summary', async () => {\n    const acquisitionFailure = new Error('Page acquisition failed');\n    const sessionFailure = new Error('Session close failed');\n    state.acquire.mockRejectedValueOnce(acquisitionFailure);\n    state.closeSession.mockRejectedValueOnce(sessionFailure);\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toMatchObject({\n      passed: false,\n      error: String(acquisitionFailure),\n      cleanupErrors: [{ resource: 'session', error: String(sessionFailure) }],\n    });\n    expect.soft(causes(result.error)).toEqual([acquisitionFailure, sessionFailure]);\n    expect.soft(state.closePage).not.toHaveBeenCalled();\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n\n  it('closes resources and keeps a non-success outcome when the summary cannot be written', async () => {\n    await mkdir(path.join(root, 'evidence/summary.json'), { recursive: true });\n    const result = await run();\n    expect.soft(result.accepted).toBe(false);\n    expect.soft(result.exit).toBe(1);\n    expect.soft(result.report).toBeNull();\n    expect\n      .soft(causes(result.error))\n      .toEqual(expect.arrayContaining([expect.objectContaining({ code: 'EISDIR' })]));\n    expect.soft(state.closePage).toHaveBeenCalledTimes(25);\n    expect.soft(state.closeSession).toHaveBeenCalledTimes(1);\n  });\n});\n",
+          "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6"
         },
         {
           "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
@@ -641,26 +646,1889 @@
           "schemaVersion": 1,
           "gate": "quality",
           "status": "fail",
-          "startedAt": "2027-01-02T10:09:24.541Z",
-          "finishedAt": "2027-01-02T10:09:24.541Z",
+          "startedAt": "2027-01-02T11:10:48.755Z",
+          "finishedAt": "2027-01-02T11:14:27.290Z",
           "diagnostics": [
             {
-              "code": "COMMAND_FAILED",
-              "message": "quality failed or did not produce its required report."
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "default"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "dark"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "forest"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
+            },
+            {
+              "code": "UNSUPPORTED_SVG_GEOMETRY",
+              "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+              "details": {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "neutral"
+              }
             }
           ],
           "measurements": {
-            "exitCode": 1,
-            "stdout": "",
-            "stderr": "",
-            "timedOut": true
+            "browserVersion": "159.0.8154.6",
+            "security": {
+              "categories": {
+                "html": true,
+                "javascriptUrl": true,
+                "prototype": true
+              },
+              "outcomes": [
+                {
+                  "securityLevel": "strict",
+                  "index": 0,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "strict",
+                  "index": 1,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "strict",
+                  "index": 2,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "strict",
+                  "index": 3,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "strict",
+                  "configurationInjection": {
+                    "rejected": true,
+                    "polluted": false,
+                    "before": [
+                      "__defineGetter__",
+                      "__defineSetter__",
+                      "__lookupGetter__",
+                      "__lookupSetter__",
+                      "__proto__",
+                      "constructor",
+                      "hasOwnProperty",
+                      "isPrototypeOf",
+                      "propertyIsEnumerable",
+                      "toLocaleString",
+                      "toString",
+                      "valueOf"
+                    ],
+                    "after": [
+                      "__defineGetter__",
+                      "__defineSetter__",
+                      "__lookupGetter__",
+                      "__lookupSetter__",
+                      "__proto__",
+                      "constructor",
+                      "hasOwnProperty",
+                      "isPrototypeOf",
+                      "propertyIsEnumerable",
+                      "toLocaleString",
+                      "toString",
+                      "valueOf"
+                    ]
+                  }
+                },
+                {
+                  "securityLevel": "loose",
+                  "index": 0,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "loose",
+                  "index": 1,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "loose",
+                  "index": 2,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "loose",
+                  "index": 3,
+                  "outcome": "rendered"
+                },
+                {
+                  "securityLevel": "loose",
+                  "configurationInjection": {
+                    "rejected": true,
+                    "polluted": false,
+                    "before": [
+                      "__defineGetter__",
+                      "__defineSetter__",
+                      "__lookupGetter__",
+                      "__lookupSetter__",
+                      "__proto__",
+                      "constructor",
+                      "hasOwnProperty",
+                      "isPrototypeOf",
+                      "propertyIsEnumerable",
+                      "toLocaleString",
+                      "toString",
+                      "valueOf"
+                    ],
+                    "after": [
+                      "__defineGetter__",
+                      "__defineSetter__",
+                      "__lookupGetter__",
+                      "__lookupSetter__",
+                      "__proto__",
+                      "constructor",
+                      "hasOwnProperty",
+                      "isPrototypeOf",
+                      "propertyIsEnumerable",
+                      "toLocaleString",
+                      "toString",
+                      "valueOf"
+                    ]
+                  }
+                }
+              ],
+              "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+            },
+            "cells": [
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "classic",
+                "theme": "default",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Administrator",
+                  "Browse catalog",
+                  "Place order",
+                  "Customer"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "classic",
+                "theme": "default",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Support agent",
+                  "Customer"
+                ],
+                "minimumContrast": 12.400483244911284,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "classic",
+                "theme": "default",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Checkout",
+                  "Person",
+                  "Process payment",
+                  "Admin",
+                  "Apply coupon"
+                ],
+                "minimumContrast": 15.94588770863576,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "classic",
+                "theme": "default",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Normal actor",
+                  "Manage catalog",
+                  "Icon actor",
+                  "?",
+                  "Hollow actor",
+                  "Awesome actor",
+                  "Missing icon fallback",
+                  "?"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "classic",
+                "theme": "default",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}",
+                  "Analyst",
+                  "Inspect payload"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "classic",
+                "theme": "default",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Prepare quote",
+                  "«Core»",
+                  "Sales agent",
+                  "«Employee»",
+                  "Broker"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "classic",
+                "theme": "default",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "Zoë — Αθήνα — 東京",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "International account review"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "classic",
+                "theme": "dark",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Browse catalog",
+                  "Customer",
+                  "Administrator",
+                  "Place order"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "classic",
+                "theme": "dark",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Customer",
+                  "Support agent"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "classic",
+                "theme": "dark",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Checkout",
+                  "Admin",
+                  "Person",
+                  "Apply coupon",
+                  "Process payment"
+                ],
+                "minimumContrast": 5.349398888896999,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "classic",
+                "theme": "dark",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Awesome actor",
+                  "Normal actor",
+                  "Manage catalog",
+                  "Hollow actor",
+                  "Missing icon fallback",
+                  "?",
+                  "Icon actor",
+                  "?"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "classic",
+                "theme": "dark",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}",
+                  "Analyst",
+                  "Inspect payload"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "classic",
+                "theme": "dark",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Prepare quote",
+                  "«Core»",
+                  "Sales agent",
+                  "«Employee»",
+                  "Broker"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "classic",
+                "theme": "dark",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "Zoë — Αθήνα — 東京",
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "International account review"
+                ],
+                "minimumContrast": 7.867507073708571,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "classic",
+                "theme": "forest",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Administrator",
+                  "Browse catalog",
+                  "Customer",
+                  "Place order"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "classic",
+                "theme": "forest",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Support agent",
+                  "Customer"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "classic",
+                "theme": "forest",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Apply coupon",
+                  "Process payment",
+                  "Person",
+                  "Admin",
+                  "Checkout"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "classic",
+                "theme": "forest",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Missing icon fallback",
+                  "?",
+                  "Manage catalog",
+                  "Icon actor",
+                  "?",
+                  "Hollow actor",
+                  "Normal actor",
+                  "Awesome actor"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "classic",
+                "theme": "forest",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Analyst",
+                  "Inspect payload",
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "classic",
+                "theme": "forest",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Sales agent",
+                  "«Employee»",
+                  "Broker",
+                  "Prepare quote",
+                  "«Core»"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "classic",
+                "theme": "forest",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Zoë — Αθήνα — 東京",
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "International account review"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "classic",
+                "theme": "neutral",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Administrator",
+                  "Browse catalog",
+                  "Customer",
+                  "Place order"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "classic",
+                "theme": "neutral",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Support agent",
+                  "Customer"
+                ],
+                "minimumContrast": 12.315121413949878,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "classic",
+                "theme": "neutral",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Person",
+                  "Checkout",
+                  "Admin",
+                  "Process payment",
+                  "Apply coupon"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "classic",
+                "theme": "neutral",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Hollow actor",
+                  "Manage catalog",
+                  "Awesome actor",
+                  "Normal actor",
+                  "Icon actor",
+                  "?",
+                  "Missing icon fallback",
+                  "?"
+                ],
+                "minimumContrast": 10.88977979803735,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "classic",
+                "theme": "neutral",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Analyst",
+                  "Inspect payload",
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "classic",
+                "theme": "neutral",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Sales agent",
+                  "«Employee»",
+                  "Broker",
+                  "Prepare quote",
+                  "«Core»"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "classic",
+                "theme": "neutral",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Zoë — Αθήνα — 東京",
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "International account review"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 0,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "default",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Customer",
+                  "Administrator",
+                  "Place order",
+                  "Browse catalog"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "default",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Customer",
+                  "Support agent"
+                ],
+                "minimumContrast": 12.400483244911284,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "default",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Admin",
+                  "Person",
+                  "Process payment",
+                  "Checkout",
+                  "Apply coupon"
+                ],
+                "minimumContrast": 15.94588770863576,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "default",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Hollow actor",
+                  "Icon actor",
+                  "?",
+                  "Awesome actor",
+                  "Normal actor",
+                  "Manage catalog",
+                  "Missing icon fallback",
+                  "?"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "default",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}",
+                  "Inspect payload",
+                  "Analyst"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "default",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Sales agent",
+                  "«Employee»",
+                  "Broker",
+                  "Prepare quote",
+                  "«Core»"
+                ],
+                "minimumContrast": 16.067218215231033,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "default",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Zoë — Αθήνα — 東京",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "International account review"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "dark",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Administrator",
+                  "Place order",
+                  "Customer",
+                  "Browse catalog"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "dark",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Customer",
+                  "Support agent"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "dark",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Admin",
+                  "Process payment",
+                  "Checkout",
+                  "Apply coupon",
+                  "Person"
+                ],
+                "minimumContrast": 5.349398888896999,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "dark",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Normal actor",
+                  "Icon actor",
+                  "?",
+                  "Awesome actor",
+                  "Missing icon fallback",
+                  "?",
+                  "Hollow actor",
+                  "Manage catalog"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "dark",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Inspect payload",
+                  "Analyst",
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "dark",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Sales agent",
+                  "«Employee»",
+                  "Prepare quote",
+                  "«Core»",
+                  "Broker"
+                ],
+                "minimumContrast": 8.440016937194008,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "dark",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "Zoë — Αθήνα — 東京",
+                  "International account review"
+                ],
+                "minimumContrast": 7.867507073708571,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "forest",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Customer",
+                  "Browse catalog",
+                  "Place order",
+                  "Administrator"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "forest",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Support agent",
+                  "Customer"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "forest",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Person",
+                  "Checkout",
+                  "Admin",
+                  "Apply coupon",
+                  "Process payment"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "forest",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Missing icon fallback",
+                  "?",
+                  "Normal actor",
+                  "Awesome actor",
+                  "Manage catalog",
+                  "Icon actor",
+                  "?",
+                  "Hollow actor"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "forest",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Inspect payload",
+                  "Analyst",
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "forest",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Broker",
+                  "Sales agent",
+                  "«Employee»",
+                  "Prepare quote",
+                  "«Core»"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "forest",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Zoë — Αθήνα — 東京",
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "International account review"
+                ],
+                "minimumContrast": 10.177451026216767,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "01-basic-use-cases",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Manage catalog",
+                  "Administrator",
+                  "Browse catalog",
+                  "Customer",
+                  "Place order"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "02-system-boundaries",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "nodes": 9,
+                "labelContainers": 0,
+                "labels": 9,
+                "labelTexts": [
+                  "Storefront",
+                  "Browse products",
+                  "Place order",
+                  "Track order",
+                  "Admin Panel",
+                  "Process orders",
+                  "Handle returns",
+                  "Customer",
+                  "Support agent"
+                ],
+                "minimumContrast": 12.315121413949878,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "06-uml-relationships",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "nodes": 5,
+                "labelContainers": 0,
+                "labels": 7,
+                "labelTexts": [
+                  "«include»",
+                  "«extend»",
+                  "Person",
+                  "Checkout",
+                  "Admin",
+                  "Apply coupon",
+                  "Process payment"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "03-actor-variants",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "nodes": 6,
+                "labelContainers": 0,
+                "labels": 8,
+                "labelTexts": [
+                  "Hollow actor",
+                  "Awesome actor",
+                  "Manage catalog",
+                  "Normal actor",
+                  "Missing icon fallback",
+                  "?",
+                  "Icon actor",
+                  "?"
+                ],
+                "minimumContrast": 10.88977979803735,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "08-json-table",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "nodes": 3,
+                "labelContainers": 0,
+                "labels": 16,
+                "labelTexts": [
+                  "Payload",
+                  "2",
+                  "second in source",
+                  "1",
+                  "first after 2",
+                  "colors",
+                  "Red",
+                  "Green",
+                  "address.city",
+                  "Oslo",
+                  "items[0].name",
+                  "Book",
+                  "empty",
+                  "{}",
+                  "Inspect payload",
+                  "Analyst"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "09-business-and-stereotypes",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 6,
+                "labelTexts": [
+                  "«Record»Archive quote",
+                  "Broker",
+                  "Sales agent",
+                  "«Employee»",
+                  "Prepare quote",
+                  "«Core»"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 1,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              },
+              {
+                "fixture": "long-and-unicode-labels",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "nodes": 4,
+                "labelContainers": 0,
+                "labels": 5,
+                "labelTexts": [
+                  "Zoë — Αθήνα — 東京",
+                  "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+                  "Customer account administrator responsible for international catalogue access and scheduled order management",
+                  "Réviser le catalogue — Δοκιμή — 注文",
+                  "International account review"
+                ],
+                "minimumContrast": 12.63465434445799,
+                "violations": 2,
+                "axeIncomplete": [
+                  "color-contrast"
+                ]
+              }
+            ],
+            "expectedCells": 56,
+            "bundle": {
+              "baseline": {
+                "tool": "esbuild",
+                "version": "0.28.2",
+                "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+                "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+              },
+              "candidate": {
+                "tool": "esbuild",
+                "version": "0.28.2",
+                "sourceRevision": "fb6f75195bfced90d402dfc6bb8260d7cb960c42:inputs-sha256:835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
+                "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+              },
+              "previousBytes": 755325,
+              "currentBytes": 754448,
+              "addedBytes": -877,
+              "strictBudgetBytes": 500,
+              "diagramChunks": [
+                "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-LCQKWGWV.mjs"
+              ],
+              "detectorChunks": [
+                "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+              ],
+              "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+            },
+            "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+            "reportedGate": "quality-matrix"
           }
         }
       ]
     },
-    "requestPath": "conductor/.runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/request.json",
-    "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
-    "attempt": 2
+    "requestPath": "conductor/.runtime/provider-requests/49cadf125b2c4371bb46d8afc7f57d3b/request.json",
+    "requestSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+    "attempt": 3
   },
   "blocker": "The exact outstanding request awaits a live provider response."
 }

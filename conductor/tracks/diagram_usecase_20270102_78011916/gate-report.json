@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "phase": "quality",
-  "attempt": 1,
+  "attempt": 2,
   "reports": [
     {
       "schemaVersion": 1,
       "gate": "ast",
       "status": "pass",
-      "startedAt": "2027-01-02T10:01:47.853Z",
-      "finishedAt": "2027-01-02T10:01:50.299Z",
+      "startedAt": "2027-01-02T11:07:25.561Z",
+      "finishedAt": "2027-01-02T11:07:29.356Z",
       "diagnostics": [],
       "measurements": {
         "diagramId": "usecase",
@@ -21,8 +21,8 @@
       "schemaVersion": 1,
       "gate": "grammar",
       "status": "pass",
-      "startedAt": "2027-01-02T10:01:50.468Z",
-      "finishedAt": "2027-01-02T10:01:52.094Z",
+      "startedAt": "2027-01-02T11:07:29.609Z",
+      "finishedAt": "2027-01-02T11:07:31.784Z",
       "diagnostics": [],
       "measurements": {
         "diagramId": "usecase",
@@ -50,8 +50,8 @@
       "schemaVersion": 1,
       "gate": "fuzz",
       "status": "pass",
-      "startedAt": "2027-01-02T10:01:52.212Z",
-      "finishedAt": "2027-01-02T10:02:25.576Z",
+      "startedAt": "2027-01-02T11:07:31.930Z",
+      "finishedAt": "2027-01-02T11:08:16.190Z",
       "diagnostics": [],
       "measurements": {
         "diagramId": "usecase",
@@ -66,10 +66,10 @@
         "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
         "latencyMs": {
           "count": 3231,
-          "maximum": 7.424756000000343,
-          "p50": 1.0706110000028275,
-          "p95": 1.479142000000138,
-          "p99": 2.6903380000001107
+          "maximum": 9.015804000000117,
+          "p50": 1.4600350000000617,
+          "p95": 2.0687309999993886,
+          "p99": 5.328964000000269
         },
         "runtime": {
           "node": "v24.24.0",
@@ -86,8 +86,8 @@
       "schemaVersion": 1,
       "gate": "isolation",
       "status": "pass",
-      "startedAt": "2027-01-02T10:02:25.675Z",
-      "finishedAt": "2027-01-02T10:02:27.581Z",
+      "startedAt": "2027-01-02T11:08:16.334Z",
+      "finishedAt": "2027-01-02T11:08:18.886Z",
       "diagnostics": [],
       "measurements": {
         "diagramId": "usecase",
@@ -139,8 +139,8 @@
       "schemaVersion": 1,
       "gate": "config-types",
       "status": "pass",
-      "startedAt": "2027-01-02T10:02:28.645Z",
-      "finishedAt": "2027-01-02T10:02:28.645Z",
+      "startedAt": "2027-01-02T11:08:20.286Z",
+      "finishedAt": "2027-01-02T11:08:20.286Z",
       "diagnostics": [],
       "measurements": {
         "exitCode": 0,
@@ -153,13 +153,13 @@
       "schemaVersion": 1,
       "gate": "diagram-tests",
       "status": "pass",
-      "startedAt": "2027-01-02T10:03:20.335Z",
-      "finishedAt": "2027-01-02T10:03:20.335Z",
+      "startedAt": "2027-01-02T11:09:30.363Z",
+      "finishedAt": "2027-01-02T11:09:30.363Z",
       "diagnostics": [],
       "measurements": {
         "exitCode": 0,
-        "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m79 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 105\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 152\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts \u001b[2m(\u001b[22m\u001b[2m28 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 449\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.spec.ts \u001b[2m(\u001b[22m\u001b[2m39 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1068\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 75\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 82\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m77 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 29\u001b[2mms\u001b[22m\u001b[39m\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":true}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 101\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 245\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 412\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 75\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m24 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1174\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m matches varied independently generated UML models and canonical round trips \u001b[33m 611\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 144\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts \u001b[2m(\u001b[22m\u001b[2m72 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 38\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 69\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 4544\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m parses and renders every mermaid-example fence from the canonical page \u001b[33m 4543\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m21 passed\u001b[39m\u001b[22m\u001b[90m (21)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m447 passed\u001b[39m\u001b[22m\u001b[90m (447)\u001b[39m\n\u001b[2m   Start at \u001b[22m 10:03:09\n\u001b[2m   Duration \u001b[22m 10.51s\u001b[2m (transform 3.06s, setup 167ms, import 12.36s, tests 8.82s, environment 5.34s)\u001b[22m\n\n",
-        "stderr": "WL3E6Y25.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/dist/chunks/mermaid.core/wardleyDiagram-R4QCSEQT.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/dist/chunks/mermaid.core/xychartDiagram-CH64W6R3.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/dist/mermaid.core.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/c4/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/class/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/eventmodeling/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/git/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/requirement/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sankey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/shapes.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/stateRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/timelineDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/journeyDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/insertElementsForSize.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters/swimlane.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/createLabel.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-circle.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-ellipse.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-node.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-polygon.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-rect.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersection-query.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/markers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/orthogonalEdgeClipping.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/setupGraphViewbox.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-base.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-default.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-forest.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-helpers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neutral.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux.js' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-diagram-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-tier-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m10:03:09 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/triage-labels.mjs' because it would overwrite input file.\u001b[39m\n\u001b[90mstderr\u001b[2m | packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts\n\u001b[22m\u001b[39m\u001b[31mWebSocket server error: Port 24678 is already in use\u001b[39m\n\n",
+        "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m79 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 174\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 222\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts \u001b[2m(\u001b[22m\u001b[2m28 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 759\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.spec.ts \u001b[2m(\u001b[22m\u001b[2m39 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1641\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 153\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 141\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m77 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 40\u001b[2mms\u001b[22m\u001b[39m\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":true}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 245\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 357\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 40\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 36\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 16\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 533\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 140\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 49\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m24 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1812\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m matches varied independently generated UML models and canonical round trips \u001b[33m 977\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 204\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts \u001b[2m(\u001b[22m\u001b[2m72 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 44\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 6065\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m parses and renders every mermaid-example fence from the canonical page \u001b[33m 6063\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m22 passed\u001b[39m\u001b[22m\u001b[90m (22)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m458 passed\u001b[39m\u001b[22m\u001b[90m (458)\u001b[39m\n\u001b[2m   Start at \u001b[22m 11:09:12\n\u001b[2m   Duration \u001b[22m 16.26s\u001b[2m (transform 3.76s, setup 278ms, import 19.58s, tests 12.73s, environment 9.16s)\u001b[22m\n\n",
+        "stderr": "WL3E6Y25.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/dist/chunks/mermaid.core/wardleyDiagram-R4QCSEQT.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/dist/chunks/mermaid.core/xychartDiagram-CH64W6R3.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/dist/mermaid.core.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/c4/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/class/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/eventmodeling/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/git/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/requirement/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sankey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/shapes.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/stateRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/timelineDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/journeyDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/insertElementsForSize.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters/swimlane.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/createLabel.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-circle.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-ellipse.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-node.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-polygon.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-rect.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersection-query.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/markers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/orthogonalEdgeClipping.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/setupGraphViewbox.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-base.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-default.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-forest.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-helpers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neutral.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux.js' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-diagram-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-tier-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m11:09:12 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/triage-labels.mjs' because it would overwrite input file.\u001b[39m\n\u001b[90mstderr\u001b[2m | packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts\n\u001b[22m\u001b[39m\u001b[31mWebSocket server error: Port 24678 is already in use\u001b[39m\n\n",
         "timedOut": false
       }
     },
@@ -167,13 +167,13 @@
       "schemaVersion": 1,
       "gate": "native-build",
       "status": "pass",
-      "startedAt": "2027-01-02T10:03:48.988Z",
-      "finishedAt": "2027-01-02T10:03:48.988Z",
+      "startedAt": "2027-01-02T11:10:10.860Z",
+      "finishedAt": "2027-01-02T11:10:10.860Z",
       "diagnostics": [],
       "measurements": {
         "exitCode": 0,
-        "stdout": "\n> mermaid-monorepo@10.2.4 build /home/runner/work/mermaid/mermaid\n> pnpm build:esbuild && pnpm build:types\n\n\n> mermaid-monorepo@10.2.4 build:esbuild /home/runner/work/mermaid/mermaid\n> pnpm run -r clean && node --import tsx .esbuild/build.ts\n\nScope: 12 of 13 workspace projects\npackages/parser clean$ rimraf dist src/language/generated\npackages/tiny clean$ rimraf dist\npackages/tiny clean: Done\npackages/parser clean: Done\npackages/mermaid clean$ rimraf dist\npackages/mermaid clean: Done\npackages/examples clean$ rimraf dist\npackages/mermaid-layout-elk clean$ rimraf dist\npackages/mermaid-layout-tidy-tree clean$ rimraf dist\npackages/mermaid-zenuml clean$ rimraf dist\npackages/examples clean: Done\npackages/mermaid-layout-tidy-tree clean: Done\npackages/mermaid-layout-elk clean: Done\npackages/mermaid-zenuml clean: Done\nReading config from /home/runner/work/mermaid/mermaid/packages/parser/langium-config.json\nsrc/language/treemap/treemap.langium:17:10 - This rule is declared but never referenced.\nWriting generated files to /home/runner/work/mermaid/mermaid/packages/parser/src/language/generated\n[10:03:22] Langium generator finished successfully in 414ms\n\n> mermaid-monorepo@10.2.4 build:types /home/runner/work/mermaid/mermaid\n> pnpm --filter mermaid types:build-config && node --import tsx .build/types.ts\n\n\n> mermaid@12.3.0 types:build-config /home/runner/work/mermaid/mermaid/packages/mermaid\n> node --import tsx scripts/create-types-from-json-schema.mts\n\nWriting typescript file to ./src/config.type.ts\nBuilding types for parser\nBuilding types for mermaid\nBuilding types for mermaid-example-diagram\nBuilding types for mermaid-zenuml\nBuilding types for mermaid-layout-elk\nBuilding types for mermaid-layout-tidy-tree\nBuilding types for examples\n",
-        "stderr": "8.6kb\n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-PH23P6NY.mjs    1.6kb\n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-WYTI4FRQ.mjs    1.5kb\n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-U4WQ7G4K.mjs    1.1kb\n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-2HX4KIVF.mjs    1.0kb\n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-HHWAOOFH.mjs    1.0kb\n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-HOEJKMUD.mjs    929b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-7KMWBZBQ.mjs    911b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-4STRXUA5.mjs    842b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-JO7CTEFP.mjs    603b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-VZ4MEL6M.mjs    472b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-Q5FAOSFY.mjs    468b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-UIEFZYHD.mjs    467b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-6HDZB5KU.mjs    462b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-FFD5TW3X.mjs    460b \n  ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-VBDBZFQY.mjs    459b \n  ...er/dist/chunks/mermaid-parser.esm.min/eventmodeling-KLNHFSPZ.mjs    134b \n  ...ser/dist/chunks/mermaid-parser.esm.min/architecture-XVN2PK4W.mjs    132b \n  ...er/dist/chunks/mermaid-parser.esm.min/railroad-abnf-ZHCFWV3F.mjs    132b \n  ...and 44 more output files...\n\n⚡ Done in 337ms\n\n  packages/mermaid/dist/mermaid.tiny.min.js  3.0mb ⚠️\n\n⚡ Done in 6473ms\n\n  packages/mermaid/dist/chunks/mermaid.core/swimlanes-SQYSDUJF.mjs     323.5kb\n  packages/mermaid/dist/chunks/mermaid.core/grid-PYBV6VEH.mjs          305.5kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-PORLWXX2.mjs         276.2kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-P7LDUI3G.mjs         250.1kb\n  ...es/mermaid/dist/chunks/mermaid.core/sequenceDiagram-M6EYPASQ.mjs  205.1kb\n  ...ges/mermaid/dist/chunks/mermaid.core/usecaseDiagram-JRCTSERK.mjs  161.8kb\n  packages/mermaid/dist/chunks/mermaid.core/diagram-ADQ6BMJB.mjs       154.3kb\n  packages/mermaid/dist/chunks/mermaid.core/render-LFHMCQQW.mjs        121.5kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-SFU7HDG6.mjs         114.5kb\n  packages/mermaid/dist/chunks/mermaid.core/c4Diagram-P76C2RHV.mjs     111.5kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-HPSUCWAI.mjs         108.6kb\n  packages/mermaid/dist/chunks/mermaid.core/elk-PP62S4UX.mjs            99.4kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-LIOLFUOK.mjs          97.6kb\n  ...es/mermaid/dist/chunks/mermaid.core/classDiagram-v2-Q2GGP4AF.mjs   86.2kb\n  ...ges/mermaid/dist/chunks/mermaid.core/xychartDiagram-CH64W6R3.mjs   81.9kb\n  ...es/mermaid/dist/chunks/mermaid.core/stateDiagram-v2-WGA5M25T.mjs   79.5kb\n  packages/mermaid/dist/chunks/mermaid.core/ganttDiagram-FZHRWYEC.mjs   76.4kb\n  packages/mermaid/dist/chunks/mermaid.core/blockDiagram-CVMPVWFM.mjs   74.4kb\n  ...es/mermaid/dist/chunks/mermaid.core/gitGraphDiagram-L2TEV6PE.mjs   71.0kb\n  ...es/mermaid/dist/chunks/mermaid.core/quadrantDiagram-GCMO24GW.mjs   61.4kb\n  ...and 134 more output files...\n\n⚡ Done in 6532ms\n\n  packages/mermaid/dist/mermaid.min.js       5.5mb ⚠️\n  packages/mermaid/dist/mermaid.min.js.map  19.9mb\n\n⚡ Done in 7654ms\n\n  packages/mermaid/dist/mermaid.js      13.1mb ⚠️\n  packages/mermaid/dist/mermaid.js.map  19.7mb\n\n⚡ Done in 7721ms\n\n  packages/mermaid/dist/chunks/mermaid.esm.min/elk-7ANHCONC.mjs        1.5mb ⚠️\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-MWUZ53VY.mjs    643.5kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-CPAW7BRR.mjs    459.0kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/katex-HEAVHIDR.mjs    266.8kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-U5T47O7W.mjs    243.8kb\n  ...d/dist/chunks/mermaid.esm.min/architectureDiagram-JVOQT4PJ.mjs  151.8kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/grid-AIY27ANU.mjs     128.3kb\n  ...ges/mermaid/dist/chunks/mermaid.esm.min/swimlanes-DVXHDGQC.mjs  123.5kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-SNO6JKA5.mjs    117.7kb\n  ...rmaid/dist/chunks/mermaid.esm.min/sequenceDiagram-AZ3IE2G4.mjs  117.1kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-MNPZROIL.mjs    114.4kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-LZETYAZW.mjs    112.6kb\n  ...ermaid/dist/chunks/mermaid.esm.min/usecaseDiagram-OAXTDTGF.mjs   90.6kb\n  .../mermaid/dist/chunks/mermaid.esm.min/cose-bilkent-TDG5RW32.mjs   82.2kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/diagram-IGVH2YOZ.mjs   79.6kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-HEVYVFQM.mjs     65.1kb\n  ...ges/mermaid/dist/chunks/mermaid.esm.min/c4Diagram-RXVKHVVH.mjs   64.7kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/render-D2RVYQ6L.mjs    57.8kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-A5DAOI6T.mjs     53.1kb\n  .../mermaid/dist/chunks/mermaid.esm.min/ganttDiagram-FNNFTPUJ.mjs   50.0kb\n  ...and 210 more output files...\n\n⚡ Done in 7820ms\n\n  packages/mermaid/dist/chunks/mermaid.esm/elk-ALYWJ5CZ.mjs            3.6mb ⚠️\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-EGU2BUMN.mjs          1.2mb ⚠️\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-DX7VINTE.mjs        995.4kb\n  packages/mermaid/dist/chunks/mermaid.esm/katex-FPMQW4R3.mjs        491.2kb\n  ...rmaid/dist/chunks/mermaid.esm/architectureDiagram-UL3LDJ54.mjs  423.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-BBZSKJVZ.mjs        374.8kb\n  packages/mermaid/dist/chunks/mermaid.esm/swimlanes-D7FBVWYQ.mjs    323.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/grid-42GFLK4X.mjs         305.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-6O5H55RZ.mjs        247.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-EPORG6AB.mjs        247.0kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-Y3EDPK3Z.mjs        240.4kb\n  ...ages/mermaid/dist/chunks/mermaid.esm/cose-bilkent-73U5CRRW.mjs  215.7kb\n  ...s/mermaid/dist/chunks/mermaid.esm/sequenceDiagram-XALN7ZVK.mjs  205.2kb\n  ...es/mermaid/dist/chunks/mermaid.esm/usecaseDiagram-4SQ2NFUP.mjs  161.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/diagram-DVCV3I3J.mjs      154.4kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-PWRPXRNR.mjs        133.4kb\n  packages/mermaid/dist/chunks/mermaid.esm/render-SKUCGXJ6.mjs       121.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-HXFAKDKX.mjs        114.5kb\n  packages/mermaid/dist/chunks/mermaid.esm/c4Diagram-QZO6FGL4.mjs    111.5kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-5KIEVVVU.mjs        108.6kb\n  ...and 210 more output files...\n\n⚡ Done in 7893ms\n\n  ...unks/mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs  109.0kb\n  ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs    555b \n  ...agram/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs    291b \n  .../mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs.map  215.0kb\n  ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs.map    786b \n  ...m/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs.map     93b \n\n⚡ Done in 157ms\n\n  .../mermaid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs   53.0kb\n  ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs    355b \n  ...m/dist/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs    164b \n  ...maid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs.map  227.2kb\n  ...aid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs.map    860b \n  ...st/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs.map     93b \n\n⚡ Done in 157ms\n\n  ...unks/mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs  22.5kb\n  ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs   557b \n  ...agram/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs   291b \n  .../mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs.map  40.9kb\n  ...mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs.map   786b \n  ...m/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs.map    93b \n\n⚡ Done in 157ms\n\n  ...uml/dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs  2.9kb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs                   520b \n  .../mermaid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs  151b \n  ...dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs.map  6.4kb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs.map               765b \n  ...maid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs.map   93b \n\n⚡ Done in 38ms\n\n  packages/mermaid-zenuml/dist/mermaid-zenuml.js      3.9mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.js.map  5.6mb\n\n⚡ Done in 572ms\n\n  ...ml/dist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs  2.1mb ⚠️\n  ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs  1.5mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs                  518b \n  ...dist/chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs  273b \n  ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs  151b \n  ...ist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs.map  3.8mb\n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs.map  1.8mb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs.map              765b \n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs.map   93b \n  .../chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs.map   93b \n\n⚡ Done in 594ms\n\n  ...ist/chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs  1.6mb ⚠️\n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs  1.5mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs              323b \n  .../chunks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs  180b \n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs   95b \n  ...chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs.map  3.8mb\n  ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs.map  1.8mb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs.map          837b \n  ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs.map   93b \n  ...nks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs.map   93b \n\n⚡ Done in 609ms\n\n  packages/mermaid-zenuml/dist/mermaid-zenuml.min.js      3.1mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.min.js.map  5.6mb\n\n⚡ Done in 652ms\n\n  ...-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-VYPYZ5RG.mjs  531.5kb\n  ...ayout-elk/dist/chunks/mermaid-layout-elk.core/chunk-UVIB2N7Y.mjs  439.0kb\n  ...chunks/mermaid-layout-elk.core/usecasePaintGeometry-JMSI46LI.mjs   11.4kb\n  ...t-elk/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs    5.8kb\n  ...elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs    2.7kb\n  ...ayout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs    1.5kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs           693b \n  ...out-elk/dist/chunks/mermaid-layout-elk.core/elk-VYPYZ5RG.mjs.map    1.1mb\n  ...t-elk/dist/chunks/mermaid-layout-elk.core/chunk-UVIB2N7Y.mjs.map  891.1kb\n  ...ks/mermaid-layout-elk.core/usecasePaintGeometry-JMSI46LI.mjs.map   21.3kb\n  ...dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs.map    8.6kb\n  ...k/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs.map    7.6kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs.map       1.8kb\n  ...t-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs.map     93b \n\n⚡ Done in 1233ms\n\n  ...ut-elk/dist/chunks/mermaid-layout-elk.esm.min/elk-5PNPPSNO.mjs    1.8mb ⚠️\n  ...-elk/dist/chunks/mermaid-layout-elk.esm.min/chunk-3MTQMFMG.mjs  385.5kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs  266.8kb\n  .../dist/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs    5.1kb\n  ...s/mermaid-layout-elk.esm.min/usecasePaintGeometry-2ZIO6ZFT.mjs    5.1kb\n  ...ist/chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs    1.3kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs    887b \n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs      385b \n  ...lk/dist/chunks/mermaid-layout-elk.esm.min/elk-5PNPPSNO.mjs.map    6.0mb\n  .../dist/chunks/mermaid-layout-elk.esm.min/chunk-3MTQMFMG.mjs.map    1.3mb\n  .../dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs.map  964.8kb\n  ...rmaid-layout-elk.esm.min/usecasePaintGeometry-2ZIO6ZFT.mjs.map   22.5kb\n  ...chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs.map    8.8kb\n  ...t/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs.map    7.2kb\n  ...ges/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs.map    1.8kb\n  .../dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs.map     93b \n\n⚡ Done in 1294ms\n\n  ...layout-elk/dist/chunks/mermaid-layout-elk.esm/elk-5B7YA3XI.mjs    4.3mb ⚠️\n  ...yout-elk/dist/chunks/mermaid-layout-elk.esm/chunk-YCP5LDHH.mjs  647.3kb\n  ...yout-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs  491.2kb\n  ...hunks/mermaid-layout-elk.esm/usecasePaintGeometry-SPMPSYUX.mjs   11.4kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs    5.8kb\n  ...lk/dist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs    2.7kb\n  ...yout-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs    1.8kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs          691b \n  ...ut-elk/dist/chunks/mermaid-layout-elk.esm/elk-5B7YA3XI.mjs.map    5.8mb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/chunk-YCP5LDHH.mjs.map    1.3mb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs.map  983.0kb\n  ...s/mermaid-layout-elk.esm/usecasePaintGeometry-SPMPSYUX.mjs.map   21.3kb\n  ...ist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs.map    8.6kb\n  .../dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs.map    7.6kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs.map      1.8kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs.map     93b \n\n⚡ Done in 1327ms\n\n  ...-tree/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs  27.9kb\n  ...es/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs   527b \n  ...tree/dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs    70b \n  ...e/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs.map  53.7kb\n  ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs.map   548b \n  .../dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs.map    93b \n\n⚡ Done in 6ms\n\n  ...e/dist/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs  11.2kb\n  ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs   350b \n  .../dist/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs    62b \n  ...st/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs.map  54.9kb\n  ...id-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs.map   573b \n  ...t/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs.map    93b \n\n⚡ Done in 12ms\n\n  ...tree/dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs  27.9kb\n  ...s/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs   529b \n  ...ree/dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs    70b \n  .../dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs.map  53.7kb\n  ...rmaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs.map   548b \n  ...dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs.map    93b \n\n⚡ Done in 13ms\n\n  packages/examples/dist/mermaid-examples.esm.mjs      51.3kb\n  packages/examples/dist/mermaid-examples.esm.mjs.map  73.4kb\n\n⚡ Done in 4ms\n\n  packages/examples/dist/mermaid-examples.esm.min.mjs      46.0kb\n  packages/examples/dist/mermaid-examples.esm.min.mjs.map  72.0kb\n\n⚡ Done in 8ms\n\n  packages/examples/dist/mermaid-examples.core.mjs      51.3kb\n  packages/examples/dist/mermaid-examples.core.mjs.map  73.4kb\n\n⚡ Done in 11ms\n",
+        "stdout": "\n> mermaid-monorepo@10.2.4 build /home/runner/work/mermaid/mermaid\n> pnpm build:esbuild && pnpm build:types\n\n\n> mermaid-monorepo@10.2.4 build:esbuild /home/runner/work/mermaid/mermaid\n> pnpm run -r clean && node --import tsx .esbuild/build.ts\n\nScope: 12 of 13 workspace projects\npackages/parser clean$ rimraf dist src/language/generated\npackages/tiny clean$ rimraf dist\npackages/tiny clean: Done\npackages/parser clean: Done\npackages/mermaid clean$ rimraf dist\npackages/mermaid clean: Done\npackages/examples clean$ rimraf dist\npackages/mermaid-layout-elk clean$ rimraf dist\npackages/mermaid-layout-tidy-tree clean$ rimraf dist\npackages/mermaid-zenuml clean$ rimraf dist\npackages/mermaid-zenuml clean: Done\npackages/mermaid-layout-tidy-tree clean: Done\npackages/mermaid-layout-elk clean: Done\npackages/examples clean: Done\nReading config from /home/runner/work/mermaid/mermaid/packages/parser/langium-config.json\nsrc/language/treemap/treemap.langium:17:10 - This rule is declared but never referenced.\nWriting generated files to /home/runner/work/mermaid/mermaid/packages/parser/src/language/generated\n[11:09:33] Langium generator finished successfully in 683ms\n\n> mermaid-monorepo@10.2.4 build:types /home/runner/work/mermaid/mermaid\n> pnpm --filter mermaid types:build-config && node --import tsx .build/types.ts\n\n\n> mermaid@12.3.0 types:build-config /home/runner/work/mermaid/mermaid/packages/mermaid\n> node --import tsx scripts/create-types-from-json-schema.mts\n\nWriting typescript file to ./src/config.type.ts\nBuilding types for parser\nBuilding types for mermaid\nBuilding types for mermaid-example-diagram\nBuilding types for mermaid-zenuml\nBuilding types for mermaid-layout-elk\nBuilding types for mermaid-layout-tidy-tree\nBuilding types for examples\n",
+        "stderr": "rser.esm.mjs                         12.7kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-NVEHL7LA.mjs    3.7kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-7P4DLN34.mjs    3.7kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-2H6LQHYU.mjs    2.8kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-IH5DCGO2.mjs    2.7kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-VZDWKMQM.mjs    2.6kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-AGWMLOD6.mjs    2.1kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-33HPPHYS.mjs    2.1kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-4DBKWEYP.mjs    2.0kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-NKGUL45U.mjs    1.5kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-NU4V2TIZ.mjs    1.2kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-TT7CKACC.mjs    1.2kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-7MT2XGZP.mjs    1.2kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-BKFUOHAN.mjs    1.2kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-YGT24SNI.mjs    1.2kb\n  packages/parser/dist/chunks/mermaid-parser.esm/chunk-ORRZG73K.mjs    1.1kb\n  ...arser/dist/chunks/mermaid-parser.esm/eventmodeling-VJU7HBCW.mjs   189b \n  ...parser/dist/chunks/mermaid-parser.esm/architecture-HWQ7GW35.mjs   185b \n  ...arser/dist/chunks/mermaid-parser.esm/railroad-abnf-53CMDBQF.mjs   185b \n  ...and 44 more output files...\n\n⚡ Done in 474ms\n\n  packages/mermaid/dist/chunks/mermaid.core/swimlanes-D4XYL5NK.mjs     323.5kb\n  packages/mermaid/dist/chunks/mermaid.core/grid-J2TRRVW2.mjs          305.5kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-PORLWXX2.mjs         276.2kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-PQ3XKF3D.mjs         250.1kb\n  ...es/mermaid/dist/chunks/mermaid.core/sequenceDiagram-M6EYPASQ.mjs  205.1kb\n  ...ges/mermaid/dist/chunks/mermaid.core/usecaseDiagram-FVRTTZG5.mjs  161.8kb\n  packages/mermaid/dist/chunks/mermaid.core/diagram-B3FQJJXG.mjs       154.3kb\n  packages/mermaid/dist/chunks/mermaid.core/render-AJDULBH2.mjs        121.5kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-TK7RADPB.mjs         114.5kb\n  packages/mermaid/dist/chunks/mermaid.core/c4Diagram-4YVVNMJ6.mjs     111.5kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-HPSUCWAI.mjs         108.6kb\n  packages/mermaid/dist/chunks/mermaid.core/elk-JMJVZ7SQ.mjs            99.4kb\n  packages/mermaid/dist/chunks/mermaid.core/chunk-KI3I6UXJ.mjs          97.6kb\n  ...es/mermaid/dist/chunks/mermaid.core/classDiagram-v2-PX3TEGJC.mjs   86.2kb\n  ...ges/mermaid/dist/chunks/mermaid.core/xychartDiagram-CH64W6R3.mjs   81.9kb\n  ...es/mermaid/dist/chunks/mermaid.core/stateDiagram-v2-NDRTQEOV.mjs   79.5kb\n  packages/mermaid/dist/chunks/mermaid.core/ganttDiagram-FZHRWYEC.mjs   76.4kb\n  packages/mermaid/dist/chunks/mermaid.core/blockDiagram-JNOLJAC2.mjs   74.4kb\n  ...es/mermaid/dist/chunks/mermaid.core/gitGraphDiagram-L2TEV6PE.mjs   71.0kb\n  ...es/mermaid/dist/chunks/mermaid.core/quadrantDiagram-GCMO24GW.mjs   61.4kb\n  ...and 134 more output files...\n\n⚡ Done in 8216ms\n\n  packages/mermaid/dist/mermaid.tiny.min.js  3.0mb ⚠️\n\n⚡ Done in 8570ms\n\n  packages/mermaid/dist/mermaid.min.js       5.5mb ⚠️\n  packages/mermaid/dist/mermaid.min.js.map  19.9mb\n\n⚡ Done in 9111ms\n\n  packages/mermaid/dist/mermaid.js      13.1mb ⚠️\n  packages/mermaid/dist/mermaid.js.map  19.7mb\n\n⚡ Done in 9397ms\n\n  packages/mermaid/dist/chunks/mermaid.esm.min/elk-E62MWNKY.mjs        1.5mb ⚠️\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-MWUZ53VY.mjs    643.5kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-CPAW7BRR.mjs    459.0kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/katex-HEAVHIDR.mjs    266.8kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-U5T47O7W.mjs    243.8kb\n  ...d/dist/chunks/mermaid.esm.min/architectureDiagram-JVOQT4PJ.mjs  151.8kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/grid-I6BTUZWV.mjs     128.3kb\n  ...ges/mermaid/dist/chunks/mermaid.esm.min/swimlanes-ZPC5F4CZ.mjs  123.5kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-SNO6JKA5.mjs    117.7kb\n  ...rmaid/dist/chunks/mermaid.esm.min/sequenceDiagram-AZ3IE2G4.mjs  117.1kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-KGW5E6XO.mjs    114.4kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-LZETYAZW.mjs    112.6kb\n  ...ermaid/dist/chunks/mermaid.esm.min/usecaseDiagram-QSWGTLM4.mjs   90.6kb\n  .../mermaid/dist/chunks/mermaid.esm.min/cose-bilkent-TDG5RW32.mjs   82.2kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/diagram-P7EQ5L5T.mjs   79.6kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-UWKKIZS3.mjs     65.1kb\n  ...ges/mermaid/dist/chunks/mermaid.esm.min/c4Diagram-3UW3BFIR.mjs   64.7kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/render-OGO2CGWU.mjs    57.8kb\n  packages/mermaid/dist/chunks/mermaid.esm.min/chunk-6OV4RQWZ.mjs     53.1kb\n  .../mermaid/dist/chunks/mermaid.esm.min/ganttDiagram-FNNFTPUJ.mjs   50.0kb\n  ...and 210 more output files...\n\n⚡ Done in 9509ms\n\n  packages/mermaid/dist/chunks/mermaid.esm/elk-23PTPZLM.mjs            3.6mb ⚠️\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-EGU2BUMN.mjs          1.2mb ⚠️\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-DX7VINTE.mjs        995.4kb\n  packages/mermaid/dist/chunks/mermaid.esm/katex-FPMQW4R3.mjs        491.2kb\n  ...rmaid/dist/chunks/mermaid.esm/architectureDiagram-UL3LDJ54.mjs  423.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-BBZSKJVZ.mjs        374.8kb\n  packages/mermaid/dist/chunks/mermaid.esm/swimlanes-J26N2E66.mjs    323.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/grid-KWHFUJFJ.mjs         305.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-5BB3QSSS.mjs        247.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-EPORG6AB.mjs        247.0kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-Y3EDPK3Z.mjs        240.4kb\n  ...ages/mermaid/dist/chunks/mermaid.esm/cose-bilkent-73U5CRRW.mjs  215.7kb\n  ...s/mermaid/dist/chunks/mermaid.esm/sequenceDiagram-XALN7ZVK.mjs  205.2kb\n  ...es/mermaid/dist/chunks/mermaid.esm/usecaseDiagram-4TRIM3TO.mjs  161.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/diagram-ZHH7OVN3.mjs      154.4kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-PWRPXRNR.mjs        133.4kb\n  packages/mermaid/dist/chunks/mermaid.esm/render-UKMWB645.mjs       121.6kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-7DNBLEXY.mjs        114.5kb\n  packages/mermaid/dist/chunks/mermaid.esm/c4Diagram-WYF7VYRG.mjs    111.5kb\n  packages/mermaid/dist/chunks/mermaid.esm/chunk-5KIEVVVU.mjs        108.6kb\n  ...and 210 more output files...\n\n⚡ Done in 9661ms\n\n  ...unks/mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs  22.5kb\n  ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs   557b \n  ...agram/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs   291b \n  .../mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs.map  40.9kb\n  ...mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs.map   786b \n  ...m/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs.map    93b \n\n⚡ Done in 59ms\n\n  .../mermaid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs   53.0kb\n  ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs    355b \n  ...m/dist/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs    164b \n  ...maid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs.map  227.2kb\n  ...aid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs.map    860b \n  ...st/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs.map     93b \n\n⚡ Done in 192ms\n\n  ...unks/mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs  109.0kb\n  ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs    555b \n  ...agram/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs    291b \n  .../mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs.map  215.0kb\n  ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs.map    786b \n  ...m/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs.map     93b \n\n⚡ Done in 194ms\n\n  ...uml/dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs  2.9kb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs                   520b \n  .../mermaid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs  151b \n  ...dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs.map  6.4kb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs.map               765b \n  ...maid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs.map   93b \n\n⚡ Done in 32ms\n\n  ...ml/dist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs  2.1mb ⚠️\n  ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs  1.5mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs                  518b \n  ...dist/chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs  273b \n  ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs  151b \n  ...ist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs.map  3.8mb\n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs.map  1.8mb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs.map              765b \n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs.map   93b \n  .../chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs.map   93b \n\n⚡ Done in 651ms\n\n  packages/mermaid-zenuml/dist/mermaid-zenuml.js      3.9mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.js.map  5.6mb\n\n⚡ Done in 783ms\n\n  ...ist/chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs  1.6mb ⚠️\n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs  1.5mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs              323b \n  .../chunks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs  180b \n  ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs   95b \n  ...chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs.map  3.8mb\n  ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs.map  1.8mb\n  packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs.map          837b \n  ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs.map   93b \n  ...nks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs.map   93b \n\n⚡ Done in 803ms\n\n  packages/mermaid-zenuml/dist/mermaid-zenuml.min.js      3.1mb ⚠️\n  packages/mermaid-zenuml/dist/mermaid-zenuml.min.js.map  5.6mb\n\n⚡ Done in 886ms\n\n  ...-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-4TCRAG2Z.mjs  531.5kb\n  ...ayout-elk/dist/chunks/mermaid-layout-elk.core/chunk-UVIB2N7Y.mjs  439.0kb\n  ...chunks/mermaid-layout-elk.core/usecasePaintGeometry-Y4V5IQ3T.mjs   12.9kb\n  ...t-elk/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs    5.8kb\n  ...elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs    2.7kb\n  ...ayout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs    1.5kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs           693b \n  ...out-elk/dist/chunks/mermaid-layout-elk.core/elk-4TCRAG2Z.mjs.map    1.1mb\n  ...t-elk/dist/chunks/mermaid-layout-elk.core/chunk-UVIB2N7Y.mjs.map  891.1kb\n  ...ks/mermaid-layout-elk.core/usecasePaintGeometry-Y4V5IQ3T.mjs.map   24.3kb\n  ...dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs.map    8.6kb\n  ...k/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs.map    7.6kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs.map       1.8kb\n  ...t-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs.map     93b \n\n⚡ Done in 1267ms\n\n  ...ut-elk/dist/chunks/mermaid-layout-elk.esm.min/elk-IJ5XRN3H.mjs    1.8mb ⚠️\n  ...-elk/dist/chunks/mermaid-layout-elk.esm.min/chunk-3MTQMFMG.mjs  385.5kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs  266.8kb\n  ...s/mermaid-layout-elk.esm.min/usecasePaintGeometry-GS4TYUU3.mjs    5.8kb\n  .../dist/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs    5.1kb\n  ...ist/chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs    1.3kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs    887b \n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs      385b \n  ...lk/dist/chunks/mermaid-layout-elk.esm.min/elk-IJ5XRN3H.mjs.map    6.0mb\n  .../dist/chunks/mermaid-layout-elk.esm.min/chunk-3MTQMFMG.mjs.map    1.3mb\n  .../dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs.map  964.8kb\n  ...rmaid-layout-elk.esm.min/usecasePaintGeometry-GS4TYUU3.mjs.map   25.6kb\n  ...chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs.map    8.8kb\n  ...t/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs.map    7.2kb\n  ...ges/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs.map    1.8kb\n  .../dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs.map     93b \n\n⚡ Done in 1715ms\n\n  ...layout-elk/dist/chunks/mermaid-layout-elk.esm/elk-HDX6WKQR.mjs    4.3mb ⚠️\n  ...yout-elk/dist/chunks/mermaid-layout-elk.esm/chunk-YCP5LDHH.mjs  647.3kb\n  ...yout-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs  491.2kb\n  ...hunks/mermaid-layout-elk.esm/usecasePaintGeometry-QRO2DPV5.mjs   12.8kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs    5.8kb\n  ...lk/dist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs    2.7kb\n  ...yout-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs    1.8kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs          691b \n  ...ut-elk/dist/chunks/mermaid-layout-elk.esm/elk-HDX6WKQR.mjs.map    5.8mb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/chunk-YCP5LDHH.mjs.map    1.3mb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs.map  983.0kb\n  ...s/mermaid-layout-elk.esm/usecasePaintGeometry-QRO2DPV5.mjs.map   24.2kb\n  ...ist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs.map    8.6kb\n  .../dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs.map    7.6kb\n  packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs.map      1.8kb\n  ...-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs.map     93b \n\n⚡ Done in 1750ms\n\n  ...-tree/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs  27.9kb\n  ...es/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs   527b \n  ...tree/dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs    70b \n  ...e/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs.map  53.7kb\n  ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs.map   548b \n  .../dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs.map    93b \n\n⚡ Done in 8ms\n\n  ...e/dist/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs  11.2kb\n  ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs   350b \n  .../dist/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs    62b \n  ...st/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs.map  54.9kb\n  ...id-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs.map   573b \n  ...t/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs.map    93b \n\n⚡ Done in 17ms\n\n  ...tree/dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs  27.9kb\n  ...s/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs   529b \n  ...ree/dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs    70b \n  .../dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs.map  53.7kb\n  ...rmaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs.map   548b \n  ...dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs.map    93b \n\n⚡ Done in 17ms\n\n  packages/examples/dist/mermaid-examples.core.mjs      51.3kb\n  packages/examples/dist/mermaid-examples.core.mjs.map  73.4kb\n\n⚡ Done in 7ms\n\n  packages/examples/dist/mermaid-examples.esm.mjs      51.3kb\n  packages/examples/dist/mermaid-examples.esm.mjs.map  73.4kb\n\n⚡ Done in 9ms\n\n  packages/examples/dist/mermaid-examples.esm.min.mjs      46.0kb\n  packages/examples/dist/mermaid-examples.esm.min.mjs.map  72.0kb\n\n⚡ Done in 9ms\n",
         "timedOut": false
       }
     },
@@ -181,13 +181,13 @@
       "schemaVersion": 1,
       "gate": "repository-types",
       "status": "pass",
-      "startedAt": "2027-01-02T10:04:03.046Z",
-      "finishedAt": "2027-01-02T10:04:03.046Z",
+      "startedAt": "2027-01-02T11:10:29.888Z",
+      "finishedAt": "2027-01-02T11:10:29.888Z",
       "diagnostics": [],
       "measurements": {
         "exitCode": 0,
-        "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> node --import tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-ZS4ojf/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-ZS4ojf/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-ZS4ojf/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 6s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n10:04:02 AM - Projects in this build: \r\n    * tsconfig.json\n\n10:04:02 AM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n10:04:02 AM - Building project 'tsconfig.json'...\n\n",
-        "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-ZS4ojf\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-ZS4ojf/dist/pack-E4lRXc\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-ZS4ojf/dist/pack-IYclkZ\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-ZS4ojf/dist/pack-iipHJA\n... creating /tmp/mermaid-tsc-check-ZS4ojf/package.json\n... creating /tmp/mermaid-tsc-check-ZS4ojf/tsconfig.json\n... creating /tmp/mermaid-tsc-check-ZS4ojf/src/index.ts\n... in /tmp/mermaid-tsc-check-ZS4ojf\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-ZS4ojf\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-ZS4ojf/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-ZS4ojf/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-ZS4ojf/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-ZS4ojf/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-ZS4ojf\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n",
+        "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> node --import tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-g6lMCy/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-g6lMCy/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-g6lMCy/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 7s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n11:10:29 AM - Projects in this build: \r\n    * tsconfig.json\n\n11:10:29 AM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n11:10:29 AM - Building project 'tsconfig.json'...\n\n",
+        "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-g6lMCy\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-g6lMCy/dist/pack-2xnwcG\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-g6lMCy/dist/pack-yoRgzD\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-g6lMCy/dist/pack-o5g0sc\n... creating /tmp/mermaid-tsc-check-g6lMCy/package.json\n... creating /tmp/mermaid-tsc-check-g6lMCy/tsconfig.json\n... creating /tmp/mermaid-tsc-check-g6lMCy/src/index.ts\n... in /tmp/mermaid-tsc-check-g6lMCy\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-g6lMCy\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-g6lMCy/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-g6lMCy/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-g6lMCy/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-g6lMCy/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-g6lMCy\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n",
         "timedOut": false
       }
     },
@@ -195,19 +195,19 @@
       "schemaVersion": 1,
       "gate": "candidate-build",
       "status": "pass",
-      "startedAt": "2027-01-02T10:04:03.588Z",
-      "finishedAt": "2027-01-02T10:04:05.649Z",
+      "startedAt": "2027-01-02T11:10:30.657Z",
+      "finishedAt": "2027-01-02T11:10:33.414Z",
       "diagnostics": [],
       "measurements": {
         "entry": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
         "snapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
         "sourceManifest": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/source-inputs.json",
-        "sourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+        "sourceManifestSha256": "835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
         "outputCount": 115,
         "build": {
           "tool": "esbuild",
           "version": "0.28.2",
-          "sourceRevision": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+          "sourceRevision": "fb6f75195bfced90d402dfc6bb8260d7cb960c42:inputs-sha256:835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
           "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
         },
         "reportedGate": "capture-mermaid-bundle"
@@ -217,8 +217,8 @@
       "schemaVersion": 1,
       "gate": "geometry",
       "status": "pass",
-      "startedAt": "2027-01-02T10:04:06.406Z",
-      "finishedAt": "2027-01-02T10:04:24.383Z",
+      "startedAt": "2027-01-02T11:10:34.507Z",
+      "finishedAt": "2027-01-02T11:10:47.612Z",
       "diagnostics": [],
       "measurements": {
         "fixtures": [
@@ -228,10 +228,10 @@
             "labels": 5,
             "labelTexts": [
               "Manage catalog",
-              "Customer",
-              "Place order",
               "Administrator",
-              "Browse catalog"
+              "Browse catalog",
+              "Place order",
+              "Customer"
             ],
             "edges": 3,
             "approximatedOutlines": 4
@@ -262,10 +262,10 @@
               "«include»",
               "«extend»",
               "Checkout",
+              "Person",
               "Process payment",
-              "Apply coupon",
               "Admin",
-              "Person"
+              "Apply coupon"
             ],
             "edges": 4,
             "approximatedOutlines": 5
@@ -275,14 +275,14 @@
             "nodes": 6,
             "labels": 8,
             "labelTexts": [
+              "Normal actor",
               "Manage catalog",
-              "Awesome actor",
               "Icon actor",
               "?",
+              "Hollow actor",
+              "Awesome actor",
               "Missing icon fallback",
-              "?",
-              "Normal actor",
-              "Hollow actor"
+              "?"
             ],
             "edges": 5,
             "approximatedOutlines": 6
@@ -292,6 +292,8 @@
             "nodes": 3,
             "labels": 16,
             "labelTexts": [
+              "Inspect payload",
+              "Analyst",
               "Payload",
               "2",
               "second in source",
@@ -305,9 +307,7 @@
               "items[0].name",
               "Book",
               "empty",
-              "{}",
-              "Analyst",
-              "Inspect payload"
+              "{}"
             ],
             "edges": 2,
             "approximatedOutlines": 2
@@ -332,10 +332,10 @@
             "nodes": 4,
             "labels": 5,
             "labelTexts": [
-              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
-              "Réviser le catalogue — Δοκιμή — 注文",
               "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
               "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
               "International account review"
             ],
             "edges": 2,
@@ -351,19 +351,1882 @@
       "schemaVersion": 1,
       "gate": "quality",
       "status": "fail",
-      "startedAt": "2027-01-02T10:09:24.541Z",
-      "finishedAt": "2027-01-02T10:09:24.541Z",
+      "startedAt": "2027-01-02T11:10:48.755Z",
+      "finishedAt": "2027-01-02T11:14:27.290Z",
       "diagnostics": [
         {
-          "code": "COMMAND_FAILED",
-          "message": "quality failed or did not produce its required report."
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Person computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Admin computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Awesome computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Normal computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Analyst computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite SalesAgent computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Reader computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Coordinator computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
         }
       ],
       "measurements": {
-        "exitCode": 1,
-        "stdout": "",
-        "stderr": "",
-        "timedOut": true
+        "browserVersion": "159.0.8154.6",
+        "security": {
+          "categories": {
+            "html": true,
+            "javascriptUrl": true,
+            "prototype": true
+          },
+          "outcomes": [
+            {
+              "securityLevel": "strict",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            },
+            {
+              "securityLevel": "loose",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            }
+          ],
+          "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+        },
+        "cells": [
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Browse catalog",
+              "Place order",
+              "Customer"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 12.400483244911284,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Person",
+              "Process payment",
+              "Admin",
+              "Apply coupon"
+            ],
+            "minimumContrast": 15.94588770863576,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Normal actor",
+              "Manage catalog",
+              "Icon actor",
+              "?",
+              "Hollow actor",
+              "Awesome actor",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Browse catalog",
+              "Customer",
+              "Administrator",
+              "Place order"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Admin",
+              "Person",
+              "Apply coupon",
+              "Process payment"
+            ],
+            "minimumContrast": 5.349398888896999,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Awesome actor",
+              "Normal actor",
+              "Manage catalog",
+              "Hollow actor",
+              "Missing icon fallback",
+              "?",
+              "Icon actor",
+              "?"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "International account review"
+            ],
+            "minimumContrast": 7.867507073708571,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Browse catalog",
+              "Customer",
+              "Place order"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Apply coupon",
+              "Process payment",
+              "Person",
+              "Admin",
+              "Checkout"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Missing icon fallback",
+              "?",
+              "Manage catalog",
+              "Icon actor",
+              "?",
+              "Hollow actor",
+              "Normal actor",
+              "Awesome actor"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Analyst",
+              "Inspect payload",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Broker",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Browse catalog",
+              "Customer",
+              "Place order"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 12.315121413949878,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Checkout",
+              "Admin",
+              "Process payment",
+              "Apply coupon"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Hollow actor",
+              "Manage catalog",
+              "Awesome actor",
+              "Normal actor",
+              "Icon actor",
+              "?",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 10.88977979803735,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Analyst",
+              "Inspect payload",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Broker",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Administrator",
+              "Place order",
+              "Browse catalog"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 12.400483244911284,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Person",
+              "Process payment",
+              "Checkout",
+              "Apply coupon"
+            ],
+            "minimumContrast": 15.94588770863576,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Hollow actor",
+              "Icon actor",
+              "?",
+              "Awesome actor",
+              "Normal actor",
+              "Manage catalog",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Inspect payload",
+              "Analyst"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Broker",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Place order",
+              "Customer",
+              "Browse catalog"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Process payment",
+              "Checkout",
+              "Apply coupon",
+              "Person"
+            ],
+            "minimumContrast": 5.349398888896999,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Normal actor",
+              "Icon actor",
+              "?",
+              "Awesome actor",
+              "Missing icon fallback",
+              "?",
+              "Hollow actor",
+              "Manage catalog"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»",
+              "Broker"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "minimumContrast": 7.867507073708571,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Browse catalog",
+              "Place order",
+              "Administrator"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Checkout",
+              "Admin",
+              "Apply coupon",
+              "Process payment"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Missing icon fallback",
+              "?",
+              "Normal actor",
+              "Awesome actor",
+              "Manage catalog",
+              "Icon actor",
+              "?",
+              "Hollow actor"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Browse catalog",
+              "Customer",
+              "Place order"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 12.315121413949878,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Checkout",
+              "Admin",
+              "Apply coupon",
+              "Process payment"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Hollow actor",
+              "Awesome actor",
+              "Manage catalog",
+              "Normal actor",
+              "Missing icon fallback",
+              "?",
+              "Icon actor",
+              "?"
+            ],
+            "minimumContrast": 10.88977979803735,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Inspect payload",
+              "Analyst"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 2,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          }
+        ],
+        "expectedCells": 56,
+        "bundle": {
+          "baseline": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "candidate": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "fb6f75195bfced90d402dfc6bb8260d7cb960c42:inputs-sha256:835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "previousBytes": 755325,
+          "currentBytes": 754448,
+          "addedBytes": -877,
+          "strictBudgetBytes": 500,
+          "diagramChunks": [
+            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-LCQKWGWV.mjs"
+          ],
+          "detectorChunks": [
+            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+          ],
+          "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+        },
+        "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+        "reportedGate": "quality-matrix"
       }
     }
   ]
