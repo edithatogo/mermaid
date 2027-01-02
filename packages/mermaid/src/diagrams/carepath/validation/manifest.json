@@ -77,14 +77,7 @@
         "minNodes": 3,
         "minLabels": 6,
         "minEdges": 2,
-        "expectedLabels": [
-          "Alpha",
-          "Beta",
-          "Gamma",
-          "Next",
-          "Then",
-          "Synthetic steps"
-        ]
+        "expectedLabels": ["Alpha", "Beta", "Gamma", "Next", "Then", "Synthetic steps"]
       },
       {
         "id": "graph-features",
