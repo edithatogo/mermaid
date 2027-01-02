@@ -1,0 +1,78 @@
+{
+  "candidateAssetBindings": [
+    {
+      "report": "native-v6/native-contact-report.json",
+      "reportSha256": "df5a2811bbde009c08556bb194a802e57172a47961997fcfb2e5ffcfe1eccf88",
+      "candidateAssets": [
+        {
+          "path": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs",
+          "sha256": "685126a5f631ec5e752c57b8d5b265b2aaf6ed2fc6ba6c96bf339770a93f8578"
+        },
+        {
+          "path": "/provider/usecaseAttachments.mjs",
+          "sha256": "addbcfd054bc0aa306a75dbb108b9be1768039552311b36e7283b1afc6278021"
+        },
+        {
+          "path": "/provider/usecaseMarkerGeometry.mjs",
+          "sha256": "5fddf0b3b57e3a1d1b75039245b6cbecc1c4ddac86efd3543bddd2f4c48d978f"
+        },
+        {
+          "path": "/provider/usecasePaintGeometry.mjs",
+          "sha256": "4293c051b6b6b8caa71ae5922944ac8b23e8fa3d022e2fdc79fc23a0e3b5c957"
+        }
+      ]
+    },
+    {
+      "report": "native-v6-final/native-contact-report.json",
+      "reportSha256": "f22f9b2ab3814e4a532f8589f7e00be5fcdb6b3e7894d7dc16e1dce8df689bc2",
+      "candidateAssets": [
+        {
+          "path": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs",
+          "sha256": "685126a5f631ec5e752c57b8d5b265b2aaf6ed2fc6ba6c96bf339770a93f8578"
+        },
+        {
+          "path": "/provider/usecaseAttachments.mjs",
+          "sha256": "addbcfd054bc0aa306a75dbb108b9be1768039552311b36e7283b1afc6278021"
+        },
+        {
+          "path": "/provider/usecasePaintGeometry.mjs",
+          "sha256": "4293c051b6b6b8caa71ae5922944ac8b23e8fa3d022e2fdc79fc23a0e3b5c957"
+        },
+        {
+          "path": "/provider/usecaseMarkerGeometry.mjs",
+          "sha256": "5fddf0b3b57e3a1d1b75039245b6cbecc1c4ddac86efd3543bddd2f4c48d978f"
+        }
+      ]
+    },
+    {
+      "report": "native-canonical-actor/native-contact-report.json",
+      "reportSha256": "a1b326af59b144ece143de90b47e6bb21beeed11977ef921d64c750027f51d1a",
+      "candidateAssets": [
+        {
+          "path": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs",
+          "sha256": "685126a5f631ec5e752c57b8d5b265b2aaf6ed2fc6ba6c96bf339770a93f8578"
+        },
+        {
+          "path": "/provider/usecaseAttachments.mjs",
+          "sha256": "addbcfd054bc0aa306a75dbb108b9be1768039552311b36e7283b1afc6278021"
+        },
+        {
+          "path": "/provider/usecaseMarkerGeometry.mjs",
+          "sha256": "5fddf0b3b57e3a1d1b75039245b6cbecc1c4ddac86efd3543bddd2f4c48d978f"
+        },
+        {
+          "path": "/provider/usecasePaintGeometry.mjs",
+          "sha256": "4293c051b6b6b8caa71ae5922944ac8b23e8fa3d022e2fdc79fc23a0e3b5c957"
+        }
+      ]
+    }
+  ],
+  "archivedRenderer": {
+    "zipPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/concurrent-quality3-audit-20270102/native/53294044877/original-runtime.zip",
+    "member": "runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs",
+    "bytes": 92801,
+    "sha256": "2b3179ff0619e197f0b777652f4cb643936969442f4fb3159acc201463570cbc",
+    "exactBytesVerified": true
+  },
+  "nativeAcceptance": false
+}

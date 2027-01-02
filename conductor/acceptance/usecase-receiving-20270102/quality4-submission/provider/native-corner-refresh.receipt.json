@@ -1,0 +1,15 @@
+{
+  "startedAt": "2027-01-02T13:16:22.814033Z",
+  "completedAt": "2027-01-02T13:16:36.301501Z",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-corner-refresh.mjs"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4",
+  "scriptSha256": "f763eac69c11f53665ce134d0cd225942b0c33c93e24c16692f9bb2e1249d19f",
+  "exitCode": 0,
+  "timedOut": false,
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "logSha256": "fbec302722347ddbc60d56fa335dda45fa4ee0be7993030a23b4969eec942302",
+  "nativeAcceptance": false
+}

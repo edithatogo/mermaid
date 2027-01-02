@@ -1,0 +1,64 @@
+{
+  "createdAt": "2027-01-02T13:49:52.887144+00:00",
+  "reviewer": "/root/geometry_contract",
+  "nativeAcceptance": false,
+  "fileCount": 11,
+  "totalBytes": 102431,
+  "entries": [
+    {
+      "path": "focused-test-verification.json",
+      "bytes": 1891,
+      "sha256": "951dead47e1810d4e0640f0c6b982695b15562de57650484f87429bb3611efeb"
+    },
+    {
+      "path": "independent-review.json",
+      "bytes": 11220,
+      "sha256": "6a192e3921e8d623818d51c5cba295b3944f1dcf633ea29b11597712dd926920"
+    },
+    {
+      "path": "independent-review.md",
+      "bytes": 6365,
+      "sha256": "c0073e8a92ba3ad171923b9c47a52ac8a2d73c5eb091a5fa8684c2f9ce4031e1"
+    },
+    {
+      "path": "native-binding-and-offline-audit.json",
+      "bytes": 20941,
+      "sha256": "32589d6b8bfdd5061369ca46f1aaa984857285d88e747121e3195695599f3043"
+    },
+    {
+      "path": "provider-index-verification.json",
+      "bytes": 459,
+      "sha256": "fed48d972cbae411a5adfc4bc82290e6e088c28d65bca2c1b7e3821191759a88"
+    },
+    {
+      "path": "reviewed-source.patch",
+      "bytes": 44881,
+      "sha256": "6f6cb33e52afff8cc5fae12bd676f326a6b38325d9dc8ad4ae247c0115d21b54"
+    },
+    {
+      "path": "served-native-assets-verification.json",
+      "bytes": 3304,
+      "sha256": "e78bea84a67f5362c7088422df625e1202026e2d1f9eb9cd67cb95ea0157f98c"
+    },
+    {
+      "path": "source-verification.json",
+      "bytes": 2048,
+      "sha256": "5462128c28e54ea290ad23ef8980718d1ae8e6a9ebad9b0bef43205cc1efc852"
+    },
+    {
+      "path": "verify-native-bindings.log",
+      "bytes": 3852,
+      "sha256": "c2ded2cb222b2f6d636e5e9f429aa39eed816e85ec899a8e49121cfff9d5dc01"
+    },
+    {
+      "path": "verify-native-bindings.mjs",
+      "bytes": 6858,
+      "sha256": "19ac088658cb5769002f53f0acff3832388025850165d51137a300b39e716414"
+    },
+    {
+      "path": "verify-native-bindings.receipt.json",
+      "bytes": 612,
+      "sha256": "4a28b0128f780c0f2fa2cddb01c0e13d242361f492889d5da80a862a0667a7c6"
+    }
+  ]
+}

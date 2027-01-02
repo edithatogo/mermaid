@@ -1,0 +1,64 @@
+{
+  "startedAt": "2027-01-02T13:09:47.975805Z",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay",
+  "nativeAcceptance": false,
+  "configurationSha256": "08e8ce0ff21e8afecace2edc744599e879d7f38f64e436cab383aaca04a73630",
+  "sourcesBefore": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "ab0a989438df3a1d5f826894e887e8d83061047166638065b38ce7ad8612c970"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "f9dd23cd53874804255fb11b544ff57a901c3db9b5ff47766f8117457bc6af2b"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "efab21991db8312fc5c410165374132f574131f87082559c52b3ffc3cf74a0c3"
+    }
+  ],
+  "completedAt": "2027-01-02T13:09:49.870520Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "sourcesAfter": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "17b83e7ad32f399f52f9fdb1e34561e453e35130a602c790ad01c2a226406cae"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "efab21991db8312fc5c410165374132f574131f87082559c52b3ffc3cf74a0c3"
+    }
+  ],
+  "logSha256": "5bc287ff4a81970d153b3de7708d8a18e533e12da27dbf51fade447c0af13849"
+}

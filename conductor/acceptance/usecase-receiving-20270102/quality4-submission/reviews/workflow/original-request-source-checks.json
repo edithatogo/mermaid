@@ -1,0 +1,374 @@
+[
+  {
+    "path": ".build/jsonSchema.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": ".changeset/conductor-usecase.md",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.chevrotain.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.errors.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.tokens.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseAst.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/styles.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/model.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/docs/syntax/usecase.md",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorHollow.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  },
+  {
+    "path": "packages/mermaid/src/schemas/config.schema.yaml",
+    "requestContentMatchesHash": true,
+    "sourceCopyMatches": true,
+    "receivingMatches": true
+  }
+]

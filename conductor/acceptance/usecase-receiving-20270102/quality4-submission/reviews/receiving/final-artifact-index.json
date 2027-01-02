@@ -1,0 +1,86 @@
+{
+  "sealedAt": "2027-01-02T13:47:54.967134+00:00",
+  "scope": "Quality4 receiving/provenance review before native submission; prior preparatory audits retained unchanged.",
+  "files": [
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/README.md",
+      "bytes": 3423,
+      "sha256": "0a443b119261668b0083bb47dd0f22af23ec7b0fbf5c6d310c9b682173e357f5"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/audit-final-envelope.py",
+      "bytes": 12909,
+      "sha256": "be86691c3431337854af6c72cfac7b869deef5df12271ae9c8a40e50af43d677"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/audit_pending.py",
+      "bytes": 11296,
+      "sha256": "192d72fe4ee0b0b3c87841c9e10cbdf4396f617e713f3039100a6dd58d248233"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/current-file-checks.json",
+      "bytes": 14761,
+      "sha256": "89ad128ec3cc1a2351d7200c98fffbe2f510750a612f4a817f627e8d5c7535b9"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/final-envelope-review.json",
+      "bytes": 7120,
+      "sha256": "6f2394865f558c408a40519ec51a10ca97fca2583f369b109c30e368ff4c4e17"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/final-receiving-review.json",
+      "bytes": 2693,
+      "sha256": "18cc32dcc3c958425638cd0392ba3162d62da62fbcd714722641ce364b894be9"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/native-parser-execution.json",
+      "bytes": 807,
+      "sha256": "eb7527f2e91695168f752a5ace94cd7f0e594c78044f46751ac106e6d25d313b"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/native-parser.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/native-parser.stdout.log",
+      "bytes": 127,
+      "sha256": "c0d03544fd0928c96b2f0ffd83b07f52543352b8889ba9be6f2fa58a9f38f0a3"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/native-response-parser.json",
+      "bytes": 1722,
+      "sha256": "5c09a0e6d38789ac1460463b55bea5cc68bb826ff50fb2e7a9478c89001843c7"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/pre-response-artifact-index.json",
+      "bytes": 1012,
+      "sha256": "cb301a0d49d0dcea52debd973a3b3cd33ec275da84775c53d9121c7530b99c36"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/pre-response-review.json",
+      "bytes": 6213,
+      "sha256": "8138663eb454b9ec15e67c1a9377bb67f2f4f77f333a51b29edcb27e9e700a65"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/provider-live-acknowledgement.json",
+      "bytes": 1065,
+      "sha256": "fd8afadadb039cc4a2b2e89d1ca826683f481dff78532653842d3c9eb81a659c"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/response-current-file-checks.json",
+      "bytes": 11661,
+      "sha256": "92325a0e84cf09a180f82a09951008b3fad90c993d54d5cb1b2eef7835a5f86e"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/shared-typed-lint-review.json",
+      "bytes": 2913,
+      "sha256": "9dfe13dc70e42d99fa3661d3755dcd76aa6e54c262d2b181740807598025eb68"
+    },
+    {
+      "path": "evidence/quality4-receiving-audit-20270102/validate-provider.mjs",
+      "bytes": 1529,
+      "sha256": "e64988f48b62c430ef3177e274fa360f69d2511c44ead547fe888c8196053e1f"
+    }
+  ]
+}

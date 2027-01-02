@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/quality4_receiving_audit",
+  "startedAt": "2027-01-02T13:46:52.819019+00:00",
+  "finishedAt": "2027-01-02T13:46:54.606512+00:00",
+  "status": "frozen_response_provenance_and_root_envelope_control_pass; shared_typed_lint_review_and_native_acceptance_pending",
+  "sourceCommit": "862ec366eac5f5a3e91feb4fd1e39e36ea47ebf9",
+  "sourceTree": "546c76418a7ab65a2203c1992021a4f65cc98dab",
+  "request": {
+    "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+    "path": "evidence/actual-quality-provider4/request-original.json",
+    "bytes": 798073,
+    "sha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466"
+  },
+  "response": {
+    "path": "evidence/actual-quality-provider4/response-proposal.json",
+    "bytes": 64688,
+    "sha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f"
+  },
+  "envelope": {
+    "path": "evidence/quality4-submission-20270102/response-envelope.json",
+    "bytes": 65137,
+    "sha256": "8980b21722710edb8c09e0f088637a54a842f7f078a715de833374f00b1cc265"
+  },
+  "control": {
+    "path": "evidence/quality4-submission-20270102/synthesis-control.json",
+    "bytes": 2611,
+    "sha256": "f88c4f01f19cb37db8bf1c9afbd5a8ad5583f6966b23300b0f249111aa617308"
+  },
+  "controlChangedKeys": [
+    "previousRunId",
+    "response"
+  ],
+  "previousRunId": 53294044877,
+  "nativeParserExecution": {
+    "path": "evidence/quality4-receiving-audit-20270102/native-parser-execution.json",
+    "bytes": 807,
+    "sha256": "eb7527f2e91695168f752a5ace94cd7f0e594c78044f46751ac106e6d25d313b"
+  },
+  "nativeParserResult": {
+    "path": "evidence/quality4-receiving-audit-20270102/native-response-parser.json",
+    "bytes": 1722,
+    "sha256": "5c09a0e6d38789ac1460463b55bea5cc68bb826ff50fb2e7a9478c89001843c7"
+  },
+  "pureMediator": {
+    "source": {
+      "path": "mermaid-receiving/scripts/conductor-agent-worker.py",
+      "bytes": 11952,
+      "sha256": "6a8e5affdcb60d7a4418f9aa072ff81afe705998df1917663a66c3920b6ae612"
+    },
+    "requestParserPassed": true,
+    "proposalParserPassed": true,
+    "runRequestInvoked": false
+  },
+  "currentFilesVerified": 62,
+  "currentFilesReport": {
+    "path": "evidence/quality4-receiving-audit-20270102/response-current-file-checks.json",
+    "bytes": 11661,
+    "sha256": "92325a0e84cf09a180f82a09951008b3fad90c993d54d5cb1b2eef7835a5f86e"
+  },
+  "proposedFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "previousSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 14498,
+      "sha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "previousSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 18090,
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "previousSha256": null,
+      "bytes": 13907,
+      "sha256": "1d22e383a118fe48f9f4c909e831b78528a2d788ab0f14f1fabff3cfd3f48331"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "previousSha256": null,
+      "bytes": 6706,
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "previousSha256": null,
+      "bytes": 8134,
+      "sha256": "b0764b6cc4ae903dded533e003da695ed01b1be27f7f76bf19cf3c64b8d79574"
+    }
+  ],
+  "existingPreimages": 2,
+  "absentNewFiles": 3,
+  "productionFilesPreapplied": false,
+  "specificationSha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+  "track": "diagram_usecase_20270102_78011916",
+  "savedPendingRequestContextAndContractBytesExact": true,
+  "consumedAttempts": {
+    "grammar": 1,
+    "layout": 2,
+    "quality": 3
+  },
+  "pendingQualityAttempt": 4,
+  "maximumAttempts": 5,
+  "requiredAncestorsVerified": [
+    "1dae2e49f92d1349abedcad78015e37cc3da3430",
+    "33247f05f47633f23fcce7fa0c489fc497085911",
+    "fde896cb293b7d3fd41e2427086b580703387d96",
+    "3bb0aed401635ac7e41e722aee96143624e52cb2",
+    "818a7c8d7072912b9faa056c2a08b30c1548c879",
+    "dba9721f2c628c49c95bbd38dd9824d946c8dbd8",
+    "37b2f0ec008fb4721b8d593abf2ef27976e74487"
+  ],
+  "sourceIndex": {
+    "path": "evidence/actual-quality-provider4/candidate-v6-source-index.json",
+    "bytes": 1301,
+    "sha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248"
+  },
+  "completionProvenance": {
+    "path": "evidence/actual-quality-provider4/completion-provenance.json",
+    "bytes": 55535,
+    "sha256": "cfa6f4bb4d961a51926f9b662188b7ebe0df8203c4754ce545889c238c83b272"
+  },
+  "completionSeal": {
+    "path": "evidence/actual-quality-provider4/completion-seal.json",
+    "bytes": 874,
+    "sha256": "ee207ef679af0b3ad958ca7efebd0804a5ada6c9dbd61bb51a9bd98d46efb3da"
+  },
+  "artifactIndex": {
+    "path": "evidence/actual-quality-provider4/artifact-index.json",
+    "bytes": 114761,
+    "sha256": "7e75e63f07175109f7d8965b934700197127dcc73d4992bcd7a5fda66ecba113",
+    "filesVerified": 455,
+    "bytesVerified": 20020916,
+    "symlinkTargetsNotTraversed": 179
+  },
+  "provider": {
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/quality_provider1",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null,
+    "nativeRequestStartedAt": "2027-01-02T12:03:28.586498Z",
+    "actualDispatchObservedAt": "2027-01-02T12:14:18.891338+00:00",
+    "receivedAt": "2027-01-02T12:14:36Z",
+    "completedAt": "2027-01-02T13:43:58.116226Z",
+    "sealedAt": "2027-01-02T13:43:58.570449Z",
+    "directCompletionAcknowledgementReceivedByReviewer": true,
+    "externalProviderCallsReported": 0,
+    "externalProviderSpendReported": 0,
+    "sessionBilling": null,
+    "provenanceLimit": "Root observed dispatch; reviewer independently received live request and completion acknowledgements. Immutable revision and existing-session billing are unavailable; no independent billing audit is claimed."
+  },
+  "serialization": {
+    "rawProviderSha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f",
+    "envelopeSha256": "8980b21722710edb8c09e0f088637a54a842f7f078a715de833374f00b1cc265",
+    "rootCompactCanonicalSha256": "da079d2378d6fef3a311696c1b52724c1033d962c0c37ce3fc386a2ba9f06961",
+    "mediatorCanonicalProposal": {
+      "bytes": 64545,
+      "sha256": "2935b6b14037c208a8605244c4f06d3a2ca5b1935e69b36b789278c5a4a37939"
+    },
+    "expectedMediatorStdout": {
+      "bytes": 64546,
+      "sha256": "4c2e4ac87437635a112a5210a25f51682cb23b0c52b08a39f1b29ebb87f09db1"
+    },
+    "note": "Canonical/STDOUT values are calculated expectations, not native execution receipts."
+  },
+  "findings": [],
+  "productionAcceptance": false,
+  "pending": [
+    "Shared final typed-lint correction review",
+    "Native quality4 consumption, ordered gates, fresh all39 receipts and protected receiving"
+  ]
+}

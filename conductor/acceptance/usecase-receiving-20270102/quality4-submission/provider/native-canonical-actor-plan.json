@@ -1,0 +1,31 @@
+{
+  "purpose": "One bounded native candidate render of the original actor-variant fixture at seed1/default, preserving all labels and actor variants; compare its contact qualification with the retained source-bound seed1 uncertainty. No production gate acceptance.",
+  "modes": [
+    "candidate"
+  ],
+  "seeds": [
+    1
+  ],
+  "theme": "default",
+  "fixture": {
+    "id": "03-actor-variants",
+    "source": "---\ndescription: >-\n  Every actor rendering variant side by side \u2014 normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name \u2014 each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+    "minNodes": 6,
+    "minEdges": 5,
+    "minLabels": 8,
+    "expectedLabels": [
+      "Normal actor",
+      "Hollow actor",
+      "Awesome actor",
+      "Icon actor",
+      "Missing icon fallback",
+      "Manage catalog",
+      "?",
+      "?"
+    ]
+  },
+  "sourceManifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+  "fixtureSourceSha256": "b8226d016f1d343eb2bd9926079d560c7b5ff882bb22f28a7a0ac24dac6eb2d7",
+  "originalReference": "../native-quality3-manage-diagnosis-20270102/seed-1-geometry-audit.json",
+  "nativeAcceptance": false
+}

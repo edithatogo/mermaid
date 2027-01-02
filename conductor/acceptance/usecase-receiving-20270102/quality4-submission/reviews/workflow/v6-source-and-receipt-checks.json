@@ -1,0 +1,87 @@
+{
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "sourceIndexSha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248",
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946",
+      "previousSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 14498,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2",
+      "previousSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 18090,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "1d22e383a118fe48f9f4c909e831b78528a2d788ab0f14f1fabff3cfd3f48331",
+      "previousSha256": null,
+      "bytes": 13907,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2",
+      "previousSha256": null,
+      "bytes": 6706,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "b0764b6cc4ae903dded533e003da695ed01b1be27f7f76bf19cf3c64b8d79574",
+      "previousSha256": null,
+      "bytes": 8134,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    }
+  ],
+  "original62SourceChecksSha256": "1d54bf2f43b714d323cbecdba56d8f04ef56c7c60dfac37f1e5727be7b1d93e0",
+  "cacheAuthorityPrefixUnchangedExceptPrivateIdentifierRename": true,
+  "onlyTwoExistingProductionFilesChanged": true,
+  "threeNewFiles": [
+    "usecaseMarkerGeometry.ts",
+    "usecaseMarkerGeometry.spec.ts",
+    "usecaseRenderedAttachments.spec.ts"
+  ],
+  "existingRequestTestFilesNotProposedForModification": [
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts",
+    "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
+  ],
+  "exactV6TestReceipt": {
+    "sha256": "bc27c0238d7900badc60f8df9ace4bf365d24019634771224e3f0446680b2810",
+    "logSha256": "b296ebf890ba2c04dc55253a6ea386d619366e0c0f51c7b66a1a5c2cb23fe8a5",
+    "resultJsonSha256": "7e93e145367722d3db400557185c56552451f797662edacfc75e962b9fda7168",
+    "passed": 49,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0
+  }
+}

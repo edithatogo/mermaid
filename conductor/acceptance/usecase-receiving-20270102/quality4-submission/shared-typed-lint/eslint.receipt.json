@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+    "--quiet"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving",
+  "startedAt": "2027-01-02T13:43:41.922820+00:00",
+  "finishedAt": "2027-01-02T13:43:53.103632+00:00",
+  "exitCode": -9,
+  "qualityTestSha256": "77960294c2362468bdde4bb18b6f91feb9733be79fe825616ef672ebe89cc792",
+  "sourceParent": "862ec366eac5f5a3e91feb4fd1e39e36ea47ebf9",
+  "nativeAcceptance": false
+}

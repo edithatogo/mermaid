@@ -1,0 +1,676 @@
+{
+  "startedAt": "2027-01-02T13:46:49.499Z",
+  "node": "v24.24.0",
+  "scope": "Independent source-body binding verification and offline audit of retained native samples; no renderer or browser execution",
+  "nativeAcceptance": false,
+  "modules": [
+    {
+      "name": "usecasePaintGeometry",
+      "sourceSha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2",
+      "moduleSha256": "4293c051b6b6b8caa71ae5922944ac8b23e8fa3d022e2fdc79fc23a0e3b5c957",
+      "typeStrippingAndImportOnlyVerified": true
+    },
+    {
+      "name": "usecaseAttachments",
+      "sourceSha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946",
+      "moduleSha256": "addbcfd054bc0aa306a75dbb108b9be1768039552311b36e7283b1afc6278021",
+      "typeStrippingAndImportOnlyVerified": true
+    },
+    {
+      "name": "usecaseMarkerGeometry",
+      "sourceSha256": "1d22e383a118fe48f9f4c909e831b78528a2d788ab0f14f1fabff3cfd3f48331",
+      "moduleSha256": "5fddf0b3b57e3a1d1b75039245b6cbecc1c4ddac86efd3543bddd2f4c48d978f",
+      "typeStrippingAndImportOnlyVerified": true
+    }
+  ],
+  "cases": [
+    {
+      "fixture": "contact-primitives",
+      "seed": 1,
+      "method": "retained SVG remeasurement without redraw",
+      "svgSha256": "bee1a6f983785d5d5c94e8b0481c372735cd0c0845e20abd9e2c57f24d6d54be",
+      "sampleSha256": "e1fada5d5d2e1f8214e5d81190f7bedf025a2a28977dc69a1be4ebae6ebc7864",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 0.8769424149585373,
+      "maximumMarkerErrorPx": 0.02397518942531906,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0,
+      "endpoints": [
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0.20113658188098069,
+          "error": 0.0007066854181558868,
+          "combined": 0.20184326729913657
+        },
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0.8385970507142436,
+          "error": 0.024576838255353662,
+          "combined": 0.8631738889695972
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024576838255353662,
+          "combined": 0.024576838255353662
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "distance": 0.05284375247601403,
+          "error": 0.024696987963517738,
+          "combined": 0.07754074043953177
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0.2608183099895127,
+          "error": 0.022704469863213506,
+          "combined": 0.2835227798527262
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0.2897768146093758,
+          "error": 0.07393782296280503,
+          "combined": 0.36371463757218087
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0.2381948841867878,
+          "error": 0.019960344090846755,
+          "combined": 0.25815522827763454
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024576838255353662,
+          "combined": 0.024576838255353662
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0.1564260368760253,
+          "error": 0.07393782296280522,
+          "combined": 0.2303638598388305
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.024811436990487736,
+          "combined": 0.024811436990487736
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0.8269797814210511,
+          "error": 0.049962633537486166,
+          "combined": 0.8769424149585373
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.024811436990487736,
+          "combined": 0.024811436990487736
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0.23226210865451513,
+          "error": 0.02469746923216624,
+          "combined": 0.2569595778866814
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0.05397929411598501,
+          "error": 0.024811436990487736,
+          "combined": 0.07879073110647275
+        }
+      ]
+    },
+    {
+      "fixture": "contact-primitives",
+      "seed": 17,
+      "method": "retained SVG remeasurement without redraw",
+      "svgSha256": "73474c07d0ed8da34cd380b53676f68997f5c7a5a89018ce10da01987bf08075",
+      "sampleSha256": "f1541d57a65cf29b82a2a0b5c560933adf6bb173f9caccb2a75228c30003be8a",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 1.1110353297592888,
+      "maximumMarkerErrorPx": 0.02397518942531909,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0,
+      "endpoints": [
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.021690838056456888,
+          "combined": 0.021690838056456888
+        },
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0.0655164384072644,
+          "error": 0.02473998392266001,
+          "combined": 0.09025642232992441
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.02440626019153402,
+          "combined": 0.02440626019153402
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "distance": 0.533091779595756,
+          "error": 0.024739983944867344,
+          "combined": 0.5578317635406234
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.02297885020503362,
+          "combined": 0.02297885020503362
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0.4839326246452188,
+          "error": 0.04871517334797894,
+          "combined": 0.5326477979931977
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.02297885020503362,
+          "combined": 0.02297885020503362
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024412701615704305,
+          "combined": 0.024412701615704305
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0.6384891969311862,
+          "error": 0.048715173347979104,
+          "combined": 0.6872043702791654
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0.023791950512967452,
+          "error": 0.017045947806962322,
+          "combined": 0.040837898319929775
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.02440626019153402,
+          "combined": 0.02440626019153402
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0.09937564784070085,
+          "error": 0.017045947806962322,
+          "combined": 0.11642159564766318
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 1.0866285882768567,
+          "error": 0.024406741482431986,
+          "combined": 1.1110353297592888
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0.11356985616990967,
+          "error": 0.017045947806962322,
+          "combined": 0.130615803976872
+        }
+      ]
+    },
+    {
+      "fixture": "contact-primitives",
+      "seed": 12345,
+      "method": "retained SVG remeasurement without redraw",
+      "svgSha256": "42b4e56c42e4d8c55a2f708da38713392f5abe27446b0e81ce8b550cb86376ad",
+      "sampleSha256": "4099511f27c6ea94b42a47124495de9b4c89c78786dd432901de4772db87de1b",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 0.8503049211908646,
+      "maximumMarkerErrorPx": 0.023975189425318896,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0,
+      "endpoints": [
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.023391667925135542,
+          "combined": 0.023391667925135542
+        },
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.02475159115722762,
+          "combined": 0.02475159115722762
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0.0629206407303795,
+          "error": 0.024841510941079,
+          "combined": 0.08776215167145851
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "distance": 0,
+          "error": 0.024751591179780454,
+          "combined": 0.024751591179780454
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.017391018356715273,
+          "combined": 0.017391018356715273
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0.39674450195369737,
+          "error": 0.04881670036639789,
+          "combined": 0.4455612023200953
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.017391018356715273,
+          "combined": 0.017391018356715273
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024841510941079,
+          "combined": 0.024841510941079
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0.8014882208244668,
+          "error": 0.048816700366397896,
+          "combined": 0.8503049211908646
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0.14297966373967108,
+          "error": 0.024838055132858864,
+          "combined": 0.16781771887252994
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024841510941079,
+          "combined": 0.024841510941079
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.024838055132858864,
+          "combined": 0.024838055132858864
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.02475159115722762,
+          "combined": 0.02475159115722762
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.024838055132858864,
+          "combined": 0.024838055132858864
+        }
+      ]
+    },
+    {
+      "fixture": "contact-primitives",
+      "seed": 20261118,
+      "method": "same-seed retry after previous browser target crash",
+      "svgSha256": "b82fa08e20cc1ca2467cc1ae49edacdbcdb77fb331d7af9be23d4a5cae95707d",
+      "sampleSha256": "fe0675c47c14564e051819dce7bc736a0ee3775cad80ea9ca9e33877dcd5f67e",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 1.0361471351698799,
+      "maximumMarkerErrorPx": 0.02397518942531897,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0,
+      "endpoints": [
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0.34089265314326567,
+          "error": 0.022644173840189713,
+          "combined": 0.36353682698345535
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024712485041169976,
+          "combined": 0.024712485041169976
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024712485041169976,
+          "combined": 0.024712485041169976
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "distance": 0.14155345273499587,
+          "error": 0.02471248506392193,
+          "combined": 0.1662659377989178
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.021852187798358423,
+          "combined": 0.021852187798358423
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0.7473041565840456,
+          "error": 0.048687674466488945,
+          "combined": 0.7959918310505345
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.024542225496725488,
+          "combined": 0.024542225496725488
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.024712485041169976,
+          "combined": 0.024712485041169976
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0.3171229471607818,
+          "error": 0.04896662873977019,
+          "combined": 0.366089575900552
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.023205777639526356,
+          "combined": 0.023205777639526356
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 1.0111556958554284,
+          "error": 0.024991439314451525,
+          "combined": 1.0361471351698799
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.023205777639526356,
+          "combined": 0.023205777639526356
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "distance": 0,
+          "error": 0.02471296633205871,
+          "combined": 0.02471296633205871
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "distance": 0,
+          "error": 0.023205777639526356,
+          "combined": 0.023205777639526356
+        }
+      ]
+    },
+    {
+      "fixture": "03-actor-variants",
+      "seed": 1,
+      "method": "single declared native render",
+      "svgSha256": "7945144a2656794224387fba7d0436df5c92cf7c08b43a5c9a6452871231082c",
+      "sampleSha256": "ad9859b89b21ffa001e0580acc38ca053aaee3f802b67e752c7df95d7324cb4d",
+      "nodeCount": 6,
+      "edgeCount": 5,
+      "labelCount": 8,
+      "endpointCount": 10,
+      "maximumCombinedPx": 0.6504118595525874,
+      "maximumMarkerErrorPx": 0,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0,
+      "endpoints": [
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "source",
+          "nodeId": "Normal",
+          "distance": 0,
+          "error": 0.01964842979044003,
+          "combined": 0.01964842979044003
+        },
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "target",
+          "nodeId": "Manage",
+          "distance": 0.2852563453397937,
+          "error": 0.024578758726278377,
+          "combined": 0.30983510406607206
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "source",
+          "nodeId": "Hollow",
+          "distance": 0.013415036972185934,
+          "error": 0.02177019000754722,
+          "combined": 0.035185226979733156
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "target",
+          "nodeId": "Manage",
+          "distance": 0,
+          "error": 0.024578758726278377,
+          "combined": 0.024578758726278377
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "source",
+          "nodeId": "Awesome",
+          "distance": 0.19443136335017575,
+          "error": 0.011797938075016154,
+          "combined": 0.2062293014251919
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "target",
+          "nodeId": "Manage",
+          "distance": 0,
+          "error": 0.024578758726278377,
+          "combined": 0.024578758726278377
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "source",
+          "nodeId": "Icon",
+          "distance": 0,
+          "error": 0.017240589680958485,
+          "combined": 0.017240589680958485
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "target",
+          "nodeId": "Manage",
+          "distance": 0,
+          "error": 0.024578758726278377,
+          "combined": 0.024578758726278377
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "source",
+          "nodeId": "Fallback",
+          "distance": 0.6335267092460377,
+          "error": 0.0168851503065497,
+          "combined": 0.6504118595525874
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "target",
+          "nodeId": "Manage",
+          "distance": 0,
+          "error": 0.024578758726278377,
+          "combined": 0.024578758726278377
+        }
+      ]
+    }
+  ],
+  "rendererBinding": {
+    "archivedSha256": "2b3179ff0619e197f0b777652f4cb643936969442f4fb3159acc201463570cbc",
+    "moduleSha256": "685126a5f631ec5e752c57b8d5b265b2aaf6ed2fc6ba6c96bf339770a93f8578",
+    "onlyRepairAssignmentChanged": true
+  },
+  "auditSource": {
+    "geometrySha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+    "inspectionOnlyAddsExport": true,
+    "samplerSha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c"
+  },
+  "earlierFailureStillRejected": {
+    "code": "EDGE_ENDPOINT_DRIFT",
+    "message": "Edge endpoint is more than two pixels from its node perimeter.",
+    "details": {
+      "fixture": "contact-primitives",
+      "edge": "usecase-contact_1-edge-5",
+      "end": "source",
+      "node": "B",
+      "point": {
+        "x": 192.12580282870653,
+        "y": 93.0969801985772
+      },
+      "distancePx": 4.114014231538139,
+      "requiredCorrectionPx": 2.114014231538139,
+      "nearestPerimeter": {
+        "x": 188.30914286425607,
+        "y": 95.94800409677697
+      },
+      "deltaPx": {
+        "x": -3.8166599644504515,
+        "y": 2.85102389819977
+      }
+    }
+  },
+  "finishedAt": "2027-01-02T13:46:50.809Z"
+}

@@ -1,0 +1,741 @@
+﻿2027-01-02T13:38:35.4210246Z Current runner version: '2.338.2'
+2027-01-02T13:38:35.4245571Z ##[group]Runner Image Provisioner
+2027-01-02T13:38:35.4246915Z Hosted Compute Agent
+2027-01-02T13:38:35.4248065Z Version: 20261216.650
+2027-01-02T13:38:35.4249126Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-02T13:38:35.4250529Z Build Date: 2026-12-16T19:58:31Z
+2027-01-02T13:38:35.4251765Z Worker ID: {fbbdf2de-36a3-4e58-893a-2721be5e87b9}
+2027-01-02T13:38:35.4253085Z Region: eastus2
+2027-01-02T13:38:35.4254312Z Cloud: Azure
+2027-01-02T13:38:35.4255218Z ##[endgroup]
+2027-01-02T13:38:35.4257746Z ##[group]Operating System
+2027-01-02T13:38:35.4258836Z Ubuntu
+2027-01-02T13:38:35.4259833Z 26.04.1
+2027-01-02T13:38:35.4260703Z LTS
+2027-01-02T13:38:35.4261616Z ##[endgroup]
+2027-01-02T13:38:35.4262590Z ##[group]Runner Image
+2027-01-02T13:38:35.4263872Z Image: ubuntu-26.04
+2027-01-02T13:38:35.4264962Z Version: 20261220.41.1
+2027-01-02T13:38:35.4267010Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T13:38:35.4269897Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-02T13:38:35.4271750Z ##[endgroup]
+2027-01-02T13:38:35.4273843Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T13:38:35.4276566Z Contents: write
+2027-01-02T13:38:35.4277536Z Metadata: read
+2027-01-02T13:38:35.4278617Z ##[endgroup]
+2027-01-02T13:38:35.4281481Z Secret source: Actions
+2027-01-02T13:38:35.4283141Z Cache mode: write
+2027-01-02T13:38:35.4284529Z Prepare workflow directory
+2027-01-02T13:38:35.4776602Z Prepare all required actions
+2027-01-02T13:38:35.4882621Z Getting action download info
+2027-01-02T13:38:35.7503165Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2027-01-02T13:38:35.8579652Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+2027-01-02T13:38:36.0261858Z Download action repository 'actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a' (SHA:1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a)
+2027-01-02T13:38:36.2028153Z Download action repository 'testomatio/check-tests@0ea638fcec1820cf2e7b9854fdbdd04128a55bd4' (SHA:0ea638fcec1820cf2e7b9854fdbdd04128a55bd4)
+2027-01-02T13:38:38.4302503Z Complete job name: lint
+2027-01-02T13:38:38.5224822Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2027-01-02T13:38:38.5225764Z with:
+2027-01-02T13:38:38.5226058Z   repository: edithatogo/mermaid
+2027-01-02T13:38:38.5228557Z   token: ***
+2027-01-02T13:38:38.5228831Z   ssh-strict: true
+2027-01-02T13:38:38.5229102Z   ssh-user: git
+2027-01-02T13:38:38.5229387Z   persist-credentials: true
+2027-01-02T13:38:38.5229684Z   clean: true
+2027-01-02T13:38:38.5229958Z   sparse-checkout-cone-mode: true
+2027-01-02T13:38:38.5230275Z   fetch-depth: 1
+2027-01-02T13:38:38.5230535Z   fetch-tags: false
+2027-01-02T13:38:38.5230826Z   show-progress: true
+2027-01-02T13:38:38.5231106Z   lfs: false
+2027-01-02T13:38:38.5231391Z   submodules: false
+2027-01-02T13:38:38.5231671Z   set-safe-directory: true
+2027-01-02T13:38:38.5232217Z ##[endgroup]
+2027-01-02T13:38:38.6289673Z Syncing repository: edithatogo/mermaid
+2027-01-02T13:38:38.6292210Z ##[group]Getting Git version info
+2027-01-02T13:38:38.6293576Z Working directory is '/home/runner/work/mermaid/mermaid'
+2027-01-02T13:38:38.6295002Z [command]/usr/bin/git version
+2027-01-02T13:38:38.6295698Z git version 2.56.1
+2027-01-02T13:38:38.6317172Z ##[endgroup]
+2027-01-02T13:38:38.6373824Z Temporarily overriding HOME='/home/runner/work/_temp/bc79faf0-5657-44a6-9fa3-0c800d5cc2fb' before making global git config changes
+2027-01-02T13:38:38.6414675Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T13:38:38.6417912Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mermaid/mermaid
+2027-01-02T13:38:38.6457307Z Deleting the contents of '/home/runner/work/mermaid/mermaid'
+2027-01-02T13:38:38.6458706Z ##[group]Initializing the repository
+2027-01-02T13:38:38.6461354Z [command]/usr/bin/git init /home/runner/work/mermaid/mermaid
+2027-01-02T13:38:38.6577027Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T13:38:38.6580361Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T13:38:38.6583264Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T13:38:38.6584553Z hint: call:
+2027-01-02T13:38:38.6585245Z hint:
+2027-01-02T13:38:38.6586043Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T13:38:38.6586993Z hint:
+2027-01-02T13:38:38.6587881Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T13:38:38.6589111Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T13:38:38.6590054Z hint:
+2027-01-02T13:38:38.6590707Z hint: 	git branch -m <name>
+2027-01-02T13:38:38.6591440Z hint:
+2027-01-02T13:38:38.6592424Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T13:38:38.6621811Z Initialized empty Git repository in /home/runner/work/mermaid/mermaid/.git/
+2027-01-02T13:38:38.6636686Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/mermaid
+2027-01-02T13:38:38.6698439Z ##[endgroup]
+2027-01-02T13:38:38.6699241Z ##[group]Disabling automatic garbage collection
+2027-01-02T13:38:38.6702156Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T13:38:38.6744360Z ##[endgroup]
+2027-01-02T13:38:38.6745863Z ##[group]Setting up auth
+2027-01-02T13:38:38.6764461Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T13:38:38.6799568Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T13:38:38.7289345Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T13:38:38.7329667Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T13:38:38.7611471Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T13:38:38.7655028Z ##[endgroup]
+2027-01-02T13:38:38.7655907Z ##[group]Fetching the repository
+2027-01-02T13:38:38.7665137Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e44e213217d4d27d23a439101c6f1e5b3218fc8c:refs/remotes/pull/8/merge
+2027-01-02T13:38:39.3891987Z From https://github.com/edithatogo/mermaid
+2027-01-02T13:38:39.3893142Z  * [new ref]         e44e213217d4d27d23a439101c6f1e5b3218fc8c -> pull/8/merge
+2027-01-02T13:38:39.3901327Z ##[endgroup]
+2027-01-02T13:38:39.3902023Z ##[group]Determining the checkout info
+2027-01-02T13:38:39.3906128Z ##[endgroup]
+2027-01-02T13:38:39.3915528Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T13:38:39.3975249Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T13:38:39.4005553Z ##[group]Checking out the ref
+2027-01-02T13:38:39.4011795Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/8/merge
+2027-01-02T13:38:39.7963135Z Note: switching to 'refs/remotes/pull/8/merge'.
+2027-01-02T13:38:39.7963962Z 
+2027-01-02T13:38:39.7964348Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T13:38:39.7965271Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T13:38:39.7966160Z state without impacting any branches by switching back to a branch.
+2027-01-02T13:38:39.7966678Z 
+2027-01-02T13:38:39.7967035Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T13:38:39.7967892Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T13:38:39.7968349Z 
+2027-01-02T13:38:39.7968801Z   git switch -c <new-branch-name>
+2027-01-02T13:38:39.7969109Z 
+2027-01-02T13:38:39.7969287Z Or undo this operation with:
+2027-01-02T13:38:39.7969560Z 
+2027-01-02T13:38:39.7969719Z   git switch -
+2027-01-02T13:38:39.7969950Z 
+2027-01-02T13:38:39.7970415Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T13:38:39.7970970Z 
+2027-01-02T13:38:39.7971636Z HEAD is now at e44e213 Merge 862ec366eac5f5a3e91feb4fd1e39e36ea47ebf9 into fde896cb293b7d3fd41e2427086b580703387d96
+2027-01-02T13:38:39.7993522Z ##[endgroup]
+2027-01-02T13:38:39.8047502Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T13:38:39.8107314Z e44e213217d4d27d23a439101c6f1e5b3218fc8c
+2027-01-02T13:38:39.8345547Z ##[group]Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+2027-01-02T13:38:39.8345984Z with:
+2027-01-02T13:38:39.8346188Z   dest: ~/setup-pnpm
+2027-01-02T13:38:39.8346407Z   run_install: null
+2027-01-02T13:38:39.8346631Z   package_json_file: package.json
+2027-01-02T13:38:39.8346895Z   standalone: false
+2027-01-02T13:38:39.8347104Z ##[endgroup]
+2027-01-02T13:38:39.8967926Z ##[group]Running self-installer...
+2027-01-02T13:38:40.2948636Z (node:2359) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T13:38:40.2950925Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T13:38:40.4229341Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2027-01-02T13:38:40.4351415Z Packages: +1
+2027-01-02T13:38:40.4373520Z +
+2027-01-02T13:38:40.8390441Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2027-01-02T13:38:40.8652227Z 
+2027-01-02T13:38:40.8652647Z dependencies:
+2027-01-02T13:38:40.8653147Z + pnpm 10.30.3 (12.31.0 is available)
+2027-01-02T13:38:40.8653704Z 
+2027-01-02T13:38:40.8676039Z Done in 801ms
+2027-01-02T13:38:40.8934392Z ##[endgroup]
+2027-01-02T13:38:40.8954659Z Installation Completed!
+2027-01-02T13:38:40.9117289Z ##[group]Run actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+2027-01-02T13:38:40.9117758Z with:
+2027-01-02T13:38:40.9117984Z   cache: pnpm
+2027-01-02T13:38:40.9118217Z   node-version-file: .node-version
+2027-01-02T13:38:40.9118501Z   always-auth: false
+2027-01-02T13:38:40.9118730Z   check-latest: false
+2027-01-02T13:38:40.9121041Z   token: ***
+2027-01-02T13:38:40.9121249Z env:
+2027-01-02T13:38:40.9121520Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T13:38:40.9121846Z ##[endgroup]
+2027-01-02T13:38:41.0526251Z Node version file is not JSON file
+2027-01-02T13:38:41.0529191Z Resolved .node-version as 24.16.0
+2027-01-02T13:38:41.0548421Z Attempting to download 24.16.0...
+2027-01-02T13:38:41.0654230Z (node:2373) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T13:38:41.0655541Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T13:38:41.5449365Z Acquiring 24.16.0 - x64 from https://github.com/actions/node-versions/releases/download/24.16.0-26265092718/node-24.16.0-linux-x64.tar.gz
+2027-01-02T13:38:41.9353689Z Extracting ...
+2027-01-02T13:38:41.9486746Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/bd12d278-baec-4b67-b2cc-6e91d8224ca4 -f /home/runner/work/_temp/986239f1-57be-4942-a46b-e92ddfbce01b
+2027-01-02T13:38:42.7112682Z Adding to the cache ...
+2027-01-02T13:38:44.3656845Z ##[group]Environment details
+2027-01-02T13:38:44.6046623Z node: v24.16.0
+2027-01-02T13:38:44.6047295Z npm: 11.13.0
+2027-01-02T13:38:44.6047665Z yarn: 1.22.22
+2027-01-02T13:38:44.6048568Z ##[endgroup]
+2027-01-02T13:38:44.6069344Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+2027-01-02T13:38:44.9852224Z /home/runner/setup-pnpm/node_modules/.bin/store/v10
+2027-01-02T13:38:45.0748752Z Cache hit for: node-cache-Linux-x64-pnpm-d65738191c080ef643e709757b612e082a024e389e779ea2397aab243917ca60
+2027-01-02T13:38:45.0858136Z (node:2373) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T13:38:46.1309503Z Received 243269632 of 296706107 (82.0%), 231.8 MBs/sec
+2027-01-02T13:38:46.3273729Z Received 296706107 of 296706107 (100.0%), 236.2 MBs/sec
+2027-01-02T13:38:46.3275071Z Cache Size: ~283 MB (296706107 B)
+2027-01-02T13:38:46.3307985Z [command]/usr/bin/tar -xf /home/runner/work/_temp/5e983571-4abd-45ba-94da-226c9dc9a6e0/cache.tzst -P -C /home/runner/work/mermaid/mermaid --use-compress-program unzstd
+2027-01-02T13:38:50.1692750Z Cache restored successfully
+2027-01-02T13:38:50.1822370Z Cache restored from key: node-cache-Linux-x64-pnpm-d65738191c080ef643e709757b612e082a024e389e779ea2397aab243917ca60
+2027-01-02T13:38:50.2026204Z ##[group]Run pnpm install --frozen-lockfile
+2027-01-02T13:38:50.2026624Z [36;1mpnpm install --frozen-lockfile[0m
+2027-01-02T13:38:50.2094382Z shell: /usr/bin/bash -e {0}
+2027-01-02T13:38:50.2094655Z env:
+2027-01-02T13:38:50.2094914Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T13:38:50.2095244Z ##[endgroup]
+2027-01-02T13:38:50.5359582Z Scope: all 13 workspace projects
+2027-01-02T13:38:50.6312970Z Lockfile is up to date, resolution step is skipped
+2027-01-02T13:38:50.7508510Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2027-01-02T13:38:50.9315088Z Packages: +2210
+2027-01-02T13:38:50.9315588Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2027-01-02T13:38:51.7505272Z Progress: resolved 2210, reused 2147, downloaded 0, added 0
+2027-01-02T13:38:52.7498712Z Progress: resolved 2210, reused 2200, downloaded 0, added 248
+2027-01-02T13:38:53.7525433Z Progress: resolved 2210, reused 2200, downloaded 0, added 434
+2027-01-02T13:38:54.7525538Z Progress: resolved 2210, reused 2200, downloaded 0, added 655
+2027-01-02T13:38:55.7539063Z Progress: resolved 2210, reused 2200, downloaded 0, added 811
+2027-01-02T13:38:56.7538004Z Progress: resolved 2210, reused 2200, downloaded 0, added 1139
+2027-01-02T13:38:57.7538770Z Progress: resolved 2210, reused 2200, downloaded 0, added 1229
+2027-01-02T13:38:58.7553139Z Progress: resolved 2210, reused 2200, downloaded 0, added 1386
+2027-01-02T13:38:59.7553009Z Progress: resolved 2210, reused 2200, downloaded 0, added 1827
+2027-01-02T13:39:00.7559594Z Progress: resolved 2210, reused 2200, downloaded 0, added 2011
+2027-01-02T13:39:01.7560859Z Progress: resolved 2210, reused 2200, downloaded 0, added 2209
+2027-01-02T13:39:01.7682996Z Progress: resolved 2210, reused 2200, downloaded 0, added 2210, done
+2027-01-02T13:39:03.2503113Z 
+2027-01-02T13:39:03.2503785Z devDependencies:
+2027-01-02T13:39:03.2504195Z + @applitools/eyes-playwright 1.48.1
+2027-01-02T13:39:03.2504530Z + @argos-ci/cli 5.0.5
+2027-01-02T13:39:03.2504865Z + @changesets/changelog-github 0.5.2
+2027-01-02T13:39:03.2505182Z + @changesets/cli 2.29.8
+2027-01-02T13:39:03.2505474Z + @codemirror/commands 6.10.4
+2027-01-02T13:39:03.2505767Z + @codemirror/language 6.12.4
+2027-01-02T13:39:03.2506043Z + @codemirror/state 6.7.1
+2027-01-02T13:39:03.2506507Z + @codemirror/view 6.43.7
+2027-01-02T13:39:03.2506989Z + @cspell/eslint-plugin 9.3.2
+2027-01-02T13:39:03.2507429Z + @eslint/js 9.35.0
+2027-01-02T13:39:03.2507891Z + @fontsource/noto-sans-sc 5.3.0
+2027-01-02T13:39:03.2508384Z + @lezer/highlight 1.2.3
+2027-01-02T13:39:03.2508816Z + @playwright/test 1.62.1
+2027-01-02T13:39:03.2509379Z + @rollup/plugin-typescript 12.1.4
+2027-01-02T13:39:03.2509934Z + @shoelace-style/shoelace 2.20.1
+2027-01-02T13:39:03.2510412Z + @types/cors 2.8.19
+2027-01-02T13:39:03.2510801Z + @types/express 5.0.6
+2027-01-02T13:39:03.2511209Z + @types/js-yaml 4.0.9
+2027-01-02T13:39:03.2511591Z + @types/jsdom 21.1.7
+2027-01-02T13:39:03.2512010Z + @types/lodash 4.17.24
+2027-01-02T13:39:03.2512470Z + @types/mdast 4.0.4
+2027-01-02T13:39:03.2512904Z + @types/node 22.20.1
+2027-01-02T13:39:03.2513648Z + @types/rollup-plugin-visualizer 5.0.3
+2027-01-02T13:39:03.2514640Z + @vitest/coverage-v8 4.1.12
+2027-01-02T13:39:03.2515139Z + @vitest/spy 4.1.12
+2027-01-02T13:39:03.2515578Z + @vitest/ui 4.1.12
+2027-01-02T13:39:03.2515977Z + ajv 8.18.0
+2027-01-02T13:39:03.2516362Z + chokidar 3.6.0
+2027-01-02T13:39:03.2516868Z + codemirror-lang-mermaid 0.5.0
+2027-01-02T13:39:03.2517391Z + concurrently 9.2.4
+2027-01-02T13:39:03.2518193Z + cors 2.8.6
+2027-01-02T13:39:03.2535865Z + cpy-cli 5.0.0
+2027-01-02T13:39:03.2544241Z + cross-env 7.0.3
+2027-01-02T13:39:03.2545010Z + cspell 9.3.2
+2027-01-02T13:39:03.2547283Z + dotenv 17.4.2
+2027-01-02T13:39:03.2547729Z + dotenv-cli 11.0.0
+2027-01-02T13:39:03.2548112Z + esbuild 0.28.2
+2027-01-02T13:39:03.2548475Z + eslint 9.35.0
+2027-01-02T13:39:03.2548927Z + eslint-config-prettier 10.1.8
+2027-01-02T13:39:03.2549432Z + eslint-plugin-compat 7.0.2
+2027-01-02T13:39:03.2550232Z + eslint-plugin-html 8.1.4
+2027-01-02T13:39:03.2550716Z + eslint-plugin-jest 29.0.1
+2027-01-02T13:39:03.2551227Z + eslint-plugin-jsdoc 61.1.12
+2027-01-02T13:39:03.2551560Z + eslint-plugin-json 4.0.1
+2027-01-02T13:39:03.2551846Z + eslint-plugin-lodash 8.0.0
+2027-01-02T13:39:03.2552159Z + eslint-plugin-markdown 5.1.0
+2027-01-02T13:39:03.2552486Z + eslint-plugin-no-only-tests 3.3.0
+2027-01-02T13:39:03.2552792Z + eslint-plugin-tsdoc 0.4.0
+2027-01-02T13:39:03.2553090Z + eslint-plugin-unicorn 62.0.0
+2027-01-02T13:39:03.2553567Z + express 5.2.1
+2027-01-02T13:39:03.2553924Z + globals 16.4.0
+2027-01-02T13:39:03.2554138Z + globby 14.1.0
+2027-01-02T13:39:03.2576562Z + husky 9.1.7
+2027-01-02T13:39:03.2577017Z + jest 30.1.3
+2027-01-02T13:39:03.2577415Z + jison 0.4.18
+2027-01-02T13:39:03.2577758Z + js-yaml 4.3.2
+2027-01-02T13:39:03.2578129Z + jsdom 26.1.0
+2027-01-02T13:39:03.2578501Z + langium-cli 4.4.0
+2027-01-02T13:39:03.2578909Z + lint-staged 16.1.6
+2027-01-02T13:39:03.2579340Z + lit 3.3.3
+2027-01-02T13:39:03.2579747Z + markdown-table 3.0.4
+2027-01-02T13:39:03.2580284Z + monocart-coverage-reports 2.12.12
+2027-01-02T13:39:03.2580814Z + nyc 17.1.0
+2027-01-02T13:39:03.2581322Z + path-browserify 1.0.1
+2027-01-02T13:39:03.2581835Z + pixelmatch 7.2.0
+2027-01-02T13:39:03.2582292Z + playwright 1.62.1
+2027-01-02T13:39:03.2582673Z + prettier 3.6.2
+2027-01-02T13:39:03.2583115Z + prettier-plugin-jsdoc 1.3.3
+2027-01-02T13:39:03.2583800Z + rimraf 6.0.1
+2027-01-02T13:39:03.2584278Z + rollup-plugin-visualizer 6.0.11
+2027-01-02T13:39:03.2584758Z + sharp 0.35.5
+2027-01-02T13:39:03.2585124Z + sirv-cli 3.0.1
+2027-01-02T13:39:03.2585549Z + start-server-and-test 2.1.5
+2027-01-02T13:39:03.2586005Z + tslib 2.8.1
+2027-01-02T13:39:03.2586377Z + tsx 4.20.6
+2027-01-02T13:39:03.2586777Z + typescript 5.8.3
+2027-01-02T13:39:03.2587300Z + typescript-eslint 8.43.0
+2027-01-02T13:39:03.2587724Z + vite 7.3.7
+2027-01-02T13:39:03.2588131Z + vite-plugin-istanbul 7.1.0
+2027-01-02T13:39:03.2588599Z + vitest 4.1.12
+2027-01-02T13:39:03.2588958Z + wait-on 9.0.4
+2027-01-02T13:39:03.2589189Z 
+2027-01-02T13:39:03.3730851Z . prepare$ husky && pnpm build
+2027-01-02T13:39:03.7267002Z . prepare: > mermaid-monorepo@10.2.4 build /home/runner/work/mermaid/mermaid
+2027-01-02T13:39:03.7273790Z . prepare: > pnpm build:esbuild && pnpm build:types
+2027-01-02T13:39:04.0137726Z . prepare: > mermaid-monorepo@10.2.4 build:esbuild /home/runner/work/mermaid/mermaid
+2027-01-02T13:39:04.0138995Z . prepare: > pnpm run -r clean && node --import tsx .esbuild/build.ts
+2027-01-02T13:39:04.3360225Z . prepare: Scope: 12 of 13 workspace projects
+2027-01-02T13:39:04.3397287Z . prepare: packages/parser clean$ rimraf dist src/language/generated
+2027-01-02T13:39:04.3405153Z . prepare: packages/tiny clean$ rimraf dist
+2027-01-02T13:39:04.4182807Z . prepare: packages/parser clean: Done
+2027-01-02T13:39:04.4194217Z . prepare: packages/tiny clean: Done
+2027-01-02T13:39:04.4200051Z . prepare: packages/mermaid clean$ rimraf dist
+2027-01-02T13:39:04.4838775Z . prepare: packages/mermaid clean: Done
+2027-01-02T13:39:04.4844073Z . prepare: packages/examples clean$ rimraf dist
+2027-01-02T13:39:04.4847690Z . prepare: packages/mermaid-layout-elk clean$ rimraf dist
+2027-01-02T13:39:04.4852407Z . prepare: packages/mermaid-layout-tidy-tree clean$ rimraf dist
+2027-01-02T13:39:04.4855638Z . prepare: packages/mermaid-zenuml clean$ rimraf dist
+2027-01-02T13:39:04.5916460Z . prepare: packages/examples clean: Done
+2027-01-02T13:39:04.5925186Z . prepare: packages/mermaid-layout-elk clean: Done
+2027-01-02T13:39:04.5974888Z . prepare: packages/mermaid-zenuml clean: Done
+2027-01-02T13:39:04.5987787Z . prepare: packages/mermaid-layout-tidy-tree clean: Done
+2027-01-02T13:39:05.6834705Z . prepare: Reading config from /home/runner/work/mermaid/mermaid/packages/parser/langium-config.json
+2027-01-02T13:39:05.9396550Z . prepare: src/language/info/info.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9399914Z . prepare: src/language/info/info.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9404292Z . prepare: src/language/info/info.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9406906Z . prepare: src/language/common/common.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9409555Z . prepare: src/language/common/common.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9412102Z . prepare: src/language/common/common.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9414880Z . prepare: src/language/packet/packet.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9417477Z . prepare: src/language/packet/packet.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9420010Z . prepare: src/language/packet/packet.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9422486Z . prepare: src/language/pie/pie.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9425166Z . prepare: src/language/pie/pie.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9427635Z . prepare: src/language/pie/pie.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9430083Z . prepare: src/language/treeView/treeView.langium:33:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9432543Z . prepare: src/language/treeView/treeView.langium:33:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9435065Z . prepare: src/language/treeView/treeView.langium:33:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9437700Z . prepare: src/language/treeView/treeView.langium:33:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9440249Z . prepare: src/language/treeView/treeView.langium:33:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9442991Z . prepare: src/language/treeView/treeView.langium:33:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9446021Z . prepare: src/language/treeView/treeView.langium:63:6 - Found multiple assignments to 'classAnnotation' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9448069Z . prepare: src/language/treeView/treeView.langium:63:41 - Found multiple assignments to 'iconAnnotation' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9449527Z . prepare: src/language/treeView/treeView.langium:63:74 - Found multiple assignments to 'descAnnotation' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9451190Z . prepare: src/language/architecture/architecture.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9452693Z . prepare: src/language/architecture/architecture.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9454378Z . prepare: src/language/architecture/architecture.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9455784Z . prepare: src/language/gitGraph/gitGraph.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9457198Z . prepare: src/language/gitGraph/gitGraph.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9458591Z . prepare: src/language/gitGraph/gitGraph.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9459956Z . prepare: src/language/gitGraph/gitGraph.langium:29:15 - Found multiple assignments to 'id' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9461326Z . prepare: src/language/gitGraph/gitGraph.langium:30:18 - Found multiple assignments to 'message' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9462692Z . prepare: src/language/gitGraph/gitGraph.langium:32:18 - Found multiple assignments to 'type' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9464336Z . prepare: src/language/gitGraph/gitGraph.langium:42:15 - Found multiple assignments to 'id' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9465941Z . prepare: src/language/gitGraph/gitGraph.langium:44:18 - Found multiple assignments to 'type' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9467283Z . prepare: src/language/gitGraph/gitGraph.langium:53:15 - Found multiple assignments to 'id' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9468657Z . prepare: src/language/gitGraph/gitGraph.langium:55:20 - Found multiple assignments to 'parent' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9470947Z . prepare: src/language/eventmodeling/event-modeling.langium:11:6 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9474122Z . prepare: src/language/eventmodeling/event-modeling.langium:11:30 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9476306Z . prepare: src/language/eventmodeling/event-modeling.langium:11:54 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9477713Z . prepare: src/language/radar/radar.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9479853Z . prepare: src/language/radar/radar.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9481846Z . prepare: src/language/radar/radar.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9483627Z . prepare: src/language/treemap/treemap.langium:14:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9485114Z . prepare: src/language/treemap/treemap.langium:14:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9486515Z . prepare: src/language/treemap/treemap.langium:14:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9487872Z . prepare: src/language/treemap/treemap.langium:14:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9489234Z . prepare: src/language/treemap/treemap.langium:14:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9490576Z . prepare: src/language/treemap/treemap.langium:14:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9491912Z . prepare: src/language/wardley/wardley.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9493268Z . prepare: src/language/wardley/wardley.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9494959Z . prepare: src/language/wardley/wardley.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9496293Z . prepare: src/language/wardley/wardley.langium:15:5 - Found multiple assignments to 'size' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9497651Z . prepare: src/language/wardley/wardley.langium:16:7 - Found multiple assignments to 'evolution' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9499012Z . prepare: src/language/cynefin/cynefin.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9500351Z . prepare: src/language/cynefin/cynefin.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9501679Z . prepare: src/language/cynefin/cynefin.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9502699Z . prepare: src/language/treemap/treemap.langium:17:10 - This rule is declared but never referenced.
+2027-01-02T13:39:05.9504024Z . prepare: src/language/railroad/railroad.langium:64:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9505389Z . prepare: src/language/railroad/railroad.langium:64:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9506922Z . prepare: src/language/railroad/railroad.langium:64:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9508369Z . prepare: src/language/railroad-ebnf/railroad-ebnf.langium:92:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9509820Z . prepare: src/language/railroad-ebnf/railroad-ebnf.langium:92:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9511374Z . prepare: src/language/railroad-ebnf/railroad-ebnf.langium:92:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9512810Z . prepare: src/language/railroad-abnf/railroad-abnf.langium:68:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9514505Z . prepare: src/language/railroad-abnf/railroad-abnf.langium:68:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9517317Z . prepare: src/language/railroad-abnf/railroad-abnf.langium:68:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9520001Z . prepare: src/language/railroad-peg/railroad-peg.langium:66:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9522742Z . prepare: src/language/railroad-peg/railroad-peg.langium:66:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:05.9525752Z . prepare: src/language/railroad-peg/railroad-peg.langium:66:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T13:39:06.1323964Z . prepare: Writing generated files to /home/runner/work/mermaid/mermaid/packages/parser/src/language/generated
+2027-01-02T13:39:06.2003539Z . prepare: [13:39:06] Langium generator finished successfully in 683ms
+2027-01-02T13:39:06.5794986Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-XPHQ2N4R.mjs  617.0kb
+2027-01-02T13:39:06.5796312Z . prepare:   packages/parser/dist/mermaid-parser.esm.min.mjs                        8.6kb
+2027-01-02T13:39:06.5797578Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-PH23P6NY.mjs    1.6kb
+2027-01-02T13:39:06.5798793Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-WYTI4FRQ.mjs    1.5kb
+2027-01-02T13:39:06.5800041Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-U4WQ7G4K.mjs    1.1kb
+2027-01-02T13:39:06.5801220Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-2HX4KIVF.mjs    1.0kb
+2027-01-02T13:39:06.5802069Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-HHWAOOFH.mjs    1.0kb
+2027-01-02T13:39:06.5802770Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-HOEJKMUD.mjs    929b 
+2027-01-02T13:39:06.5803756Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-7KMWBZBQ.mjs    911b 
+2027-01-02T13:39:06.5805052Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-4STRXUA5.mjs    842b 
+2027-01-02T13:39:06.5806319Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-JO7CTEFP.mjs    603b 
+2027-01-02T13:39:06.5807620Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-VZ4MEL6M.mjs    472b 
+2027-01-02T13:39:06.5808861Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-Q5FAOSFY.mjs    468b 
+2027-01-02T13:39:06.5810363Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-UIEFZYHD.mjs    467b 
+2027-01-02T13:39:06.5811273Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-6HDZB5KU.mjs    462b 
+2027-01-02T13:39:06.5811955Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-FFD5TW3X.mjs    460b 
+2027-01-02T13:39:06.5812621Z . prepare:   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-VBDBZFQY.mjs    459b 
+2027-01-02T13:39:06.5813546Z . prepare:   ...er/dist/chunks/mermaid-parser.esm.min/eventmodeling-KLNHFSPZ.mjs    134b 
+2027-01-02T13:39:06.5814616Z . prepare:   ...ser/dist/chunks/mermaid-parser.esm.min/architecture-XVN2PK4W.mjs    132b 
+2027-01-02T13:39:06.5815671Z . prepare:   ...er/dist/chunks/mermaid-parser.esm.min/railroad-abnf-ZHCFWV3F.mjs    132b 
+2027-01-02T13:39:06.5816375Z . prepare:   ...and 44 more output files...
+2027-01-02T13:39:06.5817054Z . prepare: ⚡ Done in 366ms
+2027-01-02T13:39:06.5876834Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-HKYSHE4G.mjs    1.2mb ⚠️
+2027-01-02T13:39:06.5878297Z . prepare:   packages/parser/dist/mermaid-parser.esm.mjs                         12.7kb
+2027-01-02T13:39:06.5879522Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-NVEHL7LA.mjs    3.7kb
+2027-01-02T13:39:06.5880733Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-7P4DLN34.mjs    3.7kb
+2027-01-02T13:39:06.5881855Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-2H6LQHYU.mjs    2.8kb
+2027-01-02T13:39:06.5883066Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-IH5DCGO2.mjs    2.7kb
+2027-01-02T13:39:06.5884487Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-VZDWKMQM.mjs    2.6kb
+2027-01-02T13:39:06.5886217Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-AGWMLOD6.mjs    2.1kb
+2027-01-02T13:39:06.5887720Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-33HPPHYS.mjs    2.1kb
+2027-01-02T13:39:06.5889114Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-4DBKWEYP.mjs    2.0kb
+2027-01-02T13:39:06.5890311Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-NKGUL45U.mjs    1.5kb
+2027-01-02T13:39:06.5891483Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-NU4V2TIZ.mjs    1.2kb
+2027-01-02T13:39:06.5892703Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-TT7CKACC.mjs    1.2kb
+2027-01-02T13:39:06.5894058Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-7MT2XGZP.mjs    1.2kb
+2027-01-02T13:39:06.5895220Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-BKFUOHAN.mjs    1.2kb
+2027-01-02T13:39:06.5896392Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-YGT24SNI.mjs    1.2kb
+2027-01-02T13:39:06.5897327Z . prepare:   packages/parser/dist/chunks/mermaid-parser.esm/chunk-ORRZG73K.mjs    1.1kb
+2027-01-02T13:39:06.5898540Z . prepare:   ...arser/dist/chunks/mermaid-parser.esm/eventmodeling-VJU7HBCW.mjs   189b 
+2027-01-02T13:39:06.5899696Z . prepare:   ...parser/dist/chunks/mermaid-parser.esm/architecture-HWQ7GW35.mjs   185b 
+2027-01-02T13:39:06.5900840Z . prepare:   ...arser/dist/chunks/mermaid-parser.esm/railroad-abnf-53CMDBQF.mjs   185b 
+2027-01-02T13:39:06.5901516Z . prepare:   ...and 44 more output files...
+2027-01-02T13:39:06.5902192Z . prepare: ⚡ Done in 377ms
+2027-01-02T13:39:06.5903244Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-RAMNTQYX.mjs   1.2mb ⚠️
+2027-01-02T13:39:06.5904494Z . prepare:   packages/parser/dist/mermaid-parser.core.mjs                        12.8kb
+2027-01-02T13:39:06.5905201Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-DLD63XB2.mjs   3.7kb
+2027-01-02T13:39:06.5905910Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-E3YSCZXL.mjs   3.7kb
+2027-01-02T13:39:06.5906590Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-XZYISZAJ.mjs   2.8kb
+2027-01-02T13:39:06.5907529Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-BYHRBQ34.mjs   2.7kb
+2027-01-02T13:39:06.5908236Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-X3ZRSEHG.mjs   2.6kb
+2027-01-02T13:39:06.5913161Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-5OA6V5VA.mjs   2.1kb
+2027-01-02T13:39:06.5934779Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-OQBY2XDC.mjs   2.1kb
+2027-01-02T13:39:06.5954482Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-2F53YG4Y.mjs   2.0kb
+2027-01-02T13:39:06.5956532Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-DSJ4ERFK.mjs   1.5kb
+2027-01-02T13:39:06.5957880Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-DF77G3OQ.mjs   1.2kb
+2027-01-02T13:39:06.5960195Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-FHXVSUQH.mjs   1.2kb
+2027-01-02T13:39:06.5961527Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-CKZEAKUV.mjs   1.2kb
+2027-01-02T13:39:06.5962816Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-AOM7LH2H.mjs   1.2kb
+2027-01-02T13:39:06.5964238Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-7ZPEQJ2F.mjs   1.2kb
+2027-01-02T13:39:06.5965493Z . prepare:   packages/parser/dist/chunks/mermaid-parser.core/chunk-KAJLXDKN.mjs   1.1kb
+2027-01-02T13:39:06.5967080Z . prepare:   ...rser/dist/chunks/mermaid-parser.core/eventmodeling-QR7CT3BE.mjs   189b 
+2027-01-02T13:39:06.5968265Z . prepare:   ...arser/dist/chunks/mermaid-parser.core/architecture-LC7QOZUM.mjs   185b 
+2027-01-02T13:39:06.5969469Z . prepare:   ...rser/dist/chunks/mermaid-parser.core/railroad-abnf-63ZTAFXO.mjs   185b 
+2027-01-02T13:39:06.5970341Z . prepare:   ...and 44 more output files...
+2027-01-02T13:39:06.5971655Z . prepare: ⚡ Done in 375ms
+2027-01-02T13:39:15.0095146Z . prepare:   packages/mermaid/dist/mermaid.tiny.min.js  3.0mb ⚠️
+2027-01-02T13:39:15.0113959Z . prepare: ⚡ Done in 8414ms
+2027-01-02T13:39:15.1904859Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/swimlanes-AE6EWXKR.mjs     323.5kb
+2027-01-02T13:39:15.1934602Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/grid-CADFXZGV.mjs          305.5kb
+2027-01-02T13:39:15.1944404Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/chunk-PORLWXX2.mjs         276.2kb
+2027-01-02T13:39:15.1974339Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/chunk-GOZ56SNF.mjs         250.1kb
+2027-01-02T13:39:15.1994496Z . prepare:   ...es/mermaid/dist/chunks/mermaid.core/sequenceDiagram-M6EYPASQ.mjs  205.1kb
+2027-01-02T13:39:15.2005360Z . prepare:   ...ges/mermaid/dist/chunks/mermaid.core/usecaseDiagram-GAWDTQR7.mjs  161.8kb
+2027-01-02T13:39:15.2034322Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/diagram-TGMEVTX7.mjs       154.3kb
+2027-01-02T13:39:15.2064321Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/render-MNHNNEJS.mjs        121.5kb
+2027-01-02T13:39:15.2084340Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/chunk-M4YMWBXY.mjs         114.5kb
+2027-01-02T13:39:15.2094330Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/c4Diagram-DUOOEPXS.mjs     111.5kb
+2027-01-02T13:39:15.2124251Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/chunk-HPSUCWAI.mjs         108.6kb
+2027-01-02T13:39:15.2154291Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/elk-DHVN4LKY.mjs            99.4kb
+2027-01-02T13:39:15.2174423Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/chunk-5Z5AVBTW.mjs          97.6kb
+2027-01-02T13:39:15.2184382Z . prepare:   ...es/mermaid/dist/chunks/mermaid.core/classDiagram-v2-AJ7GB4HU.mjs   86.2kb
+2027-01-02T13:39:15.2214300Z . prepare:   ...ges/mermaid/dist/chunks/mermaid.core/xychartDiagram-CH64W6R3.mjs   81.9kb
+2027-01-02T13:39:15.2234390Z . prepare:   ...es/mermaid/dist/chunks/mermaid.core/stateDiagram-v2-4FOPODV7.mjs   79.5kb
+2027-01-02T13:39:15.2264320Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/ganttDiagram-FZHRWYEC.mjs   76.4kb
+2027-01-02T13:39:15.2274372Z . prepare:   packages/mermaid/dist/chunks/mermaid.core/blockDiagram-NXSMJHXG.mjs   74.4kb
+2027-01-02T13:39:15.2304341Z . prepare:   ...es/mermaid/dist/chunks/mermaid.core/gitGraphDiagram-L2TEV6PE.mjs   71.0kb
+2027-01-02T13:39:15.2324385Z . prepare:   ...es/mermaid/dist/chunks/mermaid.core/quadrantDiagram-GCMO24GW.mjs   61.4kb
+2027-01-02T13:39:15.2353972Z . prepare:   ...and 134 more output files...
+2027-01-02T13:39:15.2364191Z . prepare: ⚡ Done in 8594ms
+2027-01-02T13:39:16.1634908Z . prepare:   packages/mermaid/dist/mermaid.min.js       5.5mb ⚠️
+2027-01-02T13:39:16.1664107Z . prepare:   packages/mermaid/dist/mermaid.min.js.map  19.9mb
+2027-01-02T13:39:16.1693898Z . prepare: ⚡ Done in 9566ms
+2027-01-02T13:39:16.2875439Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/elk-RAFNOLWQ.mjs        1.5mb ⚠️
+2027-01-02T13:39:16.2894914Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-MWUZ53VY.mjs    643.5kb
+2027-01-02T13:39:16.2910034Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-CPAW7BRR.mjs    459.0kb
+2027-01-02T13:39:16.2911570Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/katex-HEAVHIDR.mjs    266.8kb
+2027-01-02T13:39:16.2912996Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-U5T47O7W.mjs    243.8kb
+2027-01-02T13:39:16.2914594Z . prepare:   ...d/dist/chunks/mermaid.esm.min/architectureDiagram-JVOQT4PJ.mjs  151.8kb
+2027-01-02T13:39:16.2916003Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/grid-WAP25O55.mjs     128.3kb
+2027-01-02T13:39:16.2917421Z . prepare:   ...ges/mermaid/dist/chunks/mermaid.esm.min/swimlanes-TZWV3HW2.mjs  123.5kb
+2027-01-02T13:39:16.2918808Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-SNO6JKA5.mjs    117.7kb
+2027-01-02T13:39:16.2920357Z . prepare:   ...rmaid/dist/chunks/mermaid.esm.min/sequenceDiagram-AZ3IE2G4.mjs  117.1kb
+2027-01-02T13:39:16.2930887Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-KQKQPE5H.mjs    114.4kb
+2027-01-02T13:39:16.2932367Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-LZETYAZW.mjs    112.6kb
+2027-01-02T13:39:16.2933998Z . prepare:   ...ermaid/dist/chunks/mermaid.esm.min/usecaseDiagram-FZNMXSNP.mjs   90.6kb
+2027-01-02T13:39:16.2935419Z . prepare:   .../mermaid/dist/chunks/mermaid.esm.min/cose-bilkent-TDG5RW32.mjs   82.2kb
+2027-01-02T13:39:16.2936830Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/diagram-MLEKMJ4L.mjs   79.6kb
+2027-01-02T13:39:16.2938240Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-FXYCB3YS.mjs     65.1kb
+2027-01-02T13:39:16.2939595Z . prepare:   ...ges/mermaid/dist/chunks/mermaid.esm.min/c4Diagram-UUNQ47DF.mjs   64.7kb
+2027-01-02T13:39:16.2940948Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/render-NGEHNKLW.mjs    57.8kb
+2027-01-02T13:39:16.2942328Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-3V2ZBIBC.mjs     53.1kb
+2027-01-02T13:39:16.2943890Z . prepare:   .../mermaid/dist/chunks/mermaid.esm.min/ganttDiagram-FNNFTPUJ.mjs   50.0kb
+2027-01-02T13:39:16.2944994Z . prepare:   ...and 210 more output files...
+2027-01-02T13:39:16.2945935Z . prepare: ⚡ Done in 9694ms
+2027-01-02T13:39:16.2946956Z . prepare:   packages/mermaid/dist/mermaid.js      13.1mb ⚠️
+2027-01-02T13:39:16.2947941Z . prepare:   packages/mermaid/dist/mermaid.js.map  19.7mb
+2027-01-02T13:39:16.2948803Z . prepare: ⚡ Done in 9697ms
+2027-01-02T13:39:16.3759952Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/elk-IYNNV7VA.mjs            3.6mb ⚠️
+2027-01-02T13:39:16.3782773Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-EGU2BUMN.mjs          1.2mb ⚠️
+2027-01-02T13:39:16.3784305Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-DX7VINTE.mjs        995.4kb
+2027-01-02T13:39:16.3793108Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/katex-FPMQW4R3.mjs        491.2kb
+2027-01-02T13:39:16.3794889Z . prepare:   ...rmaid/dist/chunks/mermaid.esm/architectureDiagram-UL3LDJ54.mjs  423.6kb
+2027-01-02T13:39:16.3796256Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-BBZSKJVZ.mjs        374.8kb
+2027-01-02T13:39:16.3798064Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/swimlanes-XDTWRZIY.mjs    323.6kb
+2027-01-02T13:39:16.3799446Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/grid-QNUMEFTM.mjs         305.6kb
+2027-01-02T13:39:16.3800936Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-NVPVCMB5.mjs        247.6kb
+2027-01-02T13:39:16.3802377Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-EPORG6AB.mjs        247.0kb
+2027-01-02T13:39:16.3809607Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-Y3EDPK3Z.mjs        240.4kb
+2027-01-02T13:39:16.3811057Z . prepare:   ...ages/mermaid/dist/chunks/mermaid.esm/cose-bilkent-73U5CRRW.mjs  215.7kb
+2027-01-02T13:39:16.3812510Z . prepare:   ...s/mermaid/dist/chunks/mermaid.esm/sequenceDiagram-XALN7ZVK.mjs  205.2kb
+2027-01-02T13:39:16.3814291Z . prepare:   ...es/mermaid/dist/chunks/mermaid.esm/usecaseDiagram-7VVU4OO5.mjs  161.6kb
+2027-01-02T13:39:16.3815720Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/diagram-3J63EXKL.mjs      154.4kb
+2027-01-02T13:39:16.3817182Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-PWRPXRNR.mjs        133.4kb
+2027-01-02T13:39:16.3818658Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/render-SQMSMJSL.mjs       121.6kb
+2027-01-02T13:39:16.3820007Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-6XCYAPRY.mjs        114.5kb
+2027-01-02T13:39:16.3821338Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/c4Diagram-3CA4K2P2.mjs    111.5kb
+2027-01-02T13:39:16.3822670Z . prepare:   packages/mermaid/dist/chunks/mermaid.esm/chunk-5KIEVVVU.mjs        108.6kb
+2027-01-02T13:39:16.3823882Z . prepare:   ...and 210 more output files...
+2027-01-02T13:39:16.3824750Z . prepare: ⚡ Done in 9784ms
+2027-01-02T13:39:16.4994308Z . prepare:   ...unks/mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs  22.5kb
+2027-01-02T13:39:16.5004818Z . prepare:   ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs   557b 
+2027-01-02T13:39:16.5034727Z . prepare:   ...agram/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs   291b 
+2027-01-02T13:39:16.5064622Z . prepare:   .../mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs.map  40.9kb
+2027-01-02T13:39:16.5094464Z . prepare:   ...mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs.map   786b 
+2027-01-02T13:39:16.5096060Z . prepare:   ...m/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs.map    93b 
+2027-01-02T13:39:16.5124261Z . prepare: ⚡ Done in 118ms
+2027-01-02T13:39:16.5395782Z . prepare:   ...unks/mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs  109.0kb
+2027-01-02T13:39:16.5403581Z . prepare:   ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs    555b 
+2027-01-02T13:39:16.5404882Z . prepare:   ...agram/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs    291b 
+2027-01-02T13:39:16.5406237Z . prepare:   .../mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs.map  215.0kb
+2027-01-02T13:39:16.5407264Z . prepare:   ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs.map    786b 
+2027-01-02T13:39:16.5408054Z . prepare:   ...m/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs.map     93b 
+2027-01-02T13:39:16.5408747Z . prepare: ⚡ Done in 161ms
+2027-01-02T13:39:16.5465821Z . prepare:   .../mermaid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs   53.0kb
+2027-01-02T13:39:16.5466925Z . prepare:   ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs    355b 
+2027-01-02T13:39:16.5467938Z . prepare:   ...m/dist/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs    164b 
+2027-01-02T13:39:16.5468720Z . prepare:   ...maid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs.map  227.2kb
+2027-01-02T13:39:16.5469474Z . prepare:   ...aid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs.map    860b 
+2027-01-02T13:39:16.5470201Z . prepare:   ...st/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs.map     93b 
+2027-01-02T13:39:16.5470827Z . prepare: ⚡ Done in 167ms
+2027-01-02T13:39:16.5523006Z . prepare:   ...uml/dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs  2.9kb
+2027-01-02T13:39:16.5544880Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs                   520b 
+2027-01-02T13:39:16.5552026Z . prepare:   .../mermaid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs  151b 
+2027-01-02T13:39:16.5564752Z . prepare:   ...dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs.map  6.4kb
+2027-01-02T13:39:16.5566207Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs.map               765b 
+2027-01-02T13:39:16.5567664Z . prepare:   ...maid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs.map   93b 
+2027-01-02T13:39:16.5568763Z . prepare: ⚡ Done in 3ms
+2027-01-02T13:39:17.1825372Z . prepare:   ...ml/dist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs  2.1mb ⚠️
+2027-01-02T13:39:17.1885037Z . prepare:   ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs  1.5mb ⚠️
+2027-01-02T13:39:17.1914229Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs                  518b 
+2027-01-02T13:39:17.1944252Z . prepare:   ...dist/chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs  273b 
+2027-01-02T13:39:17.1974190Z . prepare:   ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs  151b 
+2027-01-02T13:39:17.2002652Z . prepare:   ...ist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs.map  3.8mb
+2027-01-02T13:39:17.2034326Z . prepare:   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs.map  1.8mb
+2027-01-02T13:39:17.2101479Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs.map              765b 
+2027-01-02T13:39:17.2124285Z . prepare:   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs.map   93b 
+2027-01-02T13:39:17.2125587Z . prepare:   .../chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs.map   93b 
+2027-01-02T13:39:17.2154447Z . prepare: ⚡ Done in 632ms
+2027-01-02T13:39:17.2174575Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.js      3.9mb ⚠️
+2027-01-02T13:39:17.2214291Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.js.map  5.6mb
+2027-01-02T13:39:17.2215121Z . prepare: ⚡ Done in 668ms
+2027-01-02T13:39:17.2634231Z . prepare:   ...ist/chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs  1.6mb ⚠️
+2027-01-02T13:39:17.2636238Z . prepare:   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs  1.5mb ⚠️
+2027-01-02T13:39:17.2637623Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs              323b 
+2027-01-02T13:39:17.2640489Z . prepare:   .../chunks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs  180b 
+2027-01-02T13:39:17.2641775Z . prepare:   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs   95b 
+2027-01-02T13:39:17.2642700Z . prepare:   ...chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs.map  3.8mb
+2027-01-02T13:39:17.2643800Z . prepare:   ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs.map  1.8mb
+2027-01-02T13:39:17.2644631Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs.map          837b 
+2027-01-02T13:39:17.2645384Z . prepare:   ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs.map   93b 
+2027-01-02T13:39:17.2646151Z . prepare:   ...nks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs.map   93b 
+2027-01-02T13:39:17.2646783Z . prepare: ⚡ Done in 714ms
+2027-01-02T13:39:17.2703214Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.min.js      3.1mb ⚠️
+2027-01-02T13:39:17.2704695Z . prepare:   packages/mermaid-zenuml/dist/mermaid-zenuml.min.js.map  5.6mb
+2027-01-02T13:39:17.2705420Z . prepare: ⚡ Done in 721ms
+2027-01-02T13:39:18.2725598Z . prepare:   ...-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-H762VNDF.mjs  531.5kb
+2027-01-02T13:39:18.2754576Z . prepare:   ...ayout-elk/dist/chunks/mermaid-layout-elk.core/chunk-UVIB2N7Y.mjs  439.0kb
+2027-01-02T13:39:18.2762060Z . prepare:   ...chunks/mermaid-layout-elk.core/usecasePaintGeometry-RWYJL6AD.mjs   14.3kb
+2027-01-02T13:39:18.2764284Z . prepare:   ...t-elk/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs    5.8kb
+2027-01-02T13:39:18.2765617Z . prepare:   ...elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs    2.7kb
+2027-01-02T13:39:18.2766885Z . prepare:   ...ayout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs    1.5kb
+2027-01-02T13:39:18.2768175Z . prepare:   packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs           693b 
+2027-01-02T13:39:18.2769497Z . prepare:   ...out-elk/dist/chunks/mermaid-layout-elk.core/elk-H762VNDF.mjs.map    1.1mb
+2027-01-02T13:39:18.2770815Z . prepare:   ...t-elk/dist/chunks/mermaid-layout-elk.core/chunk-UVIB2N7Y.mjs.map  891.1kb
+2027-01-02T13:39:18.2772150Z . prepare:   ...ks/mermaid-layout-elk.core/usecasePaintGeometry-RWYJL6AD.mjs.map   26.8kb
+2027-01-02T13:39:18.2773895Z . prepare:   ...dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs.map    8.6kb
+2027-01-02T13:39:18.2775441Z . prepare:   ...k/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs.map    7.6kb
+2027-01-02T13:39:18.2776808Z . prepare:   packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs.map       1.8kb
+2027-01-02T13:39:18.2778173Z . prepare:   ...t-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs.map     93b 
+2027-01-02T13:39:18.2779374Z . prepare: ⚡ Done in 998ms
+2027-01-02T13:39:18.9130219Z . prepare:   ...ut-elk/dist/chunks/mermaid-layout-elk.esm.min/elk-Q2T3EHDW.mjs    1.8mb ⚠️
+2027-01-02T13:39:18.9131761Z . prepare:   ...-elk/dist/chunks/mermaid-layout-elk.esm.min/chunk-3MTQMFMG.mjs  385.5kb
+2027-01-02T13:39:18.9136832Z . prepare:   ...-elk/dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs  266.8kb
+2027-01-02T13:39:18.9138857Z . prepare:   ...s/mermaid-layout-elk.esm.min/usecasePaintGeometry-VLKUMUXF.mjs    6.4kb
+2027-01-02T13:39:18.9141069Z . prepare:   .../dist/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs    5.1kb
+2027-01-02T13:39:18.9143060Z . prepare:   ...ist/chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs    1.3kb
+2027-01-02T13:39:18.9144584Z . prepare:   ...-elk/dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs    887b 
+2027-01-02T13:39:18.9145804Z . prepare:   packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs      385b 
+2027-01-02T13:39:18.9146989Z . prepare:   ...lk/dist/chunks/mermaid-layout-elk.esm.min/elk-Q2T3EHDW.mjs.map    6.0mb
+2027-01-02T13:39:18.9148143Z . prepare:   .../dist/chunks/mermaid-layout-elk.esm.min/chunk-3MTQMFMG.mjs.map    1.3mb
+2027-01-02T13:39:18.9149203Z . prepare:   .../dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs.map  964.8kb
+2027-01-02T13:39:18.9149915Z . prepare:   ...rmaid-layout-elk.esm.min/usecasePaintGeometry-VLKUMUXF.mjs.map   28.3kb
+2027-01-02T13:39:18.9150620Z . prepare:   ...chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs.map    8.8kb
+2027-01-02T13:39:18.9151338Z . prepare:   ...t/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs.map    7.2kb
+2027-01-02T13:39:18.9152148Z . prepare:   ...ges/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs.map    1.8kb
+2027-01-02T13:39:18.9152843Z . prepare:   .../dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs.map     93b 
+2027-01-02T13:39:18.9153642Z . prepare: ⚡ Done in 1640ms
+2027-01-02T13:39:18.9468739Z . prepare:   ...layout-elk/dist/chunks/mermaid-layout-elk.esm/elk-PGCVNYSJ.mjs    4.3mb ⚠️
+2027-01-02T13:39:18.9470014Z . prepare:   ...yout-elk/dist/chunks/mermaid-layout-elk.esm/chunk-YCP5LDHH.mjs  647.3kb
+2027-01-02T13:39:18.9471185Z . prepare:   ...yout-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs  491.2kb
+2027-01-02T13:39:18.9472374Z . prepare:   ...hunks/mermaid-layout-elk.esm/usecasePaintGeometry-6SBB3UHR.mjs   14.3kb
+2027-01-02T13:39:18.9473693Z . prepare:   ...-elk/dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs    5.8kb
+2027-01-02T13:39:18.9474899Z . prepare:   ...lk/dist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs    2.7kb
+2027-01-02T13:39:18.9476053Z . prepare:   ...yout-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs    1.8kb
+2027-01-02T13:39:18.9487065Z . prepare:   packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs          691b 
+2027-01-02T13:39:18.9488107Z . prepare:   ...ut-elk/dist/chunks/mermaid-layout-elk.esm/elk-PGCVNYSJ.mjs.map    5.8mb
+2027-01-02T13:39:18.9488991Z . prepare:   ...-elk/dist/chunks/mermaid-layout-elk.esm/chunk-YCP5LDHH.mjs.map    1.3mb
+2027-01-02T13:39:18.9489829Z . prepare:   ...-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs.map  983.0kb
+2027-01-02T13:39:18.9490842Z . prepare:   ...s/mermaid-layout-elk.esm/usecasePaintGeometry-6SBB3UHR.mjs.map   26.8kb
+2027-01-02T13:39:18.9492461Z . prepare:   ...ist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs.map    8.6kb
+2027-01-02T13:39:18.9494066Z . prepare:   .../dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs.map    7.6kb
+2027-01-02T13:39:18.9495885Z . prepare:   packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs.map      1.8kb
+2027-01-02T13:39:18.9497392Z . prepare:   ...-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs.map     93b 
+2027-01-02T13:39:18.9498578Z . prepare: ⚡ Done in 1675ms
+2027-01-02T13:39:18.9589419Z . prepare:   ...e/dist/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs  11.2kb
+2027-01-02T13:39:18.9593783Z . prepare:   ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs   350b 
+2027-01-02T13:39:18.9595620Z . prepare:   .../dist/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs    62b 
+2027-01-02T13:39:18.9596534Z . prepare:   ...st/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs.map  54.9kb
+2027-01-02T13:39:18.9597409Z . prepare:   ...id-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs.map   573b 
+2027-01-02T13:39:18.9598252Z . prepare:   ...t/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs.map    93b 
+2027-01-02T13:39:18.9599020Z . prepare: ⚡ Done in 9ms
+2027-01-02T13:39:18.9604654Z . prepare:   ...-tree/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs  27.9kb
+2027-01-02T13:39:18.9606357Z . prepare:   ...es/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs   527b 
+2027-01-02T13:39:18.9607984Z . prepare:   ...tree/dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs    70b 
+2027-01-02T13:39:18.9608987Z . prepare:   ...e/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs.map  53.7kb
+2027-01-02T13:39:18.9609858Z . prepare:   ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs.map   548b 
+2027-01-02T13:39:18.9611163Z . prepare:   .../dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs.map    93b 
+2027-01-02T13:39:18.9612115Z . prepare: ⚡ Done in 11ms
+2027-01-02T13:39:18.9656574Z . prepare:   ...tree/dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs  27.9kb
+2027-01-02T13:39:18.9671534Z . prepare:   ...s/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs   529b 
+2027-01-02T13:39:18.9681649Z . prepare:   ...ree/dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs    70b 
+2027-01-02T13:39:18.9705063Z . prepare:   .../dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs.map  53.7kb
+2027-01-02T13:39:18.9706762Z . prepare:   ...rmaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs.map   548b 
+2027-01-02T13:39:18.9732483Z . prepare:   ...dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs.map    93b 
+2027-01-02T13:39:18.9733777Z . prepare: ⚡ Done in 16ms
+2027-01-02T13:39:18.9783180Z . prepare:   packages/examples/dist/mermaid-examples.esm.min.mjs      46.0kb
+2027-01-02T13:39:18.9784871Z . prepare:   packages/examples/dist/mermaid-examples.esm.min.mjs.map  72.0kb
+2027-01-02T13:39:18.9785980Z . prepare: ⚡ Done in 10ms
+2027-01-02T13:39:18.9796995Z . prepare:   packages/examples/dist/mermaid-examples.core.mjs      51.3kb
+2027-01-02T13:39:18.9800359Z . prepare:   packages/examples/dist/mermaid-examples.core.mjs.map  73.4kb
+2027-01-02T13:39:18.9801480Z . prepare: ⚡ Done in 12ms
+2027-01-02T13:39:18.9815410Z . prepare:   packages/examples/dist/mermaid-examples.esm.mjs      51.3kb
+2027-01-02T13:39:18.9818952Z . prepare:   packages/examples/dist/mermaid-examples.esm.mjs.map  73.4kb
+2027-01-02T13:39:18.9820076Z . prepare: ⚡ Done in 14ms
+2027-01-02T13:39:19.4405098Z . prepare: > mermaid-monorepo@10.2.4 build:types /home/runner/work/mermaid/mermaid
+2027-01-02T13:39:19.4406606Z . prepare: > pnpm --filter mermaid types:build-config && node --import tsx .build/types.ts
+2027-01-02T13:39:19.7839219Z . prepare: > mermaid@12.3.0 types:build-config /home/runner/work/mermaid/mermaid/packages/mermaid
+2027-01-02T13:39:19.7844766Z . prepare: > node --import tsx scripts/create-types-from-json-schema.mts
+2027-01-02T13:39:20.8124637Z . prepare: Writing typescript file to ./src/config.type.ts
+2027-01-02T13:39:21.0134038Z . prepare: Building types for parser
+2027-01-02T13:39:23.0971441Z . prepare: Building types for mermaid
+2027-01-02T13:39:35.2268973Z . prepare: Building types for mermaid-example-diagram
+2027-01-02T13:39:36.1195856Z . prepare: Building types for mermaid-zenuml
+2027-01-02T13:39:37.0806734Z . prepare: Building types for mermaid-layout-elk
+2027-01-02T13:39:39.9527752Z . prepare: Building types for mermaid-layout-tidy-tree
+2027-01-02T13:39:41.0814180Z . prepare: Building types for examples
+2027-01-02T13:39:42.7968995Z . prepare: Done
+2027-01-02T13:39:42.8354429Z Done in 52.5s using pnpm v10.30.3
+2027-01-02T13:39:42.8970119Z ##[group]Run npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+2027-01-02T13:39:42.8970762Z [36;1mnpm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts[0m
+2027-01-02T13:39:42.9012375Z shell: /usr/bin/bash -e {0}
+2027-01-02T13:39:42.9012639Z env:
+2027-01-02T13:39:42.9012894Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T13:39:42.9013215Z ##[endgroup]
+2027-01-02T13:39:44.8903609Z 
+2027-01-02T13:39:44.8904441Z added 71 packages, and audited 72 packages in 2s
+2027-01-02T13:39:44.8904936Z 
+2027-01-02T13:39:44.8905239Z 18 packages are looking for funding
+2027-01-02T13:39:44.8906126Z   run `npm fund` for details
+2027-01-02T13:39:44.8997997Z 
+2027-01-02T13:39:44.8998581Z 6 vulnerabilities (5 moderate, 1 critical)
+2027-01-02T13:39:44.8999049Z 
+2027-01-02T13:39:44.8999495Z To address issues that do not require attention, run:
+2027-01-02T13:39:44.9552129Z   npm audit fix
+2027-01-02T13:39:44.9552369Z 
+2027-01-02T13:39:44.9552678Z To address all issues, run:
+2027-01-02T13:39:44.9553118Z   npm audit fix --force
+2027-01-02T13:39:44.9553617Z 
+2027-01-02T13:39:44.9553839Z Run `npm audit` for details.
+2027-01-02T13:39:44.9608806Z ##[group]Run if ! pnpm run lint; then
+2027-01-02T13:39:44.9609411Z [36;1mif ! pnpm run lint; then[0m
+2027-01-02T13:39:44.9609988Z [36;1m    # print a nice error message on lint failure[0m
+2027-01-02T13:39:44.9610662Z [36;1m    ERROR_MESSAGE='Running `pnpm run lint` failed.'[0m
+2027-01-02T13:39:44.9611468Z [36;1m    ERROR_MESSAGE+=' Running `pnpm -w run lint:fix` may fix this issue. '[0m
+2027-01-02T13:39:44.9612412Z [36;1m    ERROR_MESSAGE+=" If this error doesn't occur on your local machine,"[0m
+2027-01-02T13:39:44.9613620Z [36;1m    ERROR_MESSAGE+=' make sure your packages are up-to-date by running `pnpm install`.'[0m
+2027-01-02T13:39:44.9614710Z [36;1m    ERROR_MESSAGE+=' You may also need to delete your prettier cache by running'[0m
+2027-01-02T13:39:44.9615672Z [36;1m    ERROR_MESSAGE+=' `rm ./node_modules/.cache/prettier/.prettier-cache`.'[0m
+2027-01-02T13:39:44.9616493Z [36;1m    echo "::error title=Lint failure::${ERROR_MESSAGE}"[0m
+2027-01-02T13:39:44.9617425Z [36;1m    # make sure to return an error exitcode so that GitHub actions shows a red-cross[0m
+2027-01-02T13:39:44.9618195Z [36;1m    exit 1[0m
+2027-01-02T13:39:44.9618611Z [36;1mfi[0m
+2027-01-02T13:39:44.9662722Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T13:39:44.9663080Z env:
+2027-01-02T13:39:44.9663679Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T13:39:44.9664130Z ##[endgroup]
+2027-01-02T13:39:45.2707865Z 
+2027-01-02T13:39:45.2708591Z > mermaid-monorepo@10.2.4 lint /home/runner/work/mermaid/mermaid
+2027-01-02T13:39:45.2709875Z > eslint --quiet --stats --cache --cache-strategy content . && pnpm lint:jison && prettier --cache --check .
+2027-01-02T13:39:45.2710371Z 
+2027-01-02T13:39:46.2504093Z [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+2027-01-02T13:40:06.1705261Z Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+2027-01-02T13:40:06.1705772Z   npx update-browserslist-db@latest
+2027-01-02T13:40:06.1706258Z   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+2027-01-02T13:41:32.6504064Z 
+2027-01-02T13:41:32.6525500Z /home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts
+2027-01-02T13:41:32.6566719Z ##[error]  158:6   error  Unknown word: "Smil"  @cspell/spellchecker
+2027-01-02T13:41:32.6578272Z ##[error]  167:9   error  Unknown word: "Smil"  @cspell/spellchecker
+2027-01-02T13:41:32.6584749Z ##[error]  216:12  error  Unknown word: "Smil"  @cspell/spellchecker
+2027-01-02T13:41:32.6594744Z ##[error]  258:10  error  Unknown word: "Smil"  @cspell/spellchecker
+2027-01-02T13:41:32.6623759Z 
+2027-01-02T13:41:32.6634722Z /home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer/tests/quality.test.ts
+2027-01-02T13:41:32.6637210Z ##[error]  224:58  error  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
+2027-01-02T13:41:32.6640351Z ##[error]  247:25  error  Invalid type "unknown" of template literal expression        @typescript-eslint/restrict-template-expressions
+2027-01-02T13:41:32.6642155Z 
+2027-01-02T13:41:32.6643096Z ✖ 6 problems (6 errors, 0 warnings)
+2027-01-02T13:41:32.6644222Z   1 error and 0 warnings potentially fixable with the `--fix` option.
+2027-01-02T13:41:32.6644914Z 
+2027-01-02T13:41:33.6380172Z  ELIFECYCLE  Command failed with exit code 1.
+2027-01-02T13:41:33.6612357Z ##[error]Running `pnpm run lint` failed. Running `pnpm -w run lint:fix` may fix this issue.  If this error doesn't occur on your local machine, make sure your packages are up-to-date by running `pnpm install`. You may also need to delete your prettier cache by running `rm ./node_modules/.cache/prettier/.prettier-cache`.
+2027-01-02T13:41:33.6616141Z ##[error]Process completed with exit code 1.
+2027-01-02T13:41:33.6722518Z Post job cleanup.
+2027-01-02T13:41:33.7316894Z Pruning is unnecessary.
+2027-01-02T13:41:33.7434849Z Post job cleanup.
+2027-01-02T13:41:33.8351228Z [command]/usr/bin/git version
+2027-01-02T13:41:33.8395399Z git version 2.56.1
+2027-01-02T13:41:33.8465849Z Temporarily overriding HOME='/home/runner/work/_temp/f8d0e484-5f79-478c-9900-b6487e3b9b98' before making global git config changes
+2027-01-02T13:41:33.8467398Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T13:41:33.8470950Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mermaid/mermaid
+2027-01-02T13:41:33.8511627Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T13:41:33.8549502Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T13:41:33.8974259Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T13:41:33.8991051Z http.https://github.com/.extraheader
+2027-01-02T13:41:33.9003573Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T13:41:33.9045169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T13:41:33.9548078Z Cleaning up orphan processes
+2027-01-02T13:41:33.9885838Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a, pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

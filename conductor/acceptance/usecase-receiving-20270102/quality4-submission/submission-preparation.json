@@ -1,0 +1,42 @@
+{
+  "preparedAt": "2027-01-02T13:45:27.397836+00:00",
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "rawResponse": {
+    "path": "response-proposal.json",
+    "bytes": 64688,
+    "sha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f"
+  },
+  "envelope": {
+    "path": "response-envelope.json",
+    "bytes": 65137,
+    "sha256": "8980b21722710edb8c09e0f088637a54a842f7f078a715de833374f00b1cc265"
+  },
+  "canonicalResponseSha256": "da079d2378d6fef3a311696c1b52724c1033d962c0c37ce3fc386a2ba9f06961",
+  "canonicalEncoding": "Sorted keys, compact JSON, UTF-8 without trailing newline; not a native worker stdout claim",
+  "completedAt": "2027-01-02T13:43:58.116226Z",
+  "provider": {
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/quality_provider1",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null
+  },
+  "sourceIndex": {
+    "path": "final-source-index.json",
+    "bytes": 1301,
+    "sha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248"
+  },
+  "phase": "quality",
+  "attempt": 4,
+  "maxAttempts": 5,
+  "consumedAttemptsBeforeResume": 3,
+  "previousRunId": 53294044877,
+  "publicationParentObserved": "862ec366eac5f5a3e91feb4fd1e39e36ea47ebf9",
+  "preimagesChecked": 62,
+  "productionFilesPreApplied": false,
+  "synthesisControlChanges": [
+    "previousRunId",
+    "response"
+  ],
+  "nativeAcceptance": false
+}

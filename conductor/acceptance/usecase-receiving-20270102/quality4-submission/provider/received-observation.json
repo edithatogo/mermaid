@@ -1,0 +1,16 @@
+{
+  "providerTask": "actual-quality-provider4",
+  "taskName": "/root/quality_provider1",
+  "receivedAt": "2027-01-02T12:14:36Z",
+  "firstObservedClock": "2027-01-02 12:14:36 UTC",
+  "model": "GPT-6 Astra Pro",
+  "immutableRevision": null,
+  "requestPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/concurrent-quality3-audit-20270102/native/53294044877/selected/runtime/provider-requests/dd71dc2f2e324ffdbdb2fec126ca624f/request.json",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "requestBytes": 798073,
+  "sourceRevision": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "qualityAttempt": 4,
+  "maxAttempts": 5,
+  "externalProviderCalls": 0,
+  "priorProposalReused": false
+}

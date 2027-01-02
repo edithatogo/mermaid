@@ -1,0 +1,15 @@
+{
+  "startedAt": "2027-01-02T12:21:55.698440Z",
+  "completedAt": "2027-01-02T12:22:42.588202Z",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/capture-endpoint-resume.mjs"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4",
+  "scriptSha256": "62dca0ac7f2eb87e3dfe267b77ca60e3f6a9161b108dd85be955cb4b8b2f9036",
+  "exitCode": 0,
+  "timedOut": false,
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "logSha256": "5832df0935775766e623d593d71e69d919e82b954ae4205d7b0f4355bec8cdb8",
+  "nativeAcceptance": false
+}

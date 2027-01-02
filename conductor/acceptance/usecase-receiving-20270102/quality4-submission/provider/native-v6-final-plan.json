@@ -1,0 +1,40 @@
+{
+  "declaredAt": "2027-01-02T12:50:20.883377+00:00",
+  "purpose": "Remeasure the three retained frozen-v6 SVGs with the independently reviewed published marker witness repair; retry only the fourth seed whose prior browser target crashed, using unchanged production source, seed, fixture and theme.",
+  "modes": [
+    "candidate"
+  ],
+  "seeds": [
+    1,
+    17,
+    12345,
+    20261118
+  ],
+  "fixture": {
+    "id": "contact-primitives",
+    "source": "usecase-beta\n direction LR\n actor A(\"Actor\")\n B(\"Use case\")\n C(\"Parent case\")\n A --> B\n B --|> C\n A --o B\n A --x B\n B o-- A\n B x-- A\n B <-- A\n accTitle: Native contacts\n accDescr: Actor and use cases with each native marker\n",
+    "minNodes": 3,
+    "minLabels": 3,
+    "minEdges": 7,
+    "expectedLabels": [
+      "Actor",
+      "Use case",
+      "Parent case"
+    ]
+  },
+  "comparison": "All original four-seed SVGs/samples remain native-contact-measured-report.json; v2 changes actual marker measurement and bounded residual correction.",
+  "sourceIndexSha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248",
+  "followupDeclaredAt": "2027-01-02T13:38:10.656893Z",
+  "methods": {
+    "1": "remeasure retained native-v6 SVG, no redraw",
+    "17": "remeasure retained native-v6 SVG, no redraw",
+    "12345": "remeasure retained native-v6 SVG, no redraw",
+    "20261118": "retry same crashed case, no prior captured result"
+  },
+  "sharedSampler": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+    "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+    "publishedCheckpoint": "b5b414fabab0c12b9725283c60fd96aaecb7c67b",
+    "providerProposalFile": false
+  }
+}

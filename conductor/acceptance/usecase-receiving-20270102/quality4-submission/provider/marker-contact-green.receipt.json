@@ -1,0 +1,57 @@
+{
+  "kind": "focused-production-attachment-vitest",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-contact-green.vitest.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay",
+  "startedAt": "2027-01-02T12:45:43.833373Z",
+  "completedAt": "2027-01-02T12:45:47.728686Z",
+  "exitCode": 1,
+  "timedOut": false,
+  "nativeAcceptance": false,
+  "sourceIdentities": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "7b5cc9193420385cc9e1d83f18541be342e856ada269e4576ec55e7c0c3c5f25"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "9d511d2426e2eb5a8075e8b97d14d5ef8ce76f1fb7baa999cc61b508e0547a4e"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "4036acc8cb59455ad2420f2db4eae890ce1b3f2a1453352525a6d04adc95f797"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "a3f66b79b741c59119cc075dd053b597382df8897a99462dd7352ab6efff5393"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "5714a5b6caf8bc8f5a578c869544db8b7440827e489be87662b793241b0a8680"
+    }
+  ],
+  "moduleMocks": [
+    "production edge builder only; native browser support is separate"
+  ],
+  "measurementStandIns": [
+    "SVG getScreenCTM",
+    "SVG geometry length/point/fill/stroke"
+  ],
+  "roughGenerator": "Not invoked in this unit receipt",
+  "nativeBrowserGeometry": false,
+  "totalTests": 4,
+  "passedTests": 3,
+  "failedTests": 1,
+  "pendingTests": 0,
+  "logSha256": "094d3f78ff679e6f147d1ae7e0f3197e2291750bd4f5592b221a720286986e33",
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+}
