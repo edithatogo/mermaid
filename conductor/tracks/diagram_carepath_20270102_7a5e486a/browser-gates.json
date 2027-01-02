@@ -5,8 +5,8 @@
       "schemaVersion": 1,
       "gate": "geometry",
       "status": "pass",
-      "startedAt": "2027-01-01T19:11:25.601Z",
-      "finishedAt": "2027-01-01T19:11:29.100Z",
+      "startedAt": "2027-01-02T02:13:47.493Z",
+      "finishedAt": "2027-01-02T02:13:49.963Z",
       "diagnostics": [],
       "measurements": {
         "fixtures": [
@@ -136,8 +136,8 @@
       "schemaVersion": 1,
       "gate": "quality",
       "status": "pass",
-      "startedAt": "2027-01-01T19:11:30.144Z",
-      "finishedAt": "2027-01-01T19:12:10.780Z",
+      "startedAt": "2027-01-02T02:13:50.754Z",
+      "finishedAt": "2027-01-02T02:14:21.134Z",
       "diagnostics": [],
       "measurements": {
         "browserVersion": "159.0.8154.6",
@@ -176,6 +176,11 @@
             {
               "securityLevel": "strict",
               "index": 5,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 6,
               "outcome": "rendered"
             },
             {
@@ -241,6 +246,11 @@
             {
               "securityLevel": "loose",
               "index": 5,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 6,
               "outcome": "rendered"
             },
             {
@@ -1606,7 +1616,7 @@
           "candidate": {
             "tool": "esbuild",
             "version": "0.28.2",
-            "sourceRevision": "3c21397eb2723172dfa9197e77d582fa72c5ad42:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+            "sourceRevision": "3c17670875cdce6fda16ba4d5109c97420790578:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
             "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
           },
           "previousBytes": 755074,

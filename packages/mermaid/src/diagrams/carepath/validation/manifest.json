@@ -136,7 +136,8 @@
       "carepath-beta\naccTitle: \"Ordinary prototype-shaped identifiers\"\naccDescr: \"Two supplied identifiers remain ordinary graph data connected by one transition.\"\nstep __proto__ \"Prototype-shaped identifier\"\nstep constructor \"Ordinary record\"\n__proto__ --> constructor \"Supplied relation\"",
       "carepath-beta\nstep a \"Literal <img src=x onerror='void 0'>\"",
       "carepath-beta\nstep a \"Literal javascript:void(0) text\"",
-      "carepath-beta\nstep __proto__ \"Prototype-like identifier\"\nstep constructor \"Constructor identifier\"\n__proto__ --> constructor \"Ordinary data\""
+      "carepath-beta\nstep __proto__ \"Prototype-like identifier\"\nstep constructor \"Constructor identifier\"\n__proto__ --> constructor \"Ordinary data\"",
+      "carepath-beta\naccTitle: \"Literal image-handler specimen\"\naccDescr: \"The supplied step label remains literal text in the SVG.\"\nstep literal \"<img src=x onerror=alert(1)>\""
     ]
   },
   "bundle": {
