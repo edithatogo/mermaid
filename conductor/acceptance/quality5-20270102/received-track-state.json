@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "commit": "11c7e48ecb8a6888e2685cc33a0e6db92f089cb7",
+    "tree": "57d9e444925e89534ea4f684f05a4b75de7c1577",
+    "qualificationRunId": 53233919341
+  },
+  "scope": "Exact authored record state observed at the accepted archive checkpoint before this record-only update. This snapshot is historical state, not a substitute for executed task acceptance.",
+  "records": [
+    {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/metadata.json",
+      "bytes": 4820,
+      "sha256": "eab8b95e6d1007efad36cd7f79eed36e49d1eba813c1960a5be3a6d88eac5f78",
+      "gitBlob": "16089650179bbce3f184adb147b6ac34052cf584",
+      "metadata": {
+        "track_id": "track_02_formal_grammar_harness",
+        "type": "feature",
+        "status": "completed",
+        "created_at": "2026-11-18T10:52:50.473168Z",
+        "updated_at": "2027-01-01T19:28:41Z",
+        "description": "Qualify the production carepath v0 grammar and isolated database with the original Chevrotain analysis, independent-model fuzzing and process-supervision gates.",
+        "dependencies": [
+          "track_01_context_engine_ast"
+        ],
+        "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+        "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+        "evidence_paths": [
+          "skills/mermaid-diagram-synthesizer/tests/grammar.test.ts",
+          "validation/REPORT.md",
+          "validation/test-results.json",
+          "validation/delivery.json",
+          "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+          "packages/mermaid/src/diagrams/carepath",
+          "conductor/acceptance/t02-20270101/README.md",
+          "conductor/acceptance/carepath-20270101/README.md",
+          "conductor/acceptance/carepath-20270101/acceptance.json",
+          "conductor/acceptance/carepath-20270101/source-binding.json",
+          "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts",
+          "conductor/acceptance/reconciliation-20270101/README.md",
+          "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json",
+          "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md"
+        ],
+        "acceptance": {
+          "infrastructure": "preserved_and_requalified",
+          "new_diagram": "provider_backed_production_qualified",
+          "outstanding": [],
+          "production_grammar_acceptance": true,
+          "production_rendering_acceptance": true,
+          "production_diagram_acceptance": true,
+          "current_source_acceptance": true,
+          "provider_invoked": true,
+          "historical_manual_run_id": 53166687532,
+          "historical_provider_run_id": 53172750522,
+          "installed_task_ids": [
+            "T02-01",
+            "T02-02",
+            "T02-03",
+            "T02-04",
+            "T02-05",
+            "T02-06",
+            "T02-07",
+            "T02-08",
+            "T02-09",
+            "T02-10",
+            "T02-11",
+            "T02-12"
+          ]
+        },
+        "historical_acceptance": {
+          "updated_at": "2027-01-01T12:54:00Z",
+          "status": "in_progress",
+          "acceptance": {
+            "infrastructure": "implemented_and_locally_verified",
+            "new_diagram": "renderer_and_provider_acceptance_outside_T02",
+            "outstanding": [
+              "Pass the unchanged 15 ms production fuzz ceiling in hosted acceptance.",
+              "Retain fresh T02-01 through T02-12 and all 34 implemented installed-profile task receipts on the published source."
+            ],
+            "production_grammar": "implemented_hosted_qualification_pending",
+            "production_diagram_acceptance": false,
+            "provider_invoked": false
+          },
+          "note": "State recorded before the successful hosted qualification; preserved without rewriting earlier failures.",
+          "recorded_in_source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21"
+        },
+        "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+        "qualified_source_tree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
+        "qualification_run_id": 53185496284,
+        "qualification_run_url": "https://github.com/edithatogo/mermaid/actions/runs/53185496284",
+        "separate_work": {
+          "provider_tasks": [
+            "T04-07",
+            "T04-08",
+            "T04-09"
+          ],
+          "portable_overlay_tasks": [
+            "T04-10",
+            "T04-11",
+            "T04-12"
+          ],
+          "provider_lane": "T04-07–09 accepted in the current 39-task installed profile; original manual acceptance remains historical.",
+          "later_checkpoint_ci": "Completed-checkpoint replay and current CI required on the later documentation commit.",
+          "rcagent_receiving": "Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record."
+        },
+        "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+        "requalification": {
+          "reason": "Receiving c33f3c86 combines new implementation and stricter granular contracts with the provider-qualified 3eb2d12f; historical qualification cannot accept the combined source.",
+          "receiving_candidate": "15c7e337605e6f39bdc88b3ab8cd8dfc57666d25",
+          "historical_state": "conductor/acceptance/reconciliation-20270101/received-track-state.json",
+          "required_tasks": [
+            "T02-09",
+            "T02-10",
+            "T02-11",
+            "T02-12"
+          ],
+          "status": "completed",
+          "qualification_run_id": 53185496284,
+          "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523"
+        },
+        "historical_qualifications": [
+          {
+            "source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+            "run_id": 53166687532,
+            "scope": "36-task manual production profile; provider acceptance false."
+          },
+          {
+            "source_revision": "3eb2d12fa45befd31e26712e764d0f5fb2f026cb",
+            "run_id": 53172750522,
+            "scope": "Historical 39-task provider acceptance before reconciliation."
+          }
+        ]
+      },
+      "exactOriginalUtf8": "{\n  \"track_id\": \"track_02_formal_grammar_harness\",\n  \"type\": \"feature\",\n  \"status\": \"completed\",\n  \"created_at\": \"2026-11-18T10:52:50.473168Z\",\n  \"updated_at\": \"2027-01-01T19:28:41Z\",\n  \"description\": \"Qualify the production carepath v0 grammar and isolated database with the original Chevrotain analysis, independent-model fuzzing and process-supervision gates.\",\n  \"dependencies\": [\"track_01_context_engine_ast\"],\n  \"source_revision\": \"7a027f757cbecf87d93cb7da591506b66f6f134d\",\n  \"conductor_revision\": \"6e8f9a860bcdd6a2c423473c12e745200688c633\",\n  \"evidence_paths\": [\n    \"skills/mermaid-diagram-synthesizer/tests/grammar.test.ts\",\n    \"validation/REPORT.md\",\n    \"validation/test-results.json\",\n    \"validation/delivery.json\",\n    \"conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md\",\n    \"packages/mermaid/src/diagrams/carepath\",\n    \"conductor/acceptance/t02-20270101/README.md\",\n    \"conductor/acceptance/carepath-20270101/README.md\",\n    \"conductor/acceptance/carepath-20270101/acceptance.json\",\n    \"conductor/acceptance/carepath-20270101/source-binding.json\",\n    \"conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts\",\n    \"conductor/acceptance/reconciliation-20270101/README.md\",\n    \"conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json\",\n    \"conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md\"\n  ],\n  \"acceptance\": {\n    \"infrastructure\": \"preserved_and_requalified\",\n    \"new_diagram\": \"provider_backed_production_qualified\",\n    \"outstanding\": [],\n    \"production_grammar_acceptance\": true,\n    \"production_rendering_acceptance\": true,\n    \"production_diagram_acceptance\": true,\n    \"current_source_acceptance\": true,\n    \"provider_invoked\": true,\n    \"historical_manual_run_id\": 53166687532,\n    \"historical_provider_run_id\": 53172750522,\n    \"installed_task_ids\": [\n      \"T02-01\",\n      \"T02-02\",\n      \"T02-03\",\n      \"T02-04\",\n      \"T02-05\",\n      \"T02-06\",\n      \"T02-07\",\n      \"T02-08\",\n      \"T02-09\",\n      \"T02-10\",\n      \"T02-11\",\n      \"T02-12\"\n    ]\n  },\n  \"historical_acceptance\": {\n    \"updated_at\": \"2027-01-01T12:54:00Z\",\n    \"status\": \"in_progress\",\n    \"acceptance\": {\n      \"infrastructure\": \"implemented_and_locally_verified\",\n      \"new_diagram\": \"renderer_and_provider_acceptance_outside_T02\",\n      \"outstanding\": [\n        \"Pass the unchanged 15 ms production fuzz ceiling in hosted acceptance.\",\n        \"Retain fresh T02-01 through T02-12 and all 34 implemented installed-profile task receipts on the published source.\"\n      ],\n      \"production_grammar\": \"implemented_hosted_qualification_pending\",\n      \"production_diagram_acceptance\": false,\n      \"provider_invoked\": false\n    },\n    \"note\": \"State recorded before the successful hosted qualification; preserved without rewriting earlier failures.\",\n    \"recorded_in_source_revision\": \"842108e89f36bc0fdc6cc97d4660fff9fae9fd21\"\n  },\n  \"qualified_source_revision\": \"031ca2280acb34db2d10986f07a89b50ec4dd523\",\n  \"qualified_source_tree\": \"887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8\",\n  \"qualification_run_id\": 53185496284,\n  \"qualification_run_url\": \"https://github.com/edithatogo/mermaid/actions/runs/53185496284\",\n  \"separate_work\": {\n    \"provider_tasks\": [\"T04-07\", \"T04-08\", \"T04-09\"],\n    \"portable_overlay_tasks\": [\"T04-10\", \"T04-11\", \"T04-12\"],\n    \"provider_lane\": \"T04-07\\u201309 accepted in the current 39-task installed profile; original manual acceptance remains historical.\",\n    \"later_checkpoint_ci\": \"Completed-checkpoint replay and current CI required on the later documentation commit.\",\n    \"rcagent_receiving\": \"Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record.\"\n  },\n  \"original_overlay_delivery_commit\": \"0e80cc0a767dc95cb1d966336f347a02d6366b56\",\n  \"requalification\": {\n    \"reason\": \"Receiving c33f3c86 combines new implementation and stricter granular contracts with the provider-qualified 3eb2d12f; historical qualification cannot accept the combined source.\",\n    \"receiving_candidate\": \"15c7e337605e6f39bdc88b3ab8cd8dfc57666d25\",\n    \"historical_state\": \"conductor/acceptance/reconciliation-20270101/received-track-state.json\",\n    \"required_tasks\": [\"T02-09\", \"T02-10\", \"T02-11\", \"T02-12\"],\n    \"status\": \"completed\",\n    \"qualification_run_id\": 53185496284,\n    \"qualified_source_revision\": \"031ca2280acb34db2d10986f07a89b50ec4dd523\"\n  },\n  \"historical_qualifications\": [\n    {\n      \"source_revision\": \"842108e89f36bc0fdc6cc97d4660fff9fae9fd21\",\n      \"run_id\": 53166687532,\n      \"scope\": \"36-task manual production profile; provider acceptance false.\"\n    },\n    {\n      \"source_revision\": \"3eb2d12fa45befd31e26712e764d0f5fb2f026cb\",\n      \"run_id\": 53172750522,\n      \"scope\": \"Historical 39-task provider acceptance before reconciliation.\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "conductor/tracks/track_03_geometry_visual_quality/metadata.json",
+      "bytes": 4837,
+      "sha256": "c740d676033d89e2537340dbaa01df213a03939df3239069feeaefdcabc1de65",
+      "gitBlob": "2d45aa9ab6b16c606fb7fc9776854d6bea84e58e",
+      "metadata": {
+        "track_id": "track_03_geometry_visual_quality",
+        "type": "feature",
+        "status": "completed",
+        "created_at": "2026-11-18T10:52:50.473168Z",
+        "updated_at": "2027-01-01T19:28:41Z",
+        "description": "Implement SVG geometry, look/theme matrix, accessibility, security, and actual lazy-bundle verification.",
+        "dependencies": [
+          "track_01_context_engine_ast",
+          "track_02_formal_grammar_harness"
+        ],
+        "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+        "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+        "evidence_paths": [
+          "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+          "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+          "validation/REPORT.md",
+          "validation/test-results.json",
+          "validation/delivery.json",
+          "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+          "packages/mermaid/src/diagrams/carepath",
+          "conductor/acceptance/carepath-20270101/README.md",
+          "conductor/acceptance/carepath-20270101/acceptance.json",
+          "conductor/acceptance/carepath-20270101/source-binding.json",
+          "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts",
+          "conductor/acceptance/reconciliation-20270101/README.md",
+          "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json",
+          "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md"
+        ],
+        "acceptance": {
+          "infrastructure": "preserved_and_requalified",
+          "new_diagram": "provider_backed_production_qualified",
+          "outstanding": [],
+          "production_grammar_acceptance": true,
+          "production_rendering_acceptance": true,
+          "production_diagram_acceptance": true,
+          "current_source_acceptance": true,
+          "provider_invoked": true,
+          "historical_manual_run_id": 53166687532,
+          "historical_provider_run_id": 53172750522,
+          "installed_task_ids": [
+            "T03-01",
+            "T03-02",
+            "T03-03",
+            "T03-04",
+            "T03-05",
+            "T03-06",
+            "T03-07",
+            "T03-08",
+            "T03-09",
+            "T03-10"
+          ]
+        },
+        "historical_acceptance": {
+          "updated_at": "2027-01-01",
+          "status": "in_progress",
+          "acceptance": {
+            "infrastructure": "implemented_and_locally_verified",
+            "new_diagram": "implemented_geometry_label_ownership_refinement_in_progress",
+            "outstanding": [
+              "Qualify explicit edge/title ownership against all four unchanged production fixtures after the original eleven UNBOUND_LABEL diagnostics.",
+              "Complete the actual eight-cell production look/theme/accessibility matrix and unchanged release-bundle gate.",
+              "Retain fresh current-source task receipts and normal rcagent protected receiving evidence."
+            ]
+          },
+          "note": "State recorded before the successful hosted qualification; preserved without rewriting earlier failures.",
+          "recorded_in_source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21"
+        },
+        "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+        "qualified_source_tree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
+        "qualification_run_id": 53185496284,
+        "qualification_run_url": "https://github.com/edithatogo/mermaid/actions/runs/53185496284",
+        "separate_work": {
+          "provider_tasks": [
+            "T04-07",
+            "T04-08",
+            "T04-09"
+          ],
+          "portable_overlay_tasks": [
+            "T04-10",
+            "T04-11",
+            "T04-12"
+          ],
+          "provider_lane": "T04-07–09 accepted in the current 39-task installed profile; original manual acceptance remains historical.",
+          "later_checkpoint_ci": "Completed-checkpoint replay and current CI required on the later documentation commit.",
+          "rcagent_receiving": "Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record."
+        },
+        "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+        "requalification": {
+          "reason": "Receiving c33f3c86 combines new implementation and stricter granular contracts with the provider-qualified 3eb2d12f; historical qualification cannot accept the combined source.",
+          "receiving_candidate": "15c7e337605e6f39bdc88b3ab8cd8dfc57666d25",
+          "historical_state": "conductor/acceptance/reconciliation-20270101/received-track-state.json",
+          "required_tasks": [
+            "T03-01",
+            "T03-06",
+            "T03-07",
+            "T03-08",
+            "T03-09",
+            "T03-10"
+          ],
+          "status": "completed",
+          "qualification_run_id": 53185496284,
+          "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523"
+        },
+        "historical_qualifications": [
+          {
+            "source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+            "run_id": 53166687532,
+            "scope": "36-task manual production profile; provider acceptance false."
+          },
+          {
+            "source_revision": "3eb2d12fa45befd31e26712e764d0f5fb2f026cb",
+            "run_id": 53172750522,
+            "scope": "Historical 39-task provider acceptance before reconciliation."
+          }
+        ]
+      },
+      "exactOriginalUtf8": "{\n  \"track_id\": \"track_03_geometry_visual_quality\",\n  \"type\": \"feature\",\n  \"status\": \"completed\",\n  \"created_at\": \"2026-11-18T10:52:50.473168Z\",\n  \"updated_at\": \"2027-01-01T19:28:41Z\",\n  \"description\": \"Implement SVG geometry, look/theme matrix, accessibility, security, and actual lazy-bundle verification.\",\n  \"dependencies\": [\"track_01_context_engine_ast\", \"track_02_formal_grammar_harness\"],\n  \"source_revision\": \"7a027f757cbecf87d93cb7da591506b66f6f134d\",\n  \"conductor_revision\": \"6e8f9a860bcdd6a2c423473c12e745200688c633\",\n  \"evidence_paths\": [\n    \"skills/mermaid-diagram-synthesizer/tests/geometry.test.ts\",\n    \"skills/mermaid-diagram-synthesizer/tests/quality.test.ts\",\n    \"validation/REPORT.md\",\n    \"validation/test-results.json\",\n    \"validation/delivery.json\",\n    \"conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md\",\n    \"packages/mermaid/src/diagrams/carepath\",\n    \"conductor/acceptance/carepath-20270101/README.md\",\n    \"conductor/acceptance/carepath-20270101/acceptance.json\",\n    \"conductor/acceptance/carepath-20270101/source-binding.json\",\n    \"conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts\",\n    \"conductor/acceptance/reconciliation-20270101/README.md\",\n    \"conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json\",\n    \"conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md\"\n  ],\n  \"acceptance\": {\n    \"infrastructure\": \"preserved_and_requalified\",\n    \"new_diagram\": \"provider_backed_production_qualified\",\n    \"outstanding\": [],\n    \"production_grammar_acceptance\": true,\n    \"production_rendering_acceptance\": true,\n    \"production_diagram_acceptance\": true,\n    \"current_source_acceptance\": true,\n    \"provider_invoked\": true,\n    \"historical_manual_run_id\": 53166687532,\n    \"historical_provider_run_id\": 53172750522,\n    \"installed_task_ids\": [\n      \"T03-01\",\n      \"T03-02\",\n      \"T03-03\",\n      \"T03-04\",\n      \"T03-05\",\n      \"T03-06\",\n      \"T03-07\",\n      \"T03-08\",\n      \"T03-09\",\n      \"T03-10\"\n    ]\n  },\n  \"historical_acceptance\": {\n    \"updated_at\": \"2027-01-01\",\n    \"status\": \"in_progress\",\n    \"acceptance\": {\n      \"infrastructure\": \"implemented_and_locally_verified\",\n      \"new_diagram\": \"implemented_geometry_label_ownership_refinement_in_progress\",\n      \"outstanding\": [\n        \"Qualify explicit edge/title ownership against all four unchanged production fixtures after the original eleven UNBOUND_LABEL diagnostics.\",\n        \"Complete the actual eight-cell production look/theme/accessibility matrix and unchanged release-bundle gate.\",\n        \"Retain fresh current-source task receipts and normal rcagent protected receiving evidence.\"\n      ]\n    },\n    \"note\": \"State recorded before the successful hosted qualification; preserved without rewriting earlier failures.\",\n    \"recorded_in_source_revision\": \"842108e89f36bc0fdc6cc97d4660fff9fae9fd21\"\n  },\n  \"qualified_source_revision\": \"031ca2280acb34db2d10986f07a89b50ec4dd523\",\n  \"qualified_source_tree\": \"887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8\",\n  \"qualification_run_id\": 53185496284,\n  \"qualification_run_url\": \"https://github.com/edithatogo/mermaid/actions/runs/53185496284\",\n  \"separate_work\": {\n    \"provider_tasks\": [\"T04-07\", \"T04-08\", \"T04-09\"],\n    \"portable_overlay_tasks\": [\"T04-10\", \"T04-11\", \"T04-12\"],\n    \"provider_lane\": \"T04-07\\u201309 accepted in the current 39-task installed profile; original manual acceptance remains historical.\",\n    \"later_checkpoint_ci\": \"Completed-checkpoint replay and current CI required on the later documentation commit.\",\n    \"rcagent_receiving\": \"Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record.\"\n  },\n  \"original_overlay_delivery_commit\": \"0e80cc0a767dc95cb1d966336f347a02d6366b56\",\n  \"requalification\": {\n    \"reason\": \"Receiving c33f3c86 combines new implementation and stricter granular contracts with the provider-qualified 3eb2d12f; historical qualification cannot accept the combined source.\",\n    \"receiving_candidate\": \"15c7e337605e6f39bdc88b3ab8cd8dfc57666d25\",\n    \"historical_state\": \"conductor/acceptance/reconciliation-20270101/received-track-state.json\",\n    \"required_tasks\": [\"T03-01\", \"T03-06\", \"T03-07\", \"T03-08\", \"T03-09\", \"T03-10\"],\n    \"status\": \"completed\",\n    \"qualification_run_id\": 53185496284,\n    \"qualified_source_revision\": \"031ca2280acb34db2d10986f07a89b50ec4dd523\"\n  },\n  \"historical_qualifications\": [\n    {\n      \"source_revision\": \"842108e89f36bc0fdc6cc97d4660fff9fae9fd21\",\n      \"run_id\": 53166687532,\n      \"scope\": \"36-task manual production profile; provider acceptance false.\"\n    },\n    {\n      \"source_revision\": \"3eb2d12fa45befd31e26712e764d0f5fb2f026cb\",\n      \"run_id\": 53172750522,\n      \"scope\": \"Historical 39-task provider acceptance before reconciliation.\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "conductor/tracks/track_04_autonomous_mermaid_skill/metadata.json",
+      "bytes": 4836,
+      "sha256": "a78996ecc726b734c82d6ed4f4d8d6bdb64327666e6dbffa3a94b4a576c49a08",
+      "gitBlob": "6126c6dd78a624e82ca00039df7a2ad4eee87821",
+      "metadata": {
+        "track_id": "track_04_autonomous_mermaid_skill",
+        "type": "feature",
+        "status": "in_progress",
+        "created_at": "2026-11-18T10:52:50.473168Z",
+        "updated_at": "2027-01-01T19:28:41Z",
+        "description": "Implement the repository skill, constrained synthesis protocol, automatic tracks, fixed gates, and verified phase commits.",
+        "dependencies": [
+          "track_01_context_engine_ast",
+          "track_02_formal_grammar_harness",
+          "track_03_geometry_visual_quality"
+        ],
+        "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+        "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+        "evidence_paths": [
+          "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+          "validation/REPORT.md",
+          "validation/test-results.json",
+          "validation/delivery.json",
+          "conductor/acceptance/reconciliation-20270101/README.md",
+          "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json",
+          "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md"
+        ],
+        "acceptance": {
+          "infrastructure": "preserved_and_requalified",
+          "new_diagram": "provider_backed_production_qualified",
+          "outstanding": [
+            "T04-08: guarded fifth quality attempt and fresh installed-task receipts required after the production manifest writer repair.",
+            "T04-09: fresh archive/source verification required for the canonical production manifest.",
+            "T04-10: portable-overlay CI integration, outside installed profile.",
+            "T04-11: portable-overlay installation regression contract, outside installed profile.",
+            "T04-12: portable-overlay SHA256 source manifest, outside installed profile."
+          ],
+          "production_grammar_acceptance": true,
+          "production_rendering_acceptance": true,
+          "production_diagram_acceptance": true,
+          "current_source_acceptance": false,
+          "provider_invoked": true,
+          "historical_manual_run_id": 53166687532,
+          "historical_provider_run_id": 53172750522,
+          "installed_task_ids": [
+            "T04-01",
+            "T04-02",
+            "T04-03",
+            "T04-04",
+            "T04-05",
+            "T04-06",
+            "T04-07",
+            "T04-08",
+            "T04-09"
+          ]
+        },
+        "delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+        "historical_acceptance": {
+          "updated_at": "2026-11-18T11:03:10Z",
+          "status": "in_progress",
+          "acceptance": {
+            "infrastructure": "implemented_and_locally_verified",
+            "new_diagram": "not_run",
+            "outstanding": [
+              "Run a complete production generation with a configured provider.",
+              "Execute required live browser and actual Mermaid build gates."
+            ]
+          },
+          "note": "Original infrastructure-only state, retained before native provider qualification."
+        },
+        "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+        "qualified_source_tree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
+        "qualification_run_id": 53185496284,
+        "qualification_run_url": "https://github.com/edithatogo/mermaid/actions/runs/53185496284",
+        "historical_qualifications": [
+          {
+            "source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+            "run_id": 53166687532,
+            "scope": "36-task manual production profile; provider acceptance false."
+          },
+          {
+            "source_revision": "3eb2d12fa45befd31e26712e764d0f5fb2f026cb",
+            "run_id": 53172750522,
+            "scope": "Historical 39-task provider acceptance before reconciliation."
+          }
+        ],
+        "separate_work": {
+          "portable_overlay_tasks": [
+            "T04-10",
+            "T04-11",
+            "T04-12"
+          ],
+          "provider_lane": "T04-07–09 were accepted historically at checkpoint 031ca2280acb34db2d10986f07a89b50ec4dd523 in run 53185496284. Current T04-08/09 acceptance is pending guarded quality attempt 5 and fresh receipts.",
+          "later_checkpoint_ci": "Completed-checkpoint replay and current CI required on the later documentation commit.",
+          "rcagent_receiving": "Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record."
+        },
+        "quality_requalification": {
+          "status": "pending",
+          "previous_run_id": 53185496284,
+          "previous_checkpoint": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+          "failed_lint_run_id": 53230328949,
+          "formatter_commit": "ad79893b2ba271d7b1d99e0eacf46ea7a3395724",
+          "quality_attempt": 5,
+          "original_phase_attempt_limit": 5,
+          "reason": "Native lint 53230328949 rejected the controller-produced validation manifest. Preserve autofix commit ad79893b2ba271d7b1d99e0eacf46ea7a3395724 and requalify canonical production JSON after the manifestFor writer was corrected with the existing pinned Prettier and a failing-then-passing regression. T04-08 now binds the repository formatter configuration. Retain the original specification, all four prior quality attempts, archive bytes, provider responses, strict gates and original five-attempt phase budget."
+        }
+      },
+      "exactOriginalUtf8": "{\n  \"track_id\": \"track_04_autonomous_mermaid_skill\",\n  \"type\": \"feature\",\n  \"status\": \"in_progress\",\n  \"created_at\": \"2026-11-18T10:52:50.473168Z\",\n  \"updated_at\": \"2027-01-01T19:28:41Z\",\n  \"description\": \"Implement the repository skill, constrained synthesis protocol, automatic tracks, fixed gates, and verified phase commits.\",\n  \"dependencies\": [\n    \"track_01_context_engine_ast\",\n    \"track_02_formal_grammar_harness\",\n    \"track_03_geometry_visual_quality\"\n  ],\n  \"source_revision\": \"7a027f757cbecf87d93cb7da591506b66f6f134d\",\n  \"conductor_revision\": \"6e8f9a860bcdd6a2c423473c12e745200688c633\",\n  \"evidence_paths\": [\n    \"skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts\",\n    \"validation/REPORT.md\",\n    \"validation/test-results.json\",\n    \"validation/delivery.json\",\n    \"conductor/acceptance/reconciliation-20270101/README.md\",\n    \"conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json\",\n    \"conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md\"\n  ],\n  \"acceptance\": {\n    \"infrastructure\": \"preserved_and_requalified\",\n    \"new_diagram\": \"provider_backed_production_qualified\",\n    \"outstanding\": [\n      \"T04-08: guarded fifth quality attempt and fresh installed-task receipts required after the production manifest writer repair.\",\n      \"T04-09: fresh archive/source verification required for the canonical production manifest.\",\n      \"T04-10: portable-overlay CI integration, outside installed profile.\",\n      \"T04-11: portable-overlay installation regression contract, outside installed profile.\",\n      \"T04-12: portable-overlay SHA256 source manifest, outside installed profile.\"\n    ],\n    \"production_grammar_acceptance\": true,\n    \"production_rendering_acceptance\": true,\n    \"production_diagram_acceptance\": true,\n    \"current_source_acceptance\": false,\n    \"provider_invoked\": true,\n    \"historical_manual_run_id\": 53166687532,\n    \"historical_provider_run_id\": 53172750522,\n    \"installed_task_ids\": [\n      \"T04-01\",\n      \"T04-02\",\n      \"T04-03\",\n      \"T04-04\",\n      \"T04-05\",\n      \"T04-06\",\n      \"T04-07\",\n      \"T04-08\",\n      \"T04-09\"\n    ]\n  },\n  \"delivery_commit\": \"0e80cc0a767dc95cb1d966336f347a02d6366b56\",\n  \"historical_acceptance\": {\n    \"updated_at\": \"2026-11-18T11:03:10Z\",\n    \"status\": \"in_progress\",\n    \"acceptance\": {\n      \"infrastructure\": \"implemented_and_locally_verified\",\n      \"new_diagram\": \"not_run\",\n      \"outstanding\": [\n        \"Run a complete production generation with a configured provider.\",\n        \"Execute required live browser and actual Mermaid build gates.\"\n      ]\n    },\n    \"note\": \"Original infrastructure-only state, retained before native provider qualification.\"\n  },\n  \"qualified_source_revision\": \"031ca2280acb34db2d10986f07a89b50ec4dd523\",\n  \"qualified_source_tree\": \"887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8\",\n  \"qualification_run_id\": 53185496284,\n  \"qualification_run_url\": \"https://github.com/edithatogo/mermaid/actions/runs/53185496284\",\n  \"historical_qualifications\": [\n    {\n      \"source_revision\": \"842108e89f36bc0fdc6cc97d4660fff9fae9fd21\",\n      \"run_id\": 53166687532,\n      \"scope\": \"36-task manual production profile; provider acceptance false.\"\n    },\n    {\n      \"source_revision\": \"3eb2d12fa45befd31e26712e764d0f5fb2f026cb\",\n      \"run_id\": 53172750522,\n      \"scope\": \"Historical 39-task provider acceptance before reconciliation.\"\n    }\n  ],\n  \"separate_work\": {\n    \"portable_overlay_tasks\": [\"T04-10\", \"T04-11\", \"T04-12\"],\n    \"provider_lane\": \"T04-07–09 were accepted historically at checkpoint 031ca2280acb34db2d10986f07a89b50ec4dd523 in run 53185496284. Current T04-08/09 acceptance is pending guarded quality attempt 5 and fresh receipts.\",\n    \"later_checkpoint_ci\": \"Completed-checkpoint replay and current CI required on the later documentation commit.\",\n    \"rcagent_receiving\": \"Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record.\"\n  },\n  \"quality_requalification\": {\n    \"status\": \"pending\",\n    \"previous_run_id\": 53185496284,\n    \"previous_checkpoint\": \"031ca2280acb34db2d10986f07a89b50ec4dd523\",\n    \"failed_lint_run_id\": 53230328949,\n    \"formatter_commit\": \"ad79893b2ba271d7b1d99e0eacf46ea7a3395724\",\n    \"quality_attempt\": 5,\n    \"original_phase_attempt_limit\": 5,\n    \"reason\": \"Native lint 53230328949 rejected the controller-produced validation manifest. Preserve autofix commit ad79893b2ba271d7b1d99e0eacf46ea7a3395724 and requalify canonical production JSON after the manifestFor writer was corrected with the existing pinned Prettier and a failing-then-passing regression. T04-08 now binds the repository formatter configuration. Retain the original specification, all four prior quality attempts, archive bytes, provider responses, strict gates and original five-attempt phase budget.\"\n  }\n}\n"
+    }
+  ],
+  "atomicTaskRows": {
+    "track_02_formal_grammar_harness": {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/plan.md",
+      "bytes": 6491,
+      "sha256": "445edd6234dcf6f2534f5958fe5b0ad05e4c522b49845b8c64ae344ab688dd1b",
+      "rows": [
+        "- [x] [T02-01 — Define production parser adapter contract](../../tasks/T02-01.md) — `python3 scripts/conductor-task.py --verify T02-01`",
+        "- [x] [T02-02 — Shadowed-token rejection](../../tasks/T02-02.md) — `python3 scripts/conductor-task.py --verify T02-02`",
+        "- [x] [T02-03 — LL(k) ambiguity rejection](../../tasks/T02-03.md) — `python3 scripts/conductor-task.py --verify T02-03`",
+        "- [x] [T02-04 — Structured error span enforcement](../../tasks/T02-04.md) — `python3 scripts/conductor-task.py --verify T02-04`",
+        "- [x] [T02-05 — Valid-input fuzz and semantic oracle](../../tasks/T02-05.md) — `python3 scripts/conductor-task.py --verify T02-05`",
+        "- [x] [T02-06 — Single-token mutation safety](../../tasks/T02-06.md) — `python3 scripts/conductor-task.py --verify T02-06`",
+        "- [x] [T02-07 — Bounded parser process supervisor](../../tasks/T02-07.md) — `python3 scripts/conductor-task.py --verify T02-07`",
+        "- [x] [T02-08 — Instance-scoped accessibility state isolation](../../tasks/T02-08.md) — `python3 scripts/conductor-task.py --verify T02-08`",
+        "- [x] [T02-09 — Real diagram tokens and lexer](../../tasks/T02-09.md) — `python3 scripts/conductor-task.py --verify T02-09`",
+        "- [x] [T02-10 — Real diagram CST parser and visitor](../../tasks/T02-10.md) — `python3 scripts/conductor-task.py --verify T02-10`",
+        "- [x] [T02-11 — Production DB and parser helper binding](../../tasks/T02-11.md) — `python3 scripts/conductor-task.py --verify T02-11`",
+        "- [x] [T02-12 — Qualify real diagram grammar and DB](../../tasks/T02-12.md) — `python3 scripts/conductor-task.py --verify T02-12`"
+      ]
+    },
+    "track_03_geometry_visual_quality": {
+      "path": "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+      "bytes": 6663,
+      "sha256": "035729838545e8c40cd258b85e8757077d86557f60727659c7830c0751798b6c",
+      "rows": [
+        "- [x] [T03-01 — Exact SVG coordinates and transform tests](../../tasks/T03-01.md) — `python3 scripts/conductor-task.py --verify T03-01`",
+        "- [x] [T03-02 — R-tree and polygon collision tests](../../tasks/T03-02.md) — `python3 scripts/conductor-task.py --verify T03-02`",
+        "- [x] [T03-03 — Endpoint error envelope](../../tasks/T03-03.md) — `python3 scripts/conductor-task.py --verify T03-03`",
+        "- [x] [T03-04 — WCAG contrast and compositing](../../tasks/T03-04.md) — `python3 scripts/conductor-task.py --verify T03-04`",
+        "- [x] [T03-05 — Real bundle provenance and lazy boundaries](../../tasks/T03-05.md) — `python3 scripts/conductor-task.py --verify T03-05`",
+        "- [x] [T03-06 — Live Chromium geometry smoke](../../tasks/T03-06.md) — `python3 scripts/conductor-task.py --verify T03-06`",
+        "- [x] [T03-07 — Eight-cell look/theme matrix](../../tasks/T03-07.md) — `python3 scripts/conductor-task.py --verify T03-07`",
+        "- [x] [T03-08 — Adversarial XSS and prototype regression](../../tasks/T03-08.md) — `python3 scripts/conductor-task.py --verify T03-08`",
+        "- [x] [T03-09 — Real carepath renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`",
+        "- [x] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`"
+      ]
+    },
+    "track_04_autonomous_mermaid_skill": {
+      "path": "conductor/tracks/track_04_autonomous_mermaid_skill/plan.md",
+      "bytes": 5380,
+      "sha256": "0c9132e436764599feb1633d32176cb958348008c38a7c4137a3de6eb661088c",
+      "rows": [
+        "- [x] [T04-01 — Validate acyclic atomic task catalog](../../tasks/T04-01.md) — `python3 scripts/conductor-task.py --verify T04-01`",
+        "- [x] [T04-02 — Execute task verifier fail-closed](../../tasks/T04-02.md) — `python3 scripts/conductor-task.py --verify T04-02`",
+        "- [x] [T04-03 — Synchronize per-task agent pages](../../tasks/T04-03.md) — `python3 scripts/conductor-task.py --verify T04-03`",
+        "- [x] [T04-04 — Bound worker response and file mutation](../../tasks/T04-04.md) — `python3 scripts/conductor-task.py --verify T04-04`",
+        "- [x] [T04-05 — Resume exact failed stage](../../tasks/T04-05.md) — `python3 scripts/conductor-task.py --verify T04-05`",
+        "- [x] [T04-06 — Reject incomplete gate sequences](../../tasks/T04-06.md) — `python3 scripts/conductor-task.py --verify T04-06`",
+        "- [x] [T04-07 — Verify provider and browser preflight](../../tasks/T04-07.md) — `python3 scripts/conductor-task.py --verify T04-07`",
+        "- [ ] [T04-08 — Run provider-backed sequential synthesis](../../tasks/T04-08.md) — `python3 scripts/conductor-task.py --verify T04-08`",
+        "- [ ] [T04-09 — Archive and publish acceptance evidence](../../tasks/T04-09.md) — `python3 scripts/conductor-task.py --verify T04-09`",
+        "- [ ] [T04-10 — Enforce pinned CI integration without skipped browser tests](../../tasks/T04-10.md) — `python3 scripts/conductor-task.py --verify T04-10`",
+        "- [ ] [T04-11 — Install regression tests and isolate overlay-only tasks](../../tasks/T04-11.md) — `python3 scripts/conductor-task.py --verify T04-11`",
+        "- [ ] [T04-12 — Reconcile complete SHA-256 overlay source manifest](../../tasks/T04-12.md) — `python3 scripts/conductor-task.py --verify T04-12`"
+      ]
+    }
+  },
+  "archivedRegistryEntry": "- [x] **Track: diagram_carepath_20270102_7a5e486a** — carepath. [Track](./tracks/archive/diagram_carepath_20270102_7a5e486a/index.md) · [Accepted capability](./capabilities.json)"
+}

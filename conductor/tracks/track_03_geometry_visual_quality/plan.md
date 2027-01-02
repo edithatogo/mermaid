@@ -35,7 +35,7 @@ bytes against the unchanged strict 500-byte limit. T03-09 and T03-10 are complet
 for that source. The later checkpoint commit and downstream rcagent receiving
 require their own exact-source checks; provider tasks T04-07–09 remain separate.
 
-## Reconciled provider qualification
+## Historical quality4 provider qualification
 
 Native run `53185496284` accepted all ten Track 03 tasks at
 `031ca2280acb34db2d10986f07a89b50ec4dd523`. Chromium 159.0.8154.6 passed eight
@@ -44,14 +44,35 @@ axe violations and minimum computed contrast 10.177451:1. Twelve finite
 strict/loose rendering cases and two configuration checks passed. Exact
 visible label expectations and the unchanged geometry/contrast limits remain.
 
-The current controller baseline comparison is 755,074 → 755,325 eager bytes
+The quality4 controller baseline comparison is 755,074 → 755,325 eager bytes
 (251 added). The separately retained original-programme comparison is
 754,827 → 755,325 (498 added); both satisfy the unchanged exclusive 500-byte
 limit. These baselines remain distinct. Axe colour-contrast incompleteness is
 recorded alongside the passing independent computed-contrast check.
 
-See the [current acceptance record](../../acceptance/reconciliation-20270101/README.md) for source bindings,
+See the [historical quality4 acceptance record](../../acceptance/reconciliation-20270101/README.md) for source bindings,
 original artifacts and the remaining later-documentation/receiving boundaries.
+
+## Quality5 production qualification
+
+Native run `53233919341` accepted all ten Track 03 tasks at
+`11c7e48ecb8a6888e2685cc33a0e6db92f089cb7`. Actual Chromium 159.0.8154.6 passed all eight
+geometry fixtures and 64 look/theme/fixture cells with exact visible labels,
+zero axe violations and minimum independently computed contrast 10.177451:1.
+Axe `color-contrast` remained incomplete. Fourteen finite strict/loose render
+cases and two configuration checks passed; the previous six inputs remain covered.
+The unchanged endpoint tolerance is 2 CSS pixels; normal/large-text contrast
+thresholds remain 4.5:1 and 3:1.
+
+Captured eager bytes are 755,074 → 755,325 (+251) against the controller adoption
+baseline and 754,827 → 755,325 (+498) against the distinct original programme
+baseline. Both satisfy the unchanged exclusive 500-byte limit. Independent
+review verified the captured import graph and tracked Git inputs; dependency
+and generated-parser inputs remain native captured hashes, without a new build.
+
+The [quality5 acceptance](../../acceptance/quality5-20270102/README.md) retains the original
+artifact, component-audit limits and source bindings. The later authored record
+replay, ordinary Mermaid source receiving and protected rcagent receiving remain pending.
 
 ## Exact commands
 
