@@ -137,7 +137,8 @@
     "securityInputs": [
       "usecase-beta\nactor Viewer(\"<img src=missing onerror=''>\")\nInspect(\"Inspect safe text\")\nViewer --> Inspect\naccTitle: HTML label safety\naccDescr: Markup is displayed as safe text\n",
       "usecase-beta\nactor Viewer(\"javascript:void(0)\")\nInspect(\"Inspect URL-like text\")\nViewer --> Inspect\naccTitle: URL label safety\naccDescr: A URL-like label remains inert text\n",
-      "usecase-beta\nactor __proto__(\"External actor\")\nconstructor(\"Create account\")\n__proto__ --> constructor\njson Payload@{\"__proto__\":{\"owned\":true},\"constructor\":\"literal\",\"toString\":1}\naccTitle: Prototype-like identifier safety\naccDescr: Prototype-like identifiers and JSON keys remain data\n"
+      "usecase-beta\nactor __proto__(\"External actor\")\nconstructor(\"Create account\")\n__proto__ --> constructor\njson Payload@{\"__proto__\":{\"owned\":true},\"constructor\":\"literal\",\"toString\":1}\naccTitle: Prototype-like identifier safety\naccDescr: Prototype-like identifiers and JSON keys remain data\n",
+      "usecase-beta\nactor Viewer(\"<img src=x onerror=alert(1)>\")\nInspect(\"Inspect literal label text\")\nViewer --> Inspect\naccTitle: Literal HTML label safety\naccDescr: The literal label remains inert and cannot create executable markup\n"
     ]
   },
   "bundle": {
