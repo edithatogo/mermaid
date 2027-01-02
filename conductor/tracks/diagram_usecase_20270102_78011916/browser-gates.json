@@ -5,8 +5,8 @@
       "schemaVersion": 1,
       "gate": "geometry",
       "status": "pass",
-      "startedAt": "2027-01-02T09:27:19.318Z",
-      "finishedAt": "2027-01-02T09:27:39.037Z",
+      "startedAt": "2027-01-02T10:04:06.406Z",
+      "finishedAt": "2027-01-02T10:04:24.383Z",
       "diagnostics": [],
       "measurements": {
         "fixtures": [
@@ -16,10 +16,10 @@
             "labels": 5,
             "labelTexts": [
               "Manage catalog",
-              "Administrator",
-              "Browse catalog",
+              "Customer",
               "Place order",
-              "Customer"
+              "Administrator",
+              "Browse catalog"
             ],
             "edges": 3,
             "approximatedOutlines": 4
@@ -51,9 +51,9 @@
               "«extend»",
               "Checkout",
               "Process payment",
-              "Person",
               "Apply coupon",
-              "Admin"
+              "Admin",
+              "Person"
             ],
             "edges": 4,
             "approximatedOutlines": 5
@@ -67,10 +67,10 @@
               "Awesome actor",
               "Icon actor",
               "?",
-              "Hollow actor",
               "Missing icon fallback",
               "?",
-              "Normal actor"
+              "Normal actor",
+              "Hollow actor"
             ],
             "edges": 5,
             "approximatedOutlines": 6
@@ -133,6 +133,25 @@
         "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
         "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
         "reportedGate": "svg-geometry"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-02T10:09:24.541Z",
+      "finishedAt": "2027-01-02T10:09:24.541Z",
+      "diagnostics": [
+        {
+          "code": "COMMAND_FAILED",
+          "message": "quality failed or did not produce its required report."
+        }
+      ],
+      "measurements": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "",
+        "timedOut": true
       }
     }
   ]
