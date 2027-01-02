@@ -1,0 +1,20 @@
+
+ RUN  v4.1.11 /workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer
+
+ ✓ tests/marker-geometry.test.ts (33 tests) 4225ms
+     ✓ locates a rotated circular terminal analytically without mistaking chord sag for point error  312ms
+     ✓ honors auto-start-reverse for one marker shared at both ends  476ms
+ ✓ tests/quality.test.ts (27 tests) 46961ms
+     ✓ measures a real esbuild lazy import closure and rejects artifact tampering  557ms
+     ✓ audits actual edge/title owners and transformed viewport clipping without excluding text  4503ms
+     ✓ does not admit invalid non-node owner annotations in actual SVG text  3738ms
+     ✓ runs geometry positives and negative cases in Chromium  1787ms
+     ✓ runs all eight quality cells and both security levels with real bundle evidence  14349ms
+     ✓ rejects low contrast and executed event handlers  21581ms
+
+ Test Files  2 passed (2)
+      Tests  60 passed (60)
+   Start at  00:33:40
+   Duration  55.76s (transform 683ms, setup 0ms, import 2.66s, tests 51.19s, environment 0ms)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/shared-browser-native-repair-20270102/native-green.results.json

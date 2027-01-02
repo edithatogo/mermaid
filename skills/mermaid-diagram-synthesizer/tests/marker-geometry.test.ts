@@ -296,7 +296,7 @@ describe('actual rendered marker endpoint contract', () => {
       const paint = document.querySelector<SVGPathElement>('#tip path')!;
       const values = getComputedStyle(edge)
         .getPropertyValue('d')
-        .match(/[-+]?(?:\d*\.?\d+)(?:e[-+]?\d+)?/gi)!
+        .match(/[+-]?\d*\.?\d+(?:e[+-]?\d+)?/gi)!
         .map(Number);
       const [x, y] = values.slice(-2);
       const [cx, cy] = values.slice(-4, -2);

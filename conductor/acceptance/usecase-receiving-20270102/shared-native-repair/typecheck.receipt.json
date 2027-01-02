@@ -1,0 +1,27 @@
+{
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer",
+  "startedAt": "2027-01-02T13:33:27.559854+00:00",
+  "finishedAt": "2027-01-02T13:33:38.720459+00:00",
+  "exitCode": 0,
+  "environment": {
+    "RUN_BROWSER_TESTS": "1",
+    "CHROMIUM_EXECUTABLE_PATH": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+      "sha256": "6f9219a8c61cc2483a79c52c7d489307601d67967510e6285ed6b110441acd30",
+      "bytes": 15013
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "sha256": "2f13abbfa1d277ac0d298a14c2f7b010a7623663d1ad4d883a7d9d10b30577b2",
+      "bytes": 16868
+    }
+  ]
+}
