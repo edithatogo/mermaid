@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "task": "/root/layout_provider3",
+  "recordedAt": "2027-01-02T08:59:29.034907+00:00",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "responseSha256": "e4d91007e5ac212fbde34a385dbb01681f6d5ecbf2e5ab2cd72799a15a7b86bd",
+  "verdict": "Source proposal complete for exact pending-request consumption and mandatory native validation. No native, phase, production or receiving acceptance is granted.",
+  "candidateFilesRead": 28,
+  "candidateFilesPreserved": 28,
+  "newSourceChangesMade": 0,
+  "blockingSourceFindings": [],
+  "assessment": [
+    {
+      "area": "Scope and compatibility",
+      "conclusion": "All 28 complete candidate files were read and retained. Parser, DB, factory definition, detector, styles, configuration and wiring remain unchanged. The AST compatibility module re-exports the canonical parser-owned publisher. The supported UML subset is preserved; complete UML conformance is not claimed. No infrastructure, controller, task catalogue or unrelated diagram changes are returned."
+    },
+    {
+      "area": "Painted geometry",
+      "conclusion": "Actor intersection measures visible glyph primitives through native transforms and fill/stroke hit-testing. The invisible rectangle remains a layout footprint only. Hand-drawn ellipse repair remeasures actual terminals, preserves native marker/curve construction and interior routes, and fails after bounded unsuccessful reconstruction. The added five-case regression runs the actual paint helper with analytic SVG API stand-ins for inward/outward misses and the unchanged two-pixel boundary."
+    },
+    {
+      "area": "Text and theme",
+      "conclusion": "Visible SVG/HTML labels retain node, edge and title ownership. Actor captions remain external labels of their actual node. Boundary-member reparenting preserves painted transforms. Oval fitting, HTML viewport margins and theme-derived solid label bodies preserve text and Rough outlines. Native fallback icon text remains selected and counted."
+    },
+    {
+      "area": "Original tests",
+      "conclusion": "Every original test file remains. Renderer-test changes add coverage without deleting lines. Factory-test bracket-to-dot access is equivalent. Documentation tests retain the original rendering/assertion loop with disclosed structural JSDOM support; real rendering remains mandatory. The independently reviewed actor test replaces the obsolete rectangle-anchor assertion with four-direction actual-glyph assertions for all four variants, preserving equal-footprint and other native shape assertions. Byte-for-byte preservation of that obsolete assertion is not claimed."
+    },
+    {
+      "area": "Lifecycle repair",
+      "conclusion": "USECASE-STATIC-001 acquisition is inside the guarded work section; acquired page and session cleanup are independently attempted, cleanup/write errors force failure, and original or aggregate causes propagate. The complete pre-run verifier prefix and original eight test-body block match the retained independent-review hashes. Seven added cases cover acquisition, cleanup, aggregate causes and summary-write failure. Unit doubles are not browser evidence."
+    },
+    {
+      "area": "Frozen inputs and thresholds",
+      "conclusion": "The three original fixture sources remain byte-identical; no original count decreases, and boundary minimum nodes rises from seven to nine. Seven fixtures require 56 look/theme cells; eight caption/documentation receipts remain required. The supplemental business fixture decodes native HTML entities for direct API input and is not called byte-identical to its encoded native file. All 24 canonical documentation snippets match their independent hashes. Grammar cases 1000, parse limit 15 ms, timeout 120000 ms and external acceptance thresholds remain unchanged."
+    }
+  ],
+  "originalTestFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts",
+      "originalSha256": "48e92d96c40f9e81bd8c267955e016049277f53fed48a069c755cc1d69201066",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+      "originalSha256": "08b09c334536c86350293fa4ffaa15e63824f586dfc8793accd3ffa0e7999fae",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts",
+      "originalSha256": "b5c7610c8563713cc8f2973b3a6c020df61617311cfd4c031b45f05d3b6e11d8",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+      "originalSha256": "a177de5cd8c9488599c72e702974c74ea1d89f89c815021da932c75a3f48362c",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+      "originalSha256": "eef23d76d9f2fde66e8b313f50c10568b459444f114d6e35d6e648f9a7d5616e",
+      "includedInResponse": true,
+      "candidateSha256": "c549851b071147426489511a5aebb199cee4f1f6b960c2f84b5505abf2d03fc5",
+      "removedLineCount": 10
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+      "originalSha256": "6a40a1683fbdb955397c3aea60236619004b8861f9073cb9fd8a84add0755651",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+      "originalSha256": "6a3fb7e8568c813c3d1e5cfd992f3acf7df6cd5580f716e929d13f18591381e9",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+      "originalSha256": "2a51e44fc3b94e296bada147c98e77e50c797a08ff85a35200b5c81fb8567283",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+      "originalSha256": "8566d22d87d2918e9d236b284918e064d9dfb5139952b1d7c85221052ee5c5d8",
+      "includedInResponse": true,
+      "candidateSha256": "cb40dfdf4878ca8a290eec80ea82a40b31e121ea2c35acf0cf48b6fc66774f39",
+      "removedLineCount": 1
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+      "originalSha256": "fb534a7ab4077c10b595f79edb7e9271adfe1e4ca9a0a9cffa2ce42097b7df1e",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+      "originalSha256": "f52dd20d0e6c0088cc713c471b92c40c9891e8374d0789f99baf10e9ecdf146d",
+      "includedInResponse": true,
+      "candidateSha256": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba",
+      "removedLineCount": 0
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+      "originalSha256": "9163fecdf288c3b6d77a9afe881a29c51d7f7e46eff6a4059c5a64dddc3a5903",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts",
+      "originalSha256": "ff29fec2d92a76bdb7acd73a0f9a0e18f730efaa96e4f72b81694d62a0729677",
+      "includedInResponse": false
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+      "originalSha256": "d1d666f1c825923c5fe639af9eb482e7aa90b5b4223278f26adaad9afdea49f9",
+      "includedInResponse": true,
+      "candidateSha256": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8",
+      "removedLineCount": 7
+    }
+  ],
+  "lifecyclePreservation": {
+    "verifierPrefixBytes": 9950,
+    "verifierPrefixSha256": "d12c9f400aeeef59eb7e8129f239b4c6950d8bd1cef288ccfbe55718a7a357ef",
+    "originalEightTestBodyBlockBytes": 1598,
+    "originalEightTestBodyBlockSha256": "c7b3373a03ff8ac0dcbfd1c48c59deaa8679ed45d3527906893a4aa8ff038a7c",
+    "verifiedHere": true,
+    "priorReviewReportedRed": {
+      "passed": 8,
+      "failed": 7
+    },
+    "priorReviewReportedGreen": {
+      "passed": 15,
+      "failed": 0
+    },
+    "testsRerunByThisProvider": false,
+    "formerTmpArtifactsCurrentlyAvailable": false,
+    "formerTmpEvidenceReconstructed": false
+  },
+  "priorReviewReferences": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/static001-review/review.json",
+      "sha256": "e0716528d73e9ba7e7709a3bccefef788aaac74f1c360fb62251baaa254c3f13",
+      "bytes": 12438
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/independent-protocol-review/review.json",
+      "sha256": "b29150cf0ce9d884fe7851dba4f59fb2819bba3c156823170fe85f0b7f0231b9",
+      "bytes": 10931
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/external-26e60f10-review/geometry/review.json",
+      "sha256": "656c42086af43252af7151e3fe42774fed7ba12865131cd0c82bf23d43d3651e",
+      "bytes": 27869
+    }
+  ],
+  "priorReviewUsage": "Read as earlier bounded source evidence only. Their provider/reviewer identities, timestamps and execution claims are not reused as this provider invocation.",
+  "limitations": [
+    "Executed exact read-only worker schema/path/precondition validation and in-memory TypeScript syntax erasure only; no typecheck, native tests, build, grammar workload or browser gate.",
+    "The workspace outage interrupted assessment. All persisted candidate and request preimage hashes were rechecked on resumption. Original /tmp lifecycle logs were reset and unavailable; their RED/GREEN outcomes are attributed only to the preserved independent review.",
+    "Native 56-cell matrix, eight caption/documentation receipts, release-bundle, full integration and sequential phase gates remain unaccepted. Queued, cancelled, killed and partial runs are not passes.",
+    "The examples TS6059 build-boundary repair and shared support work are parent-owned and outside this response.",
+    "Source review and finite unit regressions do not establish universal rendered geometry correctness."
+  ],
+  "phaseAccepted": false,
+  "productionAccepted": false,
+  "receivingComplete": false
+}

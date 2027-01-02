@@ -1358,7 +1358,10 @@
         "packages/mermaid/src/tests/structuralSvg.ts",
         "packages/mermaid/src/tests/structuralSvg.spec.ts",
         "packages/examples/src/example.spec.ts",
-        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+        ".build/types.ts",
+        "packages/examples/tsconfig.json",
+        "packages/examples/tsconfig.build.json"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
@@ -1395,7 +1398,10 @@
         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
         "packages/mermaid/src/tests/structuralSvg.ts",
         "packages/mermaid/src/tests/structuralSvg.spec.ts",
-        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+        ".build/types.ts",
+        "packages/examples/tsconfig.json",
+        "packages/examples/tsconfig.build.json"
       ],
       "testFirst": [
         "pnpm",

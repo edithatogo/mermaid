@@ -65,6 +65,15 @@ class ProductionTargetTests(unittest.TestCase):
         for name in ('01-basic-use-cases', '02-system-boundaries', '06-uml-relationships'):
             self.assertIn(f'e2e/diagrams/usecase/nightly-check/{name}.mmd', task['inputs'])
 
+    def test_renderer_receipts_bind_examples_type_checking_and_declarations(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-09')
+        for source in ('.build/types.ts', 'packages/examples/tsconfig.json',
+                       'packages/examples/tsconfig.build.json'):
+            with self.subTest(source=source):
+                self.assertIn(source, task['inputs'])
+                self.assertIn(source, task['writes'])
+
     def test_browser_acceptance_checks_native_source_before_rendering(self):
         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
         task = next(task for task in tasks if task['id'] == 'T03-10')

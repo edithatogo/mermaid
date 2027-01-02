@@ -1,0 +1,6 @@
+{
+  "originalTrackedOnlyPatchSha256": "31b79b447f3cf29de8323e7da20f6f0f3f251e71ee6acb740b466e3f0f6cfea5",
+  "completePatchSha256": "f34bc60b55a9daeb76336eba1b618bffd1bbe011aa57dd1c6cbc25c954962148",
+  "addedUntrackedPath": "packages/examples/tsconfig.build.json",
+  "sourceBytesChanged": false
+}

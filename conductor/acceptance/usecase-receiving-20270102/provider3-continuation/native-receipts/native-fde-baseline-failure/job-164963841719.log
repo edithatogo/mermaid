@@ -1,0 +1,1766 @@
+﻿2027-01-02T08:17:18.7167271Z Current runner version: '2.338.2'
+2027-01-02T08:17:18.7186258Z ##[group]Runner Image Provisioner
+2027-01-02T08:17:18.7186920Z Hosted Compute Agent
+2027-01-02T08:17:18.7187359Z Version: 20261207.648
+2027-01-02T08:17:18.7187818Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2027-01-02T08:17:18.7188331Z Build Date: 2026-12-07T12:11:09Z
+2027-01-02T08:17:18.7188799Z Worker ID: {3e7a422e-405c-4e62-bd7f-19af89db2a76}
+2027-01-02T08:17:18.7189366Z Region: us-west-2
+2027-01-02T08:17:18.7189753Z Cloud: AWS
+2027-01-02T08:17:18.7190138Z ##[endgroup]
+2027-01-02T08:17:18.7191041Z ##[group]Operating System
+2027-01-02T08:17:18.7191459Z Ubuntu
+2027-01-02T08:17:18.7191856Z 26.04.1
+2027-01-02T08:17:18.7192230Z LTS
+2027-01-02T08:17:18.7192595Z ##[endgroup]
+2027-01-02T08:17:18.7192986Z ##[group]Runner Image
+2027-01-02T08:17:18.7193736Z Image: ubuntu-26.04
+2027-01-02T08:17:18.7194249Z Version: 20261214.36.1
+2027-01-02T08:17:18.7195130Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T08:17:18.7196278Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2027-01-02T08:17:18.7196948Z ##[endgroup]
+2027-01-02T08:17:18.7197773Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T08:17:18.7199521Z Contents: read
+2027-01-02T08:17:18.7199954Z Metadata: read
+2027-01-02T08:17:18.7200345Z ##[endgroup]
+2027-01-02T08:17:18.7201853Z Secret source: Actions
+2027-01-02T08:17:18.7202523Z Cache mode: write
+2027-01-02T08:17:18.7203097Z Prepare workflow directory
+2027-01-02T08:17:18.7484605Z Prepare all required actions
+2027-01-02T08:17:18.7537321Z Getting action download info
+2027-01-02T08:17:19.2206410Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2027-01-02T08:17:20.1068239Z Download action repository 'actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a' (SHA:1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a)
+2027-01-02T08:17:20.2355262Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+2027-01-02T08:17:20.5641978Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T08:17:20.8659390Z Complete job name: Installed plan, live Chromium and source-bound task receipts
+2027-01-02T08:17:20.9274134Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2027-01-02T08:17:20.9274913Z with:
+2027-01-02T08:17:20.9275198Z   fetch-depth: 0
+2027-01-02T08:17:20.9275482Z   submodules: recursive
+2027-01-02T08:17:20.9275778Z   persist-credentials: false
+2027-01-02T08:17:20.9276079Z   repository: edithatogo/mermaid
+2027-01-02T08:17:20.9278270Z   token: ***
+2027-01-02T08:17:20.9278543Z   ssh-strict: true
+2027-01-02T08:17:20.9278801Z   ssh-user: git
+2027-01-02T08:17:20.9279063Z   clean: true
+2027-01-02T08:17:20.9279339Z   sparse-checkout-cone-mode: true
+2027-01-02T08:17:20.9279671Z   fetch-tags: false
+2027-01-02T08:17:20.9279944Z   show-progress: true
+2027-01-02T08:17:20.9280194Z   lfs: false
+2027-01-02T08:17:20.9280471Z   set-safe-directory: true
+2027-01-02T08:17:20.9280865Z env:
+2027-01-02T08:17:20.9281143Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:17:20.9281420Z   GOMAXPROCS: 2
+2027-01-02T08:17:20.9281658Z ##[endgroup]
+2027-01-02T08:17:21.0100202Z Syncing repository: edithatogo/mermaid
+2027-01-02T08:17:21.0102494Z ##[group]Getting Git version info
+2027-01-02T08:17:21.0103287Z Working directory is '/home/runner/work/mermaid/mermaid'
+2027-01-02T08:17:21.0104730Z [command]/usr/bin/git version
+2027-01-02T08:17:21.0105232Z git version 2.56.1
+2027-01-02T08:17:21.0106708Z ##[endgroup]
+2027-01-02T08:17:21.0111897Z Temporarily overriding HOME='/home/runner/work/_temp/c17f7705-f03f-4de9-a025-4ca99cc902bc' before making global git config changes
+2027-01-02T08:17:21.0112981Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T08:17:21.0114149Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mermaid/mermaid
+2027-01-02T08:17:21.0557342Z Deleting the contents of '/home/runner/work/mermaid/mermaid'
+2027-01-02T08:17:21.0560548Z ##[group]Initializing the repository
+2027-01-02T08:17:21.0565513Z [command]/usr/bin/git init /home/runner/work/mermaid/mermaid
+2027-01-02T08:17:21.1728601Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T08:17:21.1729342Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T08:17:21.1730003Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T08:17:21.1730445Z hint: call:
+2027-01-02T08:17:21.1730708Z hint:
+2027-01-02T08:17:21.1731063Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T08:17:21.1731408Z hint:
+2027-01-02T08:17:21.1731738Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T08:17:21.1732205Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T08:17:21.1732583Z hint:
+2027-01-02T08:17:21.1732847Z hint: 	git branch -m <name>
+2027-01-02T08:17:21.1733114Z hint:
+2027-01-02T08:17:21.1733631Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T08:17:21.1746455Z Initialized empty Git repository in /home/runner/work/mermaid/mermaid/.git/
+2027-01-02T08:17:21.1756100Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/mermaid
+2027-01-02T08:17:21.1809540Z ##[endgroup]
+2027-01-02T08:17:21.1810024Z ##[group]Disabling automatic garbage collection
+2027-01-02T08:17:21.1814034Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T08:17:21.1836579Z ##[endgroup]
+2027-01-02T08:17:21.1837282Z ##[group]Setting up auth
+2027-01-02T08:17:21.1841938Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T08:17:21.1866200Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T08:17:21.5352921Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T08:17:21.5378490Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T08:17:21.5565209Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T08:17:21.5592116Z ##[endgroup]
+2027-01-02T08:17:21.5592793Z ##[group]Fetching the repository
+2027-01-02T08:17:21.5599269Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2027-01-02T08:17:41.1710374Z From https://github.com/edithatogo/mermaid
+2027-01-02T08:17:41.1711628Z  * [new branch]            conductor/context-preparation-20270102 -> origin/conductor/context-preparation-20270102
+2027-01-02T08:17:41.1712442Z  * [new branch]            conductor/mermaid-plan-20261231 -> origin/conductor/mermaid-plan-20261231
+2027-01-02T08:17:41.1742122Z  * [new branch]            conductor/production-completion-usecase-20270102 -> origin/conductor/production-completion-usecase-20270102
+2027-01-02T08:17:41.1743223Z  * [new branch]            conductor/usecase-provider2-qualification-20270102 -> origin/conductor/usecase-provider2-qualification-20270102
+2027-01-02T08:17:41.1744338Z  * [new branch]            develop    -> origin/develop
+2027-01-02T08:17:41.1745045Z  * [new branch]            docs/pedigree-community-integration-20270102 -> origin/docs/pedigree-community-integration-20270102
+2027-01-02T08:17:41.1745887Z  * [new branch]            docs/rcagent-investigation-integrations-20261228 -> origin/docs/rcagent-investigation-integrations-20261228
+2027-01-02T08:17:41.1746555Z  * [new branch]            feat/bowtie-v13-bounded-20261228 -> origin/feat/bowtie-v13-bounded-20261228
+2027-01-02T08:17:41.1747581Z  * [new branch]            fix/bpmn-message-event-endpoints-20261228 -> origin/fix/bpmn-message-event-endpoints-20261228
+2027-01-02T08:17:41.1748209Z  * [new branch]            fix/bpmn-message-membership-20270101 -> origin/fix/bpmn-message-membership-20270101
+2027-01-02T08:17:41.1748862Z  * [new branch]            review/bpmn-successor-base-20270101 -> origin/review/bpmn-successor-base-20270101
+2027-01-02T08:17:41.1749479Z  * [new branch]            test/domainstorytelling-continuations-20261228 -> origin/test/domainstorytelling-continuations-20261228
+2027-01-02T08:17:41.1751003Z [command]/usr/bin/git branch --list --remote origin/conductor/mermaid-plan-20261231
+2027-01-02T08:17:41.1751513Z   origin/conductor/mermaid-plan-20261231
+2027-01-02T08:17:41.1752270Z [command]/usr/bin/git rev-parse refs/remotes/origin/conductor/mermaid-plan-20261231
+2027-01-02T08:17:41.1770766Z fde896cb293b7d3fd41e2427086b580703387d96
+2027-01-02T08:17:41.1773115Z ##[endgroup]
+2027-01-02T08:17:41.1774037Z ##[group]Determining the checkout info
+2027-01-02T08:17:41.1774757Z ##[endgroup]
+2027-01-02T08:17:41.1777435Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T08:17:41.1820169Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T08:17:41.1838966Z ##[group]Checking out the ref
+2027-01-02T08:17:41.1841905Z [command]/usr/bin/git checkout --progress --force -B conductor/mermaid-plan-20261231 refs/remotes/origin/conductor/mermaid-plan-20261231
+2027-01-02T08:17:41.4053923Z Switched to a new branch 'conductor/mermaid-plan-20261231'
+2027-01-02T08:17:41.4058025Z branch 'conductor/mermaid-plan-20261231' set up to track 'origin/conductor/mermaid-plan-20261231'.
+2027-01-02T08:17:41.4074312Z ##[endgroup]
+2027-01-02T08:17:41.4074725Z ##[group]Setting up auth for fetching submodules
+2027-01-02T08:17:41.4079674Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T08:17:41.4110997Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2027-01-02T08:17:41.4131940Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2027-01-02T08:17:41.4159200Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-15080672@github.com:
+2027-01-02T08:17:41.4178055Z ##[endgroup]
+2027-01-02T08:17:41.4179039Z ##[group]Fetching submodules
+2027-01-02T08:17:41.4179787Z [command]/usr/bin/git submodule sync --recursive
+2027-01-02T08:17:41.4365504Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --recursive
+2027-01-02T08:17:41.4540653Z Submodule 'conductor' (https://github.com/gemini-cli-extensions/conductor.git) registered for path '.agents/plugins/conductor'
+2027-01-02T08:17:41.4558395Z Cloning into '/home/runner/work/mermaid/mermaid/.agents/plugins/conductor'...
+2027-01-02T08:17:41.9307992Z Submodule path '.agents/plugins/conductor': checked out '6e8f9a860bcdd6a2c423473c12e745200688c633'
+2027-01-02T08:17:41.9330859Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2027-01-02T08:17:41.9510443Z Entering '.agents/plugins/conductor'
+2027-01-02T08:17:41.9543635Z ##[endgroup]
+2027-01-02T08:17:41.9584693Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T08:17:41.9601766Z fde896cb293b7d3fd41e2427086b580703387d96
+2027-01-02T08:17:41.9612623Z ##[group]Removing auth
+2027-01-02T08:17:41.9613095Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T08:17:41.9633340Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T08:17:41.9806379Z Entering '.agents/plugins/conductor'
+2027-01-02T08:17:41.9845249Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T08:17:41.9860594Z http.https://github.com/.extraheader
+2027-01-02T08:17:41.9865190Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T08:17:41.9886547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T08:17:42.0058394Z Entering '.agents/plugins/conductor'
+2027-01-02T08:17:42.0095509Z ##[endgroup]
+2027-01-02T08:17:42.0275084Z ##[group]Run actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+2027-01-02T08:17:42.0275460Z with:
+2027-01-02T08:17:42.0275692Z   node-version: 24.24.0
+2027-01-02T08:17:42.0275937Z   always-auth: false
+2027-01-02T08:17:42.0276174Z   check-latest: false
+2027-01-02T08:17:42.0278275Z   token: ***
+2027-01-02T08:17:42.0278497Z env:
+2027-01-02T08:17:42.0278707Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:17:42.0278933Z   GOMAXPROCS: 2
+2027-01-02T08:17:42.0279149Z ##[endgroup]
+2027-01-02T08:17:42.1642691Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2027-01-02T08:17:42.1645060Z (node:2437) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T08:17:42.1645599Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:17:42.1647099Z ##[group]Environment details
+2027-01-02T08:17:45.1100107Z node: v24.24.0
+2027-01-02T08:17:45.1100576Z npm: 11.21.3
+2027-01-02T08:17:45.1101008Z yarn: 1.22.22
+2027-01-02T08:17:45.1101904Z ##[endgroup]
+2027-01-02T08:17:45.1214475Z ##[group]Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+2027-01-02T08:17:45.1214866Z with:
+2027-01-02T08:17:45.1215085Z   run_install: false
+2027-01-02T08:17:45.1215325Z   dest: ~/setup-pnpm
+2027-01-02T08:17:45.1215572Z   package_json_file: package.json
+2027-01-02T08:17:45.1215827Z   standalone: false
+2027-01-02T08:17:45.1216038Z env:
+2027-01-02T08:17:45.1216247Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:17:45.1216470Z   GOMAXPROCS: 2
+2027-01-02T08:17:45.1216683Z ##[endgroup]
+2027-01-02T08:17:45.1665630Z ##[group]Running self-installer...
+2027-01-02T08:17:45.4406875Z (node:2480) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T08:17:45.4407921Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:17:45.5407123Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2027-01-02T08:17:45.5482599Z Packages: +1
+2027-01-02T08:17:45.5482965Z +
+2027-01-02T08:17:45.8135155Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2027-01-02T08:17:45.8269621Z 
+2027-01-02T08:17:45.8270081Z dependencies:
+2027-01-02T08:17:45.8270451Z + pnpm 10.30.3 (12.31.0 is available)
+2027-01-02T08:17:45.8270673Z 
+2027-01-02T08:17:45.8286944Z Done in 536ms
+2027-01-02T08:17:45.8404939Z ##[endgroup]
+2027-01-02T08:17:45.8405386Z Installation Completed!
+2027-01-02T08:17:45.8488801Z ##[group]Run export EVIDENCE="$RUNNER_TEMP/mermaid-conductor-acceptance"
+2027-01-02T08:17:45.8489261Z [36;1mexport EVIDENCE="$RUNNER_TEMP/mermaid-conductor-acceptance"[0m
+2027-01-02T08:17:45.8489573Z [36;1mprintf '%s\n' "EVIDENCE=$EVIDENCE" >> "$GITHUB_ENV"[0m
+2027-01-02T08:17:45.8489818Z [36;1mmkdir -p "$EVIDENCE"[0m
+2027-01-02T08:17:45.8490021Z [36;1mtest "$(pnpm --version)" = '10.30.3'[0m
+2027-01-02T08:17:45.8490227Z [36;1m{[0m
+2027-01-02T08:17:45.8490392Z [36;1m  git rev-parse HEAD[0m
+2027-01-02T08:17:45.8490592Z [36;1m  git submodule status --recursive[0m
+2027-01-02T08:17:45.8490801Z [36;1m  node --version[0m
+2027-01-02T08:17:45.8490975Z [36;1m  npm --version[0m
+2027-01-02T08:17:45.8491142Z [36;1m  pnpm --version[0m
+2027-01-02T08:17:45.8491310Z [36;1m  python3 --version[0m
+2027-01-02T08:17:45.8491502Z [36;1m} 2>&1 | tee "$EVIDENCE/environment.log"[0m
+2027-01-02T08:17:46.0519683Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:17:46.0520021Z env:
+2027-01-02T08:17:46.0520190Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:17:46.0520513Z   GOMAXPROCS: 2
+2027-01-02T08:17:46.0520708Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:17:46.0520931Z ##[endgroup]
+2027-01-02T08:17:46.5061948Z fde896cb293b7d3fd41e2427086b580703387d96
+2027-01-02T08:17:46.5271800Z  6e8f9a860bcdd6a2c423473c12e745200688c633 .agents/plugins/conductor (conductor-v0.4.1-18-g6e8f9a8)
+2027-01-02T08:17:46.5310318Z v24.24.0
+2027-01-02T08:17:46.5875512Z 11.21.3
+2027-01-02T08:17:46.7818435Z 10.30.3
+2027-01-02T08:17:46.7887274Z Python 3.14.4
+2027-01-02T08:17:46.7921198Z ##[group]Run bash scripts/bootstrap-conductor.sh 2>&1 | tee "$EVIDENCE/bootstrap.log"
+2027-01-02T08:17:46.7921682Z [36;1mbash scripts/bootstrap-conductor.sh 2>&1 | tee "$EVIDENCE/bootstrap.log"[0m
+2027-01-02T08:17:46.7922037Z [36;1mpython3 scripts/conductor-doctor.py --mode installed \[0m
+2027-01-02T08:17:46.7922333Z [36;1m  --report "$EVIDENCE/installed-doctor.json"[0m
+2027-01-02T08:17:46.7922656Z [36;1mpython3 scripts/conductor-task.py --check 2>&1 | tee "$EVIDENCE/catalog.log"[0m
+2027-01-02T08:17:46.7923105Z [36;1mpython3 scripts/generate-task-pages.py --check 2>&1 | tee "$EVIDENCE/task-pages.log"[0m
+2027-01-02T08:17:46.7923659Z [36;1mbash -n scripts/bootstrap-conductor.sh[0m
+2027-01-02T08:17:46.7923929Z [36;1mpython3 - <<'PY'[0m
+2027-01-02T08:17:46.7924103Z [36;1mimport hashlib[0m
+2027-01-02T08:17:46.7924265Z [36;1mimport json[0m
+2027-01-02T08:17:46.7924437Z [36;1mfrom pathlib import Path[0m
+2027-01-02T08:17:46.7924621Z [36;1m[0m
+2027-01-02T08:17:46.7924890Z [36;1mfor root in (Path('validation'), Path('conductor/acceptance/20261231'),[0m
+2027-01-02T08:17:46.7925196Z [36;1m             Path('conductor/acceptance/20270101'),[0m
+2027-01-02T08:17:46.7925449Z [36;1m             Path('conductor/acceptance/t02-20270101'),[0m
+2027-01-02T08:17:46.7925720Z [36;1m             Path('conductor/acceptance/production-20270101'),[0m
+2027-01-02T08:17:46.7926009Z [36;1m             Path('conductor/acceptance/carepath-20270101'),[0m
+2027-01-02T08:17:46.7926316Z [36;1m             Path('conductor/acceptance/reconciliation-20270101')):[0m
+2027-01-02T08:17:46.7926629Z [36;1m    inventory = root / 'sha256.json'[0m
+2027-01-02T08:17:46.7926886Z [36;1m    expected = json.loads(inventory.read_text())[0m
+2027-01-02T08:17:46.7927199Z [36;1m    actual_paths = {str(path.relative_to(root)) for path in root.rglob('*')[0m
+2027-01-02T08:17:46.7927511Z [36;1m                    if path.is_file() and path != inventory}[0m
+2027-01-02T08:17:46.7927824Z [36;1m    if not isinstance(expected, dict) or set(expected) != actual_paths:[0m
+2027-01-02T08:17:46.7928177Z [36;1m        raise SystemExit(f'{root}: evidence inventory is incomplete or stale')[0m
+2027-01-02T08:17:46.7928489Z [36;1m    for relative, digest in expected.items():[0m
+2027-01-02T08:17:46.7928733Z [36;1m        path = root / relative[0m
+2027-01-02T08:17:46.7929016Z [36;1m        if (path.is_symlink() or not path.resolve().is_relative_to(root.resolve())[0m
+2027-01-02T08:17:46.7929370Z [36;1m                or hashlib.sha256(path.read_bytes()).hexdigest() != digest):[0m
+2027-01-02T08:17:46.7929705Z [36;1m            raise SystemExit(f'{path}: retained evidence bytes changed')[0m
+2027-01-02T08:17:46.7930032Z [36;1m    print(f'{root}: verified {len(expected)} retained evidence files')[0m
+2027-01-02T08:17:46.7930467Z [36;1mPY[0m
+2027-01-02T08:17:46.7960895Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:17:46.7961150Z env:
+2027-01-02T08:17:46.7961304Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:17:46.7961487Z   GOMAXPROCS: 2
+2027-01-02T08:17:46.7961684Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:17:46.7961975Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:17:46.7962226Z ##[endgroup]
+2027-01-02T08:17:46.8459856Z {
+2027-01-02T08:17:46.8460154Z   "schemaVersion": 1,
+2027-01-02T08:17:46.8460368Z   "status": "verified",
+2027-01-02T08:17:46.8460647Z   "pinnedRevision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+2027-01-02T08:17:46.8461100Z   "diagnostics": []
+2027-01-02T08:17:46.8461272Z }
+2027-01-02T08:17:47.2653799Z {"bridge": ".agents/conductor-gemini-bridge", "commands": ["status", "implement", "review", "revert", "newTrack", "setup"], "globalRegistration": "not performed"}
+2027-01-02T08:17:47.3247020Z {
+2027-01-02T08:17:47.3247318Z   "schemaVersion": 1,
+2027-01-02T08:17:47.3247647Z   "mode": "installed",
+2027-01-02T08:17:47.3247929Z   "status": "installed",
+2027-01-02T08:17:47.3248176Z   "diagnostics": [],
+2027-01-02T08:17:47.3248714Z   "limitations": [
+2027-01-02T08:17:47.3249123Z     "No parser, full build, browser, provider or new-diagram acceptance is implied."
+2027-01-02T08:17:47.3249481Z   ]
+2027-01-02T08:17:47.3249699Z }
+2027-01-02T08:17:47.3316133Z Conductor submodule pinned to 6e8f9a860bcdd6a2c423473c12e745200688c633.
+2027-01-02T08:17:47.3316758Z Context pointers and the project-local Gemini compatibility bridge are ready.
+2027-01-02T08:17:47.3317395Z The symlink does not register an extension globally. Use --register-gemini when Gemini CLI is installed.
+2027-01-02T08:17:47.3318106Z Install the verification toolchain with: npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+2027-01-02T08:17:47.3856331Z {
+2027-01-02T08:17:47.3856669Z   "schemaVersion": 1,
+2027-01-02T08:17:47.3856995Z   "mode": "installed",
+2027-01-02T08:17:47.3857228Z   "status": "installed",
+2027-01-02T08:17:47.3857453Z   "diagnostics": [],
+2027-01-02T08:17:47.3857685Z   "limitations": [
+2027-01-02T08:17:47.3858097Z     "No parser, full build, browser, provider or new-diagram acceptance is implied."
+2027-01-02T08:17:47.3858429Z   ]
+2027-01-02T08:17:47.3858637Z }
+2027-01-02T08:17:47.4331411Z {"schemaVersion": 1, "status": "valid", "tasks": 42}
+2027-01-02T08:17:47.4872081Z {
+2027-01-02T08:17:47.4872840Z   "schemaVersion": 1,
+2027-01-02T08:17:47.4873663Z   "status": "current",
+2027-01-02T08:17:47.4874221Z   "tasks": 42,
+2027-01-02T08:17:47.4874789Z   "changed": []
+2027-01-02T08:17:47.4875283Z }
+2027-01-02T08:17:47.5611967Z validation: verified 37 retained evidence files
+2027-01-02T08:17:47.5612983Z conductor/acceptance/20261231: verified 364 retained evidence files
+2027-01-02T08:17:47.5614551Z conductor/acceptance/20270101: verified 28 retained evidence files
+2027-01-02T08:17:47.5615766Z conductor/acceptance/t02-20270101: verified 146 retained evidence files
+2027-01-02T08:17:47.5616522Z conductor/acceptance/production-20270101: verified 96 retained evidence files
+2027-01-02T08:17:47.5617381Z conductor/acceptance/carepath-20270101: verified 93 retained evidence files
+2027-01-02T08:17:47.5618141Z conductor/acceptance/reconciliation-20270101: verified 3 retained evidence files
+2027-01-02T08:17:47.5683304Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee "$EVIDENCE/mermaid-install.log"
+2027-01-02T08:17:47.5684145Z [36;1mpnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee "$EVIDENCE/mermaid-install.log"[0m
+2027-01-02T08:17:47.5684682Z [36;1m# The native registry suite also renders existing canvas-backed diagrams.[0m
+2027-01-02T08:17:47.5685173Z [36;1mpnpm --filter mermaid rebuild canvas 2>&1 | tee "$EVIDENCE/canvas-build.log"[0m
+2027-01-02T08:17:47.5685930Z [36;1mpnpm --filter mermaid exec node -e "const { createCanvas } = require('canvas'); if (!createCanvas(2, 2).getContext('2d')) throw new Error('Canvas 2D initialization failed'); console.log('Canvas 2D initialized');"[0m
+2027-01-02T08:17:47.5686686Z [36;1mnpm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts \[0m
+2027-01-02T08:17:47.5687067Z [36;1m  2>&1 | tee "$EVIDENCE/harness-install.log"[0m
+2027-01-02T08:17:47.5717935Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:17:47.5718194Z env:
+2027-01-02T08:17:47.5718347Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:17:47.5718512Z   GOMAXPROCS: 2
+2027-01-02T08:17:47.5718699Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:17:47.5718984Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:17:47.5719230Z ##[endgroup]
+2027-01-02T08:17:47.7940247Z Scope: all 13 workspace projects
+2027-01-02T08:17:47.8725697Z Lockfile is up to date, resolution step is skipped
+2027-01-02T08:17:47.9523883Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2027-01-02T08:17:48.0435453Z Packages: +2210
+2027-01-02T08:17:48.0435845Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2027-01-02T08:17:48.9534018Z Progress: resolved 2210, reused 0, downloaded 229, added 134
+2027-01-02T08:17:49.9555995Z Progress: resolved 2210, reused 0, downloaded 544, added 379
+2027-01-02T08:17:50.9575274Z Progress: resolved 2210, reused 0, downloaded 752, added 484
+2027-01-02T08:17:51.9548226Z Progress: resolved 2210, reused 0, downloaded 1132, added 728
+2027-01-02T08:17:52.9566640Z Progress: resolved 2210, reused 0, downloaded 1437, added 978
+2027-01-02T08:17:53.9887231Z Progress: resolved 2210, reused 0, downloaded 1733, added 1304
+2027-01-02T08:17:54.9850032Z Progress: resolved 2210, reused 0, downloaded 2053, added 1522
+2027-01-02T08:17:55.9856441Z Progress: resolved 2210, reused 0, downloaded 2200, added 1962
+2027-01-02T08:17:56.2335398Z Progress: resolved 2210, reused 0, downloaded 2200, added 2210, done
+2027-01-02T08:17:56.7492646Z 
+2027-01-02T08:17:56.7493086Z devDependencies:
+2027-01-02T08:17:56.7493665Z + @applitools/eyes-playwright 1.48.1
+2027-01-02T08:17:56.7494005Z + @argos-ci/cli 5.0.5
+2027-01-02T08:17:56.7494288Z + @changesets/changelog-github 0.5.2
+2027-01-02T08:17:56.7494584Z + @changesets/cli 2.29.8
+2027-01-02T08:17:56.7494851Z + @codemirror/commands 6.10.4
+2027-01-02T08:17:56.7495124Z + @codemirror/language 6.12.4
+2027-01-02T08:17:56.7495446Z + @codemirror/state 6.7.1
+2027-01-02T08:17:56.7495815Z + @codemirror/view 6.43.7
+2027-01-02T08:17:56.7496084Z + @cspell/eslint-plugin 9.3.2
+2027-01-02T08:17:56.7496345Z + @eslint/js 9.35.0
+2027-01-02T08:17:56.7496612Z + @fontsource/noto-sans-sc 5.3.0
+2027-01-02T08:17:56.7496887Z + @lezer/highlight 1.2.3
+2027-01-02T08:17:56.7497158Z + @playwright/test 1.62.1
+2027-01-02T08:17:56.7497512Z + @rollup/plugin-typescript 12.1.4
+2027-01-02T08:17:56.7497922Z + @shoelace-style/shoelace 2.20.1
+2027-01-02T08:17:56.7498198Z + @types/cors 2.8.19
+2027-01-02T08:17:56.7498437Z + @types/express 5.0.6
+2027-01-02T08:17:56.7498678Z + @types/js-yaml 4.0.9
+2027-01-02T08:17:56.7498916Z + @types/jsdom 21.1.7
+2027-01-02T08:17:56.7499161Z + @types/lodash 4.17.24
+2027-01-02T08:17:56.7499415Z + @types/mdast 4.0.4
+2027-01-02T08:17:56.7499646Z + @types/node 22.20.1
+2027-01-02T08:17:56.7499942Z + @types/rollup-plugin-visualizer 5.0.3
+2027-01-02T08:17:56.7500265Z + @vitest/coverage-v8 4.1.12
+2027-01-02T08:17:56.7500527Z + @vitest/spy 4.1.12
+2027-01-02T08:17:56.7501161Z + @vitest/ui 4.1.12
+2027-01-02T08:17:56.7501399Z + ajv 8.18.0
+2027-01-02T08:17:56.7501610Z + chokidar 3.6.0
+2027-01-02T08:17:56.7501990Z + codemirror-lang-mermaid 0.5.0
+2027-01-02T08:17:56.7502284Z + concurrently 9.2.4
+2027-01-02T08:17:56.7502510Z + cors 2.8.6
+2027-01-02T08:17:56.7502723Z + cpy-cli 5.0.0
+2027-01-02T08:17:56.7502953Z + cross-env 7.0.3
+2027-01-02T08:17:56.7503195Z + cspell 9.3.2
+2027-01-02T08:17:56.7503674Z + dotenv 17.4.2
+2027-01-02T08:17:56.7503929Z + dotenv-cli 11.0.0
+2027-01-02T08:17:56.7504158Z + esbuild 0.28.2
+2027-01-02T08:17:56.7504342Z + eslint 9.35.0
+2027-01-02T08:17:56.7504627Z + eslint-config-prettier 10.1.8
+2027-01-02T08:17:56.7504932Z + eslint-plugin-compat 7.0.2
+2027-01-02T08:17:56.7505198Z + eslint-plugin-html 8.1.4
+2027-01-02T08:17:56.7505491Z + eslint-plugin-jest 29.0.1
+2027-01-02T08:17:56.7505768Z + eslint-plugin-jsdoc 61.1.12
+2027-01-02T08:17:56.7506039Z + eslint-plugin-json 4.0.1
+2027-01-02T08:17:56.7506293Z + eslint-plugin-lodash 8.0.0
+2027-01-02T08:17:56.7506580Z + eslint-plugin-markdown 5.1.0
+2027-01-02T08:17:56.7506863Z + eslint-plugin-no-only-tests 3.3.0
+2027-01-02T08:17:56.7507134Z + eslint-plugin-tsdoc 0.4.0
+2027-01-02T08:17:56.7507395Z + eslint-plugin-unicorn 62.0.0
+2027-01-02T08:17:56.7507637Z + express 5.2.1
+2027-01-02T08:17:56.7507833Z + globals 16.4.0
+2027-01-02T08:17:56.7508031Z + globby 14.1.0
+2027-01-02T08:17:56.7508515Z + husky 9.1.7
+2027-01-02T08:17:56.7508719Z + jest 30.1.3
+2027-01-02T08:17:56.7508923Z + jison 0.4.18
+2027-01-02T08:17:56.7509129Z + js-yaml 4.3.2
+2027-01-02T08:17:56.7509338Z + jsdom 26.1.0
+2027-01-02T08:17:56.7509572Z + langium-cli 4.4.0
+2027-01-02T08:17:56.7509815Z + lint-staged 16.1.6
+2027-01-02T08:17:56.7510041Z + lit 3.3.3
+2027-01-02T08:17:56.7510270Z + markdown-table 3.0.4
+2027-01-02T08:17:56.7510530Z + monocart-coverage-reports 2.12.12
+2027-01-02T08:17:56.7510769Z + nyc 17.1.0
+2027-01-02T08:17:56.7510980Z + path-browserify 1.0.1
+2027-01-02T08:17:56.7511274Z + pixelmatch 7.2.0
+2027-01-02T08:17:56.7511508Z + playwright 1.62.1
+2027-01-02T08:17:56.7511713Z + prettier 3.6.2
+2027-01-02T08:17:56.7511966Z + prettier-plugin-jsdoc 1.3.3
+2027-01-02T08:17:56.7512220Z + rimraf 6.0.1
+2027-01-02T08:17:56.7512499Z + rollup-plugin-visualizer 6.0.11
+2027-01-02T08:17:56.7512786Z + sharp 0.35.5
+2027-01-02T08:17:56.7513035Z + sirv-cli 3.0.1
+2027-01-02T08:17:56.7513297Z + start-server-and-test 2.1.5
+2027-01-02T08:17:56.7513997Z + tslib 2.8.1
+2027-01-02T08:17:56.7514205Z + tsx 4.20.6
+2027-01-02T08:17:56.7514424Z + typescript 5.8.3
+2027-01-02T08:17:56.7514674Z + typescript-eslint 8.43.0
+2027-01-02T08:17:56.7514888Z + vite 7.3.7
+2027-01-02T08:17:56.7515118Z + vite-plugin-istanbul 7.1.0
+2027-01-02T08:17:56.7515375Z + vitest 4.1.12
+2027-01-02T08:17:56.7515582Z + wait-on 9.0.4
+2027-01-02T08:17:56.7515712Z 
+2027-01-02T08:17:56.7558680Z Done in 9.1s using pnpm v10.30.3
+2027-01-02T08:17:57.1555906Z .../canvas@3.2.3/node_modules/canvas install$ prebuild-install -r napi || node-gyp rebuild
+2027-01-02T08:17:57.2215568Z .../canvas@3.2.3/node_modules/canvas install: (node:2731) [DEP0176] DeprecationWarning: fs.R_OK is deprecated, use fs.constants.R_OK instead
+2027-01-02T08:17:57.2224467Z .../canvas@3.2.3/node_modules/canvas install: (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:17:57.5143824Z .../canvas@3.2.3/node_modules/canvas install: Done
+2027-01-02T08:17:58.8784135Z Canvas 2D initialized
+2027-01-02T08:18:01.6310187Z 
+2027-01-02T08:18:01.6310780Z added 71 packages, and audited 72 packages in 3s
+2027-01-02T08:18:01.6311084Z 
+2027-01-02T08:18:01.6311204Z 18 packages are looking for funding
+2027-01-02T08:18:01.6311432Z   run `npm fund` for details
+2027-01-02T08:18:01.6372867Z 
+2027-01-02T08:18:01.6373336Z 6 vulnerabilities (5 moderate, 1 critical)
+2027-01-02T08:18:01.6373819Z 
+2027-01-02T08:18:01.6374031Z To address issues that do not require attention, run:
+2027-01-02T08:18:01.6374285Z   npm audit fix
+2027-01-02T08:18:01.6374386Z 
+2027-01-02T08:18:01.6374479Z To address all issues, run:
+2027-01-02T08:18:01.6374933Z   npm audit fix --force
+2027-01-02T08:18:01.6375045Z 
+2027-01-02T08:18:01.6375142Z Run `npm audit` for details.
+2027-01-02T08:18:01.6630336Z ##[group]Run npm exec --prefix skills/mermaid-diagram-synthesizer -- \
+2027-01-02T08:18:01.6630726Z [36;1mnpm exec --prefix skills/mermaid-diagram-synthesizer -- \[0m
+2027-01-02T08:18:01.6631111Z [36;1m  playwright install --with-deps chromium 2>&1 | tee "$EVIDENCE/chromium-install.log"[0m
+2027-01-02T08:18:01.6663081Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:18:01.6663335Z env:
+2027-01-02T08:18:01.6663629Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:18:01.6663806Z   GOMAXPROCS: 2
+2027-01-02T08:18:01.6664125Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:18:01.6664446Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:18:01.6664696Z ##[endgroup]
+2027-01-02T08:18:02.1822691Z Installing dependencies...
+2027-01-02T08:18:02.1928101Z Switching to root user to install dependencies...
+2027-01-02T08:18:02.3205330Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2027-01-02T08:18:02.3379721Z Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+2027-01-02T08:18:02.3403764Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2027-01-02T08:18:02.3443682Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2027-01-02T08:18:02.3465154Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2027-01-02T08:18:02.3975987Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1095 kB]
+2027-01-02T08:18:02.4022444Z Get:14 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2027-01-02T08:18:02.4161785Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [239 kB]
+2027-01-02T08:18:02.4201815Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [823 kB]
+2027-01-02T08:18:02.4278373Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [188 kB]
+2027-01-02T08:18:02.4309392Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [793 kB]
+2027-01-02T08:18:02.4380902Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+2027-01-02T08:18:02.4387471Z Get:23 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [257 kB]
+2027-01-02T08:18:02.4410676Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2027-01-02T08:18:02.4448692Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+2027-01-02T08:18:02.4465162Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [924 kB]
+2027-01-02T08:18:02.4530411Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [198 kB]
+2027-01-02T08:18:02.4573909Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [631 kB]
+2027-01-02T08:18:02.4635502Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [129 kB]
+2027-01-02T08:18:02.4667055Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [754 kB]
+2027-01-02T08:18:02.4731563Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [159 kB]
+2027-01-02T08:18:02.4765762Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [33.9 kB]
+2027-01-02T08:18:02.4789353Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [6368 B]
+2027-01-02T08:18:02.5106332Z Get:24 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [239 kB]
+2027-01-02T08:18:02.5480029Z Get:25 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1191 B]
+2027-01-02T08:18:11.8760398Z Fetched 7093 kB in 1s (13.0 MB/s)
+2027-01-02T08:18:12.4841894Z Reading package lists...
+2027-01-02T08:18:12.5057899Z Reading package lists...
+2027-01-02T08:18:12.6200506Z Building dependency tree...
+2027-01-02T08:18:12.6208565Z Reading state information...
+2027-01-02T08:18:12.6492254Z libasound2t64 is already the newest version (1.2.15.3-1ubuntu1.3).
+2027-01-02T08:18:12.6492798Z libasound2t64 set to manually installed.
+2027-01-02T08:18:12.6493220Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2027-01-02T08:18:12.6493889Z libatk-bridge2.0-0t64 set to manually installed.
+2027-01-02T08:18:12.6494252Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2027-01-02T08:18:12.6494593Z libatk1.0-0t64 set to manually installed.
+2027-01-02T08:18:12.6494897Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2027-01-02T08:18:12.6495202Z libatspi2.0-0t64 set to manually installed.
+2027-01-02T08:18:12.6495505Z libcairo2 is already the newest version (1.18.4-3).
+2027-01-02T08:18:12.6495766Z libcairo2 set to manually installed.
+2027-01-02T08:18:12.6496054Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.6).
+2027-01-02T08:18:12.6496333Z libcups2t64 set to manually installed.
+2027-01-02T08:18:12.6496617Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4.1).
+2027-01-02T08:18:12.6497081Z libdbus-1-3 set to manually installed.
+2027-01-02T08:18:12.6497376Z libdrm2 is already the newest version (2.4.134-3~ubuntu0.26.04.1).
+2027-01-02T08:18:12.6497656Z libdrm2 set to manually installed.
+2027-01-02T08:18:12.6497929Z libgbm1 is already the newest version (26.2.4-1ubuntu1~26.04.1).
+2027-01-02T08:18:12.6498196Z libgbm1 set to manually installed.
+2027-01-02T08:18:12.6498471Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2027-01-02T08:18:12.6498774Z libglib2.0-0t64 set to manually installed.
+2027-01-02T08:18:12.6499065Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2027-01-02T08:18:12.6499331Z libnspr4 set to manually installed.
+2027-01-02T08:18:12.6499603Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2027-01-02T08:18:12.6499857Z libnss3 set to manually installed.
+2027-01-02T08:18:12.6500160Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2027-01-02T08:18:12.6500427Z libx11-6 set to manually installed.
+2027-01-02T08:18:12.6500694Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2027-01-02T08:18:12.6500954Z libxcb1 set to manually installed.
+2027-01-02T08:18:12.6501235Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2027-01-02T08:18:12.6501526Z libxcomposite1 set to manually installed.
+2027-01-02T08:18:12.6501801Z libxdamage1 is already the newest version (1:1.1.7-1).
+2027-01-02T08:18:12.6502059Z libxdamage1 set to manually installed.
+2027-01-02T08:18:12.6502425Z libxext6 is already the newest version (2:1.3.4-1build3).
+2027-01-02T08:18:12.6502685Z libxext6 set to manually installed.
+2027-01-02T08:18:12.6502966Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2027-01-02T08:18:12.6503247Z libxfixes3 set to manually installed.
+2027-01-02T08:18:12.6503708Z libxkbcommon0 is already the newest version (1.13.1-1).
+2027-01-02T08:18:12.6504017Z libxkbcommon0 set to manually installed.
+2027-01-02T08:18:12.6504303Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2027-01-02T08:18:12.6504575Z libxrandr2 set to manually installed.
+2027-01-02T08:18:12.6504857Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2027-01-02T08:18:12.6505220Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2027-01-02T08:18:12.6505623Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2027-01-02T08:18:12.6505905Z libfontconfig1 set to manually installed.
+2027-01-02T08:18:12.6506211Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2027-01-02T08:18:12.6506504Z libfreetype6 set to manually installed.
+2027-01-02T08:18:12.6506805Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2027-01-02T08:18:12.6507264Z fonts-liberation set to manually installed.
+2027-01-02T08:18:12.6915562Z Solving dependencies...
+2027-01-02T08:18:12.7770237Z The following additional packages will be installed:
+2027-01-02T08:18:12.7774865Z   libpangocairo-1.0-0 libpangoft2-1.0-0 xfonts-encodings xfonts-utils
+2027-01-02T08:18:12.7782078Z Recommended packages:
+2027-01-02T08:18:12.7782603Z   fonts-ipafont-mincho fonts-tlwg-loma
+2027-01-02T08:18:12.8507692Z The following NEW packages will be installed:
+2027-01-02T08:18:12.8508100Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2027-01-02T08:18:12.8516407Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2027-01-02T08:18:12.8516762Z   xfonts-utils
+2027-01-02T08:18:12.8522232Z The following packages will be upgraded:
+2027-01-02T08:18:12.8527275Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2027-01-02T08:18:12.8703873Z 3 upgraded, 9 newly installed, 0 to remove and 104 not upgraded.
+2027-01-02T08:18:12.8704267Z Need to get 22.2 MB of archives.
+2027-01-02T08:18:12.8704606Z After this operation, 80.2 MB of additional disk space will be used.
+2027-01-02T08:18:12.8704959Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2027-01-02T08:18:12.8855462Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2027-01-02T08:18:12.9260342Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2027-01-02T08:18:12.9802298Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2027-01-02T08:18:12.9847625Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2027-01-02T08:18:13.0161616Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2027-01-02T08:18:13.1802432Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+2027-01-02T08:18:13.1834489Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+2027-01-02T08:18:13.1872555Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+2027-01-02T08:18:13.1920158Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2027-01-02T08:18:13.1980933Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2027-01-02T08:18:13.2012495Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2027-01-02T08:18:13.2065768Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2027-01-02T08:18:14.1630187Z Fetched 22.2 MB in 0s (63.4 MB/s)
+2027-01-02T08:18:14.2446071Z Selecting previously unselected package fonts-ipafont-gothic.
+2027-01-02T08:18:14.2925244Z (Reading database ... 
+2027-01-02T08:18:14.2925514Z (Reading database ... 5%
+2027-01-02T08:18:14.2925762Z (Reading database ... 10%
+2027-01-02T08:18:14.2925966Z (Reading database ... 15%
+2027-01-02T08:18:14.2926147Z (Reading database ... 20%
+2027-01-02T08:18:14.2926327Z (Reading database ... 25%
+2027-01-02T08:18:14.2926510Z (Reading database ... 30%
+2027-01-02T08:18:14.2926696Z (Reading database ... 35%
+2027-01-02T08:18:14.2926877Z (Reading database ... 40%
+2027-01-02T08:18:14.2927057Z (Reading database ... 45%
+2027-01-02T08:18:14.2927244Z (Reading database ... 50%
+2027-01-02T08:18:14.7657218Z (Reading database ... 55%
+2027-01-02T08:18:14.8166713Z (Reading database ... 60%
+2027-01-02T08:18:14.9074795Z (Reading database ... 65%
+2027-01-02T08:18:15.0064861Z (Reading database ... 70%
+2027-01-02T08:18:15.1095170Z (Reading database ... 75%
+2027-01-02T08:18:15.8642264Z (Reading database ... 80%
+2027-01-02T08:18:16.7343071Z (Reading database ... 85%
+2027-01-02T08:18:17.2530712Z (Reading database ... 90%
+2027-01-02T08:18:18.0973030Z (Reading database ... 95%
+2027-01-02T08:18:18.0973297Z (Reading database ... 100%
+2027-01-02T08:18:18.0973815Z (Reading database ... 214573 files and directories currently installed.)
+2027-01-02T08:18:18.1017399Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2027-01-02T08:18:18.1088346Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2027-01-02T08:18:18.2378310Z Selecting previously unselected package fonts-freefont-ttf.
+2027-01-02T08:18:18.2478316Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2027-01-02T08:18:18.2480762Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2027-01-02T08:18:18.3450327Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2027-01-02T08:18:18.3548909Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2027-01-02T08:18:18.3551922Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2027-01-02T08:18:18.3688949Z Selecting previously unselected package fonts-unifont.
+2027-01-02T08:18:18.3785276Z Preparing to unpack .../03-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2027-01-02T08:18:18.3788627Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2027-01-02T08:18:18.4708741Z Selecting previously unselected package fonts-wqy-zenhei.
+2027-01-02T08:18:18.4806174Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2027-01-02T08:18:18.4905624Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2027-01-02T08:18:18.5741922Z Preparing to unpack .../05-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2027-01-02T08:18:18.6055373Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2027-01-02T08:18:18.6307429Z Preparing to unpack .../06-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2027-01-02T08:18:18.6321212Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2027-01-02T08:18:18.6558241Z Preparing to unpack .../07-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2027-01-02T08:18:18.6570605Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2027-01-02T08:18:18.6720256Z Selecting previously unselected package xfonts-encodings.
+2027-01-02T08:18:18.6815897Z Preparing to unpack .../08-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2027-01-02T08:18:18.6818560Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2027-01-02T08:18:18.6977553Z Selecting previously unselected package xfonts-utils.
+2027-01-02T08:18:18.7072253Z Preparing to unpack .../09-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2027-01-02T08:18:18.7075814Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2027-01-02T08:18:18.7347171Z Selecting previously unselected package xfonts-cyrillic.
+2027-01-02T08:18:18.7461932Z Preparing to unpack .../10-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2027-01-02T08:18:18.7466619Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2027-01-02T08:18:18.7641504Z Selecting previously unselected package xfonts-scalable.
+2027-01-02T08:18:18.7734394Z Preparing to unpack .../11-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2027-01-02T08:18:18.7736951Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2027-01-02T08:18:18.7990602Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2027-01-02T08:18:18.8000428Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2027-01-02T08:18:18.8092931Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2027-01-02T08:18:18.8101409Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2027-01-02T08:18:18.8111184Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2027-01-02T08:18:18.8120444Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2027-01-02T08:18:18.8158440Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2027-01-02T08:18:18.8165994Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2027-01-02T08:18:18.8172861Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2027-01-02T08:18:18.8180794Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2027-01-02T08:18:18.8189974Z Setting up xfonts-utils (1:7.7+7build1) ...
+2027-01-02T08:18:18.8222871Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2027-01-02T08:18:18.9250479Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2027-01-02T08:18:18.9513172Z Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+2027-01-02T08:18:23.2458734Z Processing triggers for man-db (2.13.1-1build1) ...
+2027-01-02T08:18:23.2768999Z Not building database; man-db/auto-update is not 'true'.
+2027-01-02T08:18:23.2779847Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2027-01-02T08:18:24.1869132Z 
+2027-01-02T08:18:24.1869612Z Running kernel seems to be up-to-date.
+2027-01-02T08:18:24.1870023Z 
+2027-01-02T08:18:24.1870124Z Restarting services...
+2027-01-02T08:18:24.1935833Z 
+2027-01-02T08:18:24.1936264Z Service restarts being deferred:
+2027-01-02T08:18:24.1940137Z  systemctl restart hosted-compute-agent.service
+2027-01-02T08:18:24.1940333Z 
+2027-01-02T08:18:24.1940524Z No containers need to be restarted.
+2027-01-02T08:18:24.1940701Z 
+2027-01-02T08:18:24.1941169Z No user sessions are running outdated binaries.
+2027-01-02T08:18:24.1941328Z 
+2027-01-02T08:18:24.1941526Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2027-01-02T08:18:24.9526844Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2027-01-02T08:18:25.2971776Z |                                                                                |   0% of 199.3 MiB
+2027-01-02T08:18:25.4259944Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+2027-01-02T08:18:25.5625140Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+2027-01-02T08:18:25.7110897Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+2027-01-02T08:18:25.9109351Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+2027-01-02T08:18:26.0720429Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+2027-01-02T08:18:26.2719560Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+2027-01-02T08:18:26.5130658Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+2027-01-02T08:18:26.6939710Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+2027-01-02T08:18:26.8064049Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+2027-01-02T08:18:26.9595618Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+2027-01-02T08:18:29.4969909Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+2027-01-02T08:18:29.4973771Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2027-01-02T08:18:29.7942328Z |                                                                                |   0% of 2.2 MiB
+2027-01-02T08:18:29.8076011Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2027-01-02T08:18:29.8135632Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2027-01-02T08:18:29.8179104Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2027-01-02T08:18:29.8194074Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2027-01-02T08:18:29.8206368Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2027-01-02T08:18:29.8238093Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2027-01-02T08:18:29.8244736Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2027-01-02T08:18:29.8253721Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2027-01-02T08:18:29.8266805Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2027-01-02T08:18:29.8274448Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2027-01-02T08:18:29.8683134Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2027-01-02T08:18:29.8685985Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2027-01-02T08:18:30.2015430Z |                                                                                |   0% of 125.7 MiB
+2027-01-02T08:18:30.3302881Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2027-01-02T08:18:30.4023408Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2027-01-02T08:18:30.4647122Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2027-01-02T08:18:30.5383747Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2027-01-02T08:18:30.6340453Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2027-01-02T08:18:30.7010722Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2027-01-02T08:18:30.7793805Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2027-01-02T08:18:30.9441154Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2027-01-02T08:18:31.0256858Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2027-01-02T08:18:31.1019579Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2027-01-02T08:18:32.9381830Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2027-01-02T08:18:32.9571550Z ##[group]Run python3 - <<'PY' 2>&1 | tee "$EVIDENCE/browser-preflight.log"
+2027-01-02T08:18:32.9571966Z [36;1mpython3 - <<'PY' 2>&1 | tee "$EVIDENCE/browser-preflight.log"[0m
+2027-01-02T08:18:32.9572235Z [36;1mimport importlib.util[0m
+2027-01-02T08:18:32.9572421Z [36;1mimport json[0m
+2027-01-02T08:18:32.9572582Z [36;1mimport os[0m
+2027-01-02T08:18:32.9572753Z [36;1mfrom pathlib import Path[0m
+2027-01-02T08:18:32.9572954Z [36;1mimport subprocess[0m
+2027-01-02T08:18:32.9573126Z [36;1m[0m
+2027-01-02T08:18:32.9573275Z [36;1mroot = Path.cwd()[0m
+2027-01-02T08:18:32.9573736Z [36;1mspec = importlib.util.spec_from_file_location('acceptance_preflight',[0m
+2027-01-02T08:18:32.9574240Z [36;1m                                             root / 'scripts/acceptance-preflight.py')[0m
+2027-01-02T08:18:32.9574540Z [36;1mmodule = importlib.util.module_from_spec(spec)[0m
+2027-01-02T08:18:32.9574789Z [36;1mspec.loader.exec_module(module)[0m
+2027-01-02T08:18:32.9575059Z [36;1mstatus, diagnostic = module.probe_browser(root)[0m
+2027-01-02T08:18:32.9575287Z [36;1mreport = {[0m
+2027-01-02T08:18:32.9575455Z [36;1m    'schemaVersion': 1,[0m
+2027-01-02T08:18:32.9575771Z [36;1m    'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),[0m
+2027-01-02T08:18:32.9576185Z [36;1m    'scope': 'Actual browser-only preflight probe; not full T04-07 readiness',[0m
+2027-01-02T08:18:32.9576484Z [36;1m    'browser': status,[0m
+2027-01-02T08:18:32.9576668Z [36;1m    'diagnostic': diagnostic,[0m
+2027-01-02T08:18:32.9576879Z [36;1m    'providerInvoked': False,[0m
+2027-01-02T08:18:32.9577099Z [36;1m    'productionDiagramAcceptance': False,[0m
+2027-01-02T08:18:32.9577307Z [36;1m}[0m
+2027-01-02T08:18:32.9577534Z [36;1m(Path(os.environ['EVIDENCE']) / 'browser-preflight.json').write_text([0m
+2027-01-02T08:18:32.9577832Z [36;1m    json.dumps(report, indent=2) + '\n')[0m
+2027-01-02T08:18:32.9578062Z [36;1mprint(json.dumps(report, indent=2))[0m
+2027-01-02T08:18:32.9578280Z [36;1mif status != 'smoke_pass':[0m
+2027-01-02T08:18:32.9578561Z [36;1m    raise SystemExit('The actual shared Playwright preflight probe failed')[0m
+2027-01-02T08:18:32.9578842Z [36;1mPY[0m
+2027-01-02T08:18:32.9608503Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:18:32.9608765Z env:
+2027-01-02T08:18:32.9608922Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:18:32.9609088Z   GOMAXPROCS: 2
+2027-01-02T08:18:32.9609279Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:18:32.9609564Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:18:32.9609809Z ##[endgroup]
+2027-01-02T08:18:35.2038994Z {
+2027-01-02T08:18:35.2039226Z   "schemaVersion": 1,
+2027-01-02T08:18:35.2039510Z   "sourceCommit": "fde896cb293b7d3fd41e2427086b580703387d96",
+2027-01-02T08:18:35.2039880Z   "scope": "Actual browser-only preflight probe; not full T04-07 readiness",
+2027-01-02T08:18:35.2040158Z   "browser": "smoke_pass",
+2027-01-02T08:18:35.2040366Z   "diagnostic": null,
+2027-01-02T08:18:35.2040544Z   "providerInvoked": false,
+2027-01-02T08:18:35.2040754Z   "productionDiagramAcceptance": false
+2027-01-02T08:18:35.2040945Z }
+2027-01-02T08:18:35.2126012Z ##[group]Run python3 -m unittest discover -s tests -v 2>&1 | tee "$EVIDENCE/python-tests.log"
+2027-01-02T08:18:35.2126502Z [36;1mpython3 -m unittest discover -s tests -v 2>&1 | tee "$EVIDENCE/python-tests.log"[0m
+2027-01-02T08:18:35.2126927Z [36;1mnode --experimental-strip-types --test tests/contract-integrity.test.mts \[0m
+2027-01-02T08:18:35.2127263Z [36;1m  2>&1 | tee "$EVIDENCE/contract-integrity.log"[0m
+2027-01-02T08:18:35.2156463Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:18:35.2156723Z env:
+2027-01-02T08:18:35.2156873Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:18:35.2157036Z   GOMAXPROCS: 2
+2027-01-02T08:18:35.2157233Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:18:35.2157523Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:18:35.2157769Z ##[endgroup]
+2027-01-02T08:18:35.4128099Z test_malformed_model_id_cannot_be_ready (test_acceptance_preflight.AcceptancePreflightTests.test_malformed_model_id_cannot_be_ready) ... ok
+2027-01-02T08:18:35.4508383Z test_missing_checkout_provider_and_dependencies_block (test_acceptance_preflight.AcceptancePreflightTests.test_missing_checkout_provider_and_dependencies_block) ... ok
+2027-01-02T08:18:35.4883686Z test_provider_secret_never_appears_in_diagnostics (test_acceptance_preflight.AcceptancePreflightTests.test_provider_secret_never_appears_in_diagnostics) ... ok
+2027-01-02T08:18:35.5258114Z test_rejects_pathlike_diagram_id (test_acceptance_preflight.AcceptancePreflightTests.test_rejects_pathlike_diagram_id) ... ok
+2027-01-02T08:18:35.5624034Z test_worker_requires_json_argv_not_shell_words (test_acceptance_preflight.AcceptancePreflightTests.test_worker_requires_json_argv_not_shell_words) ... ok
+2027-01-02T08:18:35.5648143Z test_canonical_override_and_managed_browser_use_shared_playwright_probe (test_acceptance_preflight.BrowserDiscoveryTests.test_canonical_override_and_managed_browser_use_shared_playwright_probe) ... ok
+2027-01-02T08:18:35.5659955Z test_launch_oserror_is_sanitized_and_blocked_without_retry (test_acceptance_preflight.BrowserDiscoveryTests.test_launch_oserror_is_sanitized_and_blocked_without_retry) ... ok
+2027-01-02T08:18:35.5674549Z test_missing_provider_prevents_browser_launch (test_acceptance_preflight.BrowserDiscoveryTests.test_missing_provider_prevents_browser_launch) ... ok
+2027-01-02T08:18:35.5686059Z test_outer_timeout_is_blocked_without_retry (test_acceptance_preflight.BrowserDiscoveryTests.test_outer_timeout_is_blocked_without_retry) ... ok
+2027-01-02T08:18:35.5701580Z test_process_failure_or_incomplete_marker_cannot_pass (test_acceptance_preflight.BrowserDiscoveryTests.test_process_failure_or_incomplete_marker_cannot_pass) ... ok
+2027-01-02T08:18:35.5712764Z test_deferred_changed_source_never_consumes_stale_response (test_agent_worker.AgentWorkerTests.test_deferred_changed_source_never_consumes_stale_response) ... ok
+2027-01-02T08:18:35.6098231Z test_deferred_cli_returns_exit_75_and_pending_json (test_agent_worker.AgentWorkerTests.test_deferred_cli_returns_exit_75_and_pending_json) ... ok
+2027-01-02T08:18:35.6117321Z test_deferred_completed_directory_is_not_reused_or_overwritten (test_agent_worker.AgentWorkerTests.test_deferred_completed_directory_is_not_reused_or_overwritten) ... ok
+2027-01-02T08:18:35.6127983Z test_deferred_duplicate_pending_identity_is_rejected (test_agent_worker.AgentWorkerTests.test_deferred_duplicate_pending_identity_is_rejected) ... ok
+2027-01-02T08:18:35.6138240Z test_deferred_submission_reuses_pending_then_accepts_bound_response (test_agent_worker.AgentWorkerTests.test_deferred_submission_reuses_pending_then_accepts_bound_response) ... ok
+2027-01-02T08:18:35.6251027Z test_exact_exchange_retains_bound_request_response_and_identity (test_agent_worker.AgentWorkerTests.test_exact_exchange_retains_bound_request_response_and_identity) ... ok
+2027-01-02T08:18:35.6470796Z test_incomplete_proposal_or_provider_is_rejected (test_agent_worker.AgentWorkerTests.test_incomplete_proposal_or_provider_is_rejected) ... ok
+2027-01-02T08:18:35.6472009Z test_invalid_request_is_rejected_without_dispatch (test_agent_worker.AgentWorkerTests.test_invalid_request_is_rejected_without_dispatch) ... ok
+2027-01-02T08:18:35.6991641Z test_path_traversal_in_task_name_or_proposed_path_is_rejected (test_agent_worker.AgentWorkerTests.test_path_traversal_in_task_name_or_proposed_path_is_rejected) ... ok
+2027-01-02T08:18:35.7049916Z test_pre_request_completion_is_rejected (test_agent_worker.AgentWorkerTests.test_pre_request_completion_is_rejected) ... ok
+2027-01-02T08:18:35.7161915Z test_rejected_response_bytes_are_retained_with_hash (test_agent_worker.AgentWorkerTests.test_rejected_response_bytes_are_retained_with_hash) ... ok
+2027-01-02T08:18:35.7278692Z test_replayed_id_or_hash_is_rejected (test_agent_worker.AgentWorkerTests.test_replayed_id_or_hash_is_rejected) ... ok
+2027-01-02T08:18:35.7337048Z test_symlink_response_is_rejected (test_agent_worker.AgentWorkerTests.test_symlink_response_is_rejected) ... ok
+2027-01-02T08:18:35.7751843Z test_timeout_keeps_failure_and_new_attempt_has_new_identity (test_agent_worker.AgentWorkerTests.test_timeout_keeps_failure_and_new_attempt_has_new_identity) ... ok
+2027-01-02T08:18:35.7781345Z test_atomic_plan_cannot_be_marked_complete_with_open_tasks (test_conductor_setup.ConductorSetupTests.test_atomic_plan_cannot_be_marked_complete_with_open_tasks) ... ok
+2027-01-02T08:18:35.7787187Z test_blocked_atomic_task_prevents_track_completion (test_conductor_setup.ConductorSetupTests.test_blocked_atomic_task_prevents_track_completion) ... ok
+2027-01-02T08:18:35.7788514Z test_bootstrap_accepts_pinned_conductor_from_local_git_mirror (test_conductor_setup.ConductorSetupTests.test_bootstrap_accepts_pinned_conductor_from_local_git_mirror)
+2027-01-02T08:18:36.3759988Z The registered URL must remain the trusted upstream, despite a local transport mirror. ... ok
+2027-01-02T08:18:36.3761149Z test_bootstrap_invokes_installed_doctor_before_success (test_conductor_setup.ConductorSetupTests.test_bootstrap_invokes_installed_doctor_before_success)
+2027-01-02T08:18:36.3762144Z Standalone bootstrap must not report ready based on a partial bridge. ... ok
+2027-01-02T08:18:36.3763268Z test_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init (test_conductor_setup.ConductorSetupTests.test_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init)
+2027-01-02T08:18:36.4169407Z A failed bootstrap must not turn an arbitrary directory into a repository. ... ok
+2027-01-02T08:18:36.4178930Z test_completed_plan_requires_every_catalogued_task_exactly_once (test_conductor_setup.ConductorSetupTests.test_completed_plan_requires_every_catalogued_task_exactly_once) ... ok
+2027-01-02T08:18:36.4515064Z test_incomplete_upstream_skills_cannot_partially_write_bridge (test_conductor_setup.ConductorSetupTests.test_incomplete_upstream_skills_cannot_partially_write_bridge) ... ok
+2027-01-02T08:18:36.4602801Z test_installed_doctor_requires_clean_submodule (test_conductor_setup.ConductorSetupTests.test_installed_doctor_requires_clean_submodule) ... ok
+2027-01-02T08:18:36.5007857Z test_installed_mode_fails_closed_when_submodule_is_missing (test_conductor_setup.ConductorSetupTests.test_installed_mode_fails_closed_when_submodule_is_missing) ... ok
+2027-01-02T08:18:36.5009280Z test_installed_submodule_requires_real_gitlink_not_ordinary_directory (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_real_gitlink_not_ordinary_directory)
+2027-01-02T08:18:36.5066578Z A copied plugin must not be accepted as an installed pinned submodule. ... ok
+2027-01-02T08:18:36.5118905Z test_installed_submodule_requires_unique_pinned_modules_url (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_unique_pinned_modules_url) ... ok
+2027-01-02T08:18:36.5427414Z test_mermaid_source_preflight_requires_pin_and_real_git_ancestry (test_conductor_setup.ConductorSetupTests.test_mermaid_source_preflight_requires_pin_and_real_git_ancestry) ... ok
+2027-01-02T08:18:36.5845813Z test_overlay_can_be_checked_without_a_conductor_installation (test_conductor_setup.ConductorSetupTests.test_overlay_can_be_checked_without_a_conductor_installation) ... ok
+2027-01-02T08:18:36.5848345Z test_registry_parser_preserves_dynamic_track_statuses (test_conductor_setup.ConductorSetupTests.test_registry_parser_preserves_dynamic_track_statuses) ... ok
+2027-01-02T08:18:36.5850826Z test_registry_parser_rejects_duplicate_dynamic_tracks (test_conductor_setup.ConductorSetupTests.test_registry_parser_rejects_duplicate_dynamic_tracks) ... ok
+2027-01-02T08:18:36.5893832Z test_registry_uses_native_conductor_track_syntax (test_conductor_setup.ConductorSetupTests.test_registry_uses_native_conductor_track_syntax) ... ok
+2027-01-02T08:18:36.5895082Z test_source_and_submodule_pins_match_track_metadata (test_conductor_setup.ConductorSetupTests.test_source_and_submodule_pins_match_track_metadata) ... ok
+2027-01-02T08:18:36.6682114Z test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass (test_conductor_tasks.TaskExecutorTests.test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass) ... ok
+2027-01-02T08:18:36.7753670Z test_a_passing_test_first_command_is_bound_to_receipt (test_conductor_tasks.TaskExecutorTests.test_a_passing_test_first_command_is_bound_to_receipt) ... ok
+2027-01-02T08:18:39.6026466Z test_bound_bundle_artifact_or_candidate_source_drift_invalidates_dependents (test_conductor_tasks.TaskExecutorTests.test_bound_bundle_artifact_or_candidate_source_drift_invalidates_dependents) ... ok
+2027-01-02T08:18:39.6820313Z test_browser_environment_is_forwarded_to_the_check (test_conductor_tasks.TaskExecutorTests.test_browser_environment_is_forwarded_to_the_check) ... ok
+2027-01-02T08:18:39.9097880Z test_browser_module_must_be_the_candidate_snapshot_entry (test_conductor_tasks.TaskExecutorTests.test_browser_module_must_be_the_candidate_snapshot_entry) ... ok
+2027-01-02T08:18:39.9969937Z test_browser_tasks_require_explicit_allowed_environment (test_conductor_tasks.TaskExecutorTests.test_browser_tasks_require_explicit_allowed_environment) ... ok
+2027-01-02T08:18:40.2119027Z test_bundle_manifest_field_requires_a_declared_normalized_input (test_conductor_tasks.TaskExecutorTests.test_bundle_manifest_field_requires_a_declared_normalized_input) ... ok
+2027-01-02T08:18:40.3257893Z test_bundle_receipt_binds_companions_all_chunks_and_candidate_source (test_conductor_tasks.TaskExecutorTests.test_bundle_receipt_binds_companions_all_chunks_and_candidate_source) ... ok
+2027-01-02T08:18:40.4845729Z test_bundle_receipt_binds_exact_generated_track_snapshots (test_conductor_tasks.TaskExecutorTests.test_bundle_receipt_binds_exact_generated_track_snapshots) ... ok
+2027-01-02T08:18:41.9321249Z test_bundle_snapshot_drift_invalidates_receipt_and_dependents (test_conductor_tasks.TaskExecutorTests.test_bundle_snapshot_drift_invalidates_receipt_and_dependents) ... ok
+2027-01-02T08:18:41.9772872Z test_candidate_source_symlink_blocks_fresh_provenance (test_conductor_tasks.TaskExecutorTests.test_candidate_source_symlink_blocks_fresh_provenance) ... ok
+2027-01-02T08:18:42.0914366Z test_capture_paths_support_loader_queries_dependencies_and_virtual_inputs (test_conductor_tasks.TaskExecutorTests.test_capture_paths_support_loader_queries_dependencies_and_virtual_inputs) ... ok
+2027-01-02T08:18:43.1377235Z test_coloured_test_counts_preserve_strict_execution_admission (test_conductor_tasks.TaskExecutorTests.test_coloured_test_counts_preserve_strict_execution_admission) ... ok
+2027-01-02T08:18:43.4388702Z test_dependencies_require_verified_evidence_not_metadata (test_conductor_tasks.TaskExecutorTests.test_dependencies_require_verified_evidence_not_metadata) ... ok
+2027-01-02T08:18:45.7213945Z test_each_selected_test_command_requires_positive_complete_execution (test_conductor_tasks.TaskExecutorTests.test_each_selected_test_command_requires_positive_complete_execution) ... ok
+2027-01-02T08:18:45.7659056Z test_eval_style_tsx_command_is_not_permitted (test_conductor_tasks.TaskExecutorTests.test_eval_style_tsx_command_is_not_permitted) ... ok
+2027-01-02T08:18:45.9162411Z test_executes_real_check_then_records_input_hash (test_conductor_tasks.TaskExecutorTests.test_executes_real_check_then_records_input_hash) ... ok
+2027-01-02T08:18:45.9599248Z test_execution_scope_values_are_strictly_validated (test_conductor_tasks.TaskExecutorTests.test_execution_scope_values_are_strictly_validated) ... ok
+2027-01-02T08:18:46.0693086Z test_failed_verification_does_not_write_a_passing_receipt (test_conductor_tasks.TaskExecutorTests.test_failed_verification_does_not_write_a_passing_receipt) ... ok
+2027-01-02T08:18:46.1570590Z test_installed_checkout_excludes_overlay_only_maintenance_tasks (test_conductor_tasks.TaskExecutorTests.test_installed_checkout_excludes_overlay_only_maintenance_tasks) ... ok
+2027-01-02T08:18:50.7278090Z test_invalid_bundle_manifest_bindings_fail_closed (test_conductor_tasks.TaskExecutorTests.test_invalid_bundle_manifest_bindings_fail_closed) ... ok
+2027-01-02T08:18:50.9087627Z test_linked_or_directory_bundle_snapshots_cannot_be_accepted (test_conductor_tasks.TaskExecutorTests.test_linked_or_directory_bundle_snapshots_cannot_be_accepted) ... ok
+2027-01-02T08:18:51.4529637Z test_missing_bundle_companions_keep_input_and_output_roles (test_conductor_tasks.TaskExecutorTests.test_missing_bundle_companions_keep_input_and_output_roles) ... ok
+2027-01-02T08:18:51.6372971Z test_missing_bundle_snapshots_block_verification_and_report_their_roles (test_conductor_tasks.TaskExecutorTests.test_missing_bundle_snapshots_block_verification_and_report_their_roles) ... ok
+2027-01-02T08:18:51.6807920Z test_missing_input_is_blocked_and_fails_closed (test_conductor_tasks.TaskExecutorTests.test_missing_input_is_blocked_and_fails_closed) ... ok
+2027-01-02T08:18:51.7238944Z test_missing_owned_output_blocks_even_with_a_passing_command (test_conductor_tasks.TaskExecutorTests.test_missing_owned_output_blocks_even_with_a_passing_command) ... ok
+2027-01-02T08:18:51.8122348Z test_missing_read_only_context_is_a_blocker_not_a_ready_task (test_conductor_tasks.TaskExecutorTests.test_missing_read_only_context_is_a_blocker_not_a_ready_task) ... ok
+2027-01-02T08:18:51.9638444Z test_mutated_owned_output_invalidates_receipt (test_conductor_tasks.TaskExecutorTests.test_mutated_owned_output_invalidates_receipt) ... ok
+2027-01-02T08:18:52.0496771Z test_next_lists_ready_implementation_even_before_outputs_exist (test_conductor_tasks.TaskExecutorTests.test_next_lists_ready_implementation_even_before_outputs_exist) ... ok
+2027-01-02T08:18:52.1350325Z test_node_builtin_contract_verification_allowed_but_not_arbitrary_scripts (test_conductor_tasks.TaskExecutorTests.test_node_builtin_contract_verification_allowed_but_not_arbitrary_scripts) ... ok
+2027-01-02T08:18:52.2668208Z test_node_tsx_loader_accepts_only_owned_gate_scripts (test_conductor_tasks.TaskExecutorTests.test_node_tsx_loader_accepts_only_owned_gate_scripts) ... ok
+2027-01-02T08:18:52.4499504Z test_per_command_test_admission_does_not_apply_to_type_or_ast_checks (test_conductor_tasks.TaskExecutorTests.test_per_command_test_admission_does_not_apply_to_type_or_ast_checks) ... ok
+2027-01-02T08:18:52.6089785Z test_read_only_context_change_invalidates_old_receipt (test_conductor_tasks.TaskExecutorTests.test_read_only_context_change_invalidates_old_receipt) ... ok
+2027-01-02T08:18:53.5157292Z test_receipt_freshness_rechecks_every_declared_test_result (test_conductor_tasks.TaskExecutorTests.test_receipt_freshness_rechecks_every_declared_test_result) ... ok
+2027-01-02T08:18:53.5585649Z test_rejects_ambiguous_double_separator_path (test_conductor_tasks.TaskExecutorTests.test_rejects_ambiguous_double_separator_path) ... ok
+2027-01-02T08:18:53.6014608Z test_rejects_cyclic_task_dependencies (test_conductor_tasks.TaskExecutorTests.test_rejects_cyclic_task_dependencies) ... ok
+2027-01-02T08:18:53.6441207Z test_rejects_redundant_dot_segment_in_owned_path (test_conductor_tasks.TaskExecutorTests.test_rejects_redundant_dot_segment_in_owned_path) ... ok
+2027-01-02T08:18:53.7297239Z test_rejects_shell_commands_and_path_escape (test_conductor_tasks.TaskExecutorTests.test_rejects_shell_commands_and_path_escape) ... ok
+2027-01-02T08:18:53.8070314Z test_reported_skipped_browser_test_cannot_pass (test_conductor_tasks.TaskExecutorTests.test_reported_skipped_browser_test_cannot_pass) ... ok
+2027-01-02T08:18:54.0631347Z test_selected_test_commands_must_be_declared_exact_unambiguous_arguments (test_conductor_tasks.TaskExecutorTests.test_selected_test_commands_must_be_declared_exact_unambiguous_arguments) ... ok
+2027-01-02T08:18:54.2145689Z test_source_changed_invalidates_prior_verification (test_conductor_tasks.TaskExecutorTests.test_source_changed_invalidates_prior_verification) ... ok
+2027-01-02T08:18:54.6232339Z test_stale_or_inconsistent_bundle_provenance_cannot_be_verified (test_conductor_tasks.TaskExecutorTests.test_stale_or_inconsistent_bundle_provenance_cannot_be_verified) ... ok
+2027-01-02T08:18:54.6658836Z test_unready_queue_reports_missing_inputs_not_just_task_names (test_conductor_tasks.TaskExecutorTests.test_unready_queue_reports_missing_inputs_not_just_task_names) ... ok
+2027-01-02T08:18:54.9039566Z test_verification_cannot_mutate_bound_chunk_or_candidate_source (test_conductor_tasks.TaskExecutorTests.test_verification_cannot_mutate_bound_chunk_or_candidate_source) ... ok
+2027-01-02T08:18:55.1363019Z test_verification_cannot_mutate_manifest_bound_snapshots (test_conductor_tasks.TaskExecutorTests.test_verification_cannot_mutate_manifest_bound_snapshots) ... ok
+2027-01-02T08:18:55.2500329Z test_a_provider_reply_cannot_postdate_the_gates_it_claims (test_final_admission.FinalAdmissionTests.test_a_provider_reply_cannot_postdate_the_gates_it_claims) ... ok
+2027-01-02T08:18:55.9970811Z test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) ... ok
+2027-01-02T08:18:56.1038882Z test_baseline_source_bytes_remain_historical (test_final_admission.FinalAdmissionTests.test_baseline_source_bytes_remain_historical) ... ok
+2027-01-02T08:18:56.3198256Z test_changed_or_missing_generated_candidate_sources_invalidate_admission (test_final_admission.FinalAdmissionTests.test_changed_or_missing_generated_candidate_sources_invalidate_admission) ... ok
+2027-01-02T08:18:57.2095223Z test_committing_later_runtime_changes_does_not_requalify_old_archive (test_final_admission.FinalAdmissionTests.test_committing_later_runtime_changes_does_not_requalify_old_archive) ... ok
+2027-01-02T08:18:57.3172439Z test_complete_consistent_contract_fixture_passes_structural_audit (test_final_admission.FinalAdmissionTests.test_complete_consistent_contract_fixture_passes_structural_audit) ... ok
+2027-01-02T08:19:00.9191315Z test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) ... ok
+2027-01-02T08:19:00.9629879Z test_completed_metadata_alone_is_not_a_pass (test_final_admission.FinalAdmissionTests.test_completed_metadata_alone_is_not_a_pass) ... ok
+2027-01-02T08:19:01.0696020Z test_each_production_fixture_requires_declared_exact_labels (test_final_admission.FinalAdmissionTests.test_each_production_fixture_requires_declared_exact_labels) ... ok
+2027-01-02T08:19:01.2822425Z test_each_rendering_phase_requires_full_native_build_before_consumer_types (test_final_admission.FinalAdmissionTests.test_each_rendering_phase_requires_full_native_build_before_consumer_types) ... ok
+2027-01-02T08:19:01.3900263Z test_existing_production_fixture_retains_mode_and_baseline_binding (test_final_admission.FinalAdmissionTests.test_existing_production_fixture_retains_mode_and_baseline_binding) ... ok
+2027-01-02T08:19:01.4980899Z test_ignored_generation_and_unrelated_caches_do_not_invalidate_admission (test_final_admission.FinalAdmissionTests.test_ignored_generation_and_unrelated_caches_do_not_invalidate_admission) ... ok
+2027-01-02T08:19:01.5475791Z test_incomplete_browser_reports_fail_even_with_phases_marked_done (test_final_admission.FinalAdmissionTests.test_incomplete_browser_reports_fail_even_with_phases_marked_done) ... ok
+2027-01-02T08:19:01.7718784Z test_later_commits_cannot_add_or_delete_authoritative_sources (test_final_admission.FinalAdmissionTests.test_later_commits_cannot_add_or_delete_authoritative_sources) ... ok
+2027-01-02T08:19:02.4181549Z test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) ... ok
+2027-01-02T08:19:02.5266008Z test_missing_provider_execution_binding_cannot_pass (test_final_admission.FinalAdmissionTests.test_missing_provider_execution_binding_cannot_pass) ... ok
+2027-01-02T08:19:02.6347894Z test_missing_quality_label_measurement_cannot_pass (test_final_admission.FinalAdmissionTests.test_missing_quality_label_measurement_cannot_pass) ... ok
+2027-01-02T08:19:02.7433890Z test_mutated_bundle_artifact_invalidates_structural_admission (test_final_admission.FinalAdmissionTests.test_mutated_bundle_artifact_invalidates_structural_admission) ... ok
+2027-01-02T08:19:02.7873014Z test_no_generated_track_is_not_a_pass (test_final_admission.FinalAdmissionTests.test_no_generated_track_is_not_a_pass) ... ok
+2027-01-02T08:19:02.8966151Z test_nonfinite_bundle_budget_cannot_be_accepted (test_final_admission.FinalAdmissionTests.test_nonfinite_bundle_budget_cannot_be_accepted) ... ok
+2027-01-02T08:19:03.0135813Z test_out_of_order_phase_commits_must_not_pass_ancestry_check (test_final_admission.FinalAdmissionTests.test_out_of_order_phase_commits_must_not_pass_ancestry_check) ... ok
+2027-01-02T08:19:03.1212496Z test_provider_response_byte_drift_invalidates_admission (test_final_admission.FinalAdmissionTests.test_provider_response_byte_drift_invalidates_admission) ... ok
+2027-01-02T08:19:03.6591006Z test_qualification_identity_and_baseline_build_cannot_drift (test_final_admission.FinalAdmissionTests.test_qualification_identity_and_baseline_build_cannot_drift) ... ok
+2027-01-02T08:19:03.7650544Z test_quality_label_corruption_cannot_pass_with_positive_counts_and_zero_violations (test_final_admission.FinalAdmissionTests.test_quality_label_corruption_cannot_pass_with_positive_counts_and_zero_violations) ... ok
+2027-01-02T08:19:03.8697346Z test_quality_label_measurements_may_have_a_different_dom_order (test_final_admission.FinalAdmissionTests.test_quality_label_measurements_may_have_a_different_dom_order) ... ok
+2027-01-02T08:19:03.9762118Z test_quality_label_multiplicity_cannot_be_reduced_to_a_set (test_final_admission.FinalAdmissionTests.test_quality_label_multiplicity_cannot_be_reduced_to_a_set) ... ok
+2027-01-02T08:19:04.0838256Z test_rehashed_provider_proposal_must_still_match_its_phase_commit (test_final_admission.FinalAdmissionTests.test_rehashed_provider_proposal_must_still_match_its_phase_commit) ... ok
+2027-01-02T08:19:04.1922313Z test_rehashed_source_manifest_cannot_omit_a_metafile_input (test_final_admission.FinalAdmissionTests.test_rehashed_source_manifest_cannot_omit_a_metafile_input) ... ok
+2027-01-02T08:19:04.3088948Z test_uncommitted_production_files_cannot_pass_on_empty_commit_receipts (test_final_admission.FinalAdmissionTests.test_uncommitted_production_files_cannot_pass_on_empty_commit_receipts) ... ok
+2027-01-02T08:19:04.7395275Z test_wrong_shape_capability_registry_cannot_silently_pass (test_final_admission.FinalAdmissionTests.test_wrong_shape_capability_registry_cannot_silently_pass) ... ok
+2027-01-02T08:19:04.7774641Z test_accessibility_suffix_comments_blank_lines_and_uniform_indent_are_allowed (test_native_example_binding.NativeExampleBindingTests.test_accessibility_suffix_comments_blank_lines_and_uniform_indent_are_allowed) ... ok
+2027-01-02T08:19:04.9251773Z test_added_statements_and_inserted_or_duplicate_annotations_are_rejected (test_native_example_binding.NativeExampleBindingTests.test_added_statements_and_inserted_or_duplicate_annotations_are_rejected) ... ok
+2027-01-02T08:19:05.0357336Z test_configuration_directives_are_not_ignored_as_comments_or_annotations (test_native_example_binding.NativeExampleBindingTests.test_configuration_directives_are_not_ignored_as_comments_or_annotations) ... ok
+2027-01-02T08:19:05.1107474Z test_duplicate_fixture_ids_and_duplicate_source_bindings_are_rejected (test_native_example_binding.NativeExampleBindingTests.test_duplicate_fixture_ids_and_duplicate_source_bindings_are_rejected) ... ok
+2027-01-02T08:19:05.1479540Z test_exact_native_examples_have_unique_hashed_bindings (test_native_example_binding.NativeExampleBindingTests.test_exact_native_examples_have_unique_hashed_bindings) ... ok
+2027-01-02T08:19:05.2578556Z test_existing_frontmatter_configuration_preserves_values_and_relative_indentation (test_native_example_binding.NativeExampleBindingTests.test_existing_frontmatter_configuration_preserves_values_and_relative_indentation) ... ok
+2027-01-02T08:19:05.2949740Z test_filename_and_hash_claims_cannot_substitute_for_native_source (test_native_example_binding.NativeExampleBindingTests.test_filename_and_hash_claims_cannot_substitute_for_native_source) ... ok
+2027-01-02T08:19:05.4408478Z test_frontmatter_cannot_be_removed_changed_or_hidden_by_a_leading_blank (test_native_example_binding.NativeExampleBindingTests.test_frontmatter_cannot_be_removed_changed_or_hidden_by_a_leading_blank) ... ok
+2027-01-02T08:19:05.4773191Z test_missing_native_file_is_a_blocked_receipt (test_native_example_binding.NativeExampleBindingTests.test_missing_native_file_is_a_blocked_receipt) ... ok
+2027-01-02T08:19:05.5861460Z test_missing_required_fixture_or_requested_example_is_rejected (test_native_example_binding.NativeExampleBindingTests.test_missing_required_fixture_or_requested_example_is_rejected) ... ok
+2027-01-02T08:19:05.8065193Z test_omitted_actors_edges_and_changed_labels_or_relationships_are_rejected (test_native_example_binding.NativeExampleBindingTests.test_omitted_actors_edges_and_changed_labels_or_relationships_are_rejected) ... ok
+2027-01-02T08:19:05.8813357Z test_uml_relationship_and_system_boundary_statements_cannot_be_dropped (test_native_example_binding.NativeExampleBindingTests.test_uml_relationship_and_system_boundary_statements_cannot_be_dropped) ... ok
+2027-01-02T08:19:05.8836878Z test_browser_acceptance_binds_all_owning_diagram_source (test_production_target.ProductionTargetTests.test_browser_acceptance_binds_all_owning_diagram_source) ... ok
+2027-01-02T08:19:05.8839816Z test_browser_acceptance_checks_native_source_before_rendering (test_production_target.ProductionTargetTests.test_browser_acceptance_checks_native_source_before_rendering) ... ok
+2027-01-02T08:19:05.8842265Z test_browser_acceptance_requires_all_caption_and_documentation_cells (test_production_target.ProductionTargetTests.test_browser_acceptance_requires_all_caption_and_documentation_cells) ... ok
+2027-01-02T08:19:05.8845002Z test_caption_receipts_bind_the_verifier_and_canonical_documentation (test_production_target.ProductionTargetTests.test_caption_receipts_bind_the_verifier_and_canonical_documentation) ... ok
+2027-01-02T08:19:05.8847168Z test_existing_independent_production_examples_are_receipt_inputs (test_production_target.ProductionTargetTests.test_existing_independent_production_examples_are_receipt_inputs) ... ok
+2027-01-02T08:19:05.8851273Z test_nine_active_tasks_bind_the_existing_production_target (test_production_target.ProductionTargetTests.test_nine_active_tasks_bind_the_existing_production_target) ... ok
+2027-01-02T08:19:05.8853784Z test_renderer_contract_runs_native_factory_integration (test_production_target.ProductionTargetTests.test_renderer_contract_runs_native_factory_integration) ... ok
+2027-01-02T08:19:05.8858921Z test_task_runner_admits_only_the_exact_caption_documentation_invocations (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_exact_caption_documentation_invocations) ... ok
+2027-01-02T08:19:05.8861258Z test_task_runner_admits_only_the_named_native_source_gate (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_named_native_source_gate) ... ok
+2027-01-02T08:19:05.8862656Z test_installed_upload_retains_caption_documentation_evidence_on_failure (test_synthesis_workflow.AcceptanceContextTests.test_installed_upload_retains_caption_documentation_evidence_on_failure) ... ok
+2027-01-02T08:19:05.8863984Z test_preparation_executes_exact_immutable_task_requests (test_synthesis_workflow.AcceptanceContextTests.test_preparation_executes_exact_immutable_task_requests)
+2027-01-02T08:19:05.9447398Z Run the real preparation step; record only its external Node boundary. ... ok
+2027-01-02T08:19:05.9448146Z test_existing_production_mode_reaches_checkpoint_validator (test_synthesis_workflow.CheckpointValidatorTests.test_existing_production_mode_reaches_checkpoint_validator)
+2027-01-02T08:19:06.1356364Z Run the workflow's real Node wrapper against a recording module. ... ok
+2027-01-02T08:19:06.3524274Z test_bounded_nonblank_quality_reopen_is_admitted (test_synthesis_workflow.SynthesisWorkflowTests.test_bounded_nonblank_quality_reopen_is_admitted) ... ok
+2027-01-02T08:19:06.4850826Z test_completed_checkpoint_still_rejects_a_provider_response (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_checkpoint_still_rejects_a_provider_response) ... ok
+2027-01-02T08:19:06.7475335Z test_completed_outcome_still_requires_independent_task_acceptance (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_outcome_still_requires_independent_task_acceptance) ... ok
+2027-01-02T08:19:07.0114318Z test_completed_replay_still_audits_receiving_source (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_replay_still_audits_receiving_source) ... ok
+2027-01-02T08:19:07.2400115Z test_completed_replay_without_reason_never_invokes_controller (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_replay_without_reason_never_invokes_controller) ... ok
+2027-01-02T08:19:07.3782728Z test_control_still_rejects_non_leaf_and_stale_heads (test_synthesis_workflow.SynthesisWorkflowTests.test_control_still_rejects_non_leaf_and_stale_heads) ... ok
+2027-01-02T08:19:07.5359107Z test_existing_control_without_reopen_still_admits_resume_and_new_track (test_synthesis_workflow.SynthesisWorkflowTests.test_existing_control_without_reopen_still_admits_resume_and_new_track) ... ok
+2027-01-02T08:19:07.8655374Z test_existing_production_mode_rejects_non_boolean_values (test_synthesis_workflow.SynthesisWorkflowTests.test_existing_production_mode_rejects_non_boolean_values) ... ok
+2027-01-02T08:19:08.0513681Z test_explicit_existing_production_mode_is_admitted_and_forwarded (test_synthesis_workflow.SynthesisWorkflowTests.test_explicit_existing_production_mode_is_admitted_and_forwarded) ... ok
+2027-01-02T08:19:08.3201263Z test_failed_original_audit_is_retained_and_blocks_controller (test_synthesis_workflow.SynthesisWorkflowTests.test_failed_original_audit_is_retained_and_blocks_controller) ... ok
+2027-01-02T08:19:08.6115293Z test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source) ... ok
+2027-01-02T08:19:08.9210000Z test_reopen_audits_original_archive_before_exact_controller_invocation (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_audits_original_archive_before_exact_controller_invocation) ... ok
+2027-01-02T08:19:09.1672018Z test_reopen_only_restores_a_completed_checkpoint (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_only_restores_a_completed_checkpoint) ... ok
+2027-01-02T08:19:09.4597977Z test_reopen_rechecks_exact_commit_identity_and_ancestry_after_restore (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rechecks_exact_commit_identity_and_ancestry_after_restore) ... ok
+2027-01-02T08:19:09.6389590Z test_reopen_rejects_changed_capability_bytes (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_capability_bytes) ... ok
+2027-01-02T08:19:09.9046446Z test_reopen_rejects_changed_or_missing_parser_distribution_inputs (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_or_missing_parser_distribution_inputs) ... ok
+2027-01-02T08:19:10.0837503Z test_reopen_rejects_changed_original_archive_bytes (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_original_archive_bytes) ... ok
+2027-01-02T08:19:10.2658678Z test_reopen_rejects_committed_original_archive_drift (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_committed_original_archive_drift) ... ok
+2027-01-02T08:19:10.4691237Z test_reopen_rejects_proof_byte_drift_hidden_by_git_text_normalization (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_proof_byte_drift_hidden_by_git_text_normalization) ... ok
+2027-01-02T08:19:10.6480773Z test_reopen_rejects_untracked_original_archive_additions (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_untracked_original_archive_additions) ... ok
+2027-01-02T08:19:11.2228586Z test_reopen_requires_bounded_reason_exact_resume_and_no_response (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_requires_bounded_reason_exact_resume_and_no_response) ... ok
+2027-01-02T08:19:11.5758948Z test_reopen_restores_exact_parser_distribution_inputs (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_restores_exact_parser_distribution_inputs) ... ok
+2027-01-02T08:19:11.9691841Z test_resume_identity_and_commit_ancestry_remain_required (test_synthesis_workflow.SynthesisWorkflowTests.test_resume_identity_and_commit_ancestry_remain_required) ... ok
+2027-01-02T08:19:11.9711926Z test_bundle_manifest_roles_are_visible_in_task_instructions (test_task_pages.TaskPagesTests.test_bundle_manifest_roles_are_visible_in_task_instructions) ... ok
+2027-01-02T08:19:12.2572625Z test_preserves_progress_only_while_contracts_are_unchanged (test_task_pages.TaskPagesTests.test_preserves_progress_only_while_contracts_are_unchanged) ... ok
+2027-01-02T08:19:12.4998607Z test_writes_idempotent_docs_and_detects_stale_pages (test_task_pages.TaskPagesTests.test_writes_idempotent_docs_and_detects_stale_pages) ... ok
+2027-01-02T08:19:12.4999044Z 
+2027-01-02T08:19:12.4999243Z ----------------------------------------------------------------------
+2027-01-02T08:19:12.4999556Z Ran 166 tests in 37.125s
+2027-01-02T08:19:12.4999672Z 
+2027-01-02T08:19:12.4999738Z OK
+2027-01-02T08:19:12.6282832Z ✔ valid complete artifact passes in a non-Git fixture (11.177736ms)
+2027-01-02T08:19:12.6322037Z ✔ rejects missing, duplicate, or malformed contract records (3.977336ms)
+2027-01-02T08:19:12.6348656Z ✔ rejects altered source content and missing files (2.685927ms)
+2027-01-02T08:19:12.6376187Z ✔ rejects changed root and Mermaid package manifests (2.837992ms)
+2027-01-02T08:19:12.6431807Z ✔ rejects changed or missing lockfile provenance (5.262856ms)
+2027-01-02T08:19:12.6453727Z ✔ rejects unrecorded pnpm lockfile even when package manager metadata is unset (1.998095ms)
+2027-01-02T08:19:12.6467187Z ✔ rejects missing manifest hashes and unsafe path traversal (1.278627ms)
+2027-01-02T08:19:12.6487575Z ✔ rejects source symlinks that escape the repository (1.738922ms)
+2027-01-02T08:19:12.6800298Z ✔ requires an existing Git ancestor when the artifact records a revision (31.434234ms)
+2027-01-02T08:19:12.6878694Z ℹ tests 9
+2027-01-02T08:19:12.6878936Z ℹ suites 0
+2027-01-02T08:19:12.6879153Z ℹ pass 9
+2027-01-02T08:19:12.6879317Z ℹ fail 0
+2027-01-02T08:19:12.6879505Z ℹ cancelled 0
+2027-01-02T08:19:12.6879731Z ℹ skipped 0
+2027-01-02T08:19:12.6879924Z ℹ todo 0
+2027-01-02T08:19:12.6880167Z ℹ duration_ms 145.056107
+2027-01-02T08:19:12.6939723Z ##[group]Run npm --prefix skills/mermaid-diagram-synthesizer run typecheck \
+2027-01-02T08:19:12.6940142Z [36;1mnpm --prefix skills/mermaid-diagram-synthesizer run typecheck \[0m
+2027-01-02T08:19:12.6940442Z [36;1m  2>&1 | tee "$EVIDENCE/harness-types.log"[0m
+2027-01-02T08:19:12.6940760Z [36;1mnpm --prefix skills/mermaid-diagram-synthesizer run format:check \[0m
+2027-01-02T08:19:12.6941058Z [36;1m  2>&1 | tee "$EVIDENCE/harness-format.log"[0m
+2027-01-02T08:19:12.6941334Z [36;1mnpm --prefix skills/mermaid-diagram-synthesizer test -- \[0m
+2027-01-02T08:19:12.6941708Z [36;1m  --reporter=default --reporter=json --outputFile="$EVIDENCE/harness-tests.json" \[0m
+2027-01-02T08:19:12.6942034Z [36;1m  2>&1 | tee "$EVIDENCE/harness-tests.log"[0m
+2027-01-02T08:19:12.6942357Z [36;1mpython3 - <<'PY'[0m
+2027-01-02T08:19:12.6942546Z [36;1mimport json[0m
+2027-01-02T08:19:12.6942711Z [36;1mimport os[0m
+2027-01-02T08:19:12.6942889Z [36;1mfrom pathlib import Path[0m
+2027-01-02T08:19:12.6943113Z [36;1m[0m
+2027-01-02T08:19:12.6943382Z [36;1mreport = json.loads((Path(os.environ['EVIDENCE']) / 'harness-tests.json').read_text())[0m
+2027-01-02T08:19:12.6944022Z [36;1mtotal = report.get('numTotalTests')[0m
+2027-01-02T08:19:12.6944431Z [36;1mif (report.get('success') is not True or not isinstance(total, int) or total <= 0[0m
+2027-01-02T08:19:12.6944780Z [36;1m        or report.get('numPassedTests') != total[0m
+2027-01-02T08:19:12.6945034Z [36;1m        or any(report.get(key, 0) != 0 for key in[0m
+2027-01-02T08:19:12.6945317Z [36;1m               ('numFailedTests', 'numPendingTests', 'numTodoTests'))):[0m
+2027-01-02T08:19:12.6945754Z [36;1m    raise SystemExit('Harness acceptance requires positive executed tests and zero failures/skips/todos')[0m
+2027-01-02T08:19:12.6946194Z [36;1mprint(f'Accepted all {total} executed harness tests; zero skipped cases.')[0m
+2027-01-02T08:19:12.6946467Z [36;1mPY[0m
+2027-01-02T08:19:12.6975360Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:19:12.6975615Z env:
+2027-01-02T08:19:12.6975780Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:19:12.6975953Z   GOMAXPROCS: 2
+2027-01-02T08:19:12.6976153Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:19:12.6976463Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:19:12.6976830Z ##[endgroup]
+2027-01-02T08:19:12.7680282Z 
+2027-01-02T08:19:12.7680694Z > @local/mermaid-diagram-synthesizer@1.0.0 typecheck
+2027-01-02T08:19:12.7681059Z > tsc --noEmit
+2027-01-02T08:19:12.7681188Z 
+2027-01-02T08:19:15.0511445Z 
+2027-01-02T08:19:15.0512106Z > @local/mermaid-diagram-synthesizer@1.0.0 format:check
+2027-01-02T08:19:15.0512555Z > prettier --check scripts tests package.json tsconfig.json vitest.config.ts
+2027-01-02T08:19:15.0512772Z 
+2027-01-02T08:19:15.1114863Z Checking formatting...
+2027-01-02T08:19:16.2703966Z All matched files use Prettier code style!
+2027-01-02T08:19:16.3663092Z 
+2027-01-02T08:19:16.3663868Z > @local/mermaid-diagram-synthesizer@1.0.0 test
+2027-01-02T08:19:16.3664518Z > vitest run --reporter=default --reporter=json --outputFile=/home/runner/work/_temp/mermaid-conductor-acceptance/harness-tests.json
+2027-01-02T08:19:16.3664859Z 
+2027-01-02T08:19:16.5539422Z 
+2027-01-02T08:19:16.5540920Z [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer[39m
+2027-01-02T08:19:16.5541340Z 
+2027-01-02T08:19:36.2684438Z  [32m✓[39m tests/orchestration.test.ts [2m([22m[2m68 tests[22m[2m)[22m[33m 19158[2mms[22m[39m
+2027-01-02T08:19:36.2685108Z      [33m[2m✓[22m[39m resolves the actual tsx loader and executes the real grammar gate [33m 352[2mms[22m[39m
+2027-01-02T08:19:36.2685768Z      [33m[2m✓[22m[39m retains the exact baseline and mode through sequential provider phases and archive [33m 483[2mms[22m[39m
+2027-01-02T08:19:36.2686869Z      [33m[2m✓[22m[39m resumes its recorded mode without a flag and rejects explicit mode drift or competing tracks [33m 553[2mms[22m[39m
+2027-01-02T08:19:36.2688014Z      [33m[2m✓[22m[39m preserves the archived bytes and earlier phases, pauses attempt three, and resumes its exact reason without a flag [33m 802[2mms[22m[39m
+2027-01-02T08:19:36.2688972Z      [33m[2m✓[22m[39m rejects an empty or oversized reason without changing repository bytes (0) [33m 411[2mms[22m[39m
+2027-01-02T08:19:36.2689792Z      [33m[2m✓[22m[39m rejects an empty or oversized reason without changing repository bytes (1) [33m 403[2mms[22m[39m
+2027-01-02T08:19:36.2690540Z      [33m[2m✓[22m[39m rejects an empty or oversized reason without changing repository bytes (2) [33m 420[2mms[22m[39m
+2027-01-02T08:19:36.2691094Z      [33m[2m✓[22m[39m rejects missing resume before mutation [33m 426[2mms[22m[39m
+2027-01-02T08:19:36.2691599Z      [33m[2m✓[22m[39m rejects wrong diagram before mutation [33m 429[2mms[22m[39m
+2027-01-02T08:19:36.2692069Z      [33m[2m✓[22m[39m rejects wrong specification before mutation [33m 431[2mms[22m[39m
+2027-01-02T08:19:36.2692505Z      [33m[2m✓[22m[39m rejects dirty tracked before mutation [33m 417[2mms[22m[39m
+2027-01-02T08:19:36.2692932Z      [33m[2m✓[22m[39m rejects dirty untracked before mutation [33m 407[2mms[22m[39m
+2027-01-02T08:19:36.2693353Z      [33m[2m✓[22m[39m rejects dirty index before mutation [33m 425[2mms[22m[39m
+2027-01-02T08:19:36.2693993Z      [33m[2m✓[22m[39m rejects active twin before mutation [33m 450[2mms[22m[39m
+2027-01-02T08:19:36.2694503Z      [33m[2m✓[22m[39m rejects an archive with exhausted without mutating it [33m 476[2mms[22m[39m
+2027-01-02T08:19:36.2695221Z      [33m[2m✓[22m[39m rejects an archive with fractional attempts without mutating it [33m 444[2mms[22m[39m
+2027-01-02T08:19:36.2695973Z      [33m[2m✓[22m[39m rejects an archive with incomplete status without mutating it [33m 443[2mms[22m[39m
+2027-01-02T08:19:36.2696524Z      [33m[2m✓[22m[39m rejects an archive with incomplete phase without mutating it [33m 432[2mms[22m[39m
+2027-01-02T08:19:36.2697045Z      [33m[2m✓[22m[39m rejects an archive with pending changes without mutating it [33m 433[2mms[22m[39m
+2027-01-02T08:19:36.2697560Z      [33m[2m✓[22m[39m rejects an archive with pending provider without mutating it [33m 436[2mms[22m[39m
+2027-01-02T08:19:36.2698234Z      [33m[2m✓[22m[39m rejects an archive with missing receipt without mutating it [33m 443[2mms[22m[39m
+2027-01-02T08:19:36.2698776Z      [33m[2m✓[22m[39m rejects an archive with reordered receipts without mutating it [33m 437[2mms[22m[39m
+2027-01-02T08:19:36.2699303Z      [33m[2m✓[22m[39m rejects an archive with blob receipt without mutating it [33m 500[2mms[22m[39m
+2027-01-02T08:19:36.2699849Z      [33m[2m✓[22m[39m rejects an archive with unrelated commit receipt without mutating it [33m 494[2mms[22m[39m
+2027-01-02T08:19:36.2700561Z      [33m[2m✓[22m[39m restores the exact archive, registry, capabilities and index after an injected history write failure [33m 490[2mms[22m[39m
+2027-01-02T08:19:36.2701270Z      [33m[2m✓[22m[39m restores the exact archive, registry, capabilities and index after an injected git commit failure [33m 508[2mms[22m[39m
+2027-01-02T08:19:36.2701942Z      [33m[2m✓[22m[39m keeps working and staged acceptance withdrawn if a later archive commit fails [33m 608[2mms[22m[39m
+2027-01-02T08:19:36.2702832Z      [33m[2m✓[22m[39m accepts 2000 Unicode code points, retains the total attempt budget, and leaves no capability when repairs fail [33m 633[2mms[22m[39m
+2027-01-02T08:19:36.2703927Z      [33m[2m✓[22m[39m preserves the existing no-flag completed archive resume behavior [33m 435[2mms[22m[39m
+2027-01-02T08:19:36.2704539Z      [33m[2m✓[22m[39m exposes the CLI flag and requires --resume before creating any track [33m 736[2mms[22m[39m
+2027-01-02T08:19:36.2705280Z      [33m[2m✓[22m[39m keeps the production manifest canonical through repeated gate writes at print width 80 [33m 518[2mms[22m[39m
+2027-01-02T08:19:36.2705961Z      [33m[2m✓[22m[39m keeps the production manifest canonical through repeated gate writes at print width 100 [33m 509[2mms[22m[39m
+2027-01-02T08:19:36.2706658Z      [33m[2m✓[22m[39m refreshes configuration context before a failed layout repair pauses, then resumes the exact request [33m 484[2mms[22m[39m
+2027-01-02T08:19:36.2707367Z      [33m[2m✓[22m[39m retains a rejected deferred response and uses the next bounded repair attempt [33m 467[2mms[22m[39m
+2027-01-02T08:19:36.2708107Z      [33m[2m✓[22m[39m checkpoints an outstanding provider without accepting a phase or consuming a repair, then resumes its exact request [33m 510[2mms[22m[39m
+2027-01-02T08:19:36.2708859Z      [33m[2m✓[22m[39m archives accepted state and persists all receipts and capability records with controlled gates [33m 360[2mms[22m[39m
+2027-01-02T08:19:36.2709488Z      [33m[2m✓[22m[39m blocks an incomplete quality-gate sequence after five attempts [33m 456[2mms[22m[39m
+2027-01-02T08:19:38.1740187Z  [32m✓[39m tests/composite-geometry.test.ts [2m([22m[2m80 tests[22m[2m)[22m[33m 1428[2mms[22m[39m
+2027-01-02T08:19:42.8855902Z  [32m✓[39m tests/context.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 4393[2mms[22m[39m
+2027-01-02T08:19:42.8856611Z      [33m[2m✓[22m[39m retains verified source provenance across snapshot and unrelated Git commits [33m 1095[2mms[22m[39m
+2027-01-02T08:19:42.8857255Z      [33m[2m✓[22m[39m keeps unchanged extracted snapshots byte-stable and refreshes changed source [33m 440[2mms[22m[39m
+2027-01-02T08:19:42.8857894Z      [33m[2m✓[22m[39m requires a real production helper call and accepts direct and namespace aliases [33m 365[2mms[22m[39m
+2027-01-02T08:19:42.8858485Z      [33m[2m✓[22m[39m bootstraps the requested gitlink when Mermaid ignores .agents [33m 750[2mms[22m[39m
+2027-01-02T08:19:43.0278155Z  [32m✓[39m tests/geometry.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+2027-01-02T08:19:46.3931519Z  [32m✓[39m tests/winding-geometry.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 2994[2mms[22m[39m
+2027-01-02T08:19:46.3932249Z      [33m[2m✓[22m[39m bounds 'large actual cubic loop' against independent native path-length probes [33m 636[2mms[22m[39m
+2027-01-02T08:19:46.3933357Z      [33m[2m✓[22m[39m bounds 'unequal scale and shear' against independent native path-length probes [33m 364[2mms[22m[39m
+2027-01-02T08:19:46.3934556Z      [33m[2m✓[22m[39m bounds 'CSS cubic override' against independent native path-length probes [33m 349[2mms[22m[39m
+2027-01-02T08:19:46.3935486Z      [33m[2m✓[22m[39m keeps the original bounded native route for an unverified browser version [33m 628[2mms[22m[39m
+2027-01-02T08:19:48.3243787Z  [32m✓[39m tests/browser-cli-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1831[2mms[22m[39m
+2027-01-02T08:19:48.3245353Z    [33m[2m✓[22m[39m samples through the actual tsx CLI and a browser-owned Vite module without host helpers (DOMMatrix) [33m 933[2mms[22m[39m
+2027-01-02T08:19:48.3246700Z    [33m[2m✓[22m[39m samples through the actual tsx CLI and a browser-owned Vite module without host helpers (SVGMatrix) [33m 897[2mms[22m[39m
+2027-01-02T08:19:58.8647041Z  [32m✓[39m tests/quality.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 10065[2mms[22m[39m
+2027-01-02T08:19:58.8647974Z      [33m[2m✓[22m[39m audits actual edge/title owners and transformed viewport clipping without excluding text [33m 1035[2mms[22m[39m
+2027-01-02T08:19:58.8648686Z      [33m[2m✓[22m[39m does not admit invalid non-node owner annotations in actual SVG text [33m 957[2mms[22m[39m
+2027-01-02T08:19:58.8649244Z      [33m[2m✓[22m[39m runs geometry positives and negative cases in Chromium [33m 458[2mms[22m[39m
+2027-01-02T08:19:58.8649834Z      [33m[2m✓[22m[39m runs all eight quality cells and both security levels with real bundle evidence [33m 2809[2mms[22m[39m
+2027-01-02T08:19:58.8650538Z      [33m[2m✓[22m[39m rejects low contrast and executed event handlers [33m 4763[2mms[22m[39m
+2027-01-02T08:19:59.7372790Z  [32m✓[39m tests/marker-geometry.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 501[2mms[22m[39m
+2027-01-02T08:19:59.9474293Z  [32m✓[39m tests/quality-core.test.ts [2m([22m[2m43 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+2027-01-02T08:20:00.4433292Z  [32m✓[39m tests/install.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 387[2mms[22m[39m
+2027-01-02T08:20:01.5501932Z  [32m✓[39m tests/browser-serialization.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 833[2mms[22m[39m
+2027-01-02T08:20:01.5502730Z      [33m[2m✓[22m[39m runs the actual tsx-transformed geometry callback without host helpers [33m 799[2mms[22m[39m
+2027-01-02T08:20:04.5144573Z  [32m✓[39m tests/grammar.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2847[2mms[22m[39m
+2027-01-02T08:20:04.5145537Z      [33m[2m✓[22m[39m terminates a synchronous hang in a separate process [33m 1009[2mms[22m[39m
+2027-01-02T08:20:04.5146340Z      [33m[2m✓[22m[39m checks 1000 valid inputs and 1000 token mutations with deterministic replay [33m 328[2mms[22m[39m
+2027-01-02T08:20:04.8158458Z  [32m✓[39m tests/production-worker.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+2027-01-02T08:20:05.3100331Z  [32m✓[39m tests/browser-preflight.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 397[2mms[22m[39m
+2027-01-02T08:20:05.6698558Z (node:19068) ExperimentalWarning: vm.USE_MAIN_CONTEXT_DEFAULT_LOADER is an experimental feature and might change at any time
+2027-01-02T08:20:05.6699133Z (Use `node --trace-warnings ...` to show where the warning was created)
+2027-01-02T08:20:05.6802900Z  [32m✓[39m tests/browser-runtime.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2027-01-02T08:20:06.0537820Z  [32m✓[39m tests/browser-launch.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2027-01-02T08:20:06.0563121Z 
+2027-01-02T08:20:06.0577883Z [2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+2027-01-02T08:20:06.0579458Z [2m      Tests [22m [1m[32m397 passed[39m[22m[90m (397)[39m
+2027-01-02T08:20:06.0580617Z [2m   Start at [22m 08:19:16
+2027-01-02T08:20:06.0581858Z [2m   Duration [22m 49.50s[2m (transform 522ms, setup 0ms, import 3.16s, tests 44.95s, environment 1ms)[22m
+2027-01-02T08:20:06.0584132Z 
+2027-01-02T08:20:06.0611128Z JSON report written to /home/runner/work/_temp/mermaid-conductor-acceptance/harness-tests.json
+2027-01-02T08:20:06.1023166Z Accepted all 397 executed harness tests; zero skipped cases.
+2027-01-02T08:20:06.1084762Z ##[group]Run pnpm build 2>&1 | tee "$EVIDENCE/mermaid-build.log"
+2027-01-02T08:20:06.1085283Z [36;1mpnpm build 2>&1 | tee "$EVIDENCE/mermaid-build.log"[0m
+2027-01-02T08:20:06.1085677Z [36;1mpnpm test:check:tsc 2>&1 | tee "$EVIDENCE/mermaid-types.log"[0m
+2027-01-02T08:20:06.1121481Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:20:06.1121736Z env:
+2027-01-02T08:20:06.1121896Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:20:06.1122063Z   GOMAXPROCS: 2
+2027-01-02T08:20:06.1122258Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:20:06.1122562Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:20:06.1122829Z ##[endgroup]
+2027-01-02T08:20:06.3089782Z 
+2027-01-02T08:20:06.3090231Z > mermaid-monorepo@10.2.4 build /home/runner/work/mermaid/mermaid
+2027-01-02T08:20:06.3090612Z > pnpm build:esbuild && pnpm build:types
+2027-01-02T08:20:06.3090752Z 
+2027-01-02T08:20:06.5189193Z 
+2027-01-02T08:20:06.5189778Z > mermaid-monorepo@10.2.4 build:esbuild /home/runner/work/mermaid/mermaid
+2027-01-02T08:20:06.5190595Z > pnpm run -r clean && node --import tsx .esbuild/build.ts
+2027-01-02T08:20:06.5190825Z 
+2027-01-02T08:20:06.7382673Z Scope: 12 of 13 workspace projects
+2027-01-02T08:20:06.7424444Z packages/parser clean$ rimraf dist src/language/generated
+2027-01-02T08:20:06.7428683Z packages/tiny clean$ rimraf dist
+2027-01-02T08:20:06.7985686Z packages/parser clean: Done
+2027-01-02T08:20:06.7991330Z packages/tiny clean: Done
+2027-01-02T08:20:06.7995416Z packages/mermaid clean$ rimraf dist
+2027-01-02T08:20:06.8505434Z packages/mermaid clean: Done
+2027-01-02T08:20:06.8509697Z packages/mermaid-layout-elk clean$ rimraf dist
+2027-01-02T08:20:06.8512127Z packages/examples clean$ rimraf dist
+2027-01-02T08:20:06.8515192Z packages/mermaid-layout-tidy-tree clean$ rimraf dist
+2027-01-02T08:20:06.8517228Z packages/mermaid-zenuml clean$ rimraf dist
+2027-01-02T08:20:06.9283003Z packages/examples clean: Done
+2027-01-02T08:20:06.9285753Z packages/mermaid-layout-tidy-tree clean: Done
+2027-01-02T08:20:06.9286562Z packages/mermaid-zenuml clean: Done
+2027-01-02T08:20:06.9302855Z packages/mermaid-layout-elk clean: Done
+2027-01-02T08:20:07.6272934Z Reading config from /home/runner/work/mermaid/mermaid/packages/parser/langium-config.json
+2027-01-02T08:20:07.7778320Z src/language/info/info.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7779814Z src/language/info/info.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7781101Z src/language/info/info.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7782434Z src/language/common/common.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7783972Z src/language/common/common.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7785278Z src/language/common/common.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7786477Z src/language/packet/packet.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7787893Z src/language/packet/packet.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7789528Z src/language/packet/packet.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7790906Z src/language/pie/pie.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7792153Z src/language/pie/pie.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7793367Z src/language/pie/pie.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7794688Z src/language/treeView/treeView.langium:33:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7795645Z src/language/treeView/treeView.langium:33:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7796631Z src/language/treeView/treeView.langium:33:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7797721Z src/language/treeView/treeView.langium:33:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7798825Z src/language/treeView/treeView.langium:33:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7800229Z src/language/treeView/treeView.langium:33:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7801677Z src/language/treeView/treeView.langium:63:6 - Found multiple assignments to 'classAnnotation' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7803035Z src/language/treeView/treeView.langium:63:41 - Found multiple assignments to 'iconAnnotation' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7805982Z src/language/treeView/treeView.langium:63:74 - Found multiple assignments to 'descAnnotation' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7807539Z src/language/architecture/architecture.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7809042Z src/language/architecture/architecture.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7810516Z src/language/architecture/architecture.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7811750Z src/language/gitGraph/gitGraph.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7813091Z src/language/gitGraph/gitGraph.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7814319Z src/language/gitGraph/gitGraph.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7815273Z src/language/gitGraph/gitGraph.langium:29:15 - Found multiple assignments to 'id' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7816830Z src/language/gitGraph/gitGraph.langium:30:18 - Found multiple assignments to 'message' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7818286Z src/language/gitGraph/gitGraph.langium:32:18 - Found multiple assignments to 'type' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7819380Z src/language/gitGraph/gitGraph.langium:42:15 - Found multiple assignments to 'id' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7820279Z src/language/gitGraph/gitGraph.langium:44:18 - Found multiple assignments to 'type' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7821203Z src/language/gitGraph/gitGraph.langium:53:15 - Found multiple assignments to 'id' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7822107Z src/language/gitGraph/gitGraph.langium:55:20 - Found multiple assignments to 'parent' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7823252Z src/language/eventmodeling/event-modeling.langium:11:6 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7824495Z src/language/eventmodeling/event-modeling.langium:11:30 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7825518Z src/language/eventmodeling/event-modeling.langium:11:54 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7826444Z src/language/radar/radar.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7827386Z src/language/radar/radar.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7828743Z src/language/radar/radar.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7830092Z src/language/treemap/treemap.langium:14:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7831449Z src/language/treemap/treemap.langium:14:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7832500Z src/language/treemap/treemap.langium:14:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7833659Z src/language/treemap/treemap.langium:14:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7834603Z src/language/treemap/treemap.langium:14:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7835502Z src/language/treemap/treemap.langium:14:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7836190Z src/language/treemap/treemap.langium:17:10 - This rule is declared but never referenced.
+2027-01-02T08:20:07.7836996Z src/language/wardley/wardley.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7837980Z src/language/wardley/wardley.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7839519Z src/language/wardley/wardley.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7840883Z src/language/wardley/wardley.langium:15:5 - Found multiple assignments to 'size' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7842191Z src/language/wardley/wardley.langium:16:7 - Found multiple assignments to 'evolution' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7843832Z src/language/cynefin/cynefin.langium:9:5 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7845157Z src/language/cynefin/cynefin.langium:9:26 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7846243Z src/language/cynefin/cynefin.langium:9:47 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7847165Z src/language/railroad/railroad.langium:64:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7848070Z src/language/railroad/railroad.langium:64:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7849048Z src/language/railroad/railroad.langium:64:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7850027Z src/language/railroad-ebnf/railroad-ebnf.langium:92:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7851006Z src/language/railroad-ebnf/railroad-ebnf.langium:92:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7852287Z src/language/railroad-ebnf/railroad-ebnf.langium:92:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7854051Z src/language/railroad-abnf/railroad-abnf.langium:68:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7855581Z src/language/railroad-abnf/railroad-abnf.langium:68:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7857058Z src/language/railroad-abnf/railroad-abnf.langium:68:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7858556Z src/language/railroad-peg/railroad-peg.langium:66:7 - Found multiple assignments to 'title' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7859729Z src/language/railroad-peg/railroad-peg.langium:66:21 - Found multiple assignments to 'accTitle' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.7860711Z src/language/railroad-peg/railroad-peg.langium:66:42 - Found multiple assignments to 'accDescr' with the '=' assignment operator. Consider using '+=' instead to prevent data loss.
+2027-01-02T08:20:07.9158080Z Writing generated files to /home/runner/work/mermaid/mermaid/packages/parser/src/language/generated
+2027-01-02T08:20:07.9619053Z [08:20:07] Langium generator finished successfully in 430ms
+2027-01-02T08:20:08.2230539Z 
+2027-01-02T08:20:08.2231546Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-XPHQ2N4R.mjs  617.0kb
+2027-01-02T08:20:08.2232634Z   packages/parser/dist/mermaid-parser.esm.min.mjs                        8.6kb
+2027-01-02T08:20:08.2233826Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-PH23P6NY.mjs    1.6kb
+2027-01-02T08:20:08.2234666Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-WYTI4FRQ.mjs    1.5kb
+2027-01-02T08:20:08.2235582Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-U4WQ7G4K.mjs    1.1kb
+2027-01-02T08:20:08.2236360Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-2HX4KIVF.mjs    1.0kb
+2027-01-02T08:20:08.2237130Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-HHWAOOFH.mjs    1.0kb
+2027-01-02T08:20:08.2237875Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-HOEJKMUD.mjs    929b 
+2027-01-02T08:20:08.2238645Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-7KMWBZBQ.mjs    911b 
+2027-01-02T08:20:08.2239423Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-4STRXUA5.mjs    842b 
+2027-01-02T08:20:08.2240187Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-JO7CTEFP.mjs    603b 
+2027-01-02T08:20:08.2241011Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-VZ4MEL6M.mjs    472b 
+2027-01-02T08:20:08.2241771Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-Q5FAOSFY.mjs    468b 
+2027-01-02T08:20:08.2242527Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-UIEFZYHD.mjs    467b 
+2027-01-02T08:20:08.2243299Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-6HDZB5KU.mjs    462b 
+2027-01-02T08:20:08.2244193Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-FFD5TW3X.mjs    460b 
+2027-01-02T08:20:08.2244996Z   ...ges/parser/dist/chunks/mermaid-parser.esm.min/chunk-VBDBZFQY.mjs    459b 
+2027-01-02T08:20:08.2245783Z   ...er/dist/chunks/mermaid-parser.esm.min/eventmodeling-KLNHFSPZ.mjs    134b 
+2027-01-02T08:20:08.2246539Z   ...ser/dist/chunks/mermaid-parser.esm.min/architecture-XVN2PK4W.mjs    132b 
+2027-01-02T08:20:08.2247345Z   ...er/dist/chunks/mermaid-parser.esm.min/railroad-abnf-ZHCFWV3F.mjs    132b 
+2027-01-02T08:20:08.2247953Z   ...and 44 more output files...
+2027-01-02T08:20:08.2248275Z 
+2027-01-02T08:20:08.2248858Z ⚡ Done in 251ms
+2027-01-02T08:20:08.2609741Z 
+2027-01-02T08:20:08.2611611Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-HKYSHE4G.mjs    1.2mb ⚠️
+2027-01-02T08:20:08.2612423Z   packages/parser/dist/mermaid-parser.esm.mjs                         12.7kb
+2027-01-02T08:20:08.2613653Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-NVEHL7LA.mjs    3.7kb
+2027-01-02T08:20:08.2614456Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-7P4DLN34.mjs    3.7kb
+2027-01-02T08:20:08.2615273Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-2H6LQHYU.mjs    2.8kb
+2027-01-02T08:20:08.2616041Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-IH5DCGO2.mjs    2.7kb
+2027-01-02T08:20:08.2616773Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-VZDWKMQM.mjs    2.6kb
+2027-01-02T08:20:08.2617528Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-AGWMLOD6.mjs    2.1kb
+2027-01-02T08:20:08.2618260Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-33HPPHYS.mjs    2.1kb
+2027-01-02T08:20:08.2619058Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-4DBKWEYP.mjs    2.0kb
+2027-01-02T08:20:08.2619877Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-NKGUL45U.mjs    1.5kb
+2027-01-02T08:20:08.2620644Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-NU4V2TIZ.mjs    1.2kb
+2027-01-02T08:20:08.2621406Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-TT7CKACC.mjs    1.2kb
+2027-01-02T08:20:08.2622243Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-7MT2XGZP.mjs    1.2kb
+2027-01-02T08:20:08.2623047Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-BKFUOHAN.mjs    1.2kb
+2027-01-02T08:20:08.2624089Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-YGT24SNI.mjs    1.2kb
+2027-01-02T08:20:08.2624865Z   packages/parser/dist/chunks/mermaid-parser.esm/chunk-ORRZG73K.mjs    1.1kb
+2027-01-02T08:20:08.2625623Z   ...arser/dist/chunks/mermaid-parser.esm/eventmodeling-VJU7HBCW.mjs   189b 
+2027-01-02T08:20:08.2626359Z   ...parser/dist/chunks/mermaid-parser.esm/architecture-HWQ7GW35.mjs   185b 
+2027-01-02T08:20:08.2627411Z   ...arser/dist/chunks/mermaid-parser.esm/railroad-abnf-53CMDBQF.mjs   185b 
+2027-01-02T08:20:08.2628044Z   ...and 44 more output files...
+2027-01-02T08:20:08.2628325Z 
+2027-01-02T08:20:08.2628755Z ⚡ Done in 291ms
+2027-01-02T08:20:08.2949184Z 
+2027-01-02T08:20:08.2950352Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-RAMNTQYX.mjs   1.2mb ⚠️
+2027-01-02T08:20:08.2951145Z   packages/parser/dist/mermaid-parser.core.mjs                        12.8kb
+2027-01-02T08:20:08.2952087Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-DLD63XB2.mjs   3.7kb
+2027-01-02T08:20:08.2952822Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-E3YSCZXL.mjs   3.7kb
+2027-01-02T08:20:08.2953730Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-XZYISZAJ.mjs   2.8kb
+2027-01-02T08:20:08.2954434Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-BYHRBQ34.mjs   2.7kb
+2027-01-02T08:20:08.2955077Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-X3ZRSEHG.mjs   2.6kb
+2027-01-02T08:20:08.2955817Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-5OA6V5VA.mjs   2.1kb
+2027-01-02T08:20:08.2956516Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-OQBY2XDC.mjs   2.1kb
+2027-01-02T08:20:08.2957221Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-2F53YG4Y.mjs   2.0kb
+2027-01-02T08:20:08.2957889Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-DSJ4ERFK.mjs   1.5kb
+2027-01-02T08:20:08.2958542Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-DF77G3OQ.mjs   1.2kb
+2027-01-02T08:20:08.2959266Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-FHXVSUQH.mjs   1.2kb
+2027-01-02T08:20:08.2959926Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-CKZEAKUV.mjs   1.2kb
+2027-01-02T08:20:08.2960621Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-AOM7LH2H.mjs   1.2kb
+2027-01-02T08:20:08.2961260Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-7ZPEQJ2F.mjs   1.2kb
+2027-01-02T08:20:08.2961892Z   packages/parser/dist/chunks/mermaid-parser.core/chunk-KAJLXDKN.mjs   1.1kb
+2027-01-02T08:20:08.2962714Z   ...rser/dist/chunks/mermaid-parser.core/eventmodeling-QR7CT3BE.mjs   189b 
+2027-01-02T08:20:08.2963376Z   ...arser/dist/chunks/mermaid-parser.core/architecture-LC7QOZUM.mjs   185b 
+2027-01-02T08:20:08.2964295Z   ...rser/dist/chunks/mermaid-parser.core/railroad-abnf-63ZTAFXO.mjs   185b 
+2027-01-02T08:20:08.2964839Z   ...and 44 more output files...
+2027-01-02T08:20:08.2965081Z 
+2027-01-02T08:20:08.2965411Z ⚡ Done in 325ms
+2027-01-02T08:20:13.9878422Z 
+2027-01-02T08:20:13.9879759Z   packages/mermaid/dist/mermaid.tiny.min.js  2.9mb ⚠️
+2027-01-02T08:20:13.9880397Z 
+2027-01-02T08:20:13.9880740Z ⚡ Done in 5684ms
+2027-01-02T08:20:14.6074162Z 
+2027-01-02T08:20:14.6099281Z   packages/mermaid/dist/chunks/mermaid.core/swimlanes-4XRDYX6J.mjs     323.5kb
+2027-01-02T08:20:14.6108348Z   packages/mermaid/dist/chunks/mermaid.core/grid-WBRDL3OM.mjs          305.5kb
+2027-01-02T08:20:14.6109181Z   packages/mermaid/dist/chunks/mermaid.core/chunk-PORLWXX2.mjs         276.2kb
+2027-01-02T08:20:14.6109943Z   packages/mermaid/dist/chunks/mermaid.core/chunk-OGA6B56A.mjs         265.7kb
+2027-01-02T08:20:14.6110622Z   ...es/mermaid/dist/chunks/mermaid.core/sequenceDiagram-M6EYPASQ.mjs  205.1kb
+2027-01-02T08:20:14.6111392Z   packages/mermaid/dist/chunks/mermaid.core/diagram-LYZSUEHS.mjs       154.3kb
+2027-01-02T08:20:14.6112063Z   ...ges/mermaid/dist/chunks/mermaid.core/usecaseDiagram-JAR5U2CR.mjs  146.5kb
+2027-01-02T08:20:14.6112738Z   packages/mermaid/dist/chunks/mermaid.core/render-BMFTHWMZ.mjs        121.5kb
+2027-01-02T08:20:14.6113603Z   packages/mermaid/dist/chunks/mermaid.core/chunk-A2WXLFUD.mjs         114.5kb
+2027-01-02T08:20:14.6114300Z   packages/mermaid/dist/chunks/mermaid.core/c4Diagram-QJYOXQWF.mjs     111.4kb
+2027-01-02T08:20:14.6115023Z   packages/mermaid/dist/chunks/mermaid.core/chunk-HPSUCWAI.mjs         108.6kb
+2027-01-02T08:20:14.6115684Z   packages/mermaid/dist/chunks/mermaid.core/elk-BKYEOWU5.mjs            99.4kb
+2027-01-02T08:20:14.6116590Z   packages/mermaid/dist/chunks/mermaid.core/chunk-HLLIGJEB.mjs          97.5kb
+2027-01-02T08:20:14.6117290Z   ...es/mermaid/dist/chunks/mermaid.core/classDiagram-v2-3RV6FTJT.mjs   86.1kb
+2027-01-02T08:20:14.6118071Z   ...ges/mermaid/dist/chunks/mermaid.core/xychartDiagram-CH64W6R3.mjs   81.9kb
+2027-01-02T08:20:14.6118798Z   ...es/mermaid/dist/chunks/mermaid.core/stateDiagram-v2-TQBIKELO.mjs   79.4kb
+2027-01-02T08:20:14.6119490Z   packages/mermaid/dist/chunks/mermaid.core/ganttDiagram-FZHRWYEC.mjs   76.4kb
+2027-01-02T08:20:14.6120165Z   packages/mermaid/dist/chunks/mermaid.core/blockDiagram-3BX6LMUU.mjs   74.4kb
+2027-01-02T08:20:14.6120933Z   ...es/mermaid/dist/chunks/mermaid.core/gitGraphDiagram-L2TEV6PE.mjs   71.0kb
+2027-01-02T08:20:14.6121635Z   ...es/mermaid/dist/chunks/mermaid.core/quadrantDiagram-GCMO24GW.mjs   61.4kb
+2027-01-02T08:20:14.6122177Z   ...and 128 more output files...
+2027-01-02T08:20:14.6122418Z 
+2027-01-02T08:20:14.6122873Z ⚡ Done in 6301ms
+2027-01-02T08:20:15.0409928Z 
+2027-01-02T08:20:15.0411342Z   packages/mermaid/dist/mermaid.min.js       5.5mb ⚠️
+2027-01-02T08:20:15.0412071Z   packages/mermaid/dist/mermaid.min.js.map  19.9mb
+2027-01-02T08:20:15.0412412Z 
+2027-01-02T08:20:15.0412998Z ⚡ Done in 6737ms
+2027-01-02T08:20:15.1676622Z 
+2027-01-02T08:20:15.1678624Z   packages/mermaid/dist/chunks/mermaid.esm/elk-GZMRSM57.mjs            3.6mb ⚠️
+2027-01-02T08:20:15.1679777Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-EGU2BUMN.mjs          1.2mb ⚠️
+2027-01-02T08:20:15.1680904Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-DX7VINTE.mjs        995.4kb
+2027-01-02T08:20:15.1681792Z   packages/mermaid/dist/chunks/mermaid.esm/katex-FPMQW4R3.mjs        491.2kb
+2027-01-02T08:20:15.1682687Z   ...rmaid/dist/chunks/mermaid.esm/architectureDiagram-3WDEOHJD.mjs  423.6kb
+2027-01-02T08:20:15.1683695Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-HDL3ZYUP.mjs        374.8kb
+2027-01-02T08:20:15.1684580Z   packages/mermaid/dist/chunks/mermaid.esm/swimlanes-TJQMOS5X.mjs    323.6kb
+2027-01-02T08:20:15.1685523Z   packages/mermaid/dist/chunks/mermaid.esm/grid-VFJD5QRW.mjs         305.6kb
+2027-01-02T08:20:15.1686320Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-O4L6T72D.mjs        263.0kb
+2027-01-02T08:20:15.1687267Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-EPORG6AB.mjs        247.0kb
+2027-01-02T08:20:15.1688079Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-2RP5QIEU.mjs        240.4kb
+2027-01-02T08:20:15.1688946Z   ...ages/mermaid/dist/chunks/mermaid.esm/cose-bilkent-B4NFDV4E.mjs  215.7kb
+2027-01-02T08:20:15.1689826Z   ...s/mermaid/dist/chunks/mermaid.esm/sequenceDiagram-PGB4GPHW.mjs  205.2kb
+2027-01-02T08:20:15.1690681Z   packages/mermaid/dist/chunks/mermaid.esm/diagram-TFKEAQCV.mjs      154.3kb
+2027-01-02T08:20:15.1691549Z   ...es/mermaid/dist/chunks/mermaid.esm/usecaseDiagram-NS2KHF7U.mjs  146.4kb
+2027-01-02T08:20:15.1692393Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-PWRPXRNR.mjs        133.4kb
+2027-01-02T08:20:15.1693197Z   packages/mermaid/dist/chunks/mermaid.esm/render-56L3SDC3.mjs       121.6kb
+2027-01-02T08:20:15.1694256Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-YIFLZLJ4.mjs        114.5kb
+2027-01-02T08:20:15.1695076Z   packages/mermaid/dist/chunks/mermaid.esm/c4Diagram-INF4O2XH.mjs    111.5kb
+2027-01-02T08:20:15.1695933Z   packages/mermaid/dist/chunks/mermaid.esm/chunk-5KIEVVVU.mjs        108.6kb
+2027-01-02T08:20:15.1696573Z   ...and 204 more output files...
+2027-01-02T08:20:15.1696930Z 
+2027-01-02T08:20:15.1697399Z ⚡ Done in 6865ms
+2027-01-02T08:20:15.2454569Z 
+2027-01-02T08:20:15.2474969Z   packages/mermaid/dist/mermaid.js      13.1mb ⚠️
+2027-01-02T08:20:15.2504510Z   packages/mermaid/dist/mermaid.js.map  19.7mb
+2027-01-02T08:20:15.2523871Z 
+2027-01-02T08:20:15.2524709Z ⚡ Done in 6942ms
+2027-01-02T08:20:15.3717745Z 
+2027-01-02T08:20:15.3718601Z   packages/mermaid/dist/chunks/mermaid.esm.min/elk-P2PSDSF2.mjs        1.5mb ⚠️
+2027-01-02T08:20:15.3719292Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-MWUZ53VY.mjs    643.5kb
+2027-01-02T08:20:15.3720113Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-CPAW7BRR.mjs    459.0kb
+2027-01-02T08:20:15.3720772Z   packages/mermaid/dist/chunks/mermaid.esm.min/katex-HEAVHIDR.mjs    266.8kb
+2027-01-02T08:20:15.3721329Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-SFWBFI6S.mjs    243.8kb
+2027-01-02T08:20:15.3721859Z   ...d/dist/chunks/mermaid.esm.min/architectureDiagram-2JHYIV7X.mjs  151.8kb
+2027-01-02T08:20:15.3722320Z   packages/mermaid/dist/chunks/mermaid.esm.min/grid-DNEOUBPF.mjs     128.3kb
+2027-01-02T08:20:15.3722750Z   ...ges/mermaid/dist/chunks/mermaid.esm.min/swimlanes-KG3GZW4U.mjs  123.5kb
+2027-01-02T08:20:15.3723181Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-MS4YTLTE.mjs    121.2kb
+2027-01-02T08:20:15.3723884Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-NXZFCOWJ.mjs    117.7kb
+2027-01-02T08:20:15.3724335Z   ...rmaid/dist/chunks/mermaid.esm.min/sequenceDiagram-4ZMO5NSO.mjs  117.1kb
+2027-01-02T08:20:15.3724968Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-LZETYAZW.mjs    112.6kb
+2027-01-02T08:20:15.3725492Z   ...ermaid/dist/chunks/mermaid.esm.min/usecaseDiagram-CXNCWVRY.mjs   82.7kb
+2027-01-02T08:20:15.3726007Z   .../mermaid/dist/chunks/mermaid.esm.min/cose-bilkent-U4P6ZWTA.mjs   82.2kb
+2027-01-02T08:20:15.3726688Z   packages/mermaid/dist/chunks/mermaid.esm.min/diagram-IJTNWL7R.mjs   79.5kb
+2027-01-02T08:20:15.3727262Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-BSV3UGKK.mjs     65.1kb
+2027-01-02T08:20:15.3727833Z   ...ges/mermaid/dist/chunks/mermaid.esm.min/c4Diagram-FB4TMG4S.mjs   64.7kb
+2027-01-02T08:20:15.3728280Z   packages/mermaid/dist/chunks/mermaid.esm.min/render-MNBWTUBM.mjs    57.8kb
+2027-01-02T08:20:15.3728794Z   packages/mermaid/dist/chunks/mermaid.esm.min/chunk-VMIEH5KL.mjs     53.1kb
+2027-01-02T08:20:15.3729270Z   .../mermaid/dist/chunks/mermaid.esm.min/ganttDiagram-BPIX5CRZ.mjs   50.0kb
+2027-01-02T08:20:15.3729677Z   ...and 204 more output files...
+2027-01-02T08:20:15.3729843Z 
+2027-01-02T08:20:15.3730095Z ⚡ Done in 7069ms
+2027-01-02T08:20:15.4012380Z 
+2027-01-02T08:20:15.4013140Z   ...unks/mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs  22.5kb
+2027-01-02T08:20:15.4013986Z   ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs   557b 
+2027-01-02T08:20:15.4014840Z   ...agram/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs   291b 
+2027-01-02T08:20:15.4015479Z   .../mermaid-example-diagram.core/diagram-definition-X4SOUORS.mjs.map  40.9kb
+2027-01-02T08:20:15.4016115Z   ...mermaid-example-diagram/dist/mermaid-example-diagram.core.mjs.map   786b 
+2027-01-02T08:20:15.4016762Z   ...m/dist/chunks/mermaid-example-diagram.core/chunk-AKMCXCCK.mjs.map    93b 
+2027-01-02T08:20:15.4017109Z 
+2027-01-02T08:20:15.4017331Z ⚡ Done in 15ms
+2027-01-02T08:20:15.5109893Z 
+2027-01-02T08:20:15.5110803Z   ...unks/mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs  109.0kb
+2027-01-02T08:20:15.5111634Z   ...ges/mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs    555b 
+2027-01-02T08:20:15.5112456Z   ...agram/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs    291b 
+2027-01-02T08:20:15.5113416Z   .../mermaid-example-diagram.esm/diagram-definition-VI6YCWBK.mjs.map  215.0kb
+2027-01-02T08:20:15.5114321Z   ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.mjs.map    786b 
+2027-01-02T08:20:15.5115149Z   ...m/dist/chunks/mermaid-example-diagram.esm/chunk-6XSXFHVP.mjs.map     93b 
+2027-01-02T08:20:15.5115701Z 
+2027-01-02T08:20:15.5116084Z ⚡ Done in 126ms
+2027-01-02T08:20:15.5137878Z 
+2027-01-02T08:20:15.5138738Z   .../mermaid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs   53.0kb
+2027-01-02T08:20:15.5139625Z   ...mermaid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs    355b 
+2027-01-02T08:20:15.5140332Z   ...m/dist/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs    164b 
+2027-01-02T08:20:15.5140995Z   ...maid-example-diagram.esm.min/diagram-definition-27SU7RCF.mjs.map  227.2kb
+2027-01-02T08:20:15.5141696Z   ...aid-example-diagram/dist/mermaid-example-diagram.esm.min.mjs.map    860b 
+2027-01-02T08:20:15.5142735Z   ...st/chunks/mermaid-example-diagram.esm.min/chunk-D2P5M7FY.mjs.map     93b 
+2027-01-02T08:20:15.5143143Z 
+2027-01-02T08:20:15.5143643Z ⚡ Done in 128ms
+2027-01-02T08:20:15.5514556Z 
+2027-01-02T08:20:15.5515778Z   ...uml/dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs  2.9kb
+2027-01-02T08:20:15.5516519Z   packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs                   520b 
+2027-01-02T08:20:15.5517125Z   .../mermaid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs  151b 
+2027-01-02T08:20:15.5517729Z   ...dist/chunks/mermaid-zenuml.core/zenuml-definition-ZCSB3OVJ.mjs.map  6.4kb
+2027-01-02T08:20:15.5518389Z   packages/mermaid-zenuml/dist/mermaid-zenuml.core.mjs.map               765b 
+2027-01-02T08:20:15.5518961Z   ...maid-zenuml/dist/chunks/mermaid-zenuml.core/chunk-CJCKSLXZ.mjs.map   93b 
+2027-01-02T08:20:15.5519286Z 
+2027-01-02T08:20:15.5519745Z ⚡ Done in 35ms
+2027-01-02T08:20:15.9824926Z 
+2027-01-02T08:20:15.9826206Z   packages/mermaid-zenuml/dist/mermaid-zenuml.js      3.9mb ⚠️
+2027-01-02T08:20:15.9827517Z   packages/mermaid-zenuml/dist/mermaid-zenuml.js.map  5.6mb
+2027-01-02T08:20:15.9827852Z 
+2027-01-02T08:20:15.9828343Z ⚡ Done in 466ms
+2027-01-02T08:20:16.0824903Z 
+2027-01-02T08:20:16.0826242Z   ...ist/chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs  1.6mb ⚠️
+2027-01-02T08:20:16.0827468Z   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs  1.5mb ⚠️
+2027-01-02T08:20:16.0828512Z   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs              323b 
+2027-01-02T08:20:16.0829379Z   .../chunks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs  180b 
+2027-01-02T08:20:16.0830221Z   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs   95b 
+2027-01-02T08:20:16.0831154Z   ...chunks/mermaid-zenuml.esm.min/zenuml-definition-YJ4QRXSU.mjs.map  3.8mb
+2027-01-02T08:20:16.0832012Z   ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-YT4XVR7J.mjs.map  1.8mb
+2027-01-02T08:20:16.0832945Z   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs.map          837b 
+2027-01-02T08:20:16.0833953Z   ...zenuml/dist/chunks/mermaid-zenuml.esm.min/chunk-VDOFMJQL.mjs.map   93b 
+2027-01-02T08:20:16.0834766Z   ...nks/mermaid-zenuml.esm.min/cloud-icons-eHuugVSv-B2J7Q3FT.mjs.map   93b 
+2027-01-02T08:20:16.0835309Z 
+2027-01-02T08:20:16.0836605Z ⚡ Done in 566ms
+2027-01-02T08:20:16.0850624Z 
+2027-01-02T08:20:16.0851834Z   ...ml/dist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs  2.1mb ⚠️
+2027-01-02T08:20:16.0853180Z   ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs  1.5mb ⚠️
+2027-01-02T08:20:16.0854449Z   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs                  518b 
+2027-01-02T08:20:16.0855304Z   ...dist/chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs  273b 
+2027-01-02T08:20:16.0856138Z   ...mermaid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs  151b 
+2027-01-02T08:20:16.0857403Z   ...ist/chunks/mermaid-zenuml.esm/zenuml-definition-T5SS4F5S.mjs.map  3.8mb
+2027-01-02T08:20:16.0858475Z   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-LWGTU67T.mjs.map  1.8mb
+2027-01-02T08:20:16.0859415Z   packages/mermaid-zenuml/dist/mermaid-zenuml.esm.mjs.map              765b 
+2027-01-02T08:20:16.0860243Z   ...aid-zenuml/dist/chunks/mermaid-zenuml.esm/chunk-OS44DIFC.mjs.map   93b 
+2027-01-02T08:20:16.0861279Z   .../chunks/mermaid-zenuml.esm/cloud-icons-eHuugVSv-MUX6BOS5.mjs.map   93b 
+2027-01-02T08:20:16.0861820Z 
+2027-01-02T08:20:16.0862396Z ⚡ Done in 569ms
+2027-01-02T08:20:16.0863990Z 
+2027-01-02T08:20:16.0864402Z   packages/mermaid-zenuml/dist/mermaid-zenuml.min.js      3.1mb ⚠️
+2027-01-02T08:20:16.0865003Z   packages/mermaid-zenuml/dist/mermaid-zenuml.min.js.map  5.6mb
+2027-01-02T08:20:16.0865286Z 
+2027-01-02T08:20:16.0865499Z ⚡ Done in 571ms
+2027-01-02T08:20:17.0791303Z 
+2027-01-02T08:20:17.0792129Z   ...-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-CM6JP7SO.mjs  976.3kb
+2027-01-02T08:20:17.0793972Z   ...t-elk/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs    5.8kb
+2027-01-02T08:20:17.0795049Z   ...elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs    2.7kb
+2027-01-02T08:20:17.0795890Z   ...ayout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs    1.5kb
+2027-01-02T08:20:17.0796666Z   packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs           693b 
+2027-01-02T08:20:17.0797346Z   ...out-elk/dist/chunks/mermaid-layout-elk.core/elk-CM6JP7SO.mjs.map    2.0mb
+2027-01-02T08:20:17.0798055Z   ...dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs.map    8.6kb
+2027-01-02T08:20:17.0798770Z   ...k/dist/chunks/mermaid-layout-elk.core/bpmnIcons-F427Y43K.mjs.map    7.6kb
+2027-01-02T08:20:17.0799421Z   packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs.map       1.8kb
+2027-01-02T08:20:17.0800055Z   ...t-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs.map     93b 
+2027-01-02T08:20:17.0800461Z 
+2027-01-02T08:20:17.0800869Z ⚡ Done in 991ms
+2027-01-02T08:20:17.2509353Z 
+2027-01-02T08:20:17.2510823Z   ...layout-elk/dist/chunks/mermaid-layout-elk.esm/elk-FNUV3FZ7.mjs    5.0mb ⚠️
+2027-01-02T08:20:17.2511893Z   ...yout-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs  491.2kb
+2027-01-02T08:20:17.2513024Z   ...-elk/dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs    5.8kb
+2027-01-02T08:20:17.2514003Z   ...lk/dist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs    2.7kb
+2027-01-02T08:20:17.2514750Z   ...yout-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs    1.8kb
+2027-01-02T08:20:17.2515530Z   packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs          691b 
+2027-01-02T08:20:17.2516318Z   ...ut-elk/dist/chunks/mermaid-layout-elk.esm/elk-FNUV3FZ7.mjs.map    7.1mb
+2027-01-02T08:20:17.2517107Z   ...-elk/dist/chunks/mermaid-layout-elk.esm/katex-J2FGH5A3.mjs.map  983.0kb
+2027-01-02T08:20:17.2517849Z   ...ist/chunks/mermaid-layout-elk.esm/sizeCapture-GZSFLNGY.mjs.map    8.6kb
+2027-01-02T08:20:17.2518597Z   .../dist/chunks/mermaid-layout-elk.esm/bpmnIcons-IVGRLYZU.mjs.map    7.6kb
+2027-01-02T08:20:17.2519388Z   packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.mjs.map      1.8kb
+2027-01-02T08:20:17.2520164Z   ...-elk/dist/chunks/mermaid-layout-elk.esm/chunk-NYGTOHP4.mjs.map     93b 
+2027-01-02T08:20:17.2520610Z 
+2027-01-02T08:20:17.2521828Z ⚡ Done in 1163ms
+2027-01-02T08:20:17.3322866Z 
+2027-01-02T08:20:17.3324043Z   ...ut-elk/dist/chunks/mermaid-layout-elk.esm.min/elk-RPTHHKM6.mjs    2.2mb ⚠️
+2027-01-02T08:20:17.3324965Z   ...-elk/dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs  266.8kb
+2027-01-02T08:20:17.3325526Z   .../dist/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs    5.1kb
+2027-01-02T08:20:17.3326006Z   ...ist/chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs    1.3kb
+2027-01-02T08:20:17.3326514Z   ...-elk/dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs    887b 
+2027-01-02T08:20:17.3326963Z   packages/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs      385b 
+2027-01-02T08:20:17.3327408Z   ...lk/dist/chunks/mermaid-layout-elk.esm.min/elk-RPTHHKM6.mjs.map    7.3mb
+2027-01-02T08:20:17.3327873Z   .../dist/chunks/mermaid-layout-elk.esm.min/katex-LRGQOQJB.mjs.map  964.8kb
+2027-01-02T08:20:17.3328331Z   ...chunks/mermaid-layout-elk.esm.min/sizeCapture-FUPTZEDS.mjs.map    8.8kb
+2027-01-02T08:20:17.3328794Z   ...t/chunks/mermaid-layout-elk.esm.min/bpmnIcons-YHERTIBP.mjs.map    7.2kb
+2027-01-02T08:20:17.3329264Z   ...ges/mermaid-layout-elk/dist/mermaid-layout-elk.esm.min.mjs.map    1.8kb
+2027-01-02T08:20:17.3329838Z   .../dist/chunks/mermaid-layout-elk.esm.min/chunk-HXY4PNOD.mjs.map     93b 
+2027-01-02T08:20:17.3330083Z 
+2027-01-02T08:20:17.3330330Z ⚡ Done in 1244ms
+2027-01-02T08:20:17.3395636Z 
+2027-01-02T08:20:17.3396428Z   ...-tree/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs  27.9kb
+2027-01-02T08:20:17.3397521Z   ...es/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs   527b 
+2027-01-02T08:20:17.3398360Z   ...tree/dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs    70b 
+2027-01-02T08:20:17.3399424Z   ...e/dist/chunks/mermaid-layout-tidy-tree.esm/chunk-2X5ZM2SM.mjs.map  53.7kb
+2027-01-02T08:20:17.3400267Z   ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.mjs.map   548b 
+2027-01-02T08:20:17.3401009Z   .../dist/chunks/mermaid-layout-tidy-tree.esm/render-7MEQXA7U.mjs.map    93b 
+2027-01-02T08:20:17.3401582Z 
+2027-01-02T08:20:17.3401958Z ⚡ Done in 6ms
+2027-01-02T08:20:17.3418512Z 
+2027-01-02T08:20:17.3419694Z   ...tree/dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs  27.9kb
+2027-01-02T08:20:17.3420426Z   ...s/mermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs   529b 
+2027-01-02T08:20:17.3421402Z   ...ree/dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs    70b 
+2027-01-02T08:20:17.3422089Z   .../dist/chunks/mermaid-layout-tidy-tree.core/chunk-Z6Y5CIZP.mjs.map  53.7kb
+2027-01-02T08:20:17.3422916Z   ...rmaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.core.mjs.map   548b 
+2027-01-02T08:20:17.3423653Z   ...dist/chunks/mermaid-layout-tidy-tree.core/render-DLZURBVE.mjs.map    93b 
+2027-01-02T08:20:17.3424043Z 
+2027-01-02T08:20:17.3424328Z ⚡ Done in 7ms
+2027-01-02T08:20:17.3429404Z 
+2027-01-02T08:20:17.3430082Z   ...e/dist/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs  11.2kb
+2027-01-02T08:20:17.3430628Z   ...ermaid-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs   350b 
+2027-01-02T08:20:17.3431251Z   .../dist/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs    62b 
+2027-01-02T08:20:17.3431721Z   ...st/chunks/mermaid-layout-tidy-tree.esm.min/chunk-H272UMWP.mjs.map  54.9kb
+2027-01-02T08:20:17.3432187Z   ...id-layout-tidy-tree/dist/mermaid-layout-tidy-tree.esm.min.mjs.map   573b 
+2027-01-02T08:20:17.3432685Z   ...t/chunks/mermaid-layout-tidy-tree.esm.min/render-X6XP6GL3.mjs.map    93b 
+2027-01-02T08:20:17.3432954Z 
+2027-01-02T08:20:17.3433189Z ⚡ Done in 9ms
+2027-01-02T08:20:17.3480908Z 
+2027-01-02T08:20:17.3481591Z   packages/examples/dist/mermaid-examples.esm.mjs      51.3kb
+2027-01-02T08:20:17.3482221Z   packages/examples/dist/mermaid-examples.esm.mjs.map  73.4kb
+2027-01-02T08:20:17.3482572Z 
+2027-01-02T08:20:17.3482968Z ⚡ Done in 4ms
+2027-01-02T08:20:17.3519106Z 
+2027-01-02T08:20:17.3519749Z   packages/examples/dist/mermaid-examples.esm.min.mjs      46.0kb
+2027-01-02T08:20:17.3520244Z   packages/examples/dist/mermaid-examples.esm.min.mjs.map  72.0kb
+2027-01-02T08:20:17.3520512Z 
+2027-01-02T08:20:17.3520762Z ⚡ Done in 7ms
+2027-01-02T08:20:17.3554678Z 
+2027-01-02T08:20:17.3555180Z   packages/examples/dist/mermaid-examples.core.mjs      51.3kb
+2027-01-02T08:20:17.3555824Z   packages/examples/dist/mermaid-examples.core.mjs.map  73.4kb
+2027-01-02T08:20:17.3556105Z 
+2027-01-02T08:20:17.3556304Z ⚡ Done in 11ms
+2027-01-02T08:20:17.6557179Z 
+2027-01-02T08:20:17.6558049Z > mermaid-monorepo@10.2.4 build:types /home/runner/work/mermaid/mermaid
+2027-01-02T08:20:17.6558994Z > pnpm --filter mermaid types:build-config && node --import tsx .build/types.ts
+2027-01-02T08:20:17.6559410Z 
+2027-01-02T08:20:17.8780126Z 
+2027-01-02T08:20:17.8781146Z > mermaid@12.3.0 types:build-config /home/runner/work/mermaid/mermaid/packages/mermaid
+2027-01-02T08:20:17.8782012Z > node --import tsx scripts/create-types-from-json-schema.mts
+2027-01-02T08:20:17.8782641Z 
+2027-01-02T08:20:18.5641809Z Writing typescript file to ./src/config.type.ts
+2027-01-02T08:20:18.7095638Z Building types for parser
+2027-01-02T08:20:20.1251667Z Building types for mermaid
+2027-01-02T08:20:28.2390595Z Building types for mermaid-example-diagram
+2027-01-02T08:20:28.8473869Z Building types for mermaid-zenuml
+2027-01-02T08:20:29.4875708Z Building types for mermaid-layout-elk
+2027-01-02T08:20:31.4249206Z Building types for mermaid-layout-tidy-tree
+2027-01-02T08:20:32.1920441Z Building types for examples
+2027-01-02T08:20:33.0580024Z 
+2027-01-02T08:20:33.0580716Z > mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid
+2027-01-02T08:20:33.0581229Z > node --import tsx scripts/tsc-check.ts
+2027-01-02T08:20:33.0581405Z 
+2027-01-02T08:20:33.1747573Z Checking out-of-tree TypeScript build using mermaid
+2027-01-02T08:20:33.1748456Z @mermaid-js/layout-elk
+2027-01-02T08:20:33.1748964Z @mermaid-js/parser
+2027-01-02T08:20:33.1758638Z ... creating temporary folder /tmp/mermaid-tsc-check-aZyDBo
+2027-01-02T08:20:33.1766954Z >>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-aZyDBo/dist/pack-NMnS2g
+2027-01-02T08:20:34.0227476Z >>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-aZyDBo/dist/pack-9n8Sv9
+2027-01-02T08:20:37.5729976Z >>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-aZyDBo/dist/pack-VG8Gs4
+2027-01-02T08:20:40.8291162Z ... creating /tmp/mermaid-tsc-check-aZyDBo/package.json
+2027-01-02T08:20:40.8296801Z {
+2027-01-02T08:20:40.8297288Z   "dependencies": {
+2027-01-02T08:20:40.8297730Z     "@mermaid-js/parser": "/tmp/mermaid-tsc-check-aZyDBo/dist/mermaid-js-parser-2.0.1.tgz",
+2027-01-02T08:20:40.8298334Z     "@mermaid-js/layout-elk": "/tmp/mermaid-tsc-check-aZyDBo/dist/mermaid-js-layout-elk-1.0.2.tgz",
+2027-01-02T08:20:40.8298880Z     "mermaid": "/tmp/mermaid-tsc-check-aZyDBo/dist/mermaid-12.3.0.tgz"
+2027-01-02T08:20:40.8299238Z   },
+2027-01-02T08:20:40.8299460Z   "scripts": {
+2027-01-02T08:20:40.8299706Z     "build": "tsc -b --verbose"
+2027-01-02T08:20:40.8300023Z   },
+2027-01-02T08:20:40.8300298Z   "devDependencies": {
+2027-01-02T08:20:40.8300595Z     "type-fest": "^4.41.0",
+2027-01-02T08:20:40.8300958Z     "@types/d3": "^7.4.3",
+2027-01-02T08:20:40.8301250Z     "typescript": "*"
+2027-01-02T08:20:40.8301457Z   }
+2027-01-02T08:20:40.8301715Z }
+2027-01-02T08:20:40.8302008Z ... creating /tmp/mermaid-tsc-check-aZyDBo/tsconfig.json
+2027-01-02T08:20:40.8302585Z {
+2027-01-02T08:20:40.8302868Z   "compilerOptions": {
+2027-01-02T08:20:40.8303191Z     "allowSyntheticDefaultImports": true,
+2027-01-02T08:20:40.8303757Z     "composite": true,
+2027-01-02T08:20:40.8304065Z     "declaration": true,
+2027-01-02T08:20:40.8304390Z     "esModuleInterop": true,
+2027-01-02T08:20:40.8304864Z     "incremental": true,
+2027-01-02T08:20:40.8305192Z     "lib": [
+2027-01-02T08:20:40.8305614Z       "dom",
+2027-01-02T08:20:40.8305940Z       "es2024"
+2027-01-02T08:20:40.8306236Z     ],
+2027-01-02T08:20:40.8306511Z     "module": "nodenext",
+2027-01-02T08:20:40.8306830Z     "moduleResolution": "nodenext",
+2027-01-02T08:20:40.8307227Z     "noEmitOnError": true,
+2027-01-02T08:20:40.8307560Z     "noImplicitAny": true,
+2027-01-02T08:20:40.8307900Z     "noUnusedLocals": true,
+2027-01-02T08:20:40.8308192Z     "sourceMap": true,
+2027-01-02T08:20:40.8308463Z     "target": "es2024",
+2027-01-02T08:20:40.8308902Z     "rootDir": "./src",
+2027-01-02T08:20:40.8309173Z     "outDir": "./lib",
+2027-01-02T08:20:40.8309417Z     "strict": true,
+2027-01-02T08:20:40.8309702Z     "tsBuildInfoFile": "lib/.tsbuildinfo"
+2027-01-02T08:20:40.8309990Z   }
+2027-01-02T08:20:40.8310283Z }
+2027-01-02T08:20:40.8310651Z ... creating /tmp/mermaid-tsc-check-aZyDBo/src/index.ts
+2027-01-02T08:20:40.8311169Z import * as pkg_0 from '@mermaid-js/parser';
+2027-01-02T08:20:40.8311603Z import * as pkg_1 from '@mermaid-js/layout-elk';
+2027-01-02T08:20:40.8311956Z import * as pkg_2 from 'mermaid';
+2027-01-02T08:20:40.8312472Z console.log(pkg_0);
+2027-01-02T08:20:40.8312761Z console.log(pkg_1);
+2027-01-02T08:20:40.8313019Z console.log(pkg_2);
+2027-01-02T08:20:40.8313367Z ... in /tmp/mermaid-tsc-check-aZyDBo
+2027-01-02T08:20:40.8313955Z >>> npm install
+2027-01-02T08:20:40.9832217Z npm warn Unknown env config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:40.9833921Z npm warn Unknown env config "package-import-method". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:40.9835254Z npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:40.9836724Z npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:40.9838299Z npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:40.9839708Z npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:45.5834501Z 
+2027-01-02T08:20:45.5835207Z added 120 packages, and audited 121 packages in 5s
+2027-01-02T08:20:45.5835472Z 
+2027-01-02T08:20:45.5844528Z 4 packages are looking for funding
+2027-01-02T08:20:45.5844952Z   run `npm fund` for details
+2027-01-02T08:20:45.5845141Z 
+2027-01-02T08:20:45.5845292Z found 0 vulnerabilities
+2027-01-02T08:20:45.6095569Z ... in /tmp/mermaid-tsc-check-aZyDBo
+2027-01-02T08:20:45.6096041Z >>> npm run build
+2027-01-02T08:20:45.6670054Z npm warn Unknown env config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:45.6671655Z npm warn Unknown env config "package-import-method". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:45.6673050Z npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:45.6674595Z npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:45.6676057Z npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:45.6677237Z npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2027-01-02T08:20:45.6769268Z 
+2027-01-02T08:20:45.6769854Z > build
+2027-01-02T08:20:45.6770262Z > tsc -b --verbose
+2027-01-02T08:20:45.6770475Z 
+2027-01-02T08:20:45.7085303Z 08:20:45 AM - Projects in this build: 
+2027-01-02T08:20:45.7085683Z     * tsconfig.json
+2027-01-02T08:20:45.7085823Z 
+2027-01-02T08:20:46.0605104Z 08:20:45 AM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist
+2027-01-02T08:20:46.0605614Z 
+2027-01-02T08:20:46.0605877Z 08:20:45 AM - Building project 'tsconfig.json'...
+2027-01-02T08:20:46.0606131Z 
+2027-01-02T08:20:46.0748033Z ... checking built file /tmp/mermaid-tsc-check-aZyDBo/lib/index.js
+2027-01-02T08:20:46.0802200Z ... checking built file /tmp/mermaid-tsc-check-aZyDBo/lib/index.js.map
+2027-01-02T08:20:46.0802972Z ... checking built file /tmp/mermaid-tsc-check-aZyDBo/lib/index.d.ts
+2027-01-02T08:20:46.0806237Z ... checking built file /tmp/mermaid-tsc-check-aZyDBo/lib/.tsbuildinfo
+2027-01-02T08:20:46.0808413Z ... deleting /tmp/mermaid-tsc-check-aZyDBo
+2027-01-02T08:20:46.1866675Z ... tsc-check OK for
+2027-01-02T08:20:46.1867076Z  mermaid
+2027-01-02T08:20:46.1867314Z @mermaid-js/layout-elk
+2027-01-02T08:20:46.1867602Z @mermaid-js/parser
+2027-01-02T08:20:46.2030719Z ##[group]Run # The parser prepack hook bundles and removes internal declarations.
+2027-01-02T08:20:46.2031267Z [36;1m# The parser prepack hook bundles and removes internal declarations.[0m
+2027-01-02T08:20:46.2031714Z [36;1m# Recreate those source-build prerequisites after the out-of-tree check.[0m
+2027-01-02T08:20:46.2032194Z [36;1mpnpm exec tsc -p packages/parser/tsconfig.json --emitDeclarationOnly \[0m
+2027-01-02T08:20:46.2032597Z [36;1m  2>&1 | tee "$EVIDENCE/parser-source-declarations.log"[0m
+2027-01-02T08:20:46.2032955Z [36;1mpnpm exec tsc -p packages/mermaid/tsconfig.json --noEmit \[0m
+2027-01-02T08:20:46.2033335Z [36;1m  2>&1 | tee "$EVIDENCE/mermaid-source-types.log"[0m
+2027-01-02T08:20:46.2034289Z [36;1mpnpm exec tsc -p packages/mermaid/tsconfig.validation.json --noEmit \[0m
+2027-01-02T08:20:46.2034699Z [36;1m  2>&1 | tee "$EVIDENCE/usecase-validation-types.log"[0m
+2027-01-02T08:20:46.2035151Z [36;1mpnpm exec vitest run \[0m
+2027-01-02T08:20:46.2035563Z [36;1m  --config packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts \[0m
+2027-01-02T08:20:46.2036098Z [36;1m  --reporter=default --reporter=json --outputFile="$EVIDENCE/usecase-tests.json" \[0m
+2027-01-02T08:20:46.2036471Z [36;1m  2>&1 | tee "$EVIDENCE/usecase-tests.log"[0m
+2027-01-02T08:20:46.2036769Z [36;1mpython3 - <<'PY'[0m
+2027-01-02T08:20:46.2037001Z [36;1mimport json[0m
+2027-01-02T08:20:46.2037216Z [36;1mimport os[0m
+2027-01-02T08:20:46.2037468Z [36;1mfrom pathlib import Path[0m
+2027-01-02T08:20:46.2037712Z [36;1m[0m
+2027-01-02T08:20:46.2038098Z [36;1mreport = json.loads((Path(os.environ['EVIDENCE']) / 'usecase-tests.json').read_text())[0m
+2027-01-02T08:20:46.2038515Z [36;1mtotal = report.get('numTotalTests')[0m
+2027-01-02T08:20:46.2038892Z [36;1mif (report.get('success') is not True or not isinstance(total, int) or total <= 0[0m
+2027-01-02T08:20:46.2039311Z [36;1m        or report.get('numPassedTests') != total[0m
+2027-01-02T08:20:46.2039627Z [36;1m        or any(report.get(key, 0) != 0 for key in[0m
+2027-01-02T08:20:46.2039985Z [36;1m               ('numFailedTests', 'numPendingTests', 'numTodoTests'))):[0m
+2027-01-02T08:20:46.2040479Z [36;1m    raise SystemExit('Production grammar acceptance requires executed tests and zero failures/skips/todos')[0m
+2027-01-02T08:20:46.2041033Z [36;1mprint(f'Accepted all {total} production grammar/DB tests; zero skipped cases.')[0m
+2027-01-02T08:20:46.2041413Z [36;1mPY[0m
+2027-01-02T08:20:46.2070333Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:20:46.2070664Z env:
+2027-01-02T08:20:46.2070974Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:20:46.2071203Z   GOMAXPROCS: 2
+2027-01-02T08:20:46.2071451Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:20:46.2071829Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:20:46.2072172Z ##[endgroup]
+2027-01-02T08:21:04.8384333Z 
+2027-01-02T08:21:04.8385551Z [1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/mermaid/mermaid[39m
+2027-01-02T08:21:04.8385981Z 
+2027-01-02T08:21:05.8615491Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts [2m([22m[2m79 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+2027-01-02T08:21:07.3546384Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecase.spec.ts [2m([22m[2m39 tests[22m[2m)[22m[33m 903[2mms[22m[39m
+2027-01-02T08:21:07.8912184Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2027-01-02T08:21:08.3055307Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+2027-01-02T08:21:08.7039780Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts [2m([22m[2m77 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+2027-01-02T08:21:09.5475347Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+2027-01-02T08:21:09.9064696Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2027-01-02T08:21:10.6741613Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+2027-01-02T08:21:11.0394928Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2027-01-02T08:21:11.3639543Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2027-01-02T08:21:13.1116750Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 768[2mms[22m[39m
+2027-01-02T08:21:13.1145301Z      [33m[2m✓[22m[39m matches varied independently generated UML models and canonical round trips [33m 434[2mms[22m[39m
+2027-01-02T08:21:13.6021883Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+2027-01-02T08:21:16.2051337Z  [32m✓[39m [30m[42m usecase-grammar [49m[39m packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2044[2mms[22m[39m
+2027-01-02T08:21:16.2052978Z      [33m[2m✓[22m[39m parses and renders every mermaid-example fence from the canonical page [33m 2043[2mms[22m[39m
+2027-01-02T08:21:16.2072936Z 
+2027-01-02T08:21:16.2077547Z [2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+2027-01-02T08:21:16.2078442Z [2m      Tests [22m [1m[32m295 passed[39m[22m[90m (295)[39m
+2027-01-02T08:21:16.2079251Z [2m   Start at [22m 08:21:04
+2027-01-02T08:21:16.2080229Z [2m   Duration [22m 11.37s[2m (transform 1.29s, setup 72ms, import 3.08s, tests 4.41s, environment 2.61s)[22m
+2027-01-02T08:21:16.2080810Z 
+2027-01-02T08:21:16.2099082Z JSON report written to /home/runner/work/_temp/mermaid-conductor-acceptance/usecase-tests.json
+2027-01-02T08:21:16.2677255Z Accepted all 295 production grammar/DB tests; zero skipped cases.
+2027-01-02T08:21:16.2738209Z ##[group]Run read -r baseline_sha runtime_path < <(python3 - <<'PYBASELINE'
+2027-01-02T08:21:16.2738768Z [36;1mread -r baseline_sha runtime_path < <(python3 - <<'PYBASELINE'[0m
+2027-01-02T08:21:16.2739135Z [36;1mimport hashlib, json, re, subprocess[0m
+2027-01-02T08:21:16.2739446Z [36;1mfrom pathlib import Path[0m
+2027-01-02T08:21:16.2739800Z [36;1mcontrol = json.loads(Path('conductor/synthesis-control.json').read_text())[0m
+2027-01-02T08:21:16.2740169Z [36;1mname = control['name'][0m
+2027-01-02T08:21:16.2740491Z [36;1mif name != 'usecase' or control.get('requalifyExisting') is not True:[0m
+2027-01-02T08:21:16.2740983Z [36;1m    raise SystemExit('Acceptance requires the selected existing production target')[0m
+2027-01-02T08:21:16.2741462Z [36;1mmatches = [p for directory in ('conductor/tracks', 'conductor/tracks/archive')[0m
+2027-01-02T08:21:16.2741896Z [36;1m           for p in Path(directory).glob('diagram_usecase_*/metadata.json')][0m
+2027-01-02T08:21:16.2742445Z [36;1mif len(matches) != 1:[0m
+2027-01-02T08:21:16.2742791Z [36;1m    raise SystemExit('Exactly one production qualification track is required')[0m
+2027-01-02T08:21:16.2743201Z [36;1mmeta = json.loads(matches[0].read_text())[0m
+2027-01-02T08:21:16.2743673Z [36;1mtrack = meta.get('track_id', '')[0m
+2027-01-02T08:21:16.2743961Z [36;1mbaseline = meta.get('baselineSource', '')[0m
+2027-01-02T08:21:16.2744363Z [36;1mif (meta.get('qualificationKind') != 'existing-production'[0m
+2027-01-02T08:21:16.2744723Z [36;1m        or meta.get('diagramId') != name[0m
+2027-01-02T08:21:16.2745082Z [36;1m        or not re.fullmatch(r'diagram_usecase_[a-z0-9_]+', track)[0m
+2027-01-02T08:21:16.2745424Z [36;1m        or not re.fullmatch(r'[a-f0-9]{40}', baseline)[0m
+2027-01-02T08:21:16.2745827Z [36;1m        or meta.get('specificationHash') != hashlib.sha256(control['spec'].encode()).hexdigest()):[0m
+2027-01-02T08:21:16.2746298Z [36;1m    raise SystemExit('Production track identity is inconsistent')[0m
+2027-01-02T08:21:16.2746742Z [36;1msubprocess.run(['git', 'merge-base', '--is-ancestor', baseline, 'HEAD'], check=True)[0m
+2027-01-02T08:21:16.2747203Z [36;1mprint(baseline, 'conductor/.runtime/' + track)[0m
+2027-01-02T08:21:16.2747490Z [36;1mPYBASELINE[0m
+2027-01-02T08:21:16.2747823Z [36;1m)[0m
+2027-01-02T08:21:16.2748177Z [36;1mbaseline_dir="$RUNNER_TEMP/usecase-production-baseline"[0m
+2027-01-02T08:21:16.2748576Z [36;1mgit worktree add --detach "$baseline_dir" "$baseline_sha"[0m
+2027-01-02T08:21:16.2748873Z [36;1m([0m
+2027-01-02T08:21:16.2749096Z [36;1m  cd "$baseline_dir"[0m
+2027-01-02T08:21:16.2749386Z [36;1m  pnpm install --frozen-lockfile --ignore-scripts[0m
+2027-01-02T08:21:16.2749807Z [36;1m  npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts[0m
+2027-01-02T08:21:16.2750175Z [36;1m  pnpm build:esbuild[0m
+2027-01-02T08:21:16.2750556Z [36;1m  node --import tsx skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts \[0m
+2027-01-02T08:21:16.2751011Z [36;1m    --root . --out "${runtime_path}/baseline" \[0m
+2027-01-02T08:21:16.2751338Z [36;1m    --report "${runtime_path}/baseline-report.json"[0m
+2027-01-02T08:21:16.2751687Z [36;1m) 2>&1 | tee "$EVIDENCE/usecase-baseline-build.log"[0m
+2027-01-02T08:21:16.2752007Z [36;1mmkdir -p "$runtime_path"[0m
+2027-01-02T08:21:16.2752324Z [36;1mcp -a "$baseline_dir/${runtime_path}/baseline" \[0m
+2027-01-02T08:21:16.2752622Z [36;1m  "$runtime_path/"[0m
+2027-01-02T08:21:16.2752922Z [36;1mcp "$baseline_dir/${runtime_path}/baseline-report.json" \[0m
+2027-01-02T08:21:16.2753274Z [36;1m  "$EVIDENCE/usecase-baseline-report.json"[0m
+2027-01-02T08:21:16.2753739Z [36;1mgit worktree remove --force "$baseline_dir"[0m
+2027-01-02T08:21:16.2754143Z [36;1mnode --import tsx skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts \[0m
+2027-01-02T08:21:16.2754613Z [36;1m  --root . --out "${runtime_path}/candidate" \[0m
+2027-01-02T08:21:16.2754967Z [36;1m  --report "${runtime_path}/candidate-report.json" \[0m
+2027-01-02T08:21:16.2755425Z [36;1m  2>&1 | tee "$EVIDENCE/usecase-candidate-build.log"[0m
+2027-01-02T08:21:16.2788203Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:21:16.2788533Z env:
+2027-01-02T08:21:16.2788746Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:21:16.2789043Z   GOMAXPROCS: 2
+2027-01-02T08:21:16.2789305Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:21:16.2789702Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:21:16.2790021Z ##[endgroup]
+2027-01-02T08:21:16.3517800Z Traceback (most recent call last):
+2027-01-02T08:21:16.3518399Z   File "<stdin>", line 20, in <module>
+2027-01-02T08:21:16.3518805Z   File "/usr/lib/python3.14/subprocess.py", line 578, in run
+2027-01-02T08:21:16.3519169Z     raise CalledProcessError(retcode, process.args,
+2027-01-02T08:21:16.3519573Z                              output=stdout, stderr=stderr)
+2027-01-02T08:21:16.3520288Z subprocess.CalledProcessError: Command '['git', 'merge-base', '--is-ancestor', '1dae2e49f92d1349abedcad78015e37cc3da3430', 'HEAD']' returned non-zero exit status 1.
+2027-01-02T08:21:16.3670093Z ##[error]Process completed with exit code 1.
+2027-01-02T08:21:16.3745319Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T08:21:16.3745690Z with:
+2027-01-02T08:21:16.3746023Z   name: installed-mermaid-conductor-fde896cb293b7d3fd41e2427086b580703387d96
+2027-01-02T08:21:16.3747993Z   path: /home/runner/work/_temp/mermaid-conductor-acceptance/
+conductor/.runtime/task-receipts/
+conductor/.runtime/usecase-caption-clearance/
+conductor/context-contracts-report.json
+conductor/context-route-report.json
+conductor/tracks/context_smoke/context-slice.json
+conductor/grammar-fuzz-report.json
+conductor/grammar-isolation-report.json
+conductor/usecase-grammar-report.json
+conductor/usecase-fuzz-report.json
+conductor/usecase-isolation-report.json
+conductor/usecase-geometry.json
+conductor/usecase-quality.json
+conductor/.runtime/diagram_usecase_*/
+/home/runner/work/_temp/usecase-production-baseline/conductor/.runtime/diagram_usecase_*/
+
+2027-01-02T08:21:16.3749762Z   include-hidden-files: true
+2027-01-02T08:21:16.3750076Z   if-no-files-found: error
+2027-01-02T08:21:16.3750340Z   retention-days: 30
+2027-01-02T08:21:16.3750567Z   compression-level: 6
+2027-01-02T08:21:16.3750922Z   overwrite: false
+2027-01-02T08:21:16.3751150Z env:
+2027-01-02T08:21:16.3751357Z   RUN_BROWSER_TESTS: 1
+2027-01-02T08:21:16.3751587Z   GOMAXPROCS: 2
+2027-01-02T08:21:16.3751852Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T08:21:16.3752237Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T08:21:16.3752563Z ##[endgroup]
+2027-01-02T08:21:16.5003966Z (node:19866) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T08:21:16.5004627Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:21:16.5106584Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T08:21:16.5109456Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2027-01-02T08:21:16.5109993Z With the provided path, there will be 25 files uploaded
+2027-01-02T08:21:16.5112755Z Artifact name is valid!
+2027-01-02T08:21:16.5113198Z Root directory input is valid!
+2027-01-02T08:21:16.9209436Z Beginning upload of artifact content to blob storage
+2027-01-02T08:21:16.9579128Z (node:19866) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T08:21:17.4362270Z Uploaded bytes 84718
+2027-01-02T08:21:17.5249596Z Finished uploading artifact content to blob storage!
+2027-01-02T08:21:17.5250645Z SHA256 digest of uploaded artifact zip is 91bbf132e76130b8a015bfcb46f07e5ab5e0c2851e0a01321abc2d394e819bec
+2027-01-02T08:21:17.5251314Z Finalizing artifact upload
+2027-01-02T08:21:17.9039814Z Artifact installed-mermaid-conductor-fde896cb293b7d3fd41e2427086b580703387d96.zip successfully finalized. Artifact ID 18454916751
+2027-01-02T08:21:17.9041310Z Artifact installed-mermaid-conductor-fde896cb293b7d3fd41e2427086b580703387d96 has been successfully uploaded! Final size is 84718 bytes. Artifact ID is 18454916751
+2027-01-02T08:21:17.9044604Z Artifact download URL: https://github.com/edithatogo/mermaid/actions/runs/53268641416/artifacts/18454916751
+2027-01-02T08:21:17.9178905Z Post job cleanup.
+2027-01-02T08:21:17.9622774Z Pruning is unnecessary.
+2027-01-02T08:21:17.9709822Z Post job cleanup.
+2027-01-02T08:21:18.0350732Z [command]/usr/bin/git version
+2027-01-02T08:21:18.0380262Z git version 2.56.1
+2027-01-02T08:21:18.0425064Z Temporarily overriding HOME='/home/runner/work/_temp/d62018f8-e8a2-4a33-8d77-0870635588b8' before making global git config changes
+2027-01-02T08:21:18.0425911Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T08:21:18.0426829Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mermaid/mermaid
+2027-01-02T08:21:18.0438383Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T08:21:18.0463179Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T08:21:18.0654310Z Entering '.agents/plugins/conductor'
+2027-01-02T08:21:18.0690451Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T08:21:18.0712327Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T08:21:18.0914312Z Entering '.agents/plugins/conductor'
+2027-01-02T08:21:18.1091232Z Cleaning up orphan processes
+2027-01-02T08:21:18.1380951Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

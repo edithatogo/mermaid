@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02 08:46:57 UTC",
+  "event": "Live collaboration NEW_TASK successfully returned task_name /root/layout_provider3",
+  "task": "/root/layout_provider3",
+  "firstProviderObservedAt": "2027-01-02T08:45:30Z",
+  "exactToolEventTimestampExposed": false,
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "provider": "Existing authorized ChatGPT collaboration session",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "modelOverride": false,
+  "pendingAttempt": 2,
+  "maximumAttempts": 5,
+  "claim": "Actual dispatch observed in this conversation; recordedAt is the later receipt-writing time, not an invented exact dispatch timestamp. No completion or native acceptance inferred.",
+  "root": "/workspace/scratch/3ba0dbd6c5e0"
+}

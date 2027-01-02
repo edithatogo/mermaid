@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2027-01-02T08:54:35.310Z",
+  "head": "26e60f10c7b397aa5f18f2154ef376097834ef4c",
+  "leaf": "conductor/production-completion-usecase-20270102",
+  "leafUnchanged": true,
+  "controlGitBlob": "57376a047e97d0f22c11f0d67ca2786367075459",
+  "previousRunId": 53263191262,
+  "responsePath": "conductor/provider-responses/22fe1e36cb5e47778eb21e5f4598b17c.json",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "runs": [
+    {
+      "id": 53271362504,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53271362504",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "id": 164976002626,
+          "conclusion": "cancelled",
+          "runnerId": 0,
+          "steps": 0,
+          "completedAtUtc": "2027-01-02T08:52:39Z"
+        }
+      ],
+      "artifacts": 0
+    },
+    {
+      "id": 53271362547,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53271362547",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "id": 164976455781,
+          "conclusion": "cancelled",
+          "runnerId": 0,
+          "steps": 0,
+          "completedAtUtc": "2027-01-02T08:52:56Z"
+        }
+      ],
+      "artifacts": 0
+    },
+    {
+      "id": 53271362493,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53271362493",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "id": 164974965504,
+          "conclusion": "cancelled",
+          "runnerId": 0,
+          "steps": 0,
+          "completedAtUtc": "2027-01-02T08:53:08Z"
+        }
+      ],
+      "artifacts": 0
+    },
+    {
+      "id": 53271362486,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53271362486",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "id": 164976686811,
+          "conclusion": "cancelled",
+          "runnerId": 0,
+          "steps": 0,
+          "completedAtUtc": "2027-01-02T08:53:20Z"
+        },
+        {
+          "id": 164976687093,
+          "conclusion": "cancelled",
+          "runnerId": 0,
+          "steps": 0,
+          "completedAtUtc": "2027-01-02T08:53:20Z"
+        }
+      ],
+      "artifacts": 0
+    }
+  ],
+  "providerInvokedByTheseRuns": false,
+  "pendingRequestConsumedByTheseRuns": false,
+  "phaseAcceptedByTheseRuns": false,
+  "readOnlyReviewer": true,
+  "cancellationPerformedBy": "Parent reported Browser cancellation; reviewer verified terminal native API outcomes only.",
+  "storageNote": "Saved directly in workspace after environment recovery. Prior /tmp-only files are not treated as currently available.",
+  "originalNativeRequestByteVerification": {
+    "exists": true,
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53263191262/original-runtime/runtime/provider-requests/22fe1e36cb5e47778eb21e5f4598b17c/request.json",
+    "bytes": 651727,
+    "sha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+    "matchesRetainedExpectedSha256": true
+  }
+}

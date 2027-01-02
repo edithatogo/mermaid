@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "restoredAtUtc": "2027-01-02T08:57:44.662099+00:00",
+  "recoverySource": "Original GitHub connector outputs retained in agent store and restored after runtime outage.",
+  "runId": 53268641416,
+  "jobId": 164963841719,
+  "head": "fde896cb293b7d3fd41e2427086b580703387d96",
+  "failedStep": "Capture genuine pre-change and candidate release bundles",
+  "failedCommand": "git merge-base --is-ancestor 1dae2e49f92d1349abedcad78015e37cc3da3430 HEAD",
+  "exitCode": 1,
+  "precedingUsecaseTestsPassed": 295,
+  "installedCanonicalTasksReached": false,
+  "logSha256": "3b32f09387e834e482ac8a98004113bd1381241ac36e463719af670803203c30",
+  "logBytes": 181396,
+  "originalArtifactMetadata": {
+    "id": 18454916751,
+    "sizeInBytes": 84718,
+    "expectedSha256": "91bbf132e76130b8a015bfcb46f07e5ab5e0c2851e0a01321abc2d394e819bec",
+    "bytesReverifiedAfterOutage": false,
+    "note": "Original ZIP is not restored or asserted currently present by this receipt; parent owns historical artifact recovery."
+  },
+  "recordedActualGitObservation": {
+    "baselineIsAncestorOf9827": true,
+    "baselineIsAncestorOfFde": false,
+    "sourceReceipt": "git-ancestry-observation.json"
+  },
+  "productionAcceptance": false
+}

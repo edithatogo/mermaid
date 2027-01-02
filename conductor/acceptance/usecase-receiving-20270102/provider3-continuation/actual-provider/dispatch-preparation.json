@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2027-01-02T08:44:29.097330+00:00",
+  "kind": "Unaccepted source input for a fresh live provider assessment; not a provider response or acceptance receipt",
+  "task": "/root/layout_provider3",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "sourceCommit": "26e60f10c7b397aa5f18f2154ef376097834ef4c",
+  "candidateFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+      "sha256": "c549851b071147426489511a5aebb199cee4f1f6b960c2f84b5505abf2d03fc5",
+      "bytes": 4163,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "c549851b071147426489511a5aebb199cee4f1f6b960c2f84b5505abf2d03fc5"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+      "sha256": "a8972fe1443ccc36effaf7d6d9d60a2fcde3ab3acb8cd1d81a506d8b12c4b022",
+      "bytes": 1381,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "a8972fe1443ccc36effaf7d6d9d60a2fcde3ab3acb8cd1d81a506d8b12c4b022"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+      "sha256": "62c81790d26019da6c84ebffc301a6c3c26497d0410f0db2391387e7a7c18a57",
+      "bytes": 129,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "62c81790d26019da6c84ebffc301a6c3c26497d0410f0db2391387e7a7c18a57"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+      "sha256": "acf01ed8994952d7ff1706f218c272d54713135a54d12ac1ea341cb6a30eacdc",
+      "bytes": 11908,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "acf01ed8994952d7ff1706f218c272d54713135a54d12ac1ea341cb6a30eacdc"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 11393,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+      "sha256": "cb40dfdf4878ca8a290eec80ea82a40b31e121ea2c35acf0cf48b6fc66774f39",
+      "bytes": 7024,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "cb40dfdf4878ca8a290eec80ea82a40b31e121ea2c35acf0cf48b6fc66774f39"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+      "sha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4",
+      "bytes": 5339,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+      "bytes": 13986,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+      "sha256": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba",
+      "bytes": 20540,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+      "sha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+      "bytes": 19155,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+      "sha256": "868f2c48157198c9c62588cbb2bcbe84de25b4559fa3d96ff22f03fd8cb649db",
+      "bytes": 3489,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "868f2c48157198c9c62588cbb2bcbe84de25b4559fa3d96ff22f03fd8cb649db"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "sha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+      "bytes": 11830,
+      "lifecycleCandidateApplied": true,
+      "originalCandidateSha256": "1df0804dbebce81f36f61a31bbb61274ae6c304f3389de0338f701db721d58cf"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+      "sha256": "bfcfa0b3c6f00e38ca8a1e2875ad3f5af06409ad9fb4206c0f4533467cc1e0f6",
+      "bytes": 4108,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "bfcfa0b3c6f00e38ca8a1e2875ad3f5af06409ad9fb4206c0f4533467cc1e0f6"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+      "sha256": "764de2efb0075f1564421f7d8fcd13602febb68a25dea3cbbccea3602767de06",
+      "bytes": 12315,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "764de2efb0075f1564421f7d8fcd13602febb68a25dea3cbbccea3602767de06"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+      "sha256": "1999da5eaf4844dd5ae15d983677d9b74c8c467811fdbce9d0a426b518eaacf1",
+      "bytes": 3025,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "1999da5eaf4844dd5ae15d983677d9b74c8c467811fdbce9d0a426b518eaacf1"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "sha256": "81b3e675c6139eee99e93dfd4cc2aba85f7b8999b5590d9fbb7e3b9d025a300a",
+      "bytes": 8872,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "81b3e675c6139eee99e93dfd4cc2aba85f7b8999b5590d9fbb7e3b9d025a300a"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+      "sha256": "1c265916b4794b41327fe9fd6980251b8ff00af52016126dacb9256b2b9ba7a2",
+      "bytes": 5924,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "1c265916b4794b41327fe9fd6980251b8ff00af52016126dacb9256b2b9ba7a2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+      "sha256": "13bca4891a4502323e9180d8ed01c904e28b6c9712c15418c47011b6aeb9b7a2",
+      "bytes": 2420,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "13bca4891a4502323e9180d8ed01c904e28b6c9712c15418c47011b6aeb9b7a2"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+      "sha256": "a6d4719113e5e0df8fceb5f9f2d1fca96242a47916ea0030c48262a55cb59353",
+      "bytes": 5899,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "a6d4719113e5e0df8fceb5f9f2d1fca96242a47916ea0030c48262a55cb59353"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+      "sha256": "cb8be5f1be1cfa7b7bec33db93ceab66c987876ebe9310aa33e6831d06833ffe",
+      "bytes": 578,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "cb8be5f1be1cfa7b7bec33db93ceab66c987876ebe9310aa33e6831d06833ffe"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+      "sha256": "8c683268fa33660d4643fee5cd3aeb2150590195e777e0c36227688e5fb82776",
+      "bytes": 14609,
+      "lifecycleCandidateApplied": true,
+      "originalCandidateSha256": "1528efa15e4bba3406857fd29fffc8765ab5bdf38a1e95702070e31ec2717f9a"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+      "sha256": "515f8a4d9dc2fccca26af591ef0b24969de88d1a2f4ab308616319ba4517bc9c",
+      "bytes": 3096,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "515f8a4d9dc2fccca26af591ef0b24969de88d1a2f4ab308616319ba4517bc9c"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+      "sha256": "a1b17fb2dade291768ab41fdf314e692bae1acf71e68db9e4b8a831e89f0ed7d",
+      "bytes": 1098,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "a1b17fb2dade291768ab41fdf314e692bae1acf71e68db9e4b8a831e89f0ed7d"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+      "sha256": "32d661fea144c7560600037013610a6d44ebc71bc5f909ad40ebee3c95b63721",
+      "bytes": 2437,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "32d661fea144c7560600037013610a6d44ebc71bc5f909ad40ebee3c95b63721"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+      "sha256": "56db545fc12b6f4ec282aae13b9a6c3ff029727b13b8a76fcab694a48a0929f9",
+      "bytes": 5222,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "56db545fc12b6f4ec282aae13b9a6c3ff029727b13b8a76fcab694a48a0929f9"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+      "sha256": "93add3941ddb3b7d99f01fab6092e2b4a3804c7e5f02f45c584961520111eec6",
+      "bytes": 2759,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "93add3941ddb3b7d99f01fab6092e2b4a3804c7e5f02f45c584961520111eec6"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+      "sha256": "766742905b9c66f888a5d23ccd590799d971cde22baa5a51689142b04c325b29",
+      "bytes": 6394,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "766742905b9c66f888a5d23ccd590799d971cde22baa5a51689142b04c325b29"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+      "sha256": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8",
+      "bytes": 34679,
+      "lifecycleCandidateApplied": false,
+      "originalCandidateSha256": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8"
+    }
+  ],
+  "provider": "Existing authorized ChatGPT collaboration session",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "attempt": 2,
+  "maximumAttempts": 5,
+  "priorResponsesPreserved": true,
+  "purpose": "Establish directly observed actual provider provenance for the reviewed source union and independent lifecycle repair; preserve native gate ordering and the original pending request."
+}

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/layout_response_review",
+  "evidenceCrossCheckReviewer": "/root/layout_response_review/static001_evidence",
+  "recordedAt": "2027-01-02T08:26:45.868431+00:00",
+  "findingId": "USECASE-STATIC-001",
+  "reviewKind": "Independent bounded static review of a development fix and retained mocked RED/GREEN evidence",
+  "verdict": "Approved as a two-file development fix for later exact native request consumption. No blocking candidate defect identified in this bounded review.",
+  "sourceFinding": {
+    "report": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/independent-security-review/review.json",
+      "sha256": "d735e10f85d42c7b5aa39a791dc50920fd7bd10d83d6d7e302e75995ab9b37d6",
+      "bytes": 11395
+    },
+    "statusInPublishedOrNativeSource": "Open pending exact native consumption and required gates",
+    "severity": "low",
+    "originalFile": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+    "originalSha256": "1528efa15e4bba3406857fd29fffc8765ab5bdf38a1e95702070e31ec2717f9a",
+    "originalLines": [
+      272,
+      273,
+      293,
+      331,
+      332,
+      333
+    ]
+  },
+  "frozenBoundary": {
+    "request": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/request.json",
+      "sha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+      "bytes": 651727
+    },
+    "responseProposal": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/response-proposal.json",
+      "sha256": "ee55c5e1b58b3fbc2317c2fcaabf19d93176d84c937a43e5734372dd566e4d3f",
+      "bytes": 224272
+    },
+    "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+    "policy": "Current frozen layout response is unchanged. This candidate belongs to a later exact native provider request/quality phase."
+  },
+  "candidate": {
+    "manifest": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/candidate-manifest.json",
+      "sha256": "e32c04d6350d96d9c41a078c4fa4a98c2947e60f7c6a2393c6fddce01986a989",
+      "bytes": 7102
+    },
+    "patch": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/candidate.patch",
+      "sha256": "06d7a4b1b2878f751a98eb46ab85e1afa6188a10188d54532ae57b5e329ee768",
+      "bytes": 12426
+    },
+    "completeFiles": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/candidate-files.json",
+      "sha256": "609017b58d4c1527593295a55a78accf275587a12d50670d5636a3724ac73f1c",
+      "bytes": 27766
+    },
+    "files": [
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "previousSha256": "1528efa15e4bba3406857fd29fffc8765ab5bdf38a1e95702070e31ec2717f9a",
+        "sha256": "8c683268fa33660d4643fee5cd3aeb2150590195e777e0c36227688e5fb82776",
+        "bytes": 14609
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+        "previousSha256": "1df0804dbebce81f36f61a31bbb61274ae6c304f3389de0338f701db721d58cf",
+        "sha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+        "bytes": 11830
+      }
+    ]
+  },
+  "implementationReview": [
+    {
+      "area": "Guarded acquisition",
+      "source": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+      "lines": [
+        290,
+        291,
+        292,
+        295,
+        296,
+        297,
+        298,
+        325,
+        328
+      ],
+      "conclusion": "Session and first-page acquisition are inside the work guard. A returned session remains available for cleanup if browser-version lookup or first-page acquisition fails. Unacquired resources are not closed; failed acquisition is reported when the evidence directory remains writable."
+    },
+    {
+      "area": "Independent cleanup",
+      "source": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+      "lines": [
+        329,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343
+      ],
+      "conclusion": "The caption-page and session close calls have independent try/catch guards. Each acquired resource is attempted once even if work or another close fails. Every observed cleanup error sets passed=false and is retained by resource and original cause."
+    },
+    {
+      "area": "Receipt and propagation",
+      "source": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+      "lines": [
+        325,
+        327,
+        328,
+        345,
+        346,
+        350,
+        351,
+        353,
+        354,
+        362,
+        363,
+        366,
+        367,
+        369,
+        370
+      ],
+      "conclusion": "Work errors and cleanup errors are retained before summary serialization. Explicit exit status is assigned before stdout reporting. One failure is rethrown intact; multiple failures are propagated in occurrence order through AggregateError. Ordinary failed audits still produce passed=false and exit 1."
+    },
+    {
+      "area": "Summary-write failure",
+      "source": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+      "lines": [
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        362,
+        363,
+        366,
+        369
+      ],
+      "conclusion": "A rejected summary write forces passed=false and exit 1 after resource cleanup, emits a failed stdout outcome, and retains the write cause for exception propagation. An unwritable destination cannot be guaranteed to contain a summary file; this is accurately disclosed."
+    },
+    {
+      "area": "Unchanged validation contract",
+      "source": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+      "lines": [
+        30,
+        51,
+        110,
+        131,
+        255,
+        266,
+        267,
+        268,
+        269,
+        283,
+        284,
+        285,
+        309,
+        310,
+        311,
+        312,
+        314,
+        316,
+        323,
+        324
+      ],
+      "conclusion": "Everything before runActorCaptionClearance is byte-identical, including fixture identity, captured candidate binding, canonical documentation hashes and sampling implementation. The geometry/contrast/caption/browser-diagnostic/exact-24 success predicate is byte-identical. Pre-acquisition argument, binding and output-setup rejection behavior remains unchanged."
+    }
+  ],
+  "contractPreservation": {
+    "unchangedVerifierPrefixBytes": 9950,
+    "unchangedVerifierPrefixSha256": "d12c9f400aeeef59eb7e8129f239b4c6950d8bd1cef288ccfbe55718a7a357ef",
+    "successPredicateByteIdentical": true,
+    "otherProductSourcesInCandidate": 0,
+    "frozenFixtureSourcesChanged": false,
+    "documentationInventoryChanged": false,
+    "acceptanceThresholdsChanged": false,
+    "nativeGateDefinitionsChanged": false,
+    "requestOrResponseModified": false
+  },
+  "retainedEvidence": {
+    "finalRed": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/evidence/red-resource-details.json",
+      "sha256": "fa7c721904ef9a559d8c6bcbe116fa468be95b2d0ecae5d912ed896274caee1c",
+      "bytes": 4649
+    },
+    "finalRedLog": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/evidence/red-resource-details.log",
+      "sha256": "85be99d37cd99fc2117b2b1bc65c6b50fc67dc6f0fdabdcd93cac756bbb4d8e6",
+      "bytes": 21887
+    },
+    "green": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/evidence/green.json",
+      "sha256": "c8151fd2449e6653d553d6c6f6c3cb19caca023bfc3edbe1feeae5eabafd5566",
+      "bytes": 4635
+    },
+    "greenLog": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/evidence/green.log",
+      "sha256": "ef3a0dd1c92b1423ef2971b17fac8494545d677788e76bf6f3357d6f454bcdf7",
+      "bytes": 5011
+    },
+    "redResult": {
+      "failed": 7,
+      "passed": 8,
+      "exitCode": 1,
+      "timedOut": false
+    },
+    "greenResult": {
+      "failed": 0,
+      "passed": 15,
+      "exitCode": 0,
+      "timedOut": false
+    },
+    "finalTestSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+    "finalRedGreenTestBytesIdentical": true,
+    "recordedSourcePaths": 19,
+    "onlyChangedRecordedSourceBetweenFinalRedAndGreen": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+    "originalEightTestBodiesBytePreserved": true,
+    "originalTestBodyBlockBytes": 1598,
+    "originalTestBodyBlockSha256": "c7b3373a03ff8ac0dcbfd1c48c59deaa8679ed45d3527906893a4aa8ff038a7c",
+    "originalTests": {
+      "runtimeCases": 8,
+      "declarations": 5,
+      "assertionsWeakened": false
+    },
+    "newRegressionCases": [
+      "Session acquisition rejection without unacquired cleanup",
+      "First-page acquisition rejection with session cleanup",
+      "Caption-page close rejection with independent session cleanup",
+      "Session close rejection changes final receipt to failure",
+      "Work and both cleanup failures retain all three causes",
+      "First-page acquisition and session cleanup failures retain both causes",
+      "Summary-write failure still closes resources and yields non-success"
+    ],
+    "refinement": "The final RED is red-resource-details.json. Earlier red.json used initial assertions. Only the seven new cases were refined to soft assertions to retain concurrent failure diagnostics; the original eight test bodies were preserved. Soft failures remain test failures, as final RED demonstrates."
+  },
+  "mockBoundary": {
+    "browserPageSessionGeometryContrast": "Unit doubles; no real browser proof. The existing eight tests already used browser/geometry/contrast doubles. Added spies exercise failure paths explicitly.",
+    "diagnosticRuntimeStub": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/source/mock-runtime.setup.ts",
+      "sha256": "77fde1d42d21a7efc01b520de1486af68ca127fa7c247d0ce8fad17c9d7d060e",
+      "bytes": 380
+    },
+    "diagnosticConfig": {
+      "path": "/tmp/mermaid-usecase-static001-20270102-it_wonr1/source/vitest.config.ts",
+      "sha256": "1a5dd072a4bc3982b77e3fb774202c8cf437bd404a0893512525f89b6143e678",
+      "bytes": 482
+    },
+    "disclosedByManifest": true,
+    "usedByBothRecordedRuns": true,
+    "presentInTwoFileCandidate": false,
+    "presentInPatch": false,
+    "conclusion": "The diagnostic-only runtime module stub belongs to the execution overlay and is excluded from delivered product/test source. Its absence from native execution remains a required integration boundary."
+  },
+  "findings": [],
+  "openDisposition": [
+    {
+      "findingId": "USECASE-STATIC-001",
+      "candidateStatus": "Addressed in reviewed development source with bounded retained RED/GREEN evidence",
+      "publishedOrNativeStatus": "Still open pending later exact request/quality-phase consumption and required native validation",
+      "blockingDevelopmentApproval": false
+    }
+  ],
+  "coverageBoundary": "Independent cleanup is established at the existing RenderPage.close and BrowserSession.close API boundary. This candidate does not change or certify the shared browser-core implementation. In the retained unmodified browser-core.ts (SHA256 948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc), session.close awaits browser.close before server.close at lines 126-128. The caller now records a rejected session.close; successful teardown inside that shared helper is outside this two-file fix.",
+  "verificationLimits": [
+    "Source and retained receipts/logs were read; no tests were rerun by either reviewer.",
+    "No browser, build, dependencies, broad suite, typecheck, format gate, product mutation or Git/GitHub mutation was performed.",
+    "Mocked lifecycle RED/GREEN does not establish real-browser, security-gate, full-suite or native controller acceptance.",
+    "Native request source preconditions must be revalidated at the later receiving phase. The current frozen layout response must execute first.",
+    "No causal attribution to prior local SIGKILL/resource failures is made."
+  ],
+  "developmentFixApproved": true,
+  "nativeConsumed": false,
+  "phaseAccepted": false,
+  "dynamicSecurityAccepted": false,
+  "productionAccepted": false,
+  "mergeApproval": false
+}

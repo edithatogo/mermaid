@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2027-01-02T08:22:33.704509+00:00",
+  "baseline": "1dae2e49f92d1349abedcad78015e37cc3da3430",
+  "checks": [
+    {
+      "name": "external-squash",
+      "head": "fde896cb293b7d3fd41e2427086b580703387d96",
+      "exitCode": 1,
+      "stderr": ""
+    },
+    {
+      "name": "continuation",
+      "head": "9827fe24fe7c2d710c63667ea1fc26445fabe1cc",
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "nativeFailedRun": 53268641416,
+  "nativeFailedJob": 164963841719,
+  "guardChanged": false,
+  "nativeContinuationAcceptancePending": true
+}

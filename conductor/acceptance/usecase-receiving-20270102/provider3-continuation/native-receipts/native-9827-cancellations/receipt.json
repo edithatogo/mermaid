@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2027-01-02T08:57:41.995Z",
+  "head": "9827fe24fe7c2d710c63667ea1fc26445fabe1cc",
+  "cancelledWithoutExecution": [
+    {
+      "runId": 53270118872,
+      "jobs": [
+        {
+          "id": 164968529107,
+          "conclusion": "cancelled",
+          "steps": 0,
+          "runnerId": 0
+        }
+      ]
+    },
+    {
+      "runId": 53270118878,
+      "jobs": [
+        {
+          "id": 164968528928,
+          "conclusion": "cancelled",
+          "steps": 0,
+          "runnerId": 0
+        }
+      ]
+    },
+    {
+      "runId": 53270118846,
+      "jobs": [
+        {
+          "id": 164968529119,
+          "conclusion": "cancelled",
+          "steps": 0,
+          "runnerId": 0
+        },
+        {
+          "id": 164968529316,
+          "conclusion": "cancelled",
+          "steps": 0,
+          "runnerId": 0
+        }
+      ]
+    }
+  ],
+  "separateGenuineFailure": {
+    "runId": 53270118868,
+    "jobId": 164968529015,
+    "failedStep": "Install Packages",
+    "diagnostic": "TS6059 examples rootDir boundary",
+    "receipt": "../native-9827-unit-failure/receipt.json"
+  },
+  "providerInvokedByCancelledSynthesis": false,
+  "phaseAccepted": false,
+  "readOnlyReviewer": true
+}

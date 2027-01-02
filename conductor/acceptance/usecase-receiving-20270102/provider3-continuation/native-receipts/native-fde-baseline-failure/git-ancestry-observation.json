@@ -1,0 +1,7 @@
+{
+  "chunk_id": "ea746f",
+  "wall_time_seconds": 0.010725761,
+  "exit_code": 0,
+  "original_token_count": 317,
+  "output": "[\n  {\n    \"cwd\": \"/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving\",\n    \"argv\": [\n      \"git\",\n      \"rev-parse\",\n      \"HEAD\"\n    ],\n    \"exitCode\": 0,\n    \"stdout\": \"9827fe24fe7c2d710c63667ea1fc26445fabe1cc\",\n    \"stderr\": \"\"\n  },\n  {\n    \"cwd\": \"/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving\",\n    \"argv\": [\n      \"git\",\n      \"merge-base\",\n      \"--is-ancestor\",\n      \"1dae2e49f92d1349abedcad78015e37cc3da3430\",\n      \"9827fe24fe7c2d710c63667ea1fc26445fabe1cc\"\n    ],\n    \"exitCode\": 0,\n    \"stdout\": \"\",\n    \"stderr\": \"\"\n  },\n  {\n    \"cwd\": \"/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving\",\n    \"argv\": [\n      \"git\",\n      \"merge-base\",\n      \"--is-ancestor\",\n      \"1dae2e49f92d1349abedcad78015e37cc3da3430\",\n      \"fde896cb293b7d3fd41e2427086b580703387d96\"\n    ],\n    \"exitCode\": 1,\n    \"stdout\": \"\",\n    \"stderr\": \"\"\n  },\n  {\n    \"cwd\": \"/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving\",\n    \"argv\": [\n      \"git\",\n      \"show\",\n      \"-s\",\n      \"--format=%H %T %P\",\n      \"9827fe24fe7c2d710c63667ea1fc26445fabe1cc\"\n    ],\n    \"exitCode\": 0,\n    \"stdout\": \"9827fe24fe7c2d710c63667ea1fc26445fabe1cc 0ffe60fbddd4c01f297ee6f3bac985eeddfe785e b3805960b3fd2f26939a76a436a5f9f331cc1dd8 fde896cb293b7d3fd41e2427086b580703387d96\",\n    \"stderr\": \"\"\n  }\n]\n"
+}

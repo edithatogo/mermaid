@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-02T08:57:04.656948+00:00",
+  "sourceCommit": "26e60f10c7b397aa5f18f2154ef376097834ef4c",
+  "files": [
+    {
+      "path": ".build/types.ts",
+      "sha256": "0e5eeb2eff1cec6ad3666f2e8586a7c77e649a6dc86a7d954e10dc3a1db4d9a8",
+      "previousSha256": "2f093d094cdc1bc2308bc79014f2f4080b073f4df903ee99eb93907206331318",
+      "bytes": 1174
+    },
+    {
+      "path": "packages/examples/tsconfig.json",
+      "sha256": "bd88d6aa5c58b9b0611dbd577e75d9d4c2a2226054f557e2378a5e8829508c66",
+      "previousSha256": "1dcdd2c289706a8426aeb7668d66b4c31ab891a7445f592f74ffd0c3c610fb05",
+      "bytes": 258
+    },
+    {
+      "path": "packages/examples/tsconfig.build.json",
+      "sha256": "55cd2f3b24af8bb8912344f40421680529f029e953d08296367ef55523520950",
+      "previousSha256": null,
+      "bytes": 166
+    },
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "580a971adadbd7ab45efe5cc645b162c3c8e68f031ac94e299bdfbaae1b019b2",
+      "previousSha256": "ee065495c019b8a74e47236a70f0fe5a71d1b61b29a965be8de38ff95404676c",
+      "bytes": 97282
+    },
+    {
+      "path": "conductor/tasks/T03-09.md",
+      "sha256": "e7cb4dcaf7916dd8b44a859927332c1dcd1f4492f9075ff6fb1a54f07c6e626b",
+      "previousSha256": "e306b15ff64ce61b869c572b6ed6a5684d8933dc7ded0919a06265ebcd87f76d",
+      "bytes": 10648
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "876db0331d61a9587c921f2f224de8cdaf4268b53d93bc64ce6c3ac39456b4e3",
+      "previousSha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+      "bytes": 9912
+    }
+  ],
+  "changedTaskObjects": [
+    "T03-09"
+  ],
+  "otherTaskObjectsPreserved": 41,
+  "original30InfrastructureTaskObjectsPreserved": true,
+  "verifyCommandsUnchanged": true,
+  "testFirstUnchanged": true,
+  "requireTestsRunForUnchanged": true,
+  "nativeAcceptance": false,
+  "recovery": "Original /tmp candidate and raw diagnostics unavailable after executor recovery. This new candidate and diagnostics are separately identified; no historical reconstruction claim."
+}

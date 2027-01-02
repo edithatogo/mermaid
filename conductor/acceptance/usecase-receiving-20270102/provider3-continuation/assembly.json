@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "assembledAt": "2027-01-02T09:02:27.715731+00:00",
+  "sourceCommit": "26e60f10c7b397aa5f18f2154ef376097834ef4c",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "nativeRequestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "nativeRequestStartedAt": "2027-01-02T07:08:21.489574Z",
+  "actualProviderCompletedAt": "2027-01-02T09:00:13.354786+00:00",
+  "actualProviderTask": "/root/layout_provider3",
+  "proposalSha256": "e4d91007e5ac212fbde34a385dbb01681f6d5ecbf2e5ab2cd72799a15a7b86bd",
+  "envelopeSha256": "b72f52044f985abd46d90e71141d7f2e0a8201578be5633b10d01a9d0b93889c",
+  "previousEnvelopeSha256": "94be3c9fd20aeb894cfb6f1f3ed592acd7833e34ac9b0bb9aacd026ed99d6cb5",
+  "nativeWorkerEnvelopeValidation": "pass",
+  "pendingAttempt": 2,
+  "maximumAttempts": 5,
+  "productFilesDirectlyApplied": false,
+  "nativeAcceptance": false,
+  "copiedEvidence": [
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/response-proposal.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/response-proposal.json",
+      "bytes": 237869,
+      "sha256": "e4d91007e5ac212fbde34a385dbb01681f6d5ecbf2e5ab2cd72799a15a7b86bd"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/dispatch-preparation.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/dispatch-preparation.json",
+      "bytes": 10562,
+      "sha256": "d82a97c80205573d7446bf3a5e46e2140f536e456a9a090522b32455878bde20"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/source-assessment.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/source-assessment.json",
+      "bytes": 10057,
+      "sha256": "a23d90d4d0f189b59588bfcbfa264704f61618536673300f6f830e3d34d29b3d"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/completion-provenance.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/completion-provenance.json",
+      "bytes": 16509,
+      "sha256": "65cd8c5272337625d56ebc23b0149ef01d4dd990833f85a41584eef676dfbc56"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/artifact-hashes.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/artifact-hashes.json",
+      "bytes": 1463,
+      "sha256": "660ded0f5eb27b829250aaeb88781d9b1856cd556e9bc4cf0816c84aab7dbdf6"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/live-dispatch.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/live-dispatch.json",
+      "bytes": 869,
+      "sha256": "dafe71d0c5ea4e0c64954d0a3c87298be440f6f7cf3e2a8eeeaeefb8b5ea000b"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/assess-response.mjs",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/assess-response.mjs.txt",
+      "bytes": 15804,
+      "sha256": "bc07108ca0d242c8d5913dc0efee12275168cdb1e28a048147f456da51f781a2",
+      "storageNote": "Exact script bytes stored as evidence text; original executable remains in provider artifact directory."
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/request.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/request.json",
+      "bytes": 651727,
+      "sha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/protocol-validation.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/protocol-validation.json",
+      "bytes": 28287,
+      "sha256": "584411e2f3d4fcc36c700318524efb9f96a60e63c0e7542aaaa55f12fc32f848"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53263191262/original-runtime/runtime/provider-requests/22fe1e36cb5e47778eb21e5f4598b17c/request-metadata.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/actual-provider/native-request-metadata.json",
+      "bytes": 303,
+      "sha256": "427ecbf4b0c81c988345dfabc838c5cd752da0d8d4240c30dd31366b4aefe2c0"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/candidate-manifest.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/candidate-manifest.json",
+      "bytes": 2085,
+      "sha256": "1233a5e17115fbdef372d69ecbe73a23f730871f99f635f58c56b5ac0840442a"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/typescript-candidate-file-list.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/typescript-candidate-file-list.json",
+      "bytes": 22465,
+      "sha256": "b0b1ed4d827828ed456b57db2c230b0e1b4ec87cc59d13392d3b78995259822f"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/contract-red.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/contract-red.json",
+      "bytes": 8270,
+      "sha256": "17ba06fd969258d086f44979335145d607b48a8251caa5f606d8de021f7c66f4"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/patch-completeness.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/patch-completeness.json",
+      "bytes": 296,
+      "sha256": "b9700c30b5f01caaf8019c0910f389242bc59a3e161792d6270db64283165a33"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/contract-green.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/contract-green.json",
+      "bytes": 349,
+      "sha256": "b024edcc0a708693ceb5a9a112812ebd26f609a73bad90a585c79d1750a31328"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/typescript-production-declarations.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/typescript-production-declarations.json",
+      "bytes": 437,
+      "sha256": "cf0f8906268f9bbd5fde7fdc2749d448ca18d10397435c2936ca724cab6aa814"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/candidate-tracked-only.patch",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/candidate-tracked-only.patch",
+      "bytes": 5558,
+      "sha256": "31b79b447f3cf29de8323e7da20f6f0f3f251e71ee6acb740b466e3f0f6cfea5"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/candidate.patch",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/candidate.patch",
+      "bytes": 5947,
+      "sha256": "f34bc60b55a9daeb76336eba1b618bffd1bbe011aa57dd1c6cbc25c954962148"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/summary.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/summary.json",
+      "bytes": 6896,
+      "sha256": "d58527c1332c0a460c0c1322e925272ae2d2299825e048d28bcb772e23145b05"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/typescript-existing-test-negative-control.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/typescript-existing-test-negative-control.json",
+      "bytes": 770,
+      "sha256": "b4fecc6eabcbb81f7f3b09e476a79a6edd27b60e1be2f66978a5498577559a3f"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/check_types.py",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/check_types.py",
+      "bytes": 5613,
+      "sha256": "231dc7ac09b9b0945706d560b0243708f1552c0cf7bea104ec9a454eaf7d8cf3"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/typescript-candidate-all-source.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/typescript-candidate-all-source.json",
+      "bytes": 648,
+      "sha256": "41c72b0da215c37e101ec15ecc57ab51a457e384ed7f9875e1437d54de3a9e81"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/typescript-original-red.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/examples-types-repair/typescript-original-red.json",
+      "bytes": 1123,
+      "sha256": "069281e43760391de5c3690029f1c6186ba58864c9a06932c5eb9e09d7d0d130"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/static001-review/review.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/lifecycle-independent-review.json",
+      "bytes": 12438,
+      "sha256": "e0716528d73e9ba7e7709a3bccefef788aaac74f1c360fb62251baaa254c3f13"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/independent-protocol-review/review.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/previous-protocol-independent-review.json",
+      "bytes": 10931,
+      "sha256": "b29150cf0ce9d884fe7851dba4f59fb2819bba3c156823170fe85f0b7f0231b9"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/external-26e60f10-review/geometry/review.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/geometry-independent-review.json",
+      "bytes": 27869,
+      "sha256": "656c42086af43252af7151e3fe42774fed7ba12865131cd0c82bf23d43d3651e"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/layout-attempt-2-publication/baseline-ancestry-reconciliation.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/baseline-ancestry-reconciliation.json",
+      "bytes": 578,
+      "sha256": "84300871e6635390cea3a5f3b2d04d0b95168be4d2a62f21fb7ede966ba60953"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/executor-recovery-20270102.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/executor-recovery.json",
+      "bytes": 9747,
+      "sha256": "a093a787cd475909d0cabfbc2f2f5eec3cfda87a278427964a54dc1116fab5bc"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-26e-cancellations/fresh-leaf-and-request.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-26e-cancellations/fresh-leaf-and-request.json",
+      "bytes": 2322,
+      "sha256": "c74c1654bfd069545e7e4069d0eee5a739622071d22c0babc7433ece05f924a7"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-26e-cancellations/api-observations.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-26e-cancellations/api-observations.json",
+      "bytes": 130431,
+      "sha256": "c5301c5320f9f0ce465e3436c0507981a57b6f1630d7c2d36bd2d498a6cd7281"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-26e-cancellations/receipt.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-26e-cancellations/receipt.json",
+      "bytes": 2972,
+      "sha256": "2a3339c963fd5ce38241a143605501ee90e17e85d16684a71629871aff4a82d4"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-9827-unit-failure/api-jobs.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-9827-unit-failure/api-jobs.json",
+      "bytes": 2924,
+      "sha256": "9fb4eda27de426861ee0158bddb0e254c51c02d2a4cfe08336d5a36191736f68"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-9827-unit-failure/job-164968529015.log",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-9827-unit-failure/job-164968529015.log",
+      "bytes": 69573,
+      "sha256": "b9e74bcdf41a92253327751b85fd645eb4eabf227bf11f1c94a776471095696b"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-9827-unit-failure/api-log.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-9827-unit-failure/api-log.json",
+      "bytes": 70468,
+      "sha256": "450053d66b3e17aa11fabb553c10c1243f8c5e275cbe37f01ed8eda6cf0c5086"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-9827-unit-failure/receipt.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-9827-unit-failure/receipt.json",
+      "bytes": 879,
+      "sha256": "080e6ca3e9cc4600e5cad4b9891e1c33a3d1557cf08c6d583385e6c72b715072"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-9827-cancellations/api-observations.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-9827-cancellations/api-observations.json",
+      "bytes": 120695,
+      "sha256": "78c36a01e169e0eee6e17ac4b8529a71e7302d6dbf74cba927cbbc31cd126687"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-9827-cancellations/receipt.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-9827-cancellations/receipt.json",
+      "bytes": 1231,
+      "sha256": "52365590526814992e9fd9a31df75c2122e677f30b859c2225076d22da8e2480"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-fde-baseline-failure/api-run.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-fde-baseline-failure/api-run.json",
+      "bytes": 31495,
+      "sha256": "e4f53366004418acbfb2c39de6e8ee19cbe91ea59a75938115b3ab9f7bf9ea70"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-fde-baseline-failure/job-164963841719.log",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-fde-baseline-failure/job-164963841719.log",
+      "bytes": 181396,
+      "sha256": "3b32f09387e834e482ac8a98004113bd1381241ac36e463719af670803203c30"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-fde-baseline-failure/api-jobs.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-fde-baseline-failure/api-jobs.json",
+      "bytes": 4515,
+      "sha256": "825f5334bfd7ab6a5269be81d23012b541fd64d159b1582d2265981a4fd6b8bc"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-fde-baseline-failure/git-ancestry-observation.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-fde-baseline-failure/git-ancestry-observation.json",
+      "bytes": 1548,
+      "sha256": "6d193a2665e84917363c065d8800ae65ed0b65c649c9363bc8710deccadc562b"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-fde-baseline-failure/api-artifacts.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-fde-baseline-failure/api-artifacts.json",
+      "bytes": 1072,
+      "sha256": "1157d920649b72a0aefce1093e9bee3eec50d5f6321c94a72cb949c5c7188bc9"
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/native-fde-baseline-failure/receipt.json",
+      "copy": "conductor/acceptance/usecase-receiving-20270102/provider3-continuation/native-receipts/native-fde-baseline-failure/receipt.json",
+      "bytes": 1227,
+      "sha256": "7980b30ec0cbd11c8e5c40ff3cafafd2f50f0eeaac04c27be7de5f05d12ec87d"
+    }
+  ]
+}
