@@ -227,7 +227,8 @@ async function orchestrationRepository(): Promise<string> {
 
 function configureStateMachineWorker(
   rejectFirst = false,
-  existingGrammarIntegration = false
+  existingGrammarIntegration = false,
+  expectedLabels: string[] = []
 ): void {
   // Gates are replaced only for these state-machine tests; no generated fixture is qualified as production code.
   const source = `let input = ''; process.stdin.on('data', part => input += part); process.stdin.on('end', () => {
@@ -244,7 +245,7 @@ function configureStateMachineWorker(
     if (${existingGrammarIntegration}) grammar.push('sampleDiagram.ts', 'sample.spec.ts');
     const layout = ['sampleRenderer.ts','styles.ts','sampleDiagram.ts','sampleDetector.ts'];
     const paths = request.stage === 'grammar' ? grammar.map(name => prefix + name) : request.stage === 'layout' ? layout.map(name => prefix + name) : ['packages/mermaid/src/docs/syntax/sample.md','.changeset/conductor-sample.md'];
-    const manifest = {schemaVersion:1,diagramId:'sample',grammar:{adapter:prefix+'validation/adapter.ts',cases:1000,maxParseMs:15},browser:{fixtures:[{id:'ordinary',source:'sample',minNodes:1,minLabels:1},{id:'long',source:'sample',minNodes:1,minLabels:1},{id:'unicode',source:'sample',minNodes:1,minLabels:1}]}};
+    const manifest = {schemaVersion:1,diagramId:'sample',grammar:{adapter:prefix+'validation/adapter.ts',cases:1000,maxParseMs:15},browser:{fixtures:[{id:'ordinary',source:'sample',minNodes:1,minLabels:1,expectedLabels:${JSON.stringify(expectedLabels)}},{id:'long',source:'sample',minNodes:1,minLabels:1},{id:'unicode',source:'sample',minNodes:1,minLabels:1}]}};
     const files = paths.map(path => ({path,content:path.endsWith('manifest.json') ? JSON.stringify(manifest) : path.endsWith('.md') ? '# State machine fixture\\n' : 'export {};\\n',previousSha256:request.currentFiles.find(file => file.path === path)?.sha256 ?? null}));
     process.stdout.write(JSON.stringify({summary:'State machine fixture response.',files}));
   });`;
@@ -1229,6 +1230,59 @@ describe('Quality reopening', () => {
 });
 
 describe('State records, resume integrity and source evidence', () => {
+  it.each([80, 100])(
+    'keeps the production manifest canonical through repeated gate writes at print width %i',
+    async (printWidth) => {
+      const root = await orchestrationRepository();
+      await put(root, '.prettierrc.json', JSON.stringify({ printWidth }));
+      await fixtureCommit(root);
+      const labels = ['Alpha', 'Beta', 'Alpha', 'Next', 'Then', 'Synthetic steps'];
+      configureStateMachineWorker(false, false, labels);
+      state.mockContext = true;
+      state.failNextQuality = true;
+      const outcome = await orchestrate({ root, name: 'sample', spec: 'A directed graph.' });
+      expect(outcome.status, JSON.stringify(outcome)).toBe('completed');
+      const relative = 'packages/mermaid/src/diagrams/sample/validation/manifest.json';
+      const filename = path.join(root, relative);
+      const bytes = await readFile(filename, 'utf8');
+      const formatted = await command(
+        process.execPath,
+        [
+          fileURLToPath(new URL('../node_modules/prettier/bin/prettier.cjs', import.meta.url)),
+          '--check',
+          filename,
+        ],
+        root
+      );
+      expect(formatted.exitCode, formatted.stdout + formatted.stderr).toBe(0);
+      expect(bytes.includes('"expectedLabels": ["Alpha"')).toBe(printWidth === 100);
+      const manifest = JSON.parse(bytes);
+      expect(manifest.browser.fixtures[0].expectedLabels).toEqual(labels);
+      const metadata = JSON.parse(
+        await readFile(path.join(root, outcome.track, 'metadata.json'), 'utf8')
+      );
+      const runtime = `conductor/.runtime/${metadata.track_id}`;
+      expect(manifest.browser.module).toBe(`${runtime}/candidate/entry.mjs`);
+      expect(manifest.bundle).toEqual({
+        baseline: `${runtime}/baseline/bundle-snapshot.json`,
+        candidate: `${runtime}/candidate/bundle-snapshot.json`,
+        diagramModule: 'packages/mermaid/src/diagrams/sample/sampleDiagram.ts',
+        detectorModule: 'packages/mermaid/src/diagrams/sample/sampleDetector.ts',
+        maxAddedBytes: 500,
+      });
+      expect(manifest.grammar).toEqual({
+        adapter: 'packages/mermaid/src/diagrams/sample/validation/adapter.ts',
+        cases: 1000,
+        maxParseMs: 15,
+      });
+      expect(metadata.attempts.quality).toBe(2);
+      const layout = metadata.commits.find((entry: { phase: string }) => entry.phase === 'layout');
+      const prior = await mustRun('git', ['show', `${layout.commit}:${relative}`], root);
+      expect(bytes.trimEnd()).toBe(prior);
+      expect(await mustRun('git', ['status', '--porcelain=v1'], root)).toBe('');
+    }
+  );
+
   it('refreshes configuration context before a failed layout repair pauses, then resumes the exact request', async () => {
     const root = await orchestrationRepository();
     state.mockContext = true;

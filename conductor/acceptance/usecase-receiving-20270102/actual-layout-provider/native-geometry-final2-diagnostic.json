@@ -1,0 +1,22 @@
+{
+  "purpose": "Native-fixture actual Chromium development diagnostic; not ordered phase acceptance",
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+    "--root",
+    ".",
+    "--manifest",
+    "conductor/.runtime/actual-layout-provider/final2-diagnostic-manifest.json",
+    "--report",
+    "conductor/.runtime/actual-layout-provider/geometry-final2-diagnostic.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-layout-provider",
+  "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+  "startedAt": "2027-01-02T06:26:49.835913+00:00",
+  "exitCode": 0,
+  "elapsedSeconds": 71.94745157699799,
+  "completedAt": "2027-01-02T06:28:01.783413+00:00",
+  "logSha256": "7e70110f7aebfbddc14227fa5849d26a5445704c8a0bf19aec0feb1cbef81cb0"
+}

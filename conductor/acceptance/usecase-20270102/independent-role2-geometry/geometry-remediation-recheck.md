@@ -6,11 +6,11 @@ The source and supporting evidence match remediation receipt `3210edf4f004e12f55
 
 ## Decisive independent checks
 
-| Case | Observed result |
-| --- | --- |
-| Unchanged control | No geometry or contrast failure; 21:1 contrast |
-| CSS d moves actor 100 px | Sample now moves 100 px; NODE_OVERLAP and EDGE_ENDPOINT_DRIFT are reported |
-| White descendant tspan on white | Actual white fill is measured; TEXT_CONTRAST reports 1:1 |
+| Case                            | Observed result                                                            |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| Unchanged control               | No geometry or contrast failure; 21:1 contrast                             |
+| CSS d moves actor 100 px        | Sample now moves 100 px; NODE_OVERLAP and EDGE_ENDPOINT_DRIFT are reported |
+| White descendant tspan on white | Actual white fill is measured; TEXT_CONTRAST reports 1:1                   |
 
 The independent targeted composite suite passed **42/42 cases, zero skipped**, with pinned Chromium **159.0.8154.6**. Only the output destination changed when replaying the original independent probes. The exact execution inputs, source hashes, commands and artifact hashes are in `geometry-remediation-recheck.json`.
 

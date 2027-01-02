@@ -1,6 +1,7 @@
 import { lstat, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { format, resolveConfig } from 'prettier';
 import {
   argumentsFor,
   existingWithinRoot,
@@ -615,7 +616,14 @@ async function manifestFor(
       detectorModule: `packages/mermaid/src/diagrams/${name}/${name}Detector.ts`,
       maxAddedBytes: 500,
     };
-    await writeJson(withinRoot(root, filename), manifest);
+    const destination = withinRoot(root, filename);
+    await writeFile(
+      destination,
+      await format(JSON.stringify(manifest), {
+        ...(await resolveConfig(destination)),
+        filepath: destination,
+      })
+    );
   }
   return filename;
 }
@@ -707,7 +715,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
       const registry = required.at(-1)!;
       const source = await readFile(withinRoot(root, registry), 'utf8');
       preserveExistingWiring(options.name, registry, source, source);
-    } else
+    } else {
       for (const suffix of ['Diagram', 'Detector', 'Renderer']) {
         const candidatePath = `packages/mermaid/src/diagrams/${options.name}/${options.name}${suffix}.ts`;
         try {
@@ -725,6 +733,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           'Adoption requires unregistered grammar so the baseline excludes the new diagram.'
         );
       }
+    }
     for (const directory of ['conductor/tracks', 'conductor/tracks/archive']) {
       const entries = await readdir(withinRoot(root, directory), { withFileTypes: true }).catch(
         (error: NodeJS.ErrnoException) => {

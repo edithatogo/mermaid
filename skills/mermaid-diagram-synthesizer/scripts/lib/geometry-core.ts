@@ -234,6 +234,271 @@ function expandedBounds(box: Bounds, error: number): Bounds {
   };
 }
 
+interface FillRegionModel {
+  source: [Point, Point][];
+  boundary: [Point, Point][];
+  interior: Point[];
+  error?: string;
+}
+
+/** A fresh cache belongs to one synchronous audit; mutable samples never share it. */
+export function createFillRegionAudit() {
+  const cache = new WeakMap<PaintedGeometryPart, FillRegionModel>();
+  const winding = (point: Point, segments: [Point, Point][]) => {
+    let count = 0;
+    for (const [a, b] of segments) {
+      const turn = cross(a, b, point);
+      if (a.y <= point.y && b.y > point.y && turn > 0) {
+        count++;
+      } else if (a.y > point.y && b.y <= point.y && turn < 0) {
+        count--;
+      }
+    }
+    return count;
+  };
+  const model = (part: PaintedGeometryPart): FillRegionModel => {
+    const cached = cache.get(part);
+    if (cached) {
+      return cached;
+    }
+    const measured: FillRegionModel = { source: [], boundary: [], interior: [] };
+    cache.set(part, measured);
+    try {
+      const region = part.region;
+      if (
+        part.kind !== 'fill' ||
+        !part.closed ||
+        part.points.length !== 0 ||
+        !region ||
+        region.fillRule !== 'nonzero' ||
+        !Array.isArray(region.contours) ||
+        region.contours.length === 0 ||
+        region.contours.length > 256 ||
+        region.contours.some(
+          (contour) =>
+            !Array.isArray(contour) ||
+            contour.length < 3 ||
+            contour.some(
+              (point) => !point || !Number.isFinite(point.x) || !Number.isFinite(point.y)
+            )
+        ) ||
+        region.contours.reduce((sum, contour) => sum + contour.length, 0) > 4096
+      ) {
+        throw new Error('Unsupported or excessive nonzero fill region.');
+      }
+      const segments = region.contours.flatMap((contour, contourIndex) =>
+        contour.map((a, index) => {
+          const b = contour[(index + 1) % contour.length];
+          return {
+            a,
+            b,
+            contourIndex,
+            index,
+            count: contour.length,
+            ordinal: 0,
+            minX: Math.min(a.x, b.x),
+            minY: Math.min(a.y, b.y),
+            maxX: Math.max(a.x, b.x),
+            maxY: Math.max(a.y, b.y),
+            cuts: [
+              { fraction: 0, point: a },
+              { fraction: 1, point: b },
+            ],
+          };
+        })
+      );
+      for (const [ordinal, segment] of segments.entries()) {
+        segment.ordinal = ordinal;
+        if (Math.hypot(segment.b.x - segment.a.x, segment.b.y - segment.a.y) <= EPSILON) {
+          throw new Error('Fill region has a zero or unresolved short segment.');
+        }
+      }
+      measured.source = segments.map(({ a, b }) => [a, b]);
+      const index = new RBush<(typeof segments)[number]>();
+      index.load(segments);
+      let crossings = 0;
+      for (const first of segments) {
+        for (const second of index.search(expandedBounds(first, EPSILON))) {
+          if (second.ordinal <= first.ordinal) {
+            continue;
+          }
+          const r = { x: first.b.x - first.a.x, y: first.b.y - first.a.y };
+          const s = { x: second.b.x - second.a.x, y: second.b.y - second.a.y };
+          const offset = { x: second.a.x - first.a.x, y: second.a.y - first.a.y };
+          const denominator = r.x * s.y - r.y * s.x;
+          const arithmetic =
+            Number.EPSILON * 32 * Math.max(1, Math.abs(r.x * s.y) + Math.abs(r.y * s.x));
+          const adjacent =
+            first.contourIndex === second.contourIndex &&
+            (Math.abs(first.index - second.index) === 1 ||
+              Math.abs(first.index - second.index) === first.count - 1);
+          if (Math.abs(denominator) <= arithmetic) {
+            const distance = Math.min(
+              pointSegmentDistance(first.a, second.a, second.b),
+              pointSegmentDistance(first.b, second.a, second.b),
+              pointSegmentDistance(second.a, first.a, first.b),
+              pointSegmentDistance(second.b, first.a, first.b)
+            );
+            if (distance <= EPSILON && (!adjacent || r.x * s.x + r.y * s.y < 0)) {
+              throw new Error(
+                'Coincident or reversing fill edges require another measured adapter.'
+              );
+            }
+            continue;
+          }
+          if (adjacent) {
+            continue;
+          }
+          const one = (offset.x * s.y - offset.y * s.x) / denominator;
+          const two = (offset.x * r.y - offset.y * r.x) / denominator;
+          const marginOne = EPSILON / Math.hypot(r.x, r.y);
+          const marginTwo = EPSILON / Math.hypot(s.x, s.y);
+          if (one < -marginOne || one > 1 + marginOne || two < -marginTwo || two > 1 + marginTwo) {
+            continue;
+          }
+          if (
+            one <= marginOne ||
+            one >= 1 - marginOne ||
+            two <= marginTwo ||
+            two >= 1 - marginTwo
+          ) {
+            throw new Error(
+              'Unresolved non-adjacent fill contact requires another measured adapter.'
+            );
+          }
+          crossings++;
+          if (crossings > 4096) {
+            throw new Error('Fill region exceeds the bounded intersection capacity.');
+          }
+          const point = { x: first.a.x + one * r.x, y: first.a.y + one * r.y };
+          first.cuts.push({ fraction: one, point });
+          second.cuts.push({ fraction: two, point });
+        }
+      }
+      for (const segment of segments) {
+        segment.cuts.sort((a, b) => a.fraction - b.fraction);
+        for (let at = 1; at < segment.cuts.length; at++) {
+          const a = segment.cuts[at - 1].point;
+          const b = segment.cuts[at].point;
+          const length = Math.hypot(b.x - a.x, b.y - a.y);
+          if (length <= EPSILON) {
+            throw new Error(
+              'Multiple or unresolved fill intersections require another measured adapter.'
+            );
+          }
+          const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          const reach = Math.min(1, length / 4);
+          let clearance = reach;
+          for (const other of index.search({
+            minX: middle.x - reach,
+            minY: middle.y - reach,
+            maxX: middle.x + reach,
+            maxY: middle.y + reach,
+          })) {
+            if (other.ordinal !== segment.ordinal) {
+              clearance = Math.min(clearance, pointSegmentDistance(middle, other.a, other.b));
+            }
+          }
+          if (clearance <= 16 * EPSILON) {
+            throw new Error('Fill boundary classification is numerically unresolved.');
+          }
+          const step = clearance / 4;
+          const normal = { x: (-(b.y - a.y) / length) * step, y: ((b.x - a.x) / length) * step };
+          const left =
+            winding({ x: middle.x + normal.x, y: middle.y + normal.y }, measured.source) !== 0;
+          const right =
+            winding({ x: middle.x - normal.x, y: middle.y - normal.y }, measured.source) !== 0;
+          if (left !== right) {
+            measured.boundary.push([a, b]);
+            measured.interior.push(
+              left
+                ? { x: middle.x + normal.x, y: middle.y + normal.y }
+                : { x: middle.x - normal.x, y: middle.y - normal.y }
+            );
+          }
+        }
+      }
+      if (!measured.boundary.length) {
+        throw new Error('Fill region has no certifiable visible boundary.');
+      }
+      if (!matchingBounds(part.bounds, bounds(measured.boundary.flat()))) {
+        throw new Error('Canceled source contours extend outside measured fill paint.');
+      }
+    } catch (error) {
+      measured.error = error instanceof Error ? error.message : String(error);
+      measured.boundary = [];
+    }
+    return measured;
+  };
+  const distance = (point: Point, segments: [Point, Point][]) => {
+    let nearest = Infinity;
+    for (const [a, b] of segments) {
+      nearest = Math.min(nearest, pointSegmentDistance(point, a, b));
+    }
+    return nearest;
+  };
+  const containsPoint = (part: PaintedGeometryPart, point: Point) => {
+    if (!part.region) {
+      return contains(point, part.points);
+    }
+    const measured = model(part);
+    return (
+      !measured.error &&
+      (winding(point, measured.source) !== 0 || distance(point, measured.boundary) <= EPSILON)
+    );
+  };
+  const polygon = (part: PaintedGeometryPart, points: Point[]) => {
+    if (!part.region) {
+      return { contained: polygonContains(part.points, points), uncertain: false, partial: false };
+    }
+    const measured = model(part);
+    if (measured.error) {
+      return { contained: false, uncertain: true, partial: true };
+    }
+    let clearance = Infinity;
+    let enclosedContour = false;
+    for (const [a, b] of measured.source) {
+      if (contains(a, points)) {
+        enclosedContour = true;
+      }
+      for (let at = 0; at < points.length; at++) {
+        clearance = Math.min(
+          clearance,
+          segmentSeparation(a, b, points[at], points[(at + 1) % points.length])
+        );
+      }
+    }
+    const filled = points.map((point) => winding(point, measured.source) !== 0);
+    const uncertain = enclosedContour || clearance <= part.approximationErrorPx + EPSILON;
+    return {
+      contained: filled.every(Boolean) && !uncertain,
+      uncertain,
+      partial: uncertain || (filled.some(Boolean) && !filled.every(Boolean)),
+    };
+  };
+  const endpoint = (part: PaintedGeometryPart, point: Point, a: Point, b: Point) => {
+    const measured = model(part);
+    if (measured.error) {
+      return false;
+    }
+    if (part.approximationErrorPx === 0) {
+      return true;
+    }
+    const length = Math.hypot(b.x - a.x, b.y - a.y);
+    const radius = 2 * part.approximationErrorPx + 4 * EPSILON;
+    const normal = { x: (-(b.y - a.y) / length) * radius, y: ((b.x - a.x) / length) * radius };
+    const left = { x: point.x + normal.x, y: point.y + normal.y };
+    const right = { x: point.x - normal.x, y: point.y - normal.y };
+    return (
+      distance(left, measured.source) > part.approximationErrorPx + EPSILON &&
+      distance(right, measured.source) > part.approximationErrorPx + EPSILON &&
+      (winding(left, measured.source) !== 0) !== (winding(right, measured.source) !== 0)
+    );
+  };
+  return { model, contains: containsPoint, polygon, endpoint };
+}
+type FillRegionAudit = ReturnType<typeof createFillRegionAudit>;
+
 type AuditedShape = ShapeSample | LabelContainerSample;
 function matchingBounds(actual: Bounds, expected: Bounds): boolean {
   return (['minX', 'minY', 'maxX', 'maxY'] as const).every(
@@ -250,11 +515,12 @@ function unionBounds(boxes: Bounds[]): Bounds {
 }
 function partBounds(part: PaintedGeometryPart): Bounds {
   const radius = paintRadius(part);
+  const coordinates = part.region ? part.region.contours.flat() : part.points;
   return {
-    minX: Math.min(...part.points.map((point) => point.x)) - radius,
-    minY: Math.min(...part.points.map((point) => point.y)) - radius,
-    maxX: Math.max(...part.points.map((point) => point.x)) + radius,
-    maxY: Math.max(...part.points.map((point) => point.y)) + radius,
+    minX: Math.min(...coordinates.map((point) => point.x)) - radius,
+    minY: Math.min(...coordinates.map((point) => point.y)) - radius,
+    maxX: Math.max(...coordinates.map((point) => point.x)) + radius,
+    maxY: Math.max(...coordinates.map((point) => point.y)) + radius,
   };
 }
 function paintedParts(shape: AuditedShape): PaintedGeometryPart[] {
@@ -262,8 +528,20 @@ function paintedParts(shape: AuditedShape): PaintedGeometryPart[] {
     return shape.parts.filter(
       (part) =>
         Array.isArray(part.points) &&
-        part.points.length >= (part.kind === 'fill' ? 3 : 2) &&
-        part.points.every((point) => Number.isFinite(point.x) && Number.isFinite(point.y))
+        (part.region
+          ? part.points.length === 0 &&
+            Array.isArray(part.region.contours) &&
+            part.region.contours.length > 0 &&
+            part.region.contours.every(
+              (contour) =>
+                Array.isArray(contour) &&
+                contour.length >= 3 &&
+                contour.every(
+                  (point) => point && Number.isFinite(point.x) && Number.isFinite(point.y)
+                )
+            )
+          : part.points.length >= (part.kind === 'fill' ? 3 : 2) &&
+            part.points.every((point) => Number.isFinite(point.x) && Number.isFinite(point.y)))
     );
   }
   return [
@@ -280,7 +558,15 @@ function paintedParts(shape: AuditedShape): PaintedGeometryPart[] {
     },
   ];
 }
-function partSegments(part: PaintedGeometryPart): [Point, Point][] {
+function partSegments(
+  part: PaintedGeometryPart,
+  regions: FillRegionAudit,
+  source = false
+): [Point, Point][] {
+  if (part.region) {
+    const measured = regions.model(part);
+    return source ? measured.source : measured.boundary;
+  }
   const count = part.points.length - (part.closed ? 0 : 1);
   return Array.from({ length: count }, (_, index) => [
     part.points[index],
@@ -288,7 +574,9 @@ function partSegments(part: PaintedGeometryPart): [Point, Point][] {
   ]);
 }
 function segmentSeparation(a: Point, b: Point, c: Point, d: Point): number {
-  if (cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0) return 0;
+  if (cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0) {
+    return 0;
+  }
   return Math.min(
     pointSegmentDistance(a, c, d),
     pointSegmentDistance(b, c, d),
@@ -299,23 +587,88 @@ function segmentSeparation(a: Point, b: Point, c: Point, d: Point): number {
 function paintRadius(part: PaintedGeometryPart): number {
   return part.kind === 'stroke' ? (part.strokeWidthPx ?? 0) / 2 : 0;
 }
-function partSeparation(a: PaintedGeometryPart, b: PaintedGeometryPart): number {
-  if (a.kind === 'fill' && b.kind === 'fill' && polygonsOverlap(a.points, b.points)) return -1;
+function partSeparation(
+  a: PaintedGeometryPart,
+  b: PaintedGeometryPart,
+  regions: FillRegionAudit
+): number {
+  if (a.region || b.region) {
+    const first = partSegments(a, regions);
+    const second = partSegments(b, regions);
+    if (a.kind === 'fill' && b.kind === 'fill') {
+      for (const [start, end] of first) {
+        for (const [otherStart, otherEnd] of second) {
+          if (
+            cross(start, end, otherStart) * cross(start, end, otherEnd) < 0 &&
+            cross(otherStart, otherEnd, start) * cross(otherStart, otherEnd, end) < 0
+          ) {
+            return -1;
+          }
+        }
+      }
+      const distance = (point: Point, segments: [Point, Point][]) => {
+        let nearest = Infinity;
+        for (const [start, end] of segments) {
+          nearest = Math.min(nearest, pointSegmentDistance(point, start, end));
+        }
+        return nearest;
+      };
+      if (
+        first.some(([point]) => regions.contains(b, point) && distance(point, second) > EPSILON) ||
+        second.some(([point]) => regions.contains(a, point) && distance(point, first) > EPSILON)
+      ) {
+        return -1;
+      }
+      for (const part of [a, b]) {
+        if (
+          part.region &&
+          regions
+            .model(part)
+            .interior.some(
+              (point) =>
+                regions.contains(a, point) &&
+                regions.contains(b, point) &&
+                distance(point, first) > EPSILON &&
+                distance(point, second) > EPSILON
+            )
+        ) {
+          return -1;
+        }
+      }
+    } else if (
+      (a.kind === 'fill' && b.points.some((point) => regions.contains(a, point))) ||
+      (b.kind === 'fill' && a.points.some((point) => regions.contains(b, point)))
+    ) {
+      return -1;
+    }
+    let nearest = Infinity;
+    for (const [start, end] of first) {
+      for (const [otherStart, otherEnd] of second) {
+        nearest = Math.min(nearest, segmentSeparation(start, end, otherStart, otherEnd));
+      }
+    }
+    return nearest - paintRadius(a) - paintRadius(b);
+  }
+  if (a.kind === 'fill' && b.kind === 'fill' && polygonsOverlap(a.points, b.points)) {
+    return -1;
+  }
   if (
     a.kind === 'fill' &&
     b.kind === 'stroke' &&
     b.points.some((point) => contains(point, a.points))
-  )
+  ) {
     return -1;
+  }
   if (
     b.kind === 'fill' &&
     a.kind === 'stroke' &&
     a.points.some((point) => contains(point, b.points))
-  )
+  ) {
     return -1;
+  }
   let distance = Number.POSITIVE_INFINITY;
-  for (const [start, end] of partSegments(a)) {
-    for (const [otherStart, otherEnd] of partSegments(b)) {
+  for (const [start, end] of partSegments(a, regions)) {
+    for (const [otherStart, otherEnd] of partSegments(b, regions)) {
       distance = Math.min(distance, segmentSeparation(start, end, otherStart, otherEnd));
     }
   }
@@ -323,18 +676,46 @@ function partSeparation(a: PaintedGeometryPart, b: PaintedGeometryPart): number 
 }
 function paintRelation(
   a: AuditedShape,
-  b: AuditedShape
+  b: AuditedShape,
+  regions: FillRegionAudit
 ): { overlap: boolean; uncertain: boolean; clearancePx: number } {
   let overlap = false;
   let uncertain = false;
   let clearancePx = Number.POSITIVE_INFINITY;
   for (const first of paintedParts(a)) {
     for (const second of paintedParts(b)) {
-      const distance = partSeparation(first, second);
+      const distance = partSeparation(first, second, regions);
       clearancePx = Math.min(clearancePx, distance);
-      if (distance < -EPSILON) overlap = true;
+      if (distance < -EPSILON) {
+        overlap = true;
+      }
       const error = first.approximationErrorPx + second.approximationErrorPx;
-      if (error > 0 && distance <= error) uncertain = true;
+      let possibleDistance = distance;
+      if (error > 0 && (first.region || second.region)) {
+        const firstSource = partSegments(first, regions, true);
+        const secondSource = partSegments(second, regions, true);
+        if (
+          (second.kind === 'fill' &&
+            firstSource.some(([point]) => regions.contains(second, point))) ||
+          (first.kind === 'fill' && secondSource.some(([point]) => regions.contains(first, point)))
+        ) {
+          possibleDistance = -1;
+        } else {
+          for (const [start, end] of firstSource) {
+            for (const [otherStart, otherEnd] of secondSource) {
+              possibleDistance = Math.min(
+                possibleDistance,
+                segmentSeparation(start, end, otherStart, otherEnd) -
+                  paintRadius(first) -
+                  paintRadius(second)
+              );
+            }
+          }
+        }
+      }
+      if (error > 0 && possibleDistance <= error) {
+        uncertain = true;
+      }
     }
   }
   return { overlap, uncertain, clearancePx };
@@ -368,11 +749,11 @@ function labelShape(label: LabelSample): ShapeSample {
     })),
   };
 }
-function paintedEndpoint(point: Point, node: ShapeSample) {
+function paintedEndpoint(point: Point, node: ShapeSample, regions: FillRegionAudit) {
   const candidates = paintedParts(node).map((part) => {
     let nearest = part.points[0];
     let distance = Number.POSITIVE_INFINITY;
-    for (const [start, end] of partSegments(part)) {
+    for (const [start, end] of partSegments(part, regions)) {
       const dx = end.x - start.x;
       const dy = end.y - start.y;
       const square = dx * dx + dy * dy;
@@ -385,7 +766,7 @@ function paintedEndpoint(point: Point, node: ShapeSample) {
             );
       const projected = { x: start.x + fraction * dx, y: start.y + fraction * dy };
       const measured = Math.hypot(projected.x - point.x, projected.y - point.y);
-      if (measured < distance) {
+      if (measured < distance && (!part.region || regions.endpoint(part, projected, start, end))) {
         distance = measured;
         nearest = projected;
       }
@@ -393,7 +774,10 @@ function paintedEndpoint(point: Point, node: ShapeSample) {
     return {
       nearest,
       distance: Math.max(0, distance - paintRadius(part)),
-      error: part.approximationErrorPx,
+      error:
+        part.region && part.approximationErrorPx > 0
+          ? 2 * part.approximationErrorPx + 4 * EPSILON
+          : part.approximationErrorPx,
       approximate: part.approximate,
     };
   });
@@ -459,6 +843,7 @@ function validViewport(value: GeometrySample['viewport']): value is ViewportSamp
 }
 export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): Diagnostic[] {
   const failures: Diagnostic[] = [];
+  const regions = createFillRegionAudit();
   const record = (code: string, message: string, details: Record<string, unknown> = {}) =>
     failures.push({
       code,
@@ -582,7 +967,10 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
             !Number.isFinite(part.approximationErrorPx) ||
             part.approximationErrorPx < 0 ||
             (!part.approximate && part.approximationErrorPx !== 0) ||
-            (part.kind === 'fill' && (!part.closed || selfIntersects(part.points))) ||
+            (part.region !== undefined &&
+              (part.approximationErrorPx > 0.1 || regions.model(part).error !== undefined)) ||
+            (part.kind === 'fill' &&
+              (!part.closed || (!part.region && selfIntersects(part.points)))) ||
             (part.kind === 'stroke' &&
               (!Number.isFinite(part.strokeWidthPx) || part.strokeWidthPx! <= 0)) ||
             !matchingBounds(part.bounds, partBounds(part)) ||
@@ -714,7 +1102,9 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           }
         );
       } else {
-        for (const paint of paintedLabels) auditLabelContainment(paint, container);
+        for (const paint of paintedLabels) {
+          auditLabelContainment(paint, container);
+        }
       }
     }
     if (label.owner !== undefined) {
@@ -809,7 +1199,7 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
     if (node.parts !== undefined) {
       const fills = node.parts.filter((part) => part.kind === 'fill');
       const containing = fills.find((part) =>
-        paintedLabels.every((paint) => polygonContains(part.points, paint.polygon))
+        paintedLabels.every((paint) => regions.polygon(part, paint.polygon).contained)
       );
       if (!containing) {
         record(
@@ -818,23 +1208,27 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           { label: label.id, node: node.nodeId }
         );
       } else {
-        for (const paint of paintedLabels)
-          auditLabelContainment(paint, {
-            ...node,
-            polygon: containing.points,
-            bounds: containing.bounds,
-            approximate: containing.approximate,
-            approximationErrorPx: containing.approximationErrorPx,
-          });
+        if (!containing.region) {
+          for (const paint of paintedLabels) {
+            auditLabelContainment(paint, {
+              ...node,
+              polygon: containing.points,
+              bounds: containing.bounds,
+              approximate: containing.approximate,
+              approximationErrorPx: containing.approximationErrorPx,
+            });
+          }
+        }
         for (const part of node.parts) {
           // A fully containing fill supplies a uniform background. Other paint,
           // including glyph strokes, must not cross an internal label.
           if (
             part.kind === 'fill' &&
-            paintedLabels.every((paint) => polygonContains(part.points, paint.polygon))
-          )
+            paintedLabels.every((paint) => regions.polygon(part, paint.polygon).contained)
+          ) {
             continue;
-          const relation = paintRelation(labelShape(label), { ...node, parts: [part] });
+          }
+          const relation = paintRelation(labelShape(label), { ...node, parts: [part] }, regions);
           if (relation.overlap || relation.uncertain) {
             record(
               relation.overlap ? 'LABEL_NODE_OVERLAP' : 'LABEL_NODE_CURVE_CLEARANCE_UNCERTAIN',
@@ -850,7 +1244,11 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           }
         }
       }
-    } else for (const paint of paintedLabels) auditLabelContainment(paint, node);
+    } else {
+      for (const paint of paintedLabels) {
+        auditLabelContainment(paint, node);
+      }
+    }
   }
   const shapeIndex = new RBush<Bounds & { index: number }>();
   shapeIndex.load(
@@ -878,9 +1276,10 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
         'nodeId' in node &&
         byId.get(label.nodeId!)?.ancestors.includes(node.nodeId) &&
         labelPaint(label).every((paint) => polygonContains(node.polygon, paint.polygon))
-      )
+      ) {
         continue;
-      const relation = paintRelation(labelGeometry, node);
+      }
+      const relation = paintRelation(labelGeometry, node, regions);
       if (relation.overlap) {
         record(
           'nodeId' in node ? 'LABEL_NODE_OVERLAP' : 'LABEL_CONTAINER_OVERLAP',
@@ -922,7 +1321,7 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       ) {
         continue;
       }
-      const relation = paintRelation(node, other);
+      const relation = paintRelation(node, other, regions);
       if (relation.overlap) {
         record(
           'nodeId' in node && 'nodeId' in other ? 'NODE_OVERLAP' : 'LABEL_CONTAINER_OVERLAP',
@@ -959,7 +1358,7 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
         continue;
       }
       const other = sample.labels[candidate.index];
-      if (paintRelation(labelShape(label), labelShape(other)).overlap) {
+      if (paintRelation(labelShape(label), labelShape(other), regions).overlap) {
         record('LABEL_OVERLAP', 'Text labels overlap.', {
           label: label.id,
           other: other.id,
@@ -991,6 +1390,7 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           marker.parts.some(
             (part) =>
               part.kind !== 'fill' ||
+              part.region !== undefined ||
               !part.closed ||
               part.points.length < 3 ||
               part.points.some(
@@ -1028,10 +1428,18 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
         });
         continue;
       }
-      const painted = paintedEndpoint(point, node);
+      const painted = paintedEndpoint(point, node, regions);
       const distance = painted.distance;
       const nearest = painted.nearest;
-      if (!Number.isFinite(distance) || distance > 2) {
+      if (!Number.isFinite(distance)) {
+        record(
+          'EDGE_ENDPOINT_UNCERTAIN',
+          'No painted boundary can be certified within the declared contour error envelope.',
+          { edge: edge.id, end, node: id, point, approximationErrorPx: painted.error }
+        );
+        continue;
+      }
+      if (distance > 2) {
         record(
           'EDGE_ENDPOINT_DRIFT',
           'Edge endpoint is more than two pixels from its node perimeter.',

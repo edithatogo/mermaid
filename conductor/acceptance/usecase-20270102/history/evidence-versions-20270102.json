@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "cd257fdd7440ca86484ccd8a1bacdfb578d943fd",
+  "historicalSnapshot": {
+    "path": "history/before-lint-maintenance-20270102.json",
+    "sha256": "b319c17de7833a4d278b525dfbe321b96e9dde41d5d09923a0a0538f9959dfc2",
+    "inventorySha256": "4f2bb3e5018a9c673d0c840daca8478ef6e4255975699fee1d58f429fb0eaf12"
+  },
+  "policy": "The original execution inputs and inventory are immutable historical evidence. Existing prior receipts are unchanged and resolve to the archived original bytes, not the maintained copies. No prior test or acceptance result is transferred to a changed file.",
+  "maintainedCopies": [
+    {
+      "path": "independent-role2-geometry/independent-live-probes.mts",
+      "originalSha256": "b692ac6a0309398f454bfd43eb18fbd25678ee473613aea2c0058052fbafbdc6",
+      "currentSha256": "e7c9c7ee7cfd9708072ffccb5b72ef91b759a79d1a53dc8ed452f19a283bf7d6",
+      "change": "Lint-only working-copy maintenance; no new execution or production acceptance claim."
+    },
+    {
+      "path": "independent-role2-geometry/geometry-remediation-recheck.md",
+      "originalSha256": "5a1492aba6b63608d125f6d14a77cec12c891ce1f29743d697f04be0df0cdc93",
+      "currentSha256": "44bef07d38e42e58cdf03a3e26957550a4f1c320246330d4e73631f53812ba17",
+      "change": "Lint-only working-copy maintenance; no new execution or production acceptance claim."
+    }
+  ]
+}

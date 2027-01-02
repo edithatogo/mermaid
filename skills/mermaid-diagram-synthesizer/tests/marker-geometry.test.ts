@@ -41,7 +41,9 @@ describe('actual rendered marker endpoint contract', () => {
     server = await createBrowserServer(process.cwd());
     await server.listen();
     const address = server.httpServer?.address();
-    if (!address || typeof address === 'string') throw new Error('Missing live server');
+    if (!address || typeof address === 'string') {
+      throw new Error('Missing live server');
+    }
     browser = await launchBrowser();
     page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${address.port}/__conductor__/index.html`);

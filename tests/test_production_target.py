@@ -32,6 +32,16 @@ class ProductionTargetTests(unittest.TestCase):
         self.assertEqual(task['bundleManifest'],
                          'packages/mermaid/src/diagrams/usecase/validation/manifest.json')
 
+    def test_renderer_contract_runs_native_factory_integration(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-09')
+        factory_suite = 'packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts'
+        # This existing suite calls the real definition factory and Diagram.fromText.
+        # Bind its source and require actual execution in the task's first gate.
+        self.assertIn(factory_suite, task['writes'])
+        self.assertIn(factory_suite, task['testFirst'])
+        self.assertIn(task['testFirst'], task['requireTestsRunFor'])
+
     def test_existing_independent_production_examples_are_receipt_inputs(self):
         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
         task = next(task for task in tasks if task['id'] == 'T03-10')

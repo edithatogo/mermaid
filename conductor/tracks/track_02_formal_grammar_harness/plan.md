@@ -29,10 +29,10 @@ Manual grammar qualification does not complete provider tasks T04-07–09.
 - [x] Run all three gates against that diagram, retaining seed, counts, timing, location, and isolation evidence.
 - [x] Run the diagram's own Vitest tests and repository TypeScript checks.
 
-## Reconciled provider qualification
+## Historical quality4 provider qualification
 
 Native run `53185496284` accepted all twelve Track 02 tasks at
-`031ca2280acb34db2d10986f07a89b50ec4dd523`. The current source passed independent
+`031ca2280acb34db2d10986f07a89b50ec4dd523`. That checkpoint passed independent
 production parser/DB tests, grammar analysis, 1,000 valid cases and 1,000
 mutations in T02-12, with seed `20270101` and maximum observed parse latency 7.190061 ms
 against the unchanged exclusive 15 ms ceiling. The controller also passed its
@@ -40,10 +40,27 @@ original seed `20261118` run, with maximum 8.093801 ms. The separate T04-08
 six-gate CLI replay used seed `20261118` and reached a maximum 8.941782 ms;
 all three retained production passes satisfied the same limit.
 
-The [current acceptance record](../../acceptance/reconciliation-20270101/README.md) binds the actual provider
+The [historical quality4 acceptance record](../../acceptance/reconciliation-20270101/README.md) binds the actual provider
 sequence and all 39 installed receipts. Earlier manual and failed local results
 above retain their original sources. The later documentation replay and
 protected receiving remain separate.
+
+## Historical Carepath quality5 production qualification
+
+Native run `53233919341` accepted all twelve Track 02 tasks at
+`11c7e48ecb8a6888e2685cc33a0e6db92f089cb7`. T02-12 used seed `20270101`, 1,000 valid
+cases and 1,000 mutations; maximum observed parse time was 7.142048 ms.
+The controller used seed `20261118` and reached 7.859523 ms. The independent
+T04-08 six-gate replay used the same controller seed and reached 6.508777 ms.
+All three passed the unchanged exclusive 15 ms ceiling. Controller diagram
+tests passed 503 tests across 18 files. Isolation exercised 100 sequential and
+50 asynchronously interleaved schedules in one V8 isolate; these finite checks
+do not establish universal grammar correctness or parallel CPU execution.
+
+The [quality5 acceptance](../../acceptance/quality5-20270102/README.md) binds the actual
+provider and fresh 39-task receipt sequence. Earlier passes and failures above
+retain their original sources. The later authored record replay, ordinary Mermaid
+source receiving and protected rcagent receiving remain pending.
 
 ## Exact commands
 

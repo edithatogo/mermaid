@@ -1,5 +1,7 @@
 name: Hosted Mermaid Conductor synthesis
 
+# Receive completed controller history with a merge commit: archive admission
+# requires the recorded phase commits to remain ancestors of the receiving HEAD.
 on:
   push:
     branches: ['conductor/production-completion-*']

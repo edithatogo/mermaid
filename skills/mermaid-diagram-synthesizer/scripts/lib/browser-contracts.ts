@@ -63,6 +63,11 @@ export interface PaintedGeometryPart {
   id: string;
   kind: 'fill' | 'stroke';
   points: Point[];
+  /** One actual path fill operation. Points is empty; all contours retain implicit closure. */
+  region?: {
+    fillRule: 'nonzero' | 'evenodd';
+    contours: Point[][];
+  };
   closed: boolean;
   bounds: Bounds;
   color: string;

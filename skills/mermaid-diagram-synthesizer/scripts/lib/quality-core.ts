@@ -1,6 +1,6 @@
 import type { Diagnostic } from './gate.js';
 import type { GeometrySample } from './browser-contracts.js';
-import { polygonContains } from './geometry-core.js';
+import { createFillRegionAudit, polygonContains } from './geometry-core.js';
 
 // WAI-ARIA defines role as an ordered token list. Preserve the required primary
 // graphics role while allowing Mermaid's standards-defined document fallback.
@@ -74,6 +74,7 @@ export function auditContrast(sample: GeometrySample): {
   labels: number;
 } {
   const diagnostics: Diagnostic[] = [];
+  const regions = createFillRegionAudit();
   const ratios: number[] = [];
   const opaqueCanvas = { r: 1, g: 1, b: 1, a: 1 };
   const canvas = composite(
@@ -87,19 +88,27 @@ export function auditContrast(sample: GeometrySample): {
     try {
       let background = canvas;
       // DOM order follows painting order. Only fully containing outlines may provide a label background.
-      const containing = [...sample.nodes, ...(sample.labelContainers ?? [])]
-        .flatMap((node) =>
-          'parts' in node && node.parts !== undefined
-            ? node.parts
-                .filter((part) => part.kind === 'fill')
-                .map((part) => ({
-                  polygon: part.points,
-                  fill: part.color,
-                  opacity: part.opacity,
-                }))
-            : [node]
-        )
-        .filter((node) => polygonContains(node.polygon, label.polygon));
+      const containing: { fill: string; opacity: number }[] = [];
+      for (const node of [...sample.nodes, ...(sample.labelContainers ?? [])]) {
+        if ('parts' in node && node.parts !== undefined) {
+          for (const part of node.parts) {
+            if (part.kind !== 'fill') {
+              continue;
+            }
+            const coverage = regions.polygon(part, label.polygon);
+            if (part.region && coverage.partial) {
+              throw new Error(
+                'A compound fill or its contour envelope only partly covers the measured label.'
+              );
+            }
+            if (coverage.contained) {
+              containing.push({ fill: part.color, opacity: part.opacity });
+            }
+          }
+        } else if (polygonContains(node.polygon, label.polygon)) {
+          containing.push({ fill: node.fill, opacity: node.opacity });
+        }
+      }
       for (const node of containing) {
         const fill = parseColor(node.fill);
         fill.a *= node.opacity;

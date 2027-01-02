@@ -1339,7 +1339,7 @@
         "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
         "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
         "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
-        "packages/mermaid/src/diagrams/usecase/usecaseDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
         "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
         "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
         "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
@@ -1398,7 +1398,7 @@
         "--config",
         "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
-        "packages/mermaid/src/diagrams/usecase/usecaseDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
         "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
         "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts"
       ],
@@ -1469,7 +1469,7 @@
           "--config",
           "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
           "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
-          "packages/mermaid/src/diagrams/usecase/usecaseDiagram.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
           "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
           "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts"
         ],
@@ -1867,6 +1867,7 @@
         "tests/test_synthesis_workflow.py",
         "tests/test_final_admission.py",
         "scripts/verify-production-acceptance.py",
+        ".prettierrc.json",
         "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts"
       ],
       "testFirst": [

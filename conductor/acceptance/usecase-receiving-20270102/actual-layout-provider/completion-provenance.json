@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-provider-completion",
+  "status": "proposal_ready",
+  "requestId": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+  "requestSha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+  "requestMetadataSha256": "f13df5545a78bf7f4125a1b5fa1d21ad541e93a79af991fe3e0039280fcb08d5",
+  "dispatchRecordedAt": "2027-01-02T06:06:20.795946+00:00",
+  "dispatchReceiptSha256": "efbde6d60d99bea830947edae7ceacddd2078ff9509fc43cc2d533beb6eb05ae",
+  "completedAt": "2027-01-02T06:31:17.648549+00:00",
+  "provider": "Existing authorised ChatGPT collaboration session",
+  "agent": "/root/provider_review",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "additionalPaidProviderInvocations": 0,
+  "providerAdapterInvocationsByThisAgent": 0,
+  "githubWritesByThisAgent": 0,
+  "reviewWorkspace": "/workspace/scratch/3ba0dbd6c5e0/mermaid-layout-provider",
+  "baseCommit": "cd257fdd7440ca86484ccd8a1bacdfb578d943fd",
+  "response": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/response-proposal.json",
+    "sha256": "9a857cd7271dfef23619fe54c6ab1a40e27033dfcb46d067ec8a04a9598cdbb1",
+    "bytes": 224900,
+    "fileCount": 27,
+    "fileManifestSha256": "d0f157a10ccc67890b1b453f6e5021125d933eefcc261adc95bc539ca0c86551"
+  },
+  "sourceBoundBuild": {
+    "entry": "conductor/.runtime/actual-layout-provider/final2/chunks/mermaid.esm.min.mjs",
+    "snapshot": "conductor/.runtime/actual-layout-provider/final2/bundle-snapshot.json",
+    "sourceManifest": "conductor/.runtime/actual-layout-provider/final2/source-inputs.json",
+    "sourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+    "outputCount": 115,
+    "build": {
+      "tool": "esbuild",
+      "version": "0.28.2",
+      "sourceRevision": "cd257fdd7440ca86484ccd8a1bacdfb578d943fd:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+      "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+    },
+    "sourceInputFileRawSha256": "8a7015b0217bcb6ccc837485d7d7a8caa72cb8abfbc8a465eee52c59e28e27e7"
+  },
+  "actualChangesInThisDispatch": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+      "currentMainSha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+      "proposedSha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+      "alreadyPresent": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+      "currentMainSha256": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba",
+      "proposedSha256": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba",
+      "alreadyPresent": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+      "currentMainSha256": "158463e3aab5b295dd995b1be30c7d8a82103afadcbd5554a5982948849f2418",
+      "proposedSha256": "32d661fea144c7560600037013610a6d44ebc71bc5f909ad40ebee3c95b63721",
+      "alreadyPresent": false
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+      "currentMainSha256": "045a800e98466ceb8775e8a49622fe78e7665dd2967222147c48aaacf0c75819",
+      "proposedSha256": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8",
+      "alreadyPresent": false
+    }
+  ],
+  "verification": {
+    "nativeLayoutTests": {
+      "status": "pass",
+      "tests": 58,
+      "files": 3,
+      "skipped": 0,
+      "receipt": "final-native-layout-regressions.json"
+    },
+    "identifierRegression": {
+      "nativeRed": "identifier-regression-red.json",
+      "nativeGreen": "identifier-regression-green.json",
+      "browserRed": "identifier-browser-red-final.json",
+      "browserGreen": "identifier-browser-green-final.json"
+    },
+    "fallbackRegression": {
+      "nativeRed": "fallback-regression-red.json",
+      "nativeGreen": "final-native-layout-regressions.json",
+      "nativePaintBefore": "fallback-native-paint-before.json",
+      "geometryRed": "geometry-before-fallback-report.json",
+      "geometryGreen": "geometry-final2-report.json"
+    },
+    "browserGeometry": {
+      "status": "pass",
+      "fixtures": 7,
+      "look": "classic",
+      "theme": "default",
+      "browser": "chromium/159.0.8154.6",
+      "diagnostics": 0,
+      "receipt": "native-geometry-final2-diagnostic.json"
+    },
+    "bundle": {
+      "status": "pass",
+      "baselineBytes": 755325,
+      "candidateBytes": 754448,
+      "addedBytes": -877,
+      "strictGrowthLimitBytes": 500,
+      "receipt": "final2-bundle-diagnostic.json"
+    },
+    "eslint": {
+      "status": "pass",
+      "files": 4,
+      "receipt": "final-four-file-eslint.json"
+    },
+    "prettier": {
+      "status": "pass",
+      "files": 4,
+      "receipt": "final-four-file-prettier.json"
+    }
+  },
+  "scope": {
+    "allPreviousSha256MatchOriginalRequest": true,
+    "onlyOriginalAllowedFootprint": true,
+    "providerResponseContainsHarnessChanges": false,
+    "unrelatedDiagramsModified": false
+  },
+  "acceptance": {
+    "orderedPhaseAcceptanceClaimed": false,
+    "orderedGatesExecutedByProvider": false,
+    "controllerRemainsAuthoritative": true,
+    "fullFinalQualityMatrix": "Not executed in this dispatch; remains an ordered controller gate.",
+    "strictFinalTypecheck": "Not executed in this dispatch; native tests are not a typecheck receipt.",
+    "retainedPriorFailure": "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/conductor/.runtime/receiving-candidate5/gates.json; original 569.619 ms fuzz latency against exclusive 15 ms limit remains failed."
+  },
+  "provenanceNotes": [
+    "Dynamically generated from exact original request and reviewed current project source; no prior proposal JSON was read or copied.",
+    "Root confirmed infrastructure lint fixes do not change provider source before freeze.",
+    "All setup failures, REDs, original geometry failure and conservative formatting comparisons remain retained; the final exact-byte 58-test run supersedes the formatting comparisons.",
+    "No main integration checkout or external live workspace was edited by this provider agent."
+  ]
+}

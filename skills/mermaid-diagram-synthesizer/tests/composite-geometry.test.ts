@@ -262,6 +262,119 @@ const actorSvg = (
   <path id="association" data-source="actor" data-target="task" d="M 51 55 L 150 55" fill="none" stroke="black"/>
 </svg>`;
 
+const rectangleSvg = (body: string, edges = '') => `
+<svg id="root" xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" style="background:white;stroke-linecap:round;stroke-linejoin:round">
+  <g class="node" data-node-id="boundary" data-geometry="composite">${body}</g>
+  ${edges}
+</svg>`;
+const rectangleFixture = {
+  id: 'rectangle-contract',
+  source: 'bounded primitive contract',
+  minNodes: 1,
+  minLabels: 0,
+  minEdges: 0,
+  expectedLabels: [],
+};
+
+interface EllipseParameters {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+}
+interface AffineMatrix {
+  a: number;
+  b: number;
+  c: number;
+  d: number;
+  e: number;
+  f: number;
+}
+interface EllipseCase extends EllipseParameters {
+  name: string;
+  markup: string;
+}
+const ellipseCases: EllipseCase[] = [
+  {
+    name: 'large circle',
+    cx: 400,
+    cy: 300,
+    rx: 150,
+    ry: 150,
+    markup: '<circle cx="400" cy="300" r="150" fill="white"/>',
+  },
+  {
+    name: 'large ellipse',
+    cx: 400,
+    cy: 300,
+    rx: 260,
+    ry: 70,
+    markup: '<ellipse cx="400" cy="300" rx="260" ry="70" fill="white"/>',
+  },
+  {
+    name: 'CSS circle percentages',
+    cx: 400,
+    cy: 300,
+    rx: 100,
+    ry: 100,
+    markup: '<circle cx="20" cy="30" r="4" style="cx:40%;cy:30%;r:10%" fill="white"/>',
+  },
+  {
+    name: 'CSS ellipse radii',
+    cx: 350,
+    cy: 280,
+    rx: 180,
+    ry: 65,
+    markup:
+      '<ellipse cx="20" cy="30" rx="4" ry="5" style="cx:350px;cy:280px;rx:180px;ry:65px" fill="white"/>',
+  },
+  {
+    name: 'ellipse with unequal scales and shear',
+    cx: 100,
+    cy: 90,
+    rx: 80,
+    ry: 35,
+    markup:
+      '<ellipse cx="100" cy="90" rx="80" ry="35" transform="matrix(2 .75 .5 1.5 200 120)" fill="white"/>',
+  },
+];
+
+// Independent dense point-to-segment oracle: no sampler count or error formula
+// is used. Probe a prime number of angles against every actual reported segment.
+function maxEllipseChordDistance(
+  outline: Point[],
+  expected: EllipseParameters,
+  matrix: AffineMatrix
+): number {
+  let maximum = 0;
+  for (const index of Array.from({ length: 4093 }, (_, index) => index)) {
+    const angle = (2 * Math.PI * index) / 4093;
+    const local = {
+      x: expected.cx + expected.rx * Math.cos(angle),
+      y: expected.cy + expected.ry * Math.sin(angle),
+    };
+    const point = {
+      x: matrix.a * local.x + matrix.c * local.y + matrix.e,
+      y: matrix.b * local.x + matrix.d * local.y + matrix.f,
+    };
+    const distance = outline.reduce((nearest, start, at) => {
+      const end = outline[(at + 1) % outline.length];
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const fraction = Math.max(
+        0,
+        Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / (dx * dx + dy * dy))
+      );
+      return Math.min(
+        nearest,
+        Math.hypot(point.x - start.x - fraction * dx, point.y - start.y - fraction * dy)
+      );
+    }, Number.POSITIVE_INFINITY);
+    maximum = Math.max(maximum, distance);
+  }
+  return maximum;
+}
+
 describe('native browser composite sampling', () => {
   let server: ViteDevServer;
   let browser: Browser;
@@ -270,7 +383,9 @@ describe('native browser composite sampling', () => {
     server = await createBrowserServer(process.cwd());
     await server.listen();
     const address = server.httpServer?.address();
-    if (!address || typeof address === 'string') throw new Error('Missing live server address');
+    if (!address || typeof address === 'string') {
+      throw new Error('Missing live server address');
+    }
     browser = await launchBrowser();
     page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${address.port}/__conductor__/index.html`);
@@ -285,6 +400,340 @@ describe('native browser composite sampling', () => {
     }, svg);
     return sampleGeometry(page, { labelSelector });
   }
+  async function liveEllipse() {
+    return page.locator('.node circle,.node ellipse').evaluate((element) => {
+      const shape = element as SVGGraphicsElement;
+      const box = shape.getBBox();
+      const matrix = shape.getScreenCTM();
+      if (!matrix) {
+        throw new Error('Missing actual ellipse transform.');
+      }
+      return {
+        box: { x: box.x, y: box.y, width: box.width, height: box.height },
+        matrix: { a: matrix.a, b: matrix.b, c: matrix.c, d: matrix.d, e: matrix.e, f: matrix.f },
+      };
+    });
+  }
+  it.each(ellipseCases)(
+    'bounds $name with actual browser geometry and an independent chord oracle',
+    async (entry) => {
+      const measured = await sample(rectangleSvg(entry.markup));
+      const live = await liveEllipse();
+      expect(live.box).toEqual({
+        x: entry.cx - entry.rx,
+        y: entry.cy - entry.ry,
+        width: 2 * entry.rx,
+        height: 2 * entry.ry,
+      });
+      expect(measured.unsupported).toEqual([]);
+      expect(measured.nodes[0].parts).toHaveLength(1);
+      const part = measured.nodes[0].parts![0];
+      expect(part.closed).toBe(true);
+      expect(part.approximate).toBe(true);
+      expect(part.points.length).toBeGreaterThanOrEqual(32);
+      expect(part.points.length).toBeLessThanOrEqual(4096);
+      expect(part.approximationErrorPx).toBeGreaterThan(0);
+      expect(part.approximationErrorPx).toBeLessThanOrEqual(0.1);
+      const observedError = maxEllipseChordDistance(part.points, entry, live.matrix);
+      expect(observedError).toBeGreaterThan(0);
+      expect(observedError).toBeLessThanOrEqual(part.approximationErrorPx);
+      expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+    }
+  );
+  it('bounds a rotated ellipse stroke with its actual width and opacity', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<ellipse cx="120" cy="100" rx="80" ry="25" fill="none" stroke="black" stroke-width="2" stroke-opacity="0.6" transform="translate(250 100) rotate(30) scale(1.5)"/>'
+      )
+    );
+    const part = measured.nodes[0].parts![0];
+    expect(part).toMatchObject({ kind: 'stroke', closed: true, opacity: 0.6, approximate: true });
+    expect(part.strokeWidthPx).toBeCloseTo(3, 6);
+    expect(part.approximationErrorPx).toBeLessThanOrEqual(0.1);
+    expect(
+      maxEllipseChordDistance(
+        part.points,
+        { cx: 120, cy: 100, rx: 80, ry: 25 },
+        (await liveEllipse()).matrix
+      )
+    ).toBeLessThanOrEqual(part.approximationErrorPx);
+    expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+  });
+  it.each(ellipseCases.filter((entry) => entry.name.startsWith('CSS')))(
+    'measures $name through the legacy single-outline selector',
+    async (entry) => {
+      const measured = await sample(
+        rectangleSvg(entry.markup).replace(' data-geometry="composite"', '')
+      );
+      const shape = measured.nodes[0];
+      expect(measured.unsupported).toEqual([]);
+      expect(shape.parts).toBeUndefined();
+      expect(shape.approximationErrorPx).toBeLessThanOrEqual(0.1);
+      expect(
+        maxEllipseChordDistance(shape.polygon, entry, (await liveEllipse()).matrix)
+      ).toBeLessThanOrEqual(shape.approximationErrorPx!);
+    }
+  );
+  it.each([
+    '<circle cx="400" cy="300" r="0"/>',
+    '<circle cx="400" cy="300" r="100" style="r:0"/>',
+    '<ellipse cx="400" cy="300" rx="0" ry="80"/>',
+    '<ellipse cx="400" cy="300" rx="80" ry="0"/>',
+    '<ellipse cx="400" cy="300" rx="80" ry="70" style="rx:0"/>',
+    '<ellipse cx="400" cy="300" rx="80" ry="70" style="ry:0"/>',
+  ])('rejects an actually disabled circle or ellipse: %s', async (markup) => {
+    await expect(
+      sample(rectangleSvg(markup.replace('/>', ' fill="white" stroke="black"/>')))
+    ).rejects.toThrow(/actual visible painted geometry/);
+  });
+  it.each([
+    '<circle cx="300" cy="300" r="1000000" fill="white"/>',
+    '<ellipse cx="300" cy="300" rx="1000000" ry="500000" fill="white"/>',
+  ])('retains the curve cap and reports excessive circle or ellipse error: %s', async (markup) => {
+    const measured = await sample(rectangleSvg(markup));
+    const part = measured.nodes[0].parts![0];
+    expect(part.points).toHaveLength(4096);
+    expect(part.approximationErrorPx).toBeGreaterThan(0.1);
+    expect(measured.unsupported.some((message) => message.includes('0.1 pixel'))).toBe(true);
+  });
+  it('supports a large circle just within the unchanged sampling cap', async () => {
+    const measured = await sample(
+      rectangleSvg('<circle cx="300" cy="300" r="230000" fill="white"/>')
+    );
+    const part = measured.nodes[0].parts![0];
+    expect(part.points.length).toBeGreaterThan(3900);
+    expect(part.points.length).toBeLessThanOrEqual(4096);
+    expect(part.approximationErrorPx).toBeLessThanOrEqual(0.1);
+    expect(measured.unsupported).toEqual([]);
+  });
+  it('does not admit a circle or ellipse stroke under unequal scaling', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<ellipse cx="200" cy="300" rx="180" ry="70" fill="white" stroke="black" transform="scale(2 1)"/>'
+      )
+    );
+    expect(measured.nodes[0].parts![0].approximationErrorPx).toBeLessThanOrEqual(0.1);
+    expect(measured.unsupported.some((message) => message.includes('similarity transform'))).toBe(
+      true
+    );
+  });
+  it('rejects singular ellipse transforms before measuring any paint', async () => {
+    await expect(
+      sample(
+        rectangleSvg(
+          '<ellipse cx="200" cy="300" rx="180" ry="70" fill="white" transform="scale(0)"/>'
+        )
+      )
+    ).rejects.toThrow(/SVG transform/);
+  });
+  it('measures the actual large cubic path within the unchanged envelope and sample cap', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<path d="M 800 500 C 800 665.69 665.69 800 500 800 C 334.31 800 200 665.69 200 500 C 200 334.31 334.31 200 500 200 C 665.69 200 800 334.31 800 500 Z" fill="white"/>'
+      )
+    );
+    const part = measured.nodes[0].parts![0];
+    expect(part.points.length).toBeGreaterThan(2);
+    expect(part.points.length).toBeLessThanOrEqual(4096);
+    expect(part.approximationErrorPx).toBeGreaterThan(0);
+    expect(part.approximationErrorPx).toBeLessThanOrEqual(0.1);
+    expect(measured.unsupported).toEqual([]);
+  });
+  it.each([349, 167])(
+    'measures a production-sized 208 by %i rectangle exactly without consuming curve capacity',
+    async (height) => {
+      const measured = await sample(
+        rectangleSvg(
+          `<rect x="40" y="50" width="208" height="${height}" fill="white" stroke="black" stroke-width="2"/>`
+        )
+      );
+      expect(measured.unsupported).toEqual([]);
+      expect(measured.nodes[0].parts).toHaveLength(2);
+      for (const part of measured.nodes[0].parts!) {
+        expect(part.points).toEqual(rectangle(48, 58, 208, height));
+        expect(part.closed).toBe(true);
+        expect(part.approximate).toBe(false);
+        expect(part.approximationErrorPx).toBe(0);
+      }
+      expect(measured.nodes[0].parts![1].bounds).toEqual({
+        minX: 47,
+        minY: 57,
+        maxX: 257,
+        maxY: 59 + height,
+      });
+      expect(measured.nodes[0].approximate).toBe(false);
+      expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+    }
+  );
+  it('uses effective CSS rectangle dimensions and the actual affine transform', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="10" y="20" width="12" height="16" fill="white" stroke="none" style="x:40px;y:50px;width:208px;height:349px" transform="matrix(1.2 .25 .3 .8 150 75)"/>'
+      )
+    );
+    const live = await page.locator('.node rect').evaluate((element) => {
+      const rect = element as SVGRectElement;
+      const box = rect.getBBox();
+      const screen = rect.getBoundingClientRect();
+      const start = rect.getPointAtLength(0);
+      return {
+        box: { x: box.x, y: box.y, width: box.width, height: box.height },
+        screen: { minX: screen.left, minY: screen.top, maxX: screen.right, maxY: screen.bottom },
+        start: { x: start.x, y: start.y },
+      };
+    });
+    expect(live.box).toEqual({ x: 40, y: 50, width: 208, height: 349 });
+    expect(live.start).toEqual({ x: 40, y: 50 });
+    const part = measured.nodes[0].parts![0];
+    expect(part.points).toHaveLength(4);
+    const expected = [
+      { x: 221, y: 133 },
+      { x: 470.6, y: 185 },
+      { x: 575.3, y: 464.2 },
+      { x: 325.7, y: 412.2 },
+    ];
+    for (const [index, point] of part.points.entries()) {
+      expect(point.x).toBeCloseTo(expected[index].x, 4);
+      expect(point.y).toBeCloseTo(expected[index].y, 4);
+    }
+    for (const coordinate of ['minX', 'minY', 'maxX', 'maxY'] as const) {
+      expect(part.bounds[coordinate]).toBeCloseTo(live.screen[coordinate], 4);
+    }
+    expect(part.approximate).toBe(false);
+    expect(part.approximationErrorPx).toBe(0);
+    expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+  });
+  it('measures a stroke-only rectangle with its actual width, opacity and similarity transform', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="40" y="50" width="208" height="349" fill="none" stroke="black" stroke-width="2" stroke-opacity="0.5" transform="translate(40 60) scale(1.5)"/>'
+      )
+    );
+    expect(measured.nodes[0].parts).toHaveLength(1);
+    expect(measured.nodes[0].parts![0]).toMatchObject({
+      kind: 'stroke',
+      closed: true,
+      strokeWidthPx: 3,
+      opacity: 0.5,
+      approximate: false,
+      approximationErrorPx: 0,
+      bounds: { minX: 106.5, minY: 141.5, maxX: 421.5, maxY: 668 },
+    });
+    expect(measured.nodes[0].parts![0].points).toEqual(rectangle(108, 143, 312, 523.5));
+    const live = await page.locator('.node rect').evaluate((element) => ({
+      inside: (element as SVGRectElement).isPointInStroke(new DOMPoint(39.25, 100)),
+      outside: (element as SVGRectElement).isPointInStroke(new DOMPoint(38.9, 100)),
+    }));
+    expect(live).toEqual({ inside: true, outside: false });
+    expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+  });
+  it('rejects unequal scaling of a rectangle stroke', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="40" y="50" width="208" height="167" fill="white" stroke="black" transform="scale(2 1)"/>'
+      )
+    );
+    expect(measured.nodes[0].parts![0].points).toHaveLength(4);
+    expect(measured.unsupported.some((message) => message.includes('similarity transform'))).toBe(
+      true
+    );
+  });
+  it.each(['rx="12"', 'rx="0" ry="0" style="rx:12px;ry:12px"'])(
+    'retains curve measurement for actually rounded rectangles: %s',
+    async (rounding) => {
+      const measured = await sample(
+        rectangleSvg(
+          `<rect x="40" y="50" width="80" height="60" fill="white" stroke="black" ${rounding}/>`
+        )
+      );
+      const paintedCorner = await page
+        .locator('.node rect')
+        .evaluate((element) => (element as SVGRectElement).isPointInFill(new DOMPoint(40.1, 50.1)));
+      expect(paintedCorner).toBe(false);
+      expect(measured.unsupported).toEqual([]);
+      for (const part of measured.nodes[0].parts!) {
+        expect(part.points.length).toBeGreaterThan(4);
+        expect(part.approximate).toBe(true);
+        expect(part.approximationErrorPx).toBeGreaterThan(0);
+        expect(part.approximationErrorPx).toBeLessThanOrEqual(0.1);
+      }
+    }
+  );
+  it('uses sharp corners when CSS zero radii override rounded presentation attributes', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="40" y="50" width="208" height="349" rx="12" ry="12" style="rx:0;ry:0" fill="white"/>'
+      )
+    );
+    expect(
+      await page
+        .locator('.node rect')
+        .evaluate((element) => (element as SVGRectElement).isPointInFill(new DOMPoint(40.1, 50.1)))
+    ).toBe(true);
+    expect(measured.nodes[0].parts![0].points).toEqual(rectangle(48, 58, 208, 349));
+    expect(measured.nodes[0].parts![0].approximationErrorPx).toBe(0);
+    expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+  });
+  it('retains the 4096 point cap and 0.1 pixel failure for a large rounded rectangle', async () => {
+    const measured = await sample(
+      rectangleSvg('<rect x="40" y="50" width="208" height="349" rx="12" fill="white"/>')
+    );
+    expect(measured.nodes[0].parts![0].points).toHaveLength(4096);
+    expect(measured.nodes[0].parts![0].approximate).toBe(true);
+    expect(measured.nodes[0].parts![0].approximationErrorPx).toBeGreaterThan(0.1);
+    expect(
+      measured.unsupported.some((message) => /0.1 pixel path sampling envelope/.test(message))
+    ).toBe(true);
+  });
+  it.each(['width:0px', 'height:0px', 'opacity:0', 'display:none', 'fill:none;stroke:none'])(
+    'does not manufacture rectangle paint from a disabled CSS primitive: %s',
+    async (style) => {
+      await expect(
+        sample(
+          rectangleSvg(
+            `<rect x="40" y="50" width="208" height="349" fill="white" stroke="black" style="${style}"/>`
+          )
+        )
+      ).rejects.toThrow(/actual visible painted geometry/);
+    }
+  );
+  it.each([
+    { width: 0, height: 349 },
+    { width: 208, height: 0 },
+  ])(
+    'does not manufacture rectangle paint from zero dimensions: $width by $height',
+    async ({ width, height }) => {
+      await expect(
+        sample(
+          rectangleSvg(
+            `<rect x="40" y="50" width="${width}" height="${height}" fill="white" stroke="black"/>`
+          )
+        )
+      ).rejects.toThrow(/actual visible painted geometry/);
+    }
+  );
+  it.each([
+    { offset: 2, failure: false },
+    { offset: 2.001, failure: true },
+  ])(
+    'retains the exact 2px tolerance at a real rectangle stroke: $offset',
+    async ({ offset, failure }) => {
+      const measured = await sample(
+        rectangleSvg(
+          '<rect x="40" y="50" width="208" height="167" fill="white" stroke="black" stroke-width="2"/>',
+          `<path id="connection" data-source="boundary" data-target="boundary" d="M ${249 + offset} 100 L 100 218" fill="none" stroke="black"/>`
+        )
+      );
+      const diagnostics = auditGeometry(measured, { ...rectangleFixture, minEdges: 1 });
+      if (failure) {
+        expect(diagnostics.some((diagnostic) => diagnostic.code === 'EDGE_ENDPOINT_DRIFT')).toBe(
+          true
+        );
+      } else {
+        expect(diagnostics).toEqual([]);
+      }
+    }
+  );
   it('AG-01 measures a CSS d override that moves actual composite paint 100 pixels', async () => {
     const control = await sample(actorSvg());
     const shifted =
@@ -304,10 +753,10 @@ describe('native browser composite sampling', () => {
   });
   it('AG-01 does not substitute attribute paint when CSS d suppresses the actual path', async () => {
     await expect(sample(actorSvg().replace('<path d=', '<path style="d:none" d='))).rejects.toThrow(
-      /visible painted geometry|effective SVG path/i
+      /visible painted geometry|effective svg path/i
     );
   });
-  it('AG-02 supports ordinary homogeneous nested native tspans and complete literal text', async () => {
+  it('AG-02 supports ordinary homogeneous nested SVG text spans and complete literal text', async () => {
     const measured = await sample(
       actorSvg(
         '<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan class="text-outer-tspan"><tspan class="text-inner-tspan" font-weight="normal">Act</tspan><tspan class="text-inner-tspan" font-weight="normal">or</tspan></tspan></text>'
@@ -345,7 +794,7 @@ describe('native browser composite sampling', () => {
           '<text data-label-placement="external" x="50" y="108" text-anchor="middle">Act<tspan fill="white">or</tspan></text>'
         )
       )
-    ).rejects.toThrow(/heterogeneous SVG|SVG.*heterogeneous/i);
+    ).rejects.toThrow(/heterogeneous svg|svg.*heterogeneous/i);
   });
   it.each([
     'display:none',
@@ -361,7 +810,7 @@ describe('native browser composite sampling', () => {
           `<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan>Act</tspan><tspan style="${style}">or</tspan></text>`
         )
       )
-    ).rejects.toThrow(/SVG label|SVG text/i);
+    ).rejects.toThrow(/svg label|svg text/i);
   });
   it('AG-02 measures actual small descendant font metrics and retains 4.5:1', async () => {
     const measured = await sample(
@@ -404,7 +853,7 @@ describe('native browser composite sampling', () => {
   it('AG-02 still rejects visible SVG labels omitted from selection', async () => {
     const measured = await sample(actorSvg(), 'text:not([data-label-placement])');
     expect(
-      measured.unsupported.some((message) => /outside the audited label selector/.test(message))
+      measured.unsupported.some((message) => message.includes('outside the audited label selector'))
     ).toBe(true);
     expect(
       auditGeometry(measured, fixture).some(
@@ -474,6 +923,6 @@ describe('native browser composite sampling', () => {
       ),
       'text,[data-audit-html-label]'
     );
-    expect(measured.unsupported.some((message) => /HTML/.test(message))).toBe(true);
+    expect(measured.unsupported.some((message) => message.includes('HTML'))).toBe(true);
   });
 });

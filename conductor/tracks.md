@@ -19,6 +19,17 @@ The current owner excludes illustrative Carepath acceptance. Historical 39-task
 Carepath receipts remain intact and do not qualify the current production target.
 Protected source receiving and the exact rcagent gitlink remain separate gates.
 
+## Historical Carepath receiving
+
+Carepath quality attempt 5 passed at `11c7e48ecb8a6888e2685cc33a0e6db92f089cb7`
+in native run `53233919341`; its [acceptance records](./acceptance/quality5-20270102/README.md)
+and all preceding attempts are retained. The completed checkpoint replay
+`53237700558` was received through Mermaid PR #6 at
+`33247f05f47633f23fcce7fa0c489fc497085911` and protected rcagent PR #383 at
+`fba5fb4e60b7c90e3e8930f888af702acb4606a8`. These results have their own source
+bindings and do not establish current Usecase acceptance. The exact base records
+are preserved in `acceptance/receiving-reconciliation-20270102/base-records.json`.
+
 ## User-triggered diagram tracks
 
 The reconciled Carepath provider track remains archived. The new

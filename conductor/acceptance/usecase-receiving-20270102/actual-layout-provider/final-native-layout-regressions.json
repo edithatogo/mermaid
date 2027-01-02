@@ -1,0 +1,26 @@
+{
+  "purpose": "Native development regression on both fixes and existing layout contracts; not ordered phase acceptance",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+    "--maxWorkers=1"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-layout-provider",
+  "source": {
+    "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts": "32d661fea144c7560600037013610a6d44ebc71bc5f909ad40ebee3c95b63721",
+    "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8",
+    "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+    "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba",
+    "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+    "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts": "acf01ed8994952d7ff1706f218c272d54713135a54d12ac1ea341cb6a30eacdc"
+  },
+  "startedAt": "2027-01-02T06:25:46.581968+00:00",
+  "exitCode": 0,
+  "elapsedSeconds": 106.63888887900248,
+  "completedAt": "2027-01-02T06:27:33.221011+00:00",
+  "logSha256": "2978fb990d291b6a06f9bae668186637f43118f89693dc8f9a7aa4618fe109e2"
+}

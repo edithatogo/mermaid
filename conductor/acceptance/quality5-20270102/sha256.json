@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "scope": "The three compact authored acceptance files, excluding this inventory itself.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8799,
+      "sha256": "f8fb0c59bf4de977d353ec60415103d20bd1c8c50dc3ab001b944d401085414e"
+    },
+    {
+      "path": "provider-acceptance.json",
+      "bytes": 33452,
+      "sha256": "fc3a6cc83866e4cbe97e1fa57357d0a4de7caa96ae1ca91ac83d16fba69ee149"
+    },
+    {
+      "path": "received-track-state.json",
+      "bytes": 39574,
+      "sha256": "9a6c1e11aa7a3edf2543b9276c300868bb4c9cc14acb244db2acd1f00f9aaf3f"
+    }
+  ]
+}

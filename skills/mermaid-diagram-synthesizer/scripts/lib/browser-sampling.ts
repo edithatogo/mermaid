@@ -8,7 +8,10 @@ import type {
 
 // Loaded as a complete browser module; host transpiler helpers never cross
 // Playwright's callback serialization boundary.
-export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
+export function sampleGeometry(
+  selectors: GeometrySelectors,
+  browserProfile?: string
+): GeometrySample {
   const svg = document.querySelector('#fixture > svg');
   if (!(svg instanceof SVGSVGElement)) {
     throw new Error('Renderer did not produce one root SVG.');
@@ -253,11 +256,222 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     // CSS d overrides the presentation attribute. Subpath reconstruction and
     // closed-path validation must use the same effective geometry as the browser.
     const value = getComputedStyle(element).getPropertyValue('d').trim();
-    if (value === 'none') return '';
-    if (!value) return element.getAttribute('d') ?? '';
+    if (value === 'none') {
+      return '';
+    }
+    if (!value) {
+      return element.getAttribute('d') ?? '';
+    }
     const match = /^path\((["'])([^"'\\]*)\1\)$/.exec(value);
-    if (!match) throw new Error('Unsupported effective SVG path data.');
+    if (!match) {
+      throw new Error('Unsupported effective SVG path data.');
+    }
     return match[2];
+  };
+  const sampleCubicPath = (element: SVGPathElement, description: string, owner: string) => {
+    if (browserProfile !== 'chromium/159.0.8154.6') {
+      return undefined;
+    }
+    // Other command families retain native sampling until their bounds are implemented.
+    const tokens = description.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
+    if (tokens.some((token) => /^[A-Za-z]$/.test(token) && !/^[CLMZ]$/.test(token))) {
+      return undefined;
+    }
+    if (tokens[0] !== 'M' || tokens.length < 3) {
+      return undefined;
+    }
+    const matrix = element.getScreenCTM()!;
+    const numbers = tokens.filter((token) => !/^[A-Za-z]$/.test(token)).map(Number);
+    if (!numbers.every(Number.isFinite)) {
+      throw new Error(`Composite ${owner} has non-finite cubic coordinates.`);
+    }
+    // The verified Chromium profile serializes six significant digits. Include
+    // both coordinate uncertainties after the actual affine transform.
+    const magnitude = numbers.reduce((maximum, value) => Math.max(maximum, Math.abs(value)), 1);
+    const scale = Math.hypot(matrix.a, matrix.b, matrix.c, matrix.d);
+    const serializedError = Math.SQRT2 * magnitude * 1e-5 * scale;
+    const arithmeticError =
+      Number.EPSILON * 512 * Math.max(1, Math.abs(matrix.e), Math.abs(matrix.f), scale * magnitude);
+    const baseError = serializedError + arithmeticError;
+    const budget = 0.025 - baseError;
+    if (!(budget > 0) || !Number.isFinite(baseError)) {
+      throw new Error(
+        `Composite ${owner} cannot certify computed path precision with the supported allocation inside the 0.1 pixel envelope.`
+      );
+    }
+    interface Vertex {
+      x: number;
+      y: number;
+    }
+    const points: Vertex[] = [];
+    const midpoint = (a: Vertex, b: Vertex): Vertex => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    const distance = (point: Vertex, a: Vertex, b: Vertex) => {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const square = dx * dx + dy * dy;
+      const fraction =
+        square === 0
+          ? 0
+          : Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.y - a.y) * dy) / square));
+      return Math.hypot(point.x - a.x - fraction * dx, point.y - a.y - fraction * dy);
+    };
+    const append = (point: Vertex) => {
+      const previous = points.at(-1);
+      if (previous?.x === point.x && previous.y === point.y) {
+        return;
+      }
+      if (points.length >= 4096) {
+        throw new Error(
+          `Composite ${owner} exceeds the 4096 cubic sampling capacity for the 0.1 pixel envelope.`
+        );
+      }
+      points.push(point);
+    };
+    let flatness = 0;
+    const cubic = (a: Vertex, b: Vertex, c: Vertex, d: Vertex) => {
+      const pending = [{ a, b, c, d, depth: 0 }];
+      while (pending.length) {
+        const curve = pending.pop()!;
+        const deviation = Math.max(
+          distance(curve.b, curve.a, curve.d),
+          distance(curve.c, curve.a, curve.d)
+        );
+        const coincident = curve.a.x === curve.d.x && curve.a.y === curve.d.y;
+        if (deviation <= budget && (!coincident || deviation === 0)) {
+          flatness = Math.max(flatness, deviation);
+          append(curve.d);
+          continue;
+        }
+        if (curve.depth >= 32 || points.length + pending.length >= 4096) {
+          throw new Error(
+            `Composite ${owner} exceeds the 4096 cubic sampling capacity for the 0.1 pixel envelope.`
+          );
+        }
+        const ab = midpoint(curve.a, curve.b);
+        const bc = midpoint(curve.b, curve.c);
+        const cd = midpoint(curve.c, curve.d);
+        const abc = midpoint(ab, bc);
+        const bcd = midpoint(bc, cd);
+        const center = midpoint(abc, bcd);
+        pending.push(
+          { a: center, b: bcd, c: cd, d: curve.d, depth: curve.depth + 1 },
+          { a: curve.a, b: ab, c: abc, d: center, depth: curve.depth + 1 }
+        );
+      }
+    };
+    let at = 0;
+    let command = '';
+    let current: Vertex | undefined;
+    let first: Vertex | undefined;
+    const readPoint = () => {
+      const x = Number(tokens[at++]);
+      const y = Number(tokens[at++]);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        throw new Error(`Composite ${owner} has unsupported cubic command syntax.`);
+      }
+      return {
+        x: matrix.a * x + matrix.c * y + matrix.e,
+        y: matrix.b * x + matrix.d * y + matrix.f,
+      };
+    };
+    while (at < tokens.length) {
+      if (/^[A-Za-z]$/.test(tokens[at])) {
+        command = tokens[at++];
+      }
+      if (command === 'M') {
+        current = readPoint();
+        first = current;
+        append(current);
+        command = 'L';
+      } else if (command === 'L' && current) {
+        current = readPoint();
+        append(current);
+      } else if (command === 'C' && current) {
+        const one = readPoint();
+        const two = readPoint();
+        const end = readPoint();
+        cubic(current, one, two, end);
+        current = end;
+      } else if (command === 'Z' && current && first) {
+        append(first);
+        current = first;
+        command = '';
+      } else {
+        throw new Error(`Composite ${owner} has unsupported cubic command syntax.`);
+      }
+    }
+    return { points, error: baseError + flatness };
+  };
+  const sampledSelfCrosses = (points: { x: number; y: number }[]) => {
+    const turn = (
+      a: { x: number; y: number },
+      b: { x: number; y: number },
+      c: { x: number; y: number }
+    ) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i];
+      const b = points[(i + 1) % points.length];
+      for (let j = i + 2; j < points.length; j++) {
+        if (i === 0 && j === points.length - 1) {
+          continue;
+        }
+        const c = points[j];
+        const d = points[(j + 1) % points.length];
+        if (turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0) {
+          return true;
+        }
+      }
+    }
+    return false;
+  };
+  const sampleEllipse = (element: SVGCircleElement | SVGEllipseElement, description: string) => {
+    const box = element.getBBox();
+    if (
+      ![box.x, box.y, box.width, box.height].every(Number.isFinite) ||
+      box.width < 0 ||
+      box.height < 0
+    ) {
+      throw new Error(`${description} has invalid measured ellipse geometry.`);
+    }
+    if (box.width === 0 || box.height === 0) {
+      return undefined;
+    }
+    const rx = box.width / 2;
+    const ry = box.height / 2;
+    const cx = box.x + rx;
+    const cy = box.y + ry;
+    const matrix = element.getScreenCTM();
+    transform(element, [{ x: 0, y: 0 }]);
+    if (!matrix) {
+      throw new Error(`${description} has no screen transform.`);
+    }
+    // This matrix norm bounds the screen-space chord error for the actual
+    // CSS-resolved ellipse, including rotation, unequal scales and shear.
+    const radiusBound = Math.hypot(matrix.a * rx, matrix.b * rx, matrix.c * ry, matrix.d * ry);
+    if (!Number.isFinite(radiusBound) || radiusBound <= 0) {
+      throw new Error(`${description} has an invalid ellipse transform bound.`);
+    }
+    const requestedCount = Math.max(
+      32,
+      Math.ceil(Math.PI / Math.acos(Math.max(-1, 1 - 0.1 / Math.max(radiusBound, 0.1))))
+    );
+    const count = Math.min(4096, requestedCount);
+    const error = radiusBound * (1 - Math.cos(Math.PI / count));
+    if (requestedCount > count || error > 0.1) {
+      unsupported.push(
+        `${description} exceeds the curve sampling capacity for a 0.1 pixel envelope.`
+      );
+    }
+    return {
+      points: transform(
+        element,
+        Array.from({ length: count }, (_, index) => ({
+          x: cx + rx * Math.cos((index * Math.PI * 2) / count),
+          y: cy + ry * Math.sin((index * Math.PI * 2) / count),
+        }))
+      ),
+      error,
+    };
   };
   const sampleOutline = (node: Element, id: string, containerSelector: string) => {
     const selected = node.matches(selectors.shapeSelector)
@@ -288,34 +502,12 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     let approximationErrorPx = 0;
     const screenMatrix = shape.getScreenCTM()!;
     if (shape instanceof SVGCircleElement || shape instanceof SVGEllipseElement) {
-      const cx = shape.cx.baseVal.value;
-      const cy = shape.cy.baseVal.value;
-      const rx = shape instanceof SVGCircleElement ? shape.r.baseVal.value : shape.rx.baseVal.value;
-      const ry = shape instanceof SVGCircleElement ? shape.r.baseVal.value : shape.ry.baseVal.value;
-      const radiusBound = Math.hypot(
-        screenMatrix.a * rx,
-        screenMatrix.b * rx,
-        screenMatrix.c * ry,
-        screenMatrix.d * ry
-      );
-      const requestedCount = Math.max(
-        32,
-        Math.ceil(Math.PI / Math.acos(Math.max(-1, 1 - 0.1 / Math.max(radiusBound, 0.1))))
-      );
-      const count = Math.min(4096, requestedCount);
-      approximationErrorPx = radiusBound * (1 - Math.cos(Math.PI / count));
-      if (requestedCount > count) {
-        unsupported.push(
-          `Node ${id} exceeds the curve sampling capacity for a 0.1 pixel envelope.`
-        );
+      const curve = sampleEllipse(shape, `Node ${id}`);
+      if (!curve) {
+        throw new Error(`Node ${id} has no actual visible circle or ellipse geometry.`);
       }
-      polygon = transform(
-        shape,
-        Array.from({ length: count }, (_unused, n) => ({
-          x: cx + rx * Math.cos((n * Math.PI * 2) / count),
-          y: cy + ry * Math.sin((n * Math.PI * 2) / count),
-        }))
-      );
+      polygon = curve.points;
+      approximationErrorPx = curve.error;
       approximate = true;
     } else if (shape instanceof SVGPolygonElement) {
       polygon = transform(
@@ -384,15 +576,19 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         visible(element) &&
         !element.closest('defs,marker,clipPath,mask,pattern,symbol')
     );
-    if (node.querySelector('image,use'))
+    if (node.querySelector('image,use')) {
       unsupported.push(`Composite ${id} contains an unsupported image or use reference.`);
+    }
     for (const [index, element] of primitives.entries()) {
-      if (!(element instanceof SVGGeometryElement))
+      if (!(element instanceof SVGGeometryElement)) {
         throw new Error(`Composite ${id} contains non-geometric paint.`);
+      }
       const style = getComputedStyle(element);
       const filled = visiblePaint(style.fill, opacity(element, 'fillOpacity'));
       const stroked = visiblePaint(style.stroke, opacity(element, 'strokeOpacity'));
-      if (!filled && !stroked) continue;
+      if (!filled && !stroked) {
+        continue;
+      }
       checkEffects(element);
       if ((filled && !/^rgba?\(/.test(style.fill)) || (stroked && !/^rgba?\(/.test(style.stroke))) {
         unsupported.push(
@@ -402,7 +598,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       const matrix = element.getScreenCTM();
       // Also validate the complete transform through the ordinary sampler.
       transform(element, [{ x: 0, y: 0 }]);
-      if (!matrix) throw new Error(`Composite ${id} has no screen transform.`);
+      if (!matrix) {
+        throw new Error(`Composite ${id} has no screen transform.`);
+      }
       const scaleX = Math.hypot(matrix.a, matrix.b);
       const scaleY = Math.hypot(matrix.c, matrix.d);
       const similarity =
@@ -430,12 +628,21 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       ) {
         unsupported.push('Composite marker paint needs an explicit measured geometry adapter.');
       }
-      const geometries: { geometry: SVGGeometryElement; closed: boolean; canFill: boolean }[] = [];
+      const geometries: {
+        geometry: SVGGeometryElement;
+        closed: boolean;
+        canFill: boolean;
+        path?: string;
+      }[] = [];
       if (element instanceof SVGPathElement) {
         const d = pathData(element);
         // Preserve the bounded adapter's absolute-source contract even when
         // computed d normalizes a relative presentation attribute to absolute.
-        if (/m/.test(d) || /m/.test(element.getAttribute('d') ?? '') || !/^\s*M/.test(d)) {
+        if (
+          d.includes('m') ||
+          (element.getAttribute('d') ?? '').includes('m') ||
+          !/^\s*M/.test(d)
+        ) {
           unsupported.push(
             `Composite ${id} requires absolute compound moveto coordinates for independent painted subpaths.`
           );
@@ -451,14 +658,19 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           geometry.setAttribute('d', subpath);
           // A single straight segment has exactly zero filled area. Do not infer
           // a tiny filled triangle from getPointAtLength's floating-point noise.
-          const tokens = subpath.match(/[a-df-zA-DF-Z]|[-+]?(?:\d*\.?\d+)(?:[eE][-+]?\d+)?/g) ?? [];
+          const tokens = subpath.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
           const singleLine =
             tokens[0] === 'M' &&
             ((tokens.length === 6 && /^[Ll]$/.test(tokens[3])) ||
-              (tokens.length === 5 && /^[HhVv]$/.test(tokens[3])));
-          geometries.push({ geometry, closed: /[zZ]\s*$/.test(subpath), canFill: !singleLine });
+              (tokens.length === 5 && /^[HVhv]$/.test(tokens[3])));
+          geometries.push({
+            geometry,
+            closed: /[Zz]\s*$/.test(subpath),
+            canFill: !singleLine,
+            path: subpath,
+          });
         }
-      } else
+      } else {
         geometries.push({
           geometry: element,
           closed: !(element instanceof SVGLineElement || element instanceof SVGPolylineElement),
@@ -466,43 +678,113 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             !(element instanceof SVGLineElement) &&
             (!(element instanceof SVGPolylineElement) || element.points.numberOfItems > 2),
         });
-      let filledSubpaths = 0;
-      for (const [subpath, { geometry, closed, canFill }] of geometries.entries()) {
-        const length = geometry.getTotalLength();
-        if (!Number.isFinite(length) || length < 0)
-          throw new Error(`Composite ${id} has invalid path length.`);
-        if (length === 0) continue;
-        const scaleBound = Math.hypot(matrix.a, matrix.b, matrix.c, matrix.d);
-        const requestedCount = Math.max(32, Math.ceil((scaleBound * length) / 0.2));
-        const count = Math.min(4096, requestedCount);
-        const error = (scaleBound * length) / (2 * count);
-        if (requestedCount > count)
-          unsupported.push(`Composite ${id} exceeds the 0.1 pixel path sampling envelope.`);
-        const points = transform(
-          element,
-          Array.from({ length: count + (closed ? 0 : 1) }, (_, at) => {
-            const point = geometry.getPointAtLength((at * length) / count);
-            return { x: point.x, y: point.y };
-          })
-        );
+      }
+      const elementParts: PaintedGeometryPart[] = [];
+      for (const [subpath, { geometry, closed, canFill, path }] of geometries.entries()) {
+        const rect = geometry instanceof SVGRectElement ? geometry.getBBox() : undefined;
+        if (
+          rect &&
+          (![rect.x, rect.y, rect.width, rect.height].every(Number.isFinite) ||
+            rect.width < 0 ||
+            rect.height < 0)
+        ) {
+          throw new Error(`Composite ${id} has invalid measured rectangle geometry.`);
+        }
+        // A zero dimension disables SVG rectangle paint, including its stroke.
+        if (rect && (rect.width === 0 || rect.height === 0)) {
+          continue;
+        }
+        const sharpRectangle =
+          rect &&
+          ['rx', 'ry'].every((property) =>
+            /^(?:auto|0(?:px|%)?)$/.test(style.getPropertyValue(property).trim())
+          );
+        let points: { x: number; y: number }[];
+        let approximate = false;
+        let error = 0;
+        const cubicPath =
+          path && element instanceof SVGPathElement
+            ? sampleCubicPath(element, path, id)
+            : undefined;
+        if (cubicPath) {
+          points = cubicPath.points;
+          error = cubicPath.error;
+          approximate = true;
+          if (
+            closed &&
+            points.length > 1 &&
+            points[0].x === points.at(-1)!.x &&
+            points[0].y === points.at(-1)!.y
+          ) {
+            points = points.slice(0, -1);
+          }
+          if (points.length < 2) {
+            continue;
+          }
+        } else if (sharpRectangle) {
+          // getBBox resolves actual CSS geometry. For an unrounded rect only,
+          // its four corners are the exact primitive, not a proxy for its paint.
+          points = transform(element, [
+            { x: rect.x, y: rect.y },
+            { x: rect.x + rect.width, y: rect.y },
+            { x: rect.x + rect.width, y: rect.y + rect.height },
+            { x: rect.x, y: rect.y + rect.height },
+          ]);
+        } else if (geometry instanceof SVGCircleElement || geometry instanceof SVGEllipseElement) {
+          const curve = sampleEllipse(geometry, `Composite ${id}`);
+          if (!curve) {
+            continue;
+          }
+          points = curve.points;
+          error = curve.error;
+          approximate = true;
+        } else {
+          const length = geometry.getTotalLength();
+          if (!Number.isFinite(length) || length < 0) {
+            throw new Error(`Composite ${id} has invalid path length.`);
+          }
+          if (length === 0) {
+            continue;
+          }
+          const scaleBound = Math.hypot(matrix.a, matrix.b, matrix.c, matrix.d);
+          const requestedCount = Math.max(32, Math.ceil((scaleBound * length) / 0.2));
+          const count = Math.min(4096, requestedCount);
+          error = (scaleBound * length) / (2 * count);
+          approximate = true;
+          if (requestedCount > count) {
+            unsupported.push(`Composite ${id} exceeds the 0.1 pixel path sampling envelope.`);
+          }
+          points = transform(
+            element,
+            Array.from({ length: count + (closed ? 0 : 1) }, (_, at) => {
+              const point = geometry.getPointAtLength((at * length) / count);
+              return { x: point.x, y: point.y };
+            })
+          );
+        }
         const box = polygonBounds(points);
         if (filled && canFill) {
-          filledSubpaths++;
-          parts.push({
+          const fillPoints =
+            points.length > 1 &&
+            points[0].x === points.at(-1)!.x &&
+            points[0].y === points.at(-1)!.y
+              ? points.slice(0, -1)
+              : points;
+          elementParts.push({
             id: `${id}-${index}-${subpath}-fill`,
             kind: 'fill',
-            points,
+            points: fillPoints,
             closed: true,
             bounds: box,
             color: style.fill,
             opacity: opacity(element, 'fillOpacity'),
-            approximate: true,
+            approximate,
             approximationErrorPx: error,
           });
         }
         if (stroked) {
           const radius = strokeWidthPx / 2;
-          parts.push({
+          elementParts.push({
             id: `${id}-${index}-${subpath}-stroke`,
             kind: 'stroke',
             points,
@@ -516,20 +798,45 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             color: style.stroke,
             opacity: opacity(element, 'strokeOpacity'),
             strokeWidthPx,
-            approximate: true,
+            approximate,
             approximationErrorPx: error,
           });
         }
       }
-      if (filledSubpaths > 1)
-        unsupported.push(
-          `Composite ${id} compound fill requires a fill-rule-aware union/hole adapter.`
-        );
+      const fills = elementParts.filter((part) => part.kind === 'fill');
+      if (fills.length > 1 || fills.some((part) => sampledSelfCrosses(part.points))) {
+        const contours = fills.map((part) => part.points);
+        if (contours.reduce((sum, contour) => sum + contour.length, 0) > 4096) {
+          unsupported.push(`Composite ${id} exceeds the 4096 fill-region sampling capacity.`);
+        }
+        const fillRule = style.fillRule;
+        if (fillRule !== 'nonzero' && fillRule !== 'evenodd') {
+          throw new Error(`Composite ${id} has an unknown computed fill rule.`);
+        }
+        if (fillRule !== 'nonzero') {
+          unsupported.push(
+            `Composite ${id} needs a measured adapter for its ${fillRule} fill rule.`
+          );
+        }
+        parts.push({
+          ...fills[0],
+          id: `${id}-${index}-region-fill`,
+          points: [],
+          region: { fillRule, contours },
+          bounds: polygonBounds(contours.flat()),
+          approximate: fills.some((part) => part.approximate),
+          approximationErrorPx: Math.max(...fills.map((part) => part.approximationErrorPx)),
+        });
+        parts.push(...elementParts.filter((part) => part.kind === 'stroke'));
+      } else {
+        parts.push(...elementParts);
+      }
     }
-    if (!parts.length)
+    if (!parts.length) {
       throw new Error(
         `Composite ${id} has no actual visible painted geometry. ${unsupported.join(' ')}`
       );
+    }
     return {
       parts,
       polygon: [],
@@ -541,7 +848,7 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       },
       fill: 'none',
       opacity: 1,
-      approximate: true,
+      approximate: parts.some((part) => part.approximate),
       approximationErrorPx: Math.max(...parts.map((part) => part.approximationErrorPx)),
     };
   };
@@ -575,20 +882,26 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
   ): GeometrySample['edges'][number]['startMarker'] => {
     const edgeStyle = getComputedStyle(edge);
     const reference = end === 'start' ? edgeStyle.markerStart : edgeStyle.markerEnd;
-    if (!reference || reference === 'none') return undefined;
+    if (!reference || reference === 'none') {
+      return undefined;
+    }
     const fail = (message: string): never => {
       throw new Error(`Marker ${end}: ${message}`);
     };
     const urlMatch = /^url\(["']?([^"')]+)["']?\)$/.exec(reference);
-    if (!urlMatch) return fail('requires one actual local marker reference.');
+    if (!urlMatch) {
+      return fail('requires one actual local marker reference.');
+    }
     const url = new URL(urlMatch[1], document.baseURI);
-    if (url.href.split('#')[0] !== document.URL.split('#')[0] || !url.hash)
+    if (url.href.split('#')[0] !== document.URL.split('#')[0] || !url.hash) {
       return fail('external marker references are not measured.');
+    }
     const markerId = decodeURIComponent(url.hash.slice(1));
     const matches = [...svg.querySelectorAll('[id]')].filter((element) => element.id === markerId);
     const marker = matches[0];
-    if (matches.length !== 1 || !(marker instanceof SVGMarkerElement))
+    if (matches.length !== 1 || !(marker instanceof SVGMarkerElement)) {
       return fail('reference must resolve to one actual marker in this SVG.');
+    }
     checkEffects(edge);
     checkEffects(marker);
     const markerStyle = getComputedStyle(marker);
@@ -598,35 +911,43 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       marker.hasAttribute('transform') ||
       marker.querySelector('animate,animateTransform,set') ||
       markerStyle.animationName !== 'none'
-    )
+    ) {
       return fail('unsupported vector effect, animation or marker transform.');
-    if (!['hidden', 'visible'].includes(markerStyle.overflow))
+    }
+    if (!['hidden', 'visible'].includes(markerStyle.overflow)) {
       return fail('unsupported marker viewport clipping mode.');
+    }
     const lengthValue = (length: SVGAnimatedLength, name: string) => {
       const value = length.baseVal;
-      if (![1, 5].includes(value.unitType) || !Number.isFinite(value.valueInSpecifiedUnits))
+      if (![1, 5].includes(value.unitType) || !Number.isFinite(value.valueInSpecifiedUnits)) {
         return fail(`${name} requires a finite number or pixel length.`);
+      }
       return value.valueInSpecifiedUnits;
     };
     const width = lengthValue(marker.markerWidth, 'markerWidth');
     const height = lengthValue(marker.markerHeight, 'markerHeight');
     const refX = lengthValue(marker.refX, 'refX');
     const refY = lengthValue(marker.refY, 'refY');
-    if (width <= 0 || height <= 0) return fail('has no positive viewport.');
+    if (width <= 0 || height <= 0) {
+      return fail('has no positive viewport.');
+    }
     const markerUnits =
       marker.markerUnits.baseVal === 1
         ? 'userSpaceOnUse'
         : marker.markerUnits.baseVal === 2
           ? 'strokeWidth'
           : undefined;
-    if (!markerUnits) return fail('unknown markerUnits.');
+    if (!markerUnits) {
+      return fail('unknown markerUnits.');
+    }
     const unitScale = markerUnits === 'strokeWidth' ? Number.parseFloat(edgeStyle.strokeWidth) : 1;
     if (
       !(unitScale > 0) ||
       !Number.isFinite(unitScale) ||
       (markerUnits === 'strokeWidth' && !/^[\d.]+px$/.test(edgeStyle.strokeWidth))
-    )
+    ) {
       return fail('unresolved edge stroke width.');
+    }
     const vb = marker.hasAttribute('viewBox')
       ? marker.viewBox.baseVal
       : { x: 0, y: 0, width, height };
@@ -634,14 +955,18 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       ![vb.x, vb.y, vb.width, vb.height].every(Number.isFinite) ||
       vb.width <= 0 ||
       vb.height <= 0
-    )
+    ) {
       return fail('invalid viewBox.');
+    }
     let sx = width / vb.width;
     let sy = height / vb.height;
     const ratio = marker.preserveAspectRatio.baseVal;
-    if (ratio.align < 1 || ratio.align > 10 || ![1, 2].includes(ratio.meetOrSlice))
+    if (ratio.align < 1 || ratio.align > 10 || ![1, 2].includes(ratio.meetOrSlice)) {
       return fail('unsupported preserveAspectRatio.');
-    if (ratio.align !== 1) sx = sy = ratio.meetOrSlice === 2 ? Math.max(sx, sy) : Math.min(sx, sy);
+    }
+    if (ratio.align !== 1) {
+      sx = sy = ratio.meetOrSlice === 2 ? Math.max(sx, sy) : Math.min(sx, sy);
+    }
     const alignX = ratio.align === 1 ? 0 : ((ratio.align - 2) % 3) / 2;
     const alignY = ratio.align === 1 ? 0 : Math.floor((ratio.align - 2) / 3) / 2;
     const clip = {
@@ -650,8 +975,17 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       maxX: vb.x - (width / sx - vb.width) * alignX + width / sx,
       maxY: vb.y - (height / sy - vb.height) * alignY + height / sy,
     };
-    type V = { x: number; y: number };
-    type Subpath = { points: V[]; closed: boolean; curved: boolean; first?: V; last?: V };
+    interface V {
+      x: number;
+      y: number;
+    }
+    interface Subpath {
+      points: V[];
+      closed: boolean;
+      curved: boolean;
+      first?: V;
+      last?: V;
+    }
     const subtract = (a: V, b: V): V => ({ x: a.x - b.x, y: a.y - b.y });
     const cross = (a: V, b: V) => a.x * b.y - a.y * b.x;
     const normalize = (v: V) => {
@@ -659,10 +993,11 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       return size > 0 ? { x: v.x / size, y: v.y / size } : undefined;
     };
     const parsePath = (data: string): Subpath[] => {
-      const pattern = /[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g;
+      const pattern = /[A-Za-z]|[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:[Ee][+-]?\d+)?/g;
       const tokens = data.match(pattern) ?? [];
-      if (data.replace(pattern, '').replace(/[\s,]/g, '') || tokens.length > 4096)
+      if (data.replace(pattern, '').replace(/[\s,]/g, '') || tokens.length > 4096) {
         return fail('unparsed or excessive path data.');
+      }
       const result: Subpath[] = [];
       let sub: Subpath | undefined;
       let current: V = { x: 0, y: 0 };
@@ -672,11 +1007,15 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       let quadraticControl: V | undefined;
       let at = 0;
       while (at < tokens.length) {
-        if (/^[a-zA-Z]$/.test(tokens[at])) command = tokens[at++];
+        if (/^[A-Za-z]$/.test(tokens[at])) {
+          command = tokens[at++];
+        }
         const upper = command.toUpperCase();
         const relative = command !== upper;
         if (upper === 'Z') {
-          if (!sub || sub.closed) return fail('invalid closed path.');
+          if (!sub || sub.closed) {
+            return fail('invalid closed path.');
+          }
           sub.closed = true;
           current = sub.points[0];
           command = '';
@@ -686,10 +1025,13 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         const count = (
           { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2 } as Record<string, number>
         )[upper];
-        if (!count || at + count > tokens.length)
+        if (!count || at + count > tokens.length) {
           return fail('unsupported path command (arcs require a separate tangent adapter).');
+        }
         const values = tokens.slice(at, at + count).map(Number);
-        if (!values.every(Number.isFinite)) return fail('invalid path coordinates.');
+        if (!values.every(Number.isFinite)) {
+          return fail('invalid path coordinates.');
+        }
         at += count;
         const point = (index: number): V => ({
           x: values[index] + (relative ? current.x : 0),
@@ -704,15 +1046,17 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           previousCommand = upper;
           continue;
         }
-        if (!sub || sub.closed) return fail('drawing command requires an open subpath.');
+        if (!sub || sub.closed) {
+          return fail('drawing command requires an open subpath.');
+        }
         const start = current;
         let destination: V;
         let controls: V[] = [];
-        if (upper === 'H')
+        if (upper === 'H') {
           destination = { x: values[0] + (relative ? current.x : 0), y: current.y };
-        else if (upper === 'V')
+        } else if (upper === 'V') {
           destination = { x: current.x, y: values[0] + (relative ? current.y : 0) };
-        else if (upper === 'C') {
+        } else if (upper === 'C') {
           controls = [point(0), point(2)];
           destination = point(4);
         } else if (upper === 'S') {
@@ -733,17 +1077,21 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
               : current,
           ];
           destination = point(0);
-        } else destination = point(0);
+        } else {
+          destination = point(0);
+        }
         const first = [...controls, destination]
           .map((value) => normalize(subtract(value, start)))
           .find(Boolean);
-        const last = [...controls]
-          .reverse()
-          .concat(start)
+        const last = [...[...controls].reverse(), start]
           .map((value) => normalize(subtract(destination, value)))
           .find(Boolean);
-        if (!sub.first && first) sub.first = first;
-        if (last) sub.last = last;
+        if (!sub.first && first) {
+          sub.first = first;
+        }
+        if (last) {
+          sub.last = last;
+        }
         sub.curved ||= controls.length > 0;
         sub.points.push(destination);
         current = destination;
@@ -756,22 +1104,25 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     const edgePaths = parsePath(pathData(edge));
     const terminal = end === 'start' ? edgePaths[0] : edgePaths.at(-1);
     const tangent = end === 'start' ? terminal?.first : terminal?.last;
-    if (!terminal || terminal.closed || !tangent)
-      return fail('requires a nondegenerate open terminal path and exact tangent.');
+    if (!terminal || terminal.closed || !tangent) {
+      return fail('requires an open terminal path with positive length and an exact tangent.');
+    }
     const endpoint = end === 'start' ? terminal.points[0] : terminal.points.at(-1)!;
     const actualEndpoint = edge.getPointAtLength(end === 'start' ? 0 : edge.getTotalLength());
-    if (Math.hypot(endpoint.x - actualEndpoint.x, endpoint.y - actualEndpoint.y) > 0.001)
+    if (Math.hypot(endpoint.x - actualEndpoint.x, endpoint.y - actualEndpoint.y) > 0.001) {
       return fail('parsed terminal does not match actual rendered path.');
+    }
     const orient = marker.getAttribute('orient') ?? '0';
     let angle: number;
-    if (orient === 'auto' || orient === 'auto-start-reverse')
+    if (orient === 'auto' || orient === 'auto-start-reverse') {
       angle =
         Math.atan2(tangent.y, tangent.x) +
         (orient === 'auto-start-reverse' && end === 'start' ? Math.PI : 0);
-    else {
+    } else {
       angle = (marker.orientAngle.baseVal.value * Math.PI) / 180;
-      if (marker.orientType.baseVal !== 2 || !Number.isFinite(angle))
+      if (marker.orientType.baseVal !== 2 || !Number.isFinite(angle)) {
         return fail('unsupported orientation.');
+      }
     }
     const cosine = Math.cos(angle);
     const sine = Math.sin(angle);
@@ -798,7 +1149,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     const columnY = subtract(screenPoint({ x: refX, y: refY + 1 }), origin);
     const scaleBound = Math.hypot(columnX.x, columnX.y, columnY.x, columnY.y);
     const clipPolygon = (polygon: V[]): V[] => {
-      if (markerStyle.overflow === 'visible') return polygon;
+      if (markerStyle.overflow === 'visible') {
+        return polygon;
+      }
       let output = polygon;
       for (const [axis, boundary, greater] of [
         ['x', clip.minX, true],
@@ -808,13 +1161,17 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       ] as const) {
         const input = output;
         output = [];
-        if (!input.length) break;
+        if (!input.length) {
+          break;
+        }
         for (let index = 0; index < input.length; index++) {
           const a = input[index];
           const b = input[(index + 1) % input.length];
           const insideA = greater ? a[axis] >= boundary : a[axis] <= boundary;
           const insideB = greater ? b[axis] >= boundary : b[axis] <= boundary;
-          if (insideA) output.push(a);
+          if (insideA) {
+            output.push(a);
+          }
           if (insideA !== insideB) {
             const fraction = (boundary - a[axis]) / (b[axis] - a[axis]);
             output.push({ x: a.x + (b.x - a.x) * fraction, y: a.y + (b.y - a.y) * fraction });
@@ -823,14 +1180,14 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       }
       return output;
     };
-    type Region = {
+    interface Region {
       points: V[];
       error: number;
       kind: 'fill' | 'stroke';
       color: string;
       opacity: number;
       element: SVGGeometryElement;
-    };
+    }
     const regions: Region[] = [];
     const curves: { center: V; inner: number; outer: number; region: Region }[] = [];
     const circle = (center: V, radius: number) => {
@@ -838,8 +1195,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         32,
         Math.ceil(Math.PI / Math.acos(Math.max(-1, 1 - 0.025 / (radius * scaleBound))))
       );
-      if (!Number.isFinite(count) || count > 4096)
+      if (!Number.isFinite(count) || count > 4096) {
         return fail('circle exceeds bounded marker sampling capacity.');
+      }
       return {
         points: Array.from({ length: count }, (_, index) => ({
           x: center.x + radius * Math.cos((2 * Math.PI * index) / count),
@@ -849,12 +1207,20 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       };
     };
     for (const element of marker.children) {
-      if (['title', 'desc', 'style'].includes(element.localName)) continue;
-      if (!(element instanceof SVGGeometryElement) || element.parentNode !== marker)
-        return fail('only direct measured path/basic-shape paint is supported.');
-      const style = getComputedStyle(element);
-      if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) === 0)
+      if (['title', 'desc', 'style'].includes(element.localName)) {
         continue;
+      }
+      if (!(element instanceof SVGGeometryElement) || element.parentNode !== marker) {
+        return fail('only direct measured path/basic-shape paint is supported.');
+      }
+      const style = getComputedStyle(element);
+      if (
+        style.display === 'none' ||
+        style.visibility !== 'visible' ||
+        Number(style.opacity) === 0
+      ) {
+        continue;
+      }
       checkEffects(element);
       if (
         style.transform !== 'none' ||
@@ -862,8 +1228,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         style.vectorEffect !== 'none' ||
         style.animationName !== 'none' ||
         [style.markerStart, style.markerMid, style.markerEnd].some((value) => value !== 'none')
-      )
+      ) {
         return fail('nested markers, animations or child transforms need a separate adapter.');
+      }
       const paintColor = (value: string) =>
         value === 'context-stroke'
           ? edgeStyle.stroke
@@ -876,9 +1243,12 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       const stroked =
         visiblePaint(stroke, opacity(element, 'strokeOpacity')) &&
         Number.parseFloat(style.strokeWidth) > 0;
-      if ((filled && !/^rgba?\(/.test(fill)) || (stroked && !/^rgba?\(/.test(stroke)))
+      if ((filled && !/^rgba?\(/.test(fill)) || (stroked && !/^rgba?\(/.test(stroke))) {
         return fail('requires solid visible marker paint.');
-      if (!filled && !stroked) continue;
+      }
+      if (!filled && !stroked) {
+        continue;
+      }
       const width = Number.parseFloat(style.strokeWidth);
       const radius = width / 2;
       const dash =
@@ -887,7 +1257,7 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           : style.strokeDasharray
               .split(/[ ,]+/)
               .map((value) => (/^[\d.]+(?:px)?$/.test(value) ? Number.parseFloat(value) : NaN));
-      const pattern = dash.length % 2 ? dash.concat(dash) : dash;
+      const pattern = dash.length % 2 ? [...dash, ...dash] : dash;
       if (
         stroked &&
         (!/^[\d.]+px$/.test(style.strokeWidth) ||
@@ -899,8 +1269,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           ) ||
           !['butt', 'round', 'square'].includes(style.strokeLinecap) ||
           !['miter', 'round', 'bevel'].includes(style.strokeLinejoin))
-      )
+      ) {
         return fail('unsupported marker stroke width, dashing, cap or join.');
+      }
       const add = (points: V[], kind: 'fill' | 'stroke', error = 0) =>
         regions.push({
           points,
@@ -913,8 +1284,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       if (element instanceof SVGCircleElement) {
         const center = { x: element.cx.baseVal.value, y: element.cy.baseVal.value };
         const r = element.r.baseVal.value;
-        if (!(r > 0) || ![center.x, center.y, r].every(Number.isFinite))
+        if (!(r > 0) || ![center.x, center.y, r].every(Number.isFinite)) {
           return fail('invalid marker circle.');
+        }
         if (filled) {
           const outline = circle(center, r);
           add(outline.points, 'fill', outline.error);
@@ -937,8 +1309,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         continue;
       }
       let subpaths: Subpath[];
-      if (element instanceof SVGPathElement) subpaths = parsePath(pathData(element));
-      else if (element instanceof SVGPolygonElement || element instanceof SVGPolylineElement)
+      if (element instanceof SVGPathElement) {
+        subpaths = parsePath(pathData(element));
+      } else if (element instanceof SVGPolygonElement || element instanceof SVGPolylineElement) {
         subpaths = [
           {
             points: [...element.points].map((point) => ({ x: point.x, y: point.y })),
@@ -946,7 +1319,7 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             curved: false,
           },
         ];
-      else if (element instanceof SVGLineElement)
+      } else if (element instanceof SVGLineElement) {
         subpaths = [
           {
             points: [
@@ -957,7 +1330,7 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             curved: false,
           },
         ];
-      else if (
+      } else if (
         element instanceof SVGRectElement &&
         element.rx.baseVal.value === 0 &&
         element.ry.baseVal.value === 0
@@ -975,9 +1348,12 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             curved: false,
           },
         ];
-      } else return fail('unsupported marker primitive.');
-      if (subpaths.some((subpath) => subpath.curved))
+      } else {
+        return fail('unsupported marker primitive.');
+      }
+      if (subpaths.some((subpath) => subpath.curved)) {
         return fail('curved marker paths require a stroke-aware geometry adapter.');
+      }
       let filledSubpaths = 0;
       for (const subpath of subpaths) {
         const points = subpath.points.filter(
@@ -991,14 +1367,16 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         if (
           points.length > 256 ||
           points.some((point) => !Number.isFinite(point.x) || !Number.isFinite(point.y))
-        )
+        ) {
           return fail('invalid or excessive marker polygon.');
+        }
         if (
           points.length > 2 &&
           points[0].x === points.at(-1)!.x &&
           points[0].y === points.at(-1)!.y
-        )
+        ) {
           points.pop();
+        }
         if (filled && points.length >= 3) {
           let orientation = 0;
           for (let index = 0; index < points.length; index++) {
@@ -1006,10 +1384,13 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             const b = points[(index + 1) % points.length];
             for (const point of points) {
               const turn = cross(subtract(b, a), subtract(point, a));
-              if (Math.abs(turn) < 1e-9) continue;
+              if (Math.abs(turn) < 1e-9) {
+                continue;
+              }
               const sign = Math.sign(turn);
-              if (orientation && sign !== orientation)
+              if (orientation && sign !== orientation) {
                 return fail('non-convex or self-intersecting marker fill.');
+              }
               orientation = sign;
             }
           }
@@ -1018,7 +1399,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             add(points, 'fill');
           }
         }
-        if (!stroked || points.length < 2) continue;
+        if (!stroked || points.length < 2) {
+          continue;
+        }
         const count = points.length - (subpath.closed ? 0 : 1);
         const vectors = Array.from(
           { length: count },
@@ -1042,12 +1425,13 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             'stroke'
           );
         }
-        if (!subpath.closed && style.strokeLinecap === 'round')
+        if (!subpath.closed && style.strokeLinecap === 'round') {
           for (const point of [points[0], points.at(-1)!]) {
             const disk = circle(point, radius);
             add(disk.points, 'stroke', disk.error);
             curves.push({ center: point, inner: 0, outer: radius, region: regions.at(-1)! });
           }
+        }
         for (
           let index = subpath.closed ? 0 : 1;
           index < (subpath.closed ? points.length : points.length - 1);
@@ -1057,7 +1441,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           const before = vectors[(index - 1 + count) % count];
           const after = vectors[index % count];
           const turn = cross(before, after);
-          if (Math.abs(turn) < 1e-10) continue;
+          if (Math.abs(turn) < 1e-10) {
+            continue;
+          }
           if (style.strokeLinejoin === 'round') {
             const disk = circle(v, radius);
             add(disk.points, 'stroke', disk.error);
@@ -1070,7 +1456,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           const distance = cross(subtract(b, a), after) / turn;
           const miter = { x: a.x + before.x * distance, y: a.y + before.y * distance };
           const limit = Number(style.strokeMiterlimit);
-          if (!Number.isFinite(limit) || limit < 0) return fail('invalid miter limit.');
+          if (!Number.isFinite(limit) || limit < 0) {
+            return fail('invalid miter limit.');
+          }
           add(
             style.strokeLinejoin === 'miter' &&
               Math.hypot(miter.x - v.x, miter.y - v.y) <= radius * limit
@@ -1080,21 +1468,26 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           );
         }
       }
-      if (filledSubpaths > 1)
+      if (filledSubpaths > 1) {
         return fail('compound marker fill requires a fill-rule-aware adapter.');
+      }
     }
     const parts: PaintedGeometryPart[] = [];
     const candidates: { point: V; local: V; region: Region; verified?: boolean }[] = [];
     for (const region of regions) {
       const local = clipPolygon(region.points);
-      if (local.length < 3) continue;
+      if (local.length < 3) {
+        continue;
+      }
       const area = Math.abs(
         local.reduce((sum, point, index) => {
           const next = local[(index + 1) % local.length];
           return sum + point.x * next.y - next.x * point.y;
         }, 0)
       );
-      if (area < 1e-10) continue;
+      if (area < 1e-10) {
+        continue;
+      }
       const points = local.map(screenPoint);
       parts.push({
         id: `${markerId}-${parts.length}`,
@@ -1146,29 +1539,38 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     for (const curve of curves) {
       const options: V[] = [];
       for (const radius of [curve.outer, curve.inner].filter((value) => value > 0)) {
-        for (const sign of [-1, 1])
+        for (const sign of [-1, 1]) {
           options.push({
             x: curve.center.x + sign * radius * localDirection.x,
             y: curve.center.y + sign * radius * localDirection.y,
           });
+        }
         if (markerStyle.overflow === 'hidden') {
           for (const x of [clip.minX, clip.maxX]) {
             const square = radius * radius - (x - curve.center.x) ** 2;
-            if (square >= 0)
-              for (const sign of [-1, 1])
+            if (square >= 0) {
+              for (const sign of [-1, 1]) {
                 options.push({ x, y: curve.center.y + sign * Math.sqrt(square) });
+              }
+            }
           }
           for (const y of [clip.minY, clip.maxY]) {
             const square = radius * radius - (y - curve.center.y) ** 2;
-            if (square >= 0)
-              for (const sign of [-1, 1])
+            if (square >= 0) {
+              for (const sign of [-1, 1]) {
                 options.push({ x: curve.center.x + sign * Math.sqrt(square), y });
+              }
+            }
           }
         }
       }
-      if (markerStyle.overflow === 'hidden')
-        for (const x of [clip.minX, clip.maxX])
-          for (const y of [clip.minY, clip.maxY]) options.push({ x, y });
+      if (markerStyle.overflow === 'hidden') {
+        for (const x of [clip.minX, clip.maxX]) {
+          for (const y of [clip.minY, clip.maxY]) {
+            options.push({ x, y });
+          }
+        }
+      }
       for (const local of options) {
         if (
           markerStyle.overflow === 'hidden' &&
@@ -1176,10 +1578,13 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
             local.x > clip.maxX + 1e-10 ||
             local.y < clip.minY - 1e-10 ||
             local.y > clip.maxY + 1e-10)
-        )
+        ) {
           continue;
+        }
         const distance = Math.hypot(local.x - curve.center.x, local.y - curve.center.y);
-        if (distance < curve.inner - 1e-10 || distance > curve.outer + 1e-10) continue;
+        if (distance < curve.inner - 1e-10 || distance > curve.outer + 1e-10) {
+          continue;
+        }
         const hit = (point: V) =>
           curve.region.kind === 'fill'
             ? curve.region.element.isPointInFill(new DOMPoint(point.x, point.y))
@@ -1190,16 +1595,19 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           x: local.x + (curve.center.x + (local.x - curve.center.x) * factor - local.x) * 1e-7,
           y: local.y + (curve.center.y + (local.y - curve.center.y) * factor - local.y) * 1e-7,
         };
-        if (hit(local) || hit(inward))
+        if (hit(local) || hit(inward)) {
           candidates.push({
             local,
             point: screenPoint(local),
             region: curve.region,
             verified: true,
           });
+        }
       }
     }
-    if (!parts.length) return fail('has no measured visible paint after viewport clipping.');
+    if (!parts.length) {
+      return fail('has no measured visible paint after viewport clipping.');
+    }
     const projection = (point: V) =>
       (point.x - origin.x) * direction.x + (point.y - origin.y) * direction.y;
     candidates.sort(
@@ -1224,8 +1632,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       x: selected.local.x + (center.x - selected.local.x) * 1e-7,
       y: selected.local.y + (center.y - selected.local.y) * 1e-7,
     };
-    if (!selected.verified && !hit(selected.local) && !hit(inward))
+    if (!selected.verified && !hit(selected.local) && !hit(inward)) {
       return fail('terminal candidate is not in the actual browser-painted fill/stroke.');
+    }
     return {
       markerId,
       point: selected.point,
@@ -1259,7 +1668,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     for (const terminal of ['start', 'end'] as const) {
       try {
         const measured = sampleMarker(element, terminal);
-        if (measured) markers[terminal === 'start' ? 'startMarker' : 'endMarker'] = measured;
+        if (measured) {
+          markers[terminal === 'start' ? 'startMarker' : 'endMarker'] = measured;
+        }
       } catch (error) {
         unsupported.push(error instanceof Error ? error.message : String(error));
       }
@@ -1275,7 +1686,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
   });
   const labelElements = [...svg.querySelectorAll(selectors.labelSelector)].filter(visible);
   for (const foreign of svg.querySelectorAll('foreignObject')) {
-    if (!visible(foreign)) continue;
+    if (!visible(foreign)) {
+      continue;
+    }
     const selected = labelElements.filter(
       (element) => element instanceof HTMLElement && foreign.contains(element)
     );
@@ -1311,10 +1724,13 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     for (let child = walker.nextNode(); child; child = walker.nextNode()) {
       const content = child.textContent ?? '';
       text.push(content);
-      if (!content) continue;
+      if (!content) {
+        continue;
+      }
       const parent = child.parentElement;
-      if (!parent || !visible(parent))
+      if (!parent || !visible(parent)) {
         throw new Error('SVG label contains hidden text; no descendant text may be omitted.');
+      }
       const style = getComputedStyle(parent);
       const fillOpacity = opacity(parent, 'fillOpacity');
       const fontSize = Number.parseFloat(style.fontSize);
@@ -1360,10 +1776,12 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         ])
       );
     }
-    if (!styles.length || text.join('') !== (element.textContent ?? ''))
+    if (!styles.length || text.join('') !== (element.textContent ?? '')) {
       throw new Error('SVG label has no complete measured text runs.');
-    if (new Set(styles).size !== 1)
+    }
+    if (new Set(styles).size !== 1) {
       throw new Error('Heterogeneous SVG text runs require an explicit per-run paint adapter.');
+    }
     const first = JSON.parse(styles[0]) as [string, number, number, number, string, string];
     return {
       polygon: boxPolygon(element),
@@ -1376,8 +1794,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
   };
   const sampleHtmlLabel = (element: HTMLElement) => {
     const foreign = element.closest('foreignObject');
-    if (!(foreign instanceof SVGGraphicsElement))
+    if (!(foreign instanceof SVGGraphicsElement)) {
       throw new Error('HTML labels must belong to an actual SVG foreignObject.');
+    }
     checkEffects(foreign);
     const screen = foreign.getScreenCTM();
     if (!screen || screen.b !== 0 || screen.c !== 0 || screen.a <= 0 || screen.d <= 0) {
@@ -1391,7 +1810,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     for (let child = walker.nextNode(); child; child = walker.nextNode()) {
       const parent = child.parentElement;
-      if (!parent || !visible(parent) || !child.textContent) continue;
+      if (!parent || !visible(parent) || !child.textContent) {
+        continue;
+      }
       text.push(child.textContent);
       const style = getComputedStyle(parent);
       styles.push(JSON.stringify([style.color, style.fontSize, style.fontWeight, opacity(parent)]));
@@ -1437,10 +1858,11 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         }
         for (const pseudo of ['::before', '::after']) {
           const content = getComputedStyle(ancestor, pseudo).content;
-          if (content !== 'none' && content !== 'normal')
+          if (content !== 'none' && content !== 'normal') {
             unsupported.push(
               'HTML generated text or pseudo-element paint is not included in label measurements.'
             );
+          }
         }
         if (visiblePaint(paint.backgroundColor, 1)) {
           if (
@@ -1476,8 +1898,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         !(descendant instanceof HTMLElement) ||
         !visible(descendant) ||
         measuredElements.has(descendant)
-      )
+      ) {
         continue;
+      }
       const paint = getComputedStyle(descendant);
       if (
         visiblePaint(paint.backgroundColor, 1) ||
@@ -1499,7 +1922,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         );
       }
     }
-    if (!boxes.length) throw new Error('HTML label has no visible text layout rectangles.');
+    if (!boxes.length) {
+      throw new Error('HTML label has no visible text layout rectangles.');
+    }
     if (
       new Set(styles).size !== 1 ||
       new Set(layers.map((layer) => JSON.stringify(layer))).size !== 1
@@ -1550,8 +1975,9 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       );
     }
     checkEffects(element);
-    if (labelElements.some((other) => other !== element && other.contains(element)))
+    if (labelElements.some((other) => other !== element && other.contains(element))) {
       throw new Error('Nested label selections duplicate the same visible text.');
+    }
     const html = element instanceof HTMLElement ? sampleHtmlLabel(element) : undefined;
     const measured = html ?? sampleSvgLabel(element as SVGGraphicsElement);
     const polygon = measured.polygon;

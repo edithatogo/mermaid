@@ -40,7 +40,6 @@ The new isolation regression is test-first work for real production factories,
 interleaved parsing, metadata, complete reset and located failures. A passing
 test or this specification alone does not qualify the production diagram.
 
-
 ## Acceptance
 
 All four phases must pass the repository's fixed Conductor gates; maximum five synthesis attempts per phase. A missing provider or unavailable gate is a blocker, never a pass.

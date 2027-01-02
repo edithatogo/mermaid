@@ -5,7 +5,8 @@ This directory is the versioned source of project intent, interface evidence, ac
 ## Project records
 
 - [Installed rcagent engineering workspace](./installation.md)
-- [Current reconciled provider acceptance](./acceptance/reconciliation-20270101/README.md)
+- [Historical Carepath quality5 provider acceptance](./acceptance/quality5-20270102/README.md)
+- [Historical quality4 provider acceptance](./acceptance/reconciliation-20270101/README.md)
 - [Original installed infrastructure acceptance](./acceptance/20261231/README.md)
 - [Qualified manual Carepath production checkpoint](./acceptance/carepath-20270101/README.md)
 - [Product vision and goals](./product.md)
@@ -26,9 +27,18 @@ This directory is the versioned source of project intent, interface evidence, ac
 
 ## Operating position
 
-The reconciled Carepath source passed all 39 installed tasks in native run `53185496284` at `031ca2280acb34db2d10986f07a89b50ec4dd523`. The [current acceptance record](./acceptance/reconciliation-20270101/README.md) binds the actual provider response, all ten ordered gates, eight production browser fixtures, 64 matrix cells and fresh task receipts. Tracks 02 and 03 are complete against that checkpoint. Track 04 has accepted installed tasks T04-01–09 and remains in progress overall for the separate portable-overlay tasks T04-10–12.
+The current production target is the existing `usecase-beta` implementation.
+The original 30 infrastructure qualifications and historical Carepath receipts
+are preserved. T02-09–12, T03-09–10 and T04-07–09 require fresh exact-source
+Usecase qualification; no historical Carepath result completes these current
+contracts. See the [current task registry](./tracks.md) and
+[Usecase production contract](./tracks/track_02_formal_grammar_harness/usecase-production-20270102.md).
 
-The original 30 infrastructure tasks and both incoming implementation histories are preserved and requalified. The later documentation commit, source merge and rcagent receiving require their own exact-source evidence.
+### Historical Carepath qualification
+
+Carepath passed all 39 installed tasks in native run `53233919341` at `11c7e48ecb8a6888e2685cc33a0e6db92f089cb7`. The [quality5 acceptance record](./acceptance/quality5-20270102/README.md) binds the actual provider response, all ten ordered controller gates, the independent six-gate replay, eight production browser fixtures, 64 matrix cells and fresh task receipts. Tracks 02 and 03 are complete against that checkpoint. Track 04 has accepted installed tasks T04-01–09 and remains in progress overall for the separate portable-overlay tasks T04-10–12.
+
+The original 30 infrastructure tasks and existing pedigree and clinical implementation histories are preserved. The [quality4 records](./acceptance/reconciliation-20270101/README.md), failed manifest lint and prior phase receipts remain historical evidence. Completed-checkpoint replay 53237700558 and ordinary Mermaid PR #6 receiving produced 33247f05f47633f23fcce7fa0c489fc497085911. Protected rcagent PR #383 received that historical source at fba5fb4e60b7c90e3e8930f888af702acb4606a8. Current Usecase receiving remains separate.
 
 ### Historical qualification
 

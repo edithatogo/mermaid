@@ -84,11 +84,17 @@ Update this dependency by reviewing a new workspace commit, rerunning its checks
 then committing the new `rcagent` gitlink with its Track 18 evidence. Rollback is
 a normal revert of that receiving gitlink and navigation change.
 
-## Current qualified checkpoint
+## Historical Carepath qualified checkpoint
 
-[Native run 53185496284](https://github.com/edithatogo/mermaid/actions/runs/53185496284) accepted all 39 installed tasks at
-`031ca2280acb34db2d10986f07a89b50ec4dd523`. The [reconciled acceptance record](acceptance/reconciliation-20270101/README.md)
-retains the original artifact, provider provenance and distinct bundle baselines.
-The later documentation commit requires completed-checkpoint replay and current
-CI before source merge and rcagent receiving. The workspace and nested Conductor
-baseline pins above remain unchanged.
+[Native run 53233919341](https://github.com/edithatogo/mermaid/actions/runs/53233919341) accepted all 39 installed tasks at
+`11c7e48ecb8a6888e2685cc33a0e6db92f089cb7`. The [quality5 acceptance record](acceptance/quality5-20270102/README.md)
+retains the original artifact, actual provider provenance, sequential gate reports,
+fresh task receipts and distinct bundle baselines. The [quality4 records](acceptance/reconciliation-20270101/README.md)
+remain immutable history.
+
+Completed-checkpoint replay `53237700558` and Mermaid PR #6 received this
+historical source as `33247f05f47633f23fcce7fa0c489fc497085911`. Protected rcagent
+PR #383 then received the exact pin at
+`fba5fb4e60b7c90e3e8930f888af702acb4606a8`. The current Usecase production target
+requires its own complete gate receipts, source receiving and protected gitlink
+update. The workspace and nested Conductor baseline pins above are unchanged.
