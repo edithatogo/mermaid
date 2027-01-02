@@ -90,7 +90,7 @@ class ArtifactBoundaryTests(unittest.TestCase):
     def test_json_requires_complete_unique_finite_values(self):
         self.assertEqual(AUDIT.parse_json(b'{"value":1}\n'), {'value': 1})
         for raw in (b'{"value":1,"value":2}', b'{"value":NaN}', b'{"value":1',
-                    b'{"value":Infinity}'):
+                    b'{"value":Infinity}', b'{"value":1e400}', b'{"value":-1e400}'):
             with self.subTest(raw=raw), self.assertRaises((AUDIT.AuditError, ValueError)):
                 AUDIT.parse_json(raw)
 
@@ -341,7 +341,8 @@ class ArtifactBoundaryTests(unittest.TestCase):
         checkpoint['status'] = 'completed'
         for field, changed in (('schemaVersion', 2), ('runId', 457), ('runAttempt', 2),
                                ('sourceCommit', '3' * 40), ('headCommit', '4' * 40),
-                               ('branch', 'refs/heads/conductor/production-completion-other')):
+                               ('branch', 'refs/heads/conductor/production-completion-other'),
+                               ('runId', 456.0), ('runAttempt', True), ('runAttempt', 1.0)):
             with self.subTest(field=field), self.assertRaises(AUDIT.AuditError):
                 AUDIT.admit_checkpoint({**checkpoint, field: changed},
                                        {'status': 'completed'}, origin['headCommit'], origin)

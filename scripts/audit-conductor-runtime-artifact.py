@@ -588,7 +588,7 @@ def task_records(root, archive, report):
     report['guardedTestCommandsVerified'] = len(guarded)
     report['guardedTestCommands'] = guarded
     report['commandsWithPermittedFilteredSkips'] = filtered
-    report['taskAuditScope'] = 'Contract/command/test-count binding only; the independent48-original review retains full source/dependency admission.'
+    report['taskAuditScope'] = 'Contract/command/test-count binding only; the independent receiving review retains full source/dependency admission.'
     return receipts
 
 
@@ -623,25 +623,61 @@ def checkpoint_bundle(archive, checkout, head):
             'scope': 'Original bundle bytes and HEAD header; no pack objects are extracted or executed.'}
 
 
-def complete_audit(root, archive, report, run):
+def validate_origin(value):
+    require(isinstance(value, dict), 'Audit origin must be an explicit object')
+    mode = value.get('mode')
+    require(mode in ('current-upload', 'completed-history'), 'Unknown audit origin mode')
+    required = {'schemaVersion', 'mode', 'repository', 'runId', 'runAttempt', 'branch',
+                'sourceCommit', 'headCommit', 'artifactId', 'artifactSha256'}
+    if mode == 'completed-history':
+        required.add('artifactBytes')
+    require(set(value) == required and type(value.get('schemaVersion')) is int
+            and value['schemaVersion'] == 1 and value.get('repository') == 'edithatogo/mermaid',
+            'Incomplete or excessive audit origin fields')
+    require(all(type(value[key]) is int and value[key] > 0
+                for key in ('runId', 'runAttempt', 'artifactId')), 'Invalid origin run/artifact identity')
+    require(all(isinstance(value[key], str) and re.fullmatch(r'[0-9a-f]{40}', value[key])
+                for key in ('sourceCommit', 'headCommit')), 'Invalid origin source commit')
+    require(isinstance(value['artifactSha256'], str)
+            and re.fullmatch(r'[0-9a-f]{64}', value['artifactSha256']) is not None,
+            'Invalid origin artifact digest')
+    require(isinstance(value['branch'], str) and re.fullmatch(
+        r'refs/heads/conductor/production-completion-[a-zA-Z0-9_-]+', value['branch']) is not None,
+        'Unexpected origin synthesis branch')
+    if mode == 'completed-history':
+        require(type(value['artifactBytes']) is int and 0 < value['artifactBytes'] <= MAX_ARCHIVE,
+                'Invalid historical original byte count')
+    return dict(value)
+
+
+def admit_checkpoint(checkpoint, outcome, head, origin):
+    origin = validate_origin(origin)
+    require(isinstance(checkpoint, dict) and isinstance(outcome, dict)
+            and type(checkpoint.get('schemaVersion')) is int and checkpoint['schemaVersion'] == 1
+            and all(checkpoint.get(key) == origin[key] for key in
+                    ('runId', 'runAttempt', 'branch', 'sourceCommit', 'headCommit'))
+            and checkpoint.get('headCommit') == head
+            and checkpoint.get('status') == outcome.get('status'),
+            'Checkpoint differs from its explicit origin/source')
+    status = outcome.get('status')
+    require(status in ('completed', 'awaiting_provider', 'blocked'), 'Unknown controller outcome')
+    if origin['mode'] == 'completed-history':
+        require(status == 'completed', 'Historical preflight requires completed original acceptance')
+    return status
+
+
+def complete_audit(root, archive, report, run, origin):
     checkpoint = archive.json('checkpoint.json')
     outcome = archive.json('outcome.json')
     head = git(root, 'rev-parse', 'HEAD').decode().strip()
-    require(checkpoint.get('runId') == int(os.environ['GITHUB_RUN_ID'])
-            and checkpoint.get('runAttempt') == int(os.environ['GITHUB_RUN_ATTEMPT'])
-            and checkpoint.get('sourceCommit') == os.environ['GITHUB_SHA']
-            and checkpoint.get('headCommit') == head
-            and checkpoint.get('branch') == os.environ['GITHUB_REF']
-            and checkpoint.get('status') == outcome.get('status'), 'Current checkpoint binding differs')
+    status = admit_checkpoint(checkpoint, outcome, head, origin)
     report['sourceCommit'] = head
-    report['checkoutCommit'] = os.environ['GITHUB_SHA']
-    git(root, 'merge-base', '--is-ancestor', os.environ['GITHUB_SHA'], head)
-    bundle = checkpoint_bundle(archive, os.environ['GITHUB_SHA'], head)
+    report['checkoutCommit'] = origin['sourceCommit']
+    git(root, 'merge-base', '--is-ancestor', origin['sourceCommit'], head)
+    bundle = checkpoint_bundle(archive, origin['sourceCommit'], head)
     if bundle is not None:
         report['sourceCheckpointBundle'] = bundle
-    require(outcome.get('status') in ('completed', 'awaiting_provider', 'blocked'),
-            'Unknown controller outcome')
-    if outcome.get('status') != 'completed':
+    if status != 'completed':
         report['status'] = 'checkpoint_not_completed'
         report['controllerStatus'] = outcome.get('status')
         report['productionAcceptanceClaimed'] = False
@@ -782,12 +818,12 @@ def complete_audit(root, archive, report, run):
                                      for name in required_reports]
     report['status'] = 'pass'
     report['limitations'] = [
-        'This audits the current uploaded runtime bytes and recorded observations, not the eventual workflow conclusion or receiving merge.',
+        'This audits the bound uploaded runtime bytes and recorded observations, not the eventual workflow conclusion or receiving merge.',
         'Provider/controller phase gate records are separate from this fresh six-gate audit; no phase count or acceptance is inferred.',
         'Axe color-contrast may remain incomplete; the separate computed contrast observations are retained.',
         'Dedicated caption PNG/SVG hashes describe retained bytes; the source summaries have no expected pixel/hash reference.',
         'Finite declared fixtures and captured sources do not establish universal geometry, security or aesthetic correctness.',
-        'The independent48-original receiving audit retains full current-source, dependency and protected-receiving checks.',
+        'The independent receiving audit retains full current-source, dependency and protected-receiving checks.',
     ]
 
 
@@ -913,35 +949,78 @@ def main():
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--evidence', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--historical-origin', type=Path)
     arguments = parser.parse_args()
     root, evidence, output = (path.absolute() for path in
                               (arguments.root, arguments.evidence, arguments.output))
+    auditor_root = Path(__file__).absolute().parents[1]
     require(root.resolve(strict=True) == root and root.is_dir()
+            and auditor_root.resolve(strict=True) == auditor_root and auditor_root.is_dir()
             and evidence.resolve(strict=True) == evidence and evidence.is_dir()
             and output.parent.resolve(strict=True) == output.parent,
             'Audit requires physical source/evidence/output directories')
-    require(not output.is_relative_to(root) and not output.is_relative_to(evidence)
-            and not evidence.is_relative_to(output) and not root.is_relative_to(output),
+    require(all(not output.is_relative_to(source) and not source.is_relative_to(output)
+                for source in (root, auditor_root, evidence)),
             'Audit output must be separate from original evidence and source')
     output.mkdir(mode=0o700, exist_ok=False)
     report = {'schemaVersion': 1, 'status': 'fail',
-              'scope': 'Current uploaded runtime byte/receipt audit; no acceptance gate is executed.',
-              'providerInvoked': False, 'scannerInvoked': False, 'browserInvoked': False}
-    stage = 'admit_current_upload'
+              'scope': 'Bound uploaded runtime byte/receipt audit; no acceptance gate is executed.',
+              'auditorOperations': {'providerInvoked': False, 'scannerInvoked': False,
+                                    'browserInvoked': False}}
+    stage = 'admit_explicit_origin'
     try:
         require(os.environ.get('GITHUB_REPOSITORY') == 'edithatogo/mermaid',
                 'Unexpected native repository')
-        artifact_id = int(os.environ['CONDUCTOR_ARTIFACT_ID'])
-        run_id = int(os.environ['GITHUB_RUN_ID'])
-        head = os.environ['GITHUB_SHA']
-        expected_digest = os.environ['CONDUCTOR_ARTIFACT_DIGEST']
+        execution = {'runId': int(os.environ['GITHUB_RUN_ID']),
+                     'runAttempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+                     'checkoutCommit': os.environ['GITHUB_SHA'],
+                     'branch': os.environ['GITHUB_REF'],
+                     'observedHead': git(auditor_root, 'rev-parse', 'HEAD').decode().strip()}
+        require(execution['runId'] > 0 and execution['runAttempt'] > 0
+                and re.fullmatch(r'[0-9a-f]{40}', execution['checkoutCommit']) is not None,
+                'Invalid current audit execution identity')
+        git(auditor_root, 'merge-base', '--is-ancestor',
+            execution['checkoutCommit'], execution['observedHead'])
+        report['auditExecution'] = execution
+        report['auditorSource'] = {
+            'path': 'scripts/audit-conductor-runtime-artifact.py',
+            'commit': execution['observedHead'],
+            **identity(tracked_bytes(auditor_root, 'scripts/audit-conductor-runtime-artifact.py'))}
+        observed_source = git(root, 'rev-parse', 'HEAD').decode().strip()
+        if arguments.historical_origin is not None:
+            origin = validate_origin(parse_json(regular_bytes(arguments.historical_origin.absolute())))
+            require(origin['mode'] == 'completed-history' and root != auditor_root,
+                    'Historical source must remain separate from the current auditor checkout')
+            report['currentReceivingSourceAccepted'] = False
+            report['scope'] = (
+                'Historical original runtime byte/receipt audit. '
+                'This current audit execution does not qualify receiving source or consume a provider attempt.')
+        else:
+            require(root == auditor_root, 'Current upload must use the current auditor/source checkout')
+            origin = validate_origin({
+                'schemaVersion': 1, 'mode': 'current-upload', 'repository': 'edithatogo/mermaid',
+                'runId': execution['runId'], 'runAttempt': execution['runAttempt'],
+                'branch': execution['branch'], 'sourceCommit': execution['checkoutCommit'],
+                'headCommit': observed_source,
+                'artifactId': int(os.environ['CONDUCTOR_ARTIFACT_ID']),
+                'artifactSha256': os.environ['CONDUCTOR_ARTIFACT_DIGEST'],
+            })
+        require(observed_source == origin['headCommit'], 'Source root differs from its exact origin head')
+        report.update({'origin': origin, 'runId': origin['runId'], 'runAttempt': origin['runAttempt'],
+                       'checkoutCommit': origin['sourceCommit'], 'artifactId': origin['artifactId']})
         token = os.environ.get('GH_TOKEN')
         require(isinstance(token, str) and bool(token), 'Native actions credential is unavailable')
-        report.update({'runId': run_id, 'runAttempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
-                       'checkoutCommit': head, 'artifactId': artifact_id})
+        stage = 'download_bound_original'
         metadata, run, filename = acquire_original(
-            output, artifact_id, run_id, head, token, expected_digest)
-        require(run.get('run_attempt') == report['runAttempt'], 'Workflow run attempt differs')
+            output, origin['artifactId'], origin['runId'], origin['sourceCommit'],
+            token, origin['artifactSha256'])
+        require(run.get('run_attempt') == origin['runAttempt']
+                and 'refs/heads/' + str(run.get('head_branch')) == origin['branch'],
+                'Workflow run attempt/branch differs from its origin')
+        if origin['mode'] == 'completed-history':
+            require(run.get('status') == 'completed' and run.get('conclusion') == 'success'
+                    and metadata['size_in_bytes'] == origin['artifactBytes'],
+                    'Historical native run/size is not the exact completed original')
         report['artifact'] = metadata
         report['workflowRunStatusObserved'] = run.get('status')
         report['originalZip'] = {'path': filename.name, **identity(filename.read_bytes())}
@@ -951,16 +1030,17 @@ def main():
             report['archive'] = {'crc': 'pass', 'allMembers': archive.member_count,
                                  'regularFiles': len(archive.members),
                                  'uncompressedBytes': sum(item['bytes'] for item in archive.index)}
-            index = {'schemaVersion': 1, 'artifactId': artifact_id, 'runId': run_id,
+            index = {'schemaVersion': 1, 'artifactId': origin['artifactId'], 'runId': origin['runId'],
+                     'auditExecution': execution, 'originMode': origin['mode'],
                      'originalZip': report['originalZip'], 'members': archive.index}
             write_result(output, 'original-member-index.json', index, kind='member-index')
-            stage = 'current_recorded_runtime'
-            complete_audit(root, archive, report, run)
-        report['auditorSource'] = {
-            'path': 'scripts/audit-conductor-runtime-artifact.py',
-            **identity(tracked_bytes(root, 'scripts/audit-conductor-runtime-artifact.py'))}
+            stage = 'bound_recorded_runtime'
+            complete_audit(root, archive, report, run, origin)
+        if origin['mode'] == 'completed-history':
+            require(report['status'] == 'pass', 'Historical preflight did not complete every byte/receipt check')
+            report['historicalOriginalVerified'] = True
         report['sourceVerifier'] = {
-            'path': 'scripts/conductor-task.py',
+            'path': 'scripts/conductor-task.py', 'commit': observed_source,
             **identity(tracked_bytes(root, 'scripts/conductor-task.py'))}
     except Exception as error:
         report.update({'status': 'fail', 'failedStage': stage, 'errorType': type(error).__name__,
