@@ -172,7 +172,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, re, shutil, subprocess, tempfile
+          import hashlib, importlib.util, json, os, re, shutil, subprocess, tempfile
           from pathlib import Path
 
           evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
@@ -222,6 +222,39 @@ jobs:
                           or historical_runtime.exists() or historical_runtime.is_symlink()):
                       raise SystemExit('Original source must leave runtime restoration separate from tracked files')
                   shutil.copytree(restore / 'runtime', historical_runtime)
+                  # Restore only actual captured generated/dependency inputs whose bytes
+                  # remain available unchanged. Never copy receiving source over Git history.
+                  spec = importlib.util.spec_from_file_location('historical_bundle_inputs',
+                                                               Path('scripts/conductor-task.py'))
+                  binding = importlib.util.module_from_spec(spec)
+                  spec.loader.exec_module(binding)
+                  capture = json.loads((historical_runtime / control['track'] / 'candidate/source-inputs.json').read_text())
+                  restored_sources = []
+                  for name, record in capture['inputs'].items():
+                      if name.startswith('(') or (':' in name and not name.startswith('build-helper:')):
+                          continue
+                      relative = (name.removeprefix('build-helper:') if name.startswith('build-helper:')
+                                  else binding.source_path(name.split('?', 1)[0]))
+                      target = historical / relative
+                      if target.is_file():
+                          continue
+                      if not (relative.startswith('packages/parser/src/language/generated/')
+                              or relative.startswith('packages/parser/dist/')
+                              or 'node_modules' in Path(relative).parts):
+                          raise SystemExit(f'Missing authoritative historical source: {relative}')
+                      content = binding.bundle_bytes(Path.cwd(), relative)
+                      if (content is None or len(content) != record.get('bytes')
+                              or hashlib.sha256(content).hexdigest() != record.get('sha256')):
+                          raise SystemExit(f'Exact historical generated/dependency input unavailable: {relative}')
+                      if not target.resolve().is_relative_to(historical.resolve()) or target.is_symlink():
+                          raise SystemExit('Unsafe historical source-input destination')
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(content)
+                      restored_sources.append({'path': relative, 'sha256': record['sha256'], 'bytes': len(content)})
+                  (evidence / 'reopen-restored-source-inputs.json').write_text(json.dumps({
+                      'scope': 'Identical captured generated/dependency bytes only; authoritative source comes from Git.',
+                      'inputs': restored_sources,
+                  }, indent=2)+'\n')
                   (evidence / 'reopen-original-source.json').write_text(json.dumps({
                       'schemaVersion': 1, 'originalRunId': control['previousRunId'], 'track': archived,
                       'auditedSourceCommit': original, 'receivingSourceCommit': receiving,
@@ -294,7 +327,8 @@ jobs:
           import { readFile } from 'node:fs/promises';
           import { validateResumeChanges } from './skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts';
           const metadata = JSON.parse(await readFile(`${process.argv[1]}/metadata.json`, 'utf8'));
-          await validateResumeChanges(process.cwd(), metadata.diagramId, metadata.pendingChanges);
+          await validateResumeChanges(process.cwd(), metadata.diagramId, metadata.pendingChanges,
+            metadata.qualificationKind === 'existing-production');
           """
           subprocess.run(['node', '--import', 'tsx', '--input-type=module', '--eval', validator,
                           outcome['track']], check=True)

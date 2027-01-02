@@ -1315,7 +1315,7 @@
       "id": "T03-09",
       "track": "track_03_geometry_visual_quality",
       "title": "Real usecase renderer and registration",
-      "description": "Qualify the real existing usecase renderer and its per-instance definition factory, preserving current detector/configuration identity, lazy registration and documented actors, boundaries and UML relationships. Retain all native public API and integration tests.",
+      "description": "Qualify the real existing usecase renderer and its per-instance definition factory, preserving current detector/configuration identity, lazy registration and documented actors, boundaries and UML relationships. Retain all native public API and integration tests. Its eight existing Usecase-specific shared shape files are part of this bounded ownership. Preserve all shape variants and run the unchanged native shared-shape tests; attach edges to visible glyphs, with complete measured label ownership.",
       "dependsOn": ["T02-12", "T03-02"],
       "reads": [
         "conductor/code_styleguides/d3-rough-renderer.md",
@@ -1323,7 +1323,15 @@
         "packages/mermaid/src/Diagram.ts",
         "packages/mermaid/src/rendering-util/setupViewPortForSVG.ts",
         "packages/parser/src/index.ts",
-        "packages/parser/src/language/index.ts"
+        "packages/parser/src/language/index.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorHollow.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
       ],
       "writes": [
         "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
@@ -1338,7 +1346,15 @@
         "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
         "packages/mermaid/src/docs/syntax/usecase.md",
-        ".changeset/conductor-usecase.md"
+        ".changeset/conductor-usecase.md",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorHollow.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
@@ -1364,7 +1380,15 @@
         "packages/mermaid/src/diagrams/radar/db.ts",
         "packages/mermaid/src/diagrams/radar/types.ts",
         "packages/parser/src/index.ts",
-        "packages/parser/src/language/index.ts"
+        "packages/parser/src/language/index.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorHollow.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
       ],
       "testFirst": [
         "pnpm",
@@ -1389,6 +1413,14 @@
           "--config",
           "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
           "packages/mermaid/src/diagrams/usecase/"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+          "--maxWorkers=1"
         ],
         [
           "pnpm",
@@ -1472,6 +1504,14 @@
           "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
           "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
           "--maxWorkers=1"
+        ],
+        [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+          "--maxWorkers=1"
         ]
       ]
     },
@@ -1479,11 +1519,12 @@
       "id": "T03-10",
       "track": "track_03_geometry_visual_quality",
       "title": "Real baseline/candidate build and browser qualification",
-      "description": "Capture exact pre-change and candidate release builds of the real existing usecase implementation. Compare all rendered labels with independently specified native examples, and run geometry, every fixture/look/theme cell, defensive security and axe. Preserve actors, boundaries and UML relationships; no invisible proxies or omitted labels. Enforce strictly less than 500 added eager bytes and a reachable lazy implementation chunk.",
+      "description": "Capture exact pre-change and candidate release builds of the real existing usecase implementation. Compare all rendered labels with independently specified native examples, and run geometry, every fixture/look/theme cell, defensive security and axe. Preserve actors, boundaries and UML relationships; no invisible proxies or omitted labels. Enforce strictly less than 500 added eager bytes and a reachable lazy implementation chunk. Independently bind every named native example to exactly one browser fixture before browser verification, preserving its complete statements, labels and frontmatter.",
       "dependsOn": ["T03-05", "T03-07", "T03-08", "T03-09"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts",
-        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md"
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
+        "scripts/verify-native-examples.py"
       ],
       "writes": ["packages/mermaid/src/diagrams/usecase/validation/manifest.json"],
       "inputs": [
@@ -1504,7 +1545,9 @@
         "packages/mermaid/src/diagrams/usecase",
         "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
         "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
-        "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd"
+        "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
+        "scripts/verify-native-examples.py",
+        "tests/test_native_example_binding.py"
       ],
       "bundleManifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
       "testFirst": [
@@ -1520,6 +1563,20 @@
         "conductor/usecase-geometry.json"
       ],
       "verify": [
+        [
+          "python3",
+          "scripts/verify-native-examples.py",
+          "--root",
+          ".",
+          "--manifest",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "--examples",
+          "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
+          "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
+          "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
+          "--report",
+          "conductor/usecase-native-examples.json"
+        ],
         [
           "node",
           "--import",

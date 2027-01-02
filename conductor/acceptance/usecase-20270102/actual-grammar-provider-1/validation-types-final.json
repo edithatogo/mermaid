@@ -1,0 +1,16 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "tsc",
+    "--noEmit",
+    "-p",
+    "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json"
+  ],
+  "cwd": "/workspace/scratch/275e81ef0fff/usecase-provider-grammar2",
+  "startedAt": "2027-01-02T02:27:51.293720+00:00",
+  "completedAt": "2027-01-02T02:28:06.697439+00:00",
+  "exitCode": 0,
+  "classification": "local validation and transitive production parser/database TypeScript verification, not hosted phase acceptance"
+}

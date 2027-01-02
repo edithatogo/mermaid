@@ -663,6 +663,15 @@ describe('Existing production requalification', () => {
       .reverse()
       .find(({ gates }) => gates.some(({ gate }) => gate === 'quality'));
     expect(lastQuality?.gates.map(({ gate }) => gate)).toEqual(['geometry', 'quality']);
+    const nativeStages = state.gateCommands.filter(({ gates }) =>
+      gates.some(({ gate }) => gate === 'repository-types')
+    );
+    expect(nativeStages).toHaveLength(2);
+    for (const { gates } of nativeStages) {
+      const typeIndex = gates.findIndex(({ gate }) => gate === 'repository-types');
+      expect(gates[typeIndex - 1]).toEqual({ gate: 'native-build', args: ['build'] });
+      expect(gates[typeIndex - 2].gate).toBe('diagram-tests');
+    }
   });
 
   it('rejects conflicting creation modes without changing the repository', async () => {
@@ -948,6 +957,7 @@ describe('Quality reopening', () => {
       'isolation',
       'config-types',
       'diagram-tests',
+      'native-build',
       'repository-types',
       'candidate-build',
       'geometry',

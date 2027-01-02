@@ -1,0 +1,31 @@
+{
+  "responsePath": "/workspace/scratch/275e81ef0fff/usecase-hosted/53232710535/runtime/provider-requests/14bb3ff95ba54c8b8c1378e1dc8dafbb/response.json",
+  "responseSha256": "e7783db0067920e3a1f4ec6c1bcaecdb98ce2fe795d782c1be76b9d69621f5dd",
+  "responseBytes": 329487,
+  "fullFiles": 28,
+  "sourceBytes": 311566,
+  "completedAt": "2027-01-02T02:38:54.502Z",
+  "nativeTests": {
+    "passed": 295,
+    "failed": 0,
+    "log": "/workspace/scratch/275e81ef0fff/usecase-provider-evidence/grammar-1/native-final.log"
+  },
+  "validationTypecheck": {
+    "exitCode": 0,
+    "log": "/workspace/scratch/275e81ef0fff/usecase-provider-evidence/grammar-1/validation-types-final.log"
+  },
+  "localFuzz": "Earlier strict timing failures retained; no successful full-budget local fuzz or hosted acceptance claim.",
+  "readOnlyPreflight": {
+    "exitCode": 0,
+    "receipt": "/workspace/scratch/275e81ef0fff/usecase-provider-evidence/grammar-1/response-preflight-passed.json",
+    "files": 28,
+    "sourcePreconditionsMatched": true,
+    "sourceApplied": false
+  },
+  "commentOnlyCorrection": {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+    "description": "Replaced the historical TODO with a factual note about symbolic D3 curve factory mock values; assertions and executable code unchanged.",
+    "nativeAndTimingTestsRerun": false,
+    "preservedRejectedEnvelope": "/workspace/scratch/275e81ef0fff/usecase-provider-evidence/grammar-1/response-preflight-rejected.json"
+  }
+}

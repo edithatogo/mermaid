@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "gate": "native-examples",
+  "status": "pass",
+  "runtimeExecuted": false,
+  "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+  "manifestSha256": "8eddb96bd36af21dcc8cfd1b64caf5d9874bc91545132fb2cebd502bbfaeb7d0",
+  "examples": [
+    {
+      "path": "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
+      "sha256": "6654579942a4defa90c8aabb465cf1d0fa38a21fde7189824bf1291ddfb75e9d"
+    },
+    {
+      "path": "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
+      "sha256": "2797e73a07aae40711cd3e108f135c1fef1232fc6285c3e1b3d646f1a4b657cb"
+    },
+    {
+      "path": "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
+      "sha256": "35540af431ef1fefb99040aa0ce75c487e4fa4db49a755c61cbfbd04fe37bcef"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "01-basic-use-cases",
+      "sourceSha256": "2424067625b81a2cafa6a196464535024045cac7a14c3f8d4d17a9d6e9c4b1b8"
+    },
+    {
+      "id": "02-system-boundaries",
+      "sourceSha256": "2c3edbfdf07f755b4d86deb1c718fbcc15512f1c930b55fc2255e67c6b8f2cc8"
+    },
+    {
+      "id": "06-uml-relationships",
+      "sourceSha256": "2ad9e9a10857e1fc6c5f3b68f94e6aa3c2e97e2b2672600077e5111a021b4966"
+    }
+  ],
+  "bindings": [
+    {
+      "example": "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
+      "exampleSha256": "6654579942a4defa90c8aabb465cf1d0fa38a21fde7189824bf1291ddfb75e9d",
+      "fixtureId": "01-basic-use-cases",
+      "fixtureSourceSha256": "2424067625b81a2cafa6a196464535024045cac7a14c3f8d4d17a9d6e9c4b1b8",
+      "statementSha256": "f2ddd74885a1504fad7e4f62b13fe90d8f349f48155eeb6540fb9c5305e70b29",
+      "frontmatterSha256": "cbdfe4e040f036caa22f3a162aae63aba8ade7c7a6c898667f984ffa93f8f762",
+      "annotations": [
+        "accTitle",
+        "accDescr"
+      ]
+    },
+    {
+      "example": "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
+      "exampleSha256": "2797e73a07aae40711cd3e108f135c1fef1232fc6285c3e1b3d646f1a4b657cb",
+      "fixtureId": "02-system-boundaries",
+      "fixtureSourceSha256": "2c3edbfdf07f755b4d86deb1c718fbcc15512f1c930b55fc2255e67c6b8f2cc8",
+      "statementSha256": "bd725773a0025f439c37c668bfc9419fe6059cff426c642a4ac9a6a1bfd2333d",
+      "frontmatterSha256": "d37a1c37938b0c2457e3321ed35b2ee568810a092102f70ebf0ba35ea0a87c8c",
+      "annotations": [
+        "accTitle",
+        "accDescr"
+      ]
+    },
+    {
+      "example": "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
+      "exampleSha256": "35540af431ef1fefb99040aa0ce75c487e4fa4db49a755c61cbfbd04fe37bcef",
+      "fixtureId": "06-uml-relationships",
+      "fixtureSourceSha256": "2ad9e9a10857e1fc6c5f3b68f94e6aa3c2e97e2b2672600077e5111a021b4966",
+      "statementSha256": "fc47314735b2aa5368b65b48a6d335e9e94af7011816d1c0f9106cbabe973152",
+      "frontmatterSha256": "9846a8920659a6f346827d7c0b4bd36077df4649d1a091cc40d7c4047bfa9655",
+      "annotations": [
+        "accTitle",
+        "accDescr"
+      ]
+    }
+  ],
+  "blockers": [],
+  "scope": "Static native source preservation only; no parser, provider, browser or visual execution."
+}

@@ -1,0 +1,34 @@
+FFF
+======================================================================
+FAIL: test_reopen_restores_exact_parser_distribution_inputs (tests.test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_restores_exact_parser_distribution_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 249, in test_reopen_restores_exact_parser_distribution_inputs
+    self.assert_passes(self.run_step(CONTROLLER))
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 207, in assert_passes
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : HEAD is now at b2ae0b6 Workflow control fixture
+Preparing worktree (detached HEAD b2ae0b6)
+Missing authoritative historical source: packages/parser/dist/mermaid-parser.core.mjs
+
+
+======================================================================
+FAIL: test_reopen_rejects_changed_or_missing_parser_distribution_inputs (tests.test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_or_missing_parser_distribution_inputs) (change='modified')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 272, in test_reopen_rejects_changed_or_missing_parser_distribution_inputs
+    self.assertIn('Exact historical generated/dependency input unavailable: ' + relative,
+AssertionError: 'Exact historical generated/dependency input unavailable: packages/parser/dist/mermaid-parser.core.mjs' not found in 'Preparing worktree (detached HEAD 58eaf1e)\nMissing authoritative historical source: packages/parser/dist/mermaid-parser.core.mjs\n'
+
+======================================================================
+FAIL: test_reopen_rejects_changed_or_missing_parser_distribution_inputs (tests.test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_or_missing_parser_distribution_inputs) (change='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_synthesis_workflow.py", line 272, in test_reopen_rejects_changed_or_missing_parser_distribution_inputs
+    self.assertIn('Exact historical generated/dependency input unavailable: ' + relative,
+AssertionError: 'Exact historical generated/dependency input unavailable: packages/parser/dist/mermaid-parser.core.mjs' not found in 'Preparing worktree (detached HEAD 58eaf1e)\nMissing authoritative historical source: packages/parser/dist/mermaid-parser.core.mjs\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.658s
+
+FAILED (failures=3)

@@ -1,0 +1,128 @@
+test_changed_or_missing_generated_candidate_sources_invalidate_admission (test_final_admission.FinalAdmissionTests.test_changed_or_missing_generated_candidate_sources_invalidate_admission) ... 
+  test_changed_or_missing_generated_candidate_sources_invalidate_admission (test_final_admission.FinalAdmissionTests.test_changed_or_missing_generated_candidate_sources_invalidate_admission) (change='modify') ... FAIL
+  test_changed_or_missing_generated_candidate_sources_invalidate_admission (test_final_admission.FinalAdmissionTests.test_changed_or_missing_generated_candidate_sources_invalidate_admission) (change='delete') ... FAIL
+test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) ... 
+  test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='baseline', part='metafile.json') ... FAIL
+  test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='baseline', part='source-inputs.json') ... FAIL
+  test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='candidate', part='metafile.json') ... FAIL
+  test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='candidate', part='source-inputs.json') ... FAIL
+test_rehashed_source_manifest_cannot_omit_a_metafile_input (test_final_admission.FinalAdmissionTests.test_rehashed_source_manifest_cannot_omit_a_metafile_input) ... FAIL
+test_ignored_generation_and_unrelated_caches_do_not_invalidate_admission (test_final_admission.FinalAdmissionTests.test_ignored_generation_and_unrelated_caches_do_not_invalidate_admission) ... ok
+test_baseline_source_bytes_remain_historical (test_final_admission.FinalAdmissionTests.test_baseline_source_bytes_remain_historical) ... ok
+
+======================================================================
+FAIL: test_changed_or_missing_generated_candidate_sources_invalidate_admission (test_final_admission.FinalAdmissionTests.test_changed_or_missing_generated_candidate_sources_invalidate_admission) (change='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 203, in test_changed_or_missing_generated_candidate_sources_invalidate_admission
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_changed_or_missing_generated_candidate_sources_invalidate_admission (test_final_admission.FinalAdmissionTests.test_changed_or_missing_generated_candidate_sources_invalidate_admission) (change='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 203, in test_changed_or_missing_generated_candidate_sources_invalidate_admission
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='baseline', part='metafile.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 216, in test_missing_build_companions_and_artifacts_block_both_captures
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='baseline', part='source-inputs.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 216, in test_missing_build_companions_and_artifacts_block_both_captures
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='candidate', part='metafile.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 216, in test_missing_build_companions_and_artifacts_block_both_captures
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) (phase='candidate', part='source-inputs.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 216, in test_missing_build_companions_and_artifacts_block_both_captures
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+======================================================================
+FAIL: test_rehashed_source_manifest_cannot_omit_a_metafile_input (test_final_admission.FinalAdmissionTests.test_rehashed_source_manifest_cannot_omit_a_metafile_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_final_admission.py", line 235, in test_rehashed_source_manifest_cannot_omit_a_metafile_input
+    self.assertEqual(result.returncode,2,result.stdout)
+AssertionError: 0 != 2 : {
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "carepath",
+  "track": "conductor/tracks/archive/diagram_carepath_20261118_12345678",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.547s
+
+FAILED (failures=7)

@@ -60,6 +60,20 @@ Renderer implementation and shared wiring remain outside that grammar scope.
 Retain every assertion unless an independently reviewed contract change requires
 otherwise. Do not move singleton state elsewhere to evade the isolation gate.
 
+Some native diagrams own shape helpers in the shared rendering directory.
+Declare those exact existing files in the production profile and task contract,
+include their original source/preconditions in layout and quality requests, and
+run their native tests. The Usecase profile owns its eight named shape/helper/test
+files; it does not grant general access to shared rendering code. Grammar workers
+cannot edit them. Measure visible glyphs and labels and repair their real owning
+intersection logic; invisible layout rectangles cannot serve as painted geometry.
+
+An esbuild-only bootstrap permits deliberately failing factory tests to reach
+the provider. Layout and quality must then execute the full native build before
+the downstream package-type check. JavaScript bundle generation does not create
+the declarations required by the public package. Both build and consumer-type
+checks remain separately recorded mandatory gates.
+
 Select a real existing production implementation and preserve its independent
 documented examples. An illustrative specification or successful protocol
 fixture is not production acceptance. Final admission binds the complete owning

@@ -35,12 +35,18 @@ const browserFixture = String.raw`
         display: 'block', visibility: 'visible', opacity: '1', fillOpacity: '1',
         fill: 'rgb(255, 255, 255)', clipPath: 'none', maskImage: 'none', filter: 'none',
         fontSize: '16px', fontWeight: '400', backgroundColor: 'rgb(255, 255, 255)',
-        perspective: 'none', transform: 'none',
+        perspective: 'none', transform: 'none', mixBlendMode: 'normal',
         paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px',
         borderTopWidth: '0px', borderRightWidth: '0px', borderBottomWidth: '0px', borderLeftWidth: '0px',
       };
     }
     getAttribute(name) { return this.attributes[name] ?? null; }
+    contains(element) {
+      for (let current = element; current; current = current.parentElement) {
+        if (current === this) return true;
+      }
+      return false;
+    }
     matches(selector) { return this instanceof SVGRectElement && selector === shapeSelector; }
     closest(selector) {
       if (selector === '.cli-node') {
@@ -56,6 +62,7 @@ const browserFixture = String.raw`
       return null;
     }
   }
+  class HTMLElement extends Element {}
   class SVGGraphicsElement extends Element {
     getBBox() { return this.box; }
     getCTM() { return ctmOverride === undefined ? fixtureMatrix() : ctmOverride; }
@@ -119,6 +126,7 @@ const browserFixture = String.raw`
   node.querySelector = (selector) => selector === shapeSelector ? rect : null;
   svg.querySelector = () => null;
   svg.querySelectorAll = (selector) => {
+    if (selector === 'foreignObject') return [];
     if (selector === '.cli-node') return [node];
     if (selector === 'g[data-label-container]') return labelContainersEnabled ? [edgeContainer, titleContainer] : [];
     if (selector === 'text') return [label, edgeLabel, titleLabel];

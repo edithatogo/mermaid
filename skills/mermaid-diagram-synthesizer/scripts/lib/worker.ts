@@ -147,6 +147,22 @@ export function parseWorkerResponse(value: unknown): WorkerResponse {
   return { summary: object.summary, files };
 }
 
+const nativeUsecaseRendering = [
+  'usecaseActor.ts',
+  'usecaseActorHollow.ts',
+  'usecaseActorAwesome.ts',
+  'usecaseActorIcon.ts',
+  'usecaseEllipse.ts',
+  'usecaseJsonTable.ts',
+  'usecaseBusiness.ts',
+  'usecaseShapes.spec.ts',
+].map((filename) => `packages/mermaid/src/rendering-util/rendering-elements/shapes/${filename}`);
+
+/** Existing production ownership is explicit; shared helpers are not a general edit surface. */
+export function existingProductionRenderingFiles(name: string): readonly string[] {
+  return name === 'usecase' ? nativeUsecaseRendering : [];
+}
+
 export function assertAllowedPath(
   name: string,
   stage: SynthesisStage,
@@ -189,6 +205,13 @@ export function assertAllowedPath(
     '.build/jsonSchema.ts',
   ];
   if (stage !== 'grammar' && wiring.includes(filename)) {
+    return;
+  }
+  if (
+    existingProduction &&
+    stage !== 'grammar' &&
+    existingProductionRenderingFiles(name).includes(filename)
+  ) {
     return;
   }
   if (
@@ -512,6 +535,9 @@ export async function currentStageFiles(
       'packages/mermaid/src/schemas/config.schema.yaml',
       '.build/jsonSchema.ts'
     );
+    if (existingProduction) {
+      paths.push(...existingProductionRenderingFiles(name));
+    }
   }
   if (stage === 'quality') {
     paths.push(`packages/mermaid/src/docs/syntax/${name}.md`, `.changeset/conductor-${name}.md`);

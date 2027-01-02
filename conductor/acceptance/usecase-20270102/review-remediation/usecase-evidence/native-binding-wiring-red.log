@@ -1,0 +1,17 @@
+test_browser_acceptance_binds_all_owning_diagram_source (test_production_target.ProductionTargetTests.test_browser_acceptance_binds_all_owning_diagram_source) ... ok
+test_browser_acceptance_checks_native_source_before_rendering (test_production_target.ProductionTargetTests.test_browser_acceptance_checks_native_source_before_rendering) ... FAIL
+test_existing_independent_production_examples_are_receipt_inputs (test_production_target.ProductionTargetTests.test_existing_independent_production_examples_are_receipt_inputs) ... ok
+test_nine_active_tasks_bind_the_existing_production_target (test_production_target.ProductionTargetTests.test_nine_active_tasks_bind_the_existing_production_target) ... ok
+
+======================================================================
+FAIL: test_browser_acceptance_checks_native_source_before_rendering (test_production_target.ProductionTargetTests.test_browser_acceptance_checks_native_source_before_rendering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_production_target.py", line 44, in test_browser_acceptance_checks_native_source_before_rendering
+    self.assertIn(verifier, task['inputs'])
+AssertionError: 'scripts/verify-native-examples.py' not found in ['packages/mermaid/src/diagrams/usecase/validation/manifest.json', 'packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts', 'packages/mermaid/src/diagrams/usecase/styles.ts', 'packages/mermaid/src/Diagram.ts', 'packages/mermaid/src/diagram-api/types.ts', 'packages/mermaid/src/diagrams/usecase/usecaseDetector.ts', 'packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts', 'packages/mermaid/src/diagram-api/detectType.ts', 'packages/mermaid/src/diagram-api/diagramAPI.ts', 'packages/mermaid/src/preprocess.ts', 'packages/mermaid/src/mermaidAPI.ts', 'skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts', 'skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts', 'skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts', 'packages/mermaid/src/diagrams/usecase', 'e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd', 'e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd', 'e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+FAILED (failures=1)

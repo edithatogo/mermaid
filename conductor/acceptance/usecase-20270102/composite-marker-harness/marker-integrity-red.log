@@ -1,0 +1,66 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run --reporter=verbose tests/marker-geometry.test.ts
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the native point tip instead of its correctly shortened centerline 492ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the actual native point stroke with a continuous zero-gap dash pattern 95ms
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects marker samples whose claimed painted parts have nonfinite opacity 83ms
+   → expected false to be true // Object.is equality
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > adds marker approximation uncertainty at the unchanged two-pixel boundary 90ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses the live CSS d geometry instead of a displaced presentation attribute 54ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > derives changed marker size and reference from actual DOM geometry, without a trim table 42ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the actual native start triangle 40ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors auto-start-reverse for one marker shared at both ends 41ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies markerUnits strokeWidth using the actual edge style 34ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMaxYMin meet alignment 41ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMinYMax slice alignment 65ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and none alignment 92ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > transforms the measured tip through the actual edge CTM 66ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses the exact final cubic tangent for auto orientation 51ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors a fixed numeric marker orientation 55ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > clips marker paint to the actual default marker viewport 36ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses unclipped paint when marker overflow is explicitly visible 19ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native extension including its actual miter stroke and viewport clipping 31ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures native circle marker paint including viewport-clipped stroke 46ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native cross with relative line commands 30ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2 160ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2.001 86ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 0 134ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 1 129ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 2 77ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 3 50ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 4 35ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 5 39ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 6 64ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects marker samples whose claimed painted parts have nonfinite opacity
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/marker-geometry.test.ts:52:100
+     50|   it('rejects marker samples whose claimed painted parts have nonfinit…
+     51|     const sample = await measure(drawing()); sample.edges[0].endMarker…
+     52|     expect(auditGeometry(sample, fixture).some((item) => item.code ===…
+       |                                                                                                    ^
+     53|   });
+     54|   it('adds marker approximation uncertainty at the unchanged two-pixel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+   Start at  13:28:03
+   Duration  4.99s (transform 526ms, setup 0ms, import 1.52s, tests 2.91s, environment 0ms)
+

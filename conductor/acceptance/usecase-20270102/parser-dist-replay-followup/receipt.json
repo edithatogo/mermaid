@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-02T02:36:58.887408+00:00",
+  "scope": "Restore only missing packages/parser/dist build inputs whose bytes and SHA256 exactly equal the historical captured input; independent structural fixture only.",
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "sha256": "18a253411b87be07e7ac501e15bd40b6fce2d2984bad7bba037ee0e7186fa80f"
+    },
+    {
+      "path": "tests/test_synthesis_workflow.py",
+      "sha256": "2f92f8aa13933ed937c467593573be279bcb80c4caaa5c10f72c884497f7f344"
+    }
+  ],
+  "tests": {
+    "cases": 2,
+    "negativeSubcases": 2,
+    "redFailures": 3,
+    "green": "pass"
+  },
+  "productionAccepted": false
+}

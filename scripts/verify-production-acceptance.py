@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import hashlib
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import math
 from pathlib import Path
@@ -19,20 +20,43 @@ import sys
 PHASE_GATES = {
     'grammar': ('ast', 'grammar', 'fuzz', 'isolation', 'diagram-tests'),
     'layout': ('ast', 'grammar', 'fuzz', 'isolation', 'config-types', 'diagram-tests',
-               'repository-types', 'candidate-build', 'geometry'),
+               'native-build', 'repository-types', 'candidate-build', 'geometry'),
     'quality': ('ast', 'grammar', 'fuzz', 'isolation', 'config-types', 'diagram-tests',
-                'repository-types', 'candidate-build', 'geometry', 'quality'),
+                'native-build', 'repository-types', 'candidate-build', 'geometry', 'quality'),
 }
 PHASES = ('context', 'grammar', 'layout', 'quality', 'archive')
+# Authoritative source and build controls must still match the archive, including
+# tracked and nonignored additions. Ignored generation/caches are not authoritative
+# tree additions; every physical candidate build input is bound separately below.
+AUTHORITATIVE_SOURCE_PATHS = (
+    'packages/mermaid/src', 'packages/parser/src', '.build', '.esbuild',
+    'packages/mermaid/scripts', 'packages/parser/scripts',
+    'package.json', 'packages/mermaid/package.json', 'packages/parser/package.json',
+    'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package-lock.json', 'yarn.lock',
+    'tsconfig.json', 'tsconfig.base.json', 'packages/mermaid/tsconfig.json',
+    'packages/parser/tsconfig.json', 'packages/parser/langium-config.json',
+    '.gitignore', 'packages/mermaid/.gitignore', 'packages/parser/.gitignore', '.npmrc',
+)
+
+
+def bundle_contracts():
+    """Use the same source/artifact binding as Conductor task receipts."""
+    spec = spec_from_file_location('conductor_bundle_contracts',
+                                   Path(__file__).with_name('conductor-task.py'))
+    if spec is None or spec.loader is None:
+        raise ImportError('Cannot load the Conductor bundle provenance verifier')
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def inspect(root: Path, diagram: str, chosen: str | None = None) -> dict:
     issues: list[str] = []
 
-    def git(*args: str) -> subprocess.CompletedProcess[str] | None:
+    def git(*args: str, input_text: str | None = None) -> subprocess.CompletedProcess[str] | None:
         try:
             return subprocess.run(['git', '-C', str(root), *args], capture_output=True,
-                                  text=True, timeout=8, check=False)
+                                  text=True, input=input_text, timeout=8, check=False)
         except (OSError, subprocess.TimeoutExpired):
             return None
 
@@ -73,10 +97,21 @@ def inspect(root: Path, diagram: str, chosen: str | None = None) -> dict:
             flag('Archived metadata is not a completed track for the requested diagram')
         if any(meta.get('phases', {}).get(phase) != 'completed' for phase in PHASES[:-1]):
             flag('Not all four phase states are completed')
+        if 'qualificationKind' in meta:
+            if meta['qualificationKind'] not in ('new-diagram', 'adopted-grammar', 'existing-production'):
+                flag('Invalid qualification mode')
+            if not isinstance(meta.get('baselineSource'), str) or not re.fullmatch(r'[a-f0-9]{40}', meta['baselineSource']):
+                flag('Qualification lacks an immutable exact baseline source commit')
         commits = meta.get('commits')
         if not isinstance(commits, list) or [r.get('phase') for r in commits if isinstance(r, dict)] != list(PHASES):
             flag('Missing or wrongly ordered phase/archive commits')
         else:
+            baseline_source = meta.get('baselineSource')
+            if isinstance(baseline_source, str) and re.fullmatch(r'[a-f0-9]{40}', baseline_source):
+                context_sha = commits[0].get('commit')
+                baseline_ancestor = git('merge-base', '--is-ancestor', baseline_source, context_sha) if isinstance(context_sha, str) else None
+                if baseline_ancestor is None or baseline_ancestor.returncode != 0:
+                    flag('Baseline source is not an ancestor of the context checkpoint')
             previous: str | None = None
             for entry in commits:
                 sha = entry.get('commit')
@@ -283,50 +318,107 @@ def inspect(root: Path, diagram: str, chosen: str | None = None) -> dict:
         f = root / relative
         if not f.is_file() or f.is_symlink() or not f.read_bytes().strip():
             flag(f'Missing/noncontent production deliverable: {relative}')
-    # Every required source byte must be present at the nominated archive
-    # commit, and still match the active checkout. Empty or unrelated commit
-    # receipts cannot certify untracked local files.
+    # Compare complete authoritative sources/build controls against the archive,
+    # including added/deleted paths. Historical evidence is
+    # audited in its historical checkout; there is no current-source exemption.
     if meta and isinstance(meta.get('commits'), list) and len(meta['commits']) == len(PHASES):
         archive = meta['commits'][-1]
         sha = archive.get('commit') if isinstance(archive, dict) else None
         if isinstance(sha, str) and re.fullmatch(r'[a-f0-9]{40}', sha):
-            for relative in production_files:
-                f = root / relative
-                if not f.is_file() or f.is_symlink():
-                    continue
-                tracked = git('rev-parse', '--verify', f'{sha}:{relative}')
-                if tracked is None or tracked.returncode != 0 or not re.fullmatch(
-                    r'[a-f0-9]{40}', tracked.stdout.strip()
-                ):
-                    flag(f'Production source not tracked in archive commit: {relative}')
-                    continue
-                current = git('hash-object', '--', relative)
-                if current is None or current.returncode != 0 or current.stdout.strip() != tracked.stdout.strip():
-                    flag(f'Production source differs from tracked archive commit: {relative}')
+            scopes = (*AUTHORITATIVE_SOURCE_PATHS, production_files[-1])
+            tree = git('ls-tree', '-rz', '--full-tree', sha, '--', *scopes)
+            expected: dict[str, str] = {}
+            if tree is None or tree.returncode != 0 or not tree.stdout:
+                flag('Cannot inspect the complete production source tree at the archive commit')
+            else:
+                for entry in tree.stdout.split('\0'):
+                    if not entry:
+                        continue
+                    header, filename = entry.split('\t', 1)
+                    mode, kind, blob = header.split()
+                    if kind != 'blob' or mode not in ('100644', '100755'):
+                        flag(f'Unsafe production source in archive commit: {filename}')
+                    else:
+                        expected[filename] = blob
+            current: set[str] = set()
+            listed = git('ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', *scopes)
+            if listed is None or listed.returncode != 0:
+                flag('Cannot enumerate tracked and nonignored production sources')
+            else:
+                for relative in set(listed.stdout.split('\0')) - {''}:
+                    file = root / relative
+                    if not file.exists() and not file.is_symlink():
+                        continue
+                    if (file.is_symlink() or not file.is_file() or not file.resolve().is_relative_to(root)
+                            or any(parent.is_symlink() for parent in file.parents if parent.is_relative_to(root))):
+                        flag(f'Unsafe production source: {relative}')
+                    else:
+                        current.add(relative)
+            for relative in sorted(expected.keys() - current):
+                flag(f'Production source missing from tracked archive commit: {relative}')
+            for relative in sorted(current - expected.keys()):
+                flag(f'Production source not tracked in archive commit: {relative}')
+            filenames = sorted(current & expected.keys())
+            if filenames:
+                hashed = git('hash-object', '--no-filters', '--stdin-paths',
+                             input_text=''.join(json.dumps(name, ensure_ascii=False) + '\n' for name in filenames))
+                blobs = hashed.stdout.splitlines() if hashed is not None and hashed.returncode == 0 else []
+                if len(blobs) != len(filenames):
+                    flag('Cannot verify complete production source bytes')
+                else:
+                    for relative, blob in zip(filenames, blobs):
+                        if blob != expected[relative]:
+                            flag(f'Production source differs from tracked archive commit: {relative}')
+            if track:
+                original = git('show', f'{sha}:{track}/metadata.json')
+                try:
+                    accepted_meta = json.loads(original.stdout) if original is not None and original.returncode == 0 else None
+                    if not isinstance(accepted_meta, dict) or any(
+                        accepted_meta.get(key) != meta.get(key) for key in ('qualificationKind', 'baselineSource')
+                    ):
+                        flag('Qualification mode or baseline source differs from archived metadata')
+                except ValueError:
+                    flag('Cannot verify archived qualification identity')
     caps = read('conductor/capabilities.json')
     if track and caps:
         capability = caps.get('diagrams', {}).get(diagram, {})
         if not isinstance(capability, dict) or capability.get('track') != track:
             flag('Capabilities do not refer to the archived production track')
-    # Verify both real build snapshots against the current artifact bytes.
+        elif meta and any(key in meta and capability.get(key) != meta[key]
+                          for key in ('qualificationKind', 'baselineSource')):
+            flag('Capabilities do not preserve the archived qualification mode and baseline source')
+    # Bind complete snapshot graphs and physical source manifests using the task
+    # verifier's existing contract. Baseline sources remain historical; candidate
+    # sources (including ignored/generated/dependency files) must match now.
     if meta and track:
         runtime = f'conductor/.runtime/{meta.get("track_id","")}'
+        try:
+            provenance = bundle_contracts()
+        except (ImportError, OSError) as error:
+            provenance = None
+            flag(f'Cannot load bundle provenance verifier: {error}')
         for stage in ('baseline', 'candidate'):
-            snapshot = read(f'{runtime}/{stage}/bundle-snapshot.json')
+            snapshot_path = f'{runtime}/{stage}/bundle-snapshot.json'
+            snapshot = read(snapshot_path)
             if not snapshot:
                 continue
-            files = snapshot.get('outputs')
-            if not isinstance(files, dict) or not files:
-                flag(f'Empty {stage} bundle outputs')
+            if stage == 'baseline' and meta.get('baselineSource'):
+                build = snapshot.get('build')
+                revision = build.get('sourceRevision') if isinstance(build, dict) else None
+                if not isinstance(revision, str) or revision.split(':')[0] != meta['baselineSource']:
+                    flag('Baseline build does not identify the immutable baseline source commit')
+            if provenance is None:
                 continue
-            for filename, details in files.items():
-                file = root / filename
-                if not isinstance(filename, str) or not file.resolve().is_relative_to(root) or not file.is_file() or file.is_symlink():
-                    flag(f'Unsafe/missing {stage} artifact: {filename}')
-                    continue
-                data = file.read_bytes()
-                if not isinstance(details, dict) or len(data) != details.get('bytes') or hashlib.sha256(data).hexdigest() != details.get('sha256'):
-                    flag(f'Changed {stage} build artifact: {filename}')
+            try:
+                artifacts, sources, _ = provenance.bind_bundle_snapshot(
+                    root, snapshot_path, current=stage == 'candidate')
+                # The shared helper preserves missing paths for task prerequisite
+                # reporting. Final admission must explicitly require every one.
+                for filename in dict.fromkeys([*artifacts, *sources]):
+                    if provenance.bundle_bytes(root, filename) is None:
+                        flag(f'Missing {stage} captured artifact/source: {filename}')
+            except (ValueError, OSError, KeyError, TypeError) as error:
+                flag(f'Invalid {stage} bundle/source provenance: {error}')
     return {'schemaVersion': 1, 'status': 'pass' if not issues else 'blocked',
             'diagram': diagram, 'track': track, 'blockers': issues,
             'scope': 'Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates.'}

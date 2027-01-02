@@ -7,6 +7,7 @@ import type {
   LabelContainerSample,
   LabelSample,
   NonNodeLabelOwner,
+  PaintedGeometryPart,
   Point,
   ShapeSample,
   ViewportSample,
@@ -232,6 +233,179 @@ function expandedBounds(box: Bounds, error: number): Bounds {
     maxY: box.maxY + error,
   };
 }
+
+type AuditedShape = ShapeSample | LabelContainerSample;
+function matchingBounds(actual: Bounds, expected: Bounds): boolean {
+  return (['minX', 'minY', 'maxX', 'maxY'] as const).every(
+    (key) => Number.isFinite(actual[key]) && Math.abs(actual[key] - expected[key]) <= EPSILON
+  );
+}
+function unionBounds(boxes: Bounds[]): Bounds {
+  return {
+    minX: Math.min(...boxes.map((box) => box.minX)),
+    minY: Math.min(...boxes.map((box) => box.minY)),
+    maxX: Math.max(...boxes.map((box) => box.maxX)),
+    maxY: Math.max(...boxes.map((box) => box.maxY)),
+  };
+}
+function partBounds(part: PaintedGeometryPart): Bounds {
+  const radius = paintRadius(part);
+  return {
+    minX: Math.min(...part.points.map((point) => point.x)) - radius,
+    minY: Math.min(...part.points.map((point) => point.y)) - radius,
+    maxX: Math.max(...part.points.map((point) => point.x)) + radius,
+    maxY: Math.max(...part.points.map((point) => point.y)) + radius,
+  };
+}
+function paintedParts(shape: AuditedShape): PaintedGeometryPart[] {
+  if ('parts' in shape && shape.parts !== undefined) {
+    return shape.parts.filter(
+      (part) =>
+        Array.isArray(part.points) &&
+        part.points.length >= (part.kind === 'fill' ? 3 : 2) &&
+        part.points.every((point) => Number.isFinite(point.x) && Number.isFinite(point.y))
+    );
+  }
+  return [
+    {
+      id: shape.id,
+      kind: 'fill',
+      points: shape.polygon,
+      closed: true,
+      bounds: shape.bounds,
+      color: shape.fill,
+      opacity: shape.opacity,
+      approximate: shape.approximate,
+      approximationErrorPx: shape.approximationErrorPx ?? 0,
+    },
+  ];
+}
+function partSegments(part: PaintedGeometryPart): [Point, Point][] {
+  const count = part.points.length - (part.closed ? 0 : 1);
+  return Array.from({ length: count }, (_, index) => [
+    part.points[index],
+    part.points[(index + 1) % part.points.length],
+  ]);
+}
+function segmentSeparation(a: Point, b: Point, c: Point, d: Point): number {
+  if (cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0) return 0;
+  return Math.min(
+    pointSegmentDistance(a, c, d),
+    pointSegmentDistance(b, c, d),
+    pointSegmentDistance(c, a, b),
+    pointSegmentDistance(d, a, b)
+  );
+}
+function paintRadius(part: PaintedGeometryPart): number {
+  return part.kind === 'stroke' ? (part.strokeWidthPx ?? 0) / 2 : 0;
+}
+function partSeparation(a: PaintedGeometryPart, b: PaintedGeometryPart): number {
+  if (a.kind === 'fill' && b.kind === 'fill' && polygonsOverlap(a.points, b.points)) return -1;
+  if (
+    a.kind === 'fill' &&
+    b.kind === 'stroke' &&
+    b.points.some((point) => contains(point, a.points))
+  )
+    return -1;
+  if (
+    b.kind === 'fill' &&
+    a.kind === 'stroke' &&
+    a.points.some((point) => contains(point, b.points))
+  )
+    return -1;
+  let distance = Number.POSITIVE_INFINITY;
+  for (const [start, end] of partSegments(a)) {
+    for (const [otherStart, otherEnd] of partSegments(b)) {
+      distance = Math.min(distance, segmentSeparation(start, end, otherStart, otherEnd));
+    }
+  }
+  return distance - paintRadius(a) - paintRadius(b);
+}
+function paintRelation(
+  a: AuditedShape,
+  b: AuditedShape
+): { overlap: boolean; uncertain: boolean; clearancePx: number } {
+  let overlap = false;
+  let uncertain = false;
+  let clearancePx = Number.POSITIVE_INFINITY;
+  for (const first of paintedParts(a)) {
+    for (const second of paintedParts(b)) {
+      const distance = partSeparation(first, second);
+      clearancePx = Math.min(clearancePx, distance);
+      if (distance < -EPSILON) overlap = true;
+      const error = first.approximationErrorPx + second.approximationErrorPx;
+      if (error > 0 && distance <= error) uncertain = true;
+    }
+  }
+  return { overlap, uncertain, clearancePx };
+}
+function shapeError(shape: AuditedShape): number {
+  return Math.max(0, ...paintedParts(shape).map((part) => part.approximationErrorPx));
+}
+function labelPaint(label: LabelSample) {
+  return [{ polygon: label.polygon, bounds: label.bounds }, ...(label.htmlBackgrounds ?? [])];
+}
+function labelShape(label: LabelSample): ShapeSample {
+  return {
+    id: label.id,
+    nodeId: label.id,
+    ancestors: [],
+    polygon: [],
+    bounds: unionBounds(labelPaint(label).map((paint) => paint.bounds)),
+    fill: 'none',
+    opacity: 1,
+    approximate: false,
+    parts: labelPaint(label).map((paint, index) => ({
+      id: `${label.id}-${index}`,
+      kind: 'fill',
+      points: paint.polygon,
+      closed: true,
+      bounds: paint.bounds,
+      color: label.fill,
+      opacity: 1,
+      approximate: false,
+      approximationErrorPx: 0,
+    })),
+  };
+}
+function paintedEndpoint(point: Point, node: ShapeSample) {
+  const candidates = paintedParts(node).map((part) => {
+    let nearest = part.points[0];
+    let distance = Number.POSITIVE_INFINITY;
+    for (const [start, end] of partSegments(part)) {
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const square = dx * dx + dy * dy;
+      const fraction =
+        square === 0
+          ? 0
+          : Math.max(
+              0,
+              Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / square)
+            );
+      const projected = { x: start.x + fraction * dx, y: start.y + fraction * dy };
+      const measured = Math.hypot(projected.x - point.x, projected.y - point.y);
+      if (measured < distance) {
+        distance = measured;
+        nearest = projected;
+      }
+    }
+    return {
+      nearest,
+      distance: Math.max(0, distance - paintRadius(part)),
+      error: part.approximationErrorPx,
+      approximate: part.approximate,
+    };
+  });
+  return (
+    candidates.sort((a, b) => a.distance + a.error - (b.distance + b.error))[0] ?? {
+      nearest: point,
+      distance: Number.POSITIVE_INFINITY,
+      error: 0,
+      approximate: false,
+    }
+  );
+}
 function validOwner(value: unknown): value is NonNodeLabelOwner {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     return false;
@@ -387,6 +561,42 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
     );
   }
   for (const shape of auditedShapes) {
+    if ('parts' in shape && shape.parts !== undefined) {
+      const parts = paintedParts(shape);
+      const invalid =
+        shape.polygon.length !== 0 ||
+        shape.parts.length === 0 ||
+        parts.length !== shape.parts.length ||
+        new Set(parts.map((part) => part.id)).size !== parts.length ||
+        !matchingBounds(shape.bounds, unionBounds(parts.map((part) => part.bounds))) ||
+        parts.some(
+          (part) =>
+            (part.kind !== 'fill' && part.kind !== 'stroke') ||
+            typeof part.closed !== 'boolean' ||
+            typeof part.approximate !== 'boolean' ||
+            !Number.isFinite(part.opacity) ||
+            part.opacity <= 0 ||
+            part.opacity > 1 ||
+            !/^rgba?\(/.test(part.color) ||
+            /^rgba\([^)]*,\s*0(?:\.0*)?\s*\)$/.test(part.color) ||
+            !Number.isFinite(part.approximationErrorPx) ||
+            part.approximationErrorPx < 0 ||
+            (!part.approximate && part.approximationErrorPx !== 0) ||
+            (part.kind === 'fill' && (!part.closed || selfIntersects(part.points))) ||
+            (part.kind === 'stroke' &&
+              (!Number.isFinite(part.strokeWidthPx) || part.strokeWidthPx! <= 0)) ||
+            !matchingBounds(part.bounds, partBounds(part)) ||
+            part.bounds.maxX <= part.bounds.minX ||
+            part.bounds.maxY <= part.bounds.minY
+        );
+      if (invalid) {
+        record(
+          'INVALID_COMPOSITE_GEOMETRY',
+          'Composite nodes require real visible painted parts with finite geometry and bounded sampling; an enclosing polygon cannot substitute for their paint.',
+          shapeDetails(shape)
+        );
+      }
+    }
     if (selfIntersects(shape.polygon)) {
       record(
         'SELF_INTERSECTING_OUTLINE',
@@ -452,6 +662,46 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
     }
   };
   for (const label of sample.labels) {
+    for (const layer of label.htmlBackgrounds ?? []) {
+      if (!validViewport({ svgId: label.id, ...layer })) {
+        record(
+          'INVALID_HTML_BACKGROUND',
+          'HTML label backgrounds require actual finite measured rectangular paint.',
+          { label: label.id }
+        );
+      }
+    }
+    const paintedLabels = labelPaint(label).map((paint) => ({ ...label, ...paint }));
+    if (label.placement !== undefined) {
+      const node = label.nodeId === null ? undefined : byId.get(label.nodeId);
+      if (
+        label.placement !== 'external' ||
+        !node?.parts?.length ||
+        label.owner !== undefined ||
+        label.containerId !== undefined
+      ) {
+        record(
+          'INVALID_EXTERNAL_LABEL',
+          'An external label must belong to its actual enclosing composite node and cannot override other ownership.',
+          { label: label.id, node: label.nodeId }
+        );
+      } else {
+        if (!viewport) {
+          record('INVALID_VIEWPORT', 'External node labels require the measured SVG viewport.', {
+            label: label.id,
+          });
+        } else if (
+          paintedLabels.some((paint) => !polygonContains(viewport.polygon, paint.polygon))
+        ) {
+          record(
+            'LABEL_VIEWPORT_OVERFLOW',
+            'External node text extends beyond the rendered SVG viewport.',
+            { label: label.id, node: label.nodeId, svgId: viewport.svgId }
+          );
+        }
+        continue;
+      }
+    }
     if (label.containerId !== undefined) {
       const container = labelContainersById.get(label.containerId);
       if (!container || label.nodeId !== null || !validOwner(label.owner)) {
@@ -464,7 +714,7 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           }
         );
       } else {
-        auditLabelContainment(label, container);
+        for (const paint of paintedLabels) auditLabelContainment(paint, container);
       }
     }
     if (label.owner !== undefined) {
@@ -509,7 +759,7 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           continue;
         }
         const outside = label.polygon.filter((point) => !contains(point, viewport.polygon));
-        if (!polygonContains(viewport.polygon, label.polygon)) {
+        if (paintedLabels.some((paint) => !polygonContains(viewport.polygon, paint.polygon))) {
           record(
             'LABEL_VIEWPORT_OVERFLOW',
             'Edge or title text extends beyond the rendered SVG viewport.',
@@ -556,28 +806,85 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       });
       continue;
     }
-    auditLabelContainment(label, node);
+    if (node.parts !== undefined) {
+      const fills = node.parts.filter((part) => part.kind === 'fill');
+      const containing = fills.find((part) =>
+        paintedLabels.every((paint) => polygonContains(part.points, paint.polygon))
+      );
+      if (!containing) {
+        record(
+          'LABEL_OVERFLOW',
+          'An internal composite-node label must fit one actual filled part.',
+          { label: label.id, node: node.nodeId }
+        );
+      } else {
+        for (const paint of paintedLabels)
+          auditLabelContainment(paint, {
+            ...node,
+            polygon: containing.points,
+            bounds: containing.bounds,
+            approximate: containing.approximate,
+            approximationErrorPx: containing.approximationErrorPx,
+          });
+        for (const part of node.parts) {
+          // A fully containing fill supplies a uniform background. Other paint,
+          // including glyph strokes, must not cross an internal label.
+          if (
+            part.kind === 'fill' &&
+            paintedLabels.every((paint) => polygonContains(part.points, paint.polygon))
+          )
+            continue;
+          const relation = paintRelation(labelShape(label), { ...node, parts: [part] });
+          if (relation.overlap || relation.uncertain) {
+            record(
+              relation.overlap ? 'LABEL_NODE_OVERLAP' : 'LABEL_NODE_CURVE_CLEARANCE_UNCERTAIN',
+              'Internal composite text overlaps another glyph part or its sampling envelope.',
+              {
+                label: label.id,
+                node: node.nodeId,
+                part: part.id,
+                clearancePx: relation.clearancePx,
+                approximationErrorPx: part.approximationErrorPx,
+              }
+            );
+          }
+        }
+      }
+    } else for (const paint of paintedLabels) auditLabelContainment(paint, node);
   }
   const shapeIndex = new RBush<Bounds & { index: number }>();
   shapeIndex.load(
     auditedShapes.map((node, index) => ({
-      ...expandedBounds(node.bounds, node.approximationErrorPx ?? 0),
+      ...expandedBounds(node.bounds, shapeError(node)),
       index,
     }))
   );
   for (const label of sample.labels) {
-    if (label.nodeId !== null || label.owner === undefined) {
+    const external =
+      label.placement === 'external' &&
+      label.nodeId !== null &&
+      byId.get(label.nodeId)?.parts !== undefined;
+    if (!external && (label.nodeId !== null || label.owner === undefined)) {
       continue;
     }
-    for (const candidate of shapeIndex.search(label.bounds)) {
+    const labelGeometry = labelShape(label);
+    for (const candidate of shapeIndex.search(labelGeometry.bounds)) {
       const node = auditedShapes[candidate.index];
       if ('containerId' in node && node.containerId === label.containerId) {
         continue;
       }
-      if (polygonsOverlap(label.polygon, node.polygon)) {
+      if (
+        external &&
+        'nodeId' in node &&
+        byId.get(label.nodeId!)?.ancestors.includes(node.nodeId) &&
+        labelPaint(label).every((paint) => polygonContains(node.polygon, paint.polygon))
+      )
+        continue;
+      const relation = paintRelation(labelGeometry, node);
+      if (relation.overlap) {
         record(
           'nodeId' in node ? 'LABEL_NODE_OVERLAP' : 'LABEL_CONTAINER_OVERLAP',
-          'Edge or title text overlaps another audited container.',
+          'Externally placed text overlaps audited paint.',
           {
             label: label.id,
             owner: label.owner,
@@ -585,30 +892,25 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
             separatingTranslationPx: separatingDelta(label.bounds, node.bounds),
           }
         );
-      } else if (node.approximate) {
-        const clearance = polygonBoundarySeparation(label.polygon, node.polygon);
-        if (clearance <= (node.approximationErrorPx ?? Number.POSITIVE_INFINITY)) {
-          record(
-            'nodeId' in node
-              ? 'LABEL_NODE_CURVE_CLEARANCE_UNCERTAIN'
-              : 'LABEL_CONTAINER_CURVE_CLEARANCE_UNCERTAIN',
-            'Edge/title text clearance lies within the sampled node outline error envelope.',
-            {
-              label: label.id,
-              owner: label.owner,
-              ...shapeDetails(node),
-              clearancePx: clearance,
-              approximationErrorPx: node.approximationErrorPx,
-            }
-          );
-        }
+      } else if (relation.uncertain) {
+        record(
+          'nodeId' in node
+            ? 'LABEL_NODE_CURVE_CLEARANCE_UNCERTAIN'
+            : 'LABEL_CONTAINER_CURVE_CLEARANCE_UNCERTAIN',
+          'Edge/title text clearance lies within the sampled node outline error envelope.',
+          {
+            label: label.id,
+            owner: label.owner,
+            ...shapeDetails(node),
+            clearancePx: relation.clearancePx,
+            approximationErrorPx: shapeError(node),
+          }
+        );
       }
     }
   }
   auditedShapes.forEach((node, index) => {
-    for (const candidate of shapeIndex.search(
-      expandedBounds(node.bounds, node.approximationErrorPx ?? 0)
-    )) {
+    for (const candidate of shapeIndex.search(expandedBounds(node.bounds, shapeError(node)))) {
       if (candidate.index <= index) {
         continue;
       }
@@ -620,7 +922,8 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       ) {
         continue;
       }
-      if (polygonsOverlap(node.polygon, other.polygon)) {
+      const relation = paintRelation(node, other);
+      if (relation.overlap) {
         record(
           'nodeId' in node && 'nodeId' in other ? 'NODE_OVERLAP' : 'LABEL_CONTAINER_OVERLAP',
           'Unrelated audited containers overlap.',
@@ -631,11 +934,8 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           }
         );
       } else {
-        const uncertainty = (node.approximationErrorPx ?? 0) + (other.approximationErrorPx ?? 0);
-        if (
-          uncertainty > 0 &&
-          polygonBoundarySeparation(node.polygon, other.polygon) <= uncertainty
-        ) {
+        const uncertainty = shapeError(node) + shapeError(other);
+        if (relation.uncertain) {
           record(
             'nodeId' in node && 'nodeId' in other
               ? 'NODE_CURVE_CLEARANCE_UNCERTAIN'
@@ -652,14 +952,14 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
     }
   });
   const labelIndex = new RBush<Bounds & { index: number }>();
-  labelIndex.load(sample.labels.map((label, index) => ({ ...label.bounds, index })));
+  labelIndex.load(sample.labels.map((label, index) => ({ ...labelShape(label).bounds, index })));
   sample.labels.forEach((label, index) => {
-    for (const candidate of labelIndex.search(label.bounds)) {
+    for (const candidate of labelIndex.search(labelShape(label).bounds)) {
       if (candidate.index <= index) {
         continue;
       }
       const other = sample.labels[candidate.index];
-      if (polygonsOverlap(label.polygon, other.polygon)) {
+      if (paintRelation(labelShape(label), labelShape(other)).overlap) {
         record('LABEL_OVERLAP', 'Text labels overlap.', {
           label: label.id,
           other: other.id,
@@ -669,10 +969,56 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
     }
   });
   for (const edge of sample.edges) {
-    for (const [end, point, id] of [
-      ['source', edge.start, edge.source],
-      ['target', edge.end, edge.target],
+    for (const [end, pathPoint, id, marker] of [
+      ['source', edge.start, edge.source, edge.startMarker],
+      ['target', edge.end, edge.target, edge.endMarker],
     ] as const) {
+      const point = marker?.point ?? pathPoint;
+      const markerError = marker?.approximationErrorPx ?? 0;
+      if (
+        marker &&
+        (!marker.markerId ||
+          !Number.isFinite(marker.point.x) ||
+          !Number.isFinite(marker.point.y) ||
+          !Number.isFinite(markerError) ||
+          markerError < 0 ||
+          markerError > 0.1 ||
+          !marker.parts.length ||
+          !Number.isFinite(marker.orientationDegrees) ||
+          !['strokeWidth', 'userSpaceOnUse'].includes(marker.markerUnits) ||
+          new Set(marker.parts.map((part) => part.id)).size !== marker.parts.length ||
+          !matchingBounds(marker.bounds, unionBounds(marker.parts.map((part) => part.bounds))) ||
+          marker.parts.some(
+            (part) =>
+              part.kind !== 'fill' ||
+              !part.closed ||
+              part.points.length < 3 ||
+              part.points.some(
+                (vertex) => !Number.isFinite(vertex.x) || !Number.isFinite(vertex.y)
+              ) ||
+              !matchingBounds(part.bounds, partBounds(part)) ||
+              part.bounds.maxX <= part.bounds.minX ||
+              part.bounds.maxY <= part.bounds.minY ||
+              !Number.isFinite(part.opacity) ||
+              part.opacity <= 0 ||
+              part.opacity > 1 ||
+              !/^rgba?\(/.test(part.color) ||
+              /^rgba\([^)]*,\s*0(?:\.0*)?\s*\)$/.test(part.color) ||
+              (!part.approximate && part.approximationErrorPx !== 0) ||
+              !Number.isFinite(part.approximationErrorPx) ||
+              part.approximationErrorPx < 0 ||
+              part.approximationErrorPx > markerError
+          ) ||
+          !marker.parts.some((part) =>
+            contains(marker.point, part.points, part.approximationErrorPx)
+          ))
+      ) {
+        record(
+          'INVALID_MARKER_ENDPOINT',
+          'Marker endpoint requires measured visible terminal paint and a bounded screen-space envelope.',
+          { edge: edge.id, end }
+        );
+      }
       const node = byId.get(id);
       if (!node) {
         record('MISSING_EDGE_NODE', 'Edge endpoint references an unknown node.', {
@@ -682,8 +1028,9 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
         });
         continue;
       }
-      const distance = perimeterDistance(point, node.polygon);
-      const nearest = nearestPerimeterPoint(point, node.polygon);
+      const painted = paintedEndpoint(point, node);
+      const distance = painted.distance;
+      const nearest = painted.nearest;
       if (!Number.isFinite(distance) || distance > 2) {
         record(
           'EDGE_ENDPOINT_DRIFT',
@@ -700,8 +1047,8 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           }
         );
       } else if (
-        node.approximate &&
-        distance + (node.approximationErrorPx ?? Number.POSITIVE_INFINITY) > 2
+        (painted.approximate || markerError > 0) &&
+        distance + painted.error + markerError > 2
       ) {
         record(
           'EDGE_ENDPOINT_UNCERTAIN',
@@ -711,7 +1058,7 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
             end,
             node: id,
             distancePx: distance,
-            approximationErrorPx: node.approximationErrorPx,
+            approximationErrorPx: painted.error + markerError,
           }
         );
       }

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T02:10:44.391774+00:00",
+  "scope": "Independent local workflow-boundary fixture run; not provider or production acceptance.",
+  "sourceSha256": {
+    ".github/workflows/mermaid-conductor-synthesis.yml": "050e370a7c86d0efcb1248e4df1f36945a2ba7a2c2456282839cc277a6d20b3e",
+    "scripts/verify-production-acceptance.py": "163e26fe9fb5fab042e300204ef478d04dcb5c286d76ab62709946d95efc521a",
+    "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+    "tests/test_synthesis_workflow.py": "223ba4cf3e9b8984bbdc62af8e6a32cb60643c61a6fadbb88b46c06100f34566",
+    "tests/test_final_admission.py": "042d7c2bfccf2293427d4fa851743686820a6e6edef74906d61edbbfa76c0cfe"
+  },
+  "cases": [
+    {
+      "condition": "unchanged",
+      "restoreExit": 0,
+      "controllerExit": 0,
+      "controllerInvoked": true,
+      "receivingSourceUnchanged": true,
+      "restoredInputs": {
+        "scope": "Identical captured generated/dependency bytes only; authoritative source comes from Git.",
+        "inputs": [
+          {
+            "path": "packages/parser/src/language/generated/module.ts",
+            "sha256": "44c4472e94cec71cbb1d9c34b8417bfa8f0e73420a5e590414850e128399c521",
+            "bytes": 38
+          }
+        ]
+      },
+      "stderr": "Preparing worktree (detached HEAD ed0de35)\n",
+      "assertionsPassed": true
+    },
+    {
+      "condition": "modified",
+      "restoreExit": 0,
+      "controllerExit": 1,
+      "controllerInvoked": false,
+      "receivingSourceUnchanged": true,
+      "restoredInputs": null,
+      "stderr": "Preparing worktree (detached HEAD c4dee82)\nExact historical generated/dependency input unavailable: packages/parser/src/language/generated/module.ts\n",
+      "assertionsPassed": true
+    },
+    {
+      "condition": "missing",
+      "restoreExit": 0,
+      "controllerExit": 1,
+      "controllerInvoked": false,
+      "receivingSourceUnchanged": true,
+      "restoredInputs": null,
+      "stderr": "Preparing worktree (detached HEAD 95d0354)\nExact historical generated/dependency input unavailable: packages/parser/src/language/generated/module.ts\n",
+      "assertionsPassed": true
+    }
+  ],
+  "passed": true
+}

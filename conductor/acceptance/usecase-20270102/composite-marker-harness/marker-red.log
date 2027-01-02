@@ -1,0 +1,286 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run --reporter=verbose tests/marker-geometry.test.ts
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the native point tip instead of its correctly shortened centerline 426ms
+   → expected undefined to match object { markerId: 'tip', …(1) }
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > derives changed marker size and reference from actual DOM geometry, without a trim table 91ms
+   → expected undefined to deeply equal { x: 148, y: 63 }
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the actual native start triangle 83ms
+   → expected undefined to be close to 58, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors auto-start-reverse for one marker shared at both ends 120ms
+   → expected undefined to be close to 58, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies markerUnits strokeWidth using the actual edge style 110ms
+   → expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMaxYMin meet alignment 77ms
+   → expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMinYMax slice alignment 53ms
+   → expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and none alignment 91ms
+   → expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > transforms the measured tip through the actual edge CTM 95ms
+   → expected undefined to be close to 173, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses the exact final cubic tangent for auto orientation 56ms
+   → expected undefined to deeply equal { x: 148, y: 63 }
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors a fixed numeric marker orientation 49ms
+   → expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > clips marker paint to the actual default marker viewport 59ms
+   → expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses unclipped paint when marker overflow is explicitly visible 53ms
+   → expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native extension including its actual miter stroke and viewport clipping 44ms
+   → expected undefined to be close to 149.75, received difference is NaN, but expected 0.000005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures native circle marker paint including viewport-clipped stroke 23ms
+   → expected undefined to be close to 146.9, received difference is NaN, but expected 0.0005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native cross with relative line commands 16ms
+   → expected undefined to be close to 146.70710678118655, received difference is NaN, but expected 0.00005
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2 69ms
+   → expected true to be false // Object.is equality
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2.001 32ms
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 0 12ms
+   → expected false to be true // Object.is equality
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 1 17ms
+   → expected false to be true // Object.is equality
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 2 14ms
+   → expected false to be true // Object.is equality
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 3 15ms
+   → expected false to be true // Object.is equality
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 4 25ms
+   → expected false to be true // Object.is equality
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 5 26ms
+   → expected false to be true // Object.is equality
+ × tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 6 13ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the native point tip instead of its correctly shortened centerline
+AssertionError: expected undefined to match object { markerId: 'tip', …(1) }
+
+- Expected:
+{
+  "markerId": "tip",
+  "point": {
+    "x": 148,
+    "y": 63,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ tests/marker-geometry.test.ts:42:39
+     40|     const sample = await measure(drawing());
+     41|     expect(sample.edges[0].end.x).toBe(144);
+     42|     expect(sample.edges[0].endMarker).toMatchObject({ markerId: 'tip',…
+       |                                       ^
+     43|     expect(auditGeometry(sample, fixture)).toEqual([]);
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > derives changed marker size and reference from actual DOM geometry, without a trim table
+AssertionError: expected undefined to deeply equal { x: 148, y: 63 }
+
+- Expected:
+{
+  "x": 148,
+  "y": 63,
+}
+
++ Received:
+undefined
+
+ ❯ tests/marker-geometry.test.ts:47:46
+     45|   it('derives changed marker size and reference from actual DOM geomet…
+     46|     const sample = await measure(drawing({ marker: 'viewBox="0 0 10 10…
+     47|     expect(sample.edges[0].endMarker?.point).toEqual({ x: 148, y: 63 }…
+       |                                              ^
+     48|     expect(auditGeometry(sample, fixture)).toEqual([]);
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the actual native start triangle
+AssertionError: expected undefined to be close to 58, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:52:50
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors auto-start-reverse for one marker shared at both ends
+AssertionError: expected undefined to be close to 58, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:57:50
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies markerUnits strokeWidth using the actual edge style
+AssertionError: expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:63:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMaxYMin meet alignment
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMinYMax slice alignment
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and none alignment
+AssertionError: expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:69:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > transforms the measured tip through the actual edge CTM
+AssertionError: expected undefined to be close to 173, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:74:48
+     72|   it('transforms the measured tip through the actual edge CTM', async …
+     73|     const sample = await measure(drawing({ transform: 'translate(220 0…
+     74|     expect(sample.edges[0].endMarker?.point.x).toBeCloseTo(173, 5);
+       |                                                ^
+     75|     expect(sample.edges[0].endMarker?.point.y).toBeCloseTo(148, 5);
+     76|     expect(auditGeometry(sample, fixture)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses the exact final cubic tangent for auto orientation
+AssertionError: expected undefined to deeply equal { x: 148, y: 63 }
+
+- Expected:
+{
+  "x": 148,
+  "y": 63,
+}
+
++ Received:
+undefined
+
+ ❯ tests/marker-geometry.test.ts:80:46
+     78|   it('uses the exact final cubic tangent for auto orientation', async …
+     79|     const sample = await measure(drawing({ path: 'M50 55 C70 80 120 55…
+     80|     expect(sample.edges[0].endMarker?.point).toEqual({ x: 148, y: 63 }…
+       |                                              ^
+     81|     expect(auditGeometry(sample, fixture)).toEqual([]);
+     82|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors a fixed numeric marker orientation
+AssertionError: expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:85:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > clips marker paint to the actual default marker viewport
+AssertionError: expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:90:48
+     88|   it('clips marker paint to the actual default marker viewport', async…
+     89|     const sample = await measure(drawing({ paint: '<path d="M0 0 L12 5…
+     90|     expect(sample.edges[0].endMarker?.point.x).toBeCloseTo(148, 5);
+       |                                                ^
+     91|     expect(auditGeometry(sample, fixture)).toEqual([]);
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses unclipped paint when marker overflow is explicitly visible
+AssertionError: expected undefined to be close to 148, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:95:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native extension including its actual miter stroke and viewport clipping
+AssertionError: expected undefined to be close to 149.75, received difference is NaN, but expected 0.000005
+ ❯ tests/marker-geometry.test.ts:99:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures native circle marker paint including viewport-clipped stroke
+AssertionError: expected undefined to be close to 146.9, received difference is NaN, but expected 0.0005
+ ❯ tests/marker-geometry.test.ts:104:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native cross with relative line commands
+AssertionError: expected undefined to be close to 146.70710678118655, received difference is NaN, but expected 0.00005
+ ❯ tests/marker-geometry.test.ts:109:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/marker-geometry.test.ts:114:96
+    112|   it.each([{ gap: 2, fail: false }, { gap: 2.001, fail: true }])('keep…
+    113|     const sample = await measure(drawing({ path: `M50 55 L${136 - gap}…
+    114|     expect(auditGeometry(sample, fixture).some((item) => item.code ===…
+       |                                                                                                ^
+    115|   });
+    116|   it.each([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 0
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 1
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 2
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 3
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 4
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 5
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/marker-geometry.test.ts:126:75
+    124|   ])('rejects unsupported marker paint, clipping or references %#', as…
+    125|     const sample = await measure(drawing(options));
+    126|     expect(sample.unsupported.some((message) => /marker/i.test(message…
+       |                                                                           ^
+    127|   });
+    128| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 6
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/marker-geometry.test.ts:126:75
+    124|   ])('rejects unsupported marker paint, clipping or references %#', as…
+    125|     const sample = await measure(drawing(options));
+    126|     expect(sample.unsupported.some((message) => /marker/i.test(message…
+       |                                                                           ^
+    127|   });
+    128| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  24 failed | 1 passed (25)
+   Start at  13:24:21
+   Duration  4.66s (transform 439ms, setup 0ms, import 1.32s, tests 2.97s, environment 0ms)
+

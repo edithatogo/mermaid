@@ -1,0 +1,18 @@
+test_browser_acceptance_binds_all_owning_diagram_source (test_production_target.ProductionTargetTests.test_browser_acceptance_binds_all_owning_diagram_source) ... ok
+test_browser_acceptance_checks_native_source_before_rendering (test_production_target.ProductionTargetTests.test_browser_acceptance_checks_native_source_before_rendering) ... ok
+test_existing_independent_production_examples_are_receipt_inputs (test_production_target.ProductionTargetTests.test_existing_independent_production_examples_are_receipt_inputs) ... ok
+test_nine_active_tasks_bind_the_existing_production_target (test_production_target.ProductionTargetTests.test_nine_active_tasks_bind_the_existing_production_target) ... ok
+test_task_runner_admits_only_the_named_native_source_gate (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_named_native_source_gate) ... FAIL
+
+======================================================================
+FAIL: test_task_runner_admits_only_the_named_native_source_gate (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_named_native_source_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/275e81ef0fff/mermaid/tests/test_production_target.py", line 56, in test_task_runner_admits_only_the_named_native_source_gate
+    self.assertTrue(runner.safe_argv(['python3', 'scripts/verify-native-examples.py',
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+FAILED (failures=1)

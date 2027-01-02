@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
+    "--root",
+    "/workspace/scratch/275e81ef0fff/usecase-provider-grammar2",
+    "--manifest",
+    "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+    "--seed",
+    "78011916"
+  ],
+  "cwd": "/workspace/scratch/275e81ef0fff/usecase-provider-grammar2",
+  "startedAt": "2027-01-02T02:18:20.447249+00:00",
+  "completedAt": "2027-01-02T02:18:26.597770+00:00",
+  "exitCode": 2,
+  "classification": "local fuzz diagnostic, not hosted phase acceptance"
+}

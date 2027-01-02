@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "name": "final-admission",
+  "scope": "Independent bounded infrastructure contracts; no native build, provider, browser or production acceptance.",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_final_admission.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/275e81ef0fff/mermaid",
+  "startedAt": "2027-01-02T02:34:55.147916+00:00",
+  "finishedAt": "2027-01-02T02:35:46.870804+00:00",
+  "durationSeconds": 51.723,
+  "exitCode": 0,
+  "log": "/workspace/scratch/275e81ef0fff/review-role1/final-admission.log",
+  "logSha256": "4d2c8fadbdf834ad3d66011a5d1f686442fa8b75f7c36989d5362dbe9affe013",
+  "sourceBefore": {
+    "scripts/verify-production-acceptance.py": {
+      "sha256": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+      "bytes": 28069
+    },
+    "scripts/conductor-task.py": {
+      "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+      "bytes": 31153
+    },
+    "tests/test_final_admission.py": {
+      "sha256": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e",
+      "bytes": 35955
+    }
+  },
+  "sourceAfter": {
+    "scripts/verify-production-acceptance.py": {
+      "sha256": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+      "bytes": 28069
+    },
+    "scripts/conductor-task.py": {
+      "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+      "bytes": 31153
+    },
+    "tests/test_final_admission.py": {
+      "sha256": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e",
+      "bytes": 35955
+    }
+  },
+  "sourcesUnchanged": true
+}

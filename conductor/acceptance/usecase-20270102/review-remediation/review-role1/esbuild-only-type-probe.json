@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T02:13:48.342762+00:00",
+  "scope": "Bounded real TypeScript packaging diagnostic using exact Mermaid package metadata and a minimal synthetic JS module, with declarations absent. Isolated contract probe only; no native build, provider run or production acceptance.",
+  "priorAttempt": {
+    "result": "setup failed before compiler invocation",
+    "reason": "Actual local dist/mermaid.core.mjs absent",
+    "toolChunkId": "48e593"
+  },
+  "packageManifestSha256": "0b63b13fa21e38a065e63902fab81f17613b4eb0b180a7a6c220c48f8ceed8a8",
+  "jsEntry": "./dist/mermaid.core.mjs",
+  "requiredTypes": "./dist/mermaid.d.ts",
+  "declarationExists": false,
+  "command": [
+    "node",
+    "/workspace/scratch/275e81ef0fff/mermaid/node_modules/typescript/bin/tsc",
+    "--project",
+    "/tmp/mermaid-js-only-type-probe-63sen68t/tsconfig.json"
+  ],
+  "exitCode": 2,
+  "stdout": "index.ts(1,26): error TS7016: Could not find a declaration file for module 'mermaid'. '/tmp/mermaid-js-only-type-probe-63sen68t/node_modules/mermaid/dist/mermaid.core.mjs' implicitly has an 'any' type.\n  Try `npm i --save-dev @types/mermaid` if it exists or add a new declaration (.d.ts) file containing `declare module 'mermaid';`\n",
+  "stderr": "",
+  "confirmedMissingDeclaration": true
+}

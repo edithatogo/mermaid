@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T02:39:02.819957+00:00",
+  "role": "Independent reviewer 1: control, provenance and integration boundaries",
+  "reviewer": "/root/upstream_feedback",
+  "baseCommit": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "workspaceHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "revisionStatus": "Uncommitted prepared source; this assessment binds the exact hashes below.",
+  "status": "no_remaining_findings_in_reviewed_scope",
+  "findings": [],
+  "independence": "Reviewer did not author or edit implementation, remote state or provider worktree. Reviewer supplied the isolated parser/dist reproduction and two regression methods; root applied them and authored the implementation repair.",
+  "scope": [
+    "Mandatory native-build ordering and admission",
+    "Existing-production Usecase shared-file ownership and exact-content resume",
+    "Hosted checkpoint mode propagation",
+    "Historical exact captured parser distribution restoration",
+    "Preservation of nonactive catalog tasks and pending grammar source"
+  ],
+  "sourceFiles": {
+    ".build/types.ts": {
+      "sha256": "2f093d094cdc1bc2308bc79014f2f4080b073f4df903ee99eb93907206331318",
+      "bytes": 809
+    },
+    ".github/workflows/mermaid-conductor-synthesis.yml": {
+      "sha256": "18a253411b87be07e7ac501e15bd40b6fce2d2984bad7bba037ee0e7186fa80f",
+      "bytes": 31519
+    },
+    "conductor/task-catalog.json": {
+      "sha256": "cb8e31cb67804069b64cbf57b685f2020b5ab0679f273bbc58d58ce61ab4e3e8",
+      "bytes": 92173
+    },
+    "conductor/tasks/T03-09.md": {
+      "sha256": "bdc5664fb6a3bcd54a2e75acfed4a5e2fe169b6eba0a795c116dbf8ebadd1eeb",
+      "bytes": 9442
+    },
+    "conductor/tasks/T03-10.md": {
+      "sha256": "e2f6ac40985bcd5a27bb3807eab3c3367ea3fef80d85e213b80f23e24ea6a765",
+      "bytes": 6059
+    },
+    "package.json": {
+      "sha256": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+      "bytes": 8305
+    },
+    "packages/mermaid/package.json": {
+      "sha256": "0b63b13fa21e38a065e63902fab81f17613b4eb0b180a7a6c220c48f8ceed8a8",
+      "bytes": 4932
+    },
+    "scripts/conductor-task.py": {
+      "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+      "bytes": 31153
+    },
+    "scripts/verify-production-acceptance.py": {
+      "sha256": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+      "bytes": 28069
+    },
+    "skills/mermaid-diagram-synthesizer/SKILL.md": {
+      "sha256": "e0c2d8e1047927a385d2ff73d0cb638abf5c52ad25caacec13b247fdbec99723",
+      "bytes": 13893
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/lib/process.ts": {
+      "sha256": "5a710643484f63a00db51ba84937dd438621cffb15e6fded9d15fd3b64f8a336",
+      "bytes": 2639
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts": {
+      "sha256": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33",
+      "bytes": 5131
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": {
+      "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+      "bytes": 25807
+    },
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+      "bytes": 54924
+    },
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": {
+      "sha256": "046a4aaab0c1f949167ca682edf3a762c376dda936be4a4a93346f753a5eefaf",
+      "bytes": 65415
+    },
+    "skills/mermaid-diagram-synthesizer/tests/production-worker.test.ts": {
+      "sha256": "cc9611679ff493717c84e79205691db1d2607b57d68d8b008c0de4150d01cb78",
+      "bytes": 5070
+    },
+    "tests/test_final_admission.py": {
+      "sha256": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e",
+      "bytes": 35955
+    },
+    "tests/test_synthesis_workflow.py": {
+      "sha256": "2f92f8aa13933ed937c467593573be279bcb80c4caaa5c10f72c884497f7f344",
+      "bytes": 31205
+    }
+  },
+  "testedSourceStillMatchesFrozenReport": true,
+  "testRuns": [
+    {
+      "schemaVersion": 1,
+      "name": "final-controller-worker",
+      "scope": "Independent bounded infrastructure contracts; no native build, provider, browser or production acceptance.",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "tests/production-worker.test.ts",
+        "tests/orchestration.test.ts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/workspace/scratch/275e81ef0fff/review-role1/final-controller-results.json"
+      ],
+      "cwd": "/workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer",
+      "startedAt": "2027-01-02T02:34:55.146726+00:00",
+      "finishedAt": "2027-01-02T02:37:07.539133+00:00",
+      "durationSeconds": 132.393,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/final-controller-worker.log",
+      "logSha256": "429e07e3d28f9906ebdbc80e6cbbc33ddee21f0bfef7f241fa697a7314c3cb1e",
+      "sourceBefore": {
+        "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": {
+          "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+          "bytes": 25807
+        },
+        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+          "sha256": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+          "bytes": 54924
+        },
+        "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts": {
+          "sha256": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33",
+          "bytes": 5131
+        },
+        "skills/mermaid-diagram-synthesizer/scripts/lib/process.ts": {
+          "sha256": "5a710643484f63a00db51ba84937dd438621cffb15e6fded9d15fd3b64f8a336",
+          "bytes": 2639
+        },
+        "skills/mermaid-diagram-synthesizer/tests/production-worker.test.ts": {
+          "sha256": "cc9611679ff493717c84e79205691db1d2607b57d68d8b008c0de4150d01cb78",
+          "bytes": 5070
+        },
+        "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": {
+          "sha256": "046a4aaab0c1f949167ca682edf3a762c376dda936be4a4a93346f753a5eefaf",
+          "bytes": 65415
+        }
+      },
+      "sourceAfter": {
+        "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": {
+          "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+          "bytes": 25807
+        },
+        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+          "sha256": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+          "bytes": 54924
+        },
+        "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts": {
+          "sha256": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33",
+          "bytes": 5131
+        },
+        "skills/mermaid-diagram-synthesizer/scripts/lib/process.ts": {
+          "sha256": "5a710643484f63a00db51ba84937dd438621cffb15e6fded9d15fd3b64f8a336",
+          "bytes": 2639
+        },
+        "skills/mermaid-diagram-synthesizer/tests/production-worker.test.ts": {
+          "sha256": "cc9611679ff493717c84e79205691db1d2607b57d68d8b008c0de4150d01cb78",
+          "bytes": 5070
+        },
+        "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": {
+          "sha256": "046a4aaab0c1f949167ca682edf3a762c376dda936be4a4a93346f753a5eefaf",
+          "bytes": 65415
+        }
+      },
+      "sourcesUnchanged": true
+    },
+    {
+      "schemaVersion": 1,
+      "name": "final-admission",
+      "scope": "Independent bounded infrastructure contracts; no native build, provider, browser or production acceptance.",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_final_admission.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/275e81ef0fff/mermaid",
+      "startedAt": "2027-01-02T02:34:55.147916+00:00",
+      "finishedAt": "2027-01-02T02:35:46.870804+00:00",
+      "durationSeconds": 51.723,
+      "exitCode": 0,
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/final-admission.log",
+      "logSha256": "4d2c8fadbdf834ad3d66011a5d1f686442fa8b75f7c36989d5362dbe9affe013",
+      "sourceBefore": {
+        "scripts/verify-production-acceptance.py": {
+          "sha256": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+          "bytes": 28069
+        },
+        "scripts/conductor-task.py": {
+          "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+          "bytes": 31153
+        },
+        "tests/test_final_admission.py": {
+          "sha256": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e",
+          "bytes": 35955
+        }
+      },
+      "sourceAfter": {
+        "scripts/verify-production-acceptance.py": {
+          "sha256": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+          "bytes": 28069
+        },
+        "scripts/conductor-task.py": {
+          "sha256": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+          "bytes": 31153
+        },
+        "tests/test_final_admission.py": {
+          "sha256": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e",
+          "bytes": 35955
+        }
+      },
+      "sourcesUnchanged": true
+    },
+    {
+      "name": "final-workflow-followup",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_synthesis_workflow.CheckpointValidatorTests",
+        "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_restores_exact_parser_distribution_inputs",
+        "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_or_missing_parser_distribution_inputs",
+        "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_original_archive_bytes",
+        "test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source"
+      ],
+      "cwd": "/workspace/scratch/275e81ef0fff/mermaid/tests",
+      "startedAt": "2027-01-02T02:37:43.861937+00:00",
+      "finishedAt": "2027-01-02T02:37:48.893107+00:00",
+      "durationSeconds": 5.031,
+      "exitCode": 0,
+      "sourcesUnchanged": true,
+      "sourceBefore": {
+        ".github/workflows/mermaid-conductor-synthesis.yml": "18a253411b87be07e7ac501e15bd40b6fce2d2984bad7bba037ee0e7186fa80f",
+        "tests/test_synthesis_workflow.py": "2f92f8aa13933ed937c467593573be279bcb80c4caaa5c10f72c884497f7f344",
+        "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+        "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+        "tests/test_final_admission.py": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e"
+      },
+      "sourceAfter": {
+        ".github/workflows/mermaid-conductor-synthesis.yml": "18a253411b87be07e7ac501e15bd40b6fce2d2984bad7bba037ee0e7186fa80f",
+        "tests/test_synthesis_workflow.py": "2f92f8aa13933ed937c467593573be279bcb80c4caaa5c10f72c884497f7f344",
+        "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+        "scripts/conductor-task.py": "bf728149b8c02df69fc1e2dd0893336ee45e53e409658d212720d21ba3dc1f76",
+        "tests/test_final_admission.py": "6c6929cb6679c33f0704e779f3bca7c8baceae56e6060a44992995c28caacd0e"
+      },
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/final-workflow-followup.log",
+      "logSha256": "98c1b345f64ea2da4c6eaf5fddf88c2bc08875689894bf9e2aa16f0ec7a7046f"
+    },
+    {
+      "name": "final-shared-scope",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "/workspace/scratch/275e81ef0fff/review-role1/final-shared-scope-check.mjs"
+      ],
+      "cwd": "/workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer",
+      "startedAt": "2027-01-02T02:37:43.862724+00:00",
+      "finishedAt": "2027-01-02T02:37:46.251315+00:00",
+      "durationSeconds": 2.389,
+      "exitCode": 0,
+      "sourcesUnchanged": true,
+      "sourceBefore": {
+        "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+        "conductor/task-catalog.json": "cb8e31cb67804069b64cbf57b685f2020b5ab0679f273bbc58d58ce61ab4e3e8"
+      },
+      "sourceAfter": {
+        "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "280928f1ab322a157f5c6924f311259e5e3886acac25fb24ddb619571139059a",
+        "conductor/task-catalog.json": "cb8e31cb67804069b64cbf57b685f2020b5ab0679f273bbc58d58ce61ab4e3e8"
+      },
+      "log": "/workspace/scratch/275e81ef0fff/review-role1/final-shared-scope.log",
+      "logSha256": "03db6c5177b7ea95cf9837b62e273513e05c8b140a170093aa974ada10e8d4b8"
+    }
+  ],
+  "observed": {
+    "controllerAndWorker": {
+      "passed": 79,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0
+    },
+    "finalAdmission": {
+      "passed": 30
+    },
+    "workflowFollowup": {
+      "passed": 5,
+      "checkpointQualificationModeVariants": 4
+    },
+    "namedTestTotal": 114,
+    "sharedOwnership": {
+      "exactFiles": 8,
+      "allowedCases": 16,
+      "rejectedCases": 42,
+      "realResumeCases": 5
+    },
+    "pendingGrammarSource": {
+      "files": 22,
+      "preserved": true,
+      "requestSha256": "7d3a28f711704f41c14b765f8b26cfc66f0a79dcfc880eb4480d89a813c6ab99",
+      "scope": "Source portion only; no provider response applied and complete controller request comparison remains mandatory."
+    }
+  },
+  "catalogPreservation": {
+    "baseTaskCount": 42,
+    "currentTaskCount": 42,
+    "unchangedNonactiveTaskCount": 33,
+    "unchangedNonactiveTaskIds": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06",
+      "T04-10",
+      "T04-11",
+      "T04-12"
+    ],
+    "changedNonactiveTasks": []
+  },
+  "gateSequences": {
+    "grammar": [
+      "ast",
+      "grammar",
+      "fuzz",
+      "isolation",
+      "diagram-tests"
+    ],
+    "layout": [
+      "ast",
+      "grammar",
+      "fuzz",
+      "isolation",
+      "config-types",
+      "diagram-tests",
+      "native-build",
+      "repository-types",
+      "candidate-build",
+      "geometry"
+    ],
+    "quality": [
+      "ast",
+      "grammar",
+      "fuzz",
+      "isolation",
+      "config-types",
+      "diagram-tests",
+      "native-build",
+      "repository-types",
+      "candidate-build",
+      "geometry",
+      "quality"
+    ]
+  },
+  "resolvedFindings": [
+    {
+      "id": "R1-1",
+      "status": "resolved",
+      "evidence": "Complete authoritative runtime/build source and captured physical inputs remain bound; current30-test admission suite passes."
+    },
+    {
+      "id": "R1-2",
+      "status": "resolved",
+      "evidence": "Pre-provider bootstrap remains esbuild-only, preserving intentionally RED source tests until provider implementation."
+    },
+    {
+      "id": "R1-3",
+      "status": "resolved",
+      "evidence": "Layout/quality now require native-build with args [build] after diagram-tests and before repository-types. Native command execution forces CI=true. Controller tests verify ordering and admission rejects missing native-build reports."
+    },
+    {
+      "id": "R1-4",
+      "status": "resolved",
+      "evidence": "Real hosted manifest showed32 parser/dist inputs; independent valid-fixture replay originally failed. Repair adds only packages/parser/dist/ to missing captured-output restoration, retaining exact hash/size checks and historical-source separation. Independent exact-restoration, changed/missing-output rejection and no-authoritative-overwrite regressions pass."
+    }
+  ],
+  "evidenceArtifacts": {
+    "final-controller-worker.json": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-controller-worker.json",
+      "sha256": "43577b8fb5f7a135dc961e67aad5c107042c93d836be00c90fe085996994951d"
+    },
+    "final-controller-results.json": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-controller-results.json",
+      "sha256": "92aceaa5ff05d62a3969ba72b7abddc033a0b2c3d3ad6249fdcb1a0a42fcb661"
+    },
+    "final-controller-worker.log": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-controller-worker.log",
+      "sha256": "429e07e3d28f9906ebdbc80e6cbbc33ddee21f0bfef7f241fa697a7314c3cb1e"
+    },
+    "final-admission.json": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-admission.json",
+      "sha256": "b85baf48f7624e434af68b821fd56cb63bf87876063ac9ba75cedfcd28209606"
+    },
+    "final-admission.log": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-admission.log",
+      "sha256": "4d2c8fadbdf834ad3d66011a5d1f686442fa8b75f7c36989d5362dbe9affe013"
+    },
+    "final-workflow-followup-receipt.json": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-workflow-followup-receipt.json",
+      "sha256": "9ade6bd8c247e7757f9dfebc65a28cb0479f583aaaaffeea8ec6d3c7b14babea"
+    },
+    "final-workflow-followup.log": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-workflow-followup.log",
+      "sha256": "98c1b345f64ea2da4c6eaf5fddf88c2bc08875689894bf9e2aa16f0ec7a7046f"
+    },
+    "final-shared-scope-receipt.json": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-shared-scope-receipt.json",
+      "sha256": "eebc37310c617e4ec0e790ec1ba42dfb90308f6c4dd5e9a46a23e8ee95b18c68"
+    },
+    "final-shared-scope-check.json": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-shared-scope-check.json",
+      "sha256": "6ab68c8c100b7de0202141a63e10051dd180d4d2f9d9815d86a16d5254db1cf8"
+    },
+    "final-shared-scope.log": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/final-shared-scope.log",
+      "sha256": "03db6c5177b7ea95cf9837b62e273513e05c8b140a170093aa974ada10e8d4b8"
+    },
+    "parser-dist-historical-reopen.json": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/parser-dist-historical-reopen.json",
+      "sha256": "6aa82519f0db2e5071ff9ca284e34e1cb9d38e77620d7d09bb2b0df2f0c21ac6"
+    },
+    "parser-dist-reopen-tests.patch": {
+      "path": "/workspace/scratch/275e81ef0fff/review-role1/parser-dist-reopen-tests.patch",
+      "sha256": "89ea5a9541d89e1cdcce041e088743640053400fd9ee3a3d8d4a5a4897952bdf"
+    }
+  },
+  "productionAccepted": false,
+  "providerResponseAppliedByReviewer": false,
+  "nativeBuildExecutedByReviewer": false,
+  "browserExecutedByReviewer": false,
+  "limitations": [
+    "This is a control/provenance review, not actual production qualification.",
+    "Full native builds, actual sequential provider stages, browser/visual gates and hosted checks remain necessary and were not replaced by these contract tests.",
+    "Geometry/visual implementation changes and provider-generated production implementation are outside this role1 follow-up scope."
+  ],
+  "nextAction": "Proceed with actual hosted provider/controller execution and retain exact-commit native gate receipts; any change to reviewed implementation bytes requires a scoped recheck."
+}

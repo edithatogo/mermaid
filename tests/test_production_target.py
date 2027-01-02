@@ -2,6 +2,7 @@
 
 These are catalog wiring regressions, not production execution receipts.
 """
+import importlib.util
 import json
 from pathlib import Path
 import unittest
@@ -36,6 +37,28 @@ class ProductionTargetTests(unittest.TestCase):
         task = next(task for task in tasks if task['id'] == 'T03-10')
         for name in ('01-basic-use-cases', '02-system-boundaries', '06-uml-relationships'):
             self.assertIn(f'e2e/diagrams/usecase/nightly-check/{name}.mmd', task['inputs'])
+
+    def test_browser_acceptance_checks_native_source_before_rendering(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-10')
+        verifier = 'scripts/verify-native-examples.py'
+        self.assertIn(verifier, task['inputs'])
+        self.assertEqual(task['verify'][0][:2], ['python3', verifier])
+        self.assertIn('--examples', task['verify'][0])
+        for name in ('01-basic-use-cases', '02-system-boundaries', '06-uml-relationships'):
+            self.assertIn(f'e2e/diagrams/usecase/nightly-check/{name}.mmd', task['verify'][0])
+
+    def test_task_runner_admits_only_the_named_native_source_gate(self):
+        spec = importlib.util.spec_from_file_location('native_gate_task_runner',
+                                                      ROOT / 'scripts/conductor-task.py')
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        self.assertTrue(runner.safe_argv(['python3', 'scripts/verify-native-examples.py',
+                                         '--root', '.']))
+        self.assertFalse(runner.safe_argv(['python3', 'scripts/unlisted-helper.py',
+                                          '--root', '.']))
+        self.assertFalse(runner.safe_argv(['python3', 'scripts/verify-native-examples.py',
+                                          '-c', 'print(1)']))
 
 
 if __name__ == '__main__':

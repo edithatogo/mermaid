@@ -18,6 +18,7 @@ import {
   applyProposal,
   assertAllowedPath,
   currentStageFiles,
+  existingProductionRenderingFiles,
   invokeWorker,
   preserveExistingWiring,
   sha256,
@@ -157,7 +158,8 @@ export async function dirtyFiles(root: string): Promise<string[]> {
 export async function validateResumeChanges(
   root: string,
   name: string,
-  pending: Metadata['pendingChanges']
+  pending: Metadata['pendingChanges'],
+  existingProduction = false
 ): Promise<void> {
   const expected = new Map((pending ?? []).map((file) => [file.path, file.sha256]));
   for (const filename of await dirtyFiles(root)) {
@@ -173,7 +175,7 @@ export async function validateResumeChanges(
         'packages/mermaid/src/config.type.ts',
       ].includes(filename)
     ) {
-      assertAllowedPath(name, 'quality', filename);
+      assertAllowedPath(name, 'quality', filename, existingProduction);
     }
     let actual: string | null = null;
     try {
@@ -540,7 +542,12 @@ function stageInstructions(
     return `${common}\nCreate parser/${name}.tokens.ts, .lexer.ts, .parser.ts, .visitor.ts, ${name}ModelBuilder.ts, ${name}.chevrotain.ts, plus ${name}Types.ts, ${name}Db.ts, validation/adapter.ts and validation/manifest.json. The adapter must implement the supplied GrammarAdapter contract, support all seven mandatory coverage cases and serialize snapshots. Manifest adapter paths are repository relative. Import harness types/fast-check through the installed skill package where needed. Use CstParser constructor self-analysis exactly once and no skipped validations. Parser, DB and adapter code must not import D3 or rendering code. Use a lexical and syntactic invalid case. Expose snapshot() as plain JSON including all accessibility metadata.${integration}`;
   }
   if (stage === 'layout') {
-    return `${common}\nCreate ${name}Renderer.ts, styles.ts, ${name}Diagram.ts and ${name}Detector.ts. Use D3/classic and Rough.js/handDrawn through live helpers, theme-only colours, measured text and setupViewPortForSVG. Wire only the new detector import/registration in packages/mermaid/src/diagram-api/diagram-orchestration.ts and only this diagram's config in packages/mermaid/src/schemas/config.schema.yaml. Name the diagram's schema definition <PascalName>Config or <PascalName>DiagramConfig, and use a $ref to that definition. If its configuration needs base or nested defaults, append only '${name}' to MERMAID_CONFIG_DIAGRAM_KEYS in .build/jsonSchema.ts; preserve every other key and all default-generation logic. This optional third wiring edit is narrowly allowed for the live Mermaid defaults registry. No runtime imports from other diagram folders. Emit data-node-id on each node, data-source/data-target on each edge and a stable containing shape for labels. Update validation/manifest.json browser fixtures for ordinary, long-label and Unicode diagrams, with minimum node/label counts >=1 and expected nonzero edges for directed graphs. Include accTitle/accDescr in rendered examples; accessible SVG role must be graphics-document. Do not put telemetry in product UI. Existing wiring must be preserved except the scoped detector, configuration and default-key additions.`;
+    const ownedShapes =
+      kind === 'existing-production' ? existingProductionRenderingFiles(name) : [];
+    const sharedOwnership = ownedShapes.length
+      ? ` This production profile also owns exactly these native shape helpers and tests: ${ownedShapes.join(', ')}. Preserve every native shape variant and acceptance assertion. Repair real glyph intersection in its owning helper; do not use an invisible layout rectangle as measured geometry or edge attachment.`
+      : '';
+    return `${common}${sharedOwnership}\nCreate ${name}Renderer.ts, styles.ts, ${name}Diagram.ts and ${name}Detector.ts. Use D3/classic and Rough.js/handDrawn through live helpers, theme-only colours, measured text and setupViewPortForSVG. Wire only the new detector import/registration in packages/mermaid/src/diagram-api/diagram-orchestration.ts and only this diagram's config in packages/mermaid/src/schemas/config.schema.yaml. Name the diagram's schema definition <PascalName>Config or <PascalName>DiagramConfig, and use a $ref to that definition. If its configuration needs base or nested defaults, append only '${name}' to MERMAID_CONFIG_DIAGRAM_KEYS in .build/jsonSchema.ts; preserve every other key and all default-generation logic. This optional third wiring edit is narrowly allowed for the live Mermaid defaults registry. No runtime imports from other diagram folders. Emit data-node-id on each node, data-source/data-target on each edge and a stable containing shape for labels. Update validation/manifest.json browser fixtures for ordinary, long-label and Unicode diagrams, with minimum node/label counts >=1 and expected nonzero edges for directed graphs. Include accTitle/accDescr in rendered examples; accessible SVG role must be graphics-document. Do not put telemetry in product UI. Existing wiring must be preserved except the scoped detector, configuration and default-key additions.`;
   }
   return `${common}\nHarden the production code against gate diagnostics. Add packages/mermaid/src/docs/syntax/${name}.md with syntax, examples, accessibility and limitations, and .changeset/conductor-${name}.md with a mermaid minor changeset. Follow the existing packages/mermaid/src/docs/.vitepress/betaDiagrams.ts registry and betaDiagrams.spec.ts contract: beta syntax pages require the canonical fenced warning, with an opening \`\`\`warning fence, a line stating the diagram is in beta and describing the caveat, and a closing \`\`\` fence. Preserve the beta registry and its tests. Add browser.securityInputs containing syntactically valid label payloads for <img src=x onerror=alert(1)>, javascript:, and __proto__. At least one adversarial source must render safely in each strict/loose level. Keep the bundle and browser module paths set by the orchestrator. All eight look/theme cells, contrast, axe, geometry, prototype safety and measured bundle growth must pass. Rendering must not silently claim unsupported transforms, clips or contrast backgrounds were measured.`;
 }
@@ -782,7 +789,12 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
       ) {
         throw new Error('Resume requires the original diagram name and exact specification.');
       }
-      await validateResumeChanges(root, options.name, metadata.pendingChanges);
+      await validateResumeChanges(
+        root,
+        options.name,
+        metadata.pendingChanges,
+        qualificationKind(metadata) === 'existing-production'
+      );
       if (metadata.status === 'completed') {
         return {
           status: 'completed',
@@ -1052,6 +1064,11 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
               'vitest',
               'run',
               `packages/mermaid/src/diagrams/${options.name}`,
+              ...(stage !== 'grammar' && qualificationKind(metadata) === 'existing-production'
+                ? existingProductionRenderingFiles(options.name).filter((filename) =>
+                    filename.endsWith('.spec.ts')
+                  )
+                : []),
               ...(stage === 'quality'
                 ? ['packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts']
                 : []),
@@ -1059,6 +1076,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           });
           if (stage !== 'grammar') {
             gates.push(
+              { gate: 'native-build', args: ['build'] },
               { gate: 'repository-types', args: ['test:check:tsc'] },
               {
                 gate: 'candidate-build',
@@ -1266,7 +1284,12 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           'packages/mermaid/src/config.type.ts',
         ].includes(filename)
       ) {
-        assertAllowedPath(options.name, 'quality', filename);
+        assertAllowedPath(
+          options.name,
+          'quality',
+          filename,
+          qualificationKind(metadata) === 'existing-production'
+        );
       }
       let digest: string | null = null;
       try {

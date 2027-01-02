@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /workspace/scratch/275e81ef0fff/usecase-provider-grammar2
+
+ ❯ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts (4 tests | 4 failed) 8ms
+     × binds interleaved parsing and accessible metadata to the supplied database 4ms
+     × resets every field without mutating another instance and is reusable 1ms
+     × reports a real source location and clears partial state for usecase-beta
+actor @ 1ms
+     × reports a real source location and clears partial state for usecase-beta
+actor A("unterminated 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts > production usecase instance isolation > binds interleaved parsing and accessible metadata to the supplied database
+TypeError: createUsecaseDb is not a function
+ ❯ packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts:21:19
+     19| describe('production usecase instance isolation', () => {
+     20|   it('binds interleaved parsing and accessible metadata to the supplie…
+     21|     const first = createUsecaseDb();
+       |                   ^
+     22|     const second = createUsecaseDb();
+     23|     await Promise.all([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts > production usecase instance isolation > resets every field without mutating another instance and is reusable
+TypeError: createUsecaseDb is not a function
+ ❯ packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts:43:19
+     41|
+     42|   it('resets every field without mutating another instance and is reus…
+     43|     const first = createUsecaseDb();
+       |                   ^
+     44|     const second = createUsecaseDb();
+     45|     const firstParser = createUsecaseParser(first);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts > production usecase instance isolation > reports a real source location and clears partial state for usecase-beta
+actor @
+ FAIL  |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts > production usecase instance isolation > reports a real source location and clears partial state for usecase-beta
+actor A("unterminated
+TypeError: createUsecaseDb is not a function
+ ❯ packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts:60:18
+     58|     'reports a real source location and clears partial state for %s',
+     59|     async (source) => {
+     60|       const db = createUsecaseDb();
+       |                  ^
+     61|       const parser = createUsecaseParser(db);
+     62|       await parser.parse(storefront);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  4 failed | 255 passed (259)
+   Start at  13:05:26
+   Duration  36.36s (transform 5.82s, setup 207ms, import 8.84s, tests 14.25s, environment 8.53s)
+

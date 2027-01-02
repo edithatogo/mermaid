@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "scope": "Reusable composite glyph and external plain-HTML/SVG label measurement harness; synthetic contract fixtures only",
+  "observedAtUtc": "2027-01-02T02:17:03.639125+00:00",
+  "workspaceHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "sourceState": "Uncommitted working-tree edits; exact per-file digests below. No commit or push performed by this lane.",
+  "productionAcceptance": false,
+  "independentReview": false,
+  "runtime": {
+    "node": "v24.24.0",
+    "playwright": "1.65.1",
+    "browser": "159.0.8154.6",
+    "requestedExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-cache/chromium-1255/chrome-linux64/chrome",
+    "browserCache": "/workspace/scratch/275e81ef0fff/browser-runtime-cache"
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "sha256": "8c1f0925827ee035b6f55e05c32c94fd62418e32d3adbfcc5d22d337f33549f9"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "3c768f5684073c729af5b36481e21c727fdf87815f9b1db728c863ffe4b37352"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "sha256": "97f102c2983e3389a2f2a3ab4f8cf3833016d85e21515433a718ce17744c2c94"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "sha256": "9b38d1ea7e9f69b793fd1b9e6d8ab385465c3742d3c8c0451bd63134af8e77bb"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "sha256": "2d42d6ab82b01d68b2e151754b4dc6a35807df09e347767bb75ee23bac4a2efa"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts",
+      "sha256": "4b85e62f50c096b84a542c19280ab34bab97d5d9680cf6eb172d9067a7e1d3ab"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
+      "sha256": "ec4875a0b41f75ee797e604b0ac2bdf0efc73ea096bce50eac6e8caf9b174bd5"
+    },
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "ec126d44e353c2e53390a035e85be04f68428960793e73bb845fe218ebf2960d"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/red.log",
+      "sha256": "78dbdddcd2867671e4b6b5ecfbf17c14fdb39353d0cab0d7f52a941d6e989935"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/bounds-red.log",
+      "sha256": "8851a2bf59a4dc265406420126e8daac10f8e70001171e4ae086c4eb2adbf51a"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/background-red.log",
+      "sha256": "7d6531d264b0c79e07cbe94f2871bfe3743962243f0a9795d866e12df35cf959"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/internal-stroke-red.log",
+      "sha256": "ef07b8dfe207024a32fe591bebe65302ca98d2a41238a7fa1d6075536cfd7332"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/html-paint-red.log",
+      "sha256": "5ccdde732015c1be4b748701395867472a3d0945d709ab83e5146e232b482b5a"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/regression-2.log",
+      "sha256": "b5e3e2796e072d10e047bed10549192d25ac77854a1eea32df7b438a77c0d351"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/final-green.log",
+      "sha256": "dc803b71ecb76cab4895f5d161865294f86ef950ebb4ff31327a0cc3affa12c0"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/final-typecheck.log",
+      "sha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/final-format.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/runtime.json",
+      "sha256": "abb7f0574dbe9a7b47b9e928679014c475aff5f9cf1a3cbe445f9c84e292a9a8"
+    }
+  ],
+  "verification": {
+    "command": "RUN_BROWSER_TESTS=1 PLAYWRIGHT_BROWSERS_PATH=/workspace/scratch/275e81ef0fff/browser-runtime-cache npm test -- --reporter=verbose tests/composite-geometry.test.ts tests/geometry.test.ts tests/quality-core.test.ts tests/browser-serialization.test.ts tests/quality.test.ts tests/browser-cli-runtime.test.ts",
+    "cwd": "/workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer",
+    "filesPassed": 6,
+    "testsPassed": 150,
+    "testsSkipped": 0,
+    "newCompositeTestsPassed": 26,
+    "actualChromiumIncludes": [
+      "composite fill/stroke parts",
+      "external SVG labels",
+      "plain HTML text ranges and solid backgrounds",
+      "all eight preexisting quality fixture cells",
+      "both preexisting security policies"
+    ],
+    "typecheck": "pass",
+    "scopedPrettier": "pass",
+    "scopedGitDiffCheck": "pass",
+    "vmOnlyMock": "browser-cli-runtime.test.ts received only missing DOM API stubs (contains, HTMLElement, mixBlendMode, foreignObject query); assertions unchanged; VM serialization is not browser acceptance."
+  },
+  "requiredProductionAnnotations": [
+    "data-geometry=\"composite\" on the actual semantic actor node with stable node identity",
+    "data-label-placement=\"external\" on each external visible actor text/HTML label, preserving its actual enclosing node",
+    "Explicit selector coverage for every visible plain HTML label, e.g. text,[data-audit-html-label]",
+    "Existing edge/title owner attributes and stable edge source/target identities",
+    "Actual glyph paint uses supported solid round-cap/round-join stroke geometry; no invisible layout rectangle as a connection boundary",
+    "Actual DOM parent/child hierarchy, not invented ancestry metadata, for intentional containment"
+  ],
+  "remainingProductionIntegration": [
+    "Provider must repair actor intersection to actual painted glyph geometry without changing actor semantics.",
+    "Native arrowhead endpoint measurement is not implemented in this frozen revision: legacy edge sampling uses path endpoints. Source inspection confirms arrow_point pull-back4px and extension17.25px. Actual rendered marker tip requires a separately qualified marker geometry adapter. Do not remove markers, move paths into nodes, apply unverified fixed offsets, or claim production acceptance from this harness receipt."
+  ],
+  "preservedGates": [
+    "2px endpoint tolerance",
+    "4.5:1 normal and3:1 qualifying large text contrast",
+    "all8 theme/look cells",
+    "fixed existing performance/bundle budgets",
+    "actual browser requirement",
+    "unsupported paint/transform/clip failures"
+  ],
+  "notes": [
+    "No production diagram/shared renderer/controller/task catalogue/admission auditor changes.",
+    "No dependencies added.",
+    "Completed source is ready for independent review, not self-approved."
+  ]
+}

@@ -1,0 +1,11 @@
+test_existing_production_mode_reaches_checkpoint_validator (test_synthesis_workflow.CheckpointValidatorTests.test_existing_production_mode_reaches_checkpoint_validator)
+Run the workflow's real Node wrapper against a recording module. ... ok
+test_reopen_restores_exact_parser_distribution_inputs (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_restores_exact_parser_distribution_inputs) ... ok
+test_reopen_rejects_changed_or_missing_parser_distribution_inputs (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_or_missing_parser_distribution_inputs) ... ok
+test_reopen_rejects_changed_original_archive_bytes (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_original_archive_bytes) ... ok
+test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.840s
+
+OK

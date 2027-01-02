@@ -1,0 +1,79 @@
+[
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts",
+    "requestSha256": "48e92d96c40f9e81bd8c267955e016049277f53fed48a069c755cc1d69201066",
+    "beforeExpectCalls": 23,
+    "afterExpectCalls": 23,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+    "requestSha256": "240424a33beda414d7de8ef0e5e80b17a951ad8a19ad4d486c66f824b8cfec2f",
+    "beforeExpectCalls": 5,
+    "afterExpectCalls": 5,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts",
+    "requestSha256": "b5c7610c8563713cc8f2973b3a6c020df61617311cfd4c031b45f05d3b6e11d8",
+    "beforeExpectCalls": 18,
+    "afterExpectCalls": 18,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+    "requestSha256": "2615e44d317bb45b7a35d2be874642825c275698c62cc8f72190a0d6d90cc76d",
+    "beforeExpectCalls": 23,
+    "afterExpectCalls": 23,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+    "requestSha256": "eef23d76d9f2fde66e8b313f50c10568b459444f114d6e35d6e648f9a7d5616e",
+    "beforeExpectCalls": 2,
+    "afterExpectCalls": 2,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+    "requestSha256": "146f5179654091d530a7263c6f1aa766498710592e42ced5c62fa8289ae1186a",
+    "beforeExpectCalls": 98,
+    "afterExpectCalls": 98,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+    "requestSha256": "240fdb7f10f5d27b9b201b55420e0e2fa9fe7e53054421e4a0ff108f94e0f928",
+    "beforeExpectCalls": 132,
+    "afterExpectCalls": 132,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+    "requestSha256": "141b9ecedf54b5906315d9db43f2beef995f9d289e2514cf867d9a69d3ca0513",
+    "beforeExpectCalls": 31,
+    "afterExpectCalls": 31,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+    "requestSha256": "fb534a7ab4077c10b595f79edb7e9271adfe1e4ca9a0a9cffa2ce42097b7df1e",
+    "beforeExpectCalls": 21,
+    "afterExpectCalls": 21,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+    "requestSha256": "ef9f11d382deac39676f6966d57afac630347e6a8170ae537cbdf0659dc52a8a",
+    "beforeExpectCalls": 20,
+    "afterExpectCalls": 20,
+    "retainedOrAdded": true
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+    "requestSha256": "9163fecdf288c3b6d77a9afe881a29c51d7f7e46eff6a4059c5a64dddc3a5903",
+    "beforeExpectCalls": 20,
+    "afterExpectCalls": 20,
+    "retainedOrAdded": true
+  }
+]

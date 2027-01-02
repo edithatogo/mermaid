@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "scope": "Frozen composite glyph, external SVG/HTML label, and actual marker terminal paint harness refinement",
+  "observedAtUtc": "2027-01-02T02:36:05.921234+00:00",
+  "workspaceHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "sourceState": "Uncommitted working-tree source, frozen with per-file hashes. No commit or push performed by this lane.",
+  "productionAcceptance": false,
+  "independentReview": false,
+  "runtime": {
+    "node": "v24.24.0",
+    "playwright": "1.65.1",
+    "browser": "159.0.8154.6",
+    "requestedExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-cache/chromium-1255/chrome-linux64/chrome",
+    "browserCache": "/workspace/scratch/275e81ef0fff/browser-runtime-cache"
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "sha256": "c847bb9b989bac6b1db25bd3026096ce8ae57c2568c548a50ca7419a08bc657c"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "cdb2f5842ead38112e3646298e8bc0e68b177551dd7015315167fda77806f62a"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "sha256": "64540cec4bf90991d8e1f73d3e055cd2697b49a8ae381bd69e3607250d2caaa1"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "sha256": "9b38d1ea7e9f69b793fd1b9e6d8ab385465c3742d3c8c0451bd63134af8e77bb"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "sha256": "2d42d6ab82b01d68b2e151754b4dc6a35807df09e347767bb75ee23bac4a2efa"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts",
+      "sha256": "4b85e62f50c096b84a542c19280ab34bab97d5d9680cf6eb172d9067a7e1d3ab"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
+      "sha256": "fd3af097f0a7f81a1cc100d3e545cd63aed786d1844edaf93f7c51810fd4f377"
+    },
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "sha256": "bc06a743ab689f6c6546aa93c3ca649538e947a776d95dcf7b4ceffa4966ee49"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/composite-receipt.json",
+      "sha256": "18284aeaf3c20a44d8f56fe5e88c4cdd5fe82c4c37ec6e42938db13434261663"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-red.log",
+      "sha256": "0db5ca9a4b44dfd36116ede363c8ae726da8b4e304a1229f39743f5d87fd925f"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-first-implementation.log",
+      "sha256": "dfe1560647192fcc05d43e9e17a246422529c980f961dd0be20b76c8d81e8a54"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-integrity-red.log",
+      "sha256": "06f0471927b2e3406366fc4e126e932c6c738ec1b7f41a30e61d02296840adbe"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-circle-red.log",
+      "sha256": "820a6f9121286f2d7aefdfb247389fe13c61417bc1569a6d553d9c2f8a66bca1"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-green.log",
+      "sha256": "58cc9a417d61480fece9efae443c71b4c3e42ecf939ecbe8154d7f4e380845ab"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-typecheck.log",
+      "sha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-format.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/runtime.json",
+      "sha256": "abb7f0574dbe9a7b47b9e928679014c475aff5f9cf1a3cbe445f9c84e292a9a8"
+    }
+  ],
+  "verification": {
+    "command": "RUN_BROWSER_TESTS=1 PLAYWRIGHT_BROWSERS_PATH=/workspace/scratch/275e81ef0fff/browser-runtime-cache npm test -- --reporter=verbose tests/composite-geometry.test.ts tests/marker-geometry.test.ts tests/geometry.test.ts tests/quality-core.test.ts tests/browser-serialization.test.ts tests/quality.test.ts tests/browser-cli-runtime.test.ts",
+    "cwd": "/workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer",
+    "filesPassed": 7,
+    "testsPassed": 180,
+    "testsSkipped": 0,
+    "newCompositeTestsPassed": 26,
+    "newMarkerTestsPassed": 30,
+    "typecheck": "pass",
+    "scopedPrettier": "pass",
+    "scopedGitDiffCheck": "pass",
+    "actualBrowser": "New marker/composite tests use live Chromium. Preexisting all8-cell quality/security browser regressions were enabled and passed. VM serialization tests are separately identified and are not browser acceptance."
+  },
+  "tdd": {
+    "compositeInitial": "red.log:13failed/1passed; frozen150/150 receipt and source preserved in composite-freeze/.",
+    "markerInitial": "marker-red.log:24failed/1passed.",
+    "markerIntegrity": "marker-integrity-red.log:1failed/28passed; nonfinite claimed paint opacity rejected after correction.",
+    "markerCircle": "marker-circle-red.log:1failed/29passed; rotated circle terminal corrected using analytic curve/viewport intersections."
+  },
+  "providerFacingContract": {
+    "nodes": "Actual semantic node data-geometry=\"composite\"; every actual visible fill/stroke part is sampled. Invisible layout rectangles never supply paint or endpoint geometry.",
+    "labels": "Actual selected external text carries data-label-placement=\"external\" and remains enclosed by its owning composite node. Every visible SVG and plain-HTML label is selected; HTML background paint is measured. Existing edge/title ownership remains mandatory.",
+    "markers": "Raw edge.start/end remain path endpoints. Optional startMarker/endMarker hold actual local-reference identity, terminal point, screen-space painted parts/bounds, finite error, units and orientation. No provider marker offsets/annotations are required.",
+    "endpointRule": "Actual marker terminal paint is used when present, otherwise path endpoint. Node and marker uncertainty are added under the unchanged2px rule."
+  },
+  "supportedMarkerGeometry": [
+    "Native point/extension/circle/cross shapes",
+    "Solid convex fills and line-based stroke outlines with miter/round/bevel joins and supported caps",
+    "Continuous zero-gap dash pattern used by native point markers",
+    "Actual computed CSS path data",
+    "Local marker references, markerUnits, numeric/pixel refs and sizes, viewBox/alignment, auto/auto-start-reverse/numeric orient, edge CTM",
+    "Rectangular native marker-viewport clipping and explicit visible overflow",
+    "Analytic circular terminal/intersection candidates checked using actual browser fill/stroke hit tests"
+  ],
+  "failClosedMarkerLimits": [
+    "External/ambiguous/missing references",
+    "Gapped strokes, gradients/patterns and unsupported effects",
+    "Arbitrary clip paths/masks/filters",
+    "Nested/child transforms, nested marker paint and animations",
+    "Curved marker path definitions or nonconvex/compound fills",
+    "Unsupported terminal tangent commands such as arcs",
+    "Unsupported length units, including percentage marker lengths"
+  ],
+  "remainingProductionIntegration": [
+    "Actual provider must annotate production node/text ownership and replace invisible actor layout-rectangle intersection with the real glyph boundary.",
+    "Production diagrams, required native/browser/visual qualification, exact-commit publication and independent review remain root-owned work. Synthetic contract fixtures do not count toward production acceptance."
+  ],
+  "preservedGates": [
+    "2px endpoint tolerance",
+    "4.5:1 normal and3:1 qualifying large text contrast",
+    "all8 theme/look cells",
+    "fixed existing performance/bundle budgets",
+    "actual browser requirement",
+    "unsupported paint/transform/clip failures"
+  ],
+  "notes": [
+    "No production diagram/shared renderer/controller/task catalogue/admission auditor edits.",
+    "No dependencies added.",
+    "Extra mock-only browser-cli-runtime.test.ts API update explicitly authorized by parent; assertions retained.",
+    "Source/interfaces frozen for independent review; no self-approval."
+  ]
+}

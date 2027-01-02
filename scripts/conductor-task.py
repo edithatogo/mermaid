@@ -44,6 +44,7 @@ def safe_argv(argv: list[str]) -> bool:
             'scripts/conductor-doctor.py', 'scripts/conductor-task.py',
             'scripts/acceptance-preflight.py', 'scripts/generate-task-pages.py',
             'scripts/verify-production-acceptance.py', 'scripts/manifest-overlay.py',
+            'scripts/verify-native-examples.py',
         ) and not any(a in ('-c', '--eval', '-e') for a in args[1:])
     if exe == 'bash':
         return len(args) >= 2 and args[0] == '-n' and all(relpath(a) for a in args[1:])

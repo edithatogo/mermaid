@@ -87,13 +87,29 @@ export function auditContrast(sample: GeometrySample): {
     try {
       let background = canvas;
       // DOM order follows painting order. Only fully containing outlines may provide a label background.
-      const containing = [...sample.nodes, ...(sample.labelContainers ?? [])].filter((node) =>
-        polygonContains(node.polygon, label.polygon)
-      );
+      const containing = [...sample.nodes, ...(sample.labelContainers ?? [])]
+        .flatMap((node) =>
+          'parts' in node && node.parts !== undefined
+            ? node.parts
+                .filter((part) => part.kind === 'fill')
+                .map((part) => ({
+                  polygon: part.points,
+                  fill: part.color,
+                  opacity: part.opacity,
+                }))
+            : [node]
+        )
+        .filter((node) => polygonContains(node.polygon, label.polygon));
       for (const node of containing) {
         const fill = parseColor(node.fill);
         fill.a *= node.opacity;
         background = composite(fill, background);
+      }
+      for (const layer of label.htmlBackgrounds ?? []) {
+        if (!polygonContains(layer.polygon, label.polygon)) {
+          throw new Error('HTML background does not fully cover the measured label text.');
+        }
+        background = composite(parseColor(layer.color), background);
       }
       const fill = parseColor(label.fill);
       fill.a *= label.opacity;

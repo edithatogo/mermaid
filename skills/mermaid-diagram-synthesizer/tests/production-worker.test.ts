@@ -65,3 +65,52 @@ describe('Existing production grammar transaction', () => {
     await expect(applyProposal(root, 'sample', 'grammar', proposal, true)).rejects.toThrow(/Stale/);
   });
 });
+
+describe('Existing production shared rendering ownership', () => {
+  const shared = 'packages/mermaid/src/rendering-util/rendering-elements/shapes/';
+
+  it.each(['layout', 'quality'] as const)(
+    'admits only the declared native Usecase shapes in explicit %s mode',
+    (stage) => {
+      for (const filename of ['usecaseActor.ts', 'usecaseShapes.spec.ts']) {
+        expect(() => assertAllowedPath('usecase', stage, shared + filename, true)).not.toThrow();
+        expect(() => assertAllowedPath('usecase', stage, shared + filename)).toThrow();
+        expect(() => assertAllowedPath('sample', stage, shared + filename, true)).toThrow();
+        expect(() => assertAllowedPath('usecase', 'grammar', shared + filename, true)).toThrow();
+      }
+      expect(() =>
+        assertAllowedPath('usecase', stage, shared + 'usecaseUnowned.ts', true)
+      ).toThrow();
+      expect(() => assertAllowedPath('usecase', stage, shared + 'rect.ts', true)).toThrow();
+    }
+  );
+
+  it('supplies exact shared source and applies its content precondition atomically', async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), 'production-shared-worker-'));
+    roots.push(root);
+    const filename = shared + 'usecaseActor.ts';
+    const content = 'export const actor = originalActor;\n';
+    await mkdir(path.dirname(path.join(root, filename)), { recursive: true });
+    await writeFile(path.join(root, filename), content);
+    expect(await currentStageFiles(root, 'usecase', 'grammar', true)).toEqual([]);
+    expect(await currentStageFiles(root, 'usecase', 'layout')).toEqual([]);
+    expect(await currentStageFiles(root, 'usecase', 'layout', true)).toEqual([
+      { path: filename, content, sha256: sha256(content) },
+    ]);
+    const proposal = {
+      summary: 'Attach edges to the visible native actor glyph.',
+      files: [
+        {
+          path: filename,
+          content: 'export const actor = measuredActor;\n',
+          previousSha256: sha256(content),
+        },
+      ],
+    };
+    await expect(applyProposal(root, 'usecase', 'layout', proposal)).rejects.toThrow();
+    await expect(applyProposal(root, 'usecase', 'layout', proposal, true)).resolves.toEqual([
+      filename,
+    ]);
+    await expect(applyProposal(root, 'usecase', 'layout', proposal, true)).rejects.toThrow(/Stale/);
+  });
+});
