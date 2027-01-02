@@ -1,0 +1,3592 @@
+{
+  "schemaVersion": 1,
+  "runId": 53319876297,
+  "sourceCommit": "c10f6514762ce7debdadac62f5f8052945245b85",
+  "matrices": [
+    {
+      "taskId": "T03-10",
+      "gate": "quality-matrix",
+      "startedAt": "2027-01-02T16:01:17.500Z",
+      "finishedAt": "2027-01-02T16:03:20.460Z",
+      "elapsedSeconds": 122.96,
+      "cellCount": 56,
+      "expectedCells": 56,
+      "concurrencyLimit": 2,
+      "seed": 20261118,
+      "zeroViolations": true,
+      "minimumContrast": 5.349398888896999,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "browserVersion": "159.0.8154.6"
+    },
+    {
+      "taskId": "T04-08",
+      "gate": "verify-quality-matrix",
+      "startedAt": "2027-01-02T16:14:53.592Z",
+      "finishedAt": "2027-01-02T16:16:57.382Z",
+      "elapsedSeconds": 123.79,
+      "cellCount": 56,
+      "expectedCells": 56,
+      "concurrencyLimit": 2,
+      "seed": 20261118,
+      "zeroViolations": true,
+      "minimumContrast": 5.349398888896999,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "browserVersion": "159.0.8154.6"
+    }
+  ],
+  "aggregateGateOrder": [
+    "lint-diagram-ast",
+    "verify-grammar",
+    "fuzz-grammar",
+    "verify-db-isolation",
+    "verify-svg-geometry",
+    "verify-quality-matrix"
+  ],
+  "aggregateReportedSpanSeconds": 193.668,
+  "commandTimeoutSeconds": 240,
+  "aggregateTimingScope": "First wrapper gate start through final wrapper finish; successful native command also remained under the unchanged 240-second process deadline.",
+  "currentCapturePairsVerified": 133,
+  "captureChecks": [
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/0.svg",
+        "sha256": "4b2546e0c9420b8d7b981919ec296369754828c06f2000a2a332896018a74263",
+        "bytes": 22227
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/0.sample.json",
+        "sha256": "215dcec4af7fb1c97e2410fe114d01699f6c9eca1071f8d16fbfaaec28827f59",
+        "bytes": 78282
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/1.svg",
+        "sha256": "90e0acd36cd828e9b87c6c1e799a9d123327f3d7bffee59c23b3ef4e5cdf376b",
+        "bytes": 30656
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/1.sample.json",
+        "sha256": "92f34468048a55d60fd002a85bbd99d32bb55ab49fc0376bffc537690904e703",
+        "bytes": 99928
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/2.svg",
+        "sha256": "b9c7f93c03d885c2202fa3a3001c0b2709f783c9c66a07adaaf82babfc6b57bf",
+        "bytes": 23712
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/2.sample.json",
+        "sha256": "3c7a15dd8d96b78f4a6b98b2d7fe7c1b9e20bc7fe40c01eefccc64468d2d8c0f",
+        "bytes": 91123
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/3.svg",
+        "sha256": "2fffb6d6b61df77183fc3458ccff91e2d905d5109750146ffc4c1334db8c6f3b",
+        "bytes": 26875
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/3.sample.json",
+        "sha256": "f8d27b92264652f578d76fa3c1329d4e87868666200c6e3c4b4a34baf0206eda",
+        "bytes": 407601
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/4.svg",
+        "sha256": "6c2c198d60a90cf494e10049c7370161a7f1e0ab9ab2fba01e6743ca49276696",
+        "bytes": 29196
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/4.sample.json",
+        "sha256": "998e92d5449ce6c57581aa296eb702c6721a97d2d3f4ec162461bd114ca6dc3d",
+        "bytes": 61701
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/5.svg",
+        "sha256": "5441b54b2fb6a259329b889f8491dba10eeb333224fc31f41687e6cb3c8d3970",
+        "bytes": 24083
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/5.sample.json",
+        "sha256": "0b99e56f67bae90585a52edc64a545d04458671225ca672482614c5a86d1a22f",
+        "bytes": 118828
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/6.svg",
+        "sha256": "bde19c83a46529c0c2292c368fb3a0612af08f3c8748597a3da5431052b4b7b0",
+        "bytes": 21469
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2db81f76-77f9-4bbb-84e1-b436856527e2/6.sample.json",
+        "sha256": "2b8fd930b187e79c5ed88d03ed71a743eae77728a774fdf29a21cc4416fc7270",
+        "bytes": 76552
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/0.svg",
+        "sha256": "f4a6a9bf44631dc91801d9574270b3ccd5dfda3ad83ec530527f4267da668c7b",
+        "bytes": 22227
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/0.sample.json",
+        "sha256": "b67b088ad8a42e087f23e981996b82b19d12841c3a449dedf2f81637f04145d9",
+        "bytes": 78282
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/1.svg",
+        "sha256": "90e0acd36cd828e9b87c6c1e799a9d123327f3d7bffee59c23b3ef4e5cdf376b",
+        "bytes": 30656
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/1.sample.json",
+        "sha256": "92f34468048a55d60fd002a85bbd99d32bb55ab49fc0376bffc537690904e703",
+        "bytes": 99928
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/2.svg",
+        "sha256": "c5a5a44087fd559a232196796109136405f69e8c896b85baf484881f78fbeeec",
+        "bytes": 23712
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/2.sample.json",
+        "sha256": "d115c53561cc660ddb045aaafeeaddba92f0c8a63212af8097b0ef42651a7cb2",
+        "bytes": 91123
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/3.svg",
+        "sha256": "2fffb6d6b61df77183fc3458ccff91e2d905d5109750146ffc4c1334db8c6f3b",
+        "bytes": 26875
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/3.sample.json",
+        "sha256": "f8d27b92264652f578d76fa3c1329d4e87868666200c6e3c4b4a34baf0206eda",
+        "bytes": 407601
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/4.svg",
+        "sha256": "6c2c198d60a90cf494e10049c7370161a7f1e0ab9ab2fba01e6743ca49276696",
+        "bytes": 29196
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/4.sample.json",
+        "sha256": "998e92d5449ce6c57581aa296eb702c6721a97d2d3f4ec162461bd114ca6dc3d",
+        "bytes": 61701
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/5.svg",
+        "sha256": "5441b54b2fb6a259329b889f8491dba10eeb333224fc31f41687e6cb3c8d3970",
+        "bytes": 24083
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/5.sample.json",
+        "sha256": "0b99e56f67bae90585a52edc64a545d04458671225ca672482614c5a86d1a22f",
+        "bytes": 118828
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/6.svg",
+        "sha256": "bde19c83a46529c0c2292c368fb3a0612af08f3c8748597a3da5431052b4b7b0",
+        "bytes": 21469
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-2198924d-b973-4315-8fe3-5a4dbc6c2b7f/6.sample.json",
+        "sha256": "2b8fd930b187e79c5ed88d03ed71a743eae77728a774fdf29a21cc4416fc7270",
+        "bytes": 76552
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-0.svg",
+        "sha256": "07f264e60dd09e4ee816d3de2beb9c0b934c0838a6f35e0c942ad7da479ee097",
+        "bytes": 24051
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-0.sample.json",
+        "sha256": "532279ee46f525306de0281292e4d8daa0978a6d272bbeaad63edfda2a4a5228",
+        "bytes": 78586
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-1.svg",
+        "sha256": "2dab263e1bb2e7d01b9c20329513ec22d1824ed42b5911f4fe4caa23484c84ba",
+        "bytes": 32640
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-1.sample.json",
+        "sha256": "71fee1600e6f1f89baaeb66b5221d340624af31849914f68498ea13282db1947",
+        "bytes": 100520
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-2.svg",
+        "sha256": "b50812be83ec2cc2341570844edbd5ab2adfdd7b84c82ff4ab3369120a62c544",
+        "bytes": 25600
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-2.sample.json",
+        "sha256": "e5bfce4b7631e5d980b71db0cfeb60ce9ed389855c737bd813769671ad169963",
+        "bytes": 91651
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-3.svg",
+        "sha256": "fbdeb6a44ccfde0004a688b6b5b831c684d72591f2b69696d2481809f22cc843",
+        "bytes": 28779
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-3.sample.json",
+        "sha256": "815e2acd830598520f35d453723e4b9968832c05ed3e503cb6867ea88ebd283f",
+        "bytes": 408097
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-4.svg",
+        "sha256": "f491004d033cabcb5d4343bfe7d0dd93758b80b8e7644b6b037b6b0756112785",
+        "bytes": 30956
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-4.sample.json",
+        "sha256": "900e4b286e4f8f62651d3ec7c3ecd149cb1653d6fd845e32c7ca891b34c0cb6c",
+        "bytes": 61909
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-5.svg",
+        "sha256": "c03e2e14204de72f57ce7a8e9a50528c17057b9c8c40710713579ec5c356c2f5",
+        "bytes": 25891
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-5.sample.json",
+        "sha256": "09f634c645d2ebb62cb6b4465ea5d36c7e0cc9cffa0eb5a91a5220fb7c131a08",
+        "bytes": 119132
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-6.svg",
+        "sha256": "ed544f3ca03421c98f2182a3517c1dcba339454fd148c74893c62c59038d542f",
+        "bytes": 23261
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-default-6.sample.json",
+        "sha256": "845629aa4fd39f2f293cb25878faad27eca740d0ca422592574bbc15a479bc58",
+        "bytes": 76776
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-0.svg",
+        "sha256": "0e3d11125fe4c194393b73ce494f289ac3d3524a9240ed5cbeb60ac507d4c93f",
+        "bytes": 24516
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-0.sample.json",
+        "sha256": "7fa3756a7518db917e6149352744b4a73820d55ae9150c7f47a7b5b47369a515",
+        "bytes": 78571
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-1.svg",
+        "sha256": "274ebf73288f9f53d119969e18a67034e8b47b7f4e7ec7eb77b80e77beca9965",
+        "bytes": 33087
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-1.sample.json",
+        "sha256": "bac1d48f2a79ea258765cf2c466cc073d03982b5f77a672b23dde72c5a031af8",
+        "bytes": 100510
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-2.svg",
+        "sha256": "e2c640275282adf8cc355dd8d1b9c8fe27fb37ebffb41b082ae21416fe654651",
+        "bytes": 26065
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-2.sample.json",
+        "sha256": "614853a20b4b8d81ee22aaf4c20b6d481c124adcd25d646615f7a52492c6fcd9",
+        "bytes": 91602
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-3.svg",
+        "sha256": "61dcb088d1746e23e092293bff636ce61f3cada9e692c6d1362d5c3f7d8f1267",
+        "bytes": 29223
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-3.sample.json",
+        "sha256": "354cb2f7284f0865acdcdabefb0b3a71be358b6b8e584eaf01f4694f852a3b9c",
+        "bytes": 408083
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-4.svg",
+        "sha256": "9b161cc9d3e9672594a6bf10a83914ffbb6155d03fb7db3ef3e77d9a3929cb2d",
+        "bytes": 31403
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-4.sample.json",
+        "sha256": "1c1b82382c7497d611c6920ec467fbee3296ec7e81f89ad83c3a46aa885562a9",
+        "bytes": 61903
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-5.svg",
+        "sha256": "6cab5c23184c009b050e32645c132372a4ed8d60456a2e8aa935a5b2457ed92b",
+        "bytes": 26413
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-5.sample.json",
+        "sha256": "e7e91af1172b530b3a9491f064b2f44c9d06e1b1cd98372f508e97a3c1943aee",
+        "bytes": 119129
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-6.svg",
+        "sha256": "86725caf0c3801ccf1063c980da4b2f46815a60bda1f45037a6adba21f8d1cdb",
+        "bytes": 23762
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-dark-6.sample.json",
+        "sha256": "ee01ffb6ab5d08769064b192908ce5b164a38e5ab3c9e03a60c76b057aabbde1",
+        "bytes": 76766
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-0.svg",
+        "sha256": "ea022ecf9af30c604e40a7277e636342e83bf2614d261f03d0991b49d7a1cd35",
+        "bytes": 24597
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-0.sample.json",
+        "sha256": "ad0d337c809fd87469ddc1ad47ee83da87fa00644b8f48460b02f3df2090f6b4",
+        "bytes": 78518
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-1.svg",
+        "sha256": "e4e48027ccefaf3ad3a30e650c3ac909679d8666a0ab9d178db754bacdb0498a",
+        "bytes": 33188
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-1.sample.json",
+        "sha256": "745cb2cf63012a13a2630f6063ee5c366831e3367a62ede06e7b27ba395499da",
+        "bytes": 100396
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-2.svg",
+        "sha256": "00e6e5645e2627315efd7c5529e410cc8aadccbaa0eda9bc51f64d027e9d1db3",
+        "bytes": 26154
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-2.sample.json",
+        "sha256": "53a6335c7708c29309e1a991e9972f5bc5bdb7e0591d0e4a87109692744305f5",
+        "bytes": 91537
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-3.svg",
+        "sha256": "60178891cf362553eee9259dd0ab2daaf4c0d41dc44e0df304d47fbf9d280ffd",
+        "bytes": 29314
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-3.sample.json",
+        "sha256": "daba5db4f24e7f7c10e7b24232af9c25326eb4627cc3cfa6a3862052ddbb2002",
+        "bytes": 407994
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-4.svg",
+        "sha256": "9999daec273d150156a81e52cdcf4bb2620089b7acb75ee31e14d108814ab43d",
+        "bytes": 31476
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-4.sample.json",
+        "sha256": "de91da777db3f0103b8878d00e860838daa2f86789a74764a5593e3e743e2d1e",
+        "bytes": 61894
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-5.svg",
+        "sha256": "5247fb3b323912824279d1fcde6965e728d07e10ffe8635a11cee6cd13c22484",
+        "bytes": 26492
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-5.sample.json",
+        "sha256": "16e1cced56ff3526a5ef0e8ea876a49b874e6cdcc503ce647e863858b63deeb8",
+        "bytes": 119065
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-6.svg",
+        "sha256": "8edb25d118521173fdbc20973714c0d271da04d922b50ddbe1fa8c1e4ce0c1ed",
+        "bytes": 23839
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-forest-6.sample.json",
+        "sha256": "9eecea59bde257d63370d2eea27f7b2c9c202d939124adb878924e40c3ecb215",
+        "bytes": 76723
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-0.svg",
+        "sha256": "260761c7e826f3654415f4ca8702a1f3f1b78402c1f4caef46373bddc8f9b9cc",
+        "bytes": 24552
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-0.sample.json",
+        "sha256": "c831bbdfd0d4cdaf7eeb84cc6ec891a4105d12a54ec79cae91bb22f19ebfa074",
+        "bytes": 78631
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-1.svg",
+        "sha256": "05ea875a70c12aea8b80436e04951bdd9eb99b4f0a4262ac40e637b14bb18c37",
+        "bytes": 33153
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-1.sample.json",
+        "sha256": "2b0d469e4aaf0c28c731940174b806aad2491d8317fb0d6b4ce71fab51eea988",
+        "bytes": 100606
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-2.svg",
+        "sha256": "0c5b67393a48416e8374b3d43d9356620661b4f4633a644ad5bec8c7b3014eb9",
+        "bytes": 26113
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-2.sample.json",
+        "sha256": "0b62a10c3fdbffc0ac9a32513772ef655fd0783ce907185601e4110451ea6981",
+        "bytes": 91710
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-3.svg",
+        "sha256": "77eb4c3ecbce7a347db0a2beeaf202d6e3d9c516ca2c4fd2399690d79f2b7bd6",
+        "bytes": 29274
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-3.sample.json",
+        "sha256": "843fdd6e08a187ed923c8617a2c931e7a5cd4df55990e20c1d91646d168536e0",
+        "bytes": 408179
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-4.svg",
+        "sha256": "ad71899b0950c00b82c56c3fc5b2cf05fd444d705798432cd156151899dbe9f9",
+        "bytes": 31427
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-4.sample.json",
+        "sha256": "4d775740035b64a3b39a49abcc691bd34c18337505a6e9a641fd072b94189f26",
+        "bytes": 61951
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-5.svg",
+        "sha256": "ba8e39f428b245f23dc22a055ca2c237139c4df325fe1480f644014fce9a90dd",
+        "bytes": 26446
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-5.sample.json",
+        "sha256": "0efa68b256a1efe64276604df0593f575eb8593305f448b133b07968a4f11c7b",
+        "bytes": 119180
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-6.svg",
+        "sha256": "29c391e9be5de5d36fded7b29eb9c305b147af6c8a06d95d42a4fb01e502592b",
+        "bytes": 23792
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/classic-neutral-6.sample.json",
+        "sha256": "24bddd052ffc6c4668f57fff767d376f5955bc7fd9d54ed0331a8a1bb29ea7bf",
+        "bytes": 76805
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-0.svg",
+        "sha256": "f3a29cad27f771246886ec10d9afb67a09264bcd7ddaabf1264e8047d6f62d28",
+        "bytes": 49644
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-0.sample.json",
+        "sha256": "337d4b4fb8e917292d2689b12d8a899deef588b8308a053465be887716d56d69",
+        "bytes": 122614
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-1.svg",
+        "sha256": "a2daf22d917529ac456a2a2463c379726cd5cec218d7af306bd335044e0825ee",
+        "bytes": 78690
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-1.sample.json",
+        "sha256": "2b656f14036d8b9c2e1ffec7f519a3ffd4eb9ba3e656b037d5187b352c9950e1",
+        "bytes": 196494
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-2.svg",
+        "sha256": "19e15a5ac49251cb373cd34ab5a0c59f74b56b3336cddb9cf65401d54e710bd7",
+        "bytes": 56736
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-2.sample.json",
+        "sha256": "ecd03ab22b8898b8f430d07d892d25df1c1a4ebb83b16080aeb7b86f550df11d",
+        "bytes": 156841
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-3.svg",
+        "sha256": "497a9130fb492db1af0c6793a9ba260e085428267780aadd9dfab584ca973fed",
+        "bytes": 62123
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-3.sample.json",
+        "sha256": "501fc41c6b3630d954b7ea79c6a6cd75b7785b4dbbf02bdde77f3f2728cdee4f",
+        "bytes": 142472
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-4.svg",
+        "sha256": "fecf68500741c36667b7c3e039dcf075e8f660b86cce8f8288469bc96b9fa243",
+        "bytes": 65895
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-4.sample.json",
+        "sha256": "328562b6a10e0298549d612aceb9d02f12697dad34f89ba0ca5abbf6d7c7704d",
+        "bytes": 173220
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-5.svg",
+        "sha256": "457aef218f312e4708e7287dd36acaca289c02c1d0721a94c083a5020b9703f4",
+        "bytes": 49380
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-5.sample.json",
+        "sha256": "67c01576eefe46e1030959434699a92fe86a57b78c6c8334645a703bab8ec86b",
+        "bytes": 100535
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-6.svg",
+        "sha256": "f419922658557b448596453bb368aeb7103f1f4ee406775d8a336f430856a31d",
+        "bytes": 45541
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-default-6.sample.json",
+        "sha256": "787a2cb0ec9a0abc662433701b24878ac9d037f4422186c36a948ede82ddc75d",
+        "bytes": 132235
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-0.svg",
+        "sha256": "482f83d210fd1b3f02e52d1df60725ec4b1e2179945a8d9108fb006a561ba145",
+        "bytes": 50124
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-0.sample.json",
+        "sha256": "7dd5e1195004c091c00ce11610290bce194dfff2301fa24a3ee39bb1cae956d5",
+        "bytes": 122599
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-1.svg",
+        "sha256": "7084807e39da0e935eaf46c42169a2e6c55d3aac64c65df3a4b1ed7a397b7ffb",
+        "bytes": 79176
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-1.sample.json",
+        "sha256": "e8705eb1b395d7edf5275cc37a6819831331a955ac1bb0a1d818df669b46dbc8",
+        "bytes": 196652
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-2.svg",
+        "sha256": "20929c65f925e907f568ac61a8294ebf03a715710340205ec46fc608b4f866a1",
+        "bytes": 57222
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-2.sample.json",
+        "sha256": "62acd232454325c21529c2de9f32cd04e69769e3a20a3188e1c9ce158f9ea15f",
+        "bytes": 156792
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-3.svg",
+        "sha256": "ee85ae670774bd035dd3804e62a28c7c0f3d1db8069269a4d307b79e7f5b4777",
+        "bytes": 62579
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-3.sample.json",
+        "sha256": "077734042616915289b0abed8a91371e22361bb9431a186040ee181de23639e5",
+        "bytes": 142458
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-4.svg",
+        "sha256": "4091eae5f37dd15e7e633e702437738398020c1715400110012dc13ae3c9b770",
+        "bytes": 66372
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-4.sample.json",
+        "sha256": "b3121a6e9cd2ffcfb33fbb6eba923f7bf4ccfd9c7d9cf6838d8b59de2be4a653",
+        "bytes": 173214
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-5.svg",
+        "sha256": "08160ab6d6389a086dc871c8d1ec5d8ba2121316cedcf0879c32e3b7093e6c46",
+        "bytes": 49917
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-5.sample.json",
+        "sha256": "5253c805d928a88158290c8d5bcad4e290fa0b47b19074ff70b737099aba7a9c",
+        "bytes": 100532
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-6.svg",
+        "sha256": "060fbcb405a4ad48119f3ee51f5de961f9fbedc81c372692643155a5ec2c5117",
+        "bytes": 46066
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-dark-6.sample.json",
+        "sha256": "72a3d8129cd0965624c09475ca7e69fa355d31fbd00d36db274037a0ff981b32",
+        "bytes": 132225
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-0.svg",
+        "sha256": "062f9c73cff9e4bfb05cbaf8e2d69896f534806f1733d11b2c22648074ae1b41",
+        "bytes": 50164
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-0.sample.json",
+        "sha256": "ea970da26445aaa86b02433ddab760a05543e7ef7cf25d860b7daeb4ae387904",
+        "bytes": 122421
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-1.svg",
+        "sha256": "cd30d684c16e3d80cdb7163e2db1bac1c0ffe7fa31ff52726b228c5e67d28c37",
+        "bytes": 79212
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-1.sample.json",
+        "sha256": "c42d3f810a75b7bc6a720cbc445732cc0f4294198198e52f545beabeb05cf501",
+        "bytes": 196221
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-2.svg",
+        "sha256": "e8e97a8b6a7f649393903f66c052861454b7c8ffc1271655104cdacb97fa50e8",
+        "bytes": 57264
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-2.sample.json",
+        "sha256": "d4242853f019edb2f62cae5f5bd66e4ecb775a33bdde238e3c47a2df53316020",
+        "bytes": 156620
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-3.svg",
+        "sha256": "8afc9734859674da8f0b3c75b1f54bed1ed17cbde0859357868be7d22c79a08c",
+        "bytes": 62632
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-3.sample.json",
+        "sha256": "21a043999cf4026512fc65443cfcea8cf43fd1fe1b4bd49c5f3f4fd33aff6167",
+        "bytes": 142137
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-4.svg",
+        "sha256": "4918fe05f6a2c1f5f1a504d2d169745aea433e079648234db36b4abde67ed7fe",
+        "bytes": 66389
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-4.sample.json",
+        "sha256": "02ba6d3424aa5170677faeeb959c7a5664805477433d1f93989f0fb79e80e1b0",
+        "bytes": 173153
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-5.svg",
+        "sha256": "66b5d7067b6f5d95a8b42d979ec62a8fb17f00ef1c931c38aed30952e2432030",
+        "bytes": 49955
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-5.sample.json",
+        "sha256": "01932ace3cd1e05ba2074e8fa30b398009a93fcc4865a00be7326a41b72dc24d",
+        "bytes": 100325
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-6.svg",
+        "sha256": "f554506572c16a68b4001bf954a9ce5fddbeeda88fcd045553aaf6173fde5664",
+        "bytes": 46093
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-forest-6.sample.json",
+        "sha256": "c25f1fff9f109414a7c1f5d3f15286f76c04dd228df7bb6d5303deb0580988dc",
+        "bytes": 132078
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-0.svg",
+        "sha256": "1aed13bf6bfa9d4c01b5c09ff5eec0c7732e580239ba514256f0f3b0d527d894",
+        "bytes": 50131
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-0.sample.json",
+        "sha256": "2bcd5213e3d5372698262215b8bd795a8eded0c4d45152aa9180ab5e6f419282",
+        "bytes": 122659
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-1.svg",
+        "sha256": "4f6a4520d80c648bb5660e03c8210b9ab053a75a4db3daf0512cbadf454b292d",
+        "bytes": 79180
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-1.sample.json",
+        "sha256": "4a09127b8d4024abaf7775e38057a67d38cf34bea15cae310133f597ed26c6d4",
+        "bytes": 196601
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-2.svg",
+        "sha256": "2fd50e914a5e3fc45c4c136fe047c1352ffb3ddc6a23019e5ca5aebb8d15bccc",
+        "bytes": 57232
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-2.sample.json",
+        "sha256": "336b82718fbfcd3d0e1ab32bbc658fb556b666a778a4655d46d0b05279b8ff41",
+        "bytes": 156900
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-3.svg",
+        "sha256": "e31a1b022d526cdbcc5f377dfb4350f6c027aff387dd48729a250fa8133af1bc",
+        "bytes": 62589
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-3.sample.json",
+        "sha256": "9febd9cc4a7255f04f0305a1ebeec0c8d2573ef7edab0fe72d29dc8888ea391f",
+        "bytes": 142554
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-4.svg",
+        "sha256": "fb72b6a6b4443a0c65a3daf27dd3eef25d0fef93aac1acf6fce2b9d5c2b4b99c",
+        "bytes": 66319
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-4.sample.json",
+        "sha256": "e437011f4bce3e706cb3f295fd8740e202a220a2f912b97d61477525470b7957",
+        "bytes": 173262
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-5.svg",
+        "sha256": "b193ad35eb70365557cb74fbd03393ede84cfc574265e9ab9f6fe89e04d800b0",
+        "bytes": 49927
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-5.sample.json",
+        "sha256": "7d234fe591fa552e1cd672b6088eab4ffda6cbacd718babbc77da09c87c0b0b4",
+        "bytes": 100583
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-6.svg",
+        "sha256": "ad1ceb9e4aa68113f4504a65d6493e5b5f370f1a504e52c80bea215dfd67b526",
+        "bytes": 46061
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-04d8f4a7-b47e-4070-8707-2ed620973beb/handDrawn-neutral-6.sample.json",
+        "sha256": "6abd42981718fcf10ea598664e273759565781c84941cd910071dabbd75a7305",
+        "bytes": 132264
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/0.svg",
+        "sha256": "f4a6a9bf44631dc91801d9574270b3ccd5dfda3ad83ec530527f4267da668c7b",
+        "bytes": 22227
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/0.sample.json",
+        "sha256": "b67b088ad8a42e087f23e981996b82b19d12841c3a449dedf2f81637f04145d9",
+        "bytes": 78282
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/1.svg",
+        "sha256": "90e0acd36cd828e9b87c6c1e799a9d123327f3d7bffee59c23b3ef4e5cdf376b",
+        "bytes": 30656
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/1.sample.json",
+        "sha256": "92f34468048a55d60fd002a85bbd99d32bb55ab49fc0376bffc537690904e703",
+        "bytes": 99928
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/2.svg",
+        "sha256": "c5a5a44087fd559a232196796109136405f69e8c896b85baf484881f78fbeeec",
+        "bytes": 23712
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/2.sample.json",
+        "sha256": "d115c53561cc660ddb045aaafeeaddba92f0c8a63212af8097b0ef42651a7cb2",
+        "bytes": 91123
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/3.svg",
+        "sha256": "2fffb6d6b61df77183fc3458ccff91e2d905d5109750146ffc4c1334db8c6f3b",
+        "bytes": 26875
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/3.sample.json",
+        "sha256": "f8d27b92264652f578d76fa3c1329d4e87868666200c6e3c4b4a34baf0206eda",
+        "bytes": 407601
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/4.svg",
+        "sha256": "2dbf7dde712772e8a7abe30ceb45ec9af116e5bdfdce338ea822366ce7ba4f3c",
+        "bytes": 29196
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/4.sample.json",
+        "sha256": "115734d90a043d8945d7ee60ccf269269caaeb7206aaae5145b56016e2daa53e",
+        "bytes": 61701
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/5.svg",
+        "sha256": "5441b54b2fb6a259329b889f8491dba10eeb333224fc31f41687e6cb3c8d3970",
+        "bytes": 24083
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/5.sample.json",
+        "sha256": "0b99e56f67bae90585a52edc64a545d04458671225ca672482614c5a86d1a22f",
+        "bytes": 118828
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/6.svg",
+        "sha256": "e4bc4472004871dc98e781bb5b9cd4f3846bd27b21aaa92404b7d80d04082507",
+        "bytes": 21469
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/geometry-7893cba2-9429-4e4b-aa9c-6b14783cdd21/6.sample.json",
+        "sha256": "d17ac7f6745a87ef2f5d6b0b473bc0e92d7be71a8647a8b44c711369792b8356",
+        "bytes": 76552
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-0.svg",
+        "sha256": "07f264e60dd09e4ee816d3de2beb9c0b934c0838a6f35e0c942ad7da479ee097",
+        "bytes": 24051
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-0.sample.json",
+        "sha256": "532279ee46f525306de0281292e4d8daa0978a6d272bbeaad63edfda2a4a5228",
+        "bytes": 78586
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-1.svg",
+        "sha256": "2dab263e1bb2e7d01b9c20329513ec22d1824ed42b5911f4fe4caa23484c84ba",
+        "bytes": 32640
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-1.sample.json",
+        "sha256": "71fee1600e6f1f89baaeb66b5221d340624af31849914f68498ea13282db1947",
+        "bytes": 100520
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-2.svg",
+        "sha256": "b50812be83ec2cc2341570844edbd5ab2adfdd7b84c82ff4ab3369120a62c544",
+        "bytes": 25600
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-2.sample.json",
+        "sha256": "e5bfce4b7631e5d980b71db0cfeb60ce9ed389855c737bd813769671ad169963",
+        "bytes": 91651
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-3.svg",
+        "sha256": "beb9a9e3f2caa9d392711e0752629cd14d2cde82d74bac10028d91acd0b8bc4a",
+        "bytes": 28779
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-3.sample.json",
+        "sha256": "9981f26e03b9f733e5196c4a759e728e3caa3456a2fc15328f1e081918a82942",
+        "bytes": 408097
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-4.svg",
+        "sha256": "b052a785902f73104d1fa82d8e3404afe6605c65c04a4791995dd1b28e068e79",
+        "bytes": 30956
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-4.sample.json",
+        "sha256": "45a8366e9ef65b682ed05479118d4fde8b92c1d879de312be59c137831c01fee",
+        "bytes": 61909
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-5.svg",
+        "sha256": "db21dd79805a5093937a6611ba4069b40488c83c98a4e10824eb4450ce42a791",
+        "bytes": 25891
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-5.sample.json",
+        "sha256": "b8aa9f3f19c0868ae495e79e1e6e3fa8dd577c20c1f7478ca4c635e6a988a3c9",
+        "bytes": 119132
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-6.svg",
+        "sha256": "ed544f3ca03421c98f2182a3517c1dcba339454fd148c74893c62c59038d542f",
+        "bytes": 23261
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-default-6.sample.json",
+        "sha256": "845629aa4fd39f2f293cb25878faad27eca740d0ca422592574bbc15a479bc58",
+        "bytes": 76776
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-0.svg",
+        "sha256": "a58cf263601ed1b1ea2e46dce925a8b8727d5338635a78e126ee0533071debbd",
+        "bytes": 24516
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-0.sample.json",
+        "sha256": "841832440243543939afc823884399924797fbb89d00de88f7bb99320c5ca19e",
+        "bytes": 78571
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-1.svg",
+        "sha256": "274ebf73288f9f53d119969e18a67034e8b47b7f4e7ec7eb77b80e77beca9965",
+        "bytes": 33087
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-1.sample.json",
+        "sha256": "bac1d48f2a79ea258765cf2c466cc073d03982b5f77a672b23dde72c5a031af8",
+        "bytes": 100510
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-2.svg",
+        "sha256": "5ff38fef776d7524e783792ea1b3fc0565a8d64d92232cb40b13b7755b10eca2",
+        "bytes": 26065
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-2.sample.json",
+        "sha256": "2d383e209b39fbeeb4daebc97ed3e348dbe17509377fecd7d0af3b795361b648",
+        "bytes": 91602
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-3.svg",
+        "sha256": "61dcb088d1746e23e092293bff636ce61f3cada9e692c6d1362d5c3f7d8f1267",
+        "bytes": 29223
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-3.sample.json",
+        "sha256": "354cb2f7284f0865acdcdabefb0b3a71be358b6b8e584eaf01f4694f852a3b9c",
+        "bytes": 408083
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-4.svg",
+        "sha256": "9b161cc9d3e9672594a6bf10a83914ffbb6155d03fb7db3ef3e77d9a3929cb2d",
+        "bytes": 31403
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-4.sample.json",
+        "sha256": "1c1b82382c7497d611c6920ec467fbee3296ec7e81f89ad83c3a46aa885562a9",
+        "bytes": 61903
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-5.svg",
+        "sha256": "6cab5c23184c009b050e32645c132372a4ed8d60456a2e8aa935a5b2457ed92b",
+        "bytes": 26413
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-5.sample.json",
+        "sha256": "e7e91af1172b530b3a9491f064b2f44c9d06e1b1cd98372f508e97a3c1943aee",
+        "bytes": 119129
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-6.svg",
+        "sha256": "86725caf0c3801ccf1063c980da4b2f46815a60bda1f45037a6adba21f8d1cdb",
+        "bytes": 23762
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-dark-6.sample.json",
+        "sha256": "ee01ffb6ab5d08769064b192908ce5b164a38e5ab3c9e03a60c76b057aabbde1",
+        "bytes": 76766
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-0.svg",
+        "sha256": "ea022ecf9af30c604e40a7277e636342e83bf2614d261f03d0991b49d7a1cd35",
+        "bytes": 24597
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-0.sample.json",
+        "sha256": "ad0d337c809fd87469ddc1ad47ee83da87fa00644b8f48460b02f3df2090f6b4",
+        "bytes": 78518
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-1.svg",
+        "sha256": "e4e48027ccefaf3ad3a30e650c3ac909679d8666a0ab9d178db754bacdb0498a",
+        "bytes": 33188
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-1.sample.json",
+        "sha256": "745cb2cf63012a13a2630f6063ee5c366831e3367a62ede06e7b27ba395499da",
+        "bytes": 100396
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-2.svg",
+        "sha256": "3a9385719eba568e9fa6620b9c6a1cfae529d8698d98643007b20ef9c3e7141f",
+        "bytes": 26154
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-2.sample.json",
+        "sha256": "22c1a470032d1844e3775d81989be2f63c272b4de527949c8d31d89c1e15e01a",
+        "bytes": 91537
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-3.svg",
+        "sha256": "60178891cf362553eee9259dd0ab2daaf4c0d41dc44e0df304d47fbf9d280ffd",
+        "bytes": 29314
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-3.sample.json",
+        "sha256": "daba5db4f24e7f7c10e7b24232af9c25326eb4627cc3cfa6a3862052ddbb2002",
+        "bytes": 407994
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-4.svg",
+        "sha256": "fbb158062bfadca00023695112e3b464d832f8d472a78688d670747c52a38646",
+        "bytes": 31476
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-4.sample.json",
+        "sha256": "e423167de3f5a34fc2fb07239546e3671770a9e5f9fd3c56a3fe3fd969895a9d",
+        "bytes": 61894
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-5.svg",
+        "sha256": "eddb46c0ee41f3641024aaaa1510935fb19994dbdf6ad06fa7b24b924076bb33",
+        "bytes": 26492
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-5.sample.json",
+        "sha256": "a037e1e3837b9de3963ded8d4cab8651719ff68f0c62b8b986e4647f9a8f0357",
+        "bytes": 119065
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-6.svg",
+        "sha256": "8edb25d118521173fdbc20973714c0d271da04d922b50ddbe1fa8c1e4ce0c1ed",
+        "bytes": 23839
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-forest-6.sample.json",
+        "sha256": "9eecea59bde257d63370d2eea27f7b2c9c202d939124adb878924e40c3ecb215",
+        "bytes": 76723
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-0.svg",
+        "sha256": "2345339ff7a2e93e97f4e064829c8dd80d38045148468ea6f0dee235ecea70c8",
+        "bytes": 24552
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-0.sample.json",
+        "sha256": "e001c1fd34a86cd27a60d7885c5596598296b9bea0a6c5aed61f9a6a2591b35c",
+        "bytes": 78631
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-1.svg",
+        "sha256": "05ea875a70c12aea8b80436e04951bdd9eb99b4f0a4262ac40e637b14bb18c37",
+        "bytes": 33153
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-1.sample.json",
+        "sha256": "2b0d469e4aaf0c28c731940174b806aad2491d8317fb0d6b4ce71fab51eea988",
+        "bytes": 100606
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-2.svg",
+        "sha256": "bba0eec92d17336686844ff3720970b08ae7702b50c353e81ff36120a3963d81",
+        "bytes": 26113
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-2.sample.json",
+        "sha256": "b29775df8ad67fdf2697c2d1f6de0cb7bdd5eb58309383df56faced55701a25b",
+        "bytes": 91710
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-3.svg",
+        "sha256": "bb24d474e621ec52fc8217525357adc2b5415f4b40a405348eaeffc523b34eb5",
+        "bytes": 29274
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-3.sample.json",
+        "sha256": "2dfb5e6c7a220b2df3749d63937d1c1160c080bd0af8c3f065d3eeb7437f45e3",
+        "bytes": 408179
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-4.svg",
+        "sha256": "ad71899b0950c00b82c56c3fc5b2cf05fd444d705798432cd156151899dbe9f9",
+        "bytes": 31427
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-4.sample.json",
+        "sha256": "4d775740035b64a3b39a49abcc691bd34c18337505a6e9a641fd072b94189f26",
+        "bytes": 61951
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-5.svg",
+        "sha256": "ba8e39f428b245f23dc22a055ca2c237139c4df325fe1480f644014fce9a90dd",
+        "bytes": 26446
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-5.sample.json",
+        "sha256": "0efa68b256a1efe64276604df0593f575eb8593305f448b133b07968a4f11c7b",
+        "bytes": 119180
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "classic",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-6.svg",
+        "sha256": "29c391e9be5de5d36fded7b29eb9c305b147af6c8a06d95d42a4fb01e502592b",
+        "bytes": 23792
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/classic-neutral-6.sample.json",
+        "sha256": "24bddd052ffc6c4668f57fff767d376f5955bc7fd9d54ed0331a8a1bb29ea7bf",
+        "bytes": 76805
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-0.svg",
+        "sha256": "f3a29cad27f771246886ec10d9afb67a09264bcd7ddaabf1264e8047d6f62d28",
+        "bytes": 49644
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-0.sample.json",
+        "sha256": "337d4b4fb8e917292d2689b12d8a899deef588b8308a053465be887716d56d69",
+        "bytes": 122614
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-1.svg",
+        "sha256": "573c9466f4692b8583741bef8d91b05b70bb3fd071e7489136d0833430a783df",
+        "bytes": 78690
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-1.sample.json",
+        "sha256": "2d4290a3509a415170068aae881b777549f865a6046f61cd14b3218ce81369ef",
+        "bytes": 196494
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-2.svg",
+        "sha256": "e49b79c9a35d1b4295ff929c8e56f32e654dc053834f67f97b0cdb50ac28b93c",
+        "bytes": 56736
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-2.sample.json",
+        "sha256": "6dfbea00c90c1b1bd6068ae1a8f34ee5ab3bf96a5f98576e52778e13e68a6ffb",
+        "bytes": 156841
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-3.svg",
+        "sha256": "a88d1289b97aaae7ae5ee9b52e4d81e047652a14226cc0a3bbe3f141a0053a70",
+        "bytes": 62123
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-3.sample.json",
+        "sha256": "107dd966f3976786938ed6ed9a9929a0bed1f3bab1cfd436a47be47d7385284d",
+        "bytes": 142472
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-4.svg",
+        "sha256": "fecf68500741c36667b7c3e039dcf075e8f660b86cce8f8288469bc96b9fa243",
+        "bytes": 65895
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-4.sample.json",
+        "sha256": "328562b6a10e0298549d612aceb9d02f12697dad34f89ba0ca5abbf6d7c7704d",
+        "bytes": 173220
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-5.svg",
+        "sha256": "ed4e30f4952e3af66364e8992938d1f084ce9911ab3624dc164706d25251bbd3",
+        "bytes": 49380
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-5.sample.json",
+        "sha256": "e06880c812b3bf3c1ed9c0282a3c2dd1adf5db61cdd910d2f0d7c9e023958d91",
+        "bytes": 100535
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "default",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-6.svg",
+        "sha256": "bfc85c547bbecef33796adf194477080291f598746d1476e41148ea3c06283bf",
+        "bytes": 45541
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-default-6.sample.json",
+        "sha256": "ca4b8867a2177ee9ffe3424ebce80815b102b6eaf19a1238261e8f5b215c7938",
+        "bytes": 132235
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-0.svg",
+        "sha256": "65a818da7926cfcecd8108342076415475cd2c93a9b35a91569d9bab06bc7a43",
+        "bytes": 50124
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-0.sample.json",
+        "sha256": "6a97f7b8ad3c943c9619dc2af48912441a5c4b5ae559ec07ba7b3c7a42942869",
+        "bytes": 122599
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-1.svg",
+        "sha256": "7084807e39da0e935eaf46c42169a2e6c55d3aac64c65df3a4b1ed7a397b7ffb",
+        "bytes": 79176
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-1.sample.json",
+        "sha256": "e8705eb1b395d7edf5275cc37a6819831331a955ac1bb0a1d818df669b46dbc8",
+        "bytes": 196652
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-2.svg",
+        "sha256": "cabe71fe5b5d76e3d954d402d52df43f585d60798a90557aec528b65493cfd27",
+        "bytes": 57222
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-2.sample.json",
+        "sha256": "1e77e5f99126d4b3a4dca46859eb20563a6214455a9e513870a0e7ec0de3ecbc",
+        "bytes": 156792
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-3.svg",
+        "sha256": "5d791d8823b5fe87d83347d968fde7582bcfa44b018ad06e955450b010c1bd4a",
+        "bytes": 62579
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-3.sample.json",
+        "sha256": "688efdda67ce118119becfd6a318a6b160af7e6ef629fc1388e293b82c454876",
+        "bytes": 142458
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-4.svg",
+        "sha256": "4091eae5f37dd15e7e633e702437738398020c1715400110012dc13ae3c9b770",
+        "bytes": 66372
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-4.sample.json",
+        "sha256": "b3121a6e9cd2ffcfb33fbb6eba923f7bf4ccfd9c7d9cf6838d8b59de2be4a653",
+        "bytes": 173214
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-5.svg",
+        "sha256": "08160ab6d6389a086dc871c8d1ec5d8ba2121316cedcf0879c32e3b7093e6c46",
+        "bytes": 49917
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-5.sample.json",
+        "sha256": "5253c805d928a88158290c8d5bcad4e290fa0b47b19074ff70b737099aba7a9c",
+        "bytes": 100532
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "dark",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-6.svg",
+        "sha256": "c9098e1f379c08126c755d67b1d6f7da004b5893242cca49b73ec79670a9ccbd",
+        "bytes": 46066
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-dark-6.sample.json",
+        "sha256": "5ee7339d0f504e6838946350a7a4876d52640ece2208a71c59b71c2c71d6adad",
+        "bytes": 132225
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-0.svg",
+        "sha256": "efdf1ecf1de463be4768efdbbd085d1ca28a0c0c90a94cad019616e271eb4b37",
+        "bytes": 50164
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-0.sample.json",
+        "sha256": "3bd28f629976ed2a0322a72f9ca19b2055df757634b9fc01cc8b0d321694fcc1",
+        "bytes": 122421
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-1.svg",
+        "sha256": "cd30d684c16e3d80cdb7163e2db1bac1c0ffe7fa31ff52726b228c5e67d28c37",
+        "bytes": 79212
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-1.sample.json",
+        "sha256": "c42d3f810a75b7bc6a720cbc445732cc0f4294198198e52f545beabeb05cf501",
+        "bytes": 196221
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-2.svg",
+        "sha256": "e8e97a8b6a7f649393903f66c052861454b7c8ffc1271655104cdacb97fa50e8",
+        "bytes": 57264
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-2.sample.json",
+        "sha256": "d4242853f019edb2f62cae5f5bd66e4ecb775a33bdde238e3c47a2df53316020",
+        "bytes": 156620
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-3.svg",
+        "sha256": "8afc9734859674da8f0b3c75b1f54bed1ed17cbde0859357868be7d22c79a08c",
+        "bytes": 62632
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-3.sample.json",
+        "sha256": "21a043999cf4026512fc65443cfcea8cf43fd1fe1b4bd49c5f3f4fd33aff6167",
+        "bytes": 142137
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-4.svg",
+        "sha256": "8d7516b23d31288e2fc277bda250d6f45a9255e8730c35b51bb2ac8dbad6636d",
+        "bytes": 66389
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-4.sample.json",
+        "sha256": "e032215e655125c46eca3d62ca0ea258b65fd4e59a35bb0324850057d8852cbc",
+        "bytes": 173153
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-5.svg",
+        "sha256": "66b5d7067b6f5d95a8b42d979ec62a8fb17f00ef1c931c38aed30952e2432030",
+        "bytes": 49955
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-5.sample.json",
+        "sha256": "01932ace3cd1e05ba2074e8fa30b398009a93fcc4865a00be7326a41b72dc24d",
+        "bytes": 100325
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "forest",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-6.svg",
+        "sha256": "f554506572c16a68b4001bf954a9ce5fddbeeda88fcd045553aaf6173fde5664",
+        "bytes": 46093
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-forest-6.sample.json",
+        "sha256": "c25f1fff9f109414a7c1f5d3f15286f76c04dd228df7bb6d5303deb0580988dc",
+        "bytes": 132078
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-0.capture.json",
+      "fixture": "01-basic-use-cases",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-0.svg",
+        "sha256": "17f58b6bef5860ff8d91cb8d2bec16fd35c25876f882b9f7a7d39cc1a79b039c",
+        "bytes": 50131
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-0.sample.json",
+        "sha256": "a7e2c6885acab7f3b7b07b86be214f5f433cb3c10875a83590f9b127b2fb2614",
+        "bytes": 122659
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-1.capture.json",
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-1.svg",
+        "sha256": "de8dc875570a58ef691aa639360eb89290a3dbca29964897a4d5a274eb5d675b",
+        "bytes": 79180
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-1.sample.json",
+        "sha256": "56ea92981f21d835ed69fbb1af1b8877fcbdf56f52bf38caa419dc4f8e71bfe4",
+        "bytes": 196601
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-2.capture.json",
+      "fixture": "06-uml-relationships",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-2.svg",
+        "sha256": "2fd50e914a5e3fc45c4c136fe047c1352ffb3ddc6a23019e5ca5aebb8d15bccc",
+        "bytes": 57232
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-2.sample.json",
+        "sha256": "336b82718fbfcd3d0e1ab32bbc658fb556b666a778a4655d46d0b05279b8ff41",
+        "bytes": 156900
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-3.capture.json",
+      "fixture": "03-actor-variants",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-3.svg",
+        "sha256": "e97ae660f9739d11456933d4093d4ed1e30d36c2cc9705be2386c1e4f326a275",
+        "bytes": 62589
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-3.sample.json",
+        "sha256": "5496bfac1a6d52af4261b9d28393af594cd1a10fe5f7c90fa151d0d8bfd7208b",
+        "bytes": 142554
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-4.capture.json",
+      "fixture": "08-json-table",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-4.svg",
+        "sha256": "fb72b6a6b4443a0c65a3daf27dd3eef25d0fef93aac1acf6fce2b9d5c2b4b99c",
+        "bytes": 66319
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-4.sample.json",
+        "sha256": "e437011f4bce3e706cb3f295fd8740e202a220a2f912b97d61477525470b7957",
+        "bytes": 173262
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-5.capture.json",
+      "fixture": "09-business-and-stereotypes",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-5.svg",
+        "sha256": "db89195b543cfb83013fe9a45f7702ee935e89ed6c11797e8924d0610fa141c7",
+        "bytes": 49927
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-5.sample.json",
+        "sha256": "3f10aa19749a96ef2532a770b0b4c639381d856990d4c4b16d46369c96e2ba15",
+        "bytes": 100583
+      }
+    },
+    {
+      "manifest": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-6.capture.json",
+      "fixture": "long-and-unicode-labels",
+      "look": "handDrawn",
+      "theme": "neutral",
+      "seed": 20261118,
+      "svg": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-6.svg",
+        "sha256": "03ea520d9cfed885e053e11452915c894af4a94d68e2a5bfe1aedd93ccda278e",
+        "bytes": 46061
+      },
+      "sample": {
+        "path": "conductor/.runtime/browser-evidence/quality-43fa8014-3001-44cb-82a4-3b07be22b8ad/handDrawn-neutral-6.sample.json",
+        "sha256": "06ee070eeb5714d720516e6275cf04d5ffdcdf843757c4bf7ceaa1bb7d817ec4",
+        "bytes": 132264
+      }
+    }
+  ],
+  "documentationRendersVerified": 192,
+  "dedicatedCaptionGeometryFixtures": 8,
+  "captionEvidence": [
+    {
+      "look": "classic",
+      "theme": "default",
+      "completedAt": "2027-01-02T16:03:58.289Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 23023,
+          "sha256": "c62cb9f7236de82ae6ad7f5ef1db0ab91d0dc3fa8235e725c79e14b6ec8a9ec2"
+        },
+        "png": {
+          "bytes": 23988,
+          "sha256": "e9963b0af2760dc4cc9e91845d1fcb9e00ac11240e81f7f60471dedf498aa8a8"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    },
+    {
+      "look": "classic",
+      "theme": "dark",
+      "completedAt": "2027-01-02T16:04:34.816Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 23770,
+          "sha256": "d84f30e840847bdca4c1af7fd1ee40ebf1b5efa760d4f2f071c910f3f3d081d5"
+        },
+        "png": {
+          "bytes": 23893,
+          "sha256": "1dff0e024c17ae12afa10ff8c0709680c72c8ddb1083976c05fb73f9c0c7367b"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    },
+    {
+      "look": "classic",
+      "theme": "forest",
+      "completedAt": "2027-01-02T16:05:11.281Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 23611,
+          "sha256": "b3d7e2765ae513db6cd39ec5f92f50f0f3e51d4a689e3acc505a223aec105660"
+        },
+        "png": {
+          "bytes": 24396,
+          "sha256": "52843d2d8d351a872d4c4105d2108569c57798b678150ab2f8e0072ee537aa43"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    },
+    {
+      "look": "classic",
+      "theme": "neutral",
+      "completedAt": "2027-01-02T16:05:48.385Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 23446,
+          "sha256": "aec36c912fe012eb0e437f31f525f12ec46889283a36e3c371343885512abbb7"
+        },
+        "png": {
+          "bytes": 22787,
+          "sha256": "99b6d6b172c06e57c36cff2d6dc88afa8a8f91066705b1065f89a2d02e6f72f9"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    },
+    {
+      "look": "handDrawn",
+      "theme": "default",
+      "completedAt": "2027-01-02T16:07:08.821Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 52144,
+          "sha256": "f6cb6214afe5dab566dd6fae4949322b16c9bdc586b3001b4754f5c8007765ec"
+        },
+        "png": {
+          "bytes": 31111,
+          "sha256": "69ee129b6bdc6b6d154a8824bdbcece96d56b5767a629d1b7d85788d4c894c78"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    },
+    {
+      "look": "handDrawn",
+      "theme": "dark",
+      "completedAt": "2027-01-02T16:08:31.708Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 52879,
+          "sha256": "43fa75cd35131c4708b2d7bf8fba85459b63a7c22d160db23f198b513957c9ea"
+        },
+        "png": {
+          "bytes": 31114,
+          "sha256": "1e9e3da352a9f0e1d9025e021d2cecce6d7fcf52f6f16854450369c9744c1896"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    },
+    {
+      "look": "handDrawn",
+      "theme": "forest",
+      "completedAt": "2027-01-02T16:09:53.201Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 52689,
+          "sha256": "a8f26f9682848593ea9afaa37479be7232ea41603006e993a2c07d05802164f7"
+        },
+        "png": {
+          "bytes": 32450,
+          "sha256": "e9f7bfd8f062bc3e4b8eb18e6ae104dc98971a80207a7c8e44a437177485ecca"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    },
+    {
+      "look": "handDrawn",
+      "theme": "neutral",
+      "completedAt": "2027-01-02T16:11:17.728Z",
+      "documentationRenders": 24,
+      "dedicatedGeometryFixtures": 1,
+      "dedicatedArtifacts": {
+        "svg": {
+          "bytes": 52541,
+          "sha256": "0faeb1b9e0cd5602fff5c93477aca43133035a6139f16224b198169ec47fd2b7"
+        },
+        "png": {
+          "bytes": 29181,
+          "sha256": "d270aac91057c0c6965140e1ece06f970945ab3b6e131d2f48f30475eeaa123b"
+        }
+      },
+      "binding": {
+        "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "moduleSha256": "fb98644d4da0d1edd00b63b56358d7b2b504ddb16e48373cdbd5085edc38417f",
+        "candidateSnapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "candidateSnapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0"
+      }
+    }
+  ],
+  "bundleOutputs": [
+    {
+      "stage": "baseline",
+      "snapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/baseline/bundle-snapshot.json",
+      "snapshotSha256": "0efb794c0a6475de606428422c2f4765fec5f79450b02ce36f521edd79f80a96",
+      "outputsVerified": 112,
+      "build": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      }
+    },
+    {
+      "stage": "candidate",
+      "snapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+      "snapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+      "outputsVerified": 115,
+      "build": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      }
+    }
+  ],
+  "bundleMeasurement": {
+    "baseline": {
+      "tool": "esbuild",
+      "version": "0.28.2",
+      "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+      "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+    },
+    "candidate": {
+      "tool": "esbuild",
+      "version": "0.28.2",
+      "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0",
+      "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+    },
+    "previousBytes": 755325,
+    "currentBytes": 754448,
+    "addedBytes": -877,
+    "strictBudgetBytes": 500,
+    "diagramChunks": [
+      "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-ZXYYJCGI.mjs"
+    ],
+    "detectorChunks": [
+      "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+    ],
+    "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+  },
+  "grammar": {
+    "schemaVersion": 1,
+    "gate": "grammar",
+    "status": "pass",
+    "startedAt": "2027-01-02T15:54:31.625Z",
+    "finishedAt": "2027-01-02T15:54:33.767Z",
+    "diagnostics": [],
+    "measurements": {
+      "diagramId": "usecase",
+      "tokenCount": 69,
+      "ruleCount": 47,
+      "coveredFeatures": [
+        "unicode",
+        "emoji",
+        "escaped-quotes",
+        "crlf",
+        "comments",
+        "accTitle",
+        "accDescr"
+      ],
+      "lexicalErrors": 1,
+      "syntacticErrors": 10,
+      "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+      "processTimeoutMs": 120000,
+      "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+      "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096"
+    }
+  },
+  "fuzz": {
+    "schemaVersion": 1,
+    "gate": "fuzz",
+    "status": "pass",
+    "startedAt": "2027-01-02T15:54:33.938Z",
+    "finishedAt": "2027-01-02T15:55:19.518Z",
+    "diagnostics": [],
+    "measurements": {
+      "diagramId": "usecase",
+      "seed": 20270101,
+      "requiredCasesPerFamily": 1000,
+      "validCases": 1000,
+      "mutations": {
+        "accepted": 208,
+        "rejected": 792
+      },
+      "maxParseMsExclusive": 15,
+      "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+      "latencyMs": {
+        "count": 3222,
+        "maximum": 12.266474000000017,
+        "p50": 1.675995999998122,
+        "p95": 2.258821999999782,
+        "p99": 4.967507000000069
+      },
+      "runtime": {
+        "node": "v24.24.0",
+        "platform": "linux",
+        "architecture": "x64"
+      },
+      "processTimeoutMs": 120000,
+      "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+      "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096"
+    }
+  },
+  "isolation": {
+    "schemaVersion": 1,
+    "gate": "isolation",
+    "status": "pass",
+    "startedAt": "2027-01-02T15:55:19.772Z",
+    "finishedAt": "2027-01-02T15:55:22.210Z",
+    "diagnostics": [],
+    "measurements": {
+      "diagramId": "usecase",
+      "sequentialParses": 100,
+      "concurrentParses": 50,
+      "scope": "One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.",
+      "clearedState": {
+        "accDescription": "",
+        "accTitle": "",
+        "actors": [],
+        "ast": null,
+        "classDefs": [],
+        "config": {
+          "actorFontFamily": "\"Open Sans\", sans-serif",
+          "actorFontSize": 14,
+          "actorFontWeight": "normal",
+          "colorScheme": "role",
+          "diagramPadding": 20,
+          "look": "neo",
+          "minNodeWidth": 120,
+          "nodeSpacing": 50,
+          "rankSpacing": 50,
+          "theme": "redux-color",
+          "useMaxWidth": true,
+          "usecaseFontFamily": "\"Open Sans\", sans-serif",
+          "usecaseFontSize": 12,
+          "usecaseFontWeight": "normal",
+          "wrappingWidth": 120
+        },
+        "diagramTitle": "",
+        "direction": "LR",
+        "frontmatterLineOffset": 0,
+        "jsonNodes": [],
+        "noteCounter": 0,
+        "notes": [],
+        "relationshipCounter": 0,
+        "relationships": [],
+        "symbols": [],
+        "systemBoundaries": [],
+        "useCases": []
+      },
+      "processTimeoutMs": 120000,
+      "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+      "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096"
+    }
+  },
+  "guardedTestCommandsVerified": 9,
+  "guardedTestCommands": [
+    {
+      "taskId": "T03-06",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts",
+        "tests/browser-serialization.test.ts",
+        "tests/browser-cli-runtime.test.ts"
+      ]
+    },
+    {
+      "taskId": "T03-07",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts",
+        "tests/quality-core.test.ts",
+        "tests/browser-runtime.test.ts"
+      ]
+    },
+    {
+      "taskId": "T03-08",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts"
+      ]
+    },
+    {
+      "taskId": "T03-09",
+      "first": true,
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts"
+      ]
+    },
+    {
+      "taskId": "T03-09",
+      "first": false,
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/"
+      ]
+    },
+    {
+      "taskId": "T03-09",
+      "first": false,
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "taskId": "T03-09",
+      "first": false,
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "packages/parser/tests/prepack.test.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "taskId": "T03-09",
+      "first": false,
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "packages/mermaid/src/diagram.spec.ts",
+        "scripts/e2e-diagram-scope.spec.ts",
+        "scripts/triage-labels.spec.ts",
+        "packages/mermaid/src/preprocess.spec.ts",
+        "packages/examples/src/example.spec.ts",
+        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+        "packages/mermaid/src/tests/structuralSvg.spec.ts",
+        "--maxWorkers=1"
+      ]
+    },
+    {
+      "taskId": "T03-10",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/composite-geometry.test.ts",
+        "tests/winding-geometry.test.ts",
+        "tests/browser-seed.test.ts",
+        "tests/quality-core.test.ts",
+        "tests/marker-geometry.test.ts",
+        "tests/quality-scheduling.test.ts"
+      ]
+    }
+  ],
+  "commandsWithPermittedFilteredSkips": [
+    {
+      "taskId": "T01-05",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "extracts interfaces"
+      ],
+      "reportedSkippedCounts": [
+        22,
+        22
+      ]
+    },
+    {
+      "taskId": "T01-06",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "routes the four topologies"
+      ],
+      "reportedSkippedCounts": [
+        22,
+        22
+      ]
+    },
+    {
+      "taskId": "T01-06",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "routes the four topologies"
+      ],
+      "reportedSkippedCounts": [
+        22,
+        22
+      ]
+    },
+    {
+      "taskId": "T01-07",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "AST anti-pattern checks"
+      ],
+      "reportedSkippedCounts": [
+        14,
+        14
+      ]
+    },
+    {
+      "taskId": "T01-07",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "AST anti-pattern checks"
+      ],
+      "reportedSkippedCounts": [
+        14,
+        14
+      ]
+    },
+    {
+      "taskId": "T01-08",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "gives the grammar stage"
+      ],
+      "reportedSkippedCounts": [
+        22,
+        22
+      ]
+    },
+    {
+      "taskId": "T02-01",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "validates a complete grammar"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-01",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "validates a complete grammar"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-02",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "rejects a shadowed token"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-02",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "rejects a shadowed token"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-03",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "rejects ambiguous alternatives"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-03",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "rejects ambiguous alternatives"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-04",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "message-only locations"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-04",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "message-only locations"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-05",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "checks 1000 valid inputs"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-06",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "checks 1000 valid inputs"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-06",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "checks 1000 valid inputs"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-07",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "terminates a synchronous hang"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-07",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "terminates a synchronous hang"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-08",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "Instance state isolation"
+      ],
+      "reportedSkippedCounts": [
+        11,
+        11
+      ]
+    },
+    {
+      "taskId": "T02-09",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "validates a complete grammar"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-10",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "rejects ambiguous alternatives"
+      ],
+      "reportedSkippedCounts": [
+        12,
+        12
+      ]
+    },
+    {
+      "taskId": "T02-11",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "Instance state isolation"
+      ],
+      "reportedSkippedCounts": [
+        11,
+        11
+      ]
+    },
+    {
+      "taskId": "T03-01",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/geometry.test.ts",
+        "-t",
+        "geometry audit"
+      ],
+      "reportedSkippedCounts": [
+        2,
+        2
+      ]
+    },
+    {
+      "taskId": "T03-01",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/geometry.test.ts",
+        "-t",
+        "geometry audit"
+      ],
+      "reportedSkippedCounts": [
+        2,
+        2
+      ]
+    },
+    {
+      "taskId": "T03-02",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/geometry.test.ts",
+        "-t",
+        "rejects label edges crossing"
+      ],
+      "reportedSkippedCounts": [
+        48,
+        48
+      ]
+    },
+    {
+      "taskId": "T03-02",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/geometry.test.ts",
+        "-t",
+        "rejects label edges crossing"
+      ],
+      "reportedSkippedCounts": [
+        48,
+        48
+      ]
+    },
+    {
+      "taskId": "T03-03",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/geometry.test.ts",
+        "-t",
+        "sampled endpoint"
+      ],
+      "reportedSkippedCounts": [
+        48,
+        48
+      ]
+    },
+    {
+      "taskId": "T03-03",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/geometry.test.ts",
+        "-t",
+        "sampled endpoint"
+      ],
+      "reportedSkippedCounts": [
+        48,
+        48
+      ]
+    },
+    {
+      "taskId": "T03-04",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts",
+        "-t",
+        "WCAG reference"
+      ],
+      "reportedSkippedCounts": [
+        26,
+        26
+      ]
+    },
+    {
+      "taskId": "T03-04",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts",
+        "-t",
+        "WCAG reference"
+      ],
+      "reportedSkippedCounts": [
+        26,
+        26
+      ]
+    },
+    {
+      "taskId": "T03-05",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts",
+        "-t",
+        "bundle assurance"
+      ],
+      "reportedSkippedCounts": [
+        22,
+        22
+      ]
+    },
+    {
+      "taskId": "T03-05",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts",
+        "-t",
+        "bundle assurance"
+      ],
+      "reportedSkippedCounts": [
+        22,
+        22
+      ]
+    },
+    {
+      "taskId": "T04-04",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Worker protocol"
+      ],
+      "reportedSkippedCounts": [
+        62,
+        62
+      ]
+    },
+    {
+      "taskId": "T04-04",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Worker protocol"
+      ],
+      "reportedSkippedCounts": [
+        62,
+        62
+      ]
+    },
+    {
+      "taskId": "T04-05",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "State records"
+      ],
+      "reportedSkippedCounts": [
+        54,
+        54
+      ]
+    },
+    {
+      "taskId": "T04-05",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "State records"
+      ],
+      "reportedSkippedCounts": [
+        54,
+        54
+      ]
+    },
+    {
+      "taskId": "T04-06",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Gate admission"
+      ],
+      "reportedSkippedCounts": [
+        67,
+        67
+      ]
+    },
+    {
+      "taskId": "T04-06",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Gate admission"
+      ],
+      "reportedSkippedCounts": [
+        67,
+        67
+      ]
+    },
+    {
+      "taskId": "T04-08",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "State records"
+      ],
+      "reportedSkippedCounts": [
+        54,
+        54
+      ]
+    },
+    {
+      "taskId": "T04-08",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Existing production"
+      ],
+      "reportedSkippedCounts": [
+        63,
+        63
+      ]
+    },
+    {
+      "taskId": "T04-08",
+      "first": false,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "Quality reopening"
+      ],
+      "reportedSkippedCounts": [
+        44,
+        44
+      ]
+    },
+    {
+      "taskId": "T04-09",
+      "first": true,
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/orchestration.test.ts",
+        "-t",
+        "archives accepted state"
+      ],
+      "reportedSkippedCounts": [
+        70,
+        70
+      ]
+    }
+  ],
+  "limitations": [
+    "Axe color-contrast remains incomplete and is covered by the separate computed contrast gate.",
+    "192 documentation renders are separate from the 8 dedicated caption geometry fixtures.",
+    "Historical provider phase receipts are retained separately; no new provider was invoked."
+  ]
+}

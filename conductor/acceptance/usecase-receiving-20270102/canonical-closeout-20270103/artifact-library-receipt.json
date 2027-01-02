@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "saved-and-verified",
+  "libraryFileId": "libfile_fde3_f-97b862504a4c8191b51a6c4463fa9c5e_605af75a60648191a02355f2b028b722",
+  "fileName": "mermaid-conductor-qualified-53319876297.zip",
+  "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality4-native-audit-20270102/recovered-20270103/native/53319876297/mermaid-conductor-qualified-53319876297.zip",
+  "bytes": 27288011,
+  "sha256": "3bf9096e92ec3b886fbb7adab62df9ab7a1fbf65217f7949a99e1bfae7d8d954",
+  "xattrs": {
+    "user.library-file-version": "0",
+    "user.library-file-id": "libfile_fde3_f-97b862504a4c8191b51a6c4463fa9c5e_605af75a60648191a02355f2b028b722"
+  },
+  "originalNativeLog": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality4-native-audit-20270102/recovered-20270103/native/53319876297/native-job.original.log",
+    "bytes": 1258787,
+    "sha256": "f3941431918090de8d21a8b8c0b9c03f1b70a91b8a79b8a61f7ce0b42940d979"
+  }
+}

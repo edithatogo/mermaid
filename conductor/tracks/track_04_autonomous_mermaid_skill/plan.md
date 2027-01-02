@@ -1,5 +1,20 @@
 # Track 04 plan
 
+## Current qualified Usecase checkpoint
+
+Native run `53319876297` verified all 39 installed tasks at source `c10f6514762ce7debdadac62f5f8052945245b85`
+(tree `ddf224648d250c72da1c66a7a07ab701ac88d88e`) and passed independent archive admission.
+T02-09–12, T03-09–10 and T04-07–09 are complete against that exact checkpoint.
+The original 30 infrastructure tasks and all earlier successes and failures remain preserved.
+
+Actual provider phase acceptance remains bound to run `53306564930` and the unchanged
+Usecase archive. This fresh run is a completed-checkpoint replay; it did not call a provider.
+Track 04 remains in progress for portable-overlay tasks T04-10–12.
+
+Qualified native checkpoint only; this later record commit, protected Mermaid receiving and the rcagent gitlink require separate current checks.
+
+[Source-bound acceptance evidence](../../acceptance/usecase-receiving-20270102/canonical-closeout-20270103/README.md)
+
 ## Skill and controller infrastructure
 
 - [x] Implement the structured worker request/response contract and an explicit provider configuration path.
@@ -87,9 +102,9 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T04-04 — Bound worker response and file mutation](../../tasks/T04-04.md) — `python3 scripts/conductor-task.py --verify T04-04`
 - [x] [T04-05 — Resume exact failed stage](../../tasks/T04-05.md) — `python3 scripts/conductor-task.py --verify T04-05`
 - [x] [T04-06 — Reject incomplete gate sequences](../../tasks/T04-06.md) — `python3 scripts/conductor-task.py --verify T04-06`
-- [ ] [T04-07 — Verify provider and browser preflight](../../tasks/T04-07.md) — `python3 scripts/conductor-task.py --verify T04-07`
-- [ ] [T04-08 — Run provider-backed sequential synthesis](../../tasks/T04-08.md) — `python3 scripts/conductor-task.py --verify T04-08`
-- [ ] [T04-09 — Archive and publish acceptance evidence](../../tasks/T04-09.md) — `python3 scripts/conductor-task.py --verify T04-09`
+- [x] [T04-07 — Verify provider and browser preflight](../../tasks/T04-07.md) — `python3 scripts/conductor-task.py --verify T04-07`
+- [x] [T04-08 — Run provider-backed sequential synthesis](../../tasks/T04-08.md) — `python3 scripts/conductor-task.py --verify T04-08`
+- [x] [T04-09 — Archive and publish acceptance evidence](../../tasks/T04-09.md) — `python3 scripts/conductor-task.py --verify T04-09`
 - [ ] [T04-10 — Enforce pinned CI integration without skipped browser tests](../../tasks/T04-10.md) — `python3 scripts/conductor-task.py --verify T04-10`
 - [ ] [T04-11 — Install regression tests and isolate overlay-only tasks](../../tasks/T04-11.md) — `python3 scripts/conductor-task.py --verify T04-11`
 - [ ] [T04-12 — Reconcile complete SHA-256 overlay source manifest](../../tasks/T04-12.md) — `python3 scripts/conductor-task.py --verify T04-12`

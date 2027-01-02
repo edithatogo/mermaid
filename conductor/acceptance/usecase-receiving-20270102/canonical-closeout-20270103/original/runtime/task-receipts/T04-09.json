@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T04-09",
+  "taskDigest": "92dadc4b6078636d9fe5053bb44f92ab9a2717fec3a924c1f8cd276d98e56ceb",
+  "at": "2027-01-02T16:17:54.106518+00:00",
+  "status": "pass",
+  "inputs": {
+    "conductor/capabilities.json": "132b8997fff66ca7c04281056e07783faae51a1a6680deb877ca2208d42ad7cd",
+    "conductor/tracks/archive": "c557d777106cadbe17ad77cae724ee61a9666eb368afc30d1b77585336f76a3d",
+    "validation/REPORT.md": "b7c3950a6bd7416bbdf6220b3605074908452ed3039a802e30b4f606fec318d5",
+    "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1"
+  },
+  "reads": {
+    "conductor/workflow.md": "2dcfcd53aaf17eed7aace93d8ec124e6a0b5cd9f38cf270b4a783cd59a8dbc32",
+    "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+  },
+  "outputs": {
+    "conductor/capabilities.json": "132b8997fff66ca7c04281056e07783faae51a1a6680deb877ca2208d42ad7cd",
+    "conductor/tracks.md": "256aff46335802e26e7e487e1bf28307d58cb14dc81ea4e0d278219df7836ee9",
+    "validation/REPORT.md": "b7c3950a6bd7416bbdf6220b3605074908452ed3039a802e30b4f606fec318d5"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/orchestration.test.ts",
+      "-t",
+      "archives accepted state"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/orchestration.test.ts -t archives accepted state\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/orchestration.test.ts \u001b[2m(\u001b[22m\u001b[2m71 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m70 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[33m 842\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m archives accepted state and persists all receipts and capability records with controlled gates \u001b[33m 841\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m70 skipped\u001b[39m\u001b[90m (71)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:17:55\n\u001b[2m   Duration \u001b[22m 1.59s\u001b[2m (transform 307ms, setup 0ms, import 616ms, tests 842ms, environment 0ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/verify-production-acceptance.py",
+        "--diagram",
+        "usecase"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"pass\",\n  \"diagram\": \"usecase\",\n  \"track\": \"conductor/tracks/archive/diagram_usecase_20270102_78011916\",\n  \"blockers\": [],\n  \"scope\": \"Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

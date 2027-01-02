@@ -1,3 +1,22 @@
+# Current qualified Usecase checkpoint
+
+Native run `53319876297` verified all 39 installed tasks at source `c10f6514762ce7debdadac62f5f8052945245b85`
+(tree `ddf224648d250c72da1c66a7a07ab701ac88d88e`) and passed independent archive admission.
+T02-09–12, T03-09–10 and T04-07–09 are complete against that exact checkpoint.
+The original 30 infrastructure tasks and all earlier successes and failures remain preserved.
+
+Actual provider phase acceptance remains bound to run `53306564930` and the unchanged
+Usecase archive. This fresh run is a completed-checkpoint replay; it did not call a provider.
+Track 04 remains in progress for portable-overlay tasks T04-10–12.
+
+Qualified native checkpoint only; this later record commit, protected Mermaid receiving and the rcagent gitlink require separate current checks.
+
+[Source-bound acceptance evidence](../conductor/acceptance/usecase-receiving-20270102/canonical-closeout-20270103/README.md) · [Native run](https://github.com/edithatogo/mermaid/actions/runs/53319876297)
+
+## Historical infrastructure report
+
+The original report follows without changing its recorded results or qualifications.
+
 # Implementation and validation report
 
 ## Result

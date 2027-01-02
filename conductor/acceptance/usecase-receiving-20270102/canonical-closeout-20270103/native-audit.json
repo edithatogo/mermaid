@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "runId": 53319876297,
+  "jobId": 165125947038,
+  "headCommit": "c10f6514762ce7debdadac62f5f8052945245b85",
+  "sourceTree": "ddf224648d250c72da1c66a7a07ab701ac88d88e",
+  "originalProviderRunId": 53306564930,
+  "controllerInvoked": false,
+  "providerInvoked": false,
+  "archiveAuditPassed": true,
+  "receiptsSourceBindingsVerified": true,
+  "reviewedAt": "2027-01-02T16:30:09.316325+00:00",
+  "reviewer": "/root/quality4_receiving_audit",
+  "scope": "Independent native qualification of the 39-task installed profile at this exact source; does not qualify a later record commit or protected receiving.",
+  "sha256": {
+    "checkpoint.json": "2caf98f63e0955636ee86c977ab17a4bfa6b22356649879b272597ccf4381374",
+    "outcome.json": "3eee90bfa7faf67461371611e41c6f849bab84cc3b1e83d0176dc3aaf869d709",
+    "task-acceptance.json": "e7e143895d0f69377adcaf2565ba562c311ca1119e9dff17b79f590df09ecb3a",
+    "task-status.json": "3fa6a28a1ba59f4199700cc3866cf73e67c00d7a7709dd0e2d04b3434357689d",
+    "acceptance.json": "d1cfb187676401fbce68f07791770e861e708bc01fb5e7c28efafb537d848f1e",
+    "acceptance-exit.json": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e",
+    "qualification-replay.json": "b7b209a4bfe6c794a625e35325fe3ab6d77fb17aed80fe6ccebb2627a0d19b42",
+    "qualification-build-exit.json": "3c9f3cd05edaa26a623eb52346736d34066e42ae860c7577f4e8a832d54b86bb",
+    "conductor/tracks/archive/diagram_usecase_20270102_78011916/metadata.json": "e920d5dad307cf9dfc5f0bbdc988e67efc7fa9f2678d3d2e8df38249d4e23598",
+    "runtime/task-receipts/T01-01.json": "113d4d0aec592add7488cb2feb193013db267adeb799c26d202194afda00c560",
+    "runtime/task-receipts/T01-02.json": "fea1d26da4000eb48694da34b9dc247308cc93a07f7b6c4b88307f44415a0c3f",
+    "runtime/task-receipts/T01-03.json": "ab4156a6b0ff91e8b00c8af9788f212f686be31a2740448173597ff5d077cc6e",
+    "runtime/task-receipts/T01-04.json": "060c33ffa90d640ccbc978bd327217032c933b724b01695122b8b7d67d44e057",
+    "runtime/task-receipts/T01-05.json": "42091d6853c97cf0824e459f254bec3782f3a5663a55b9aa9edd023ae5253ced",
+    "runtime/task-receipts/T01-06.json": "204cd86d1d7d6574ba48271431db9dcadaaefa1d36b2db6bb654e3b9b8559b12",
+    "runtime/task-receipts/T01-07.json": "106f19fccf777d0fc05c079d7a96a526e21faf1ef2bfe8e37ff5e7fadd4fd975",
+    "runtime/task-receipts/T01-08.json": "76ed5a78a25de2e6df41dca140ce29089d39066d69a5cf556b1cbbf7dff7c2b8",
+    "runtime/task-receipts/T02-01.json": "4b320bdafe792baeb94de05cd62c30d18865b24c5e6dafb131433ecc42a9aa81",
+    "runtime/task-receipts/T02-02.json": "86ba8bd9c59e7cf78e28474b9d8e257a60ba6aaa358adf7d9734d9dc817f8a87",
+    "runtime/task-receipts/T02-03.json": "abe73ec9954d367af67fbae3871b1b2c5987111dd5144f44e317dac3e704255b",
+    "runtime/task-receipts/T02-04.json": "8b03e22e4f3812dc3221800005c7fab93acbcb9b5724d78a1af16696497b5dae",
+    "runtime/task-receipts/T02-05.json": "403f9d0a090146f6c5fdb8dbfdb498ba24768611cda0b3be456301d68ea12407",
+    "runtime/task-receipts/T02-06.json": "f66a5410056030422c69d3a876ad09225e6aad5366f16352f5b73cc3e8bd745a",
+    "runtime/task-receipts/T02-07.json": "5e42c061e84ef0a2c0aff107aadcc97fa4b52dfa9a3da71a614aa570e692bd6b",
+    "runtime/task-receipts/T02-08.json": "af6958310bd1044f6506f2a00ba94a33d614ae9ada3dc06dd8fb7c931c38260f",
+    "runtime/task-receipts/T02-09.json": "690465c5150c96bd10c5df4ea8e5febd8383217f700ef4da5c0b7fff4eff82c1",
+    "runtime/task-receipts/T02-10.json": "2f73c62996cbd656fe4065602161360ece9c993beb19557eee0c1da0aa856e13",
+    "runtime/task-receipts/T02-11.json": "a624dcdcc54af0c1035ed0bce2e3e3b0eab897c79f3c8df5e78a82f07b8f66f7",
+    "runtime/task-receipts/T02-12.json": "99fa60cb757c072014785b3c8840a2623f56adda590f348000c301388838c9dc",
+    "runtime/task-receipts/T03-01.json": "558a50478b9ed18c57316997a74caca0107b6c0e50bc61075a21f02f8cedb0b0",
+    "runtime/task-receipts/T03-02.json": "fc6be7370783ae3f8ba5e64eaecd05dbb3795d2b752db87a7556b407af6db974",
+    "runtime/task-receipts/T03-03.json": "ee9f72d427c8b28b4919a44cc9a5ba7272f5b887b96c230d8b3391b2c732f877",
+    "runtime/task-receipts/T03-04.json": "477c2f7bfcdc06c36949fe8b64557b673bfa3a48e323ae189db6cb85df582fd3",
+    "runtime/task-receipts/T03-05.json": "cc279bdb3fa2b0a9c60f63a77e05d53e3fa76930e0ca4145ded66552bfb6851a",
+    "runtime/task-receipts/T03-06.json": "40fd129874aed81df312580cf293f505f4c9253ac7767a228b025bd685c4a5de",
+    "runtime/task-receipts/T03-07.json": "fa8edd2c3f269753630575646758974c8ec7a487269af7310137fab0c1642f6b",
+    "runtime/task-receipts/T03-08.json": "1fc6d8fdeae9c1d31dd1c04fd59ff0662858388b85eb84b5658867340313fb2e",
+    "runtime/task-receipts/T03-09.json": "51503415b5743cf31532e25648363821ffb6b6a2b89f85cac2e3071457c8d012",
+    "runtime/task-receipts/T03-10.json": "295ce3a9cd4503bbfc8fe1242c22be489bead4262dc163484dc839fb24b9ad9f",
+    "runtime/task-receipts/T04-01.json": "14ae7fd2c908d7230e99d25dab225d38628e1b37204026f28370b25b9dd75a14",
+    "runtime/task-receipts/T04-02.json": "a3bf4d3ccd94e1b6e59d3ba179a1736f98c718f2934ac4463c6c9074a50a1493",
+    "runtime/task-receipts/T04-03.json": "3be37b74ff59ac1b4a9f855c026fb6d976ad03d12631f769fff96941086d4f44",
+    "runtime/task-receipts/T04-04.json": "a7524885f658cea14c0a3e7781dacbeea238ac2a43d1e5650a78a351d528bb27",
+    "runtime/task-receipts/T04-05.json": "18da16dc08a7756449b455c41e712c92ae27218d7e9948af6cc33e26f7a2b196",
+    "runtime/task-receipts/T04-06.json": "d0edb99137a95beee1f272b00601feb87acfd488d8e7cb9c5147dd520421d5d5",
+    "runtime/task-receipts/T04-07.json": "ba4863262b2bc67dbbd5b11c1b1cacb21803a1f8bd20b676047274c90c980f1e",
+    "runtime/task-receipts/T04-08.json": "fcae8ce000d2eab1204c1b81fb7408c3e712cb38ef44912a6818892cc4577927",
+    "runtime/task-receipts/T04-09.json": "14d1f6c303b9a653a93c678e762964f55b7d288eae0aa9aa060c11863498e780"
+  },
+  "originalJsonCount": 48,
+  "taskReceipts": {
+    "count": 39,
+    "verifiedCount": 39,
+    "allCurrentTaskDigestsMatch": true,
+    "allExactCommandsMatch": true,
+    "allExitZero": true,
+    "freshNativeSourceStatus": true,
+    "freshRunTimestamps": true,
+    "totalBytes": 900718
+  },
+  "artifact": {
+    "id": 18476082263,
+    "bytes": 27288011,
+    "sha256": "3bf9096e92ec3b886fbb7adab62df9ab7a1fbf65217f7949a99e1bfae7d8d954",
+    "members": 1849,
+    "zipCrc": "pass",
+    "nativeZipJsonMatches": 47,
+    "immutableGitArchiveMetadataMatches": 1
+  },
+  "qualification": {
+    "fullReplayBuildExit": 0,
+    "aggregateGateOrder": [
+      "lint-diagram-ast",
+      "verify-grammar",
+      "fuzz-grammar",
+      "verify-db-isolation",
+      "verify-svg-geometry",
+      "verify-quality-matrix"
+    ],
+    "aggregateReportedSpanSeconds": 193.668,
+    "taskCommandTimeoutSeconds": 240,
+    "matrices": [
+      {
+        "taskId": "T03-10",
+        "gate": "quality-matrix",
+        "startedAt": "2027-01-02T16:01:17.500Z",
+        "finishedAt": "2027-01-02T16:03:20.460Z",
+        "elapsedSeconds": 122.96,
+        "cellCount": 56,
+        "expectedCells": 56,
+        "concurrencyLimit": 2,
+        "seed": 20261118,
+        "zeroViolations": true,
+        "minimumContrast": 5.349398888896999,
+        "axeIncomplete": [
+          "color-contrast"
+        ],
+        "browserVersion": "159.0.8154.6"
+      },
+      {
+        "taskId": "T04-08",
+        "gate": "verify-quality-matrix",
+        "startedAt": "2027-01-02T16:14:53.592Z",
+        "finishedAt": "2027-01-02T16:16:57.382Z",
+        "elapsedSeconds": 123.79,
+        "cellCount": 56,
+        "expectedCells": 56,
+        "concurrencyLimit": 2,
+        "seed": 20261118,
+        "zeroViolations": true,
+        "minimumContrast": 5.349398888896999,
+        "axeIncomplete": [
+          "color-contrast"
+        ],
+        "browserVersion": "159.0.8154.6"
+      }
+    ],
+    "currentCapturePairsVerified": 133,
+    "documentationRendersVerified": 192,
+    "dedicatedCaptionGeometryFixtures": 8,
+    "bundleOutputsVerified": 227,
+    "guardedTestCommandsVerified": 9
+  },
+  "evidence": {
+    "native-run.original.json": {
+      "bytes": 12666,
+      "sha256": "9d6758f6ecb6da59740352db684bc60107b3d461555151dbd95ef57544a3da55"
+    },
+    "artifact-origin.json": {
+      "bytes": 791,
+      "sha256": "d86d38f6ad44e981b2d0226d7973ca6262df0df9e1d5029c1e52250f643d25a1"
+    },
+    "artifact-byte-review.json": {
+      "bytes": 28151,
+      "sha256": "c6cd7ff839306b57ed9c41d311f062b4ded084d06ef4b91c8c0ae330634048ec"
+    },
+    "task-receipt-audit.json": {
+      "bytes": 39878,
+      "sha256": "4dc014dd9d011c7cd307835e6238545a3dae6295bba6e1091a9e1ee22dcbd5ed"
+    },
+    "detailed-native-audit.json": {
+      "bytes": 138034,
+      "sha256": "4ff5ccacdb294a96f86d272e1d7cdd8823009ab56a1cad6f4c10d439ef22fbbb"
+    },
+    "closeout-readme-review.json": {
+      "bytes": 983,
+      "sha256": "7a12aa7bdf57a81723cf14db734597b15d2ffd7ee3b2c87a609b7c129c2d1adc"
+    }
+  },
+  "limitations": [
+    "Axe color-contrast remains incomplete and is covered by the separate computed contrast gate.",
+    "192 documentation renders are separate from the 8 dedicated caption geometry fixtures.",
+    "Historical provider phase receipts are retained separately; no new provider was invoked.",
+    "The existing task verifier validated complete input/dependency freshness; this audit additionally rehashed 23 critical current sources, every retained current capture pair and all retained bundle output bytes.",
+    "Historical bundle snapshots retain their original provider-phase build revision; their current input bindings and exact output bytes passed.",
+    "Permitted filtered test runs contain declared filtered skips; every command subject to the unchanged complete-test predicate passed that predicate.",
+    "Receiving of Mermaid and rcagent and the later record replay are not asserted here."
+  ]
+}

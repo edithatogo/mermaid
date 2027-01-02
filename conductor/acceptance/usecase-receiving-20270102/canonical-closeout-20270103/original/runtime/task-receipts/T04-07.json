@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T04-07",
+  "taskDigest": "1bc86244642bd532ae46278c993205472b0d269d739697fe9fd20087131e0d8c",
+  "at": "2027-01-02T16:12:21.137404+00:00",
+  "status": "pass",
+  "inputs": {
+    "packages/mermaid/package.json": "0b63b13fa21e38a065e63902fab81f17613b4eb0b180a7a6c220c48f8ceed8a8",
+    "scripts/acceptance-preflight.py": "b5099dabd35527a4612f78f1e25d31de433e3c3e0711bba0546f3ef11ee4b8ab",
+    "skills/mermaid-diagram-synthesizer/package.json": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415",
+    "skills/mermaid-diagram-synthesizer/package-lock.json": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c",
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "scripts/conductor-agent-worker.py": "6a8e5affdcb60d7a4418f9aa072ff81afe705998df1917663a66c3920b6ae612",
+    "tests/test_agent_worker.py": "e13c4abd012552189f8dfa01856dc58f9f030b78aad2fcc30a151bf2e6432058"
+  },
+  "reads": {
+    "scripts/acceptance-preflight.py": "b5099dabd35527a4612f78f1e25d31de433e3c3e0711bba0546f3ef11ee4b8ab",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts": "61ae32f55bf43761bc2e80476ffc993ed900bbd3ebf8764813fb65567b2f6bae",
+    "conductor/agent-provider.md": "aa71fe24deb32ce19b35a88eaece62ba10d525c0755a8e3a5f2ec27bd43b6899",
+    "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+  },
+  "outputs": {
+    "scripts/acceptance-preflight.py": "b5099dabd35527a4612f78f1e25d31de433e3c3e0711bba0546f3ef11ee4b8ab"
+  },
+  "testFirstRun": {
+    "argv": [
+      "python3",
+      "scripts/acceptance-preflight.py",
+      "--diagram",
+      "usecase"
+    ],
+    "exitCode": 0,
+    "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"ready\",\n  \"diagram\": \"usecase\",\n  \"providerConfigured\": true,\n  \"browser\": \"smoke_pass\",\n  \"blockers\": [],\n  \"limitations\": [\n    \"Ready means prerequisites are present, not that grammar, SVG, quality or bundle gates passed.\"\n  ]\n}\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/acceptance-preflight.py",
+        "--diagram",
+        "usecase"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"ready\",\n  \"diagram\": \"usecase\",\n  \"providerConfigured\": true,\n  \"browser\": \"smoke_pass\",\n  \"blockers\": [],\n  \"limitations\": [\n    \"Ready means prerequisites are present, not that grammar, SVG, quality or bundle gates passed.\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,5 +1,20 @@
 # Track 02 plan
 
+## Current qualified Usecase checkpoint
+
+Native run `53319876297` verified all 39 installed tasks at source `c10f6514762ce7debdadac62f5f8052945245b85`
+(tree `ddf224648d250c72da1c66a7a07ab701ac88d88e`) and passed independent archive admission.
+T02-09–12, T03-09–10 and T04-07–09 are complete against that exact checkpoint.
+The original 30 infrastructure tasks and all earlier successes and failures remain preserved.
+
+Actual provider phase acceptance remains bound to run `53306564930` and the unchanged
+Usecase archive. This fresh run is a completed-checkpoint replay; it did not call a provider.
+Track 04 remains in progress for portable-overlay tasks T04-10–12.
+
+Qualified native checkpoint only; this later record commit, protected Mermaid receiving and the rcagent gitlink require separate current checks.
+
+[Source-bound acceptance evidence](../../acceptance/usecase-receiving-20270102/canonical-closeout-20270103/README.md)
+
 ## Gate implementation
 
 - [x] Define the adapter, plain-JSON snapshot, fixture, and manifest contracts in executable TypeScript.
@@ -112,9 +127,9 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T02-06 — Single-token mutation safety](../../tasks/T02-06.md) — `python3 scripts/conductor-task.py --verify T02-06`
 - [x] [T02-07 — Bounded parser process supervisor](../../tasks/T02-07.md) — `python3 scripts/conductor-task.py --verify T02-07`
 - [x] [T02-08 — Instance-scoped accessibility state isolation](../../tasks/T02-08.md) — `python3 scripts/conductor-task.py --verify T02-08`
-- [ ] [T02-09 — Real diagram tokens and lexer](../../tasks/T02-09.md) — `python3 scripts/conductor-task.py --verify T02-09`
-- [ ] [T02-10 — Real diagram CST parser and visitor](../../tasks/T02-10.md) — `python3 scripts/conductor-task.py --verify T02-10`
-- [ ] [T02-11 — Production DB and parser helper binding](../../tasks/T02-11.md) — `python3 scripts/conductor-task.py --verify T02-11`
-- [ ] [T02-12 — Qualify real diagram grammar and DB](../../tasks/T02-12.md) — `python3 scripts/conductor-task.py --verify T02-12`
+- [x] [T02-09 — Real diagram tokens and lexer](../../tasks/T02-09.md) — `python3 scripts/conductor-task.py --verify T02-09`
+- [x] [T02-10 — Real diagram CST parser and visitor](../../tasks/T02-10.md) — `python3 scripts/conductor-task.py --verify T02-10`
+- [x] [T02-11 — Production DB and parser helper binding](../../tasks/T02-11.md) — `python3 scripts/conductor-task.py --verify T02-11`
+- [x] [T02-12 — Qualify real diagram grammar and DB](../../tasks/T02-12.md) — `python3 scripts/conductor-task.py --verify T02-12`
 
 <!-- conductor:atomic-tasks:end -->

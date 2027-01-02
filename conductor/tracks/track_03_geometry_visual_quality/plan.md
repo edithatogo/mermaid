@@ -1,5 +1,20 @@
 # Track 03 plan
 
+## Current qualified Usecase checkpoint
+
+Native run `53319876297` verified all 39 installed tasks at source `c10f6514762ce7debdadac62f5f8052945245b85`
+(tree `ddf224648d250c72da1c66a7a07ab701ac88d88e`) and passed independent archive admission.
+T02-09–12, T03-09–10 and T04-07–09 are complete against that exact checkpoint.
+The original 30 infrastructure tasks and all earlier successes and failures remain preserved.
+
+Actual provider phase acceptance remains bound to run `53306564930` and the unchanged
+Usecase archive. This fresh run is a completed-checkpoint replay; it did not call a provider.
+Track 04 remains in progress for portable-overlay tasks T04-10–12.
+
+Qualified native checkpoint only; this later record commit, protected Mermaid receiving and the rcagent gitlink require separate current checks.
+
+[Source-bound acceptance evidence](../../acceptance/usecase-receiving-20270102/canonical-closeout-20270103/README.md)
+
 ## Computational and build harness
 
 - [x] Implement SVG sampling contracts and stable node/edge relationships.
@@ -118,7 +133,7 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T03-06 — Live Chromium geometry smoke](../../tasks/T03-06.md) — `python3 scripts/conductor-task.py --verify T03-06`
 - [x] [T03-07 — Eight-cell look/theme matrix](../../tasks/T03-07.md) — `python3 scripts/conductor-task.py --verify T03-07`
 - [x] [T03-08 — Adversarial XSS and prototype regression](../../tasks/T03-08.md) — `python3 scripts/conductor-task.py --verify T03-08`
-- [ ] [T03-09 — Real usecase renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`
-- [ ] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`
+- [x] [T03-09 — Real usecase renderer and registration](../../tasks/T03-09.md) — `python3 scripts/conductor-task.py --verify T03-09`
+- [x] [T03-10 — Real baseline/candidate build and browser qualification](../../tasks/T03-10.md) — `python3 scripts/conductor-task.py --verify T03-10`
 
 <!-- conductor:atomic-tasks:end -->

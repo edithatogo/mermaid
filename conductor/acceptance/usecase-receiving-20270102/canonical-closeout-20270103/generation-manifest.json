@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c10f6514762ce7debdadac62f5f8052945245b85",
+  "runId": 53319876297,
+  "scope": "Qualified native checkpoint only; this later record commit, protected Mermaid receiving and the rcagent gitlink require separate current checks.",
+  "recordCount": 14,
+  "beforeCount": 14,
+  "records": [
+    {
+      "path": "conductor/index.md",
+      "beforeSHA256": "23ebcead58b0c50dc5acd5689a6516af7174d118268fc95a296ce6c12da871a6",
+      "afterSHA256": "3845b4a5c5ac1844e37f1369b8082f1109bff0f72871c0b452b9208ccc72312b"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "beforeSHA256": "256aff46335802e26e7e487e1bf28307d58cb14dc81ea4e0d278219df7836ee9",
+      "afterSHA256": "dea8e9d6fc111fb09a6a87010bbb86fc187915b16ee912ae06289effc20a7390"
+    },
+    {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/index.md",
+      "beforeSHA256": "fa3e50a99ebbc3932049276eb494d659737aabe6dbaad6fe76e267b218ba1d6b",
+      "afterSHA256": "1931c55333d0300dd315af7a8c0ec8df47b0f3fdc6818970502931286d452d61"
+    },
+    {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/plan.md",
+      "beforeSHA256": "68765457d63eb09eedbe4b9e31330cf71cbad9e2a1ca3378287f80379fbae79c",
+      "afterSHA256": "3f6e23516206303f9cca9a865b35d4c37a1c059c5a60c0f31f8b28ce0a2dbaee"
+    },
+    {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/metadata.json",
+      "beforeSHA256": "22622c3d26b4b6140198de3531c871ca778faa3b57e21ce3f33b540d3bbd4be0",
+      "afterSHA256": "06542176fa4a292bec58762fb2bc1419988d4d378b960b32822d4ee78fa05440"
+    },
+    {
+      "path": "conductor/tracks/track_03_geometry_visual_quality/index.md",
+      "beforeSHA256": "0048ffdeabee60d5a97192c9a541ea281903d02ff0fc7ae76350f4cead42163a",
+      "afterSHA256": "eb163f655c10b9a67a3ed102c82926353fb3139295787d02f8ef0e8c05384ff4"
+    },
+    {
+      "path": "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+      "beforeSHA256": "959b0e8fd0a3332ca265b210c6f0c1a97f8f5e6cad1bf8954b77079e1d9c1e58",
+      "afterSHA256": "df4fd1825119de4e1e6a42a6228734259ca1858b4d2ed6618b51fe2931ebd15c"
+    },
+    {
+      "path": "conductor/tracks/track_03_geometry_visual_quality/metadata.json",
+      "beforeSHA256": "95c69fc27906c6746e10e3f95655a693aaba85145403ad088f63210a0b85c3e4",
+      "afterSHA256": "2d2c3515425d547d72183f91bcc370f345e7bae2d99cce8553bb8ea6957e73f1"
+    },
+    {
+      "path": "conductor/tracks/track_04_autonomous_mermaid_skill/index.md",
+      "beforeSHA256": "eb620c1e3ed5bfb97dfef632b6b021a66447719b5c569649725596edb4e46344",
+      "afterSHA256": "5137e029abe9b6607d7b3fd95b8bce5ea789ae4a43f0a8b2755c9f7dfc5a25bd"
+    },
+    {
+      "path": "conductor/tracks/track_04_autonomous_mermaid_skill/plan.md",
+      "beforeSHA256": "9b3e95d806381a3fbaa24d72f96e7b49affa7df7d08fb13bfede617d9168270e",
+      "afterSHA256": "3294d4dc7de4e8fb9cec0c9c7b1dbebc34a95d85bc00bf5c4931f79d666f7fd4"
+    },
+    {
+      "path": "conductor/tracks/track_04_autonomous_mermaid_skill/metadata.json",
+      "beforeSHA256": "4e1e444f3949461c7c4dae45ad941e5a2707015a1fe8a2637559509a67d95fbb",
+      "afterSHA256": "a872a3a532944c7b21c758476aa0f6ff18cad4990b011ba958e385b449caa2c2"
+    },
+    {
+      "path": "validation/REPORT.md",
+      "beforeSHA256": "b7c3950a6bd7416bbdf6220b3605074908452ed3039a802e30b4f606fec318d5",
+      "afterSHA256": "2390896aaa68fdf1758d7d0e9f3cc4347c6a2c781be3dd6ac7c30186cd6d84a5"
+    },
+    {
+      "path": "validation/sha256.json",
+      "beforeSHA256": "307b4fe0537a7099ccd6b406679bc906df22bd0dca29d6e1e620e20404e7ccbb",
+      "afterSHA256": "e3aba0c92108237741d146fefb102258ab9fa5664e3d3b3c502cc319b888b98d"
+    },
+    {
+      "path": "conductor/synthesis-control.json",
+      "beforeSHA256": "2a62b31c4e41ea270ec58fa774d92a04f5fc72ceea09b0dff56d139756cf53fb",
+      "afterSHA256": "73de59be3682a927c001e87967e66e18c572a01254b2013f69dc3f6e37520769"
+    }
+  ]
+}
