@@ -93,6 +93,59 @@ const hasPaintColor = (paint: string): boolean => {
   return alpha ? Number.parseFloat(alpha[1]) > 0 : true;
 };
 
+interface CachedPathSamples {
+  data: string;
+  attribute: string | null;
+  pathLength: string | null;
+  length: number;
+  points: Point[];
+}
+
+// One bounded local-coordinate sample set per live path; no model or transformed
+// geometry is shared. Weak keys release samples with their rendered SVG elements.
+const pathSamples = new WeakMap<SVGGeometryElement, CachedPathSamples>();
+
+const coarsePaintPoints = (
+  element: SVGGeometryElement,
+  style: CSSStyleDeclaration,
+  length: number,
+  count: number,
+  hasSmilAnimation: boolean
+): Point[] => {
+  const data = element.localName === 'path' ? style.getPropertyValue('d') : '';
+  const reusable =
+    data.startsWith('path(') &&
+    !hasSmilAnimation &&
+    typeof element.getAnimations === 'function' &&
+    element.getAnimations().length === 0;
+  if (!reusable) {
+    // An unobservable change must not survive a later return to cacheable geometry.
+    pathSamples.delete(element);
+  }
+  const attribute = element.getAttribute('d');
+  const pathLength = element.getAttribute('pathLength');
+  const cached = reusable ? pathSamples.get(element) : undefined;
+  if (
+    cached &&
+    cached.data === data &&
+    cached.attribute === attribute &&
+    cached.pathLength === pathLength &&
+    cached.length === length &&
+    cached.points.length === count + 1
+  ) {
+    return cached.points;
+  }
+  const step = length / count;
+  const points = Array.from({ length: count + 1 }, (_, index) => {
+    const { x, y } = element.getPointAtLength(index * step);
+    return { x, y };
+  });
+  if (reusable) {
+    pathSamples.set(element, { data, attribute, pathLength, length, points });
+  }
+  return points;
+};
+
 /**
  * Attach to the nearest actual glyph paint. Native geometry APIs preserve curves, icon
  * transforms and Rough.js strokes without treating the unpainted label footprint as a body.
@@ -107,6 +160,13 @@ export const intersectUsecasePaint = (
   if (!ownerMatrix) {
     throw new Error('Usecase actor geometry requires an attached SVG node');
   }
+  let svg = owner.ownerSVGElement;
+  while (svg?.ownerSVGElement) {
+    svg = svg.ownerSVGElement;
+  }
+  const hasSmilAnimation = Boolean(
+    svg?.querySelector('animate,animateMotion,animateTransform,set')
+  );
   const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };
   let nearest: Point | undefined;
   let nearestDistance = Number.POSITIVE_INFINITY;
@@ -138,13 +198,14 @@ export const intersectUsecasePaint = (
     }
     const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));
     const step = length / count;
+    const samples = coarsePaintPoints(element, style, length, count, hasSmilAnimation);
     const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));
     const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);
     let bestOffset = 0;
     let bestDistance = Number.POSITIVE_INFINITY;
     for (let index = 0; index <= count; index++) {
       const offset = index * step;
-      const candidateDistance = distance(atLength(offset));
+      const candidateDistance = distance(transformPoint(toOwner, samples[index]));
       if (candidateDistance < bestDistance) {
         bestOffset = offset;
         bestDistance = candidateDistance;
