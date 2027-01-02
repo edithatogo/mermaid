@@ -260,6 +260,7 @@ Communication tools and platforms
 - [Bisheng](https://www.npmjs.com/package/bisheng)
   - [bisheng-plugin-mermaid](https://github.com/yct21/bisheng-plugin-mermaid)
 - [Blazorade Mermaid: Render Mermaid diagrams in Blazor applications](https://github.com/Blazorade/Blazorade-Mermaid/wiki)
+- [Clinical pedigree diagrams](https://github.com/edithatogo/rcagent/tree/b2a87ed0bdef04946e628f3ee861655715377aa8/packages/mermaid-clinical-diagrams) - Optional `pedigree-beta` source plugin for Mermaid/core 13.0.0; local tarball installation and explicit registration required; not published to npm.
 - [Codemia: A tool to practice system design problems](https://codemia.io) ✅
 - [ExDoc](https://github.com/elixir-lang/ex_doc)
   - [Rendering Mermaid graphs](https://github.com/elixir-lang/ex_doc#rendering-mermaid-graphs)
