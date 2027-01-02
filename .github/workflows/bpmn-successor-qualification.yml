@@ -348,6 +348,8 @@ jobs:
       with:
         ref: ${{ github.sha }}
         persist-credentials: false
+    - name: Trust the checked-out container workspace
+      run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
     - name: Prepare evidence
       run: |
         mkdir -p "$RUNNER_TEMP/evidence"
@@ -552,6 +554,8 @@ jobs:
       with:
         ref: ${{ github.sha }}
         persist-credentials: false
+    - name: Trust the checked-out container workspace
+      run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
     - name: Prepare evidence
       run: |
         mkdir -p "$RUNNER_TEMP/evidence"
