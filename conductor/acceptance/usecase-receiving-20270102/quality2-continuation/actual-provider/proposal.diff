@@ -1,0 +1,306 @@
+--- a/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts
++++ b/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts
+@@ -93,6 +93,59 @@
+   return alpha ? Number.parseFloat(alpha[1]) > 0 : true;
+ };
+ 
++interface CachedPathSamples {
++  data: string;
++  attribute: string | null;
++  pathLength: string | null;
++  length: number;
++  points: Point[];
++}
++
++// One bounded local-coordinate sample set per live path; no model or transformed
++// geometry is shared. Weak keys release samples with their rendered SVG elements.
++const pathSamples = new WeakMap<SVGGeometryElement, CachedPathSamples>();
++
++const coarsePaintPoints = (
++  element: SVGGeometryElement,
++  style: CSSStyleDeclaration,
++  length: number,
++  count: number,
++  hasSmilAnimation: boolean
++): Point[] => {
++  const data = element.localName === 'path' ? style.getPropertyValue('d') : '';
++  const reusable =
++    data.startsWith('path(') &&
++    !hasSmilAnimation &&
++    typeof element.getAnimations === 'function' &&
++    element.getAnimations().length === 0;
++  if (!reusable) {
++    // An unobservable change must not survive a later return to cacheable geometry.
++    pathSamples.delete(element);
++  }
++  const attribute = element.getAttribute('d');
++  const pathLength = element.getAttribute('pathLength');
++  const cached = reusable ? pathSamples.get(element) : undefined;
++  if (
++    cached &&
++    cached.data === data &&
++    cached.attribute === attribute &&
++    cached.pathLength === pathLength &&
++    cached.length === length &&
++    cached.points.length === count + 1
++  ) {
++    return cached.points;
++  }
++  const step = length / count;
++  const points = Array.from({ length: count + 1 }, (_, index) => {
++    const { x, y } = element.getPointAtLength(index * step);
++    return { x, y };
++  });
++  if (reusable) {
++    pathSamples.set(element, { data, attribute, pathLength, length, points });
++  }
++  return points;
++};
++
+ /**
+  * Attach to the nearest actual glyph paint. Native geometry APIs preserve curves, icon
+  * transforms and Rough.js strokes without treating the unpainted label footprint as a body.
+@@ -107,6 +160,13 @@
+   if (!ownerMatrix) {
+     throw new Error('Usecase actor geometry requires an attached SVG node');
+   }
++  let svg = owner.ownerSVGElement;
++  while (svg?.ownerSVGElement) {
++    svg = svg.ownerSVGElement;
++  }
++  const hasSmilAnimation = Boolean(
++    svg?.querySelector('animate,animateMotion,animateTransform,set')
++  );
+   const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };
+   let nearest: Point | undefined;
+   let nearestDistance = Number.POSITIVE_INFINITY;
+@@ -138,13 +198,14 @@
+     }
+     const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));
+     const step = length / count;
++    const samples = coarsePaintPoints(element, style, length, count, hasSmilAnimation);
+     const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));
+     const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);
+     let bestOffset = 0;
+     let bestDistance = Number.POSITIVE_INFINITY;
+     for (let index = 0; index <= count; index++) {
+       const offset = index * step;
+-      const candidateDistance = distance(atLength(offset));
++      const candidateDistance = distance(transformPoint(toOwner, samples[index]));
+       if (candidateDistance < bestDistance) {
+         bestOffset = offset;
+         bestDistance = candidateDistance;
+--- /dev/null
++++ b/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts
+@@ -0,0 +1,181 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import type { Node } from '../../rendering-util/types.js';
++import type { Point } from '../../types.js';
++import { intersectUsecasePaint } from './usecasePaintGeometry.js';
++
++// Only native SVG/CSS primitives are analytic here. The production paint helper
++// executes without module replacements; real browser qualification is separate.
++const matrix = (scale = 1, x = 0, y = 0): DOMMatrix =>
++  ({
++    a: scale,
++    b: 0,
++    c: 0,
++    d: scale,
++    e: x,
++    f: y,
++    inverse: () => matrix(1 / scale, -x / scale, -y / scale),
++    multiply: (other: DOMMatrix) =>
++      matrix(scale * other.a, x + scale * other.e, y + scale * other.f),
++  }) as DOMMatrix;
++
++const circleData = (radius: number, center = 0) =>
++  `M ${center + radius} 0 A ${radius} ${radius} 0 1 1 ${center - radius} 0 A ${radius} ${radius} 0 1 1 ${center + radius} 0`;
++
++const fixture = (length = 120) => {
++  const radius = length / (2 * Math.PI);
++  const state = {
++    center: 0,
++    data: circleData(radius),
++    computedData: '',
++    localName: 'path',
++    animated: false,
++    smil: false,
++    display: 'inline',
++    ownerMatrix: matrix(),
++    elementMatrix: matrix(),
++  };
++  const svg = { ownerSVGElement: null, querySelector: () => (state.smil ? {} : null) };
++  const owner = {
++    parentElement: {},
++    ownerSVGElement: svg,
++    getScreenCTM: () => state.ownerMatrix,
++  } as unknown as SVGGElement;
++  const pointAtLength = vi.fn((offset: number) => ({
++    x: state.center + radius * Math.cos(offset / radius),
++    y: radius * Math.sin(offset / radius),
++  }));
++  const element = {
++    get localName() {
++      return state.localName;
++    },
++    parentElement: owner,
++    ownerSVGElement: svg,
++    closest: () => null,
++    getAnimations: () => (state.animated ? [{}] : []),
++    getAttribute: (name: string) => (name === 'd' ? state.data : null),
++    getScreenCTM: () => state.elementMatrix,
++    getTotalLength: () => length,
++    getPointAtLength: pointAtLength,
++    isPointInFill: ({ x, y }: Point) => Math.hypot(x - state.center, y) <= radius,
++    isPointInStroke: () => false,
++  } as unknown as SVGGeometryElement;
++  const glyph = { querySelectorAll: () => [element] } as unknown as SVGGElement;
++  const style = {
++    get display() {
++      return state.display;
++    },
++    visibility: 'visible',
++    opacity: '1',
++    fill: 'black',
++    fillOpacity: '1',
++    stroke: 'none',
++    strokeOpacity: '1',
++    strokeWidth: '0',
++    getPropertyValue: (name: string) =>
++      name === 'd' ? state.computedData || `path("${state.data}")` : '',
++  };
++  vi.stubGlobal('getComputedStyle', () => style);
++  const node = { id: 'actor', x: 0, y: 0 } as Node;
++  const intersect = (point = { x: radius * 3, y: 0 }) =>
++    intersectUsecasePaint(node, owner, glyph, point);
++  return { state, node, radius, element, pointAtLength, intersect };
++};
++
++afterEach(() => vi.unstubAllGlobals());
++
++describe('native Usecase path sampling reuse', () => {
++  it('resamples unobservable contour changes when the animation API is unavailable', () => {
++    const { state, element, radius, pointAtLength, intersect } = fixture();
++    intersect();
++    const animationProperty = Object.getOwnPropertyDescriptor(element, 'getAnimations');
++    if (!animationProperty) {
++      throw new Error('The native fixture requires its animation API');
++    }
++    Reflect.deleteProperty(element, 'getAnimations');
++    pointAtLength.mockClear();
++    state.center = radius * 4;
++    const next = intersect({ x: 0, y: radius * 2 });
++    expect(next.x).toBeCloseTo(state.center - (radius * 4) / Math.sqrt(20), 3);
++    expect(next.y).toBeCloseTo((radius * 2) / Math.sqrt(20), 3);
++    expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
++    Object.defineProperty(element, 'getAnimations', animationProperty);
++    pointAtLength.mockClear();
++    expect(intersect({ x: 0, y: radius * 2 })).toEqual(next);
++    expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
++  });
++
++  it.each([
++    { length: 1, samples: 32 },
++    { length: 120, samples: 160 },
++    { length: 8000, samples: 4096 },
++  ])('retains the $samples coarse samples and all refinements', ({ length, samples }) => {
++    const { radius, pointAtLength, intersect } = fixture(length);
++    const first = intersect();
++    expect(first.x).toBeCloseTo(radius, 5);
++    expect(first.y).toBeCloseTo(0, 3);
++    // count + 1 coarse points, 24 refinement pairs and one final point.
++    expect(pointAtLength).toHaveBeenCalledTimes(samples + 1 + 49);
++    pointAtLength.mockClear();
++    expect(intersect()).toEqual(first);
++    expect(pointAtLength).toHaveBeenCalledTimes(49);
++  });
++
++  it.each(['attribute', 'computed CSS'])(
++    'invalidates changed %s path data at the same length',
++    (kind) => {
++      const { state, radius, pointAtLength, intersect } = fixture();
++      intersect();
++      pointAtLength.mockClear();
++      state.center = radius * 4;
++      if (kind === 'attribute') {
++        state.data = circleData(radius, state.center);
++      } else {
++        state.computedData = `path("${circleData(radius, state.center)}")`;
++      }
++      const next = intersect({ x: radius * 8, y: 0 });
++      expect(next.x).toBeCloseTo(state.center + radius, 5);
++      expect(next.y).toBeCloseTo(0, 3);
++      expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
++    }
++  );
++
++  it('uses current node positions, matrices, targets and visibility with cached local points', () => {
++    const { state, node, radius, pointAtLength, intersect } = fixture();
++    intersect();
++    pointAtLength.mockClear();
++    node.x = 100;
++    node.y = 50;
++    state.ownerMatrix = matrix(2, 300, 150);
++    state.elementMatrix = state.ownerMatrix.multiply(matrix(3, 20, 10));
++    const next = intersect({ x: 500, y: 60 });
++    expect(next.x).toBeCloseTo(100 + 20 + radius * 3, 5);
++    expect(next.y).toBeCloseTo(60, 3);
++    expect(pointAtLength).toHaveBeenCalledTimes(49);
++    state.display = 'none';
++    expect(() => intersect()).toThrow('no measurable visible glyph');
++  });
++
++  it.each(['animation', 'SMIL', 'circle', 'unresolved CSS'])(
++    'does not cache %s geometry',
++    (kind) => {
++      const { state, radius, pointAtLength, intersect } = fixture();
++      if (kind === 'animation') {
++        state.animated = true;
++      } else if (kind === 'SMIL') {
++        state.smil = true;
++      } else if (kind === 'circle') {
++        state.localName = 'circle';
++      } else {
++        state.computedData = 'none';
++      }
++      intersect();
++      pointAtLength.mockClear();
++      // Live native geometry may change without stable serializable path data.
++      state.center = radius * 4;
++      const next = intersect({ x: radius * 8, y: 0 });
++      expect(next.x).toBeCloseTo(state.center + radius, 5);
++      expect(next.y).toBeCloseTo(0, 3);
++      expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
++    }
++  );
++});
+--- a/packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts
++++ b/packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts
+@@ -204,11 +204,9 @@
+ 
+   it('still closes the session and records failure when the caption page close rejects', async () => {
+     const failure = new Error('Caption page close failed');
+-    state.closePage.mockImplementation(async (ordinal: number) => {
+-      if (ordinal === 0) {
+-        throw failure;
+-      }
+-    });
++    state.closePage.mockImplementation((ordinal: number) =>
++      ordinal === 0 ? Promise.reject(failure) : Promise.resolve()
++    );
+     const result = await run();
+     expect.soft(result.accepted).toBe(false);
+     expect.soft(result.exit).toBe(1);
+@@ -286,9 +284,9 @@
+     expect.soft(result.accepted).toBe(false);
+     expect.soft(result.exit).toBe(1);
+     expect.soft(result.report).toBeNull();
+-    expect.soft(causes(result.error)).toEqual(
+-      expect.arrayContaining([expect.objectContaining({ code: 'EISDIR' })])
+-    );
++    expect
++      .soft(causes(result.error))
++      .toEqual(expect.arrayContaining([expect.objectContaining({ code: 'EISDIR' })]));
+     expect.soft(state.closePage).toHaveBeenCalledTimes(25);
+     expect.soft(state.closeSession).toHaveBeenCalledTimes(1);
+   });

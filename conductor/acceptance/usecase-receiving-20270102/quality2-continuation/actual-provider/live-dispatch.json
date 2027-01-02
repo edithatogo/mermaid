@@ -1,0 +1,13 @@
+{
+  "taskIdentity": "/root/quality_provider1",
+  "mechanism": "collaboration.followup_task",
+  "provider": "GPT-6 Astra Pro",
+  "immutableModelRevision": null,
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "phase": "quality",
+  "attempt": 2,
+  "receivedAtAgentObserved": "2027-01-02T10:19:10Z",
+  "recordedAt": "2027-01-02T10:30:15.297458+00:00",
+  "scope": "Actual existing authorized collaboration provider; no external provider charge or model override",
+  "status": "Dispatched; completion withheld pending measured timeout diagnosis"
+}

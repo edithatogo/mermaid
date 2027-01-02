@@ -1,0 +1,24 @@
+{
+  "kind": "native-worker-source-contract-check",
+  "nativeAcceptance": false,
+  "nativePendingAttempt": 2,
+  "workerPath": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+  "workerSha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+  "exactFunctionSourceSha256": "d091c8512860d81365bd295848f7ee7cf82de429d5ca22383ed8797b423f32d2",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "responseSha256": "609b941c61239f0e062484ab7e9e6712808b073bbbb91feef1b62dbf8d5ab863",
+  "functions": [
+    "parseWorkerResponse",
+    "assertAllowedPath"
+  ],
+  "proposed": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "previousSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+      "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6"
+    }
+  ],
+  "pass": true
+}
+(node:6) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

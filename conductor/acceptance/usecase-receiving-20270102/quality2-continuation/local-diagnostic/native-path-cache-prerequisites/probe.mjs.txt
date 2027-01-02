@@ -1,0 +1,9 @@
+import { chromium } from '/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/index.mjs';
+const browser = await chromium.launch({executablePath:'/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell',headless:true});
+try {
+ const page=await browser.newPage();
+ await page.setContent('<svg><path id="probe" d="M0 0 C10 20 20 -10 40 0" /></svg>');
+ const result=await page.evaluate(()=>{const e=document.getElementById('probe');return {computedPath:getComputedStyle(e).getPropertyValue('d'),hasAnimationApi:typeof e.getAnimations==='function',animations:e.getAnimations().length,length:e.getTotalLength(),nativePoint:{x:e.getPointAtLength(10).x,y:e.getPointAtLength(10).y}};});
+ console.log(JSON.stringify({diagnosticOnly:true,browser:browser.version(),...result}));
+ if(!result.computedPath.startsWith('path(')||!result.hasAnimationApi||result.animations!==0)process.exitCode=1;
+} finally {await browser.close();}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T11:02:02.143879+00:00",
+  "reviewer": "/root/workflow_review",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "requestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "responseSha256": "476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd",
+  "verdict": "Ready for exact provider consumption and unchanged native validation; no blocking source/TDD finding remains.",
+  "scope": "Independent source/receipt comparisons only. No tests, browser, provider/controller execution or repository edits.",
+  "checks": {
+    "path": "final-submission-checks.json",
+    "sha256": "90fa7ea457ff48289646453a4e05089a01b78a13399a09174c2582fc92186c13"
+  },
+  "finalFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "bytes": 15963,
+      "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "previousSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "bytes": 6816,
+      "sha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+      "previousSha256": null
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "bytes": 11831,
+      "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6",
+      "previousSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a"
+    }
+  ],
+  "resolvedFindings": {
+    "CACHE_ANIMATION_API_001": "Requires callable empty-animation API; clears old samples throughout unsafe intervals. The off-axis same-key regression fails geometrically on v1 by 16.332538311 in x, then passes the guarded helper and later restoration of observation.",
+    "CACHE_TEST_LINT_002": "Final spec captures/restores the checked original property descriptor instead of extracting a DOM method, avoiding the configured unbound-method concern. Exact comparison proves only those mechanics changed; all assertions remain.",
+    "CAPTION_LINT_003": "The exact previously reviewed Promise-preserving caption mock and EISDIR formatting repair are retained."
+  },
+  "geometryPreservation": [
+    "Reversing the cache additions reproduces the exact original requested helper bytes. Every coarse offset/count, both 24-step refinements, nearest-point selection and native paint checks remain.",
+    "One WeakMap entry per live path holds bounded local points. Key includes computed d, attribute d, pathLength, native length and sample count. Non-path/unresolved/animated/detected-SMIL/unavailable-API intervals resample and clear stale entries.",
+    "Current matrices, node position/target, visibility/styles and native fill/stroke checks remain live. Cached coordinates receive the current element-to-owner transform. No proxy, under-sampling, fixture or tolerance change."
+  ],
+  "tdd": {
+    "initial": "Genuine RED: 4 failures/6 passes; v1 GREEN: 10/10. Spec differences are whitespace only. Zero-test setup failure remains separate.",
+    "guard": "Same 11-case guarded spec: v1 RED 10 passes/1 geometric failure, final helper GREEN 11/11 plus the 5 original perimeter cases. Original perimeter bytes match 7e Git.",
+    "finalSpec": "Descriptor-only revision has exact-source 16/16 GREEN, exit 0 and zero pending. Log hash d5ae848a5ef24d3fa349c57d6ebb4cca55d2f1bac4722670dba2bc2403c3e0b8 verifies. Earlier RED used the retained prior spec; no assertion was relaxed.",
+    "limits": "Actual production helper executes with analytic native SVG/CSS doubles. This is not Chromium or native task acceptance."
+  },
+  "protocolContent": "Exactly three full-file response contents/hashes and previousSha256 preconditions match the frozen request/candidate. New spec has null precondition. Root owns envelope/provenance and actual native consumption.",
+  "preservation": "No catalogue/original 30 infrastructure objects, pedigree/clinical source, grammar, manifest, documentation snippets, harness, threshold, gate command or attempt counter changed.",
+  "remaining": [
+    "Actual quality2 provider consumption and all ordered native gates.",
+    "Real candidate Chromium geometry, all 56 cells, accessibility, existing defensive checks and strict bundle growth.",
+    "Matrix within both 300000 ms controller and 240-second task guards; no browser speedup yet established by this review.",
+    "Fresh 39 tasks, eight caption/docs cells, native lint/build/types/integration and protected receiving."
+  ],
+  "blockingFindings": [],
+  "acceptanceClaim": false
+}

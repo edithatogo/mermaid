@@ -1,0 +1,280 @@
+{
+  "schema": "conductor.provider-provenance-review.v1",
+  "reviewer": "/root/receiving_audit",
+  "observedAt": "2027-01-02T11:02:22.119631+00:00",
+  "verdict": "PASS for native submission of the exact frozen provider2 proposal; native qualification remains required",
+  "providerTask": "/root/quality_provider1",
+  "providerObservation": "Actual named collaboration agent was observed running and directly delivered the frozen response/completion hashes in this session. The provider and root identify existing collaboration.followup_task execution; no model override or external paid provider is used.",
+  "providerModel": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "externalPaidProviderUsed": false,
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "requestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "completedAt": "2027-01-02T11:00:48.580132Z",
+  "rawResponseSha256": "476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd",
+  "completionProvenanceSha256": "d54950e7becca926136a0166abc203ff9aa0bd2edf9af1ff00e58c0303109e03",
+  "artifactIndexSha256": "634b23563f4afb66eb06acf93b7dd13700a6f295f5f358f435e4d2575a41256e",
+  "finalPreservationSha256": "259fa49795f5fce16ca814f2fb27bb5d2ba9ab03d646d339c9021357b9907bab",
+  "linkedEvidenceRehashed": [
+    {
+      "role": "receivedObservation",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/received-observation.json",
+      "sha256": "a6c02768ea5e031401e9ff84f1c8b058da7941c6e17b1da0d94d24a0c6b49bea",
+      "bytes": 717
+    },
+    {
+      "role": "request",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53280807623/selected/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/request.json",
+      "sha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+      "bytes": 758734
+    },
+    {
+      "role": "requestMetadata",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53280807623/selected/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/request-metadata.json",
+      "sha256": "e82cdc25a9098dee82173f8d70568d32ad18d29a7867980da46350d6f02e4c68",
+      "bytes": 304
+    },
+    {
+      "role": "pendingMetadata",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53280807623/selected/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/pending.json",
+      "sha256": "6973d49cc7bed0f6f990289a36c04ab65875c229f19489fd6896e40e9c99940b",
+      "bytes": 248
+    },
+    {
+      "role": "response",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/response-proposal.json",
+      "sha256": "476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd",
+      "bytes": 36782
+    },
+    {
+      "role": "sourceManifest",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/source-manifest.json",
+      "sha256": "341a838f438e6a4089ba7cee398260c3e90657366f5c476a447ef9098343375d",
+      "bytes": 20726
+    },
+    {
+      "role": "assessedFiles",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/assessed-files.json",
+      "sha256": "2917ede066bf04c164e89c9af3ff48c387e6a6138c4ed2859be1cef031597a4b",
+      "bytes": 40538
+    },
+    {
+      "role": "preservationCheck",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/preservation-check.json",
+      "sha256": "259fa49795f5fce16ca814f2fb27bb5d2ba9ab03d646d339c9021357b9907bab",
+      "bytes": 3148
+    },
+    {
+      "role": "assessment",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/ASSESSMENT.md",
+      "sha256": "a93822396e428b2aa7b1af55b7e211de6a8eaf2cf4b3cf1e80633ec2655b6253",
+      "bytes": 10961
+    },
+    {
+      "role": "reviewDiff",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/proposal.diff",
+      "sha256": "f979239bea6325aadf802ff97fd91175fe09db2c7a35c4f73a7d959a0921699f",
+      "bytes": 11886
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/lint-repair-check.receipt.json",
+      "sha256": "4b1e9382c8c6feb5bf9edf03f3e1165f3152a4fd5e88a3e5a39439526288825e",
+      "bytes": 408
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/lint-repair-check.log",
+      "sha256": "46133ba69fe732bc858dedec6142f5fe21bad3b8442ee3839b88e573df8b9306",
+      "bytes": 1832
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-final-green.receipt.json",
+      "sha256": "67b089a187652ff07ba72efd1759b278f96bb7032cecd7dbd31c77f3127a3e00",
+      "bytes": 1091
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-final-green.log",
+      "sha256": "d5ae848a5ef24d3fa349c57d6ebb4cca55d2f1bac4722670dba2bc2403c3e0b8",
+      "bytes": 574
+    },
+    {
+      "role": "focused:vitestReport",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-final-green.vitest.json",
+      "sha256": "29e427fbd0af57e80f50fc05643465cbedd167ee765838ef34503bc1913cee7a",
+      "bytes": 5974
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-green.receipt.json",
+      "sha256": "b53451996db9c00d5ce106d48cb85f40d6288a84638485f40f7621ef9bcb7533",
+      "bytes": 1007
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-green.log",
+      "sha256": "29fdebc31caecc322020e4c333cb1d64f29d1ed0869c605dfaf3100534d4cab4",
+      "bytes": 476
+    },
+    {
+      "role": "focused:vitestReport",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-green.vitest.json",
+      "sha256": "9fc8bb2c9fe22fe54ee635b9ff6e8655a87b82910691ed811d9765b800e4708a",
+      "bytes": 3784
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-green.receipt.json",
+      "sha256": "2ceed12fbb3231595adf33923334e0ba6e0fc4d6e54e1556defc7f33b5082b26",
+      "bytes": 1091
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-green.log",
+      "sha256": "6c2be99415624060f7dbf5b2f59a969c48ee79b91d9e588ad301095463c00343",
+      "bytes": 574
+    },
+    {
+      "role": "focused:vitestReport",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-green.vitest.json",
+      "sha256": "82e0536ce04c1c011871ef32d0baec10c7e3aba0a0813fd390fafa8118a141fd",
+      "bytes": 5969
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-red.receipt.json",
+      "sha256": "2b8bca6f92df4990cac0674e0a473689fa8d342e7a79631461527ee9f8bc78c1",
+      "bytes": 1087
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-red.log",
+      "sha256": "a429eec9faf45e9a5447fd4741140c4dbcc543361093f441f39b3a3c4d266221",
+      "bytes": 2130
+    },
+    {
+      "role": "focused:vitestReport",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-red.vitest.json",
+      "sha256": "9bce7b1dd38214ebb4bbab0ea053965ff9b1cfc8d31f650e6d33fd7583080ad0",
+      "bytes": 5709
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-perimeter.receipt.json",
+      "sha256": "3555841553596c3fa1d6482ab974087613131ceca8aed1c4e259df8c6969d3c3",
+      "bytes": 1031
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-perimeter.log",
+      "sha256": "85281175e6143aaabb583337a4b7935e04fe063028949a5f2f5b9695741c1ed9",
+      "bytes": 572
+    },
+    {
+      "role": "focused:vitestReport",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-perimeter.vitest.json",
+      "sha256": "45f736162910348f60e50041eca11c301184354ca8aac137d8a9116597ba2b57",
+      "bytes": 5613
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-red.receipt.json",
+      "sha256": "913315807f025a232972f5995985d26b1fad0e78e890f9c8482eb3761ab5e949",
+      "bytes": 1003
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-red.log",
+      "sha256": "1586834ff7f2fe26599c4303c2a01e0cd2e2870af533a5327d6864443a30aff7",
+      "bytes": 3786
+    },
+    {
+      "role": "focused:vitestReport",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-red.vitest.json",
+      "sha256": "b60aaea70613d74dffe41ed5571dedd2983bbaa04a193679ad37487623284de6",
+      "bytes": 9801
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-setup-failure.receipt.json",
+      "sha256": "ac08a079769d1702316342207f3cdfdf394a84a17913e5f6ece2b59e9bc02707",
+      "bytes": 1003
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-setup-failure.log",
+      "sha256": "0a304e63f48b78445072a5209acdbb02daa24299b566abe61be5b4dca310723b",
+      "bytes": 3027
+    },
+    {
+      "role": "focused:vitestReport",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-setup-failure.vitest.json",
+      "sha256": "4b0304f7d886e1760ea7c27d29f34fd5d684b51ff0ccd89d2b39c733d2c2f7e5",
+      "bytes": 869
+    },
+    {
+      "role": "focused:receipt",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/worker-contract.receipt.json",
+      "sha256": "212123879df30c577e7d7866ec6ebd974a01c21ad913660270a36f29dc82ee77",
+      "bytes": 575
+    },
+    {
+      "role": "focused:log",
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/worker-contract.log",
+      "sha256": "7efa5209d981c686559e2267d3ec4c66c102738586575bf100fa28dd5cf31d31",
+      "bytes": 1649
+    }
+  ],
+  "nativePythonEnvelopeFunction": "proposal_from",
+  "nativePythonWorkerSha256": "6a8e5affdcb60d7a4418f9aa072ff81afe705998df1917663a66c3920b6ae612",
+  "derivedEnvelope": {
+    "path": "derived-envelope-for-schema-review.json",
+    "sha256": "74bc60dbd5a94154f7402e4c1d872ba2685f631c8066caed9c7ac7fb8ceef7c1",
+    "meaning": "Schema-review envelope derived only from the actual native request, actual provider completion and exact raw proposal. Root owns the published transport and must bind the same values."
+  },
+  "nativeTypeScriptProtocolExecution": "native-worker-protocol-execution.json",
+  "preservationReadiness": {
+    "path": "readiness-review.json",
+    "sha256": "23f48c1037b6859d104133192a47531adbc29b62671eb9f2536179ed4280db83"
+  },
+  "testFirstEvidence": {
+    "initialRed": {
+      "total": 10,
+      "passed": 6,
+      "failed": 4
+    },
+    "invalidationGuardRed": {
+      "total": 11,
+      "passed": 10,
+      "failed": 1
+    },
+    "finalRuntime": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "scope": "Existing retained provider receipts independently rehashed; no test rerun here. Native Chromium/quality/installed39 acceptance is not inferred."
+  },
+  "historyPreserved": [
+    "pre-runtime-fix/",
+    "checkpoints/cache-v1/",
+    "checkpoints/cache-v2/",
+    "paint-cache-setup-failure.receipt.json"
+  ],
+  "nativeSubmissionConditions": [
+    "Root publishes exactly this proposal in an envelope using the verified request identity and actual completion metadata.",
+    "Fresh expected-head/source guard must still match7e and all61 preimages before consuming the request.",
+    "Runtime geometry/cache review is the separate independent workflow-review lane.",
+    "Run actual native synthesis and final-source qualification; no acceptance threshold or attempt counter changes."
+  ],
+  "nativePhaseAcceptance": false,
+  "productionAcceptance": false,
+  "sourceWrites": false,
+  "gitHubMutations": false,
+  "providerOrControllerInvokedByAudit": false
+}

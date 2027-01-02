@@ -1,0 +1,20 @@
+{
+  "diagnosticOnly": true,
+  "source": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "command": [
+    "node",
+    "--import",
+    "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/diagnose-quality-cell.mjs",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/classic-first-cell",
+    "classic",
+    "0"
+  ],
+  "startedAt": "2027-01-02T10:29:20.855445+00:00",
+  "durationSeconds": 13.137967793001735,
+  "timeoutSeconds": 50,
+  "timedOut": false,
+  "exitCode": 0,
+  "stdoutSha256": "c2383646f1cc09557f1925b07e2f87145b26c1c213f79150b803975c9d9821e6",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

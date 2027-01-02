@@ -1,0 +1,15 @@
+{"diagnosticOnly":true,"stage":"import-browser","state":"start","elapsedMs":0.09071599999992941}
+{"diagnosticOnly":true,"stage":"import-browser","state":"end","elapsedMs":3603.523009,"durationMs":3602.6038179999996}
+{"diagnosticOnly":true,"stage":"import-geometry","state":"start","elapsedMs":3603.787454}
+{"diagnosticOnly":true,"stage":"import-geometry","state":"end","elapsedMs":3621.3928390000005,"durationMs":17.564303999999538}
+{"diagnosticOnly":true,"stage":"import-contrast","state":"start","elapsedMs":3621.602676}
+{"diagnosticOnly":true,"stage":"import-contrast","state":"end","elapsedMs":3626.3095559999997,"durationMs":4.673780000000079}
+{"diagnosticOnly":true,"stage":"import-axe","state":"start","elapsedMs":3626.3770070000005}
+{"diagnosticOnly":true,"stage":"import-axe","state":"end","elapsedMs":4046.6744540000004,"durationMs":420.2755039999993}
+{"diagnosticOnly":true,"stage":"fixture","state":"selected","elapsedMs":4052.5104420000002,"id":"01-basic-use-cases","look":"handDrawn","theme":"default"}
+{"diagnosticOnly":true,"stage":"launch","state":"start","elapsedMs":4052.940172}
+{"diagnosticOnly":true,"stage":"launch","state":"end","elapsedMs":5321.450196,"durationMs":1267.8200349999997}
+{"diagnosticOnly":true,"stage":"browser","state":"version","elapsedMs":5326.745959,"version":"159.0.8154.6"}
+{"diagnosticOnly":true,"stage":"fresh-context-runtime","state":"start","elapsedMs":5326.823875}
+{"diagnosticOnly":true,"stage":"fresh-context-runtime","state":"end","elapsedMs":8484.320577,"durationMs":3157.475751000001}
+{"diagnosticOnly":true,"stage":"render","state":"start","elapsedMs":8484.400466}

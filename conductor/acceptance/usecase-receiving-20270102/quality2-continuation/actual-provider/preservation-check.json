@@ -1,0 +1,79 @@
+{
+  "kind": "final-three-file-source-preservation-check",
+  "recordedAt": "2027-01-02T10:58:36.501608Z",
+  "nativeAcceptance": false,
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "responseSha256": "476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd",
+  "requestCurrentFiles": 61,
+  "allOriginalFileHashesValid": true,
+  "all61ReceivingFilesStillMatchOriginalRequest": true,
+  "canonicalDocumentationSnippets": 24,
+  "allIndependentSnippetHashesValid": true,
+  "canonicalBetaWarningRetained": true,
+  "securityInputCount": 4,
+  "browserFixtureCount": 7,
+  "preservedFiles": [
+    {
+      "path": ".changeset/conductor-usecase.md",
+      "sha256": "d295bb6b7af69ab92f666d0d8a58543c8d1d8998653a321d682480250321cdfc"
+    },
+    {
+      "path": "packages/mermaid/src/docs/syntax/usecase.md",
+      "sha256": "2875c66f8dc907257e189b8e582f1f37ba9976644d7c6302c08d12c5f17956d1"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+      "sha256": "1999da5eaf4844dd5ae15d983677d9b74c8c467811fdbce9d0a426b518eaacf1"
+    }
+  ],
+  "grammarSettings": {
+    "adapter": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+    "cases": 1000,
+    "maxParseMs": 15,
+    "timeoutMs": 120000
+  },
+  "bundle": {
+    "baseline": "conductor/.runtime/diagram_usecase_20270102_78011916/baseline/bundle-snapshot.json",
+    "candidate": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+    "diagramModule": "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+    "detectorModule": "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+    "maxAddedBytes": 500
+  },
+  "browserModule": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+  "unchangedFrozenRequirements": {
+    "validCases": 1000,
+    "mutationCases": 1000,
+    "maxParseMs": 15,
+    "eagerGrowthStrictlyLessThanBytes": 500,
+    "qualityFeatureCells": 56,
+    "captionAndDocumentationLookThemeCells": 8,
+    "canonicalDocumentationSnippets": 24,
+    "realGlyphGeometry": true,
+    "accessibilityAndContrast": true,
+    "maximumAttemptsPerPhase": 5,
+    "qualityControllerTimeoutMs": 300000,
+    "qualityTaskTimeoutSeconds": 240
+  },
+  "stateAtRequest": {
+    "nativePendingAttempt": 2,
+    "consumedAttemptCounters": {
+      "grammar": 1,
+      "layout": 2,
+      "quality": 1
+    }
+  },
+  "onlyProductionRuntimeChange": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+  "proposedPaths": [
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts"
+  ],
+  "allOtherOriginalRequestFilesUnchanged": true,
+  "harnessControllerTaskCatalogAndThresholdsChanged": false,
+  "newSpecAbsentFromOriginalAndReceiving": true,
+  "pass": true
+}

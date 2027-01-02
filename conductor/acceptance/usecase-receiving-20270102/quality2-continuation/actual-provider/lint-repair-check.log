@@ -1,0 +1,65 @@
+{
+  "kind": "focused-source-and-promise-semantics-check",
+  "nativeAcceptance": false,
+  "nativeLintExecuted": false,
+  "nativeVitestExecuted": false,
+  "originalSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+  "candidateSha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6",
+  "onlyTwoExactReplacements": true,
+  "assertionFormattingOnly": true,
+  "casesRetained": 15,
+  "allOtherAssertionsAndSourceRetained": true,
+  "observations": [
+    {
+      "version": "original",
+      "ordinal": 0,
+      "promiseReturned": true,
+      "synchronousThrow": false,
+      "status": "rejected",
+      "exactFailureIdentity": true
+    },
+    {
+      "version": "original",
+      "ordinal": 1,
+      "promiseReturned": true,
+      "synchronousThrow": false,
+      "status": "fulfilled",
+      "exactFailureIdentity": null
+    },
+    {
+      "version": "original",
+      "ordinal": 24,
+      "promiseReturned": true,
+      "synchronousThrow": false,
+      "status": "fulfilled",
+      "exactFailureIdentity": null
+    },
+    {
+      "version": "candidate",
+      "ordinal": 0,
+      "promiseReturned": true,
+      "synchronousThrow": false,
+      "status": "rejected",
+      "exactFailureIdentity": true
+    },
+    {
+      "version": "candidate",
+      "ordinal": 1,
+      "promiseReturned": true,
+      "synchronousThrow": false,
+      "status": "fulfilled",
+      "exactFailureIdentity": null
+    },
+    {
+      "version": "candidate",
+      "ordinal": 24,
+      "promiseReturned": true,
+      "synchronousThrow": false,
+      "status": "fulfilled",
+      "exactFailureIdentity": null
+    }
+  ],
+  "pass": true
+}
+(node:6) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

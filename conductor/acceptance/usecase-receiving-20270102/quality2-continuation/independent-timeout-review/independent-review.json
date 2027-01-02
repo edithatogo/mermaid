@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:22:32.923081+00:00",
+  "reviewer": "/root/workflow_review",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "scope": "Read-only performance/control-flow review of exact current source and native failure. No browser, security payload, profiler, test, controller or provider execution; no source changes.",
+  "verdict": "Native quality1 exceeded its unchanged process budget. The specific stalled stage is not established by retained evidence.",
+  "proof": {
+    "path": "source-and-native-receipt-checks.json",
+    "sha256": "8b1f12bcc7b653866f7353fc687c9679e5763932de4124f6b20794a6b8a5f175"
+  },
+  "observations": [
+    {
+      "id": "TIMEOUT_001",
+      "kind": "observed_native",
+      "detail": "Run 53280807623 passed the preceding ten gates, including seven classic/default geometry fixtures in 17.977 seconds. Quality reports timedOut=true, exitCode=1, empty stdout/stderr and COMMAND_FAILED. Metadata retains quality attempt1 and pending attempt2. These facts do not establish any completed matrix cell."
+    },
+    {
+      "id": "TIMEOUT_002",
+      "kind": "source_control_flow",
+      "detail": "verify-quality-matrix.ts:194-325 executes 2 looks x 4 themes x 7 fixtures sequentially. Each of 56 cells gets a fresh browser context/runtime import, render, sample, geometry audit, independent contrast audit, SVG metadata check, injected axe run and context close. The unchanged four-input defensive corpus afterward uses ten more fresh contexts, then session cleanup and bundle audit. This count describes the full path, not how far the failed native process reached."
+    },
+    {
+      "id": "TIMEOUT_003",
+      "kind": "source_observability",
+      "detail": "Cells accumulate in a local array; measurements.cells is assigned only after all matrix cells, defensive checks and session cleanup. executeGate/printReport publish only after the callback finishes. runGateSequence suppresses per-script report files and parses final stdout. Thus an outer kill discards all unreported cell progress and cannot localize a render/sample/geometry/contrast/axe/cleanup stall. Fallback gate timestamps are created after the subprocess; they are not start/end duration evidence."
+    },
+    {
+      "id": "TIMEOUT_004",
+      "kind": "budget_guard",
+      "detail": "run-gates.ts:65 uses 300000 ms unless explicitly overridden; process.ts:18-47 kills the whole process group on its timer. The stricter installed task verifier uses MAX_TIME=240 seconds (conductor-task.py:21,498-499). A 240-300 second quality result would still fail T03-10. Neither limit changed."
+    }
+  ],
+  "boundedCandidateCostSites": [
+    {
+      "stage": "Fresh context/runtime loading",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts:158-198",
+      "detail": "newRenderPage creates a new context, installs routes, navigates and imports Mermaid for every cell. Acquisition is before the per-cell try. The one browser/server is shared, but runtime instances and contexts are fresh; no persisted timing distinguishes these costs."
+    },
+    {
+      "stage": "Render",
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts:100-214,397-398; scripts/lib/browser-core.ts:202-237 under the synthesizer",
+      "detail": "Every actor node.intersect re-reads primitive styles/transforms and samples each eligible glyph primitive with count+1 coarse getPointAtLength calls (count <=4096), 48 refinement calls and one final point, plus hit tests. No cross-call cache appears. Render also awaits fonts and two animation frames. These are concrete repeated operations, not a demonstrated culprit."
+    },
+    {
+      "stage": "Browser sampling",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts:240-255 and browser-sampling.ts",
+      "detail": "Each page imports the sampler and performs actual SVG/CSS/native geometry work. Compound curves retain bounded subdivision and all uncertainty/paint checks. No evidence licenses fewer points, contours or measurements."
+    },
+    {
+      "stage": "Host geometry/contrast",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts:245-435,590-720,846; quality-core.ts:71-111",
+      "detail": "Geometry and contrast each instantiate their own WeakMap fill-region cache. Region construction scans signed winding over all source segments for each split boundary. Paint separation includes nested segment-pair loops. Contrast then checks every nonempty label against every relevant paint part. Finite caps bound these costs but do not guarantee a short wall time; no per-stage measurement identifies the dominant cost."
+    },
+    {
+      "stage": "Accessibility and cleanup",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts:248-255,325-338",
+      "detail": "Every fresh cell injects axe and awaits its whole WCAG-tag audit, then closes the context. Session close precedes bundle audit. Repository calls pass no separate explicit stage deadline to these awaits; the process budget remains the known final guard. Empty stdout does not distinguish any of these stages."
+    }
+  ],
+  "minimumEvidenceToLocalize": "Root\u2019s bounded diagnostic should identify fixture/look/theme and elapsed time at the boundaries already present: acquisition/runtime load, render, sample, geometry, contrast, SVG/axe and cleanup. Retain exact source/bundle identity and any timeout. This review ran no such diagnostic and proposes no implementation change.",
+  "preservedRequirements": [
+    "56 exact fixture/look/theme cells",
+    "independent fresh runtime contexts",
+    "geometry, exact labels, contrast and accessibility",
+    "existing defensive checks",
+    "strict bundle growth and source binding",
+    "300000 ms controller and 240 s task budgets",
+    "all prior failures and pending request identity"
+  ],
+  "captionRepairRouteUpdate": "Because quality1 failed and quality2 is genuinely pending, the reviewed caption mock repair can be considered through the actual quality2 provider proposal with its exact request preconditions. The previous reopenQuality finding was explicitly conditional on a completed archive and does not require reopening this uncompleted track.",
+  "acceptanceClaim": false,
+  "establishedProductionRootCause": null
+}

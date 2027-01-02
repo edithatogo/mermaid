@@ -1,0 +1,6 @@
+{
+  "operation": "prepare ignored dependency links",
+  "exitCode": 1,
+  "reason": "Existing dependency directory requires inspection before linking; no forced overwrite.",
+  "nativeAcceptance": false
+}

@@ -1,0 +1,166 @@
+{
+  "kind": "prior-native-attempt-observation",
+  "nativeAttempt": 1,
+  "sourceReport": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/conductor/tracks/diagram_usecase_20270102_78011916/attempt-quality-1.json",
+  "sourceReportSha256": "2b24d3ea3bfdd89c6c2f7667de06cae1860fceed94914cd861a2013eee4b42e8",
+  "reports": [
+    {
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:01:47.853Z",
+      "finishedAt": "2027-01-02T10:01:50.299Z",
+      "diagnostics": [],
+      "timedOut": null
+    },
+    {
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:01:50.468Z",
+      "finishedAt": "2027-01-02T10:01:52.094Z",
+      "diagnostics": [],
+      "timedOut": null
+    },
+    {
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:01:52.212Z",
+      "finishedAt": "2027-01-02T10:02:25.576Z",
+      "diagnostics": [],
+      "timedOut": null
+    },
+    {
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:02:25.675Z",
+      "finishedAt": "2027-01-02T10:02:27.581Z",
+      "diagnostics": [],
+      "timedOut": null
+    },
+    {
+      "gate": "config-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:02:28.645Z",
+      "finishedAt": "2027-01-02T10:02:28.645Z",
+      "diagnostics": [],
+      "timedOut": false
+    },
+    {
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:03:20.335Z",
+      "finishedAt": "2027-01-02T10:03:20.335Z",
+      "diagnostics": [],
+      "timedOut": false
+    },
+    {
+      "gate": "native-build",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:03:48.988Z",
+      "finishedAt": "2027-01-02T10:03:48.988Z",
+      "diagnostics": [],
+      "timedOut": false
+    },
+    {
+      "gate": "repository-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:04:03.046Z",
+      "finishedAt": "2027-01-02T10:04:03.046Z",
+      "diagnostics": [],
+      "timedOut": false
+    },
+    {
+      "gate": "candidate-build",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:04:03.588Z",
+      "finishedAt": "2027-01-02T10:04:05.649Z",
+      "diagnostics": [],
+      "timedOut": null
+    },
+    {
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:04:06.406Z",
+      "finishedAt": "2027-01-02T10:04:24.383Z",
+      "diagnostics": [],
+      "timedOut": null
+    },
+    {
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-02T10:09:24.541Z",
+      "finishedAt": "2027-01-02T10:09:24.541Z",
+      "diagnostics": [
+        {
+          "code": "COMMAND_FAILED",
+          "message": "quality failed or did not produce its required report."
+        }
+      ],
+      "timedOut": true
+    }
+  ],
+  "newRequestDiagnostics": [
+    {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-02T10:09:24.541Z",
+      "finishedAt": "2027-01-02T10:09:24.541Z",
+      "diagnostics": [
+        {
+          "code": "COMMAND_FAILED",
+          "message": "quality failed or did not produce its required report."
+        }
+      ],
+      "measurements": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "",
+        "timedOut": true
+      }
+    }
+  ],
+  "interpretation": "Native attempt 1 timed out without its required quality report. Root subsequently measured the exact captured candidate: handDrawn fixture 01 stalls in rendering before downstream audits, with native getPointAtLength dominating observed time. This justifies a scoped sampling repair. Neither diagnosis nor focused tests establish full matrix completion or native acceptance.",
+  "externalMeasuredHotspot": {
+    "attribution": "Executed by root/integrator, not this provider. Read and hash-verified supporting diagnosis.",
+    "diagnosticOnly": true,
+    "nativeAcceptance": false,
+    "executionPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-native-profile/execution.json",
+    "executionSha256": "fbfbd0c50b1286761bf90c29713daa85beeeccfb0a6c97c1c8bf40190d48c86f",
+    "stdoutPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-native-profile/stdout.jsonl",
+    "stdoutSha256": "c9ed35cd88ff393cf3a812f1a12614d558f5c058499b551cc83a70fc1026bb9b",
+    "lastObservedElapsedMs": 49365.914042000004,
+    "lastObservedNativeStatistics": {
+      "getPointAtLength": {
+        "calls": 38400,
+        "totalMs": 35457.89999988675,
+        "maxMs": 103.5
+      },
+      "getTotalLength": {
+        "calls": 106,
+        "totalMs": 54.30000001192093,
+        "maxMs": 6.100000001490116
+      },
+      "isPointInFill": {
+        "calls": 976,
+        "totalMs": 8.099999994039536,
+        "maxMs": 3.2999999970197678
+      },
+      "isPointInStroke": {
+        "calls": 1303,
+        "totalMs": 509.2999999895692,
+        "maxMs": 167.29999999701977
+      },
+      "getScreenCTM": {
+        "calls": 167,
+        "totalMs": 74.50000002980232,
+        "maxMs": 16.400000005960464
+      },
+      "getBBox": {
+        "calls": 10,
+        "totalMs": 11.600000008940697,
+        "maxMs": 4.100000001490116
+      }
+    },
+    "providerRepairScope": "Reuse unchanged native local coarse points with geometry/animation invalidation; retain native refinement and current paint tests."
+  }
+}

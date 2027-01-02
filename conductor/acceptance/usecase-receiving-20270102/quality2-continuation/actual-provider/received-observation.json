@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "taskName": "/root/quality_provider1",
+  "providerTask": "actual-quality-provider2",
+  "providerKind": "actual-existing-session-synthesis",
+  "model": "GPT-6 Astra Pro",
+  "immutableRevision": null,
+  "receivedAt": "2027-01-02T10:19:10Z",
+  "requestPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53280807623/selected/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/request.json",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "requestBytes": 758734,
+  "diagramId": "usecase",
+  "stage": "quality",
+  "nativePendingAttempt": 2,
+  "maximumAttemptsPerPhase": 5,
+  "sourceHead": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823"
+}

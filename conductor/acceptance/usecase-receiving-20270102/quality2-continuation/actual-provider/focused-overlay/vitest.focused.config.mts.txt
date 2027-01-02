@@ -1,0 +1,11 @@
+import { defineConfig } from 'vitest/config';
+import jsonSchemaPlugin from "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/.vite/jsonSchemaPlugin.ts";
+import jison from "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/.vite/jisonPlugin.ts";
+export default defineConfig({
+ root: "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay",
+ cacheDir: "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay/vite-cache",
+ plugins: [jsonSchemaPlugin(), jison()],
+ resolve: { preserveSymlinks: true, alias: [{ find: /^.*\/usecasePaintGeometry\.js$/, replacement: "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts" }] },
+ test: { include: ['packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts'], environment: 'jsdom', globals: true, maxWorkers: 1, fileParallelism: false, allowOnly: false, passWithNoTests: false },
+ define: { 'injected.includeLargeFeatures': 'true', 'injected.profiling': 'false', 'import.meta.vitest': 'undefined', packageVersion: "'0.0.0'" },
+});

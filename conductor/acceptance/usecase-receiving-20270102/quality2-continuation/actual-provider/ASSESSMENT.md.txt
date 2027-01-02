@@ -1,0 +1,169 @@
+# Actual Usecase quality provider — attempt 2
+
+## Delivered proposal
+
+The final response proposes three complete allowed files against the exact native
+request `1f44857473ec4fbd8b5b02bedf5c4101`. Its raw SHA256 is
+`476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd`.
+The original request is 758,734 bytes, contains 61 current files, and has SHA256
+`74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e`.
+All 61 original content hashes were validated and still matched receiving bytes
+at the final preservation check. The source revision supplied and observed for
+this task is `7e7281deb54c42befae81e3c0e4cdb0dd42f7823`.
+
+| Proposed file | Purpose | Final SHA256 |
+| --- | --- | --- |
+| `packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts` | Reuse unchanged native coarse path samples | `b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56` |
+| `packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts` | Eleven runtime regression cases | `41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77` |
+| `packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts` | Promise-preserving mock lint repair | `436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6` |
+
+The helper precondition is the original request SHA256
+`3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b`.
+The caption test precondition is
+`982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a`.
+Only the new geometry spec uses `previousSha256: null`; its absence from both
+the original request and receiving checkout was verified.
+
+## Measured defect and bounded runtime repair
+
+Native quality attempt 1 recorded ten preceding gate passes, then timed out at
+the unchanged 300,000-millisecond limit without its required quality report.
+The original diagnostic alone did not identify the expensive stage. Root then
+performed a bounded, result-preserving profile of the exact captured candidate.
+The first handDrawn fixture stalled in rendering before geometry sampling,
+contrast, accessibility or axe audits began. By the last recorded observation,
+38,400 native `getPointAtLength` calls had consumed 35.458 seconds of 49.366
+seconds elapsed. These measurements belong to the root diagnostic; this provider
+did not execute a browser profile. Their exact paths and hashes are retained in
+`external-evidence-identities.json` and `request-diagnostics-assessment.json`.
+
+The repair stores one bounded array of native local-coordinate coarse samples
+per live SVG path in a WeakMap. Reuse requires the same computed serialized
+path data, `d` attribute, `pathLength` attribute, measured total length and
+sample count. Only path elements with serialized computed `path(...)` data,
+a callable animation API returning no animations, and no SVG SMIL animation
+elements are eligible. Other geometry continues through native sampling.
+Whenever caching is unsafe, the prior entry is deleted, so an unobservable
+contour change cannot survive a later return to cacheable geometry.
+
+The sample count remains `min(4096, max(32, ceil(length / 0.75)))`; the first
+measurement still takes every original coarse sample. All 24 refinement pairs
+and the final point remain fresh native calls on every intersection. Current
+owner and element matrices, node position, target, visibility, paint styles,
+native fill/stroke tests and boundary refinement remain live. Cached local
+points are transformed through current matrices. The change adds no bounding
+box or elliptical approximation and changes no grammar, relationship, glyph,
+label, layout or attachment semantics.
+
+The outer SVG scan deliberately falls back when SMIL could affect geometry,
+and the cache requires the animation API to exist. Root separately confirmed
+that its Chromium runtime provides serialized computed path data and a callable
+animation API. That prerequisite probe establishes compatibility of the cache
+conditions with the browser; it does not establish final candidate timing.
+Root's captured-bundle result also describes the old native candidate only.
+
+## Runtime TDD and independent corrections
+
+The tests import and execute the actual production helper with its real module
+dependencies. Only native SVG/CSS primitives are supplied analytically, matching
+the existing paint-attachment test approach. No source-text assertion substitutes
+for runtime correctness. The isolated overlay, configs and runner stay within
+this evidence directory; no receiving source or dependency installation changed.
+
+| Check | Outcome | Receipt prefix |
+| --- | --- | --- |
+| Original helper with initial ten cases | 6 passed, 4 expected failures | `paint-cache-red` |
+| Cache v1 with the same ten cases | 10 passed | `paint-cache-green` |
+| Cache v1 plus five existing attachment cases | 15 passed | `paint-cache-perimeter` |
+| Missing-animation-API regression on cache v1 | 10 passed, 1 expected geometry failure | `paint-cache-guard-red` |
+| Conservative guard plus existing attachment cases | 16 passed | `paint-cache-guard-green` |
+| Final property-descriptor test revision | 16 passed, no skipped cases | `paint-cache-final-green` |
+
+The initial RED distinguishes retained sampling at the 32-point floor, ordinary
+160-point case and 4096-point ceiling, and repeated use after transforms. The
+missing-API RED moves a same-key native contour and targets it off-axis: stale
+samples choose a wrong coarse parameter and the actual attachment differs by
+16.33 units on x. The final guard resamples, checks the correct attachment,
+then restores the API and checks that stale samples do not return. Attribute
+and computed-CSS invalidation, active animation, SMIL, non-path geometry,
+unresolved CSS, current node position, matrix and visibility are also covered.
+
+Independent review identified the missing-API fallback issue. Root then noticed
+that saving the DOM method directly would risk the enabled unbound-method lint
+rule. The final spec saves and restores the original property descriptor,
+checks that the descriptor exists, and preserves all eleven test behaviors.
+The runtime helper did not change in this final test-only correction. The
+original RED, cache v1, cache v2, and their receipts remain intact. An earlier
+dependency-resolution setup failure is also retained and is not counted as a
+behavioral RED.
+
+## Caption mock and preserved scope
+
+The caption test adopts root's independently reviewed exact candidate. The
+native Lint RED recorded one `require-await` error at its async mock. The
+replacement returns `Promise.reject(failure)` for ordinal zero and
+`Promise.resolve()` otherwise; it retains asynchronous settlement and rejection
+identity. The only other change is formatting of the existing EISDIR assertion.
+A fresh bounded Node check verifies these exact two whole-file replacements,
+the unchanged 15 test cases, and Promise behavior for ordinals 0, 1 and 24.
+It is not a native Lint GREEN or execution of the caption suite.
+
+The requested documentation and minor changeset are already present from the
+consumed first provider response. They remain byte-for-byte unchanged, including
+the canonical beta warning, all 24 independently hashed documentation examples,
+the scope section, seven browser fixtures and four security fixtures. Existing
+production syntax, pedigree/clinical history and all unrelated infrastructure
+remain outside this proposal. No security payload was executed.
+
+The manifest, controller, task catalog, orchestration paths and every threshold
+remain unchanged. The frozen 1000 valid cases and 1000 mutations, 15ms parse
+budget, strict less-than-500-byte eager budget, 56 feature/look/theme cells,
+real glyph geometry, accessibility/contrast, and eight documentation/caption
+cells each retaining all 24 snippets remain required. The 240-second task
+budget and 300-second controller budget both remain in force. At this request,
+grammar had consumed one attempt, layout two, and quality one with attempt two
+pending; the five-attempt cumulative limit was not reset.
+
+## Contract, provenance and limits
+
+The exact unchanged native `parseWorkerResponse` and `assertAllowedPath`
+function bodies accepted the final three-file response with the original
+preconditions. The check records the real worker hash and exact extracted
+function-source hash. It uses Node's built-in TypeScript stripping and does not
+apply files or execute the controller.
+
+This provider task's first observed receipt is `2027-01-02T10:19:10Z`; actual
+completion is recorded separately in `completion-provenance.json`. Its agent
+name remains `/root/quality_provider1`, while this invocation is
+`actual-quality-provider2`. The inherited model is GPT-6 Astra Pro, immutable
+revision null. No prior provider task's timestamps or authorship are reused.
+
+Focused tests prove the bounded reuse/invalidation behavior in their analytic
+native-primitive environment. They do not prove final browser performance,
+quality-matrix acceptance, bundle acceptance, repository type/lint acceptance,
+or completion of the 39-task production qualification. Native execution and
+independent final review belong to root. This provider ran no native gates,
+browser matrix, build, package install, controller, security payload or Git
+mutation, and made no receiving-checkout edit.
+
+## Artifact index
+
+| Artifact | Purpose |
+| --- | --- |
+| `response-proposal.json` | Exact three-file worker proposal |
+| `completion-provenance.json` | Actual identity, timestamps, source/response hashes, checks and limitations |
+| `artifact-index.json` | SHA256 index of retained provider evidence |
+| `received-observation.json` | Fresh first-observed receipt for this request |
+| `source-manifest.json` / `assessed-files.json` | All 61 original identities and assessment dispositions |
+| `context-source-hashes.json` | Applicable instructions, context and worker source identities |
+| `request-diagnostics-assessment.json` | Original timeout and attributed measured hotspot |
+| `external-evidence-identities.json` | Independent/native evidence attribution and exact hashes |
+| `preservation-check.json` | Final response-bound scope and canonical snippet preservation |
+| `proposal.diff` | Reviewable complete three-file diff |
+| `paint-cache-*.receipt.json`, corresponding logs and Vitest JSON | Actual ordered runtime setup, RED and GREEN evidence |
+| `check-lint-repair.mjs` and `lint-repair-check.*` | Exact diff and Promise behavior check |
+| `validate-worker-response.mjs` and `worker-contract.*` | Actual worker parser/path/precondition check |
+| `run-focused-check.py` / `focused-overlay/` | Bounded local runtime execution context |
+| `request-files/` / `candidate-files/` | Complete original request files and final proposed bytes |
+| `red-input/`, `checkpoints/cache-v1/`, `checkpoints/cache-v2/` | Frozen earlier TDD inputs and receipts |
+| `pre-runtime-fix/` | Historical one-file proposal and assessment, superseded by the measured repair |
