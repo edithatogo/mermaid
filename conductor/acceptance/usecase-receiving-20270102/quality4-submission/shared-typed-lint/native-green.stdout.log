@@ -1,0 +1,16 @@
+
+ RUN  v4.1.11 /workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer
+
+ ✓ tests/quality.test.ts (27 tests) 37150ms
+     ✓ audits actual edge/title owners and transformed viewport clipping without excluding text  4686ms
+     ✓ does not admit invalid non-node owner annotations in actual SVG text  3241ms
+     ✓ runs geometry positives and negative cases in Chromium  1519ms
+     ✓ runs all eight quality cells and both security levels with real bundle evidence  10352ms
+     ✓ rejects low contrast and executed event handlers  17163ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  00:44:56
+   Duration  39.38s (transform 524ms, setup 0ms, import 1.87s, tests 37.15s, environment 0ms)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/shared-browser-native-lint-repair-20270102/native-green.results.json

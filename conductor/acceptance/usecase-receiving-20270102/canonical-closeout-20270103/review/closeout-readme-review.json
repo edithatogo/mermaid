@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "source": "/workspace/mermaid-conductor-receiving-20270103/reviews/receiving/usecase-closeout-readme.md",
+  "sha256": "20f895df8d011d0b382d863739323c07687fc0728793ac9d6da0a3e11be6470d",
+  "findings": [],
+  "scope": "Consistency against independently audited native run 53319876297; separate Installed/clinical results remain explicitly attributed to their own receipts.",
+  "verifiedDistinctions": [
+    "39 current installed-task receipts and 30 requalified infrastructure tasks",
+    "original 11 provider controller gates versus current sequential six-gate replay",
+    "no new synthesis provider/controller invocation",
+    "122.960-second standalone quality matrix versus 123.790-second aggregate wrapper",
+    "193.668-second six-report span and unchanged successful 240-second task limit",
+    "later record replay and protected receiving are still required",
+    "portable overlay tasks T04-10 through T04-12 are outside this installed profile"
+  ]
+}

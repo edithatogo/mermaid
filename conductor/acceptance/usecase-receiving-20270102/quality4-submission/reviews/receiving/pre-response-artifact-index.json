@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2027-01-02T13:12:49.051677+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3423,
+      "sha256": "0a443b119261668b0083bb47dd0f22af23ec7b0fbf5c6d310c9b682173e357f5"
+    },
+    {
+      "path": "audit_pending.py",
+      "bytes": 11296,
+      "sha256": "192d72fe4ee0b0b3c87841c9e10cbdf4396f617e713f3039100a6dd58d248233"
+    },
+    {
+      "path": "current-file-checks.json",
+      "bytes": 14761,
+      "sha256": "89ad128ec3cc1a2351d7200c98fffbe2f510750a612f4a817f627e8d5c7535b9"
+    },
+    {
+      "path": "pre-response-review.json",
+      "bytes": 6213,
+      "sha256": "8138663eb454b9ec15e67c1a9377bb67f2f4f77f333a51b29edcb27e9e700a65"
+    },
+    {
+      "path": "provider-live-acknowledgement.json",
+      "bytes": 1065,
+      "sha256": "fd8afadadb039cc4a2b2e89d1ca826683f481dff78532653842d3c9eb81a659c"
+    },
+    {
+      "path": "validate-provider.mjs",
+      "bytes": 1529,
+      "sha256": "e64988f48b62c430ef3177e274fa360f69d2511c44ead547fe888c8196053e1f"
+    }
+  ]
+}

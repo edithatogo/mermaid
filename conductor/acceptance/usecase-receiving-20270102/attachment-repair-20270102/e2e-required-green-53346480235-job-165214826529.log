@@ -1,0 +1,73 @@
+﻿2027-01-02T19:38:22.4957313Z Current runner version: '2.338.2'
+2027-01-02T19:38:22.4978696Z ##[group]Runner Image Provisioner
+2027-01-02T19:38:22.4979435Z Hosted Compute Agent
+2027-01-02T19:38:22.4979923Z Version: 20261216.650
+2027-01-02T19:38:22.4980525Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-02T19:38:22.4981147Z Build Date: 2026-12-16T19:58:31Z
+2027-01-02T19:38:22.4981742Z Worker ID: {6f2d2d9d-466e-43de-a93b-f3fea8cd88c7}
+2027-01-02T19:38:22.4982330Z Region: westus2
+2027-01-02T19:38:22.4982782Z Cloud: Azure
+2027-01-02T19:38:22.4983291Z ##[endgroup]
+2027-01-02T19:38:22.4984698Z ##[group]Operating System
+2027-01-02T19:38:22.4985198Z Ubuntu
+2027-01-02T19:38:22.4985716Z 26.04.1
+2027-01-02T19:38:22.4986146Z LTS
+2027-01-02T19:38:22.4986633Z ##[endgroup]
+2027-01-02T19:38:22.4987107Z ##[group]Runner Image
+2027-01-02T19:38:22.4987621Z Image: ubuntu-26.04
+2027-01-02T19:38:22.4988189Z Version: 20261220.41.1
+2027-01-02T19:38:22.4989193Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T19:38:22.4990468Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-02T19:38:22.4991227Z ##[endgroup]
+2027-01-02T19:38:22.4992175Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T19:38:22.4993747Z Contents: read
+2027-01-02T19:38:22.4994549Z Metadata: read
+2027-01-02T19:38:22.4995016Z ##[endgroup]
+2027-01-02T19:38:22.4996846Z Secret source: Actions
+2027-01-02T19:38:22.4997642Z Cache mode: write
+2027-01-02T19:38:22.4998276Z Prepare workflow directory
+2027-01-02T19:38:22.5497452Z Prepare all required actions
+2027-01-02T19:38:22.5556769Z Complete job name: e2e-required
+2027-01-02T19:38:22.6614359Z ##[group]Run echo "detect-scope result: ${SCOPE_RESULT}"
+2027-01-02T19:38:22.6615415Z [36;1mecho "detect-scope result: ${SCOPE_RESULT}"[0m
+2027-01-02T19:38:22.6616351Z [36;1mecho "detect-scope spec_pattern: ${SPEC_PATTERN}"[0m
+2027-01-02T19:38:22.6617358Z [36;1mecho "e2e result: ${E2E_RESULT}"[0m
+2027-01-02T19:38:22.6618300Z [36;1m# A skip because a required gating label is missing ('run pr tests'[0m
+2027-01-02T19:38:22.6619516Z [36;1m# targeting develop, or 'run release test' targeting master) must[0m
+2027-01-02T19:38:22.6620653Z [36;1m# NOT count as passing — that would let a PR merge without its[0m
+2027-01-02T19:38:22.6621794Z [36;1m# required tests ever having run. (A skip for a legitimate reason,[0m
+2027-01-02T19:38:22.6622926Z [36;1m# e.g. a docs-only change, still falls through to the case below[0m
+2027-01-02T19:38:22.6624044Z [36;1m# and passes as before.) To merge anyway, a repo admin can use the[0m
+2027-01-02T19:38:22.6625469Z [36;1m# branch protection bypass — this check has no label-based override.[0m
+2027-01-02T19:38:22.6626556Z [36;1mif [ "${REQUIRED_TESTS_MISSING}" = "true" ]; then[0m
+2027-01-02T19:38:22.6628596Z [36;1m  echo "FAIL — the required gating label ('run pr tests' or 'run release test') is not set, so the required e2e suite did not run. Add the label and push again, or a repo admin can merge anyway via the branch protection bypass."[0m
+2027-01-02T19:38:22.6630548Z [36;1m  exit 1[0m
+2027-01-02T19:38:22.6631094Z [36;1mfi[0m
+2027-01-02T19:38:22.6631672Z [36;1mcase "${E2E_RESULT}" in[0m
+2027-01-02T19:38:22.6632351Z [36;1m  success|skipped)[0m
+2027-01-02T19:38:22.6633046Z [36;1m    echo "OK — required check satisfied."[0m
+2027-01-02T19:38:22.6633781Z [36;1m    ;;[0m
+2027-01-02T19:38:22.6634485Z [36;1m  *)[0m
+2027-01-02T19:38:22.6635196Z [36;1m    echo "FAIL — e2e matrix did not complete successfully."[0m
+2027-01-02T19:38:22.6636045Z [36;1m    exit 1[0m
+2027-01-02T19:38:22.6636598Z [36;1m    ;;[0m
+2027-01-02T19:38:22.6637149Z [36;1mesac[0m
+2027-01-02T19:38:22.7458109Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T19:38:22.7459355Z env:
+2027-01-02T19:38:22.7460016Z   targetHash: f1b9a303a67c97bd776463516f2a0bfca4051be8
+2027-01-02T19:38:22.7460870Z   RUN_VISUAL_TEST: false
+2027-01-02T19:38:22.7461485Z   GROUP_ARGOS_IMAGES: false
+2027-01-02T19:38:22.7462115Z   ARGOS_UPLOAD_BOTH: false
+2027-01-02T19:38:22.7463172Z   E2E_FULL_MATRIX: [1,2,3,4,5,6,7,8]
+2027-01-02T19:38:22.7463858Z   E2E_SCOPED_MATRIX: [1,2]
+2027-01-02T19:38:22.7464681Z   E2E_PR_NIGHTLY_MATRIX: [1,2,3,4]
+2027-01-02T19:38:22.7465346Z   E2E_RESULT: success
+2027-01-02T19:38:22.7465956Z   SCOPE_RESULT: success
+2027-01-02T19:38:22.7466563Z   SPEC_PATTERN: 
+2027-01-02T19:38:22.7467148Z   REQUIRED_TESTS_MISSING: 
+2027-01-02T19:38:22.7467799Z ##[endgroup]
+2027-01-02T19:38:22.7758981Z detect-scope result: success
+2027-01-02T19:38:22.7759836Z detect-scope spec_pattern: 
+2027-01-02T19:38:22.7760503Z e2e result: success
+2027-01-02T19:38:22.7868165Z OK — required check satisfied.
+2027-01-02T19:38:22.8006995Z Cleaning up orphan processes

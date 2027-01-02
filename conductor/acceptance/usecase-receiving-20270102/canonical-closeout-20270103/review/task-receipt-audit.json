@@ -1,0 +1,1064 @@
+{
+  "checks": [
+    {
+      "taskId": "T01-01",
+      "taskDigest": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+      "at": "2027-01-02T15:50:28.326179+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 4844,
+      "sha256": "113d4d0aec592add7488cb2feb193013db267adeb799c26d202194afda00c560"
+    },
+    {
+      "taskId": "T01-02",
+      "taskDigest": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+      "at": "2027-01-02T15:50:30.116264+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 7862,
+      "sha256": "fea1d26da4000eb48694da34b9dc247308cc93a07f7b6c4b88307f44415a0c3f"
+    },
+    {
+      "taskId": "T01-03",
+      "taskDigest": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+      "at": "2027-01-02T15:50:34.023886+00:00",
+      "commandCount": 2,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 4669,
+      "sha256": "ab4156a6b0ff91e8b00c8af9788f212f686be31a2740448173597ff5d077cc6e"
+    },
+    {
+      "taskId": "T01-04",
+      "taskDigest": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+      "at": "2027-01-02T15:50:35.750702+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 5233,
+      "sha256": "060c33ffa90d640ccbc978bd327217032c933b724b01695122b8b7d67d44e057"
+    },
+    {
+      "taskId": "T01-05",
+      "taskDigest": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+      "at": "2027-01-02T15:50:37.545002+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3683,
+      "sha256": "42091d6853c97cf0824e459f254bec3782f3a5663a55b9aa9edd023ae5253ced"
+    },
+    {
+      "taskId": "T01-06",
+      "taskDigest": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+      "at": "2027-01-02T15:50:41.039085+00:00",
+      "commandCount": 2,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 4505,
+      "sha256": "204cd86d1d7d6574ba48271431db9dcadaaefa1d36b2db6bb654e3b9b8559b12"
+    },
+    {
+      "taskId": "T01-07",
+      "taskDigest": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+      "at": "2027-01-02T15:50:43.821750+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 4166,
+      "sha256": "106f19fccf777d0fc05c079d7a96a526e21faf1ef2bfe8e37ff5e7fadd4fd975"
+    },
+    {
+      "taskId": "T01-08",
+      "taskDigest": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+      "at": "2027-01-02T15:50:49.175580+00:00",
+      "commandCount": 2,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 5080,
+      "sha256": "76ed5a78a25de2e6df41dca140ce29089d39066d69a5cf556b1cbbf7dff7c2b8"
+    },
+    {
+      "taskId": "T02-01",
+      "taskDigest": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+      "at": "2027-01-02T15:50:51.327581+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3817,
+      "sha256": "4b320bdafe792baeb94de05cd62c30d18865b24c5e6dafb131433ecc42a9aa81"
+    },
+    {
+      "taskId": "T02-02",
+      "taskDigest": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+      "at": "2027-01-02T15:50:53.371696+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3772,
+      "sha256": "86ba8bd9c59e7cf78e28474b9d8e257a60ba6aaa358adf7d9734d9dc817f8a87"
+    },
+    {
+      "taskId": "T02-03",
+      "taskDigest": "c8d4d79dd78fccbe6d05a4ccec5dd40380d3d2e65e7d3a97ed240ce33f89572f",
+      "at": "2027-01-02T15:50:55.382647+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3527,
+      "sha256": "abe73ec9954d367af67fbae3871b1b2c5987111dd5144f44e317dac3e704255b"
+    },
+    {
+      "taskId": "T02-04",
+      "taskDigest": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+      "at": "2027-01-02T15:50:57.329531+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3661,
+      "sha256": "8b03e22e4f3812dc3221800005c7fab93acbcb9b5724d78a1af16696497b5dae"
+    },
+    {
+      "taskId": "T02-05",
+      "taskDigest": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+      "at": "2027-01-02T15:50:59.253827+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3862,
+      "sha256": "403f9d0a090146f6c5fdb8dbfdb498ba24768611cda0b3be456301d68ea12407"
+    },
+    {
+      "taskId": "T02-06",
+      "taskDigest": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+      "at": "2027-01-02T15:51:01.172996+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3687,
+      "sha256": "f66a5410056030422c69d3a876ad09225e6aad5366f16352f5b73cc3e8bd745a"
+    },
+    {
+      "taskId": "T02-07",
+      "taskDigest": "046ec25347455794508d1c6b847b08e999266fe743dc310646d54665205b75ba",
+      "at": "2027-01-02T15:51:03.556642+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3677,
+      "sha256": "5e42c061e84ef0a2c0aff107aadcc97fa4b52dfa9a3da71a614aa570e692bd6b"
+    },
+    {
+      "taskId": "T02-08",
+      "taskDigest": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+      "at": "2027-01-02T15:51:07.022088+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3350,
+      "sha256": "af6958310bd1044f6506f2a00ba94a33d614ae9ada3dc06dd8fb7c931c38260f"
+    },
+    {
+      "taskId": "T02-09",
+      "taskDigest": "f796f73b6b0e68831848f8e237a4739ee73bacf717f13257d7061e968099bda6",
+      "at": "2027-01-02T15:51:08.768264+00:00",
+      "commandCount": 5,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 11371,
+      "sha256": "690465c5150c96bd10c5df4ea8e5febd8383217f700ef4da5c0b7fff4eff82c1"
+    },
+    {
+      "taskId": "T02-10",
+      "taskDigest": "7c25668cb25a67d31a0da8bc179223b31ec2a0ff52125f627a3dbd02177b7e49",
+      "at": "2027-01-02T15:51:45.935772+00:00",
+      "commandCount": 5,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 12492,
+      "sha256": "2f73c62996cbd656fe4065602161360ece9c993beb19557eee0c1da0aa856e13"
+    },
+    {
+      "taskId": "T02-11",
+      "taskDigest": "c803eba951f53eb817958e8f82af72074935cd9151701e84362392a472dd71e6",
+      "at": "2027-01-02T15:52:23.716821+00:00",
+      "commandCount": 6,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 14209,
+      "sha256": "a624dcdcc54af0c1035ed0bce2e3e3b0eab897c79f3c8df5e78a82f07b8f66f7"
+    },
+    {
+      "taskId": "T02-12",
+      "taskDigest": "950799ce6b1182210fb414e07510f92ab9269bb6d248e84eceaa6a0dc3b341c9",
+      "at": "2027-01-02T15:53:14.215655+00:00",
+      "commandCount": 8,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 26493,
+      "sha256": "99fa60cb757c072014785b3c8840a2623f56adda590f348000c301388838c9dc"
+    },
+    {
+      "taskId": "T03-01",
+      "taskDigest": "a5a6ed3819677e4a42e2805a0c5b7c50c7eb605caaa7da58c1d9605c55644c6f",
+      "at": "2027-01-02T15:55:22.297066+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3987,
+      "sha256": "558a50478b9ed18c57316997a74caca0107b6c0e50bc61075a21f02f8cedb0b0"
+    },
+    {
+      "taskId": "T03-02",
+      "taskDigest": "edd0695feee54c890c4e25cafefaa6b8888d9319ee2809b51b2b0b6cb36a5604",
+      "at": "2027-01-02T15:55:23.790121+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3351,
+      "sha256": "fc6be7370783ae3f8ba5e64eaecd05dbb3795d2b752db87a7556b407af6db974"
+    },
+    {
+      "taskId": "T03-03",
+      "taskDigest": "3b557967b571c7548d68c64d29437471b5d4870c2c6a98aede3f57014e45f672",
+      "at": "2027-01-02T15:55:25.257990+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3303,
+      "sha256": "ee9f72d427c8b28b4919a44cc9a5ba7272f5b887b96c230d8b3391b2c732f877"
+    },
+    {
+      "taskId": "T03-04",
+      "taskDigest": "f9d6d089f4a918bb70e72d6bd82aa838744e164a0c57b3d1af15c9533a700d5b",
+      "at": "2027-01-02T15:55:26.768981+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3286,
+      "sha256": "477c2f7bfcdc06c36949fe8b64557b673bfa3a48e323ae189db6cb85df582fd3"
+    },
+    {
+      "taskId": "T03-05",
+      "taskDigest": "6664170677a5d2801ddea825bfcc6fff3556db3d636f93464a5cf557e33eb3e9",
+      "at": "2027-01-02T15:55:29.244544+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3427,
+      "sha256": "cc279bdb3fa2b0a9c60f63a77e05d53e3fa76930e0ca4145ded66552bfb6851a"
+    },
+    {
+      "taskId": "T03-06",
+      "taskDigest": "f33d295a801b05e263d4121b72125bc3b12de29f56b2c398f927d322679b9f09",
+      "at": "2027-01-02T15:55:31.807567+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 8269,
+      "sha256": "40fd129874aed81df312580cf293f505f4c9253ac7767a228b025bd685c4a5de"
+    },
+    {
+      "taskId": "T03-07",
+      "taskDigest": "9342722f89da6fc684adab9ec2938031bbe1feb3a305ed8836ba32ada44e834a",
+      "at": "2027-01-02T15:56:04.482909+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 6602,
+      "sha256": "fa8edd2c3f269753630575646758974c8ec7a487269af7310137fab0c1642f6b"
+    },
+    {
+      "taskId": "T03-08",
+      "taskDigest": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+      "at": "2027-01-02T15:56:34.617151+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 4955,
+      "sha256": "1fc6d8fdeae9c1d31dd1c04fd59ff0662858388b85eb84b5658867340313fb2e"
+    },
+    {
+      "taskId": "T03-09",
+      "taskDigest": "6b1d0b02fe9b0c702b192cd381862ac0b7641f0df2a7e0bdff11ac92f0d9c432",
+      "at": "2027-01-02T15:57:01.736776+00:00",
+      "commandCount": 9,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 111843,
+      "sha256": "51503415b5743cf31532e25648363821ffb6b6a2b89f85cac2e3071457c8d012"
+    },
+    {
+      "taskId": "T03-10",
+      "taskDigest": "01466e8768f1242ac642e641c3244ceca8a148c06365c885b72f8c89c20cfa08",
+      "at": "2027-01-02T16:00:46.218715+00:00",
+      "commandCount": 12,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 503932,
+      "sha256": "295ce3a9cd4503bbfc8fe1242c22be489bead4262dc163484dc839fb24b9ad9f"
+    },
+    {
+      "taskId": "T04-01",
+      "taskDigest": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+      "at": "2027-01-02T16:11:30.064257+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 1468,
+      "sha256": "14ae7fd2c908d7230e99d25dab225d38628e1b37204026f28370b25b9dd75a14"
+    },
+    {
+      "taskId": "T04-02",
+      "taskDigest": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+      "at": "2027-01-02T16:11:30.324785+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 9408,
+      "sha256": "a3bf4d3ccd94e1b6e59d3ba179a1736f98c718f2934ac4463c6c9074a50a1493"
+    },
+    {
+      "taskId": "T04-03",
+      "taskDigest": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+      "at": "2027-01-02T16:11:56.599628+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 1447,
+      "sha256": "3be37b74ff59ac1b4a9f855c026fb6d976ad03d12631f769fff96941086d4f44"
+    },
+    {
+      "taskId": "T04-04",
+      "taskDigest": "d06535097fd7cf72110153c05126d53c7eb31528b0651ace16d7a5b25b27928f",
+      "at": "2027-01-02T16:11:56.810061+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3316,
+      "sha256": "a7524885f658cea14c0a3e7781dacbeea238ac2a43d1e5650a78a351d528bb27"
+    },
+    {
+      "taskId": "T04-05",
+      "taskDigest": "f75c6cea832982c816d005ba725bb00b1974a92c5b4139ab74d4a9c2dd4ac08f",
+      "at": "2027-01-02T16:11:59.595945+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 6311,
+      "sha256": "18da16dc08a7756449b455c41e712c92ae27218d7e9948af6cc33e26f7a2b196"
+    },
+    {
+      "taskId": "T04-06",
+      "taskDigest": "7322cc17460613efc378604829001570c587b56ba54fb65a45f0b9264409ea9e",
+      "at": "2027-01-02T16:12:17.540077+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3649,
+      "sha256": "d0edb99137a95beee1f272b00601feb87acfd488d8e7cb9c5147dd520421d5d5"
+    },
+    {
+      "taskId": "T04-07",
+      "taskDigest": "1bc86244642bd532ae46278c993205472b0d269d739697fe9fd20087131e0d8c",
+      "at": "2027-01-02T16:12:21.137404+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 2985,
+      "sha256": "ba4863262b2bc67dbbd5b11c1b1cacb21803a1f8bd20b676047274c90c980f1e"
+    },
+    {
+      "taskId": "T04-08",
+      "taskDigest": "2724a0c9a49141c2b69ef043dabf4b6c74dd5ec2374ee232e872d3653518e251",
+      "at": "2027-01-02T16:12:23.691877+00:00",
+      "commandCount": 7,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 81981,
+      "sha256": "fcae8ce000d2eab1204c1b81fb7408c3e712cb38ef44912a6818892cc4577927"
+    },
+    {
+      "taskId": "T04-09",
+      "taskDigest": "92dadc4b6078636d9fe5053bb44f92ab9a2717fec3a924c1f8cd276d98e56ceb",
+      "at": "2027-01-02T16:17:54.106518+00:00",
+      "commandCount": 1,
+      "testFirstExit": 0,
+      "allExitZero": true,
+      "freshStatusVerified": true,
+      "bytes": 3238,
+      "sha256": "14d1f6c303b9a653a93c678e762964f55b7d288eae0aa9aa060c11863498e780"
+    }
+  ],
+  "sourceChecks": [
+    {
+      "taskId": "T03-06",
+      "category": "inputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "expected": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "observed": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "match": true
+    },
+    {
+      "taskId": "T03-06",
+      "category": "inputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "expected": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "observed": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "match": true
+    },
+    {
+      "taskId": "T03-07",
+      "category": "reads",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "expected": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "observed": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "match": true
+    },
+    {
+      "taskId": "T03-07",
+      "category": "outputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "expected": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "observed": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "match": true
+    },
+    {
+      "taskId": "T03-08",
+      "category": "reads",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "expected": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "observed": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "match": true
+    },
+    {
+      "taskId": "T03-08",
+      "category": "outputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "expected": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "observed": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "match": true
+    },
+    {
+      "taskId": "T03-09",
+      "category": "reads",
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "expected": "b49c8cbf12984bafde8b1acc03a3b7afa64657dc0d3a60d787e8957f3196d29b",
+      "observed": "b49c8cbf12984bafde8b1acc03a3b7afa64657dc0d3a60d787e8957f3196d29b",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "inputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "expected": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "observed": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "inputs",
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-scheduling.test.ts",
+      "expected": "3a6e0d0430e6d762a1b123273f93588ccaeb686f5db19c0daf35e11ac908707a",
+      "observed": "3a6e0d0430e6d762a1b123273f93588ccaeb686f5db19c0daf35e11ac908707a",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "inputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "expected": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "observed": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "inputs",
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "expected": "b49c8cbf12984bafde8b1acc03a3b7afa64657dc0d3a60d787e8957f3196d29b",
+      "observed": "b49c8cbf12984bafde8b1acc03a3b7afa64657dc0d3a60d787e8957f3196d29b",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "outputs",
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-scheduling.test.ts",
+      "expected": "3a6e0d0430e6d762a1b123273f93588ccaeb686f5db19c0daf35e11ac908707a",
+      "observed": "3a6e0d0430e6d762a1b123273f93588ccaeb686f5db19c0daf35e11ac908707a",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "outputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "expected": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "observed": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "outputs",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "expected": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "observed": "a5c887c1fe904bb95aa86a90cefdd5f8416642ba5ce958239a9b64dd6f162902",
+      "match": true
+    },
+    {
+      "taskId": "T03-10",
+      "category": "outputs",
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "expected": "b49c8cbf12984bafde8b1acc03a3b7afa64657dc0d3a60d787e8957f3196d29b",
+      "observed": "b49c8cbf12984bafde8b1acc03a3b7afa64657dc0d3a60d787e8957f3196d29b",
+      "match": true
+    },
+    {
+      "taskId": "T04-01",
+      "category": "inputs",
+      "path": "conductor/task-catalog.json",
+      "expected": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "observed": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "match": true
+    },
+    {
+      "taskId": "T04-01",
+      "category": "reads",
+      "path": "conductor/task-catalog.json",
+      "expected": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "observed": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "match": true
+    },
+    {
+      "taskId": "T04-01",
+      "category": "outputs",
+      "path": "conductor/task-catalog.json",
+      "expected": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "observed": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "match": true
+    },
+    {
+      "taskId": "T04-03",
+      "category": "inputs",
+      "path": "conductor/task-catalog.json",
+      "expected": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "observed": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "match": true
+    },
+    {
+      "taskId": "T04-03",
+      "category": "reads",
+      "path": "conductor/task-catalog.json",
+      "expected": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "observed": "181d4e9be84daffc2ea86afd608e8f842a06a4f4fafabef0e9fc587d5f5a87a7",
+      "match": true
+    },
+    {
+      "taskId": "T04-07",
+      "category": "reads",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "expected": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "observed": "606b82b95e7adb58e174360fabf8df3667a9b5c3901f81ddef14841316726756",
+      "match": true
+    },
+    {
+      "taskId": "T04-08",
+      "category": "inputs",
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "expected": "2b5b8a458f5c35d56495cc11489188a22809f4ea2f8e3273a6872e5f53815d45",
+      "observed": "2b5b8a458f5c35d56495cc11489188a22809f4ea2f8e3273a6872e5f53815d45",
+      "match": true
+    },
+    {
+      "taskId": "T04-08",
+      "category": "outputs",
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "expected": "2b5b8a458f5c35d56495cc11489188a22809f4ea2f8e3273a6872e5f53815d45",
+      "observed": "2b5b8a458f5c35d56495cc11489188a22809f4ea2f8e3273a6872e5f53815d45",
+      "match": true
+    }
+  ],
+  "issues": [],
+  "receiptIndex": {
+    "schemaVersion": 1,
+    "kind": "task-receipt-index",
+    "runId": 53319876297,
+    "checkoutCommit": "c10f6514762ce7debdadac62f5f8052945245b85",
+    "observedHead": "c10f6514762ce7debdadac62f5f8052945245b85",
+    "expectedCount": 39,
+    "receipts": [
+      {
+        "taskId": "T01-01",
+        "path": "runtime/task-receipts/T01-01.json",
+        "bytes": 4844,
+        "sha256": "113d4d0aec592add7488cb2feb193013db267adeb799c26d202194afda00c560",
+        "receiptTaskId": "T01-01",
+        "status": "pass",
+        "taskDigest": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+        "at": "2027-01-02T15:50:28.326179+00:00"
+      },
+      {
+        "taskId": "T01-02",
+        "path": "runtime/task-receipts/T01-02.json",
+        "bytes": 7862,
+        "sha256": "fea1d26da4000eb48694da34b9dc247308cc93a07f7b6c4b88307f44415a0c3f",
+        "receiptTaskId": "T01-02",
+        "status": "pass",
+        "taskDigest": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+        "at": "2027-01-02T15:50:30.116264+00:00"
+      },
+      {
+        "taskId": "T01-03",
+        "path": "runtime/task-receipts/T01-03.json",
+        "bytes": 4669,
+        "sha256": "ab4156a6b0ff91e8b00c8af9788f212f686be31a2740448173597ff5d077cc6e",
+        "receiptTaskId": "T01-03",
+        "status": "pass",
+        "taskDigest": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+        "at": "2027-01-02T15:50:34.023886+00:00"
+      },
+      {
+        "taskId": "T01-04",
+        "path": "runtime/task-receipts/T01-04.json",
+        "bytes": 5233,
+        "sha256": "060c33ffa90d640ccbc978bd327217032c933b724b01695122b8b7d67d44e057",
+        "receiptTaskId": "T01-04",
+        "status": "pass",
+        "taskDigest": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+        "at": "2027-01-02T15:50:35.750702+00:00"
+      },
+      {
+        "taskId": "T01-05",
+        "path": "runtime/task-receipts/T01-05.json",
+        "bytes": 3683,
+        "sha256": "42091d6853c97cf0824e459f254bec3782f3a5663a55b9aa9edd023ae5253ced",
+        "receiptTaskId": "T01-05",
+        "status": "pass",
+        "taskDigest": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+        "at": "2027-01-02T15:50:37.545002+00:00"
+      },
+      {
+        "taskId": "T01-06",
+        "path": "runtime/task-receipts/T01-06.json",
+        "bytes": 4505,
+        "sha256": "204cd86d1d7d6574ba48271431db9dcadaaefa1d36b2db6bb654e3b9b8559b12",
+        "receiptTaskId": "T01-06",
+        "status": "pass",
+        "taskDigest": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+        "at": "2027-01-02T15:50:41.039085+00:00"
+      },
+      {
+        "taskId": "T01-07",
+        "path": "runtime/task-receipts/T01-07.json",
+        "bytes": 4166,
+        "sha256": "106f19fccf777d0fc05c079d7a96a526e21faf1ef2bfe8e37ff5e7fadd4fd975",
+        "receiptTaskId": "T01-07",
+        "status": "pass",
+        "taskDigest": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+        "at": "2027-01-02T15:50:43.821750+00:00"
+      },
+      {
+        "taskId": "T01-08",
+        "path": "runtime/task-receipts/T01-08.json",
+        "bytes": 5080,
+        "sha256": "76ed5a78a25de2e6df41dca140ce29089d39066d69a5cf556b1cbbf7dff7c2b8",
+        "receiptTaskId": "T01-08",
+        "status": "pass",
+        "taskDigest": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+        "at": "2027-01-02T15:50:49.175580+00:00"
+      },
+      {
+        "taskId": "T02-01",
+        "path": "runtime/task-receipts/T02-01.json",
+        "bytes": 3817,
+        "sha256": "4b320bdafe792baeb94de05cd62c30d18865b24c5e6dafb131433ecc42a9aa81",
+        "receiptTaskId": "T02-01",
+        "status": "pass",
+        "taskDigest": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+        "at": "2027-01-02T15:50:51.327581+00:00"
+      },
+      {
+        "taskId": "T02-02",
+        "path": "runtime/task-receipts/T02-02.json",
+        "bytes": 3772,
+        "sha256": "86ba8bd9c59e7cf78e28474b9d8e257a60ba6aaa358adf7d9734d9dc817f8a87",
+        "receiptTaskId": "T02-02",
+        "status": "pass",
+        "taskDigest": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+        "at": "2027-01-02T15:50:53.371696+00:00"
+      },
+      {
+        "taskId": "T02-03",
+        "path": "runtime/task-receipts/T02-03.json",
+        "bytes": 3527,
+        "sha256": "abe73ec9954d367af67fbae3871b1b2c5987111dd5144f44e317dac3e704255b",
+        "receiptTaskId": "T02-03",
+        "status": "pass",
+        "taskDigest": "c8d4d79dd78fccbe6d05a4ccec5dd40380d3d2e65e7d3a97ed240ce33f89572f",
+        "at": "2027-01-02T15:50:55.382647+00:00"
+      },
+      {
+        "taskId": "T02-04",
+        "path": "runtime/task-receipts/T02-04.json",
+        "bytes": 3661,
+        "sha256": "8b03e22e4f3812dc3221800005c7fab93acbcb9b5724d78a1af16696497b5dae",
+        "receiptTaskId": "T02-04",
+        "status": "pass",
+        "taskDigest": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+        "at": "2027-01-02T15:50:57.329531+00:00"
+      },
+      {
+        "taskId": "T02-05",
+        "path": "runtime/task-receipts/T02-05.json",
+        "bytes": 3862,
+        "sha256": "403f9d0a090146f6c5fdb8dbfdb498ba24768611cda0b3be456301d68ea12407",
+        "receiptTaskId": "T02-05",
+        "status": "pass",
+        "taskDigest": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+        "at": "2027-01-02T15:50:59.253827+00:00"
+      },
+      {
+        "taskId": "T02-06",
+        "path": "runtime/task-receipts/T02-06.json",
+        "bytes": 3687,
+        "sha256": "f66a5410056030422c69d3a876ad09225e6aad5366f16352f5b73cc3e8bd745a",
+        "receiptTaskId": "T02-06",
+        "status": "pass",
+        "taskDigest": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+        "at": "2027-01-02T15:51:01.172996+00:00"
+      },
+      {
+        "taskId": "T02-07",
+        "path": "runtime/task-receipts/T02-07.json",
+        "bytes": 3677,
+        "sha256": "5e42c061e84ef0a2c0aff107aadcc97fa4b52dfa9a3da71a614aa570e692bd6b",
+        "receiptTaskId": "T02-07",
+        "status": "pass",
+        "taskDigest": "046ec25347455794508d1c6b847b08e999266fe743dc310646d54665205b75ba",
+        "at": "2027-01-02T15:51:03.556642+00:00"
+      },
+      {
+        "taskId": "T02-08",
+        "path": "runtime/task-receipts/T02-08.json",
+        "bytes": 3350,
+        "sha256": "af6958310bd1044f6506f2a00ba94a33d614ae9ada3dc06dd8fb7c931c38260f",
+        "receiptTaskId": "T02-08",
+        "status": "pass",
+        "taskDigest": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+        "at": "2027-01-02T15:51:07.022088+00:00"
+      },
+      {
+        "taskId": "T02-09",
+        "path": "runtime/task-receipts/T02-09.json",
+        "bytes": 11371,
+        "sha256": "690465c5150c96bd10c5df4ea8e5febd8383217f700ef4da5c0b7fff4eff82c1",
+        "receiptTaskId": "T02-09",
+        "status": "pass",
+        "taskDigest": "f796f73b6b0e68831848f8e237a4739ee73bacf717f13257d7061e968099bda6",
+        "at": "2027-01-02T15:51:08.768264+00:00"
+      },
+      {
+        "taskId": "T02-10",
+        "path": "runtime/task-receipts/T02-10.json",
+        "bytes": 12492,
+        "sha256": "2f73c62996cbd656fe4065602161360ece9c993beb19557eee0c1da0aa856e13",
+        "receiptTaskId": "T02-10",
+        "status": "pass",
+        "taskDigest": "7c25668cb25a67d31a0da8bc179223b31ec2a0ff52125f627a3dbd02177b7e49",
+        "at": "2027-01-02T15:51:45.935772+00:00"
+      },
+      {
+        "taskId": "T02-11",
+        "path": "runtime/task-receipts/T02-11.json",
+        "bytes": 14209,
+        "sha256": "a624dcdcc54af0c1035ed0bce2e3e3b0eab897c79f3c8df5e78a82f07b8f66f7",
+        "receiptTaskId": "T02-11",
+        "status": "pass",
+        "taskDigest": "c803eba951f53eb817958e8f82af72074935cd9151701e84362392a472dd71e6",
+        "at": "2027-01-02T15:52:23.716821+00:00"
+      },
+      {
+        "taskId": "T02-12",
+        "path": "runtime/task-receipts/T02-12.json",
+        "bytes": 26493,
+        "sha256": "99fa60cb757c072014785b3c8840a2623f56adda590f348000c301388838c9dc",
+        "receiptTaskId": "T02-12",
+        "status": "pass",
+        "taskDigest": "950799ce6b1182210fb414e07510f92ab9269bb6d248e84eceaa6a0dc3b341c9",
+        "at": "2027-01-02T15:53:14.215655+00:00"
+      },
+      {
+        "taskId": "T03-01",
+        "path": "runtime/task-receipts/T03-01.json",
+        "bytes": 3987,
+        "sha256": "558a50478b9ed18c57316997a74caca0107b6c0e50bc61075a21f02f8cedb0b0",
+        "receiptTaskId": "T03-01",
+        "status": "pass",
+        "taskDigest": "a5a6ed3819677e4a42e2805a0c5b7c50c7eb605caaa7da58c1d9605c55644c6f",
+        "at": "2027-01-02T15:55:22.297066+00:00"
+      },
+      {
+        "taskId": "T03-02",
+        "path": "runtime/task-receipts/T03-02.json",
+        "bytes": 3351,
+        "sha256": "fc6be7370783ae3f8ba5e64eaecd05dbb3795d2b752db87a7556b407af6db974",
+        "receiptTaskId": "T03-02",
+        "status": "pass",
+        "taskDigest": "edd0695feee54c890c4e25cafefaa6b8888d9319ee2809b51b2b0b6cb36a5604",
+        "at": "2027-01-02T15:55:23.790121+00:00"
+      },
+      {
+        "taskId": "T03-03",
+        "path": "runtime/task-receipts/T03-03.json",
+        "bytes": 3303,
+        "sha256": "ee9f72d427c8b28b4919a44cc9a5ba7272f5b887b96c230d8b3391b2c732f877",
+        "receiptTaskId": "T03-03",
+        "status": "pass",
+        "taskDigest": "3b557967b571c7548d68c64d29437471b5d4870c2c6a98aede3f57014e45f672",
+        "at": "2027-01-02T15:55:25.257990+00:00"
+      },
+      {
+        "taskId": "T03-04",
+        "path": "runtime/task-receipts/T03-04.json",
+        "bytes": 3286,
+        "sha256": "477c2f7bfcdc06c36949fe8b64557b673bfa3a48e323ae189db6cb85df582fd3",
+        "receiptTaskId": "T03-04",
+        "status": "pass",
+        "taskDigest": "f9d6d089f4a918bb70e72d6bd82aa838744e164a0c57b3d1af15c9533a700d5b",
+        "at": "2027-01-02T15:55:26.768981+00:00"
+      },
+      {
+        "taskId": "T03-05",
+        "path": "runtime/task-receipts/T03-05.json",
+        "bytes": 3427,
+        "sha256": "cc279bdb3fa2b0a9c60f63a77e05d53e3fa76930e0ca4145ded66552bfb6851a",
+        "receiptTaskId": "T03-05",
+        "status": "pass",
+        "taskDigest": "6664170677a5d2801ddea825bfcc6fff3556db3d636f93464a5cf557e33eb3e9",
+        "at": "2027-01-02T15:55:29.244544+00:00"
+      },
+      {
+        "taskId": "T03-06",
+        "path": "runtime/task-receipts/T03-06.json",
+        "bytes": 8269,
+        "sha256": "40fd129874aed81df312580cf293f505f4c9253ac7767a228b025bd685c4a5de",
+        "receiptTaskId": "T03-06",
+        "status": "pass",
+        "taskDigest": "f33d295a801b05e263d4121b72125bc3b12de29f56b2c398f927d322679b9f09",
+        "at": "2027-01-02T15:55:31.807567+00:00"
+      },
+      {
+        "taskId": "T03-07",
+        "path": "runtime/task-receipts/T03-07.json",
+        "bytes": 6602,
+        "sha256": "fa8edd2c3f269753630575646758974c8ec7a487269af7310137fab0c1642f6b",
+        "receiptTaskId": "T03-07",
+        "status": "pass",
+        "taskDigest": "9342722f89da6fc684adab9ec2938031bbe1feb3a305ed8836ba32ada44e834a",
+        "at": "2027-01-02T15:56:04.482909+00:00"
+      },
+      {
+        "taskId": "T03-08",
+        "path": "runtime/task-receipts/T03-08.json",
+        "bytes": 4955,
+        "sha256": "1fc6d8fdeae9c1d31dd1c04fd59ff0662858388b85eb84b5658867340313fb2e",
+        "receiptTaskId": "T03-08",
+        "status": "pass",
+        "taskDigest": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+        "at": "2027-01-02T15:56:34.617151+00:00"
+      },
+      {
+        "taskId": "T03-09",
+        "path": "runtime/task-receipts/T03-09.json",
+        "bytes": 111843,
+        "sha256": "51503415b5743cf31532e25648363821ffb6b6a2b89f85cac2e3071457c8d012",
+        "receiptTaskId": "T03-09",
+        "status": "pass",
+        "taskDigest": "6b1d0b02fe9b0c702b192cd381862ac0b7641f0df2a7e0bdff11ac92f0d9c432",
+        "at": "2027-01-02T15:57:01.736776+00:00"
+      },
+      {
+        "taskId": "T03-10",
+        "path": "runtime/task-receipts/T03-10.json",
+        "bytes": 503932,
+        "sha256": "295ce3a9cd4503bbfc8fe1242c22be489bead4262dc163484dc839fb24b9ad9f",
+        "receiptTaskId": "T03-10",
+        "status": "pass",
+        "taskDigest": "01466e8768f1242ac642e641c3244ceca8a148c06365c885b72f8c89c20cfa08",
+        "at": "2027-01-02T16:00:46.218715+00:00"
+      },
+      {
+        "taskId": "T04-01",
+        "path": "runtime/task-receipts/T04-01.json",
+        "bytes": 1468,
+        "sha256": "14ae7fd2c908d7230e99d25dab225d38628e1b37204026f28370b25b9dd75a14",
+        "receiptTaskId": "T04-01",
+        "status": "pass",
+        "taskDigest": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+        "at": "2027-01-02T16:11:30.064257+00:00"
+      },
+      {
+        "taskId": "T04-02",
+        "path": "runtime/task-receipts/T04-02.json",
+        "bytes": 9408,
+        "sha256": "a3bf4d3ccd94e1b6e59d3ba179a1736f98c718f2934ac4463c6c9074a50a1493",
+        "receiptTaskId": "T04-02",
+        "status": "pass",
+        "taskDigest": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+        "at": "2027-01-02T16:11:30.324785+00:00"
+      },
+      {
+        "taskId": "T04-03",
+        "path": "runtime/task-receipts/T04-03.json",
+        "bytes": 1447,
+        "sha256": "3be37b74ff59ac1b4a9f855c026fb6d976ad03d12631f769fff96941086d4f44",
+        "receiptTaskId": "T04-03",
+        "status": "pass",
+        "taskDigest": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+        "at": "2027-01-02T16:11:56.599628+00:00"
+      },
+      {
+        "taskId": "T04-04",
+        "path": "runtime/task-receipts/T04-04.json",
+        "bytes": 3316,
+        "sha256": "a7524885f658cea14c0a3e7781dacbeea238ac2a43d1e5650a78a351d528bb27",
+        "receiptTaskId": "T04-04",
+        "status": "pass",
+        "taskDigest": "d06535097fd7cf72110153c05126d53c7eb31528b0651ace16d7a5b25b27928f",
+        "at": "2027-01-02T16:11:56.810061+00:00"
+      },
+      {
+        "taskId": "T04-05",
+        "path": "runtime/task-receipts/T04-05.json",
+        "bytes": 6311,
+        "sha256": "18da16dc08a7756449b455c41e712c92ae27218d7e9948af6cc33e26f7a2b196",
+        "receiptTaskId": "T04-05",
+        "status": "pass",
+        "taskDigest": "f75c6cea832982c816d005ba725bb00b1974a92c5b4139ab74d4a9c2dd4ac08f",
+        "at": "2027-01-02T16:11:59.595945+00:00"
+      },
+      {
+        "taskId": "T04-06",
+        "path": "runtime/task-receipts/T04-06.json",
+        "bytes": 3649,
+        "sha256": "d0edb99137a95beee1f272b00601feb87acfd488d8e7cb9c5147dd520421d5d5",
+        "receiptTaskId": "T04-06",
+        "status": "pass",
+        "taskDigest": "7322cc17460613efc378604829001570c587b56ba54fb65a45f0b9264409ea9e",
+        "at": "2027-01-02T16:12:17.540077+00:00"
+      },
+      {
+        "taskId": "T04-07",
+        "path": "runtime/task-receipts/T04-07.json",
+        "bytes": 2985,
+        "sha256": "ba4863262b2bc67dbbd5b11c1b1cacb21803a1f8bd20b676047274c90c980f1e",
+        "receiptTaskId": "T04-07",
+        "status": "pass",
+        "taskDigest": "1bc86244642bd532ae46278c993205472b0d269d739697fe9fd20087131e0d8c",
+        "at": "2027-01-02T16:12:21.137404+00:00"
+      },
+      {
+        "taskId": "T04-08",
+        "path": "runtime/task-receipts/T04-08.json",
+        "bytes": 81981,
+        "sha256": "fcae8ce000d2eab1204c1b81fb7408c3e712cb38ef44912a6818892cc4577927",
+        "receiptTaskId": "T04-08",
+        "status": "pass",
+        "taskDigest": "2724a0c9a49141c2b69ef043dabf4b6c74dd5ec2374ee232e872d3653518e251",
+        "at": "2027-01-02T16:12:23.691877+00:00"
+      },
+      {
+        "taskId": "T04-09",
+        "path": "runtime/task-receipts/T04-09.json",
+        "bytes": 3238,
+        "sha256": "14d1f6c303b9a653a93c678e762964f55b7d288eae0aa9aa060c11863498e780",
+        "receiptTaskId": "T04-09",
+        "status": "pass",
+        "taskDigest": "92dadc4b6078636d9fe5053bb44f92ab9a2717fec3a924c1f8cd276d98e56ceb",
+        "at": "2027-01-02T16:17:54.106518+00:00"
+      }
+    ],
+    "totalReceiptBytes": 900718,
+    "largestReceiptBytes": 503932,
+    "scope": "Available artifact receipt bytes only; current task-acceptance and fresh task-status decide qualification."
+  },
+  "expected": [
+    "T01-01",
+    "T01-02",
+    "T01-03",
+    "T01-04",
+    "T01-05",
+    "T01-06",
+    "T01-07",
+    "T01-08",
+    "T02-01",
+    "T02-02",
+    "T02-03",
+    "T02-04",
+    "T02-05",
+    "T02-06",
+    "T02-07",
+    "T02-08",
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T02-12",
+    "T03-01",
+    "T03-02",
+    "T03-03",
+    "T03-04",
+    "T03-05",
+    "T03-06",
+    "T03-07",
+    "T03-08",
+    "T03-09",
+    "T03-10",
+    "T04-01",
+    "T04-02",
+    "T04-03",
+    "T04-04",
+    "T04-05",
+    "T04-06",
+    "T04-07",
+    "T04-08",
+    "T04-09"
+  ]
+}

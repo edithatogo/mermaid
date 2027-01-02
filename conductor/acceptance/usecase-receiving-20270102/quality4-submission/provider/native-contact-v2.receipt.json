@@ -1,0 +1,15 @@
+{
+  "startedAt": "2027-01-02T12:51:51.313258Z",
+  "completedAt": "2027-01-02T12:52:22.753992Z",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-v2.mjs"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4",
+  "scriptSha256": "5fdb54139a6305686e50db93e0a52276a29f76a588d1d7e64f6e5daa9463dc6d",
+  "exitCode": 0,
+  "timedOut": false,
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "logSha256": "e714f89d381620423087a976cb8ec6dec12320052eab5ba3bc09e6995e480da4",
+  "nativeAcceptance": false
+}

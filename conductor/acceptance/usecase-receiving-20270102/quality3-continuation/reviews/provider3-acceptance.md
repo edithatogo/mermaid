@@ -6,24 +6,24 @@
 
 The reviewed base is `31b7a215509199064f49803b55b1a4914423dfb8`. The candidate inventory contains **134 files**, SHA-256 `287044edd40fa4024b81a8f7418f51ef7617da295870b498aacdb6ab8dc9bba2`. Every listed file hash matched. There are six existing-path changes: the four previously reviewed shared-harness files, the two-key control update and the two-line CodeQL branch-filter update. The new provider envelope and remaining new evidence records are separate. The two production postimages are carried in the envelope for the real controller to apply.
 
-| Identity | SHA-256 |
-|---|---|
-| Actual request `49cadf125b2c4371bb46d8afc7f57d3b` | `8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c` |
-| Actual provider response; 27,875 bytes | `928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9` |
+| Identity                                                     | SHA-256                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Actual request `49cadf125b2c4371bb46d8afc7f57d3b`            | `8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c` |
+| Actual provider response; 27,875 bytes                       | `928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9` |
 | Actual completion provenance; 2027-01-02 11:41:53.272808 UTC | `84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04` |
-| Six-field envelope; 28,307 bytes | `1f138f24640ebb2c2575a20d0bb2c1d7f2bcae6d98be1854f3be2f9acaffa3d1` |
-| Corrected assembly | `239507c474a5c81849d960111ec46e9e82ea48d7fa16a9e59e43d54100202cb9` |
-| Corrected receiving README | `662bd3c44cfa1801c809208188591cf14e9c58d28d8efc22f72be91b40715547` |
-| Control | `49a3ac83f3d3cd2a0f405c4dc27a2d8167a46fdd259002445ca8cbc99cb5d7dd` |
-| CodeQL workflow | `08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91` |
+| Six-field envelope; 28,307 bytes                             | `1f138f24640ebb2c2575a20d0bb2c1d7f2bcae6d98be1854f3be2f9acaffa3d1` |
+| Corrected assembly                                           | `239507c474a5c81849d960111ec46e9e82ea48d7fa16a9e59e43d54100202cb9` |
+| Corrected receiving README                                   | `662bd3c44cfa1801c809208188591cf14e9c58d28d8efc22f72be91b40715547` |
+| Control                                                      | `49a3ac83f3d3cd2a0f405c4dc27a2d8167a46fdd259002445ca8cbc99cb5d7dd` |
+| CodeQL workflow                                              | `08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91` |
 
 All 62 original request preimages match the exact native checkpoint. Both proposed preconditions match; the other 60 request-owned files are unchanged. All 57 provider-indexed evidence files and all 60 publication copies match their retained bytes.
 
 ## Production and acceptance contracts
 
-| Proposed file | Exact postimage |
-|---|---|
-| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts | `5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1` |
+| Proposed file                                                      | Exact postimage                                                    |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts      | `5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1` |
 | packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts | `f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d` |
 
 All eleven received test bodies remain byte-identical. Two new CSS-authority regression cases and required observable DOM stand-ins are added. Existing cache keys, invalidation, sample counts, refinements, transforms, paint checks, callers and caption correction are preserved. The proposal leaves all 24 canonical documentation snippets, the beta warning, minor changeset and supported-UML-subset limitations intact. It does not claim full UML conformance.

@@ -10,19 +10,19 @@
 
 ## Executed and unreached gates
 
-| Gate | Native result | Diagnostics |
-|---|---|---:|
-| ast | pass | 0 |
-| grammar | pass | 0 |
-| fuzz | pass | 0 |
-| isolation | pass | 0 |
-| config-types | pass | 0 |
-| diagram-tests | pass | 0 |
-| native-build | pass | 0 |
-| repository-types | pass | 0 |
-| candidate-build | pass | 0 |
-| geometry | pass | 0 |
-| quality | fail | 48 |
+| Gate             | Native result | Diagnostics |
+| ---------------- | ------------- | ----------: |
+| ast              | pass          |           0 |
+| grammar          | pass          |           0 |
+| fuzz             | pass          |           0 |
+| isolation        | pass          |           0 |
+| config-types     | pass          |           0 |
+| diagram-tests    | pass          |           0 |
+| native-build     | pass          |           0 |
+| repository-types | pass          |           0 |
+| candidate-build  | pass          |           0 |
+| geometry         | pass          |           0 |
+| quality          | fail          |          48 |
 
 The diagram test gate ran458 tests across22 files, including the existing11 paint-cache regression cases. Quality then produced its complete report in**218.535 seconds**, within the unchanged300-second controller command budget. The separate installed-task quality command retains its240-second budget.
 

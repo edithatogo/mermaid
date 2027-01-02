@@ -1,0 +1,26 @@
+{
+  "sealedAt": "2027-01-02T13:43:58.570449Z",
+  "completedAt": "2027-01-02T13:43:58.116226Z",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "response": {
+    "path": "response-proposal.json",
+    "bytes": 64688,
+    "sha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f"
+  },
+  "completionProvenance": {
+    "path": "completion-provenance.json",
+    "bytes": 55535,
+    "sha256": "cfa6f4bb4d961a51926f9b662188b7ebe0df8203c4754ce545889c238c83b272"
+  },
+  "artifactIndex": {
+    "path": "artifact-index.json",
+    "bytes": 114761,
+    "sha256": "7e75e63f07175109f7d8965b934700197127dcc73d4992bcd7a5fda66ecba113"
+  },
+  "sourceIndex": {
+    "path": "final-source-index.json",
+    "bytes": 1301,
+    "sha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248"
+  },
+  "nativeAcceptance": false
+}

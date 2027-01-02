@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "native_production_prequalification_passed_final_provider_archive_and_receiving_pending",
+  "sourceCommit": "f982e1764a62f82772c60291d7aceac91c36c73d",
+  "sourceTree": "676ebb692b057949b9b7cf6142e6fd1ff27afeff",
+  "actualPrCheckout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+  "actualPrCheckoutTree": "676ebb692b057949b9b7cf6142e6fd1ff27afeff",
+  "productionBlob": "9723a4d5c20375574d2ee8f684bccb0014a2f00a",
+  "formattedTestsBlob": "072b1b671dc727ca88c7ab6319ae166e9e6e2d02",
+  "formatterChanges": "Exactly two whitespace-only test hunks; all production bytes and assertions unchanged.",
+  "unit": {
+    "runId": 53346480137,
+    "jobId": 165210837438,
+    "conclusion": "success",
+    "focusedPassed": 16,
+    "fullPassed": 9052,
+    "existingSkipped": 17,
+    "existingTodo": 2,
+    "timezonePassed": 53,
+    "outOfTreeTypescript": "pass",
+    "originalLog": {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/unit-green-53346480137-job-165210837438.log",
+      "bytes": 846468,
+      "sha256": "3d853698f0e81f2d5a6a54db60c148002d84d4eaf8a4acf822a0d6ae4be42c71"
+    }
+  },
+  "e2e": {
+    "runId": 53346480235,
+    "conclusion": "success",
+    "requiredAggregatorJobId": 165214826529,
+    "shardPassed": [
+      433,
+      436,
+      436,
+      435,
+      435,
+      435,
+      435,
+      435
+    ],
+    "passed": 3480,
+    "existingSkipped": 3,
+    "skipsScope": "The preceding e553 shard-1 run lists the same 436 cases and reports 433 passes plus three skips. Test source, skip conditions and snapshots are unchanged. The line reporter does not identify the individual skipped cases.",
+    "usecaseShard": {
+      "jobId": 165211038200,
+      "passed": 435,
+      "skipped": 0,
+      "completeHanddrawnCasesPassed": 2,
+      "originalLogBytes": 238767,
+      "originalLogSha256": "343454ace6866c34ae6b2b5accdea94a1739d0f119e7d1db7a19783eea435be2"
+    },
+    "argosBatch": "existing_guarded_skip_no_visual_approval_claim"
+  },
+  "installed": [
+    {
+      "event": "pull_request",
+      "runId": 53346480188,
+      "jobId": 165210902646,
+      "conclusion": "success",
+      "orderedTasks": 36,
+      "pythonPassed": 177,
+      "harnessPassed": 452,
+      "productionPassed": 388,
+      "originalLogBytes": 254829,
+      "originalLogSha256": "d292676266fda8b459e787dbd09b84c56c0628708a16a05ab139f831c2b20fa5",
+      "artifact": {
+        "id": 18486426425,
+        "bytes": 10268945,
+        "apiSha256": "4300015bc5c776df26916e2bfefd74986044a2d1416deb9d8ded51a7f422b714",
+        "zipInteriorVerifiedHere": false
+      }
+    },
+    {
+      "event": "push",
+      "runId": 53346473295,
+      "jobId": 165210874285,
+      "conclusion": "success",
+      "orderedTasks": 36,
+      "pythonPassed": 177,
+      "harnessPassed": 452,
+      "productionPassed": 388,
+      "originalLogBytes": 254451,
+      "originalLogSha256": "8fbb4b7cbaf53897db197ae84c0fcbde22905ce4a1c4f5a5907117b7710b5bac",
+      "artifact": {
+        "id": 18486426734,
+        "bytes": 10274549,
+        "apiSha256": "bba38bca5fe653b07a08f6d77c137348c68cfb1377712a76257aaf9fafce038d",
+        "zipInteriorVerifiedHere": false
+      }
+    }
+  ],
+  "otherNativeSuccesses": {
+    "lint": 53346480147,
+    "codeql": 53346480200,
+    "docs": 53346480172,
+    "dependencyReview": 53346480180,
+    "autofix": 53346480195
+  },
+  "autofixOriginalLog": {
+    "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/autofix-green-53346480195-job-165210820279.log",
+    "bytes": 977382,
+    "sha256": "b3a065bfd48cd5657c24b54f6205e4cd50737e29c4796aa3934e952e0623c25c"
+  },
+  "remainingAcceptance": {
+    "historicalOriginalZipPreflight": "required_before_quality_attempt_5",
+    "actualFreshProviderResponse": "required",
+    "freshSequentialControllerGates": "required",
+    "freshAll39Tasks": "required",
+    "currentOriginalZipAudit": "required",
+    "allFinalHeadChecks": "required",
+    "mermaidMerge": "pending",
+    "rcagentPinAndReceiving": "pending"
+  },
+  "qualityAttempt5Consumed": false,
+  "programmeAccepted": false
+}

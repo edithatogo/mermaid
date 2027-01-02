@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/quality4_receiving_audit",
+  "reviewedAt": "2027-01-02T13:47:54.919812+00:00",
+  "status": "approved_shared_typed_lint_correction_for_publication",
+  "source": {
+    "path": "mermaid-receiving/skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+    "bytes": 15208,
+    "sha256": "77960294c2362468bdde4bb18b6f91feb9733be79fe825616ef672ebe89cc792"
+  },
+  "priorSource": {
+    "path": "evidence/shared-browser-native-lint-repair-20270102/quality.test.before.ts",
+    "bytes": 15013,
+    "sha256": "6f9219a8c61cc2483a79c52c7d489307601d67967510e6285ed6b110441acd30"
+  },
+  "changes": [
+    "Semantically equivalent parenthesized intersection-array syntax satisfies typed array style.",
+    "Explicit typeof string guard validates retained capture directory before interpolation."
+  ],
+  "exactDeltaVerified": true,
+  "allPriorGeometryCaptureInputHashByteAndSeedAssertionsPreserved": true,
+  "catalogueUnchanged": true,
+  "markerSourceUnchanged": {
+    "path": "mermaid-receiving/skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+    "bytes": 16868,
+    "sha256": "2f13abbfa1d277ac0d298a14c2f7b010a7623663d1ad4d883a7d9d10b30577b2"
+  },
+  "originalNativeRedLog": {
+    "path": "evidence/shared-native-repair-publication/native-lint.original.log",
+    "bytes": 74190,
+    "sha256": "4c458374b3d90d24d0acb830becbeb5dc4aa26608572633d5a768d8b8e8d7b6c"
+  },
+  "receipts": {
+    "format": {
+      "path": "evidence/shared-browser-native-lint-repair-20270102/format.receipt.json",
+      "bytes": 558,
+      "sha256": "4f204d33163c91afaa4f6c8c5e0081729e51cb585492e7e60b91d4caf4811406"
+    },
+    "typecheck": {
+      "path": "evidence/shared-browser-native-lint-repair-20270102/typecheck.receipt.json",
+      "bytes": 488,
+      "sha256": "6bd6e9d46cec5ce92b5c29b0f78967862f52bacb9d8229c5ad4bf72b6acce708"
+    },
+    "native-green": {
+      "path": "evidence/shared-browser-native-lint-repair-20270102/native-green.receipt.json",
+      "bytes": 1003,
+      "sha256": "714f56a5599017bf60578ed9a0310d121638056f0cf5cd9e69bb669e38db18f9"
+    },
+    "eslint": {
+      "path": "evidence/shared-browser-native-lint-repair-20270102/eslint.receipt.json",
+      "bytes": 591,
+      "sha256": "0a1c41f11af22ce1fa33b4cb848b920a5782b93ab5157a601a425343c97eae66"
+    }
+  },
+  "nativeFocusedQualityTests": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "report": {
+      "path": "evidence/shared-browser-native-lint-repair-20270102/native-green.results.json",
+      "bytes": 9817,
+      "sha256": "e2f8aef3a9a7ab7866ee466185ffd1e497bbb79b3c8a19b524d4827d61c0b89d"
+    }
+  },
+  "localEslint": {
+    "exitCode": -9,
+    "status": "SIGKILL_before_verdict",
+    "passingLintClaim": false
+  },
+  "findings": [],
+  "productionAcceptance": false,
+  "pending": [
+    "New GitHub full-rule lint and complete native acceptance gates"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "recordKind": "parent-observed-live-provider-delivery",
+  "recordedAtUtc": "2027-01-02T20:27:10Z",
+  "repository": "edithatogo/mermaid",
+  "nativePendingRunId": 53352497928,
+  "nativePendingJobId": 165230053123,
+  "pendingCheckpoint": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+  "request": {
+    "id": "f60a40e3c2de422db77c5080e89bfc03",
+    "gitBlob": "451d38ab4002c8f2fbaaa0775a89b8031016d4bd",
+    "bytes": 830234,
+    "sha256": "77b397eccd8bf8f44fb05a535a475da0f95ce86369480dea870f75d56bcc904a"
+  },
+  "actualDispatch": {
+    "tool": "collaboration.spawn_agent",
+    "taskName": "/root/usecase_quality5_provider",
+    "forkTurns": "none",
+    "modelOverride": null,
+    "observedInParentConversation": true,
+    "toolReturnedTaskName": "/root/usecase_quality5_provider",
+    "completedResponseObserved": true,
+    "exactDispatchTimestampExposed": false
+  },
+  "provider": {
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/usecase_quality5_provider",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null
+  },
+  "completedAt": "2027-01-02T20:24:42.000Z",
+  "response": {
+    "blob": "434393547dad6690a073f0a8b8128aa9bc8cdd2a",
+    "bytes": 21133,
+    "sha256": "592eb80a4408dbd40da385878b13eeb17db4ed48fd3445883ae7f102257bc196",
+    "publicationPath": "conductor/provider-responses/f60a40e3c2de422db77c5080e89bfc03.json"
+  },
+  "completeFileProposal": {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+    "bytes": 19017,
+    "previousSha256": "d1ee0f3d52106ec77b7f150ba4c321393f1962516a85ad3d16358522b410e3cf",
+    "proposedSha256": "d1ee0f3d52106ec77b7f150ba4c321393f1962516a85ad3d16358522b410e3cf",
+    "disposition": "fresh_review_retain_as_is",
+    "contentUnchanged": true
+  },
+  "rootVerification": {
+    "originalRequestHash": "pass",
+    "metadataRequestEqualsOriginal": "pass",
+    "all65EmbeddedFileHashes": "pass",
+    "envelopeByteHashReadback": "pass",
+    "fullFileEqualsCurrentRequestContent": "pass",
+    "newPaidProviderConfigured": false,
+    "phaseAttemptBudgetChanged": false
+  },
+  "acceptance": {
+    "providerModelTurnActuallyObserved": true,
+    "providerGateExecution": false,
+    "nativeQuality5Accepted": false,
+    "all39TasksAccepted": false,
+    "protectedReceiving": false
+  },
+  "limitations": [
+    "The parent conversation records the actual dispatch and completion; the envelope's provider declaration alone is not an independent service attestation.",
+    "The provider reviewed source and supplied a fresh complete-file proposal. It executed no local tests or native gates.",
+    "Agent-panel review is not independent human review or clinical validation. Immutable model revision is unavailable."
+  ]
+}

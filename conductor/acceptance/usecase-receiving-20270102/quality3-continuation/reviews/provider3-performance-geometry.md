@@ -8,10 +8,10 @@ Reviewer: `/root/upstream_feedback`. I did not author this proposal and ran no t
 
 Canonical head: `31b7a215509199064f49803b55b1a4914423dfb8`. Actual request `49cadf125b2c4371bb46d8afc7f57d3b`, SHA256 `8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c`. Response: **27,875 bytes**, SHA256 `928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9`. Both preimages match the fresh 62-file request and both proposed files equal the executed source overlay.
 
-| File under `packages/mermaid/src/diagrams/usecase/` | Proposed SHA256 |
-| --- | --- |
-| `usecasePaintGeometry.ts` | `5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1` |
-| `usecasePaintGeometry.spec.ts` | `f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d` |
+| File under `packages/mermaid/src/diagrams/usecase/` | Proposed SHA256                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------ |
+| `usecasePaintGeometry.ts`                           | `5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1` |
+| `usecasePaintGeometry.spec.ts`                      | `f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d` |
 
 The completion record arrived during finalization: SHA256 `84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04`, completion time `2027-01-02T11:41:53.272808+00:00`. Its response/request hashes match. Full independent provenance validation and the current receiving lease remain root-owned gates.
 
@@ -29,10 +29,10 @@ Chromium 159.0.8154.6 completed the final helper comparison in 17.085 seconds, e
 
 Both inline and stylesheet controls preserve raw `M0 300H300`, computed `path("M 0 300 H 300")`, null `pathLength`, and native length 300 while midpoint y changes 300→300.0000305175781. The external cache makes 49 point calls; guarded and uncached reference helpers each make 450. Contacts match exactly in all phases. **The native controls establish hidden changed geometry and correct fresh sampling. The wrong nearest-region result is the separately labeled analytic test result, not an observed native error in this small translation.**
 
-| Retained production SVG | Exact contacts | Point calls, external → guarded | Helper timing, external → guarded |
-| --- | ---: | ---: | ---: |
-| Classic system boundaries |8/8|874 →874|433.1 →659.3ms|
-| Hand-drawn system boundaries |28/28|16,353 →16,353|6,008.9 →5,924.0ms|
+| Retained production SVG      | Exact contacts | Point calls, external → guarded | Helper timing, external → guarded |
+| ---------------------------- | -------------: | ------------------------------: | --------------------------------: |
+| Classic system boundaries    |            8/8 |                        874 →874 |                    433.1 →659.3ms |
+| Hand-drawn system boundaries |          28/28 |                  16,353 →16,353 |                6,008.9 →5,924.0ms |
 
 All 36 contacts, per-node point-query counts and both SVG DOM serializations are unchanged. The single classic timing is higher. These observations establish preserved query work, not a latency guarantee or passage of the unchanged 300-second quality budget.
 

@@ -149,7 +149,303 @@ export const openURLAndVerifyRendering = async (
   page.on('console', (msg) => {
     if (msg.type() === 'error') {
       consoleErrors.push(`[console.error] ${msg.text()}`);
+    } else if (msg.type() === 'log' && msg.text().startsWith('[usecase-native-failure] ')) {
+      console.log(msg.text());
     }
+  });
+
+  await page.addInitScript(() => {
+    let capturedUsecaseFailure = false;
+    window.addEventListener('unhandledrejection', (event) => {
+      const reason: unknown = event.reason;
+      const detail = reason as
+        | { error?: { stack?: unknown }; stack?: unknown; message?: unknown; str?: unknown }
+        | null
+        | undefined;
+      console.error(
+        '[unhandledrejection]',
+        detail?.error?.stack ?? detail?.stack ?? detail?.message ?? detail?.str ?? String(reason)
+      );
+
+      const reported = detail?.error?.stack ?? detail?.stack ?? detail?.message ?? detail?.str;
+      if (
+        capturedUsecaseFailure ||
+        String(reported ?? reason).split('\n', 1)[0] !==
+          'Error: Usecase painted terminal remains detached after bounded native repair.'
+      ) {
+        return;
+      }
+      capturedUsecaseFailure = true;
+      // Read the failed native DOM only. This does not suppress the rejection,
+      // rerender the fixture, change paint, or change any assertion or timeout.
+      try {
+        const prefix = '[usecase-native-failure] ';
+        const limits = { roots: 2, records: 256, recordChars: 65_536, totalChars: 524_288 };
+        let characters = 0;
+        let records = 0;
+        let omitted = 0;
+        let inspected = 0;
+        const emit = (kind: string, value: unknown) => {
+          const json = JSON.stringify({ schemaVersion: 1, kind, value });
+          if (
+            records >= limits.records ||
+            json.length > limits.recordChars ||
+            characters + json.length > limits.totalChars
+          ) {
+            omitted++;
+            return;
+          }
+          records++;
+          characters += json.length;
+          console.log(prefix + json);
+        };
+        const read = <T>(operation: () => T) => {
+          try {
+            return operation();
+          } catch (error) {
+            return { error: String(error) };
+          }
+        };
+        const matrix = (value: DOMMatrix | null) =>
+          value ? [value.a, value.b, value.c, value.d, value.e, value.f] : null;
+        const attributeNames = [
+          'id',
+          'class',
+          'd',
+          'points',
+          'transform',
+          'data-id',
+          'data-et',
+          'data-points',
+          'data-source',
+          'data-target',
+          'data-node-id',
+          'x',
+          'y',
+          'x1',
+          'y1',
+          'x2',
+          'y2',
+          'cx',
+          'cy',
+          'r',
+          'rx',
+          'ry',
+          'width',
+          'height',
+          'viewBox',
+          'preserveAspectRatio',
+          'refX',
+          'refY',
+          'markerUnits',
+          'markerWidth',
+          'markerHeight',
+          'orient',
+          'pathLength',
+          'marker-start',
+          'marker-mid',
+          'marker-end',
+          'fill',
+          'stroke',
+          'stroke-width',
+          'stroke-linecap',
+          'stroke-linejoin',
+          'stroke-dasharray',
+          'stroke-dashoffset',
+          'fill-rule',
+          'clip-rule',
+          'clip-path',
+          'mask',
+          'vector-effect',
+          'opacity',
+        ];
+        const styleNames = [
+          'd',
+          'transform',
+          'transform-origin',
+          'fill',
+          'fill-opacity',
+          'fill-rule',
+          'stroke',
+          'stroke-width',
+          'stroke-opacity',
+          'stroke-linecap',
+          'stroke-linejoin',
+          'stroke-miterlimit',
+          'stroke-dasharray',
+          'stroke-dashoffset',
+          'vector-effect',
+          'marker-start',
+          'marker-mid',
+          'marker-end',
+          'clip-path',
+          'clip-rule',
+          'mask',
+          'opacity',
+          'display',
+          'visibility',
+          'overflow',
+          'animation-name',
+        ];
+        const roots = [...document.querySelectorAll<SVGSVGElement>('svg')].filter(
+          (svg) => !svg.ownerSVGElement && svg.querySelector('.usecase-actor-glyph')
+        );
+        emit('capture', {
+          stage: 'unhandledrejection-after-render-failure',
+          devicePixelRatio: window.devicePixelRatio,
+          viewport: [window.innerWidth, window.innerHeight],
+          performanceTimeMs: performance.now(),
+          rootsFound: roots.length,
+          limits,
+          sampleIntervals: 32,
+          measurementScope: 'current failed DOM; not an acceptance result or pre-error CTM',
+        });
+        for (const [rootIndex, svg] of roots.slice(0, limits.roots).entries()) {
+          const elements = [
+            svg,
+            ...svg.querySelectorAll(
+              'path,circle,ellipse,rect,line,polyline,polygon,marker,g[id^="usecase-"],' +
+                '.usecase-actor-glyph,[data-label-placement="external"]'
+            ),
+          ];
+          emit('inventory', { rootIndex, elementsFound: elements.length });
+          for (const [index, element] of elements.entries()) {
+            if (inspected >= limits.records) {
+              omitted += elements.length - index;
+              break;
+            }
+            inspected++;
+            emit(
+              'element',
+              read(() => {
+                const style = getComputedStyle(element);
+                const ancestors = [];
+                let parent: Element | null = element.parentElement;
+                while (parent && ancestors.length < 16) {
+                  const inherited = getComputedStyle(parent);
+                  ancestors.push({
+                    tag: parent.localName,
+                    id: parent.id,
+                    transform: parent.getAttribute('transform'),
+                    opacity: inherited.opacity,
+                    display: inherited.display,
+                    visibility: inherited.visibility,
+                  });
+                  if (parent === svg) {
+                    break;
+                  }
+                  parent = parent.parentElement;
+                }
+                const datum = (element as Element & { __data__?: Record<string, unknown> })
+                  .__data__;
+                return {
+                  rootIndex,
+                  index,
+                  tag: element.localName,
+                  attributes: Object.fromEntries(
+                    attributeNames.map((key) => [key, element.getAttribute(key)])
+                  ),
+                  style: Object.fromEntries(
+                    styleNames.map((key) => [key, style.getPropertyValue(key)])
+                  ),
+                  ancestors,
+                  ancestorLimitReached: ancestors.length === 16 && parent !== svg,
+                  datum:
+                    datum && typeof datum === 'object'
+                      ? Object.fromEntries(
+                          [
+                            'id',
+                            'domId',
+                            'source',
+                            'target',
+                            'shape',
+                            'look',
+                            'x',
+                            'y',
+                            'width',
+                            'height',
+                            'arrowTypeStart',
+                            'arrowTypeEnd',
+                            'animate',
+                            'animation',
+                          ]
+                            .filter((key) =>
+                              ['string', 'number', 'boolean'].includes(typeof datum[key])
+                            )
+                            .map((key) => [key, datum[key]])
+                        )
+                      : null,
+                  rect: read(() => {
+                    const box = element.getBoundingClientRect();
+                    return [box.x, box.y, box.width, box.height];
+                  }),
+                  native:
+                    element instanceof SVGGraphicsElement
+                      ? {
+                          ctm: read(() => matrix(element.getCTM())),
+                          screenCTM: read(() => matrix(element.getScreenCTM())),
+                          bbox: read(() => {
+                            const box = element.getBBox();
+                            return [box.x, box.y, box.width, box.height];
+                          }),
+                          geometry:
+                            element instanceof SVGGeometryElement
+                              ? read(() => {
+                                  const length = element.getTotalLength();
+                                  if (!Number.isFinite(length) || length < 0) {
+                                    return { length: String(length), invalidLength: true };
+                                  }
+                                  const offsets = [
+                                    ...Array.from(
+                                      { length: 33 },
+                                      (_, part) => (length * part) / 32
+                                    ),
+                                    Math.min(0.01, length),
+                                    Math.min(1, length),
+                                    Math.max(0, length - 1),
+                                    Math.max(0, length - 0.01),
+                                  ];
+                                  return {
+                                    length,
+                                    samples: offsets.map((offset) => {
+                                      const point = element.getPointAtLength(offset);
+                                      return [offset, point.x, point.y];
+                                    }),
+                                  };
+                                })
+                              : null,
+                        }
+                      : null,
+                };
+              })
+            );
+          }
+        }
+        console.log(
+          prefix +
+            JSON.stringify({
+              schemaVersion: 1,
+              kind: 'summary',
+              value: {
+                inspected,
+                records,
+                characters,
+                omitted,
+                omittedRoots: Math.max(0, roots.length - limits.roots),
+              },
+            })
+        );
+      } catch (error) {
+        console.log(
+          '[usecase-native-failure] ' +
+            JSON.stringify({
+              schemaVersion: 1,
+              kind: 'capture-error',
+              value: String(error),
+            })
+        );
+      }
+    });
   });
 
   await startCoverage(page);

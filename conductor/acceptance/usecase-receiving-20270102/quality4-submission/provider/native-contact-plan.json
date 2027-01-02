@@ -1,0 +1,26 @@
+{
+  "declaredAt": "2027-01-02T12:36:08.688806+00:00",
+  "purpose": "Bounded production-module diagnostic of actual actor, ellipse, native Rough edge paths and all four native marker kinds. Fixed four-seed set, both archived original and current candidate; synthetic regression, not canonical production acceptance.",
+  "modes": [
+    "original",
+    "candidate"
+  ],
+  "seeds": [
+    1,
+    17,
+    12345,
+    20261118
+  ],
+  "fixture": {
+    "id": "contact-primitives",
+    "source": "usecase-beta\n direction LR\n actor A(\"Actor\")\n B(\"Use case\")\n C(\"Parent case\")\n A --> B\n B --|> C\n A --o B\n A --x B\n B o-- A\n B x-- A\n B <-- A\n accTitle: Native contacts\n accDescr: Actor and use cases with each native marker\n",
+    "minNodes": 3,
+    "minLabels": 3,
+    "minEdges": 7,
+    "expectedLabels": [
+      "Actor",
+      "Use case",
+      "Parent case"
+    ]
+  }
+}

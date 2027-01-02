@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "status": "approved-for-native-green-after-verified-red",
+  "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+  "preimage": {
+    "gitBlob": "1d56b1662c0a5f722d082bb0c55324a61056aab1",
+    "bytes": 15107,
+    "sha256": "ec6c16869a59872c0f004bf79bb90a90d429281fe656ca632457fa407b18ee82"
+  },
+  "candidate": {
+    "gitBlob": "9723a4d5c20375574d2ee8f684bccb0014a2f00a",
+    "bytes": 19017,
+    "sha256": "d1ee0f3d52106ec77b7f150ba4c321393f1962516a85ad3d16358522b410e3cf"
+  },
+  "changedScope": [
+    "contourLead residual fit",
+    "actor and ellipse call sites provide the path, endpoint direction and screen transform"
+  ],
+  "verifiedInvariants": [
+    "First reconstruction returns the same direct lead",
+    "Whole measured forward face is rigidly rotated in path coordinates",
+    "Actual native endpoint offset and requested-port bias retained",
+    "Existing maximum-contact distance measured in screen coordinates",
+    "At most four projected probes and no added reconstruction",
+    "Marker/paint helpers, caption checks, stable spine, 1.75px clearance and 2px gate unchanged",
+    "Actual post-reconstruction measurement still accepts or rejects"
+  ],
+  "testsBlob": "fc7f170f8c32d45a5c8a0c700c19f5d75abda771",
+  "limitations": [
+    "Source review and analytic regression contract only",
+    "Native test RED/GREEN and real seed1 complete-fixture E2E remain required",
+    "Analytic oracle is not a native acceptance receipt"
+  ],
+  "nativeRedVerified": false,
+  "nativeGreenVerified": false,
+  "fullE2EVerified": false,
+  "programmeAcceptance": false
+}

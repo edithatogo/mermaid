@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/quality4-final-independent-geometry-review-20270102/verify-native-bindings.mjs"
+  ],
+  "scriptSha256": "19ac088658cb5769002f53f0acff3832388025850165d51137a300b39e716414",
+  "startedAt": "2027-01-02T13:46:49.216959+00:00",
+  "nativeAcceptance": false,
+  "scope": "Read-only module verification and six retained-sample audits; no browser or rendering",
+  "exitCode": 0,
+  "seconds": 1.6561960680046468,
+  "logSha256": "c2ded2cb222b2f6d636e5e9f429aa39eed816e85ec899a8e49121cfff9d5dc01",
+  "finishedAt": "2027-01-02T13:46:50.872859+00:00"
+}

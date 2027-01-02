@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "repository": "edithatogo/mermaid",
+  "runId": 53315716028,
+  "jobId": 165112705456,
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53315716028",
+  "checkoutCommit": "1959d177b4427a6cfddaf4d5e8aa805debc65b28",
+  "observedHead": "1959d177b4427a6cfddaf4d5e8aa805debc65b28",
+  "sourceTree": "a6585dc98c209a091b893eb79cad594aba44d608",
+  "archiveAcceptance": "passed; original production phase evidence remains intact",
+  "taskAcceptance": {
+    "verifiedCount": 31,
+    "taskCount": 39,
+    "primaryFailure": "T02-09",
+    "dependentBlocked": [
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-09",
+      "T03-10",
+      "T04-08",
+      "T04-09"
+    ],
+    "cause": "Completed-checkpoint replay rebuilt JavaScript bundles but omitted generated mermaid package declarations before the out-of-tree TypeScript acceptance command.",
+    "T04_08_performance": "not reached; this run cannot establish scheduling performance acceptance"
+  },
+  "nativeArtifact": {
+    "id": 18473052028,
+    "sizeInBytes": 20553882,
+    "sha256": "ee51fb02a00a73404d5023133e783a3186db5515e1f49bbe55918a4777c01ea7",
+    "identitySource": "GitHub artifact metadata; exact original JSON bytes are independently recovered below"
+  },
+  "retainedOriginals": [
+    {
+      "sourcePath": "checkpoint.json",
+      "path": "original/checkpoint.json",
+      "bytes": 452,
+      "sha256": "cbceccaac8102a597932eb4e4921dfc8cc71fa148e926b599c3c309050dae7a7",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "outcome.json",
+      "path": "original/outcome.json",
+      "bytes": 609,
+      "sha256": "3eee90bfa7faf67461371611e41c6f849bab84cc3b1e83d0176dc3aaf869d709",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "task-acceptance.json",
+      "path": "original/task-acceptance.json",
+      "bytes": 6279,
+      "sha256": "0812b37aee0f5b392e3473a4e426d2ee3ca85f9084f0536bf75658bd508b1ffe",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "task-status.json",
+      "path": "original/task-status.json",
+      "bytes": 5906,
+      "sha256": "b1db52ec224f04fbc0380ae979762ae1c34933b59b5e357ea3971915b4b11ffc",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "acceptance.json",
+      "path": "original/acceptance.json",
+      "bytes": 307,
+      "sha256": "d1cfb187676401fbce68f07791770e861e708bc01fb5e7c28efafb537d848f1e",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "acceptance-exit.json",
+      "path": "original/acceptance-exit.json",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "conductor/tracks/archive/diagram_usecase_20270102_78011916/metadata.json",
+      "path": "original/conductor/tracks/archive/diagram_usecase_20270102_78011916/metadata.json",
+      "bytes": 3473,
+      "sha256": "e920d5dad307cf9dfc5f0bbdc988e67efc7fa9f2678d3d2e8df38249d4e23598",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-01.json",
+      "path": "original/runtime/task-receipts/T01-01.json",
+      "bytes": 4844,
+      "sha256": "be31bb90034aecda2056ac0ed2853ef2dc005f5f307f4f17b7704f10f56cb4d4",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-02.json",
+      "path": "original/runtime/task-receipts/T01-02.json",
+      "bytes": 7862,
+      "sha256": "a1b614b2aab8be56e446fefdbc4630443be4f18a049f233629241a8ba03d340d",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-03.json",
+      "path": "original/runtime/task-receipts/T01-03.json",
+      "bytes": 4669,
+      "sha256": "7838c8280c707ca5008883916ebe7eda1ea56b76eb07a68ae6b1e094865f0e43",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-04.json",
+      "path": "original/runtime/task-receipts/T01-04.json",
+      "bytes": 5233,
+      "sha256": "f2df11ed41e6b7f15b2158156b04e5f342012062c2b69f3cf8d3b08ebf442b50",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-05.json",
+      "path": "original/runtime/task-receipts/T01-05.json",
+      "bytes": 3682,
+      "sha256": "376a8db5cdd286a1d286b4ed881c0b88a9ea1eaf617c65ef5bdacbcd8ce2176c",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-06.json",
+      "path": "original/runtime/task-receipts/T01-06.json",
+      "bytes": 4503,
+      "sha256": "ff85ef4ae36d35c95e9cd26e2c8a7a0e9ca95acc1547f98e935901c354f9235e",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-07.json",
+      "path": "original/runtime/task-receipts/T01-07.json",
+      "bytes": 3816,
+      "sha256": "fc1e22628a5bff39a803988c8411363bff69bff3dd7979178385fa3dd2dad014",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T01-08.json",
+      "path": "original/runtime/task-receipts/T01-08.json",
+      "bytes": 5077,
+      "sha256": "c695c5737e2681730ecc69d0fbab028265404f87b1c157e2cc72e763c239748e",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-01.json",
+      "path": "original/runtime/task-receipts/T02-01.json",
+      "bytes": 3650,
+      "sha256": "cc6ffccb940ddc4e49e16c71534f738bcf5d86ceb0d6edc599905e523c383c66",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-02.json",
+      "path": "original/runtime/task-receipts/T02-02.json",
+      "bytes": 3636,
+      "sha256": "867d19807239a2753b1b292a46c472a431a49660073f75c9d41c99550f20717c",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-03.json",
+      "path": "original/runtime/task-receipts/T02-03.json",
+      "bytes": 3363,
+      "sha256": "fc7f04cab055141995c93d897084bd806861d464622cecb6068719d1e0f65754",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-04.json",
+      "path": "original/runtime/task-receipts/T02-04.json",
+      "bytes": 3498,
+      "sha256": "616ab46459fa98dedd52bff934ecbdabadd6a5ed114cc07e819f5278aa87b541",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-05.json",
+      "path": "original/runtime/task-receipts/T02-05.json",
+      "bytes": 3863,
+      "sha256": "127839ed79b56867e35edea4bbd671982a9ec9f1b81444565d10e669b0060bd1",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-06.json",
+      "path": "original/runtime/task-receipts/T02-06.json",
+      "bytes": 3685,
+      "sha256": "de24b326ba6b64c5e72660b6d3434d8410f7fe58a817369b0776c58d945f1f23",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-07.json",
+      "path": "original/runtime/task-receipts/T02-07.json",
+      "bytes": 3675,
+      "sha256": "1d72bf23f6b6f42dd102d9183e6d137b61e6e1a7e789489d32a85e03b33584ab",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-08.json",
+      "path": "original/runtime/task-receipts/T02-08.json",
+      "bytes": 3349,
+      "sha256": "8fc9f9dbf0d72fef9e0da58db4b917d239b415d038a247d9a45283727644bba1",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-09.json",
+      "path": "original/runtime/task-receipts/T02-09.json",
+      "bytes": 12275,
+      "sha256": "d1362fc7ee8003392a0269ce98e7337f1aa704fc9c4ac272a9c4d06a9d05787e",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-10.json",
+      "path": "original/runtime/task-receipts/T02-10.json",
+      "bytes": 2910,
+      "sha256": "53753b88a1d0723e9b658f242a2cd5087b7cadeac57eeb6ad277bd57599cb9da",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-11.json",
+      "path": "original/runtime/task-receipts/T02-11.json",
+      "bytes": 4461,
+      "sha256": "27c15ab98fe42a204d91f7358be5b868df963cfdb63952e6b18710e2ebeb7be2",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T02-12.json",
+      "path": "original/runtime/task-receipts/T02-12.json",
+      "bytes": 5414,
+      "sha256": "05799f6f4df5df464d6f6f2c719a6fb10b753582c6ce0e195cf0e84eb98459c9",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-01.json",
+      "path": "original/runtime/task-receipts/T03-01.json",
+      "bytes": 3985,
+      "sha256": "af837738511add69eb095fc8ae736080f34335b3c22f46ee2597cc29db7654ba",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-02.json",
+      "path": "original/runtime/task-receipts/T03-02.json",
+      "bytes": 3349,
+      "sha256": "944b93abb3a78ead441e391753546c3b1a0340b99857617c73203c8ab11b5b21",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-03.json",
+      "path": "original/runtime/task-receipts/T03-03.json",
+      "bytes": 3301,
+      "sha256": "e2cb9061119cd78bbb1eba8f86207ca00153dc7b7d0f241368cab12f7a0cdd45",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-04.json",
+      "path": "original/runtime/task-receipts/T03-04.json",
+      "bytes": 3286,
+      "sha256": "04b422db740f30e0816de81b5879b6f31042253c9cd217661c0b6852a04f34a5",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-05.json",
+      "path": "original/runtime/task-receipts/T03-05.json",
+      "bytes": 3427,
+      "sha256": "8a7bcea331688de811d18e34f9cdddebaca30e431c7402d65edffaf830c3864c",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-06.json",
+      "path": "original/runtime/task-receipts/T03-06.json",
+      "bytes": 8253,
+      "sha256": "5be7a4ac390c242fa0533bd33a577482d6588ffad40983d6b881df8a113c8252",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-07.json",
+      "path": "original/runtime/task-receipts/T03-07.json",
+      "bytes": 6424,
+      "sha256": "c0ff58b8dcebc23bc5b3865b817e5bc67033494ef53c0f9ac40b8c8e3b6994e9",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-08.json",
+      "path": "original/runtime/task-receipts/T03-08.json",
+      "bytes": 4945,
+      "sha256": "2e3b4fd8b9c4322bb2a4ea967bc929ee2018a44cf10a8560bb0f159fc84b245e",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-09.json",
+      "path": "original/runtime/task-receipts/T03-09.json",
+      "bytes": 10889,
+      "sha256": "f92c4c99c50c99263a88a6f0182538ff7fd52d3a47c3964250f16d2a020c9e77",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T03-10.json",
+      "path": "original/runtime/task-receipts/T03-10.json",
+      "bytes": 439666,
+      "sha256": "bb9d5c68559b57441550b334d5bb746117c86a9f6a73fb419a7334a4a83af80b",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-01.json",
+      "path": "original/runtime/task-receipts/T04-01.json",
+      "bytes": 1468,
+      "sha256": "ab4b25898e509f478246474445135a2f0a96e3c3ef34a0a5088dbf54c4f78e18",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-02.json",
+      "path": "original/runtime/task-receipts/T04-02.json",
+      "bytes": 9408,
+      "sha256": "594b0d9be8a9564424a45af6b2986f64663e7258fb20af82825ba6efbaec1cb4",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-03.json",
+      "path": "original/runtime/task-receipts/T04-03.json",
+      "bytes": 1447,
+      "sha256": "9a94759334b12a5fe624553f284eb1f705da4cda03bb80ddff3e2a95b9a8daa7",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-04.json",
+      "path": "original/runtime/task-receipts/T04-04.json",
+      "bytes": 3316,
+      "sha256": "9f3751ba97992e4ccf140e759330e27ddd0998b35b8ffaa7fe0c8e78884687db",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-05.json",
+      "path": "original/runtime/task-receipts/T04-05.json",
+      "bytes": 5967,
+      "sha256": "755c2af72c3f8681a9376b9a1f0f6ecf5b955dc569a13a96c2ec1bd7945f2422",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-06.json",
+      "path": "original/runtime/task-receipts/T04-06.json",
+      "bytes": 3321,
+      "sha256": "95226baafbd0aa3249392376ffd9cb491d95f0086528ccdcd51b6a37bac6b740",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-07.json",
+      "path": "original/runtime/task-receipts/T04-07.json",
+      "bytes": 2985,
+      "sha256": "51b5fa77195f7ffd2dcd9e03341409d40af235616474d2939d585501cdda9b53",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-08.json",
+      "path": "original/runtime/task-receipts/T04-08.json",
+      "bytes": 4460,
+      "sha256": "51a54bf4938b2fba9f9c426fced664c52357373b98610f8b9c249a29f2ca34d5",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    },
+    {
+      "sourcePath": "runtime/task-receipts/T04-09.json",
+      "path": "original/runtime/task-receipts/T04-09.json",
+      "bytes": 1316,
+      "sha256": "3158a6b4e52fc5c1bf8c6d60060b97fabb4e6ff171cf3dd2082e6339209fe6ce",
+      "source": "Verbatim content emitted by the native evidence observation step; UTF-8 length and SHA-256 independently recomputed."
+    }
+  ],
+  "nativeLog": {
+    "path": "native-job.original.log",
+    "bytes": 912704,
+    "sha256": "b43b848d723fda5d34fbb03512ee56315a6a7e1983e00dc54f4123a1330c079f"
+  },
+  "review": {
+    "agents": [
+      "/root/quality4_receiving_audit"
+    ],
+    "finding": "All 46 original JSON files including all 39 task receipts were verified; task digests bind the then-current catalogue.",
+    "repair": "Restore the established full pnpm build only for completed-checkpoint qualification replay, preserving all task commands, timeouts, ordered gates, providers and acceptance thresholds."
+  }
+}

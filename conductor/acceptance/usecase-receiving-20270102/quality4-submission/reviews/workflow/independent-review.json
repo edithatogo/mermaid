@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "at": "2027-01-02T13:40:38.086875+00:00",
+  "verdict": "BOUNDED_SOURCE_AND_UNIT_REVIEW_READY; final geometric/protocol/native acceptance remains pending.",
+  "scope": "Read-only review of frozen quality4 candidate-v6 production source and existing receipts. No reviewer execution of source tests, browser, build, full ESLint, security payloads or GitHub mutations.",
+  "request": {
+    "id": "dd71dc2f2e324ffdbdb2fec126ca624f",
+    "sha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+    "phase": "quality",
+    "attempt": 4,
+    "maximumAttempts": 5,
+    "inputCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+    "originalFileCount": 62,
+    "all62OriginalContentAndSourceCopiesAndReceivingBytesMatch": true
+  },
+  "sourceIndex": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/candidate-v6-source-index.json",
+    "sha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248"
+  },
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946",
+      "previousSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 14498,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2",
+      "previousSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 18090,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "1d22e383a118fe48f9f4c909e831b78528a2d788ab0f14f1fabff3cfd3f48331",
+      "previousSha256": null,
+      "bytes": 13907,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2",
+      "previousSha256": null,
+      "bytes": 6706,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "b0764b6cc4ae903dded533e003da695ed01b1be27f7f76bf19cf3c64b8d79574",
+      "previousSha256": null,
+      "bytes": 8134,
+      "reviewedDraftBytesEqualFrozenV6": true,
+      "scopeAllowed": true
+    }
+  ],
+  "independentChecks": {
+    "path": "v6-source-and-receipt-checks.json",
+    "sha256": "d5096b93fd139833d79fdbac4dc7e6a3d498e26471669cbbfc8f7d04a24d69fc"
+  },
+  "findings": [],
+  "sourceAssessment": {
+    "cacheAuthority": "All paint-cache authority, CSS/animation exclusions, unsafe-interval deletion, cache keys, coarse counts and native refinement code before intersectUsecasePaint are byte-identical after the private hasSmilAnimation\u2192hasAnimation rename. Fresh styles/matrices and live paint queries remain; no new marker cache is added.",
+    "paintContour": "The default paint contact path remains. An explicit outline mode selects actual native glyph contours for repaired contacts and skips outward stroke expansion; filled-only glyphs retain their actual fill contours. The 4096 coarse cap and 24 refinement iterations remain.",
+    "markerUnits": "Native receipt confirms SVG markerUnits userSpaceOnUse=1 and strokeWidth=2. Source scales by edge stroke only for value 2, and new tests distinguish both units at a 2 px edge stroke.",
+    "markerMeasurement": "Live marker reference, dimensions, orientation, preserveAspectRatio, clipping, visible fill/stroke and direct primitive checks drive contacts. Candidates require native paint membership; no invisible proxy or assumed paint between disconnected tips is introduced.",
+    "forwardFace": "Both native-painted extremes in the existing 1e-4 co-forward pool are retained. A midpoint is included only if native paint membership succeeds. Existing support tolerance is not widened.",
+    "tangentRepair": "The measured float-rounding regression replaces the 0.01 marker-local difference with min(0.25,length/2) and excludes sampled jumps longer than arc span plus 1e-4. It reproduces the known cross marker precision failure while preserving the support pool and native hit requirement.",
+    "contactReconstruction": "Actor and ellipse repairs measure the worst returned marker contact in screen coordinates. Hand-drawn repair begins at the stricter 1.75 px internal clearance. Residual correction uses actual measured terminal/perimeter coordinates and existing production edge reconstruction. The original maximum of two reconstructions remains; unresolved contacts throw visibly.",
+    "classicAndClinicalScope": "The marker repair is selected for hand-drawn Usecase contacts. No parser, grammar, diagram semantics, examples, clinical/pedigree source, manifests, task catalogue, controller or shared qualification code is proposed.",
+    "lintCompatibility": "Observed Smil errors are removed by a private rename; earlier curly/better-regex fixes are present with required braces and normalized regex. Prettier final source identities match. No lint rule/config suppression is proposed. A later focused ESLint attempt was SIGKILLed, so final native lint remains unverified.",
+    "markerFailureScope": "An unresolved or absent local marker element returns undefined for the existing detached-path markerTrim fallback. A resolved native marker with no measurable visible paint throws. This review does not claim every unavailable marker reference fails immediately."
+  },
+  "tests": {
+    "exactV6": {
+      "passed": 49,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0,
+      "suiteCases": {
+        "usecaseMarkerGeometry.spec.ts": 12,
+        "usecaseRenderedAttachments.spec.ts": 7,
+        "usecaseAttachments.spec.ts": 12,
+        "usecasePaintAttachments.spec.ts": 5,
+        "usecasePaintGeometry.spec.ts": 13
+      }
+    },
+    "scope": "Vitest production helper/attachment tests use disclosed SVG measurement stand-ins and an edge-builder mock for reconstruction. They are not 49 native Chromium acceptance cells.",
+    "preservation": "The three original related suites remain unchanged. Both new spec files are additions; no existing request test source is proposed for modification.",
+    "discriminatingRegression": "The native-float tangent RED records 1 failure / 11 passes on the prior helper with unchanged regression source, then GREEN 12/12. Final 49/49 binds all five v6 hashes after formatting.",
+    "coveredCases": [
+      "native units for circle at both stroke widths",
+      "start and end cross contacts with both forward corners",
+      "clipping and native interior-witness constraints",
+      "float-rounded subpath endpoints",
+      "actor/ellipse/business attachments, residual jitter and repeat idempotence",
+      "existing paint-cache and attachment suites"
+    ]
+  },
+  "limitsAndPending": [
+    "The chord/span rejection is sufficient to reject the observed far-separated built-in cross jump; it is not a general proof of same-subpath continuity or exact tangent for arbitrary curved/disconnected SVG. No such universal claim is endorsed.",
+    "The frozen native-corner diagnostic reports both cross corners but its 0.001 px coincidence assertion fails at 0.0056211598248834755px versus the analytic sampler. This failed support diagnostic is retained; no threshold is raised or exact equality claimed.",
+    "The earlier v6 command exit 1 and browser-target crash remain retained. The final support report remeasures the first three identical SVGs using the published reviewed sampler and retries only seed 20261118. It records zero diagnostics for all four declared seeds; this is bounded native support evidence, not full quality or task acceptance.",
+    "The 1.75 px internal target is stricter than the external 2 px gate but is not a universal error proof for arbitrary renderer transforms. The unchanged independent geometry sampler/error predicate must verify the final production output.",
+    "Final actual response bytes, completion provenance and receiving envelope are not yet included in this frozen source packet; they need their normal exact-request validation.",
+    "Final bundle delta, full 56-cell quality, all 39 task receipts, native lint and protected receiving remain pending. No production/phase/task completion is claimed."
+  ],
+  "receipts": {
+    "native-float-tangent-red.receipt.json": {
+      "sha256": "439787a48355a161a7d2e21d294e3100287392adfde995effb869147dbdea751",
+      "exitCode": 1,
+      "pass": null,
+      "nativeAcceptance": false
+    },
+    "native-float-tangent-green.receipt.json": {
+      "sha256": "5e1b1b6cb9e7147f195df11ca97bbc43f64017da889d8693ce92434900ac7db6",
+      "exitCode": 0,
+      "pass": null,
+      "nativeAcceptance": false
+    },
+    "stable-tangent-format.receipt.json": {
+      "sha256": "e1b470b74a80ad015e257df528433ec51d1ff42e9e260d1930eba90a4d5090b7",
+      "exitCode": 0,
+      "pass": null,
+      "nativeAcceptance": false
+    },
+    "native-corner-stable-assertion.json": {
+      "sha256": "aaa4253da14b4dca330ce7d6ad34d1908f87d64571bc858a1555d349059d4ab5",
+      "exitCode": null,
+      "pass": false,
+      "nativeAcceptance": false
+    },
+    "native-marker-units-probe.json": {
+      "sha256": "f79f01fdbe56a774145184a14aa159762c8acd0455b0efb9207127b3a5a40963",
+      "exitCode": null,
+      "pass": null,
+      "nativeAcceptance": false
+    },
+    "native-contact-v6.receipt.json": {
+      "sha256": "1af572b97a8d8d3c312f59b06a83029397cc19824145b6c972d73397e58d8307",
+      "exitCode": 1,
+      "pass": null,
+      "nativeAcceptance": false
+    },
+    "candidate-v6-related-green.receipt.json": {
+      "sha256": "bc27c0238d7900badc60f8df9ace4bf365d24019634771224e3f0446680b2810",
+      "exitCode": 0,
+      "pass": null,
+      "nativeAcceptance": false
+    },
+    "focused-eslint-bounded-heap.receipt.json": {
+      "sha256": "7fa25df44ce7a639128ebffd04668f007518d6eacb28e73ce0325396235a0740",
+      "exitCode": -9,
+      "pass": null,
+      "nativeAcceptance": false
+    }
+  },
+  "nativeSupportReportRead": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-v6-final/native-contact-report.json",
+    "sha256": "f22f9b2ab3814e4a532f8589f7e00be5fcdb6b3e7894d7dc16e1dce8df689bc2",
+    "sourceIndexSha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248",
+    "sharedSampler": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+      "publishedCheckpoint": "b5b414fabab0c12b9725283c60fd96aaecb7c67b",
+      "providerProposalFile": false
+    },
+    "nativeAcceptance": false,
+    "scope": "Read-only arithmetic and source-index inspection of provider support report; separate independent geometry review and native acceptance remain required.",
+    "cases": [
+      {
+        "seed": 1,
+        "method": "retained SVG remeasurement without redraw",
+        "endpointCount": 14,
+        "maximumDistancePlusErrorPx": 0.8769424149585373,
+        "errors": 0,
+        "diagnostics": 0,
+        "unsupported": 0,
+        "svgSha256": "bee1a6f983785d5d5c94e8b0481c372735cd0c0845e20abd9e2c57f24d6d54be",
+        "sampleSha256": "e1fada5d5d2e1f8214e5d81190f7bedf025a2a28977dc69a1be4ebae6ebc7864"
+      },
+      {
+        "seed": 17,
+        "method": "retained SVG remeasurement without redraw",
+        "endpointCount": 14,
+        "maximumDistancePlusErrorPx": 1.1110353297592888,
+        "errors": 0,
+        "diagnostics": 0,
+        "unsupported": 0,
+        "svgSha256": "73474c07d0ed8da34cd380b53676f68997f5c7a5a89018ce10da01987bf08075",
+        "sampleSha256": "f1541d57a65cf29b82a2a0b5c560933adf6bb173f9caccb2a75228c30003be8a"
+      },
+      {
+        "seed": 12345,
+        "method": "retained SVG remeasurement without redraw",
+        "endpointCount": 14,
+        "maximumDistancePlusErrorPx": 0.8503049211908646,
+        "errors": 0,
+        "diagnostics": 0,
+        "unsupported": 0,
+        "svgSha256": "42b4e56c42e4d8c55a2f708da38713392f5abe27446b0e81ce8b550cb86376ad",
+        "sampleSha256": "4099511f27c6ea94b42a47124495de9b4c89c78786dd432901de4772db87de1b"
+      },
+      {
+        "seed": 20261118,
+        "method": "same-seed retry after previous browser target crash",
+        "endpointCount": 14,
+        "maximumDistancePlusErrorPx": 1.0361471351698799,
+        "errors": 0,
+        "diagnostics": 0,
+        "unsupported": 0,
+        "svgSha256": "b82fa08e20cc1ca2467cc1ae49edacdbcdb77fb331d7af9be23d4a5cae95707d",
+        "sampleSha256": "fe0675c47c14564e051819dce7bc736a0ee3775cad80ea9ca9e33877dcd5f67e"
+      }
+    ]
+  }
+}

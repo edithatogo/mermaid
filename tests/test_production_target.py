@@ -17,6 +17,7 @@ GEOMETRY_REGRESSION_COMMAND = [
     'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts',
     'tests/browser-seed.test.ts', 'tests/quality-core.test.ts',
     'tests/marker-geometry.test.ts',
+    'tests/quality-scheduling.test.ts',
 ]
 
 
@@ -148,6 +149,9 @@ class ProductionTargetTests(unittest.TestCase):
     def test_geometry_receipts_bind_the_sampler_and_its_regression_sources(self):
         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
         task = next(task for task in tasks if task['id'] == 'T03-10')
+        guide = 'conductor/code_styleguides/d3-rough-renderer.md'
+        self.assertIn(guide, task['inputs'])
+        self.assertIn(guide, task['writes'])
         harness = 'skills/mermaid-diagram-synthesizer/'
         for source in ('scripts/lib/browser-sampling.ts',
                        'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts',
@@ -167,7 +171,8 @@ class ProductionTargetTests(unittest.TestCase):
         harness = 'skills/mermaid-diagram-synthesizer/'
         for source in ('scripts/lib/browser-core.ts', 'scripts/lib/browser-evidence.ts',
                        'scripts/verify-svg-geometry.ts', 'scripts/verify-quality-matrix.ts',
-                       'tests/browser-seed.test.ts', 'tests/quality-core.test.ts'):
+                       'tests/browser-seed.test.ts', 'tests/quality-core.test.ts',
+                       'tests/quality-scheduling.test.ts'):
             with self.subTest(source=source):
                 self.assertIn(harness + source, task['inputs'])
                 self.assertIn(harness + source, task['writes'])

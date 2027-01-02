@@ -1,0 +1,32 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/quality.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/shared-browser-native-lint-repair-20270102/native-green.results.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer",
+  "startedAt": "2027-01-02T13:44:56.078920+00:00",
+  "finishedAt": "2027-01-02T13:45:36.317105+00:00",
+  "exitCode": 0,
+  "qualityTestSha256": "77960294c2362468bdde4bb18b6f91feb9733be79fe825616ef672ebe89cc792",
+  "sourceParent": "862ec366eac5f5a3e91feb4fd1e39e36ea47ebf9",
+  "nativeAcceptance": false,
+  "counts": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 4,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 27,
+    "numPassedTests": 27,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true
+  }
+}

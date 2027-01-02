@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "diagram": "usecase",
+  "track": "conductor/tracks/archive/diagram_usecase_20270102_78011916",
+  "blockers": [],
+  "scope": "Independent verification of archived reports, real artifacts and commit objects; not a substitute for running the originating gates."
+}

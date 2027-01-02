@@ -18,6 +18,7 @@ import sys
 import tempfile
 import textwrap
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / '.github/workflows/mermaid-conductor-synthesis.yml'
@@ -626,6 +627,235 @@ class SynthesisWorkflowTests(unittest.TestCase):
             {'status': 'pass', 'verifiedCount': 39, 'taskCount': 39}))
         self.assert_passes(self.run_step(ENFORCE))
 
+
+
+class RuntimeArtifactWorkflowTests(unittest.TestCase):
+    """Exercise the real workflow boundary with a recording auditor process.
+
+    ZIP content validation has its own tests. These cases do not invoke a
+    provider, download an artifact, or claim historical production acceptance.
+    """
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='runtime-artifact-workflow-')
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.historical = self.base / 'historical-source'
+        self.restore = self.base / 'restored-original'
+        self.output = self.base / 'byte-audits'
+        self.control = {
+            'name': 'usecase', 'track': 'diagram_usecase_20270102_78011916',
+            'previousRunId': 53329430360, 'reopenQuality': 'Review the actual fifth quality request.',
+        }
+        self.checkpoint = {
+            'schemaVersion': 1, 'runId': 53329430360, 'status': 'completed', 'name': 'usecase',
+            'headCommit': '5404c772607982ca48688153594ad3b8f6263e80',
+            'branch': 'refs/heads/conductor/production-completion-usecase-20270102',
+        }
+        self.token = 'workflow-auditor-test-credential'
+        self.environment = {
+            'GITHUB_REPOSITORY': 'edithatogo/mermaid', 'GITHUB_RUN_ID': '987654',
+            'GITHUB_RUN_ATTEMPT': '2', 'GITHUB_SHA': 'b' * 40,
+            'GITHUB_REF': self.checkpoint['branch'],
+            'SYNTHESIS_EVIDENCE': str(self.base / 'current-evidence'),
+            'SYNTHESIS_ARTIFACT_AUDITS': str(self.output),
+        }
+        self.calls = []
+
+    def historical_function(self):
+        source = ast.parse(inline_python(CONTROLLER))
+        function = next((node for node in source.body
+                         if isinstance(node, ast.FunctionDef)
+                         and node.name == 'audit_usecase_original_zip'), None)
+        self.assertIsNotNone(function, 'The pre-controller original-ZIP audit boundary is absent')
+        namespace = {'json': json, 'os': os, 'subprocess': subprocess, 'Path': Path}
+        exec(compile(ast.Module(body=[function], type_ignores=[]),
+                     str(WORKFLOW), 'exec'), namespace)
+        return namespace['audit_usecase_original_zip']
+
+    def recorder(self, exit_code=0):
+        def run(command, **options):
+            self.calls.append({'command': list(command),
+                               'environment': dict(options.get('env', {})),
+                               'options': {key: value for key, value in options.items() if key != 'env'}})
+            return subprocess.CompletedProcess(command, exit_code,
+                                               'original auditor stdout\n', 'original auditor stderr\n')
+        return run
+
+    def invoke(self, function):
+        return function(self.control, self.checkpoint, self.historical,
+                        self.restore, self.output, self.token)
+
+    def test_historical_zip_uses_exact_origin_and_only_auditor_credential(self):
+        function = self.historical_function()
+        with mock.patch.dict(os.environ, self.environment, clear=True), \
+                mock.patch.object(subprocess, 'run', side_effect=self.recorder()):
+            self.invoke(function)
+            self.assertEqual(dict(os.environ), self.environment)
+        self.assertEqual(len(self.calls), 1)
+        call = self.calls[0]
+        self.assertEqual(call['environment'], {**self.environment, 'GH_TOKEN': self.token})
+        self.assertEqual(call['options'], {'text': True, 'capture_output': True, 'check': False})
+        self.assertEqual(call['command'], [
+            'python3', str(Path('scripts/audit-conductor-runtime-artifact.py').absolute()),
+            '--root', str(self.historical), '--evidence', str(self.restore),
+            '--output', str(self.output / 'historical'),
+            '--historical-origin', str(self.output / 'historical-origin.json')])
+        origin = json.loads((self.output / 'historical-origin.json').read_text())
+        self.assertEqual(origin, {
+            'schemaVersion': 1, 'mode': 'completed-history', 'repository': 'edithatogo/mermaid',
+            'runId': 53329430360, 'runAttempt': 1, 'branch': self.checkpoint['branch'],
+            'sourceCommit': '5404c772607982ca48688153594ad3b8f6263e80',
+            'headCommit': '5404c772607982ca48688153594ad3b8f6263e80',
+            'artifactId': 18480010282, 'artifactBytes': 40515869,
+            'artifactSha256': '07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c',
+        })
+        self.assertEqual(json.loads((self.output / 'historical-audit-exit.json').read_text()),
+                         {'exitCode': 0})
+        for name, expected in [('stdout', 'original auditor stdout\n'),
+                               ('stderr', 'original auditor stderr\n')]:
+            raw = (self.output / f'historical-audit.{name}.log').read_text()
+            self.assertEqual(raw, expected)
+            self.assertNotIn(self.token, raw)
+
+    def test_failed_original_zip_is_retained_and_blocks_following_controller(self):
+        function = self.historical_function()
+        entered_controller = []
+        with mock.patch.dict(os.environ, self.environment, clear=True), \
+                mock.patch.object(subprocess, 'run', side_effect=self.recorder(23)):
+            with self.assertRaises(subprocess.CalledProcessError) as caught:
+                self.invoke(function)
+                entered_controller.append(True)
+        self.assertEqual(caught.exception.returncode, 23)
+        self.assertEqual(entered_controller, [])
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(json.loads((self.output / 'historical-audit-exit.json').read_text()),
+                         {'exitCode': 23})
+        self.assertEqual((self.output / 'historical-audit.stdout.log').read_text(),
+                         'original auditor stdout\n')
+        self.assertEqual((self.output / 'historical-audit.stderr.log').read_text(),
+                         'original auditor stderr\n')
+
+    def test_historical_zip_rejects_wrong_origin_and_missing_credential(self):
+        function = self.historical_function()
+        original_control, original_checkpoint = dict(self.control), dict(self.checkpoint)
+        cases = [
+            ('control', 'previousRunId', 53329430361),
+            ('control', 'previousRunId', 53329430360.0),
+            ('control', 'track', 'diagram_usecase_other'),
+            ('checkpoint', 'status', 'awaiting_provider'),
+            ('checkpoint', 'name', 'carepath'),
+            ('checkpoint', 'runId', 53329430361),
+            ('checkpoint', 'runId', 53329430360.0),
+            ('checkpoint', 'headCommit', 'a' * 40),
+            ('checkpoint', 'branch', 'refs/heads/conductor/production-completion-other'),
+            ('token', None, None), ('token', None, ''),
+        ]
+        with mock.patch.object(subprocess, 'run') as run:
+            for where, key, value in cases:
+                with self.subTest(where=where, key=key, value=value):
+                    self.control, self.checkpoint = dict(original_control), dict(original_checkpoint)
+                    self.token = 'workflow-auditor-test-credential'
+                    if where == 'token':
+                        self.token = value
+                    else:
+                        getattr(self, where)[key] = value
+                    with self.assertRaises(SystemExit):
+                        self.invoke(function)
+                    self.assertFalse(self.output.exists())
+            run.assert_not_called()
+
+    def test_other_diagrams_keep_the_existing_archive_path_without_usecase_download(self):
+        function = self.historical_function()
+        self.control = {'name': 'carepath'}
+        with mock.patch.object(subprocess, 'run') as run:
+            self.invoke(function)
+            run.assert_not_called()
+        self.assertFalse(self.output.exists())
+
+    def test_controller_removes_audit_token_before_any_child_and_audits_before_reopen(self):
+        source = ast.parse(inline_python(CONTROLLER))
+        pop = next((node for node in source.body if isinstance(node, ast.Assign)
+                    and any(isinstance(target, ast.Name) and target.id == 'audit_token'
+                            for target in node.targets)
+                    and isinstance(node.value, ast.Call)
+                    and isinstance(node.value.func, ast.Attribute)
+                    and node.value.func.attr == 'pop'), None)
+        self.assertIsNotNone(pop, 'The dedicated audit credential must leave the inherited environment')
+        namespace = {'os': os}
+        with mock.patch.dict(os.environ, {**self.environment,
+                                         'CONDUCTOR_AUDIT_TOKEN': self.token}, clear=True):
+            exec(compile(ast.Module(body=[pop], type_ignores=[]), str(WORKFLOW), 'exec'), namespace)
+            self.assertEqual(namespace['audit_token'], self.token)
+            self.assertNotIn('CONDUCTOR_AUDIT_TOKEN', os.environ)
+            self.assertEqual(dict(os.environ), self.environment)
+        external_calls = [node for node in ast.walk(source) if isinstance(node, ast.Call)
+                          and isinstance(node.func, ast.Attribute)
+                          and isinstance(node.func.value, ast.Name)
+                          and node.func.value.id == 'subprocess']
+        self.assertLess(pop.lineno, min(node.lineno for node in external_calls))
+        original_admission = next(node for node in ast.walk(source) if isinstance(node, ast.Raise)
+                                  and isinstance(node.exc, ast.Call)
+                                  and any(isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+                                          and arg.value.startswith('Original archived production acceptance failed')
+                                          for arg in node.exc.args))
+        boundary = next(node for node in ast.walk(source) if isinstance(node, ast.Call)
+                        and isinstance(node.func, ast.Name)
+                        and node.func.id == 'audit_usecase_original_zip')
+        controller = next(node for node in ast.walk(source) if isinstance(node, ast.Assign)
+                          and any(isinstance(target, ast.Name) and target.id == 'command'
+                                  for target in node.targets))
+        self.assertLess(original_admission.lineno, boundary.lineno)
+        self.assertLess(boundary.lineno, controller.lineno)
+        controller_section = WORKFLOW.read_text().split(f'      - name: {CONTROLLER}\n', 1)[1]
+        controller_section = controller_section.split('\n      - ', 1)[0]
+        self.assertIn('CONDUCTOR_AUDIT_TOKEN: ${{ github.token }}', controller_section)
+        self.assertNotIn('          GH_TOKEN:', controller_section)
+
+    def test_current_upload_auditor_propagates_failure_and_uses_separate_output(self):
+        script = inline_python('Audit the exact uploaded Usecase runtime ZIP')
+        with mock.patch.dict(os.environ, self.environment, clear=True), \
+                mock.patch.object(subprocess, 'run') as run:
+            run.side_effect = subprocess.CalledProcessError(7, ['recording-auditor'])
+            with self.assertRaises(subprocess.CalledProcessError):
+                exec(compile(script, str(WORKFLOW), 'exec'), {})
+        run.assert_called_once_with(
+            ['python3', 'scripts/audit-conductor-runtime-artifact.py',
+             '--root', str(Path.cwd()), '--evidence', self.environment['SYNTHESIS_EVIDENCE'],
+             '--output', str(self.output / 'current')], check=True)
+        self.assertTrue(self.output.is_dir())
+        self.assertFalse((self.base / 'current-evidence').exists())
+
+    def test_upload_identity_and_failed_audit_retention_are_wired_after_original_upload(self):
+        workflow = WORKFLOW.read_text()
+        original = workflow.split('      - name: Retain the original runtime and outcomes, including failures\n', 1)[1]
+        original = original.split('\n      - ', 1)[0]
+        self.assertIn('        id: runtime_artifact\n', original)
+        self.assertIn('        if: always()\n', original)
+        self.assertIn('          path: ${{ env.SYNTHESIS_EVIDENCE }}/\n', original)
+        audit_name = 'Audit the exact uploaded Usecase runtime ZIP'
+        audit = workflow.split(f'      - name: {audit_name}\n', 1)[1].split('\n      - ', 1)[0]
+        self.assertIn("if: always() && steps.runtime_artifact.outcome == 'success' "
+                      "&& steps.control.outputs.diagram_name == 'usecase'", audit)
+        self.assertIn('CONDUCTOR_ARTIFACT_ID: ${{ steps.runtime_artifact.outputs.artifact-id }}', audit)
+        self.assertIn('CONDUCTOR_ARTIFACT_DIGEST: ${{ steps.runtime_artifact.outputs.artifact-digest }}', audit)
+        self.assertIn('GH_TOKEN: ${{ github.token }}', audit)
+        retained_name = 'Retain original ZIP byte audits, including failures'
+        retained = workflow.split(f'      - name: {retained_name}\n', 1)[1].split('\n      - ', 1)[0]
+        self.assertIn("if: always() && steps.control.outputs.diagram_name == 'usecase'", retained)
+        self.assertIn('path: ${{ env.SYNTHESIS_ARTIFACT_AUDITS }}/', retained)
+        for step in (original, retained):
+            self.assertIn('uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02', step)
+            self.assertIn('include-hidden-files: true', step)
+            self.assertIn('if-no-files-found: error', step)
+            self.assertIn('retention-days: 30', step)
+        self.assertLess(workflow.index('      - name: Retain the original runtime'),
+                        workflow.index(f'      - name: {audit_name}'))
+        self.assertLess(workflow.index(f'      - name: {audit_name}'),
+                        workflow.index(f'      - name: {retained_name}'))
+        self.assertLess(workflow.index(f'      - name: {retained_name}'),
+                        workflow.index(f'      - name: {ENFORCE}'))
+        self.assertIn('''output.write(f'diagram_name={control["name"]}\\n')''', inline_python(ADMIT))
 
 if __name__ == '__main__':
     unittest.main()

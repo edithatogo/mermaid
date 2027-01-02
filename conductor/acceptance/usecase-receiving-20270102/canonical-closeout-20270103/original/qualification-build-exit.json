@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "argv": [
+    "pnpm",
+    "build"
+  ],
+  "exitCode": 0
+}

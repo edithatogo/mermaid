@@ -1,0 +1,943 @@
+{
+  "sourceIndexSha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248",
+  "sharedSampler": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+    "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+    "publishedCheckpoint": "b5b414fabab0c12b9725283c60fd96aaecb7c67b",
+    "providerProposalFile": false
+  },
+  "bindingSha256": "5f431adcc0476ff3934a70e09ec510b1430a643e88c8d5fefad4ea13255eac21",
+  "startedAt": "2027-01-02T13:38:16.093Z",
+  "planSha256": "3e01b5dd4d382b5a54e6df2c9f84dd05dac41d406556bda90ab0089b2279771a",
+  "purpose": "Remeasure the three retained frozen-v6 SVGs with the independently reviewed published marker witness repair; retry only the fourth seed whose prior browser target crashed, using unchanged production source, seed, fixture and theme.",
+  "sourceRevision": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "nativeAcceptance": false,
+  "cases": [
+    {
+      "mode": "candidate",
+      "seed": 1,
+      "configuredSeed": 1,
+      "errors": [],
+      "diagnostics": [],
+      "method": "retained SVG remeasurement without redraw",
+      "inputSvgSha256": "bee1a6f983785d5d5c94e8b0481c372735cd0c0845e20abd9e2c57f24d6d54be",
+      "svgSha256": "bee1a6f983785d5d5c94e8b0481c372735cd0c0845e20abd9e2c57f24d6d54be",
+      "unsupported": [],
+      "sampleSha256": "e1fada5d5d2e1f8214e5d81190f7bedf025a2a28977dc69a1be4ebae6ebc7864",
+      "endpoints": [
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 79.12001959137295,
+            "y": 49.78160450473335
+          },
+          "distance": 0.20113658188098069,
+          "error": 0.0007066854181558868,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_1_usecase-pointEnd",
+          "point": {
+            "x": 201.04428725141491,
+            "y": 69.43232811701554
+          },
+          "distance": 0.8385970507142436,
+          "error": 0.024576838255353662,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "point": {
+            "x": 339.3164601029817,
+            "y": 88.53612854762108
+          },
+          "distance": 0,
+          "error": 0.024576838255353662,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "markerId": "contact_1_usecase-extensionEnd",
+          "point": {
+            "x": 382.1956326284289,
+            "y": 88.26210275801337
+          },
+          "distance": 0.05284375247601403,
+          "error": 0.024696987963517738,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 67.06508306538836,
+            "y": 67.14056876801556
+          },
+          "distance": 0.2608183099895127,
+          "error": 0.022704469863213506,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_1_usecase-circleEnd",
+          "point": {
+            "x": 185.42482150568543,
+            "y": 83.12594621617976
+          },
+          "distance": 0.2897768146093758,
+          "error": 0.07393782296280503,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 84.26833124116342,
+            "y": 69.01022220102156
+          },
+          "distance": 0.2381948841867878,
+          "error": 0.019960344090846755,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_1_usecase-crossEnd",
+          "point": {
+            "x": 186.15412467723314,
+            "y": 90.4521657097606
+          },
+          "distance": 0,
+          "error": 0.024576838255353662,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_1_usecase-circleStart",
+          "point": {
+            "x": 184.13414436458626,
+            "y": 88.65908618655584
+          },
+          "distance": 0.1564260368760253,
+          "error": 0.07393782296280522,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 80.79982633842445,
+            "y": 102.06398272144128
+          },
+          "distance": 0,
+          "error": 0.024811436990487736,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_1_usecase-crossStart",
+          "point": {
+            "x": 186.79184914631202,
+            "y": 96.68556077608496
+          },
+          "distance": 0.8269797814210511,
+          "error": 0.049962633537486166,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 80.78333318825835,
+            "y": 102.38878792709446
+          },
+          "distance": 0,
+          "error": 0.024811436990487736,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_1_usecase-pointStart",
+          "point": {
+            "x": 200.7313210628148,
+            "y": 106.9762953426721
+          },
+          "distance": 0.23226210865451513,
+          "error": 0.02469746923216624,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 80.9033548032275,
+            "y": 102.5537804579883
+          },
+          "distance": 0.05397929411598501,
+          "error": 0.024811436990487736,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 17,
+      "configuredSeed": 17,
+      "errors": [],
+      "diagnostics": [],
+      "method": "retained SVG remeasurement without redraw",
+      "inputSvgSha256": "73474c07d0ed8da34cd380b53676f68997f5c7a5a89018ce10da01987bf08075",
+      "svgSha256": "73474c07d0ed8da34cd380b53676f68997f5c7a5a89018ce10da01987bf08075",
+      "unsupported": [],
+      "sampleSha256": "f1541d57a65cf29b82a2a0b5c560933adf6bb173f9caccb2a75228c30003be8a",
+      "endpoints": [
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 78.45660534038305,
+            "y": 49.57671411289191
+          },
+          "distance": 0,
+          "error": 0.021690838056456888,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_17_usecase-pointEnd",
+          "point": {
+            "x": 202.38491538469276,
+            "y": 69.03624160389998
+          },
+          "distance": 0.0655164384072644,
+          "error": 0.02473998392266001,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "point": {
+            "x": 339.15924519485566,
+            "y": 88.58531048060945
+          },
+          "distance": 0,
+          "error": 0.02440626019153402,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "markerId": "contact_17_usecase-extensionEnd",
+          "point": {
+            "x": 378.23129789160777,
+            "y": 87.38574531162409
+          },
+          "distance": 0.533091779595756,
+          "error": 0.024739983944867344,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 84.01681853969643,
+            "y": 68.92753140489508
+          },
+          "distance": 0,
+          "error": 0.02297885020503362,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_17_usecase-circleEnd",
+          "point": {
+            "x": 184.59867921177224,
+            "y": 82.49011475080484
+          },
+          "distance": 0.4839326246452188,
+          "error": 0.04871517334797894,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 83.42976309201731,
+            "y": 69.07003466349951
+          },
+          "distance": 0,
+          "error": 0.02297885020503362,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_17_usecase-crossEnd",
+          "point": {
+            "x": 185.16862632498936,
+            "y": 84.40105959892215
+          },
+          "distance": 0,
+          "error": 0.024412701615704305,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_17_usecase-circleStart",
+          "point": {
+            "x": 183.05896822198358,
+            "y": 91.31980047619663
+          },
+          "distance": 0.6384891969311862,
+          "error": 0.048715173347979104,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 81.53109025881156,
+            "y": 101.02647813506749
+          },
+          "distance": 0.023791950512967452,
+          "error": 0.017045947806962322,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_17_usecase-crossStart",
+          "point": {
+            "x": 186.61105671849955,
+            "y": 95.81213030300954
+          },
+          "distance": 0,
+          "error": 0.02440626019153402,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 81.54908625383553,
+            "y": 101.69177305920525
+          },
+          "distance": 0.09937564784070085,
+          "error": 0.017045947806962322,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_17_usecase-pointStart",
+          "point": {
+            "x": 201.47582005670677,
+            "y": 108.610871069605
+          },
+          "distance": 1.0866285882768567,
+          "error": 0.024406741482431986,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 81.61021465914588,
+            "y": 101.60707974137728
+          },
+          "distance": 0.11356985616990967,
+          "error": 0.017045947806962322,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 12345,
+      "configuredSeed": 12345,
+      "errors": [],
+      "diagnostics": [],
+      "method": "retained SVG remeasurement without redraw",
+      "inputSvgSha256": "42b4e56c42e4d8c55a2f708da38713392f5abe27446b0e81ce8b550cb86376ad",
+      "svgSha256": "42b4e56c42e4d8c55a2f708da38713392f5abe27446b0e81ce8b550cb86376ad",
+      "unsupported": [],
+      "sampleSha256": "4099511f27c6ea94b42a47124495de9b4c89c78786dd432901de4772db87de1b",
+      "endpoints": [
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 79.35998871644833,
+            "y": 49.02053182835905
+          },
+          "distance": 0,
+          "error": 0.023391667925135542,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_12345_usecase-pointEnd",
+          "point": {
+            "x": 205.760285564547,
+            "y": 67.53825359807387
+          },
+          "distance": 0,
+          "error": 0.02475159115722762,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "point": {
+            "x": 343.1774652552161,
+            "y": 88.48204901869994
+          },
+          "distance": 0.0629206407303795,
+          "error": 0.024841510941079,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "markerId": "contact_12345_usecase-extensionEnd",
+          "point": {
+            "x": 383.886741901466,
+            "y": 89.44461832462683
+          },
+          "distance": 0,
+          "error": 0.024751591179780454,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 83.07487244635637,
+            "y": 68.05950118369938
+          },
+          "distance": 0,
+          "error": 0.017391018356715273,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_12345_usecase-circleEnd",
+          "point": {
+            "x": 185.95898761948354,
+            "y": 80.17090295634543
+          },
+          "distance": 0.39674450195369737,
+          "error": 0.04881670036639789,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 82.98712766688804,
+            "y": 68.36243885237238
+          },
+          "distance": 0,
+          "error": 0.017391018356715273,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_12345_usecase-crossEnd",
+          "point": {
+            "x": 184.2893974110829,
+            "y": 90.51878095186375
+          },
+          "distance": 0,
+          "error": 0.024841510941079,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_12345_usecase-circleStart",
+          "point": {
+            "x": 182.65006934790478,
+            "y": 88.15265158768811
+          },
+          "distance": 0.8014882208244668,
+          "error": 0.048816700366397896,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 82.33706716498975,
+            "y": 102.73917963860198
+          },
+          "distance": 0.14297966373967108,
+          "error": 0.024838055132858864,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_12345_usecase-crossStart",
+          "point": {
+            "x": 184.3380728724557,
+            "y": 91.33658988972284
+          },
+          "distance": 0,
+          "error": 0.024841510941079,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 82.13170379659405,
+            "y": 102.94172040498034
+          },
+          "distance": 0,
+          "error": 0.024838055132858864,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_12345_usecase-pointStart",
+          "point": {
+            "x": 205.32567240752553,
+            "y": 108.5070426140911
+          },
+          "distance": 0,
+          "error": 0.02475159115722762,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 81.78554598811252,
+            "y": 103.04476826457504
+          },
+          "distance": 0,
+          "error": 0.024838055132858864,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261118,
+      "configuredSeed": 20261118,
+      "errors": [],
+      "diagnostics": [],
+      "method": "same-seed retry after previous browser target crash",
+      "svgSha256": "b82fa08e20cc1ca2467cc1ae49edacdbcdb77fb331d7af9be23d4a5cae95707d",
+      "unsupported": [],
+      "sampleSha256": "fe0675c47c14564e051819dce7bc736a0ee3775cad80ea9ca9e33877dcd5f67e",
+      "endpoints": [
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 80.01289365676618,
+            "y": 49.21480694801911
+          },
+          "distance": 0.34089265314326567,
+          "error": 0.022644173840189713,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_20261118_usecase-pointEnd",
+          "point": {
+            "x": 204.0474236238781,
+            "y": 69.68431426157541
+          },
+          "distance": 0,
+          "error": 0.024712485041169976,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "source",
+          "nodeId": "B",
+          "point": {
+            "x": 344.03744619677525,
+            "y": 88.49246976020173
+          },
+          "distance": 0,
+          "error": 0.024712485041169976,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "target",
+          "nodeId": "C",
+          "markerId": "contact_20261118_usecase-extensionEnd",
+          "point": {
+            "x": 385.5637373023336,
+            "y": 88.48573113432975
+          },
+          "distance": 0.14155345273499587,
+          "error": 0.02471248506392193,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 68.76807442437047,
+            "y": 68.7470794064658
+          },
+          "distance": 0,
+          "error": 0.021852187798358423,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_20261118_usecase-circleEnd",
+          "point": {
+            "x": 184.41623791489667,
+            "y": 82.95782212389025
+          },
+          "distance": 0.7473041565840456,
+          "error": 0.048687674466488945,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "source",
+          "nodeId": "A",
+          "point": {
+            "x": 83.40401349230584,
+            "y": 68.43528868470874
+          },
+          "distance": 0,
+          "error": 0.024542225496725488,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "target",
+          "nodeId": "B",
+          "markerId": "contact_20261118_usecase-crossEnd",
+          "point": {
+            "x": 184.44986927349635,
+            "y": 90.98695880685995
+          },
+          "distance": 0,
+          "error": 0.024712485041169976,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_20261118_usecase-circleStart",
+          "point": {
+            "x": 183.63897866989726,
+            "y": 90.80249206007873
+          },
+          "distance": 0.3171229471607818,
+          "error": 0.04896662873977019,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 82.901147871284,
+            "y": 101.95510657011353
+          },
+          "distance": 0,
+          "error": 0.023205777639526356,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_20261118_usecase-crossStart",
+          "point": {
+            "x": 186.31166582337468,
+            "y": 97.9237373482436
+          },
+          "distance": 1.0111556958554284,
+          "error": 0.024991439314451525,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 82.86069311858705,
+            "y": 102.30732915860526
+          },
+          "distance": 0,
+          "error": 0.023205777639526356,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "source",
+          "nodeId": "B",
+          "markerId": "contact_20261118_usecase-pointStart",
+          "point": {
+            "x": 204.09051145624733,
+            "y": 108.24218909004183
+          },
+          "distance": 0,
+          "error": 0.02471296633205871,
+          "qualified": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "target",
+          "nodeId": "A",
+          "point": {
+            "x": 82.807452741617,
+            "y": 102.45604214164781
+          },
+          "distance": 0,
+          "error": 0.023205777639526356,
+          "qualified": true
+        }
+      ]
+    }
+  ],
+  "browserVersion": "159.0.8154.6",
+  "candidatePageErrors": [],
+  "candidateBlockedRequests": [],
+  "servedAssets": [
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+      "bytes": 31593,
+      "sha256": "d625c8dba328a048b66885875c9155716410ff1aaf0e117fa2d4e0736d5b3bee"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-MUYDS7L7.mjs",
+      "bytes": 317,
+      "sha256": "7ec8ba17f14fb7a0c92e83de2ca9f48461280b6a0c250d424d1bb6c359724843"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-MTCNEL2I.mjs",
+      "bytes": 2111,
+      "sha256": "09bf4c8f9b75a70b8a59e42343d1970bdee2c017345a7174988cf3d5f9cb0bed"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-TLEDU3WX.mjs",
+      "bytes": 47255,
+      "sha256": "f8a75739a9ffe22c369ec6f7a240cb9e0025c06dd3b633f1da3e79cc8a9b1046"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-IGAVXX34.mjs",
+      "bytes": 117122,
+      "sha256": "104cd247d7ca684077b24baadf4cea40b53732ab797ef338a39d38de0f17173b"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-XZRM5Z43.mjs",
+      "bytes": 889,
+      "sha256": "a54b4944509beb15f3ba5ebaae9fb9704d59eca8950f65bde62d51d79141a2f7"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-TOEMQSWU.mjs",
+      "bytes": 1951,
+      "sha256": "f4e72559dbbc12373f65523f78b60d9299e7ff70024eaed8d432337644a12fcc"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-VTUHBNI3.mjs",
+      "bytes": 628,
+      "sha256": "915d2a377059c951912bbbf3c99b188748fc241a847a464c314cfb0ca20c4658"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-WJKAJSIG.mjs",
+      "bytes": 6006,
+      "sha256": "8fc728741d87df713b7ccda408344149045e479c32cb6b7af1fb7f4f16aba3d0"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-HNW7LL7A.mjs",
+      "bytes": 54424,
+      "sha256": "fd3fcdffc9a20c3efb090b0a13a32e5aa3799fdd38c2f356f4e550199c32a66a"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-HWT7ITSG.mjs",
+      "bytes": 49527,
+      "sha256": "38bf629c32402aaaf3d8de764d564bfee83bcc7294ebd0906602f14f85dadfb9"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-AKMMERV5.mjs",
+      "bytes": 6320,
+      "sha256": "8f2248761fec9b773042396d09ca2969b9762c1f0c6cb5f1c489b3a95e8aa23b"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-XPIRFWQ3.mjs",
+      "bytes": 18555,
+      "sha256": "1d354a1c75d3820c195aeb80354a88b14fede8d109faaff5e73c405078e0e275"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-UTII36W6.mjs",
+      "bytes": 2020,
+      "sha256": "568c1c48485b1317bff60ca43b28e3eb65440da0da164425a35ec5e83180cfaf"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-LT4SYZVR.mjs",
+      "bytes": 15085,
+      "sha256": "4eb67fbb16e0baa6ebb9bdc62dac88d488d414dc6d1f076370ff5da11b48978b"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-MKIYCREG.mjs",
+      "bytes": 28157,
+      "sha256": "00cfdab934a93008f4ccc94ec481bdb32eb094a2ae9850fb6c6676e6e3987ade"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-JRTNS5CE.mjs",
+      "bytes": 249634,
+      "sha256": "4e08a7cd3a560a803ce9953b81ca07e67037de6cba90ff03586138c25e918a5a"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-Z42WE3B5.mjs",
+      "bytes": 120491,
+      "sha256": "12695ca45c33dde26d8fe7267c692eecb16675ae2a682f364c569f978e4441c6"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-HUMSRTTP.mjs",
+      "bytes": 948,
+      "sha256": "b2b4c78815b6611811d324dd0fce8f765d4e5778d0af4e9f7a65804b5b4e07f7"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-KO2P3UVO.mjs",
+      "bytes": 1415,
+      "sha256": "9017e2e458d151f63485a860a98f775d5463f18de364e267ce27e7d2dc9a77c3"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs",
+      "bytes": 92919,
+      "sha256": "685126a5f631ec5e752c57b8d5b265b2aaf6ed2fc6ba6c96bf339770a93f8578"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-DN2U7LYJ.mjs",
+      "bytes": 6631,
+      "sha256": "cfb899b7e47f5213bdf31e892354a21e6e22c87249ebe7308a856e92c85c63e1"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+      "bytes": 115264,
+      "sha256": "02aa1d0474c301d6504c863ed3351061fca6416428f012afbbf1442991c62cd9"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-H3MN73EQ.mjs",
+      "bytes": 263,
+      "sha256": "468297406f9fc1c2671c53e72cdc580b99e90af341f39764ee2b13a4514d4c7d"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-6SOXRXIW.mjs",
+      "bytes": 562,
+      "sha256": "10c087127142dd53993987ad2a1c07fbf659a231c426b362fc4ed923d0be38c6"
+    },
+    {
+      "urlPath": "/provider/usecaseAttachments.mjs",
+      "bytes": 14686,
+      "sha256": "addbcfd054bc0aa306a75dbb108b9be1768039552311b36e7283b1afc6278021"
+    },
+    {
+      "urlPath": "/provider/usecasePaintGeometry.mjs",
+      "bytes": 18461,
+      "sha256": "4293c051b6b6b8caa71ae5922944ac8b23e8fa3d022e2fdc79fc23a0e3b5c957"
+    },
+    {
+      "urlPath": "/provider/usecaseMarkerGeometry.mjs",
+      "bytes": 14068,
+      "sha256": "5fddf0b3b57e3a1d1b75039245b6cbecc1c4ddac86efd3543bddd2f4c48d978f"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/elk-M2RBQUWJ.mjs",
+      "bytes": 1622316,
+      "sha256": "7c09b183bd7352a92bdb2b24f94a9be9a687b20c3885c15401eb390bb33af597"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-JRIVRNED.mjs",
+      "bytes": 5634,
+      "sha256": "72d2737036058a4dbd220dfd2273af597daf4058a73846cddfadd63e70aac8a3"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-A4V2ZFEK.mjs",
+      "bytes": 10160,
+      "sha256": "5bc8f459dac94f95984c0045e1c5aafb13c32a01359741fc2ec6ce64255a913e"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/chunk-LNSL3UKW.mjs",
+      "bytes": 42423,
+      "sha256": "4188a8ae3e75c56449aee031645384acf91ea1e158a4720ca263a9d6a0e5f79a"
+    },
+    {
+      "urlPath": "/patched/runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecasePaintGeometry-Q4CRU5HW.mjs",
+      "bytes": 465,
+      "sha256": "090e07f6008f1b8e05ad1a166c17443581f7b826f2f5b81c38259d92d64ef287"
+    }
+  ],
+  "completedAt": "2027-01-02T13:38:34.516Z"
+}

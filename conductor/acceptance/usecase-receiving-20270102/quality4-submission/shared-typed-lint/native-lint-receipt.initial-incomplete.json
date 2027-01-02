@@ -1,0 +1,11 @@
+{
+  "repository": "edithatogo/mermaid",
+  "runId": 53305015031,
+  "jobId": 165079171288,
+  "commit": "862ec366eac5f5a3e91feb4fd1e39e36ea47ebf9",
+  "logBytes": 74190,
+  "logSha256": "4c458374b3d90d24d0acb830becbeb5dc4aa26608572633d5a768d8b8e8d7b6c",
+  "remainingErrors": "Four pre-existing Smil cspell errors in production usecasePaintGeometry.ts; provider4 renames the private identifier",
+  "newMarkerRegexErrorAbsent": true,
+  "nativeAcceptance": false
+}

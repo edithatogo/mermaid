@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "native_tests_first_red_verified_final_source_pending_native_green",
+  "helper": {
+    "path": "scripts/audit-conductor-runtime-artifact.py",
+    "blob": "4359dcb0a323ada1bb40fcaebaf86aaf4dc44860",
+    "bytes": 61637,
+    "sha256": "f6546b1d35979e2086c9690adaf3e53764c1b3aeade319c8e97a7917122265df"
+  },
+  "tests": {
+    "path": "tests/test_conductor_runtime_artifact_audit.py",
+    "blob": "8ce7ecd8d9a1367c871bfdd989d2d78efc53aafb",
+    "bytes": 19336,
+    "sha256": "5e69916a4092d656d14000298c6be375d5a061171e5eb692331f54a4af6a1526",
+    "methods": 18
+  },
+  "independentReview": {
+    "reviewer": "/root/quality4_receiving_audit",
+    "reviewSha256": "07b0d4e32ac66e6e5e79ec80e0cd4d135ad0744c34307f4013dc60b099029660",
+    "status": "approved_for_native_green_and_historical_preflight"
+  },
+  "workflowWiringChanged": false,
+  "historicalOriginalZipAudited": false,
+  "productionAccepted": false,
+  "providerInvoked": false,
+  "qualityAttempt5Consumed": false,
+  "logs": [
+    {
+      "sourceCommit": "c887beebe4b5ea1e7b7791c4d7d32354a126fa2f",
+      "runId": 53342474197,
+      "jobId": 165198012761,
+      "bytes": 105479,
+      "sha256": "0dbb6a942775915eba2102173fede1db53a6f7cffbe43f82ef81c1378f70d39d",
+      "observed": "178 entries: original 177 tests ran; missing helper import prevents 15 new test methods from executing.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/initial-red-53342474197-job-165198012761.log",
+      "conclusion": "failure",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    },
+    {
+      "sourceCommit": "32807fda46073bd0134505ac6deed3b6649eb98a",
+      "runId": 53342952951,
+      "jobId": 165199558082,
+      "bytes": 117202,
+      "sha256": "e03a983227228b2041200ca7889713ef9c03c81ba71edc3bbdeccac854aa57c8",
+      "observed": "195 tests: original 177 and first 15 audit tests pass; nine errors across three added historical-binding methods/subcases for absent interfaces.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/history-red-53342952951-job-165199558082.log",
+      "conclusion": "failure",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    },
+    {
+      "sourceCommit": "7bf6c27cbe3485a6796ac67b3c5a20a981dcd305",
+      "runId": 53344612368,
+      "jobId": 165204842386,
+      "bytes": 113219,
+      "sha256": "2dde687783da7ddc5195845f89d58f387bf0e4bcff6acf7d48111cd945b26288",
+      "observed": "195 tests in 63.560 seconds: exactly five assertion failures, zero errors. Three checkpoint numeric-type aliases and two nonfinite JSON float-overflow subcases.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/strict-red-53344612368-job-165204842386.log",
+      "conclusion": "failure",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    }
+  ]
+}

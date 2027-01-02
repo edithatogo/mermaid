@@ -9,9 +9,26 @@ These canonical `- [ ] **Track: ...**` entries are discoverable by Conductor's
 blocked work and records the reason in each track's `metadata.json` and plan.
 
 - [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight original infrastructure tasks and their historical qualification evidence are preserved.
-- [~] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). T02-09–12 now require the existing production Usecase implementation. The earlier Carepath qualification at `031ca2280acb34db2d10986f07a89b50ec4dd523` remains [historical evidence](./acceptance/reconciliation-20270101/README.md).
-- [~] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). T03-09–10 require real Usecase rendering and full measurements, including composite actors and external labels. Prior Carepath measurements remain historical.
-- [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). T04-07–09 require actual Usecase provider execution and current source-bound acceptance. Portable-overlay tasks T04-10–12 remain outside installed scope.
+- [x] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). Installed tasks qualified at `c10f6514762ce7debdadac62f5f8052945245b85` in native run `53319876297`. Historical evidence and separate protected receiving are preserved.
+- [x] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). Installed tasks qualified at `c10f6514762ce7debdadac62f5f8052945245b85` in native run `53319876297`. Historical evidence and separate protected receiving are preserved.
+- [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). Installed tasks qualified at `c10f6514762ce7debdadac62f5f8052945245b85` in native run `53319876297`. Portable-overlay tasks T04-10–12 remain pending. Historical evidence and separate protected receiving are preserved.
+
+## Current qualified Usecase checkpoint
+
+Native run `53319876297` verified all 39 installed tasks at source `c10f6514762ce7debdadac62f5f8052945245b85`
+(tree `ddf224648d250c72da1c66a7a07ab701ac88d88e`) and passed independent archive admission.
+T02-09–12, T03-09–10 and T04-07–09 are complete against that exact checkpoint.
+The original 30 infrastructure tasks and all earlier successes and failures remain preserved.
+
+Actual provider phase acceptance remains bound to run `53306564930` and the unchanged
+Usecase archive. This fresh run is a completed-checkpoint replay; it did not call a provider.
+Track 04 remains in progress for portable-overlay tasks T04-10–12.
+
+Qualified native checkpoint only; this later record commit, protected Mermaid receiving and the rcagent gitlink require separate current checks.
+
+[Source-bound acceptance evidence](./acceptance/usecase-receiving-20270102/canonical-closeout-20270103/README.md)
+
+### Historical receiving position before this checkpoint
 
 Current qualification state: 30 earlier infrastructure qualifications are preserved;
 the nine active production contracts are pending qualification against Usecase.
@@ -56,4 +73,4 @@ Completed diagram tracks are retained under `conductor/tracks/archive/`. Archivi
 
 - [x] **Track: diagram_carepath_20270102_7a5e486a** — carepath. [Track](./tracks/archive/diagram_carepath_20270102_7a5e486a/index.md) · [Accepted capability](./capabilities.json)
 
-- [ ] **Track: diagram_usecase_20270102_78011916** — usecase. [Track](./tracks/diagram_usecase_20270102_78011916/index.md)
+- [x] **Track: diagram_usecase_20270102_78011916** — usecase. [Track](./tracks/archive/diagram_usecase_20270102_78011916/index.md) · [Accepted capability](./capabilities.json)

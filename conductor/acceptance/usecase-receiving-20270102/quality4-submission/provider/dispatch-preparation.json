@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "invocationId": "actual-quality-provider4",
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "requestPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/concurrent-quality3-audit-20270102/native/53294044877/selected/runtime/provider-requests/dd71dc2f2e324ffdbdb2fec126ca624f/request.json",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "requestBytes": 798073,
+  "receivingHead": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "observedAt": "2027-01-02T12:10:42.292842+00:00",
+  "providerTool": "collaboration.followup_task",
+  "providerTask": "/root/quality_provider1",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "providerCostScope": "Existing authorized collaboration provider; no paid external provider or model override",
+  "status": "prepared_for_actual_dispatch",
+  "phase": "quality",
+  "attempt": 4,
+  "priorQualityAttempts": 3,
+  "maxQualityAttempts": 5,
+  "productionAcceptance": false,
+  "dispatchAttempt": {
+    "observedAt": "2027-01-02T12:13:34.907136+00:00",
+    "tool": "collaboration.followup_task",
+    "result": "agent thread limit reached",
+    "executed": false
+  }
+}

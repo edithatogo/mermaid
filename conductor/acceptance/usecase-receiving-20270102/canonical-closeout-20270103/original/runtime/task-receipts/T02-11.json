@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-11",
+  "taskDigest": "c803eba951f53eb817958e8f82af72074935cd9151701e84362392a472dd71e6",
+  "at": "2027-01-02T15:52:23.716821+00:00",
+  "status": "pass",
+  "inputs": {
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts": "aca0922c04ae1c1a98ecf1b75461ef0723c82ca7b26980373656694361ef6650",
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts": "5f254df0e575f10c66e821a11ce0754a1d44a8504bf8b1d751f571459318c21b",
+    "pnpm-lock.yaml": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+    "packages/mermaid/tsconfig.json": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+    "packages/mermaid/tsconfig.validation.json": "68442f7a35f0eb2012ee452c9a9de4995741740000b6ea560027ea82fa24429a",
+    "tsconfig.json": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3",
+    "packages/mermaid/src/config.ts": "a2dcc81b3764fec09626dc5a13f97c2bdd860378d6c06e9894357b4af2e87d9e",
+    "packages/mermaid/src/defaultConfig.ts": "ca856a9d585d0954a750c8aa3187896c0b7135605e7706ff97eae4743032d7b3",
+    "packages/mermaid/src/config.type.ts": "85eb7d673167e8c0cf5aa1754e0252727f1e1a12824270353f35cd60860de67e",
+    "packages/mermaid/src/schemas/config.schema.yaml": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977",
+    "packages/mermaid/src/utils.ts": "4880a24ada719172bc45652cefa9a2defd6e8aaeba9ebbd7862108dd930baca9",
+    "packages/mermaid/src/diagrams/common": "af73efa725242ef41fcaf1c33652eaf1961a46eabb7cfb6a2df9c9c1b7571d7c",
+    "packages/mermaid/src/tests/setup.ts": "f018849def19f620b8e849ba9bc245e396c017e3e3917e959453d1bddd38a6aa",
+    "packages/parser/package.json": "6ff662b18dd1642e86493ee7b4f77aef2ca20600aff770bb5ac63eb748f207d9",
+    "packages/parser/scripts/prepack.ts": "9755fa9d0972042c400c99350bec82b714fc0a709c99915926f9110750e32434",
+    "packages/parser/api-extractor.json": "1be27396423cf07c727261e8ddc881f71d3116079b2db74c1e49f8c15cf9e5dc",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9",
+    "scripts/tsc-check.ts": "14178e6cfcbed898a65369a1dbd691807386ef8bcbc6c43b90e564d96680bbf1"
+  },
+  "reads": {
+    "conductor/code_styleguides/db-state-isolation.md": "1be17bfa2d4f5f8f49c44598dfefeae22cda4320846c6d7beb83dfac96c5159e",
+    "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+    "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+    "packages/mermaid/src/diagrams/common/parser/runChevrotainParse.ts": "ed40aa9049b1d752bb802fa5be905d0fe0bf9c574a7cb9c44e9df23aae639f01",
+    "packages/mermaid/src/diagrams/common/common.ts": "bf6a0cc85de418bb8171735a7317fd7e84f8ad79f4e975e378130f11728efb67",
+    "packages/mermaid/src/diagrams/common/commonDb.ts": "cb83451b20ab88b7dbaa931c0c9c7c9ff1aad1b3256b9937f0a0318db9f1c9a8",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts": "e4ed59eb9f10e8f1f0dffdd94dc581c1edbfd3daab7da28942a1d4f7c5e1b71e",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9"
+  },
+  "outputs": {
+    "packages/mermaid/src/diagrams/usecase/usecaseDb.ts": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.chevrotain.ts": "2036cf116eb644775e37496073222bbc4611acd1e6725a2606aacc4d92e3571f",
+    "packages/mermaid/src/diagrams/usecase/validation/adapter.ts": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+    "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts": "8598127cf98a3591e25c37c0f0f6dce5009571d9c3fd0b9274736a2241c3d486",
+    "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts": "2a51e44fc3b94e296bada147c98e77e50c797a08ff85a35200b5c81fb8567283",
+    "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts": "fb534a7ab4077c10b595f79edb7e9271adfe1e4ca9a0a9cffa2ce42097b7df1e",
+    "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts": "91dd372fc07171159b6729ab1b26c0df4043fda5f47380213441b0aefad7496b",
+    "packages/mermaid/src/diagrams/usecase/validation/cases.ts": "764de2efb0075f1564421f7d8fcd13602febb68a25dea3cbbccea3602767de06"
+  },
+  "testFirstRun": {
+    "argv": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "--config",
+      "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+      "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+      "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 122\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m8 passed\u001b[39m\u001b[22m\u001b[90m (8)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:52:24\n\u001b[2m   Duration \u001b[22m 1.86s\u001b[2m (transform 684ms, setup 39ms, import 847ms, tests 133ms, environment 606ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "Instance state isolation"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t Instance state isolation\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/grammar.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m11 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[33m 426\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m11 skipped\u001b[39m\u001b[90m (13)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:52:26\n\u001b[2m   Duration \u001b[22m 649ms\u001b[2m (transform 73ms, setup 0ms, import 96ms, tests 426ms, environment 0ms)\u001b[22m\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts"
+      ],
+      "exitCode": 0,
+      "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 129\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m8 passed\u001b[39m\u001b[22m\u001b[90m (8)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:52:27\n\u001b[2m   Duration \u001b[22m 1.99s\u001b[2m (transform 720ms, setup 42ms, import 896ms, tests 140ms, environment 656ms)\u001b[22m\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/parser/tsconfig.json",
+        "--emitDeclarationOnly"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/mermaid/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/mermaid/tsconfig.validation.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "test:check:tsc"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> node --import tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-fZy6JJ/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-fZy6JJ/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-fZy6JJ/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 5s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n03:53:13 PM - Projects in this build: \n    * tsconfig.json\n\n03:53:13 PM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n03:53:13 PM - Building project 'tsconfig.json'...\n\n",
+      "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-fZy6JJ\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-fZy6JJ/dist/pack-JvWfMW\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-fZy6JJ/dist/pack-EEGUmz\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-fZy6JJ/dist/pack-tOiD36\n... creating /tmp/mermaid-tsc-check-fZy6JJ/package.json\n... creating /tmp/mermaid-tsc-check-fZy6JJ/tsconfig.json\n... creating /tmp/mermaid-tsc-check-fZy6JJ/src/index.ts\n... in /tmp/mermaid-tsc-check-fZy6JJ\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-fZy6JJ\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-fZy6JJ/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-fZy6JJ/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-fZy6JJ/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-fZy6JJ/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-fZy6JJ\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n"
+    }
+  ],
+  "diagnostics": []
+}

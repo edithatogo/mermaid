@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "status": "response_received",
+  "diagramAccepted": false,
+  "diagramId": "usecase",
+  "stage": "quality",
+  "requestSha256": "77b397eccd8bf8f44fb05a535a475da0f95ce86369480dea870f75d56bcc904a",
+  "responseSha256": "e4b000d88890c74f20c7ffbf4a7c13ddad7ec133676b8476a72df6734472c626",
+  "startedAt": "2027-01-02T20:33:21.526Z",
+  "finishedAt": "2027-01-02T20:33:21.593Z",
+  "provider": {
+    "kind": "command",
+    "executable": "python3",
+    "commandSha256": "bf903b8a8769506ec8cba50132c095c748087b624bbc5c6ddd6b74ebdc347d3a"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/quality4_receiving_audit",
+  "sealedAt": "2027-01-02T13:47:54.963031+00:00",
+  "verdict": "APPROVED_FOR_NATIVE_QUALITY4_SUBMISSION_WITHIN_RECEIVING_AND_PROVENANCE_SCOPE",
+  "responseAndEnvelopeReview": {
+    "path": "evidence/quality4-receiving-audit-20270102/final-envelope-review.json",
+    "bytes": 7120,
+    "sha256": "6f2394865f558c408a40519ec51a10ca97fca2583f369b109c30e368ff4c4e17"
+  },
+  "sharedTypedLintReview": {
+    "path": "evidence/quality4-receiving-audit-20270102/shared-typed-lint-review.json",
+    "bytes": 2913,
+    "sha256": "9dfe13dc70e42d99fa3661d3755dcd76aa6e54c262d2b181740807598025eb68"
+  },
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "rawResponseSha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f",
+  "envelopeSha256": "8980b21722710edb8c09e0f088637a54a842f7f078a715de833374f00b1cc265",
+  "providerCompletedAt": "2027-01-02T13:43:58.116226Z",
+  "phase": "quality",
+  "pendingAttempt": 4,
+  "maximumAttempts": 5,
+  "consumedBeforeResume": 3,
+  "providerPreimagesExact": 62,
+  "completeProposedFiles": 5,
+  "newProposedFilesStillAbsent": 3,
+  "providerProductionPreapplied": false,
+  "pureNativeWorkerAndMediatorValidationPassed": true,
+  "providerArtifactIndexVerifiedFiles": 455,
+  "originalFailedAndSuccessfulReceiptsRetained": true,
+  "protectedAcceptanceNotCertified": true,
+  "findings": [],
+  "scopeLimits": [
+    "This review approves the request/proposal/provenance/envelope/control bindings and the shared test correction, not production geometry semantics or programme completion.",
+    "Independent geometry/source-panel review remains a separate receiving requirement.",
+    "Local full-rule ESLint was SIGKILLed, not passed; native GitHub lint remains required.",
+    "Actual quality4 provider consumption, ordered gates, all-39 task receipts and protected receiving remain pending."
+  ],
+  "serialization": {
+    "rawProviderSha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f",
+    "envelopeSha256": "8980b21722710edb8c09e0f088637a54a842f7f078a715de833374f00b1cc265",
+    "rootCompactCanonicalSha256": "da079d2378d6fef3a311696c1b52724c1033d962c0c37ce3fc386a2ba9f06961",
+    "mediatorCanonicalProposal": {
+      "bytes": 64545,
+      "sha256": "2935b6b14037c208a8605244c4f06d3a2ca5b1935e69b36b789278c5a4a37939"
+    },
+    "expectedMediatorStdout": {
+      "bytes": 64546,
+      "sha256": "4c2e4ac87437635a112a5210a25f51682cb23b0c52b08a39f1b29ebb87f09db1"
+    },
+    "note": "Canonical/STDOUT values are calculated expectations, not native execution receipts."
+  }
+}

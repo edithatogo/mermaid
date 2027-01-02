@@ -1,0 +1,193 @@
+{
+  "createdAt": "2027-01-02T13:49:01.495340+00:00",
+  "reviewer": "/root/geometry_contract",
+  "verdict": "No blocking geometry finding within the reviewed production source and retained native diagnostic scope; proceed to mandatory native qualification.",
+  "blockingFindings": [],
+  "nativeAcceptance": false,
+  "receivingOrProviderFilesChanged": false,
+  "reviewScope": "Exact five-file frozen provider4 v6 proposal, original source preimages, focused regression receipts, native module bindings and retained diagnostic captures. No browser rerun, full matrix, build, provider response consumption or publication.",
+  "rawResponse": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/response-proposal.json",
+    "sha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f"
+  },
+  "sourceIndex": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/final-source-index.json",
+    "sha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248"
+  },
+  "providerArtifactIndex": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/artifact-index.json",
+    "sha256": "7e75e63f07175109f7d8965b934700197127dcc73d4992bcd7a5fda66ecba113",
+    "verifiedEntries": 455,
+    "verifiedBytes": 20020916
+  },
+  "sourceFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946",
+      "previousSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 14498,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2",
+      "previousSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 18090,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "1d22e383a118fe48f9f4c909e831b78528a2d788ab0f14f1fabff3cfd3f48331",
+      "previousSha256": null,
+      "bytes": 13907,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2",
+      "previousSha256": null,
+      "bytes": 6706,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "b0764b6cc4ae903dded533e003da695ed01b1be27f7f76bf19cf3c64b8d79574",
+      "previousSha256": null,
+      "bytes": 8134,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    }
+  ],
+  "sourceAssessment": [
+    {
+      "topic": "Missing cross support",
+      "finding": "Final helper replaces the fragile 0.01-unit marker normal difference with a span bounded by 0.25 and half the primitive length. It rejects observed disconnected-subpath jumps whose chord exceeds traversed arc distance plus 1e-4. The same inward native witnesses and 1e-4 co-forward pool remain. Exact retained v5 replay now measures both cross tips; Float32 regression discriminates old/new source."
+    },
+    {
+      "topic": "Complete measured support face",
+      "finding": "The production helper retains separated native-painted forward tips and tests clipped-face extremities. It only adds the midpoint when an actual native fill/stroke hit succeeds. It does not assume a filled segment between disconnected cross tips. Both near-corner generation and side refinement retain native clipping/hit checks."
+    },
+    {
+      "topic": "Marker transform and style",
+      "finding": "Actual local marker references and computed marker disabling are respected. Native markerUnits enum 2 applies stroke width; enum 1 uses user-space units. Ref point, viewport scaling, preserveAspectRatio, clipping and auto orientation are applied. Nested or transformed marker primitives fail visibly rather than using a proxy."
+    },
+    {
+      "topic": "Node contact and filled interiors",
+      "finding": "Attachment correction uses the actual rendered terminal, not nominal data-points. Explicit outline mode uses a visible stroke centerline where available and actual fill contour otherwise. It does not extend through a filled interior to call an inward miss attached. Existing default paint intersection/cache behavior remains unchanged."
+    },
+    {
+      "topic": "Residual and normal repair",
+      "finding": "All measured contacts are evaluated and the worst separation drives repair; a wide support face gets a contour-derived lead. Rebuilt native edges are remeasured and residual displacement updates requested ports. Existing two-reconstruction bound and visible failure remain; no iteration increase was used to obtain the final receipts."
+    },
+    {
+      "topic": "Thresholds and errors",
+      "finding": "The production hand-drawn repair trigger is 1.75 px, below the unchanged external 2 px endpoint-plus-error limit. The proposal changes no sampler, geometry error cap, gate, attempt count, catalogue or deadline. The separately reviewed shared sampler remains cf935ea3 and charges marker witness movement. Offline recomputation reproduces every retained endpoint distance and error exactly."
+    },
+    {
+      "topic": "Source/evidence integrity",
+      "finding": "All five response contents equal frozen candidate bytes and verified base preimages. Native helper modules exactly equal native TypeScript type stripping plus disclosed import aliases; the archived renderer change is only assigning the actual repair export. All three capture reports bind all four served candidate assets to those exact bytes."
+    },
+    {
+      "topic": "Regression preservation",
+      "finding": "Final receipt verifies 49 passes and 0 skips, comprising 19 added cases and 30 unchanged attachment/cache cases. Three original test files remain byte-identical. Native Float32 discriminator is retained RED 11 passes/1 failure then GREEN 12/12; exact final formatted sources also have 49/49 runtime evidence."
+    }
+  ],
+  "nativeMetrics": [
+    {
+      "fixture": "contact-primitives",
+      "seed": 1,
+      "method": "retained SVG remeasurement without redraw",
+      "svgSha256": "bee1a6f983785d5d5c94e8b0481c372735cd0c0845e20abd9e2c57f24d6d54be",
+      "sampleSha256": "e1fada5d5d2e1f8214e5d81190f7bedf025a2a28977dc69a1be4ebae6ebc7864",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 0.8769424149585373,
+      "maximumMarkerErrorPx": 0.02397518942531906,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0
+    },
+    {
+      "fixture": "contact-primitives",
+      "seed": 17,
+      "method": "retained SVG remeasurement without redraw",
+      "svgSha256": "73474c07d0ed8da34cd380b53676f68997f5c7a5a89018ce10da01987bf08075",
+      "sampleSha256": "f1541d57a65cf29b82a2a0b5c560933adf6bb173f9caccb2a75228c30003be8a",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 1.1110353297592888,
+      "maximumMarkerErrorPx": 0.02397518942531909,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0
+    },
+    {
+      "fixture": "contact-primitives",
+      "seed": 12345,
+      "method": "retained SVG remeasurement without redraw",
+      "svgSha256": "42b4e56c42e4d8c55a2f708da38713392f5abe27446b0e81ce8b550cb86376ad",
+      "sampleSha256": "4099511f27c6ea94b42a47124495de9b4c89c78786dd432901de4772db87de1b",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 0.8503049211908646,
+      "maximumMarkerErrorPx": 0.023975189425318896,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0
+    },
+    {
+      "fixture": "contact-primitives",
+      "seed": 20261118,
+      "method": "same-seed retry after previous browser target crash",
+      "svgSha256": "b82fa08e20cc1ca2467cc1ae49edacdbcdb77fb331d7af9be23d4a5cae95707d",
+      "sampleSha256": "fe0675c47c14564e051819dce7bc736a0ee3775cad80ea9ca9e33877dcd5f67e",
+      "nodeCount": 3,
+      "edgeCount": 7,
+      "labelCount": 3,
+      "endpointCount": 14,
+      "maximumCombinedPx": 1.0361471351698799,
+      "maximumMarkerErrorPx": 0.02397518942531897,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0
+    },
+    {
+      "fixture": "03-actor-variants",
+      "seed": 1,
+      "method": "single declared native render",
+      "svgSha256": "7945144a2656794224387fba7d0436df5c92cf7c08b43a5c9a6452871231082c",
+      "sampleSha256": "ad9859b89b21ffa001e0580acc38ca053aaee3f802b67e752c7df95d7324cb4d",
+      "nodeCount": 6,
+      "edgeCount": 5,
+      "labelCount": 8,
+      "endpointCount": 10,
+      "maximumCombinedPx": 0.6504118595525874,
+      "maximumMarkerErrorPx": 0,
+      "diagnosticCount": 0,
+      "unsupportedCount": 0
+    }
+  ],
+  "independentOfflineVerification": {
+    "commandReceipt": "verify-native-bindings.receipt.json",
+    "exitCode": 0,
+    "seconds": 1.6561960680046468,
+    "recomputedEndpoints": 66,
+    "passingRetainedCaptures": 5,
+    "earlierV5DriftStillRejectedPx": 4.114014231538139,
+    "newBrowserOrRendererRuns": 0
+  },
+  "retainedFailuresAndLimits": [
+    "The auxiliary 0.001 px coincidence assertion remains false at 0.0056211598248834755 px, while the two measured cross tips are present. This measures the remaining approximation between native short edge tangent and authored marker orientation; it is not the 2 px endpoint gate. The failed assertion remains indexed.",
+    "Original v6 seed 17 unsupported-marker witness and seed 20261118 browser-target crash remain recorded. Final seeds 1, 17, 12345 use byte-identical retained SVG remeasurement with the reviewed shared sampler; only the crashed 20261118 case was retried at unchanged configuration. The prior crash cause is not independently proved beyond the retained process timing.",
+    "The tangent-span/chord guard supports the measured built-in marker primitives and does not establish arbitrary SVG subpath topology or curve tangents. Unsupported marker transforms remain explicit failures.",
+    "The five captures are bounded diagnostics, not the full native 56-cell matrix, accessibility/contrast/security qualification, grammar/performance, bundle, lint or typecheck. The final native controller and task gates remain mandatory.",
+    "The original hosted random Manage invalid-region failure cannot be reconstructed from a missing original SVG. The canonical actor fixture at declared seed 1 now passes this bounded check, but no claim is made that the old random predicate was independently identified.",
+    "Focused tests include declared analytic browser stand-ins; actual browser evidence is separately bound to Chromium 159.0.8154.6. Python 3.12 evidence is not labelled as Python 3.14 acceptance."
+  ]
+}

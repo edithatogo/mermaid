@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "startedAt": "2027-01-02T12:03:28.586498Z",
+  "diagramId": "usecase",
+  "stage": "quality",
+  "timeoutSeconds": 110,
+  "mode": "deferred"
+}

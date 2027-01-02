@@ -1,0 +1,49 @@
+{
+  "kind": "focused-production-attachment-vitest",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.related.config.mts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/related-contacts-green.vitest.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay",
+  "startedAt": "2027-01-02T12:34:16.994164Z",
+  "completedAt": "2027-01-02T12:34:31.548000Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "nativeAcceptance": false,
+  "sourceIdentities": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "860d722a486d71f9101c47d1086e15faae03bc74ff1248c296ffbb1116c8c694"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "9d511d2426e2eb5a8075e8b97d14d5ef8ce76f1fb7baa999cc61b508e0547a4e"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "4036acc8cb59455ad2420f2db4eae890ce1b3f2a1453352525a6d04adc95f797"
+    }
+  ],
+  "moduleMocks": [
+    "production edge builder only; native browser support is separate"
+  ],
+  "measurementStandIns": [
+    "SVG getScreenCTM",
+    "SVG geometry length/point/fill/stroke"
+  ],
+  "roughGenerator": "Not invoked in this unit receipt",
+  "nativeBrowserGeometry": false,
+  "totalTests": 36,
+  "passedTests": 36,
+  "failedTests": 0,
+  "pendingTests": 0,
+  "logSha256": "3da9a81ac3d510f245a939c34d4a13322ffa49c59e59f0afdc63dfecfb8a7dc7",
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+}

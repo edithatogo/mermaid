@@ -1,0 +1,1050 @@
+﻿2027-01-02T19:12:10.8597297Z Current runner version: '2.338.2'
+2027-01-02T19:12:10.8617775Z ##[group]Runner Image Provisioner
+2027-01-02T19:12:10.8618679Z Hosted Compute Agent
+2027-01-02T19:12:10.8619211Z Version: 20261216.650
+2027-01-02T19:12:10.8619772Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-02T19:12:10.8620387Z Build Date: 2026-12-16T19:58:31Z
+2027-01-02T19:12:10.8620932Z Worker ID: {0d134037-bc21-4921-a2df-54278f51e01a}
+2027-01-02T19:12:10.8621557Z Region: westus2
+2027-01-02T19:12:10.8622041Z Cloud: Azure
+2027-01-02T19:12:10.8622507Z ##[endgroup]
+2027-01-02T19:12:10.8623600Z ##[group]Operating System
+2027-01-02T19:12:10.8624439Z Ubuntu
+2027-01-02T19:12:10.8625060Z 26.04.1
+2027-01-02T19:12:10.8625531Z LTS
+2027-01-02T19:12:10.8625984Z ##[endgroup]
+2027-01-02T19:12:10.8626449Z ##[group]Runner Image
+2027-01-02T19:12:10.8626935Z Image: ubuntu-26.04
+2027-01-02T19:12:10.8627448Z Version: 20261220.41.1
+2027-01-02T19:12:10.8628622Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T19:12:10.8629923Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-02T19:12:10.8630701Z ##[endgroup]
+2027-01-02T19:12:10.8631708Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T19:12:10.8633493Z Contents: read
+2027-01-02T19:12:10.8634263Z Metadata: read
+2027-01-02T19:12:10.8634731Z ##[endgroup]
+2027-01-02T19:12:10.8636409Z Secret source: Actions
+2027-01-02T19:12:10.8637313Z Cache mode: write
+2027-01-02T19:12:10.8637856Z Prepare workflow directory
+2027-01-02T19:12:10.8958695Z Prepare all required actions
+2027-01-02T19:12:10.9015243Z Getting action download info
+2027-01-02T19:12:11.3350522Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2027-01-02T19:12:11.5755576Z Download action repository 'actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a' (SHA:1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a)
+2027-01-02T19:12:12.5967453Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+2027-01-02T19:12:12.9338036Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T19:12:13.3525536Z Complete job name: Installed plan, live Chromium and source-bound task receipts
+2027-01-02T19:12:13.4216270Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2027-01-02T19:12:13.4216784Z with:
+2027-01-02T19:12:13.4216957Z   fetch-depth: 0
+2027-01-02T19:12:13.4217135Z   submodules: recursive
+2027-01-02T19:12:13.4217338Z   persist-credentials: false
+2027-01-02T19:12:13.4217546Z   repository: edithatogo/mermaid
+2027-01-02T19:12:13.4219746Z   token: ***
+2027-01-02T19:12:13.4219930Z   ssh-strict: true
+2027-01-02T19:12:13.4220102Z   ssh-user: git
+2027-01-02T19:12:13.4220269Z   clean: true
+2027-01-02T19:12:13.4220456Z   sparse-checkout-cone-mode: true
+2027-01-02T19:12:13.4220681Z   fetch-tags: false
+2027-01-02T19:12:13.4220864Z   show-progress: true
+2027-01-02T19:12:13.4221044Z   lfs: false
+2027-01-02T19:12:13.4221212Z   set-safe-directory: true
+2027-01-02T19:12:13.4221516Z env:
+2027-01-02T19:12:13.4221676Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:12:13.4221852Z   GOMAXPROCS: 2
+2027-01-02T19:12:13.4222022Z ##[endgroup]
+2027-01-02T19:12:13.5097171Z Syncing repository: edithatogo/mermaid
+2027-01-02T19:12:13.5098933Z ##[group]Getting Git version info
+2027-01-02T19:12:13.5099443Z Working directory is '/home/runner/work/mermaid/mermaid'
+2027-01-02T19:12:13.5100170Z [command]/usr/bin/git version
+2027-01-02T19:12:13.5144796Z git version 2.56.1
+2027-01-02T19:12:13.5153098Z ##[endgroup]
+2027-01-02T19:12:13.5166520Z Temporarily overriding HOME='/home/runner/work/_temp/6126625c-3d8a-4920-9393-aecdcfa800c9' before making global git config changes
+2027-01-02T19:12:13.5167479Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T19:12:13.5171014Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mermaid/mermaid
+2027-01-02T19:12:13.6000442Z Deleting the contents of '/home/runner/work/mermaid/mermaid'
+2027-01-02T19:12:13.6003558Z ##[group]Initializing the repository
+2027-01-02T19:12:13.6008271Z [command]/usr/bin/git init /home/runner/work/mermaid/mermaid
+2027-01-02T19:12:13.8676741Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T19:12:13.8677526Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T19:12:13.8677969Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T19:12:13.8678345Z hint: call:
+2027-01-02T19:12:13.8678513Z hint:
+2027-01-02T19:12:13.8678815Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T19:12:13.8679081Z hint:
+2027-01-02T19:12:13.8679373Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T19:12:13.8679768Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T19:12:13.8680076Z hint:
+2027-01-02T19:12:13.8680258Z hint: 	git branch -m <name>
+2027-01-02T19:12:13.8680452Z hint:
+2027-01-02T19:12:13.8680712Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T19:12:13.8691259Z Initialized empty Git repository in /home/runner/work/mermaid/mermaid/.git/
+2027-01-02T19:12:13.8701762Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/mermaid
+2027-01-02T19:12:13.9541382Z ##[endgroup]
+2027-01-02T19:12:13.9541949Z ##[group]Disabling automatic garbage collection
+2027-01-02T19:12:13.9546053Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T19:12:13.9841583Z ##[endgroup]
+2027-01-02T19:12:13.9841932Z ##[group]Setting up auth
+2027-01-02T19:12:13.9848698Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T19:12:13.9877931Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T19:12:14.0324250Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T19:12:14.0351841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T19:12:14.0595852Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T19:12:14.1362015Z ##[endgroup]
+2027-01-02T19:12:14.1362867Z ##[group]Fetching the repository
+2027-01-02T19:12:14.1372259Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2027-01-02T19:12:36.3704694Z From https://github.com/edithatogo/mermaid
+2027-01-02T19:12:36.3705520Z  * [new branch]            conductor/context-preparation-20270102 -> origin/conductor/context-preparation-20270102
+2027-01-02T19:12:36.3706605Z  * [new branch]            conductor/mermaid-plan-20261231 -> origin/conductor/mermaid-plan-20261231
+2027-01-02T19:12:36.3707577Z  * [new branch]            conductor/production-completion-usecase-20270102 -> origin/conductor/production-completion-usecase-20270102
+2027-01-02T19:12:36.3708594Z  * [new branch]            conductor/runtime-artifact-audit-20270102 -> origin/conductor/runtime-artifact-audit-20270102
+2027-01-02T19:12:36.3709498Z  * [new branch]            conductor/usecase-attachment-spine-red-20270102 -> origin/conductor/usecase-attachment-spine-red-20270102
+2027-01-02T19:12:36.3710721Z  * [new branch]            conductor/usecase-provider2-qualification-20270102 -> origin/conductor/usecase-provider2-qualification-20270102
+2027-01-02T19:12:36.3711572Z  * [new branch]            develop    -> origin/develop
+2027-01-02T19:12:36.3712362Z  * [new branch]            docs/pedigree-community-integration-20270102 -> origin/docs/pedigree-community-integration-20270102
+2027-01-02T19:12:36.3714117Z  * [new branch]            docs/rcagent-investigation-integrations-20261228 -> origin/docs/rcagent-investigation-integrations-20261228
+2027-01-02T19:12:36.3715135Z  * [new branch]            feat/bowtie-v13-bounded-20261228 -> origin/feat/bowtie-v13-bounded-20261228
+2027-01-02T19:12:36.3716105Z  * [new branch]            fix/bpmn-message-event-endpoints-20261228 -> origin/fix/bpmn-message-event-endpoints-20261228
+2027-01-02T19:12:36.3717056Z  * [new branch]            fix/bpmn-message-membership-20270101 -> origin/fix/bpmn-message-membership-20270101
+2027-01-02T19:12:36.3717990Z  * [new branch]            review/bpmn-successor-base-20270101 -> origin/review/bpmn-successor-base-20270101
+2027-01-02T19:12:36.3719102Z  * [new branch]            test/domainstorytelling-continuations-20261228 -> origin/test/domainstorytelling-continuations-20261228
+2027-01-02T19:12:36.3721621Z [command]/usr/bin/git branch --list --remote origin/conductor/runtime-artifact-audit-20270102
+2027-01-02T19:12:36.3748537Z   origin/conductor/runtime-artifact-audit-20270102
+2027-01-02T19:12:36.3758781Z [command]/usr/bin/git rev-parse refs/remotes/origin/conductor/runtime-artifact-audit-20270102
+2027-01-02T19:12:36.3784703Z 7bf6c27cbe3485a6796ac67b3c5a20a981dcd305
+2027-01-02T19:12:36.3788233Z ##[endgroup]
+2027-01-02T19:12:36.3788826Z ##[group]Determining the checkout info
+2027-01-02T19:12:36.3789604Z ##[endgroup]
+2027-01-02T19:12:36.3794277Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T19:12:36.3934717Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T19:12:36.3953368Z ##[group]Checking out the ref
+2027-01-02T19:12:36.3954405Z [command]/usr/bin/git checkout --progress --force -B conductor/runtime-artifact-audit-20270102 refs/remotes/origin/conductor/runtime-artifact-audit-20270102
+2027-01-02T19:12:36.7501743Z Switched to a new branch 'conductor/runtime-artifact-audit-20270102'
+2027-01-02T19:12:36.7506330Z branch 'conductor/runtime-artifact-audit-20270102' set up to track 'origin/conductor/runtime-artifact-audit-20270102'.
+2027-01-02T19:12:36.7540745Z ##[endgroup]
+2027-01-02T19:12:36.7541234Z ##[group]Setting up auth for fetching submodules
+2027-01-02T19:12:36.7546695Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T19:12:36.7586725Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2027-01-02T19:12:36.7618040Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2027-01-02T19:12:36.7649611Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-15080672@github.com:
+2027-01-02T19:12:36.7678153Z ##[endgroup]
+2027-01-02T19:12:36.7678666Z ##[group]Fetching submodules
+2027-01-02T19:12:36.7681256Z [command]/usr/bin/git submodule sync --recursive
+2027-01-02T19:12:36.7944665Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --recursive
+2027-01-02T19:12:36.8182624Z Submodule 'conductor' (https://github.com/gemini-cli-extensions/conductor.git) registered for path '.agents/plugins/conductor'
+2027-01-02T19:12:36.8205794Z Cloning into '/home/runner/work/mermaid/mermaid/.agents/plugins/conductor'...
+2027-01-02T19:12:38.0708821Z Submodule path '.agents/plugins/conductor': checked out '6e8f9a860bcdd6a2c423473c12e745200688c633'
+2027-01-02T19:12:38.0741376Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2027-01-02T19:12:38.0975975Z Entering '.agents/plugins/conductor'
+2027-01-02T19:12:38.1921271Z ##[endgroup]
+2027-01-02T19:12:38.2517057Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T19:12:38.2543144Z 7bf6c27cbe3485a6796ac67b3c5a20a981dcd305
+2027-01-02T19:12:38.2564608Z ##[group]Removing auth
+2027-01-02T19:12:38.2565103Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T19:12:38.2585381Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T19:12:38.2820364Z Entering '.agents/plugins/conductor'
+2027-01-02T19:12:38.2870878Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T19:12:38.2891568Z http.https://github.com/.extraheader
+2027-01-02T19:12:38.2901951Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T19:12:38.4471786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T19:12:38.4711399Z Entering '.agents/plugins/conductor'
+2027-01-02T19:12:38.4758755Z ##[endgroup]
+2027-01-02T19:12:38.5190965Z ##[group]Run actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+2027-01-02T19:12:38.5191280Z with:
+2027-01-02T19:12:38.5191453Z   node-version: 24.24.0
+2027-01-02T19:12:38.5191664Z   always-auth: false
+2027-01-02T19:12:38.5191837Z   check-latest: false
+2027-01-02T19:12:38.5194124Z   token: ***
+2027-01-02T19:12:38.5194288Z env:
+2027-01-02T19:12:38.5194446Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:12:38.5194625Z   GOMAXPROCS: 2
+2027-01-02T19:12:38.5194791Z ##[endgroup]
+2027-01-02T19:12:38.6351181Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2027-01-02T19:12:38.6355389Z (node:2288) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T19:12:38.6356266Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T19:12:38.6357675Z ##[group]Environment details
+2027-01-02T19:12:39.4893505Z node: v24.24.0
+2027-01-02T19:12:39.4894149Z npm: 11.21.3
+2027-01-02T19:12:39.4894599Z yarn: 1.22.22
+2027-01-02T19:12:39.4895210Z ##[endgroup]
+2027-01-02T19:12:39.5033707Z ##[group]Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+2027-01-02T19:12:39.5034327Z with:
+2027-01-02T19:12:39.5034567Z   run_install: false
+2027-01-02T19:12:39.5034743Z   dest: ~/setup-pnpm
+2027-01-02T19:12:39.5034936Z   package_json_file: package.json
+2027-01-02T19:12:39.5035137Z   standalone: false
+2027-01-02T19:12:39.5035304Z env:
+2027-01-02T19:12:39.5035456Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:12:39.5035629Z   GOMAXPROCS: 2
+2027-01-02T19:12:39.5035796Z ##[endgroup]
+2027-01-02T19:12:39.5548857Z ##[group]Running self-installer...
+2027-01-02T19:12:39.8611952Z (node:2334) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T19:12:39.8612852Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T19:12:39.9785213Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2027-01-02T19:12:39.9852262Z Packages: +1
+2027-01-02T19:12:39.9852619Z +
+2027-01-02T19:12:40.3037131Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2027-01-02T19:12:40.4215232Z 
+2027-01-02T19:12:40.4215827Z dependencies:
+2027-01-02T19:12:40.4216353Z + pnpm 10.30.3 (12.31.0 is available)
+2027-01-02T19:12:40.4216591Z 
+2027-01-02T19:12:40.4236430Z Done in 732ms
+2027-01-02T19:12:40.4446194Z ##[endgroup]
+2027-01-02T19:12:40.4446653Z Installation Completed!
+2027-01-02T19:12:40.4543914Z ##[group]Run export EVIDENCE="$RUNNER_TEMP/mermaid-conductor-acceptance"
+2027-01-02T19:12:40.4544553Z [36;1mexport EVIDENCE="$RUNNER_TEMP/mermaid-conductor-acceptance"[0m
+2027-01-02T19:12:40.4544919Z [36;1mprintf '%s\n' "EVIDENCE=$EVIDENCE" >> "$GITHUB_ENV"[0m
+2027-01-02T19:12:40.4545204Z [36;1mmkdir -p "$EVIDENCE"[0m
+2027-01-02T19:12:40.4545434Z [36;1mtest "$(pnpm --version)" = '10.30.3'[0m
+2027-01-02T19:12:40.4545663Z [36;1m{[0m
+2027-01-02T19:12:40.4545846Z [36;1m  git rev-parse HEAD[0m
+2027-01-02T19:12:40.4546070Z [36;1m  git submodule status --recursive[0m
+2027-01-02T19:12:40.4546299Z [36;1m  node --version[0m
+2027-01-02T19:12:40.4546486Z [36;1m  npm --version[0m
+2027-01-02T19:12:40.4546844Z [36;1m  pnpm --version[0m
+2027-01-02T19:12:40.4547032Z [36;1m  python3 --version[0m
+2027-01-02T19:12:40.4547252Z [36;1m} 2>&1 | tee "$EVIDENCE/environment.log"[0m
+2027-01-02T19:12:40.4744053Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T19:12:40.4744436Z env:
+2027-01-02T19:12:40.4744613Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:12:40.4744801Z   GOMAXPROCS: 2
+2027-01-02T19:12:40.4745019Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T19:12:40.4745269Z ##[endgroup]
+2027-01-02T19:12:40.9990763Z 7bf6c27cbe3485a6796ac67b3c5a20a981dcd305
+2027-01-02T19:12:41.0254867Z  6e8f9a860bcdd6a2c423473c12e745200688c633 .agents/plugins/conductor (conductor-v0.4.1-18-g6e8f9a8)
+2027-01-02T19:12:41.0302449Z v24.24.0
+2027-01-02T19:12:41.0965969Z 11.21.3
+2027-01-02T19:12:41.3107580Z 10.30.3
+2027-01-02T19:12:41.3203920Z Python 3.14.4
+2027-01-02T19:12:41.3245881Z ##[group]Run bash scripts/bootstrap-conductor.sh 2>&1 | tee "$EVIDENCE/bootstrap.log"
+2027-01-02T19:12:41.3246428Z [36;1mbash scripts/bootstrap-conductor.sh 2>&1 | tee "$EVIDENCE/bootstrap.log"[0m
+2027-01-02T19:12:41.3246824Z [36;1mpython3 scripts/conductor-doctor.py --mode installed \[0m
+2027-01-02T19:12:41.3247150Z [36;1m  --report "$EVIDENCE/installed-doctor.json"[0m
+2027-01-02T19:12:41.3247498Z [36;1mpython3 scripts/conductor-task.py --check 2>&1 | tee "$EVIDENCE/catalog.log"[0m
+2027-01-02T19:12:41.3248017Z [36;1mpython3 scripts/generate-task-pages.py --check 2>&1 | tee "$EVIDENCE/task-pages.log"[0m
+2027-01-02T19:12:41.3248422Z [36;1mbash -n scripts/bootstrap-conductor.sh[0m
+2027-01-02T19:12:41.3248675Z [36;1mpython3 - <<'PY'[0m
+2027-01-02T19:12:41.3248865Z [36;1mimport hashlib[0m
+2027-01-02T19:12:41.3249049Z [36;1mimport json[0m
+2027-01-02T19:12:41.3249235Z [36;1mfrom pathlib import Path[0m
+2027-01-02T19:12:41.3249437Z [36;1m[0m
+2027-01-02T19:12:41.3249731Z [36;1mfor root in (Path('validation'), Path('conductor/acceptance/20261231'),[0m
+2027-01-02T19:12:41.3250080Z [36;1m             Path('conductor/acceptance/20270101'),[0m
+2027-01-02T19:12:41.3250356Z [36;1m             Path('conductor/acceptance/t02-20270101'),[0m
+2027-01-02T19:12:41.3250650Z [36;1m             Path('conductor/acceptance/production-20270101'),[0m
+2027-01-02T19:12:41.3250960Z [36;1m             Path('conductor/acceptance/carepath-20270101'),[0m
+2027-01-02T19:12:41.3251280Z [36;1m             Path('conductor/acceptance/reconciliation-20270101')):[0m
+2027-01-02T19:12:41.3251577Z [36;1m    inventory = root / 'sha256.json'[0m
+2027-01-02T19:12:41.3251834Z [36;1m    expected = json.loads(inventory.read_text())[0m
+2027-01-02T19:12:41.3252170Z [36;1m    actual_paths = {str(path.relative_to(root)) for path in root.rglob('*')[0m
+2027-01-02T19:12:41.3252507Z [36;1m                    if path.is_file() and path != inventory}[0m
+2027-01-02T19:12:41.3252844Z [36;1m    if not isinstance(expected, dict) or set(expected) != actual_paths:[0m
+2027-01-02T19:12:41.3253231Z [36;1m        raise SystemExit(f'{root}: evidence inventory is incomplete or stale')[0m
+2027-01-02T19:12:41.3253574Z [36;1m    for relative, digest in expected.items():[0m
+2027-01-02T19:12:41.3254244Z [36;1m        path = root / relative[0m
+2027-01-02T19:12:41.3254554Z [36;1m        if (path.is_symlink() or not path.resolve().is_relative_to(root.resolve())[0m
+2027-01-02T19:12:41.3254932Z [36;1m                or hashlib.sha256(path.read_bytes()).hexdigest() != digest):[0m
+2027-01-02T19:12:41.3255294Z [36;1m            raise SystemExit(f'{path}: retained evidence bytes changed')[0m
+2027-01-02T19:12:41.3255648Z [36;1m    print(f'{root}: verified {len(expected)} retained evidence files')[0m
+2027-01-02T19:12:41.3255922Z [36;1mPY[0m
+2027-01-02T19:12:41.3293925Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T19:12:41.3294250Z env:
+2027-01-02T19:12:41.3294411Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:12:41.3294606Z   GOMAXPROCS: 2
+2027-01-02T19:12:41.3294821Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T19:12:41.3295315Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T19:12:41.3295601Z ##[endgroup]
+2027-01-02T19:12:41.3875584Z {
+2027-01-02T19:12:41.3875813Z   "schemaVersion": 1,
+2027-01-02T19:12:41.3876033Z   "status": "verified",
+2027-01-02T19:12:41.3876351Z   "pinnedRevision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+2027-01-02T19:12:41.3876642Z   "diagnostics": []
+2027-01-02T19:12:41.3876820Z }
+2027-01-02T19:12:41.9664900Z {"bridge": ".agents/conductor-gemini-bridge", "commands": ["status", "implement", "review", "revert", "newTrack", "setup"], "globalRegistration": "not performed"}
+2027-01-02T19:12:42.0355668Z {
+2027-01-02T19:12:42.0355963Z   "schemaVersion": 1,
+2027-01-02T19:12:42.0356243Z   "mode": "installed",
+2027-01-02T19:12:42.0356490Z   "status": "installed",
+2027-01-02T19:12:42.0356747Z   "diagnostics": [],
+2027-01-02T19:12:42.0357323Z   "limitations": [
+2027-01-02T19:12:42.0357829Z     "No parser, full build, browser, provider or new-diagram acceptance is implied."
+2027-01-02T19:12:42.0358301Z   ]
+2027-01-02T19:12:42.0358502Z }
+2027-01-02T19:12:42.0417903Z Conductor submodule pinned to 6e8f9a860bcdd6a2c423473c12e745200688c633.
+2027-01-02T19:12:42.0418581Z Context pointers and the project-local Gemini compatibility bridge are ready.
+2027-01-02T19:12:42.0419335Z The symlink does not register an extension globally. Use --register-gemini when Gemini CLI is installed.
+2027-01-02T19:12:42.0420389Z Install the verification toolchain with: npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+2027-01-02T19:12:42.1062342Z {
+2027-01-02T19:12:42.1062840Z   "schemaVersion": 1,
+2027-01-02T19:12:42.1063112Z   "mode": "installed",
+2027-01-02T19:12:42.1132830Z   "status": "installed",
+2027-01-02T19:12:42.1133208Z   "diagnostics": [],
+2027-01-02T19:12:42.1133487Z   "limitations": [
+2027-01-02T19:12:42.1134158Z     "No parser, full build, browser, provider or new-diagram acceptance is implied."
+2027-01-02T19:12:42.1134690Z   ]
+2027-01-02T19:12:42.1134984Z }
+2027-01-02T19:12:42.1589120Z {"schemaVersion": 1, "status": "valid", "tasks": 42}
+2027-01-02T19:12:42.2171102Z {
+2027-01-02T19:12:42.2171374Z   "schemaVersion": 1,
+2027-01-02T19:12:42.2171655Z   "status": "current",
+2027-01-02T19:12:42.2171924Z   "tasks": 42,
+2027-01-02T19:12:42.2172160Z   "changed": []
+2027-01-02T19:12:42.2172383Z }
+2027-01-02T19:12:42.3078722Z validation: verified 37 retained evidence files
+2027-01-02T19:12:42.3079164Z conductor/acceptance/20261231: verified 364 retained evidence files
+2027-01-02T19:12:42.3079601Z conductor/acceptance/20270101: verified 28 retained evidence files
+2027-01-02T19:12:42.3080025Z conductor/acceptance/t02-20270101: verified 146 retained evidence files
+2027-01-02T19:12:42.3080484Z conductor/acceptance/production-20270101: verified 96 retained evidence files
+2027-01-02T19:12:42.3081015Z conductor/acceptance/carepath-20270101: verified 93 retained evidence files
+2027-01-02T19:12:42.3081497Z conductor/acceptance/reconciliation-20270101: verified 3 retained evidence files
+2027-01-02T19:12:42.3147003Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee "$EVIDENCE/mermaid-install.log"
+2027-01-02T19:12:42.3147555Z [36;1mpnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee "$EVIDENCE/mermaid-install.log"[0m
+2027-01-02T19:12:42.3148022Z [36;1m# The native registry suite also renders existing canvas-backed diagrams.[0m
+2027-01-02T19:12:42.3148446Z [36;1mpnpm --filter mermaid rebuild canvas 2>&1 | tee "$EVIDENCE/canvas-build.log"[0m
+2027-01-02T19:12:42.3149199Z [36;1mpnpm --filter mermaid exec node -e "const { createCanvas } = require('canvas'); if (!createCanvas(2, 2).getContext('2d')) throw new Error('Canvas 2D initialization failed'); console.log('Canvas 2D initialized');"[0m
+2027-01-02T19:12:42.3149934Z [36;1mnpm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts \[0m
+2027-01-02T19:12:42.3150280Z [36;1m  2>&1 | tee "$EVIDENCE/harness-install.log"[0m
+2027-01-02T19:12:42.3187873Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T19:12:42.3188319Z env:
+2027-01-02T19:12:42.3188484Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:12:42.3188666Z   GOMAXPROCS: 2
+2027-01-02T19:12:42.3188875Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T19:12:42.3189207Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T19:12:42.3189487Z ##[endgroup]
+2027-01-02T19:12:42.5733186Z Scope: all 13 workspace projects
+2027-01-02T19:12:42.6498260Z Lockfile is up to date, resolution step is skipped
+2027-01-02T19:12:42.8027720Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2027-01-02T19:12:42.9572958Z Packages: +2210
+2027-01-02T19:12:42.9573472Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2027-01-02T19:12:43.8034673Z Progress: resolved 2210, reused 0, downloaded 76, added 37
+2027-01-02T19:12:44.8043461Z Progress: resolved 2210, reused 0, downloaded 290, added 136
+2027-01-02T19:12:45.8058008Z Progress: resolved 2210, reused 0, downloaded 477, added 230
+2027-01-02T19:12:46.8146110Z Progress: resolved 2210, reused 0, downloaded 603, added 304
+2027-01-02T19:12:47.8143366Z Progress: resolved 2210, reused 0, downloaded 754, added 365
+2027-01-02T19:12:48.8138038Z Progress: resolved 2210, reused 0, downloaded 1004, added 480
+2027-01-02T19:12:49.8148871Z Progress: resolved 2210, reused 0, downloaded 1129, added 514
+2027-01-02T19:12:50.8146074Z Progress: resolved 2210, reused 0, downloaded 1294, added 600
+2027-01-02T19:12:51.8150877Z Progress: resolved 2210, reused 0, downloaded 1431, added 637
+2027-01-02T19:12:52.8154183Z Progress: resolved 2210, reused 0, downloaded 1650, added 740
+2027-01-02T19:12:53.8149822Z Progress: resolved 2210, reused 0, downloaded 1737, added 763
+2027-01-02T19:12:54.8155350Z Progress: resolved 2210, reused 0, downloaded 1952, added 889
+2027-01-02T19:12:55.8152470Z Progress: resolved 2210, reused 0, downloaded 2187, added 1062
+2027-01-02T19:12:56.8155856Z Progress: resolved 2210, reused 0, downloaded 2200, added 1149
+2027-01-02T19:12:57.8162628Z Progress: resolved 2210, reused 0, downloaded 2200, added 1290
+2027-01-02T19:12:58.8162129Z Progress: resolved 2210, reused 0, downloaded 2200, added 1517
+2027-01-02T19:12:59.8164914Z Progress: resolved 2210, reused 0, downloaded 2200, added 1693
+2027-01-02T19:13:00.8164166Z Progress: resolved 2210, reused 0, downloaded 2200, added 1770
+2027-01-02T19:13:01.8170067Z Progress: resolved 2210, reused 0, downloaded 2200, added 1784
+2027-01-02T19:13:02.8173524Z Progress: resolved 2210, reused 0, downloaded 2200, added 1807
+2027-01-02T19:13:03.8171226Z Progress: resolved 2210, reused 0, downloaded 2200, added 1938
+2027-01-02T19:13:04.8173126Z Progress: resolved 2210, reused 0, downloaded 2200, added 1987
+2027-01-02T19:13:05.8172802Z Progress: resolved 2210, reused 0, downloaded 2200, added 2105
+2027-01-02T19:13:06.2614719Z Progress: resolved 2210, reused 0, downloaded 2200, added 2210, done
+2027-01-02T19:13:07.3094921Z 
+2027-01-02T19:13:07.3095763Z devDependencies:
+2027-01-02T19:13:07.3096612Z + @applitools/eyes-playwright 1.48.1
+2027-01-02T19:13:07.3097046Z + @argos-ci/cli 5.0.5
+2027-01-02T19:13:07.3097406Z + @changesets/changelog-github 0.5.2
+2027-01-02T19:13:07.3097745Z + @changesets/cli 2.29.8
+2027-01-02T19:13:07.3098038Z + @codemirror/commands 6.10.4
+2027-01-02T19:13:07.3098372Z + @codemirror/language 6.12.4
+2027-01-02T19:13:07.3098696Z + @codemirror/state 6.7.1
+2027-01-02T19:13:07.3099012Z + @codemirror/view 6.43.7
+2027-01-02T19:13:07.3099332Z + @cspell/eslint-plugin 9.3.2
+2027-01-02T19:13:07.3099650Z + @eslint/js 9.35.0
+2027-01-02T19:13:07.3099979Z + @fontsource/noto-sans-sc 5.3.0
+2027-01-02T19:13:07.3100319Z + @lezer/highlight 1.2.3
+2027-01-02T19:13:07.3100625Z + @playwright/test 1.62.1
+2027-01-02T19:13:07.3100990Z + @rollup/plugin-typescript 12.1.4
+2027-01-02T19:13:07.3101387Z + @shoelace-style/shoelace 2.20.1
+2027-01-02T19:13:07.3101720Z + @types/cors 2.8.19
+2027-01-02T19:13:07.3102005Z + @types/express 5.0.6
+2027-01-02T19:13:07.3102291Z + @types/js-yaml 4.0.9
+2027-01-02T19:13:07.3102592Z + @types/jsdom 21.1.7
+2027-01-02T19:13:07.3103138Z + @types/lodash 4.17.24
+2027-01-02T19:13:07.3103429Z + @types/mdast 4.0.4
+2027-01-02T19:13:07.3103697Z + @types/node 22.20.1
+2027-01-02T19:13:07.3104287Z + @types/rollup-plugin-visualizer 5.0.3
+2027-01-02T19:13:07.3104658Z + @vitest/coverage-v8 4.1.12
+2027-01-02T19:13:07.3104976Z + @vitest/spy 4.1.12
+2027-01-02T19:13:07.3105241Z + @vitest/ui 4.1.12
+2027-01-02T19:13:07.3105489Z + ajv 8.18.0
+2027-01-02T19:13:07.3105722Z + chokidar 3.6.0
+2027-01-02T19:13:07.3106041Z + codemirror-lang-mermaid 0.5.0
+2027-01-02T19:13:07.3106369Z + concurrently 9.2.4
+2027-01-02T19:13:07.3106638Z + cors 2.8.6
+2027-01-02T19:13:07.3106891Z + cpy-cli 5.0.0
+2027-01-02T19:13:07.3107161Z + cross-env 7.0.3
+2027-01-02T19:13:07.3107415Z + cspell 9.3.2
+2027-01-02T19:13:07.3107665Z + dotenv 17.4.2
+2027-01-02T19:13:07.3107966Z + dotenv-cli 11.0.0
+2027-01-02T19:13:07.3108240Z + esbuild 0.28.2
+2027-01-02T19:13:07.3108484Z + eslint 9.35.0
+2027-01-02T19:13:07.3108776Z + eslint-config-prettier 10.1.8
+2027-01-02T19:13:07.3109138Z + eslint-plugin-compat 7.0.2
+2027-01-02T19:13:07.3109473Z + eslint-plugin-html 8.1.4
+2027-01-02T19:13:07.3109785Z + eslint-plugin-jest 29.0.1
+2027-01-02T19:13:07.3110149Z + eslint-plugin-jsdoc 61.1.12
+2027-01-02T19:13:07.3110505Z + eslint-plugin-json 4.0.1
+2027-01-02T19:13:07.3110822Z + eslint-plugin-lodash 8.0.0
+2027-01-02T19:13:07.3111198Z + eslint-plugin-markdown 5.1.0
+2027-01-02T19:13:07.3111592Z + eslint-plugin-no-only-tests 3.3.0
+2027-01-02T19:13:07.3111968Z + eslint-plugin-tsdoc 0.4.0
+2027-01-02T19:13:07.3112331Z + eslint-plugin-unicorn 62.0.0
+2027-01-02T19:13:07.3112650Z + express 5.2.1
+2027-01-02T19:13:07.3112908Z + globals 16.4.0
+2027-01-02T19:13:07.3113152Z + globby 14.1.0
+2027-01-02T19:13:07.3113396Z + husky 9.1.7
+2027-01-02T19:13:07.3113635Z + jest 30.1.3
+2027-01-02T19:13:07.3114048Z + jison 0.4.18
+2027-01-02T19:13:07.3114271Z + js-yaml 4.3.2
+2027-01-02T19:13:07.3114515Z + jsdom 26.1.0
+2027-01-02T19:13:07.3114782Z + langium-cli 4.4.0
+2027-01-02T19:13:07.3115046Z + lint-staged 16.1.6
+2027-01-02T19:13:07.3115313Z + lit 3.3.3
+2027-01-02T19:13:07.3115574Z + markdown-table 3.0.4
+2027-01-02T19:13:07.3115935Z + monocart-coverage-reports 2.12.12
+2027-01-02T19:13:07.3116265Z + nyc 17.1.0
+2027-01-02T19:13:07.3116547Z + path-browserify 1.0.1
+2027-01-02T19:13:07.3116876Z + pixelmatch 7.2.0
+2027-01-02T19:13:07.3117172Z + playwright 1.62.1
+2027-01-02T19:13:07.3117460Z + prettier 3.6.2
+2027-01-02T19:13:07.3117770Z + prettier-plugin-jsdoc 1.3.3
+2027-01-02T19:13:07.3118087Z + rimraf 6.0.1
+2027-01-02T19:13:07.3118411Z + rollup-plugin-visualizer 6.0.11
+2027-01-02T19:13:07.3118734Z + sharp 0.35.5
+2027-01-02T19:13:07.3118982Z + sirv-cli 3.0.1
+2027-01-02T19:13:07.3119285Z + start-server-and-test 2.1.5
+2027-01-02T19:13:07.3119584Z + tslib 2.8.1
+2027-01-02T19:13:07.3119833Z + tsx 4.20.6
+2027-01-02T19:13:07.3120089Z + typescript 5.8.3
+2027-01-02T19:13:07.3120374Z + typescript-eslint 8.43.0
+2027-01-02T19:13:07.3120704Z + vite 7.3.7
+2027-01-02T19:13:07.3121006Z + vite-plugin-istanbul 7.1.0
+2027-01-02T19:13:07.3121565Z + vitest 4.1.12
+2027-01-02T19:13:07.3121861Z + wait-on 9.0.4
+2027-01-02T19:13:07.3122016Z 
+2027-01-02T19:13:07.3166674Z Done in 24.9s using pnpm v10.30.3
+2027-01-02T19:13:07.7761478Z .../canvas@3.2.3/node_modules/canvas install$ prebuild-install -r napi || node-gyp rebuild
+2027-01-02T19:13:07.8479381Z .../canvas@3.2.3/node_modules/canvas install: (node:2590) [DEP0176] DeprecationWarning: fs.R_OK is deprecated, use fs.constants.R_OK instead
+2027-01-02T19:13:07.8507455Z .../canvas@3.2.3/node_modules/canvas install: (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T19:13:08.2040338Z .../canvas@3.2.3/node_modules/canvas install: Done
+2027-01-02T19:13:09.9562662Z Canvas 2D initialized
+2027-01-02T19:13:12.1593085Z 
+2027-01-02T19:13:12.1593902Z added 71 packages, and audited 72 packages in 2s
+2027-01-02T19:13:12.1594242Z 
+2027-01-02T19:13:12.1594427Z 18 packages are looking for funding
+2027-01-02T19:13:12.1594797Z   run `npm fund` for details
+2027-01-02T19:13:12.1664984Z 
+2027-01-02T19:13:12.1665658Z 6 vulnerabilities (5 moderate, 1 critical)
+2027-01-02T19:13:12.1665931Z 
+2027-01-02T19:13:12.1666104Z To address issues that do not require attention, run:
+2027-01-02T19:13:12.1666361Z   npm audit fix
+2027-01-02T19:13:12.1666471Z 
+2027-01-02T19:13:12.1666566Z To address all issues, run:
+2027-01-02T19:13:12.1666778Z   npm audit fix --force
+2027-01-02T19:13:12.1666892Z 
+2027-01-02T19:13:12.1666994Z Run `npm audit` for details.
+2027-01-02T19:13:12.2119654Z ##[group]Run npm exec --prefix skills/mermaid-diagram-synthesizer -- \
+2027-01-02T19:13:12.2120661Z [36;1mnpm exec --prefix skills/mermaid-diagram-synthesizer -- \[0m
+2027-01-02T19:13:12.2121298Z [36;1m  playwright install --with-deps chromium 2>&1 | tee "$EVIDENCE/chromium-install.log"[0m
+2027-01-02T19:13:12.2174784Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T19:13:12.2175221Z env:
+2027-01-02T19:13:12.2175464Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:13:12.2175759Z   GOMAXPROCS: 2
+2027-01-02T19:13:12.2176109Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T19:13:12.2176639Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T19:13:12.2177076Z ##[endgroup]
+2027-01-02T19:13:12.7956592Z Installing dependencies...
+2027-01-02T19:13:12.8063646Z Switching to root user to install dependencies...
+2027-01-02T19:13:12.9091353Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2027-01-02T19:13:12.9369351Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2027-01-02T19:13:12.9372234Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2027-01-02T19:13:12.9459304Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2027-01-02T19:13:12.9483257Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2027-01-02T19:13:12.9484798Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2027-01-02T19:13:12.9700828Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1191 B]
+2027-01-02T19:13:13.0050704Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1095 kB]
+2027-01-02T19:13:13.0067940Z Get:15 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [239 kB]
+2027-01-02T19:13:13.0108938Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [239 kB]
+2027-01-02T19:13:13.0135584Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [823 kB]
+2027-01-02T19:13:13.0157755Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [257 kB]
+2027-01-02T19:13:13.0179639Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [188 kB]
+2027-01-02T19:13:13.0219374Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [793 kB]
+2027-01-02T19:13:13.0250725Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+2027-01-02T19:13:13.0268832Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2027-01-02T19:13:13.0383165Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [924 kB]
+2027-01-02T19:13:13.0424236Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [198 kB]
+2027-01-02T19:13:13.0437313Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [631 kB]
+2027-01-02T19:13:13.0879540Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [129 kB]
+2027-01-02T19:13:13.0890150Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [754 kB]
+2027-01-02T19:13:13.0922011Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [159 kB]
+2027-01-02T19:13:13.0932457Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [33.9 kB]
+2027-01-02T19:13:13.0939182Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [6368 B]
+2027-01-02T19:13:16.9274965Z Fetched 7086 kB in 0s (14.7 MB/s)
+2027-01-02T19:13:17.5316656Z Reading package lists...
+2027-01-02T19:13:17.5547564Z Reading package lists...
+2027-01-02T19:13:17.6991410Z Building dependency tree...
+2027-01-02T19:13:17.6997072Z Reading state information...
+2027-01-02T19:13:17.7275818Z libasound2t64 is already the newest version (1.2.15.3-1ubuntu1.3).
+2027-01-02T19:13:17.7276316Z libasound2t64 set to manually installed.
+2027-01-02T19:13:17.7276867Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2027-01-02T19:13:17.7277395Z libatk-bridge2.0-0t64 set to manually installed.
+2027-01-02T19:13:17.7277931Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2027-01-02T19:13:17.7278433Z libatk1.0-0t64 set to manually installed.
+2027-01-02T19:13:17.7279027Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2027-01-02T19:13:17.7279569Z libatspi2.0-0t64 set to manually installed.
+2027-01-02T19:13:17.7280039Z libcairo2 is already the newest version (1.18.4-3).
+2027-01-02T19:13:17.7280486Z libcairo2 set to manually installed.
+2027-01-02T19:13:17.7280891Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.6).
+2027-01-02T19:13:17.7281201Z libcups2t64 set to manually installed.
+2027-01-02T19:13:17.7281518Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4.1).
+2027-01-02T19:13:17.7281818Z libdbus-1-3 set to manually installed.
+2027-01-02T19:13:17.7282137Z libdrm2 is already the newest version (2.4.134-3~ubuntu0.26.04.1).
+2027-01-02T19:13:17.7282447Z libdrm2 set to manually installed.
+2027-01-02T19:13:17.7282757Z libgbm1 is already the newest version (26.2.4-1ubuntu1~26.04.1).
+2027-01-02T19:13:17.7283067Z libgbm1 set to manually installed.
+2027-01-02T19:13:17.7283387Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2027-01-02T19:13:17.7283707Z libglib2.0-0t64 set to manually installed.
+2027-01-02T19:13:17.7284272Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2027-01-02T19:13:17.7284576Z libnspr4 set to manually installed.
+2027-01-02T19:13:17.7284883Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2027-01-02T19:13:17.7285174Z libnss3 set to manually installed.
+2027-01-02T19:13:17.7285486Z libpango-1.0-0 is already the newest version (1.57.0-1ubuntu0.1).
+2027-01-02T19:13:17.7285806Z libpango-1.0-0 set to manually installed.
+2027-01-02T19:13:17.7286119Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2027-01-02T19:13:17.7286408Z libx11-6 set to manually installed.
+2027-01-02T19:13:17.7286697Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2027-01-02T19:13:17.7286975Z libxcb1 set to manually installed.
+2027-01-02T19:13:17.7287283Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2027-01-02T19:13:17.7287599Z libxcomposite1 set to manually installed.
+2027-01-02T19:13:17.7287894Z libxdamage1 is already the newest version (1:1.1.7-1).
+2027-01-02T19:13:17.7288206Z libxdamage1 set to manually installed.
+2027-01-02T19:13:17.7288512Z libxext6 is already the newest version (2:1.3.4-1build3).
+2027-01-02T19:13:17.7288792Z libxext6 set to manually installed.
+2027-01-02T19:13:17.7289093Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2027-01-02T19:13:17.7289384Z libxfixes3 set to manually installed.
+2027-01-02T19:13:17.7289676Z libxkbcommon0 is already the newest version (1.13.1-1).
+2027-01-02T19:13:17.7289970Z libxkbcommon0 set to manually installed.
+2027-01-02T19:13:17.7290272Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2027-01-02T19:13:17.7290556Z libxrandr2 set to manually installed.
+2027-01-02T19:13:17.7290847Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2027-01-02T19:13:17.7291224Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2027-01-02T19:13:17.7291614Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2027-01-02T19:13:17.7291937Z libfontconfig1 set to manually installed.
+2027-01-02T19:13:17.7294265Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2027-01-02T19:13:17.7294729Z libfreetype6 set to manually installed.
+2027-01-02T19:13:17.7295200Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2027-01-02T19:13:17.7295671Z fonts-liberation set to manually installed.
+2027-01-02T19:13:17.7806337Z Solving dependencies...
+2027-01-02T19:13:17.8586710Z The following additional packages will be installed:
+2027-01-02T19:13:17.8587080Z   xfonts-encodings xfonts-utils
+2027-01-02T19:13:17.8594376Z Recommended packages:
+2027-01-02T19:13:17.8594737Z   fonts-ipafont-mincho fonts-tlwg-loma
+2027-01-02T19:13:17.8775492Z The following NEW packages will be installed:
+2027-01-02T19:13:17.8776081Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2027-01-02T19:13:17.8779570Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2027-01-02T19:13:17.8780007Z   xfonts-utils
+2027-01-02T19:13:17.9330668Z 0 upgraded, 9 newly installed, 0 to remove and 68 not upgraded.
+2027-01-02T19:13:17.9331220Z Need to get 21.9 MB of archives.
+2027-01-02T19:13:17.9331676Z After this operation, 80.2 MB of additional disk space will be used.
+2027-01-02T19:13:17.9332466Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2027-01-02T19:13:17.9523331Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2027-01-02T19:13:18.1035202Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2027-01-02T19:13:18.4416845Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2027-01-02T19:13:18.4609432Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2027-01-02T19:13:18.5912360Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2027-01-02T19:13:18.9840114Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2027-01-02T19:13:19.0088540Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2027-01-02T19:13:19.0185366Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2027-01-02T19:13:19.0365698Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2027-01-02T19:13:19.8059282Z Fetched 21.9 MB in 1s (18.6 MB/s)
+2027-01-02T19:13:19.9599581Z Selecting previously unselected package fonts-ipafont-gothic.
+2027-01-02T19:13:20.0536021Z (Reading database ... 
+2027-01-02T19:13:20.0536403Z (Reading database ... 5%
+2027-01-02T19:13:20.0536626Z (Reading database ... 10%
+2027-01-02T19:13:20.0536837Z (Reading database ... 15%
+2027-01-02T19:13:20.0537086Z (Reading database ... 20%
+2027-01-02T19:13:20.0537414Z (Reading database ... 25%
+2027-01-02T19:13:20.0537733Z (Reading database ... 30%
+2027-01-02T19:13:20.0538051Z (Reading database ... 35%
+2027-01-02T19:13:20.0538331Z (Reading database ... 40%
+2027-01-02T19:13:20.0538518Z (Reading database ... 45%
+2027-01-02T19:13:20.0538705Z (Reading database ... 50%
+2027-01-02T19:13:20.1679608Z (Reading database ... 55%
+2027-01-02T19:13:20.2708801Z (Reading database ... 60%
+2027-01-02T19:13:20.4103140Z (Reading database ... 65%
+2027-01-02T19:13:20.6338463Z (Reading database ... 70%
+2027-01-02T19:13:20.7249471Z (Reading database ... 75%
+2027-01-02T19:13:21.0717649Z (Reading database ... 80%
+2027-01-02T19:13:21.2350362Z (Reading database ... 85%
+2027-01-02T19:13:21.5131496Z (Reading database ... 90%
+2027-01-02T19:13:21.6848053Z (Reading database ... 95%
+2027-01-02T19:13:21.6848344Z (Reading database ... 100%
+2027-01-02T19:13:21.6848699Z (Reading database ... 214915 files and directories currently installed.)
+2027-01-02T19:13:21.6891572Z Preparing to unpack .../0-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2027-01-02T19:13:21.8460759Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2027-01-02T19:13:22.0093523Z Selecting previously unselected package fonts-freefont-ttf.
+2027-01-02T19:13:22.0217538Z Preparing to unpack .../1-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2027-01-02T19:13:22.0285795Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2027-01-02T19:13:22.2468969Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2027-01-02T19:13:22.2591387Z Preparing to unpack .../2-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2027-01-02T19:13:22.2641661Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2027-01-02T19:13:22.2982428Z Selecting previously unselected package fonts-unifont.
+2027-01-02T19:13:22.3106945Z Preparing to unpack .../3-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2027-01-02T19:13:22.3200140Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2027-01-02T19:13:22.9648139Z Selecting previously unselected package fonts-wqy-zenhei.
+2027-01-02T19:13:22.9788861Z Preparing to unpack .../4-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2027-01-02T19:13:22.9983612Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2027-01-02T19:13:23.5158151Z Selecting previously unselected package xfonts-encodings.
+2027-01-02T19:13:23.5284481Z Preparing to unpack .../5-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2027-01-02T19:13:23.5291496Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2027-01-02T19:13:23.5785276Z Selecting previously unselected package xfonts-utils.
+2027-01-02T19:13:23.5903335Z Preparing to unpack .../6-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2027-01-02T19:13:23.5911724Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2027-01-02T19:13:23.6550342Z Selecting previously unselected package xfonts-cyrillic.
+2027-01-02T19:13:23.6669592Z Preparing to unpack .../7-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2027-01-02T19:13:23.6677027Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2027-01-02T19:13:23.7060218Z Selecting previously unselected package xfonts-scalable.
+2027-01-02T19:13:23.7179586Z Preparing to unpack .../8-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2027-01-02T19:13:23.7263513Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2027-01-02T19:13:23.7998544Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2027-01-02T19:13:23.8350150Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2027-01-02T19:13:23.8378078Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2027-01-02T19:13:23.8745694Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2027-01-02T19:13:23.8763011Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2027-01-02T19:13:23.8818884Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2027-01-02T19:13:23.8833671Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2027-01-02T19:13:23.8870457Z Setting up xfonts-utils (1:7.7+7build1) ...
+2027-01-02T19:13:23.8919263Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2027-01-02T19:13:23.9360604Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2027-01-02T19:13:24.0566809Z Processing triggers for man-db (2.13.1-1build1) ...
+2027-01-02T19:13:24.0586985Z Not building database; man-db/auto-update is not 'true'.
+2027-01-02T19:13:24.0610730Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2027-01-02T19:13:25.0145832Z 
+2027-01-02T19:13:25.0146436Z Running kernel seems to be up-to-date.
+2027-01-02T19:13:25.0146734Z 
+2027-01-02T19:13:25.0146881Z Restarting services...
+2027-01-02T19:13:25.0229368Z 
+2027-01-02T19:13:25.0229761Z Service restarts being deferred:
+2027-01-02T19:13:25.0231888Z  systemctl restart hosted-compute-agent.service
+2027-01-02T19:13:25.0232188Z 
+2027-01-02T19:13:25.0233088Z No containers need to be restarted.
+2027-01-02T19:13:25.0233357Z 
+2027-01-02T19:13:25.0233632Z No user sessions are running outdated binaries.
+2027-01-02T19:13:25.0233997Z 
+2027-01-02T19:13:25.0234652Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2027-01-02T19:13:25.8498939Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2027-01-02T19:13:26.1742160Z |                                                                                |   0% of 199.3 MiB
+2027-01-02T19:13:26.3038620Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+2027-01-02T19:13:26.3947908Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+2027-01-02T19:13:26.4917826Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+2027-01-02T19:13:26.5787903Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+2027-01-02T19:13:26.7255706Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+2027-01-02T19:13:26.8349960Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+2027-01-02T19:13:26.9264119Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+2027-01-02T19:13:27.0272143Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+2027-01-02T19:13:27.1092269Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+2027-01-02T19:13:27.2074706Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+2027-01-02T19:13:29.5312246Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+2027-01-02T19:13:29.5316697Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2027-01-02T19:13:29.9050251Z |                                                                                |   0% of 2.2 MiB
+2027-01-02T19:13:29.9536631Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2027-01-02T19:13:29.9763956Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2027-01-02T19:13:29.9895801Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2027-01-02T19:13:29.9981369Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2027-01-02T19:13:30.0056728Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2027-01-02T19:13:30.0123859Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2027-01-02T19:13:30.0177686Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2027-01-02T19:13:30.0218967Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2027-01-02T19:13:30.0264636Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2027-01-02T19:13:30.0295387Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2027-01-02T19:13:30.0742210Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2027-01-02T19:13:30.0745311Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2027-01-02T19:13:30.3848544Z |                                                                                |   0% of 125.7 MiB
+2027-01-02T19:13:30.4695998Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2027-01-02T19:13:30.5236820Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2027-01-02T19:13:30.5826136Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2027-01-02T19:13:30.6416585Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2027-01-02T19:13:30.6958621Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2027-01-02T19:13:30.7504258Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2027-01-02T19:13:30.8064248Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2027-01-02T19:13:30.8621156Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2027-01-02T19:13:30.9194817Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2027-01-02T19:13:30.9750745Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2027-01-02T19:13:32.6843593Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2027-01-02T19:13:32.7106386Z ##[group]Run python3 - <<'PY' 2>&1 | tee "$EVIDENCE/browser-preflight.log"
+2027-01-02T19:13:32.7106828Z [36;1mpython3 - <<'PY' 2>&1 | tee "$EVIDENCE/browser-preflight.log"[0m
+2027-01-02T19:13:32.7107123Z [36;1mimport importlib.util[0m
+2027-01-02T19:13:32.7107327Z [36;1mimport json[0m
+2027-01-02T19:13:32.7107502Z [36;1mimport os[0m
+2027-01-02T19:13:32.7107687Z [36;1mfrom pathlib import Path[0m
+2027-01-02T19:13:32.7107902Z [36;1mimport subprocess[0m
+2027-01-02T19:13:32.7108096Z [36;1m[0m
+2027-01-02T19:13:32.7108256Z [36;1mroot = Path.cwd()[0m
+2027-01-02T19:13:32.7108544Z [36;1mspec = importlib.util.spec_from_file_location('acceptance_preflight',[0m
+2027-01-02T19:13:32.7108923Z [36;1m                                             root / 'scripts/acceptance-preflight.py')[0m
+2027-01-02T19:13:32.7109437Z [36;1mmodule = importlib.util.module_from_spec(spec)[0m
+2027-01-02T19:13:32.7109702Z [36;1mspec.loader.exec_module(module)[0m
+2027-01-02T19:13:32.7109999Z [36;1mstatus, diagnostic = module.probe_browser(root)[0m
+2027-01-02T19:13:32.7110253Z [36;1mreport = {[0m
+2027-01-02T19:13:32.7110444Z [36;1m    'schemaVersion': 1,[0m
+2027-01-02T19:13:32.7110792Z [36;1m    'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),[0m
+2027-01-02T19:13:32.7111248Z [36;1m    'scope': 'Actual browser-only preflight probe; not full T04-07 readiness',[0m
+2027-01-02T19:13:32.7111571Z [36;1m    'browser': status,[0m
+2027-01-02T19:13:32.7111784Z [36;1m    'diagnostic': diagnostic,[0m
+2027-01-02T19:13:32.7112011Z [36;1m    'providerInvoked': False,[0m
+2027-01-02T19:13:32.7112250Z [36;1m    'productionDiagramAcceptance': False,[0m
+2027-01-02T19:13:32.7112483Z [36;1m}[0m
+2027-01-02T19:13:32.7112740Z [36;1m(Path(os.environ['EVIDENCE']) / 'browser-preflight.json').write_text([0m
+2027-01-02T19:13:32.7113055Z [36;1m    json.dumps(report, indent=2) + '\n')[0m
+2027-01-02T19:13:32.7113299Z [36;1mprint(json.dumps(report, indent=2))[0m
+2027-01-02T19:13:32.7113533Z [36;1mif status != 'smoke_pass':[0m
+2027-01-02T19:13:32.7114055Z [36;1m    raise SystemExit('The actual shared Playwright preflight probe failed')[0m
+2027-01-02T19:13:32.7114378Z [36;1mPY[0m
+2027-01-02T19:13:32.7152585Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T19:13:32.7152855Z env:
+2027-01-02T19:13:32.7153018Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:13:32.7153200Z   GOMAXPROCS: 2
+2027-01-02T19:13:32.7153411Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T19:13:32.7153899Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T19:13:32.7154197Z ##[endgroup]
+2027-01-02T19:13:33.9607105Z {
+2027-01-02T19:13:33.9607406Z   "schemaVersion": 1,
+2027-01-02T19:13:33.9607891Z   "sourceCommit": "7bf6c27cbe3485a6796ac67b3c5a20a981dcd305",
+2027-01-02T19:13:33.9608432Z   "scope": "Actual browser-only preflight probe; not full T04-07 readiness",
+2027-01-02T19:13:33.9608855Z   "browser": "smoke_pass",
+2027-01-02T19:13:33.9609126Z   "diagnostic": null,
+2027-01-02T19:13:33.9609363Z   "providerInvoked": false,
+2027-01-02T19:13:33.9609680Z   "productionDiagramAcceptance": false
+2027-01-02T19:13:33.9610009Z }
+2027-01-02T19:13:33.9706037Z ##[group]Run python3 -m unittest discover -s tests -v 2>&1 | tee "$EVIDENCE/python-tests.log"
+2027-01-02T19:13:33.9706562Z [36;1mpython3 -m unittest discover -s tests -v 2>&1 | tee "$EVIDENCE/python-tests.log"[0m
+2027-01-02T19:13:33.9707010Z [36;1mnode --experimental-strip-types --test tests/contract-integrity.test.mts \[0m
+2027-01-02T19:13:33.9707386Z [36;1m  2>&1 | tee "$EVIDENCE/contract-integrity.log"[0m
+2027-01-02T19:13:33.9745581Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T19:13:33.9745852Z env:
+2027-01-02T19:13:33.9746027Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:13:33.9746203Z   GOMAXPROCS: 2
+2027-01-02T19:13:33.9746416Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T19:13:33.9746752Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T19:13:33.9747031Z ##[endgroup]
+2027-01-02T19:13:34.1917091Z test_malformed_model_id_cannot_be_ready (test_acceptance_preflight.AcceptancePreflightTests.test_malformed_model_id_cannot_be_ready) ... ok
+2027-01-02T19:13:34.2318016Z test_missing_checkout_provider_and_dependencies_block (test_acceptance_preflight.AcceptancePreflightTests.test_missing_checkout_provider_and_dependencies_block) ... ok
+2027-01-02T19:13:34.2722045Z test_provider_secret_never_appears_in_diagnostics (test_acceptance_preflight.AcceptancePreflightTests.test_provider_secret_never_appears_in_diagnostics) ... ok
+2027-01-02T19:13:34.3130952Z test_rejects_pathlike_diagram_id (test_acceptance_preflight.AcceptancePreflightTests.test_rejects_pathlike_diagram_id) ... ok
+2027-01-02T19:13:34.3546035Z test_worker_requires_json_argv_not_shell_words (test_acceptance_preflight.AcceptancePreflightTests.test_worker_requires_json_argv_not_shell_words) ... ok
+2027-01-02T19:13:34.3578786Z test_canonical_override_and_managed_browser_use_shared_playwright_probe (test_acceptance_preflight.BrowserDiscoveryTests.test_canonical_override_and_managed_browser_use_shared_playwright_probe) ... ok
+2027-01-02T19:13:34.3596234Z test_launch_oserror_is_sanitized_and_blocked_without_retry (test_acceptance_preflight.BrowserDiscoveryTests.test_launch_oserror_is_sanitized_and_blocked_without_retry) ... ok
+2027-01-02T19:13:34.3616176Z test_missing_provider_prevents_browser_launch (test_acceptance_preflight.BrowserDiscoveryTests.test_missing_provider_prevents_browser_launch) ... ok
+2027-01-02T19:13:34.3633068Z test_outer_timeout_is_blocked_without_retry (test_acceptance_preflight.BrowserDiscoveryTests.test_outer_timeout_is_blocked_without_retry) ... ok
+2027-01-02T19:13:34.3654782Z test_process_failure_or_incomplete_marker_cannot_pass (test_acceptance_preflight.BrowserDiscoveryTests.test_process_failure_or_incomplete_marker_cannot_pass) ... ok
+2027-01-02T19:13:34.3670608Z test_deferred_changed_source_never_consumes_stale_response (test_agent_worker.AgentWorkerTests.test_deferred_changed_source_never_consumes_stale_response) ... ok
+2027-01-02T19:13:34.4094652Z test_deferred_cli_returns_exit_75_and_pending_json (test_agent_worker.AgentWorkerTests.test_deferred_cli_returns_exit_75_and_pending_json) ... ok
+2027-01-02T19:13:34.4114707Z test_deferred_completed_directory_is_not_reused_or_overwritten (test_agent_worker.AgentWorkerTests.test_deferred_completed_directory_is_not_reused_or_overwritten) ... ok
+2027-01-02T19:13:34.4131636Z test_deferred_duplicate_pending_identity_is_rejected (test_agent_worker.AgentWorkerTests.test_deferred_duplicate_pending_identity_is_rejected) ... ok
+2027-01-02T19:13:34.4147914Z test_deferred_submission_reuses_pending_then_accepts_bound_response (test_agent_worker.AgentWorkerTests.test_deferred_submission_reuses_pending_then_accepts_bound_response) ... ok
+2027-01-02T19:13:34.4212550Z test_exact_exchange_retains_bound_request_response_and_identity (test_agent_worker.AgentWorkerTests.test_exact_exchange_retains_bound_request_response_and_identity) ... ok
+2027-01-02T19:13:34.4334941Z test_incomplete_proposal_or_provider_is_rejected (test_agent_worker.AgentWorkerTests.test_incomplete_proposal_or_provider_is_rejected) ... ok
+2027-01-02T19:13:34.4337403Z test_invalid_request_is_rejected_without_dispatch (test_agent_worker.AgentWorkerTests.test_invalid_request_is_rejected_without_dispatch) ... ok
+2027-01-02T19:13:34.4933179Z test_path_traversal_in_task_name_or_proposed_path_is_rejected (test_agent_worker.AgentWorkerTests.test_path_traversal_in_task_name_or_proposed_path_is_rejected) ... ok
+2027-01-02T19:13:34.4996987Z test_pre_request_completion_is_rejected (test_agent_worker.AgentWorkerTests.test_pre_request_completion_is_rejected) ... ok
+2027-01-02T19:13:34.5062747Z test_rejected_response_bytes_are_retained_with_hash (test_agent_worker.AgentWorkerTests.test_rejected_response_bytes_are_retained_with_hash) ... ok
+2027-01-02T19:13:34.5189461Z test_replayed_id_or_hash_is_rejected (test_agent_worker.AgentWorkerTests.test_replayed_id_or_hash_is_rejected) ... ok
+2027-01-02T19:13:34.5251996Z test_symlink_response_is_rejected (test_agent_worker.AgentWorkerTests.test_symlink_response_is_rejected) ... ok
+2027-01-02T19:13:34.5668847Z test_timeout_keeps_failure_and_new_attempt_has_new_identity (test_agent_worker.AgentWorkerTests.test_timeout_keeps_failure_and_new_attempt_has_new_identity) ... ok
+2027-01-02T19:13:36.1470335Z test_binds_captures_and_preserves_acceptance_inputs (test_captured_manifest.CapturedManifestTests.test_binds_captures_and_preserves_acceptance_inputs) ... ok
+2027-01-02T19:13:37.5716557Z test_missing_capture_is_rejected_without_manifest_change (test_captured_manifest.CapturedManifestTests.test_missing_capture_is_rejected_without_manifest_change) ... ok
+2027-01-02T19:13:38.2978815Z test_outside_candidate_entry_is_rejected_without_manifest_change (test_captured_manifest.CapturedManifestTests.test_outside_candidate_entry_is_rejected_without_manifest_change) ... ok
+2027-01-02T19:13:38.9960173Z test_weakened_grammar_is_rejected_without_manifest_change (test_captured_manifest.CapturedManifestTests.test_weakened_grammar_is_rejected_without_manifest_change) ... ok
+2027-01-02T19:13:38.9964422Z test_capture_preparation_precedes_context_and_immutable_receipts (test_captured_manifest.InstalledBindingWorkflowTests.test_capture_preparation_precedes_context_and_immutable_receipts) ... ok
+2027-01-02T19:13:39.0002829Z test_advanced_native_head_requires_its_original_git_bundle (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_advanced_native_head_requires_its_original_git_bundle) ... ok
+2027-01-02T19:13:39.0020609Z test_alias_and_noncanonical_members_are_rejected (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_alias_and_noncanonical_members_are_rejected) ... ok
+2027-01-02T19:13:39.0024657Z test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run) ... 
+2027-01-02T19:13:39.0026638Z   test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run) (field='runId') ... FAIL
+2027-01-02T19:13:39.0031477Z   test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run) (field='runAttempt') ... FAIL
+2027-01-02T19:13:39.0034643Z   test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run) (field='runAttempt') ... FAIL
+2027-01-02T19:13:39.0072983Z test_complete_audit_output_is_reconstructible_without_original_stream_collision (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_complete_audit_output_is_reconstructible_without_original_stream_collision) ... ok
+2027-01-02T19:13:39.0077529Z test_complete_original_bytes_are_indexed_and_bound (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_complete_original_bytes_are_indexed_and_bound) ... ok
+2027-01-02T19:13:39.0081411Z test_corrupted_original_member_crc_is_rejected (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_corrupted_original_member_crc_is_rejected) ... ok
+2027-01-02T19:13:39.0101486Z test_current_upload_identity_cannot_be_substituted (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_current_upload_identity_cannot_be_substituted) ... ok
+2027-01-02T19:13:39.0106614Z test_directories_are_indexed_and_parent_file_collisions_rejected (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_directories_are_indexed_and_parent_file_collisions_rejected) ... ok
+2027-01-02T19:13:39.0110284Z test_documentation_sources_are_exact_and_complete (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_documentation_sources_are_exact_and_complete) ... ok
+2027-01-02T19:13:39.0117858Z test_download_never_forwards_api_credentials_to_storage (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_download_never_forwards_api_credentials_to_storage) ... ok
+2027-01-02T19:13:39.0126198Z test_duplicate_and_link_members_are_rejected (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_duplicate_and_link_members_are_rejected) ... ok
+2027-01-02T19:13:39.0127916Z test_json_requires_complete_unique_finite_values (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_json_requires_complete_unique_finite_values) ... 
+2027-01-02T19:13:39.0129667Z   test_json_requires_complete_unique_finite_values (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_json_requires_complete_unique_finite_values) (raw=b'{"value":1e400}') ... FAIL
+2027-01-02T19:13:39.0131800Z   test_json_requires_complete_unique_finite_values (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_json_requires_complete_unique_finite_values) (raw=b'{"value":-1e400}') ... FAIL
+2027-01-02T19:13:39.0140663Z test_matrix_requires_every_ordered_cell_and_seed (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_matrix_requires_every_ordered_cell_and_seed) ... ok
+2027-01-02T19:13:39.0171870Z test_origin_context_is_explicit_complete_and_strict (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_origin_context_is_explicit_complete_and_strict) ... ok
+2027-01-02T19:13:39.0181164Z test_pending_checkpoint_cannot_satisfy_historical_preflight (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_pending_checkpoint_cannot_satisfy_historical_preflight) ... ok
+2027-01-02T19:13:39.0182625Z test_record_hash_length_and_missing_member_fail_closed (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_record_hash_length_and_missing_member_fail_closed) ... ok
+2027-01-02T19:13:39.0184354Z test_runtime_mapping_has_one_exact_namespace (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_runtime_mapping_has_one_exact_namespace) ... ok
+2027-01-02T19:13:39.0185698Z test_static_closure_keeps_dynamic_diagram_out_of_eager_size (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_static_closure_keeps_dynamic_diagram_out_of_eager_size) ... ok
+2027-01-02T19:13:39.0196721Z test_atomic_plan_cannot_be_marked_complete_with_open_tasks (test_conductor_setup.ConductorSetupTests.test_atomic_plan_cannot_be_marked_complete_with_open_tasks) ... ok
+2027-01-02T19:13:39.0205852Z test_blocked_atomic_task_prevents_track_completion (test_conductor_setup.ConductorSetupTests.test_blocked_atomic_task_prevents_track_completion) ... ok
+2027-01-02T19:13:39.0207582Z test_bootstrap_accepts_pinned_conductor_from_local_git_mirror (test_conductor_setup.ConductorSetupTests.test_bootstrap_accepts_pinned_conductor_from_local_git_mirror)
+2027-01-02T19:13:40.0322377Z The registered URL must remain the trusted upstream, despite a local transport mirror. ... ok
+2027-01-02T19:13:40.0323703Z test_bootstrap_invokes_installed_doctor_before_success (test_conductor_setup.ConductorSetupTests.test_bootstrap_invokes_installed_doctor_before_success)
+2027-01-02T19:13:40.0325057Z Standalone bootstrap must not report ready based on a partial bridge. ... ok
+2027-01-02T19:13:40.0326697Z test_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init (test_conductor_setup.ConductorSetupTests.test_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init)
+2027-01-02T19:13:40.0777905Z A failed bootstrap must not turn an arbitrary directory into a repository. ... ok
+2027-01-02T19:13:40.0793154Z test_completed_plan_requires_every_catalogued_task_exactly_once (test_conductor_setup.ConductorSetupTests.test_completed_plan_requires_every_catalogued_task_exactly_once) ... ok
+2027-01-02T19:13:40.1170933Z test_incomplete_upstream_skills_cannot_partially_write_bridge (test_conductor_setup.ConductorSetupTests.test_incomplete_upstream_skills_cannot_partially_write_bridge) ... ok
+2027-01-02T19:13:40.1309725Z test_installed_doctor_requires_clean_submodule (test_conductor_setup.ConductorSetupTests.test_installed_doctor_requires_clean_submodule) ... ok
+2027-01-02T19:13:40.1761708Z test_installed_mode_fails_closed_when_submodule_is_missing (test_conductor_setup.ConductorSetupTests.test_installed_mode_fails_closed_when_submodule_is_missing) ... ok
+2027-01-02T19:13:40.1762833Z test_installed_submodule_requires_real_gitlink_not_ordinary_directory (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_real_gitlink_not_ordinary_directory)
+2027-01-02T19:13:40.2858414Z A copied plugin must not be accepted as an installed pinned submodule. ... ok
+2027-01-02T19:13:40.3604874Z test_installed_submodule_requires_unique_pinned_modules_url (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_unique_pinned_modules_url) ... ok
+2027-01-02T19:13:40.5483153Z test_mermaid_source_preflight_requires_pin_and_real_git_ancestry (test_conductor_setup.ConductorSetupTests.test_mermaid_source_preflight_requires_pin_and_real_git_ancestry) ... ok
+2027-01-02T19:13:40.5946600Z test_overlay_can_be_checked_without_a_conductor_installation (test_conductor_setup.ConductorSetupTests.test_overlay_can_be_checked_without_a_conductor_installation) ... ok
+2027-01-02T19:13:40.5949687Z test_registry_parser_preserves_dynamic_track_statuses (test_conductor_setup.ConductorSetupTests.test_registry_parser_preserves_dynamic_track_statuses) ... ok
+2027-01-02T19:13:40.5952140Z test_registry_parser_rejects_duplicate_dynamic_tracks (test_conductor_setup.ConductorSetupTests.test_registry_parser_rejects_duplicate_dynamic_tracks) ... ok
+2027-01-02T19:13:40.5962851Z test_registry_uses_native_conductor_track_syntax (test_conductor_setup.ConductorSetupTests.test_registry_uses_native_conductor_track_syntax) ... ok
+2027-01-02T19:13:40.5964474Z test_source_and_submodule_pins_match_track_metadata (test_conductor_setup.ConductorSetupTests.test_source_and_submodule_pins_match_track_metadata) ... ok
+2027-01-02T19:13:40.6809348Z test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass (test_conductor_tasks.TaskExecutorTests.test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass) ... ok
+2027-01-02T19:13:40.8007146Z test_a_passing_test_first_command_is_bound_to_receipt (test_conductor_tasks.TaskExecutorTests.test_a_passing_test_first_command_is_bound_to_receipt) ... ok
+2027-01-02T19:13:44.1857717Z test_bound_bundle_artifact_or_candidate_source_drift_invalidates_dependents (test_conductor_tasks.TaskExecutorTests.test_bound_bundle_artifact_or_candidate_source_drift_invalidates_dependents) ... ok
+2027-01-02T19:13:44.2718200Z test_browser_environment_is_forwarded_to_the_check (test_conductor_tasks.TaskExecutorTests.test_browser_environment_is_forwarded_to_the_check) ... ok
+2027-01-02T19:13:44.8229430Z test_browser_module_must_be_the_candidate_snapshot_entry (test_conductor_tasks.TaskExecutorTests.test_browser_module_must_be_the_candidate_snapshot_entry) ... ok
+2027-01-02T19:13:44.9704018Z test_browser_tasks_require_explicit_allowed_environment (test_conductor_tasks.TaskExecutorTests.test_browser_tasks_require_explicit_allowed_environment) ... ok
+2027-01-02T19:13:45.3639712Z test_bundle_manifest_field_requires_a_declared_normalized_input (test_conductor_tasks.TaskExecutorTests.test_bundle_manifest_field_requires_a_declared_normalized_input) ... ok
+2027-01-02T19:13:45.4903425Z test_bundle_receipt_binds_companions_all_chunks_and_candidate_source (test_conductor_tasks.TaskExecutorTests.test_bundle_receipt_binds_companions_all_chunks_and_candidate_source) ... ok
+2027-01-02T19:13:45.6686632Z test_bundle_receipt_binds_exact_generated_track_snapshots (test_conductor_tasks.TaskExecutorTests.test_bundle_receipt_binds_exact_generated_track_snapshots) ... ok
+2027-01-02T19:13:47.2830452Z test_bundle_snapshot_drift_invalidates_receipt_and_dependents (test_conductor_tasks.TaskExecutorTests.test_bundle_snapshot_drift_invalidates_receipt_and_dependents) ... ok
+2027-01-02T19:13:47.3344501Z test_candidate_source_symlink_blocks_fresh_provenance (test_conductor_tasks.TaskExecutorTests.test_candidate_source_symlink_blocks_fresh_provenance) ... ok
+2027-01-02T19:13:47.4618781Z test_capture_paths_support_loader_queries_dependencies_and_virtual_inputs (test_conductor_tasks.TaskExecutorTests.test_capture_paths_support_loader_queries_dependencies_and_virtual_inputs) ... ok
+2027-01-02T19:13:48.6259581Z test_coloured_test_counts_preserve_strict_execution_admission (test_conductor_tasks.TaskExecutorTests.test_coloured_test_counts_preserve_strict_execution_admission) ... ok
+2027-01-02T19:13:48.9595032Z test_dependencies_require_verified_evidence_not_metadata (test_conductor_tasks.TaskExecutorTests.test_dependencies_require_verified_evidence_not_metadata) ... ok
+2027-01-02T19:13:51.6098025Z test_each_selected_test_command_requires_positive_complete_execution (test_conductor_tasks.TaskExecutorTests.test_each_selected_test_command_requires_positive_complete_execution) ... ok
+2027-01-02T19:13:51.6582597Z test_eval_style_tsx_command_is_not_permitted (test_conductor_tasks.TaskExecutorTests.test_eval_style_tsx_command_is_not_permitted) ... ok
+2027-01-02T19:13:51.8262237Z test_executes_real_check_then_records_input_hash (test_conductor_tasks.TaskExecutorTests.test_executes_real_check_then_records_input_hash) ... ok
+2027-01-02T19:13:51.8747036Z test_execution_scope_values_are_strictly_validated (test_conductor_tasks.TaskExecutorTests.test_execution_scope_values_are_strictly_validated) ... ok
+2027-01-02T19:13:51.9930200Z test_failed_verification_does_not_write_a_passing_receipt (test_conductor_tasks.TaskExecutorTests.test_failed_verification_does_not_write_a_passing_receipt) ... ok
+2027-01-02T19:13:52.0881137Z test_installed_checkout_excludes_overlay_only_maintenance_tasks (test_conductor_tasks.TaskExecutorTests.test_installed_checkout_excludes_overlay_only_maintenance_tasks) ... ok
+2027-01-02T19:13:57.3260551Z test_invalid_bundle_manifest_bindings_fail_closed (test_conductor_tasks.TaskExecutorTests.test_invalid_bundle_manifest_bindings_fail_closed) ... ok
+2027-01-02T19:13:57.5714953Z test_linked_or_directory_bundle_snapshots_cannot_be_accepted (test_conductor_tasks.TaskExecutorTests.test_linked_or_directory_bundle_snapshots_cannot_be_accepted) ... ok
+2027-01-02T19:13:58.1915228Z test_missing_bundle_companions_keep_input_and_output_roles (test_conductor_tasks.TaskExecutorTests.test_missing_bundle_companions_keep_input_and_output_roles) ... ok
+2027-01-02T19:13:58.3949042Z test_missing_bundle_snapshots_block_verification_and_report_their_roles (test_conductor_tasks.TaskExecutorTests.test_missing_bundle_snapshots_block_verification_and_report_their_roles) ... ok
+2027-01-02T19:13:58.4433699Z test_missing_input_is_blocked_and_fails_closed (test_conductor_tasks.TaskExecutorTests.test_missing_input_is_blocked_and_fails_closed) ... ok
+2027-01-02T19:13:58.4920109Z test_missing_owned_output_blocks_even_with_a_passing_command (test_conductor_tasks.TaskExecutorTests.test_missing_owned_output_blocks_even_with_a_passing_command) ... ok
+2027-01-02T19:13:58.5882599Z test_missing_read_only_context_is_a_blocker_not_a_ready_task (test_conductor_tasks.TaskExecutorTests.test_missing_read_only_context_is_a_blocker_not_a_ready_task) ... ok
+2027-01-02T19:13:58.7571231Z test_mutated_owned_output_invalidates_receipt (test_conductor_tasks.TaskExecutorTests.test_mutated_owned_output_invalidates_receipt) ... ok
+2027-01-02T19:13:58.8523553Z test_next_lists_ready_implementation_even_before_outputs_exist (test_conductor_tasks.TaskExecutorTests.test_next_lists_ready_implementation_even_before_outputs_exist) ... ok
+2027-01-02T19:13:58.9480241Z test_node_builtin_contract_verification_allowed_but_not_arbitrary_scripts (test_conductor_tasks.TaskExecutorTests.test_node_builtin_contract_verification_allowed_but_not_arbitrary_scripts) ... ok
+2027-01-02T19:13:59.0907097Z test_node_tsx_loader_accepts_only_owned_gate_scripts (test_conductor_tasks.TaskExecutorTests.test_node_tsx_loader_accepts_only_owned_gate_scripts) ... ok
+2027-01-02T19:13:59.2938665Z test_per_command_test_admission_does_not_apply_to_type_or_ast_checks (test_conductor_tasks.TaskExecutorTests.test_per_command_test_admission_does_not_apply_to_type_or_ast_checks) ... ok
+2027-01-02T19:13:59.4613462Z test_read_only_context_change_invalidates_old_receipt (test_conductor_tasks.TaskExecutorTests.test_read_only_context_change_invalidates_old_receipt) ... ok
+2027-01-02T19:14:00.4756008Z test_receipt_freshness_rechecks_every_declared_test_result (test_conductor_tasks.TaskExecutorTests.test_receipt_freshness_rechecks_every_declared_test_result) ... ok
+2027-01-02T19:14:00.5234311Z test_rejects_ambiguous_double_separator_path (test_conductor_tasks.TaskExecutorTests.test_rejects_ambiguous_double_separator_path) ... ok
+2027-01-02T19:14:00.5720815Z test_rejects_cyclic_task_dependencies (test_conductor_tasks.TaskExecutorTests.test_rejects_cyclic_task_dependencies) ... ok
+2027-01-02T19:14:00.6199510Z test_rejects_redundant_dot_segment_in_owned_path (test_conductor_tasks.TaskExecutorTests.test_rejects_redundant_dot_segment_in_owned_path) ... ok
+2027-01-02T19:14:00.7157352Z test_rejects_shell_commands_and_path_escape (test_conductor_tasks.TaskExecutorTests.test_rejects_shell_commands_and_path_escape) ... ok
+2027-01-02T19:14:00.8008546Z test_reported_skipped_browser_test_cannot_pass (test_conductor_tasks.TaskExecutorTests.test_reported_skipped_browser_test_cannot_pass) ... ok
+2027-01-02T19:14:01.0858588Z test_selected_test_commands_must_be_declared_exact_unambiguous_arguments (test_conductor_tasks.TaskExecutorTests.test_selected_test_commands_must_be_declared_exact_unambiguous_arguments) ... ok
+2027-01-02T19:14:01.2525704Z test_source_changed_invalidates_prior_verification (test_conductor_tasks.TaskExecutorTests.test_source_changed_invalidates_prior_verification) ... ok
+2027-01-02T19:14:02.8785290Z test_stale_or_inconsistent_bundle_provenance_cannot_be_verified (test_conductor_tasks.TaskExecutorTests.test_stale_or_inconsistent_bundle_provenance_cannot_be_verified) ... ok
+2027-01-02T19:14:02.9275473Z test_unready_queue_reports_missing_inputs_not_just_task_names (test_conductor_tasks.TaskExecutorTests.test_unready_queue_reports_missing_inputs_not_just_task_names) ... ok
+2027-01-02T19:14:03.6097254Z test_verification_cannot_mutate_bound_chunk_or_candidate_source (test_conductor_tasks.TaskExecutorTests.test_verification_cannot_mutate_bound_chunk_or_candidate_source) ... ok
+2027-01-02T19:14:04.1869773Z test_verification_cannot_mutate_manifest_bound_snapshots (test_conductor_tasks.TaskExecutorTests.test_verification_cannot_mutate_manifest_bound_snapshots) ... ok
+2027-01-02T19:14:05.2676372Z test_a_provider_reply_cannot_postdate_the_gates_it_claims (test_final_admission.FinalAdmissionTests.test_a_provider_reply_cannot_postdate_the_gates_it_claims) ... ok
+2027-01-02T19:14:06.4583123Z test_additions_to_owning_source_and_shared_wiring_invalidate_admission (test_final_admission.FinalAdmissionTests.test_additions_to_owning_source_and_shared_wiring_invalidate_admission) ... ok
+2027-01-02T19:14:06.6049566Z test_baseline_source_bytes_remain_historical (test_final_admission.FinalAdmissionTests.test_baseline_source_bytes_remain_historical) ... ok
+2027-01-02T19:14:06.9107112Z test_changed_or_missing_generated_candidate_sources_invalidate_admission (test_final_admission.FinalAdmissionTests.test_changed_or_missing_generated_candidate_sources_invalidate_admission) ... ok
+2027-01-02T19:14:08.2450436Z test_committing_later_runtime_changes_does_not_requalify_old_archive (test_final_admission.FinalAdmissionTests.test_committing_later_runtime_changes_does_not_requalify_old_archive) ... ok
+2027-01-02T19:14:08.3911677Z test_complete_consistent_contract_fixture_passes_structural_audit (test_final_admission.FinalAdmissionTests.test_complete_consistent_contract_fixture_passes_structural_audit) ... ok
+2027-01-02T19:14:13.5141442Z test_complete_runtime_source_closure_is_bound_to_archive (test_final_admission.FinalAdmissionTests.test_complete_runtime_source_closure_is_bound_to_archive) ... ok
+2027-01-02T19:14:13.5611700Z test_completed_metadata_alone_is_not_a_pass (test_final_admission.FinalAdmissionTests.test_completed_metadata_alone_is_not_a_pass) ... ok
+2027-01-02T19:14:13.7429452Z test_each_production_fixture_requires_declared_exact_labels (test_final_admission.FinalAdmissionTests.test_each_production_fixture_requires_declared_exact_labels) ... ok
+2027-01-02T19:14:14.1236959Z test_each_rendering_phase_requires_full_native_build_before_consumer_types (test_final_admission.FinalAdmissionTests.test_each_rendering_phase_requires_full_native_build_before_consumer_types) ... ok
+2027-01-02T19:14:14.2921592Z test_existing_production_fixture_retains_mode_and_baseline_binding (test_final_admission.FinalAdmissionTests.test_existing_production_fixture_retains_mode_and_baseline_binding) ... ok
+2027-01-02T19:14:14.4401386Z test_ignored_generation_and_unrelated_caches_do_not_invalidate_admission (test_final_admission.FinalAdmissionTests.test_ignored_generation_and_unrelated_caches_do_not_invalidate_admission) ... ok
+2027-01-02T19:14:14.4973332Z test_incomplete_browser_reports_fail_even_with_phases_marked_done (test_final_admission.FinalAdmissionTests.test_incomplete_browser_reports_fail_even_with_phases_marked_done) ... ok
+2027-01-02T19:14:14.8517190Z test_later_commits_cannot_add_or_delete_authoritative_sources (test_final_admission.FinalAdmissionTests.test_later_commits_cannot_add_or_delete_authoritative_sources) ... ok
+2027-01-02T19:14:16.2933024Z test_missing_build_companions_and_artifacts_block_both_captures (test_final_admission.FinalAdmissionTests.test_missing_build_companions_and_artifacts_block_both_captures) ... ok
+2027-01-02T19:14:16.4468484Z test_missing_provider_execution_binding_cannot_pass (test_final_admission.FinalAdmissionTests.test_missing_provider_execution_binding_cannot_pass) ... ok
+2027-01-02T19:14:16.5937604Z test_missing_quality_label_measurement_cannot_pass (test_final_admission.FinalAdmissionTests.test_missing_quality_label_measurement_cannot_pass) ... ok
+2027-01-02T19:14:16.7399497Z test_mutated_bundle_artifact_invalidates_structural_admission (test_final_admission.FinalAdmissionTests.test_mutated_bundle_artifact_invalidates_structural_admission) ... ok
+2027-01-02T19:14:16.7862917Z test_no_generated_track_is_not_a_pass (test_final_admission.FinalAdmissionTests.test_no_generated_track_is_not_a_pass) ... ok
+2027-01-02T19:14:16.9970105Z test_nonfinite_bundle_budget_cannot_be_accepted (test_final_admission.FinalAdmissionTests.test_nonfinite_bundle_budget_cannot_be_accepted) ... ok
+2027-01-02T19:14:17.2446025Z test_out_of_order_phase_commits_must_not_pass_ancestry_check (test_final_admission.FinalAdmissionTests.test_out_of_order_phase_commits_must_not_pass_ancestry_check) ... ok
+2027-01-02T19:14:17.4426327Z test_provider_response_byte_drift_invalidates_admission (test_final_admission.FinalAdmissionTests.test_provider_response_byte_drift_invalidates_admission) ... ok
+2027-01-02T19:14:18.4067390Z test_qualification_identity_and_baseline_build_cannot_drift (test_final_admission.FinalAdmissionTests.test_qualification_identity_and_baseline_build_cannot_drift) ... ok
+2027-01-02T19:14:18.7998810Z test_quality_label_corruption_cannot_pass_with_positive_counts_and_zero_violations (test_final_admission.FinalAdmissionTests.test_quality_label_corruption_cannot_pass_with_positive_counts_and_zero_violations) ... ok
+2027-01-02T19:14:18.9474188Z test_quality_label_measurements_may_have_a_different_dom_order (test_final_admission.FinalAdmissionTests.test_quality_label_measurements_may_have_a_different_dom_order) ... ok
+2027-01-02T19:14:19.2994046Z test_quality_label_multiplicity_cannot_be_reduced_to_a_set (test_final_admission.FinalAdmissionTests.test_quality_label_multiplicity_cannot_be_reduced_to_a_set) ... ok
+2027-01-02T19:14:19.4585573Z test_rehashed_provider_proposal_must_still_match_its_phase_commit (test_final_admission.FinalAdmissionTests.test_rehashed_provider_proposal_must_still_match_its_phase_commit) ... ok
+2027-01-02T19:14:19.8209336Z test_rehashed_source_manifest_cannot_omit_a_metafile_input (test_final_admission.FinalAdmissionTests.test_rehashed_source_manifest_cannot_omit_a_metafile_input) ... ok
+2027-01-02T19:14:19.9680240Z test_uncommitted_production_files_cannot_pass_on_empty_commit_receipts (test_final_admission.FinalAdmissionTests.test_uncommitted_production_files_cannot_pass_on_empty_commit_receipts) ... ok
+2027-01-02T19:14:20.8371689Z test_wrong_shape_capability_registry_cannot_silently_pass (test_final_admission.FinalAdmissionTests.test_wrong_shape_capability_registry_cannot_silently_pass) ... ok
+2027-01-02T19:14:20.8794818Z test_accessibility_suffix_comments_blank_lines_and_uniform_indent_are_allowed (test_native_example_binding.NativeExampleBindingTests.test_accessibility_suffix_comments_blank_lines_and_uniform_indent_are_allowed) ... ok
+2027-01-02T19:14:21.0450907Z test_added_statements_and_inserted_or_duplicate_annotations_are_rejected (test_native_example_binding.NativeExampleBindingTests.test_added_statements_and_inserted_or_duplicate_annotations_are_rejected) ... ok
+2027-01-02T19:14:21.3642994Z test_configuration_directives_are_not_ignored_as_comments_or_annotations (test_native_example_binding.NativeExampleBindingTests.test_configuration_directives_are_not_ignored_as_comments_or_annotations) ... ok
+2027-01-02T19:14:21.4480052Z test_duplicate_fixture_ids_and_duplicate_source_bindings_are_rejected (test_native_example_binding.NativeExampleBindingTests.test_duplicate_fixture_ids_and_duplicate_source_bindings_are_rejected) ... ok
+2027-01-02T19:14:21.4904239Z test_exact_native_examples_have_unique_hashed_bindings (test_native_example_binding.NativeExampleBindingTests.test_exact_native_examples_have_unique_hashed_bindings) ... ok
+2027-01-02T19:14:21.6771732Z test_existing_frontmatter_configuration_preserves_values_and_relative_indentation (test_native_example_binding.NativeExampleBindingTests.test_existing_frontmatter_configuration_preserves_values_and_relative_indentation) ... ok
+2027-01-02T19:14:21.7191477Z test_filename_and_hash_claims_cannot_substitute_for_native_source (test_native_example_binding.NativeExampleBindingTests.test_filename_and_hash_claims_cannot_substitute_for_native_source) ... ok
+2027-01-02T19:14:21.9016097Z test_frontmatter_cannot_be_removed_changed_or_hidden_by_a_leading_blank (test_native_example_binding.NativeExampleBindingTests.test_frontmatter_cannot_be_removed_changed_or_hidden_by_a_leading_blank) ... ok
+2027-01-02T19:14:21.9433050Z test_missing_native_file_is_a_blocked_receipt (test_native_example_binding.NativeExampleBindingTests.test_missing_native_file_is_a_blocked_receipt) ... ok
+2027-01-02T19:14:22.0746692Z test_missing_required_fixture_or_requested_example_is_rejected (test_native_example_binding.NativeExampleBindingTests.test_missing_required_fixture_or_requested_example_is_rejected) ... ok
+2027-01-02T19:14:22.3597104Z test_omitted_actors_edges_and_changed_labels_or_relationships_are_rejected (test_native_example_binding.NativeExampleBindingTests.test_omitted_actors_edges_and_changed_labels_or_relationships_are_rejected) ... ok
+2027-01-02T19:14:22.4426374Z test_uml_relationship_and_system_boundary_statements_cannot_be_dropped (test_native_example_binding.NativeExampleBindingTests.test_uml_relationship_and_system_boundary_statements_cannot_be_dropped) ... ok
+2027-01-02T19:14:22.4430503Z test_browser_acceptance_binds_all_owning_diagram_source (test_production_target.ProductionTargetTests.test_browser_acceptance_binds_all_owning_diagram_source) ... ok
+2027-01-02T19:14:22.4434534Z test_browser_acceptance_checks_native_source_before_rendering (test_production_target.ProductionTargetTests.test_browser_acceptance_checks_native_source_before_rendering) ... ok
+2027-01-02T19:14:22.4438324Z test_browser_acceptance_requires_all_caption_and_documentation_cells (test_production_target.ProductionTargetTests.test_browser_acceptance_requires_all_caption_and_documentation_cells) ... ok
+2027-01-02T19:14:22.4447405Z test_browser_acceptance_requires_executed_geometry_regressions_without_skips (test_production_target.ProductionTargetTests.test_browser_acceptance_requires_executed_geometry_regressions_without_skips) ... ok
+2027-01-02T19:14:22.4451722Z test_browser_seed_repairs_and_regressions_are_owned_and_bound (test_production_target.ProductionTargetTests.test_browser_seed_repairs_and_regressions_are_owned_and_bound) ... ok
+2027-01-02T19:14:22.4456170Z test_caption_receipts_bind_the_verifier_and_canonical_documentation (test_production_target.ProductionTargetTests.test_caption_receipts_bind_the_verifier_and_canonical_documentation) ... ok
+2027-01-02T19:14:22.4460204Z test_existing_independent_production_examples_are_receipt_inputs (test_production_target.ProductionTargetTests.test_existing_independent_production_examples_are_receipt_inputs) ... ok
+2027-01-02T19:14:22.4464694Z test_geometry_receipts_bind_the_sampler_and_its_regression_sources (test_production_target.ProductionTargetTests.test_geometry_receipts_bind_the_sampler_and_its_regression_sources) ... ok
+2027-01-02T19:14:22.4470824Z test_nine_active_tasks_bind_the_existing_production_target (test_production_target.ProductionTargetTests.test_nine_active_tasks_bind_the_existing_production_target) ... ok
+2027-01-02T19:14:22.4474938Z test_renderer_contract_runs_native_factory_integration (test_production_target.ProductionTargetTests.test_renderer_contract_runs_native_factory_integration) ... ok
+2027-01-02T19:14:22.4479250Z test_renderer_receipts_bind_and_exercise_structural_svg_test_support (test_production_target.ProductionTargetTests.test_renderer_receipts_bind_and_exercise_structural_svg_test_support) ... ok
+2027-01-02T19:14:22.4483302Z test_renderer_receipts_bind_examples_type_checking_and_declarations (test_production_target.ProductionTargetTests.test_renderer_receipts_bind_examples_type_checking_and_declarations) ... ok
+2027-01-02T19:14:22.4488158Z test_task_runner_admits_only_the_exact_caption_documentation_invocations (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_exact_caption_documentation_invocations) ... ok
+2027-01-02T19:14:22.4491012Z test_task_runner_admits_only_the_named_native_source_gate (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_named_native_source_gate) ... ok
+2027-01-02T19:14:22.4494250Z test_installed_upload_retains_caption_documentation_evidence_on_failure (test_synthesis_workflow.AcceptanceContextTests.test_installed_upload_retains_caption_documentation_evidence_on_failure) ... ok
+2027-01-02T19:14:22.4495432Z test_preparation_executes_exact_immutable_task_requests (test_synthesis_workflow.AcceptanceContextTests.test_preparation_executes_exact_immutable_task_requests)
+2027-01-02T19:14:22.5148382Z Run the real preparation step; record only its external Node boundary. ... ok
+2027-01-02T19:14:22.5149250Z test_existing_production_mode_reaches_checkpoint_validator (test_synthesis_workflow.CheckpointValidatorTests.test_existing_production_mode_reaches_checkpoint_validator)
+2027-01-02T19:14:22.7607684Z Run the workflow's real Node wrapper against a recording module. ... ok
+2027-01-02T19:14:23.3227354Z test_bounded_nonblank_quality_reopen_is_admitted (test_synthesis_workflow.SynthesisWorkflowTests.test_bounded_nonblank_quality_reopen_is_admitted) ... ok
+2027-01-02T19:14:23.6603650Z test_completed_checkpoint_still_rejects_a_provider_response (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_checkpoint_still_rejects_a_provider_response) ... ok
+2027-01-02T19:14:24.3606486Z test_completed_outcome_still_requires_independent_task_acceptance (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_outcome_still_requires_independent_task_acceptance) ... ok
+2027-01-02T19:14:25.1385634Z test_completed_replay_still_audits_receiving_source (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_replay_still_audits_receiving_source) ... ok
+2027-01-02T19:14:25.4681680Z test_completed_replay_without_reason_never_invokes_controller (test_synthesis_workflow.SynthesisWorkflowTests.test_completed_replay_without_reason_never_invokes_controller) ... ok
+2027-01-02T19:14:26.1339698Z test_control_still_rejects_non_leaf_and_stale_heads (test_synthesis_workflow.SynthesisWorkflowTests.test_control_still_rejects_non_leaf_and_stale_heads) ... ok
+2027-01-02T19:14:26.6100540Z test_existing_control_without_reopen_still_admits_resume_and_new_track (test_synthesis_workflow.SynthesisWorkflowTests.test_existing_control_without_reopen_still_admits_resume_and_new_track) ... ok
+2027-01-02T19:14:27.0777006Z test_existing_production_mode_rejects_non_boolean_values (test_synthesis_workflow.SynthesisWorkflowTests.test_existing_production_mode_rejects_non_boolean_values) ... ok
+2027-01-02T19:14:27.7488424Z test_explicit_existing_production_mode_is_admitted_and_forwarded (test_synthesis_workflow.SynthesisWorkflowTests.test_explicit_existing_production_mode_is_admitted_and_forwarded) ... ok
+2027-01-02T19:14:28.2951326Z test_failed_original_audit_is_retained_and_blocks_controller (test_synthesis_workflow.SynthesisWorkflowTests.test_failed_original_audit_is_retained_and_blocks_controller) ... ok
+2027-01-02T19:14:29.1533351Z test_first_run_false_existing_production_mode_retains_adoption (test_synthesis_workflow.SynthesisWorkflowTests.test_first_run_false_existing_production_mode_retains_adoption) ... ok
+2027-01-02T19:14:30.3437266Z test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_audits_checkpoint_in_detached_checkout_without_accepting_receiving_source) ... ok
+2027-01-02T19:14:30.8878030Z test_reopen_audits_original_archive_before_exact_controller_invocation (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_audits_original_archive_before_exact_controller_invocation) ... ok
+2027-01-02T19:14:31.2748335Z test_reopen_only_restores_a_completed_checkpoint (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_only_restores_a_completed_checkpoint) ... ok
+2027-01-02T19:14:31.7273226Z test_reopen_rechecks_exact_commit_identity_and_ancestry_after_restore (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rechecks_exact_commit_identity_and_ancestry_after_restore) ... ok
+2027-01-02T19:14:32.0373410Z test_reopen_rejects_changed_capability_bytes (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_capability_bytes) ... ok
+2027-01-02T19:14:32.4473097Z test_reopen_rejects_changed_or_missing_parser_distribution_inputs (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_or_missing_parser_distribution_inputs) ... ok
+2027-01-02T19:14:32.9811308Z test_reopen_rejects_changed_original_archive_bytes (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_changed_original_archive_bytes) ... ok
+2027-01-02T19:14:33.3230967Z test_reopen_rejects_committed_original_archive_drift (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_committed_original_archive_drift) ... ok
+2027-01-02T19:14:33.9444413Z test_reopen_rejects_proof_byte_drift_hidden_by_git_text_normalization (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_proof_byte_drift_hidden_by_git_text_normalization) ... ok
+2027-01-02T19:14:34.4149287Z test_reopen_rejects_untracked_original_archive_additions (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_rejects_untracked_original_archive_additions) ... ok
+2027-01-02T19:14:35.4070640Z test_reopen_requires_bounded_reason_exact_resume_and_no_response (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_requires_bounded_reason_exact_resume_and_no_response) ... ok
+2027-01-02T19:14:36.5112564Z test_reopen_restores_exact_parser_distribution_inputs (test_synthesis_workflow.SynthesisWorkflowTests.test_reopen_restores_exact_parser_distribution_inputs) ... ok
+2027-01-02T19:14:37.1408739Z test_resume_identity_and_commit_ancestry_remain_required (test_synthesis_workflow.SynthesisWorkflowTests.test_resume_identity_and_commit_ancestry_remain_required) ... ok
+2027-01-02T19:14:37.1432038Z test_bundle_manifest_roles_are_visible_in_task_instructions (test_task_pages.TaskPagesTests.test_bundle_manifest_roles_are_visible_in_task_instructions) ... ok
+2027-01-02T19:14:37.4517185Z test_preserves_progress_only_while_contracts_are_unchanged (test_task_pages.TaskPagesTests.test_preserves_progress_only_while_contracts_are_unchanged) ... ok
+2027-01-02T19:14:37.7110820Z test_writes_idempotent_docs_and_detects_stale_pages (test_task_pages.TaskPagesTests.test_writes_idempotent_docs_and_detects_stale_pages) ... ok
+2027-01-02T19:14:37.7111644Z 
+2027-01-02T19:14:37.7111892Z ======================================================================
+2027-01-02T19:14:37.7113265Z FAIL: test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run) (field='runId')
+2027-01-02T19:14:37.7114664Z ----------------------------------------------------------------------
+2027-01-02T19:14:37.7115156Z Traceback (most recent call last):
+2027-01-02T19:14:37.7116150Z   File "/home/runner/work/mermaid/mermaid/tests/test_conductor_runtime_artifact_audit.py", line 346, in test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run
+2027-01-02T19:14:37.7117452Z     with self.subTest(field=field), self.assertRaises(AUDIT.AuditError):
+2027-01-02T19:14:37.7118001Z                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2027-01-02T19:14:37.7118452Z AssertionError: AuditError not raised
+2027-01-02T19:14:37.7118606Z 
+2027-01-02T19:14:37.7118762Z ======================================================================
+2027-01-02T19:14:37.7119654Z FAIL: test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run) (field='runAttempt')
+2027-01-02T19:14:37.7120430Z ----------------------------------------------------------------------
+2027-01-02T19:14:37.7120740Z Traceback (most recent call last):
+2027-01-02T19:14:37.7121332Z   File "/home/runner/work/mermaid/mermaid/tests/test_conductor_runtime_artifact_audit.py", line 346, in test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run
+2027-01-02T19:14:37.7121969Z     with self.subTest(field=field), self.assertRaises(AUDIT.AuditError):
+2027-01-02T19:14:37.7122312Z                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2027-01-02T19:14:37.7122588Z AssertionError: AuditError not raised
+2027-01-02T19:14:37.7122736Z 
+2027-01-02T19:14:37.7122876Z ======================================================================
+2027-01-02T19:14:37.7123925Z FAIL: test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run) (field='runAttempt')
+2027-01-02T19:14:37.7124704Z ----------------------------------------------------------------------
+2027-01-02T19:14:37.7125001Z Traceback (most recent call last):
+2027-01-02T19:14:37.7125594Z   File "/home/runner/work/mermaid/mermaid/tests/test_conductor_runtime_artifact_audit.py", line 346, in test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run
+2027-01-02T19:14:37.7126232Z     with self.subTest(field=field), self.assertRaises(AUDIT.AuditError):
+2027-01-02T19:14:37.7126574Z                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2027-01-02T19:14:37.7126847Z AssertionError: AuditError not raised
+2027-01-02T19:14:37.7126990Z 
+2027-01-02T19:14:37.7127127Z ======================================================================
+2027-01-02T19:14:37.7128035Z FAIL: test_json_requires_complete_unique_finite_values (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_json_requires_complete_unique_finite_values) (raw=b'{"value":1e400}')
+2027-01-02T19:14:37.7128744Z ----------------------------------------------------------------------
+2027-01-02T19:14:37.7129046Z Traceback (most recent call last):
+2027-01-02T19:14:37.7129589Z   File "/home/runner/work/mermaid/mermaid/tests/test_conductor_runtime_artifact_audit.py", line 94, in test_json_requires_complete_unique_finite_values
+2027-01-02T19:14:37.7130197Z     with self.subTest(raw=raw), self.assertRaises((AUDIT.AuditError, ValueError)):
+2027-01-02T19:14:37.7130578Z                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T19:14:37.7131077Z AssertionError: (<class 'conductor_runtime_artifact_audit.AuditError'>, <class 'ValueError'>) not raised
+2027-01-02T19:14:37.7131373Z 
+2027-01-02T19:14:37.7131527Z ======================================================================
+2027-01-02T19:14:37.7132284Z FAIL: test_json_requires_complete_unique_finite_values (test_conductor_runtime_artifact_audit.ArtifactBoundaryTests.test_json_requires_complete_unique_finite_values) (raw=b'{"value":-1e400}')
+2027-01-02T19:14:37.7132964Z ----------------------------------------------------------------------
+2027-01-02T19:14:37.7133252Z Traceback (most recent call last):
+2027-01-02T19:14:37.7133917Z   File "/home/runner/work/mermaid/mermaid/tests/test_conductor_runtime_artifact_audit.py", line 94, in test_json_requires_complete_unique_finite_values
+2027-01-02T19:14:37.7134515Z     with self.subTest(raw=raw), self.assertRaises((AUDIT.AuditError, ValueError)):
+2027-01-02T19:14:37.7134993Z                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T19:14:37.7135464Z AssertionError: (<class 'conductor_runtime_artifact_audit.AuditError'>, <class 'ValueError'>) not raised
+2027-01-02T19:14:37.7135796Z 
+2027-01-02T19:14:37.7135968Z ----------------------------------------------------------------------
+2027-01-02T19:14:37.7136258Z Ran 195 tests in 63.560s
+2027-01-02T19:14:37.7136376Z 
+2027-01-02T19:14:37.7136465Z FAILED (failures=5)
+2027-01-02T19:14:37.7315928Z ##[error]Process completed with exit code 1.
+2027-01-02T19:14:37.7403461Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T19:14:37.7404073Z with:
+2027-01-02T19:14:37.7404368Z   name: installed-mermaid-conductor-7bf6c27cbe3485a6796ac67b3c5a20a981dcd305
+2027-01-02T19:14:37.7406481Z   path: /home/runner/work/_temp/mermaid-conductor-acceptance/
+conductor/.runtime/task-receipts/
+conductor/.runtime/usecase-caption-clearance/
+conductor/.runtime/browser-evidence/
+conductor/context-contracts-report.json
+conductor/context-route-report.json
+conductor/tracks/context_smoke/context-slice.json
+conductor/grammar-fuzz-report.json
+conductor/grammar-isolation-report.json
+conductor/usecase-grammar-report.json
+conductor/usecase-fuzz-report.json
+conductor/usecase-isolation-report.json
+conductor/usecase-geometry.json
+conductor/usecase-quality.json
+conductor/.runtime/diagram_usecase_*/
+/home/runner/work/_temp/usecase-production-baseline/conductor/.runtime/diagram_usecase_*/
+
+2027-01-02T19:14:37.7408501Z   include-hidden-files: true
+2027-01-02T19:14:37.7408748Z   if-no-files-found: error
+2027-01-02T19:14:37.7408945Z   retention-days: 30
+2027-01-02T19:14:37.7409128Z   compression-level: 6
+2027-01-02T19:14:37.7409304Z   overwrite: false
+2027-01-02T19:14:37.7409473Z env:
+2027-01-02T19:14:37.7409634Z   RUN_BROWSER_TESTS: 1
+2027-01-02T19:14:37.7409808Z   GOMAXPROCS: 2
+2027-01-02T19:14:37.7410016Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2027-01-02T19:14:37.7410341Z   EVIDENCE: /home/runner/work/_temp/mermaid-conductor-acceptance
+2027-01-02T19:14:37.7410618Z ##[endgroup]
+2027-01-02T19:14:37.8805112Z (node:11442) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T19:14:37.8806139Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T19:14:37.8904811Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T19:14:37.8910812Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2027-01-02T19:14:37.8911751Z With the provided path, there will be 13 files uploaded
+2027-01-02T19:14:37.8913580Z Artifact name is valid!
+2027-01-02T19:14:37.8914329Z Root directory input is valid!
+2027-01-02T19:14:38.2568018Z Beginning upload of artifact content to blob storage
+2027-01-02T19:14:38.2869022Z (node:11442) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T19:14:38.7101713Z Uploaded bytes 46397
+2027-01-02T19:14:38.7903901Z Finished uploading artifact content to blob storage!
+2027-01-02T19:14:38.7904857Z SHA256 digest of uploaded artifact zip is 494187e2b4b19b9b2fabfb8efb2a56c5b3dcc8e632cba95afb922fbc5a5c0839
+2027-01-02T19:14:38.7906003Z Finalizing artifact upload
+2027-01-02T19:14:39.1763376Z Artifact installed-mermaid-conductor-7bf6c27cbe3485a6796ac67b3c5a20a981dcd305.zip successfully finalized. Artifact ID 18484747091
+2027-01-02T19:14:39.1765212Z Artifact installed-mermaid-conductor-7bf6c27cbe3485a6796ac67b3c5a20a981dcd305 has been successfully uploaded! Final size is 46397 bytes. Artifact ID is 18484747091
+2027-01-02T19:14:39.1768989Z Artifact download URL: https://github.com/edithatogo/mermaid/actions/runs/53344612368/artifacts/18484747091
+2027-01-02T19:14:39.1934809Z Post job cleanup.
+2027-01-02T19:14:39.2426232Z Pruning is unnecessary.
+2027-01-02T19:14:39.2526068Z Post job cleanup.
+2027-01-02T19:14:39.3228753Z [command]/usr/bin/git version
+2027-01-02T19:14:39.3296049Z git version 2.56.1
+2027-01-02T19:14:39.3325482Z Temporarily overriding HOME='/home/runner/work/_temp/de22353c-ec59-4a7d-a856-23214bb64c11' before making global git config changes
+2027-01-02T19:14:39.3326797Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T19:14:39.3328890Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mermaid/mermaid
+2027-01-02T19:14:39.3364631Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T19:14:39.3395630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T19:14:39.3648995Z Entering '.agents/plugins/conductor'
+2027-01-02T19:14:39.3715859Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T19:14:39.3749883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T19:14:39.4032495Z Entering '.agents/plugins/conductor'
+2027-01-02T19:14:39.4245982Z Cleaning up orphan processes
+2027-01-02T19:14:39.4547426Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -919,6 +919,14 @@ starts@{ animation: fast }
 style pays stroke:#6b46c1,stroke-width:2px
 ```
 
+## Scope and limitations
+
+This diagram supports the subset of UML 2.5.1 use case notation described on this page: actors, use cases, system boundaries, associations, include, extend, and generalization. It does not claim complete UML conformance. Mermaid-specific features such as notes, JSON tables, classes, and styles use the syntax documented here.
+
+System boundaries are one level deep, and notes attach to one actor or use case. JSON tables have the relationship restrictions described under [JSON tables](#json-tables) and [Associations](#associations). Use [Migrating from PlantUML](#migrating-from-plantuml) when translating another tool's syntax.
+
+A rendered diagram communicates the declared actors and relationships. It does not execute use cases or verify the behavior of the system being described.
+
 ## Migrating from PlantUML
 
 A PlantUML use case diagram needs these changes before it renders as Mermaid:

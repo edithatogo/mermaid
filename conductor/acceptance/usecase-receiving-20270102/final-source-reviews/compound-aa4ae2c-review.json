@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-compound-source-and-provenance-review",
+  "reviewer": "/root/quality4_receiving_audit",
+  "reviewedAtUtc": "2027-01-02 20:15:20 UTC",
+  "repository": "edithatogo/mermaid",
+  "status": "approved_for_guarded_publication",
+  "commit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+  "tree": "855c5e0d458f689e6ba0355f8afc709076ec9c77",
+  "orderedParents": [
+    "f982e1764a62f82772c60291d7aceac91c36c73d",
+    "e26d7eb10157f0d395f5c8d472517b65adfdd55b"
+  ],
+  "branchObservedBeforePublication": {
+    "ref": "refs/heads/conductor/production-completion-usecase-20270102",
+    "sha": "f982e1764a62f82772c60291d7aceac91c36c73d"
+  },
+  "stagingBranchObserved": {
+    "ref": "refs/heads/conductor/runtime-artifact-audit-20270102",
+    "sha": "e26d7eb10157f0d395f5c8d472517b65adfdd55b"
+  },
+  "sourceBoundaries": {
+    "changed": 38,
+    "unchanged": 6886,
+    "stagingImports": 13,
+    "indexEntries": 16,
+    "indexedLogs": 16,
+    "indexedBytes": 3680879,
+    "sourceIdentical": true,
+    "testIdentical": true,
+    "deleted": 0,
+    "thresholdOrTaskChanges": 0,
+    "treeRecursiveTruncated": false,
+    "productCodeAndTestsByteIdenticalToFirstParent": true,
+    "allTaskContractsCatalogueThresholdsAndOriginalArchivesUnchanged": true,
+    "clinicalPedigreeAndCarepathHistoryPreserved": true,
+    "allChangedEntriesAreRegularBlobs": true,
+    "retainedChangedEntries": [
+      {
+        "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+        "before": "0f6bb480a9ea09613534ec5ddc5c7b544755318f",
+        "blob": "c163c7571d437203f13ed1e5f1044daf9f3959e1",
+        "bytes": 43570
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/autofix-green-53346480195-job-165210820279.log",
+        "before": null,
+        "blob": "e18fbd24e3a45c6a197a2d01995c584efff3a119",
+        "bytes": 977382
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-cancelled-53345692077-job-165208607383.log",
+        "before": null,
+        "blob": "990b427cc7d68bac7e0fd3cf652fcdbba6045914",
+        "bytes": 212789
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-1-job-165211038171.log",
+        "before": null,
+        "blob": "8d61a4926480c0230f25c8ef573fa66b7f9d5f7e",
+        "bytes": 241731
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-2-job-165211038212.log",
+        "before": null,
+        "blob": "67e93cc654070a3e5c4f6e761ae53d7c70ea9489",
+        "bytes": 254218
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-3-job-165211038122.log",
+        "before": null,
+        "blob": "157660a2f96ac980b3a89a651ee8ba90db836744",
+        "bytes": 248071
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-4-job-165211038123.log",
+        "before": null,
+        "blob": "bdb7f990b894ba6f3abdd2c2568fc970d7c21e91",
+        "bytes": 246782
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-5-job-165211038148.log",
+        "before": null,
+        "blob": "ad9161ae2152e10a67ec698147452191d73d11fe",
+        "bytes": 246037
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-6-job-165211038149.log",
+        "before": null,
+        "blob": "9e1324830bac99a96c76b4489643305a506ff9fc",
+        "bytes": 242334
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-7-job-165211038288.log",
+        "before": null,
+        "blob": "1f8df59e188fa06e8f863ff10345ea9d87b6214d",
+        "bytes": 244648
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-8-job-165211038200.log",
+        "before": null,
+        "blob": "ea364bea6a6446200d1a7384aeacfd71c310e166",
+        "bytes": 238767
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-required-green-53346480235-job-165214826529.log",
+        "before": null,
+        "blob": "8d3593d8e16fae0dfc7f12699318634711d55bd4",
+        "bytes": 4883
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-skip-baseline-53341920111-job-165196561487.log",
+        "before": null,
+        "blob": "bb2cabb33a3b600a1f4b87ce394e0635fc676afd",
+        "bytes": 241953
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-native-green-index.json",
+        "before": null,
+        "blob": "6ff80fc12b0077caf0a6ed555ada4b1a81f66044",
+        "bytes": 39675
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53341126909-job-165193679647.log",
+        "before": null,
+        "blob": "48dd3b22b7e60b2cac38a85ef7231c926b506a48",
+        "bytes": 253886
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53345685779-job-165208277739.log",
+        "before": null,
+        "blob": "de084b710948be636b2b6a52bce548e3d48e2d40",
+        "bytes": 240563
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53345692051-job-165208298465.log",
+        "before": null,
+        "blob": "12f690a0c7a0427be63815cfcc02eb05b3e5655b",
+        "bytes": 254937
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346473295-job-165210874285.log",
+        "before": null,
+        "blob": "8962c5a3e50e114e831226538aed9833ea3175f3",
+        "bytes": 254451
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346480188-job-165210902646.log",
+        "before": null,
+        "blob": "24e6508ffcc2ac43ebfaa11c3521aea62e5e7ff1",
+        "bytes": 254829
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/native-prequalification-f982.json",
+        "before": null,
+        "blob": "1f32749309a6c398677ff6f8974f6a7ca214b39b",
+        "bytes": 4095
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/unit-green-53346480137-job-165210837438.log",
+        "before": null,
+        "blob": "cbb7393fe3e50db49b044c649775fa26e26a2c9e",
+        "bytes": 846468
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/final-source-reviews/geometry-f982-native-review.json",
+        "before": null,
+        "blob": "587c20b0d19ffa3ebbcf29c85245975b90a0410e",
+        "bytes": 2339
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/final-source-reviews/geometry-full-face-review.json",
+        "before": null,
+        "blob": "6302145015c0f8d51f96a0c221dda66d7f000b2f",
+        "bytes": 1611
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/final-source-reviews/hosted-artifact-workflow-review.json",
+        "before": null,
+        "blob": "f3d012faf3c0644240cfb34be36344a6d5188e42",
+        "bytes": 2770
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/final-source-reviews/runtime-artifact-auditor-review.json",
+        "before": null,
+        "blob": "50247d5d0187014612d73c6ac5bf7aadfa8eb511",
+        "bytes": 1877
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/helper-green-53345767544-job-165208540287.log",
+        "before": null,
+        "blob": "56b0bfb252db5e03d5668bfac338186e861ddef4",
+        "bytes": 257210
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/history-red-53342952951-job-165199558082.log",
+        "before": null,
+        "blob": "0206dccdc2bad9aeb3f23d3bd9fab8256e85e063",
+        "bytes": 117202
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/initial-red-53342474197-job-165198012761.log",
+        "before": null,
+        "blob": "908e98947d313da6a3e67b69b0985c75a4927889",
+        "bytes": 105479
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/strict-red-53344612368-job-165204842386.log",
+        "before": null,
+        "blob": "53df9789a8e60ada8e8983a9f73565647ac21fe4",
+        "bytes": 113219
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/tests-first-index.json",
+        "before": null,
+        "blob": "acd081153b0d85c3cd6610848fe940619be5e4a7",
+        "bytes": 2936
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/workflow-green-53348725753-job-165217983106.log",
+        "before": null,
+        "blob": "84cc622a52a47c53edcce598425479d1ab00b325",
+        "bytes": 259739
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/workflow-native-green.json",
+        "before": null,
+        "blob": "a62d84ab1b45c97ad19d86181230f3faf879d9b7",
+        "bytes": 2884
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/workflow-red-53347124806-job-165216128695.log",
+        "before": null,
+        "blob": "4e06e115a5389343d9e3fb1faf098ffc159538e6",
+        "bytes": 117927
+      },
+      {
+        "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/workflow-tests-first-index.json",
+        "before": null,
+        "blob": "7c9298e5410d7b0b5723ef2b35d9a77200653f24",
+        "bytes": 2778
+      },
+      {
+        "path": "conductor/synthesis-control.json",
+        "before": "1cff78bc5cc933049ac57001b3281fb822e0b7ff",
+        "blob": "6446c859b406177e5fa46aafa2bf8548c9006f09",
+        "bytes": 3097
+      },
+      {
+        "path": "scripts/audit-conductor-runtime-artifact.py",
+        "before": null,
+        "blob": "4359dcb0a323ada1bb40fcaebaf86aaf4dc44860",
+        "bytes": 61637
+      },
+      {
+        "path": "tests/test_conductor_runtime_artifact_audit.py",
+        "before": null,
+        "blob": "8ce7ecd8d9a1367c871bfdd989d2d78efc53aafb",
+        "bytes": 19336
+      },
+      {
+        "path": "tests/test_synthesis_workflow.py",
+        "before": "190a70e1940b09e386d5cfb088ef633a313211a9",
+        "blob": "87be05b61d2c88a776ebe11c3e53a706d94fbc4b",
+        "bytes": 49572
+      }
+    ]
+  },
+  "control": {
+    "path": "conductor/synthesis-control.json",
+    "beforeBlob": "1cff78bc5cc933049ac57001b3281fb822e0b7ff",
+    "beforeSha256": "a17dbc7d45e2d31f1d76727e892d5b1422012c45a4cb07e9afe1842a83fa80c7",
+    "blob": "6446c859b406177e5fa46aafa2bf8548c9006f09",
+    "bytes": 3097,
+    "sha256": "2b5da7f4fa9d2cca7975bdd97d4db3605843a190c264a03df6ad0adcce1d985c",
+    "changedFields": [
+      "previousRunId",
+      "reopenQuality"
+    ],
+    "previousRunId": 53329430360,
+    "reopenReasonCharacters": 547,
+    "exactTwoFieldSerializationVerified": true,
+    "specificationAndTrackUnchanged": true,
+    "responseAbsent": true,
+    "preservedPhaseCounters": {
+      "grammar": 1,
+      "layout": 2,
+      "quality": 4
+    },
+    "maximumPhaseAttempts": 5
+  },
+  "incorporatedReviews": [
+    {
+      "path": "final-source-reviews/geometry-full-face-review.json",
+      "blob": "6302145015c0f8d51f96a0c221dda66d7f000b2f",
+      "sha256": "271f2f77818d8b98c2904dc810d160f8cdd91477c6d55d093d8685f0782521d2"
+    },
+    {
+      "path": "final-source-reviews/geometry-f982-native-review.json",
+      "blob": "587c20b0d19ffa3ebbcf29c85245975b90a0410e",
+      "sha256": "702fc4b918fafdb4d56726fdf073567ba6eaebe62caf8a6a1bd868f713218ac3"
+    },
+    {
+      "path": "final-source-reviews/runtime-artifact-auditor-review.json",
+      "blob": "50247d5d0187014612d73c6ac5bf7aadfa8eb511",
+      "sha256": "07b0d4e32ac66e6e5e79ec80e0cd4d135ad0744c34307f4013dc60b099029660"
+    },
+    {
+      "path": "final-source-reviews/hosted-artifact-workflow-review.json",
+      "blob": "f3d012faf3c0644240cfb34be36344a6d5188e42",
+      "sha256": "ee99177aa0117c0d6220ea447142f3e43c4c7831381540aba98c49ed633fd528"
+    }
+  ],
+  "evidence": {
+    "wiringNativeGreen": {
+      "runId": 53348725753,
+      "jobId": 165217983106,
+      "head": "e26d7eb10157f0d395f5c8d472517b65adfdd55b",
+      "status": "completed",
+      "conclusion": "success",
+      "pythonTests": 202,
+      "harnessTests": 452,
+      "productionTestsAtStagingSource": 383,
+      "orderedTaskPasses": 36,
+      "originalLog": {
+        "runId": 53348725753,
+        "jobId": 165217983106,
+        "bytes": 259739,
+        "sha256": "8761ec1ee5918b020622a119bbd64cc7f3896b24d894a72f344f61250706543d",
+        "orderedPasses": 36,
+        "selected": [
+          "2027-01-02T19:48:54.4958368Z Ran 202 tests in 41.818s",
+          "2027-01-02T19:48:54.4958565Z OK",
+          "2027-01-02T19:49:48.1101869Z       Tests  452 passed (452)",
+          "2027-01-02T19:51:08.0446287Z       Tests  383 passed (383)"
+        ]
+      },
+      "retainedLogBlob": "84cc622a52a47c53edcce598425479d1ab00b325",
+      "retainedLogBytesAndSha256MatchIndependentNativeFetch": true,
+      "retainedRecord": {
+        "blob": "a62d84ab1b45c97ad19d86181230f3faf879d9b7",
+        "bytes": 2884,
+        "sha256": "13de45efc97eb19dd492c935d12b4d84754f3f187ca64b14a805d17caf58cfd1",
+        "data": {
+          "schemaVersion": 1,
+          "status": "native_workflow_integration_green",
+          "repository": "edithatogo/mermaid",
+          "sourceCommit": "e26d7eb10157f0d395f5c8d472517b65adfdd55b",
+          "sourceTree": "b1ea2462cba5b3cd98d8bde0243991642ce57720",
+          "reviewedSource": {
+            "workflow": "c163c7571d437203f13ed1e5f1044daf9f3959e1",
+            "auditor": "4359dcb0a323ada1bb40fcaebaf86aaf4dc44860",
+            "workflowTests": "87be05b61d2c88a776ebe11c3e53a706d94fbc4b",
+            "auditorTests": "8ce7ecd8d9a1367c871bfdd989d2d78efc53aafb"
+          },
+          "installed": {
+            "runId": 53348725753,
+            "jobId": 165217983106,
+            "conclusion": "success",
+            "python": {
+              "passed": 202,
+              "seconds": 41.818,
+              "skipped": 0,
+              "errors": 0,
+              "failures": 0
+            },
+            "harnessPassed": 452,
+            "productionPassed": 383,
+            "orderedTaskCount": 36,
+            "orderedTasks": [
+              "T01-01",
+              "T01-02",
+              "T01-03",
+              "T01-04",
+              "T01-05",
+              "T01-06",
+              "T01-07",
+              "T01-08",
+              "T02-01",
+              "T02-02",
+              "T02-03",
+              "T02-04",
+              "T02-05",
+              "T02-06",
+              "T02-07",
+              "T02-08",
+              "T02-09",
+              "T02-10",
+              "T02-11",
+              "T02-12",
+              "T03-01",
+              "T03-02",
+              "T03-03",
+              "T03-04",
+              "T03-05",
+              "T03-06",
+              "T03-07",
+              "T03-08",
+              "T03-09",
+              "T03-10",
+              "T04-01",
+              "T04-02",
+              "T04-03",
+              "T04-04",
+              "T04-05",
+              "T04-06"
+            ],
+            "originalLog": {
+              "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/workflow-green-53348725753-job-165217983106.log",
+              "bytes": 259739,
+              "sha256": "8761ec1ee5918b020622a119bbd64cc7f3896b24d894a72f344f61250706543d"
+            },
+            "artifact": {
+              "id": 18487395661,
+              "bytes": 10270168,
+              "apiSha256": "b8ef97bad8e6c1cca6583880f9f53ccf4549e2c9531931435e4eaa1e8951d502",
+              "zipInteriorVerifiedHere": false
+            }
+          },
+          "lint": {
+            "runId": 53348725852,
+            "conclusion": "success",
+            "prettier": "pass"
+          },
+          "unit": {
+            "runId": 53348725714,
+            "conclusion": "success",
+            "passed": 9047,
+            "existingSkipped": 17,
+            "existingTodo": 2,
+            "timezonePassed": 53,
+            "outOfTreeTypescript": "pass"
+          },
+          "testsFirstRed": {
+            "runId": 53347124806,
+            "sourceCommit": "9e533e04ace9a4c783bf7701cf0fc24103886a4a",
+            "newMethods": 7,
+            "failures": 6,
+            "errors": 1,
+            "priorTestsPassed": 195,
+            "record": "./workflow-tests-first-index.json"
+          },
+          "scope": "Qualifies the reviewed auditor/workflow integration in the staging branch. Staging uses the earlier production geometry; current production prequalification is separately bound to f982. The real historical ZIP preflight and current provider/archive acceptance remain required.",
+          "historicalOriginalZipVerified": false,
+          "qualityAttempt5Consumed": false,
+          "providerInvoked": false,
+          "programmeAcceptance": false
+        }
+      },
+      "lint": {
+        "id": 53348725852,
+        "head": "e26d7eb10157f0d395f5c8d472517b65adfdd55b",
+        "status": "completed",
+        "conclusion": "success",
+        "tree": "b1ea2462cba5b3cd98d8bde0243991642ce57720"
+      },
+      "unit": {
+        "id": 53348725714,
+        "head": "e26d7eb10157f0d395f5c8d472517b65adfdd55b",
+        "status": "completed",
+        "conclusion": "success",
+        "tree": "b1ea2462cba5b3cd98d8bde0243991642ce57720"
+      }
+    },
+    "productPrequalification": {
+      "head": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "tree": "676ebb692b057949b9b7cf6142e6fd1ff27afeff",
+      "index": {
+        "blob": "6ff80fc12b0077caf0a6ed555ada4b1a81f66044",
+        "bytes": 39675,
+        "sha256": "ae2b47f1970ca73094e81c56148d925885c62710bda83bffd75155b70794cdfa"
+      },
+      "indexAll16LogPathsBlobsAndByteCountsMatchCandidateTree": true,
+      "declaredLogBytes": 3680879,
+      "independentNativeOriginalsVerifiedEarlier": [
+        "Unit 53346480137/job 165210837438",
+        "autofix 53346480195/job 165210820279",
+        "E2E shard 8 53346480235/job 165211038200",
+        "Installed PR 53346480188/job 165210902646"
+      ],
+      "rawAll16LogRehashCompletedByThisReview": false,
+      "rawAll16LogReadbackScope": "The geometry reviewer and integration writer retained and read back all 16 original logs. This review independently binds all 16 index entries to the exact candidate tree and preserves the narrower direct-native-read scope above.",
+      "completeE2E": {
+        "runId": 53346480235,
+        "passed": 3480,
+        "listed": 3483,
+        "existingSkipped": 3,
+        "failed": 0,
+        "flaky": 0
+      },
+      "skipLimitation": "The native line reporter proves 436 listed cases and 433 passes plus three skips for both shard-1 runs, with unchanged test and skip source; it does not identify the individual skipped cases.",
+      "installed": {
+        "runs": [
+          53346480188,
+          53346473295
+        ],
+        "orderedTasks": 36,
+        "python": 177,
+        "harness": 452,
+        "production": 388
+      },
+      "installedZipInteriorsAuditedByThisReview": false,
+      "prequalificationRecord": {
+        "blob": "1f32749309a6c398677ff6f8974f6a7ca214b39b",
+        "bytes": 4095,
+        "sha256": "6f97ade0c7e561c715a39710868df5eb79ce9d21ba7a1e0ffa60106ae871d751"
+      },
+      "argosAuxiliarySkipped": true,
+      "visualApprovalClaim": false
+    }
+  },
+  "safeguards": {
+    "originalRuntimeEvidenceEmitterUnchanged": true,
+    "historicalPreflightBeforeControllerAndQualityReopen": true,
+    "tokenRemovedFromParentEnvironmentBeforeChildInvocation": true,
+    "credentialOnlyPassedToAuditSubprocess": true,
+    "originalGatesLimitsAndThresholdsUnchanged": true,
+    "failedAndCancelledReceiptsRemainDistinct": true,
+    "historicalPreflight": {
+      "runId": 53329430360,
+      "head": "5404c772607982ca48688153594ad3b8f6263e80",
+      "artifactId": 18480010282,
+      "bytes": 40515869,
+      "sha256": "07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c",
+      "executedForThisCandidate": false,
+      "failureMustStopBeforeAnyQualityAttemptConsumption": true
+    }
+  },
+  "remainingAcceptance": [
+    "Actual exact historical original ZIP audit and independent 48-original comparison.",
+    "Authorised fresh provider request/response provenance and quality attempt 5, only after preflight passes.",
+    "Fresh sequential gates, all 39 source-current task receipts, archive audit and current original ZIP audit.",
+    "All final-head required and repository-mandated checks, protected Mermaid receiving, rcagent pin and receiving."
+  ],
+  "programmeAccepted": false,
+  "protectedReceivingApproved": false,
+  "reviewerOperations": {
+    "implementationChanged": false,
+    "branchChanged": false,
+    "workflowTriggered": false,
+    "providerInvoked": false
+  }
+}

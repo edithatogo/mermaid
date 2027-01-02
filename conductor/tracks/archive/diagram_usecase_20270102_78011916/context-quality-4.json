@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "extract-ast-contracts",
+      "status": "pass",
+      "startedAt": "2027-01-02T13:54:23.117Z",
+      "finishedAt": "2027-01-02T13:54:24.382Z",
+      "diagnostics": [],
+      "measurements": {
+        "artifact": "conductor/ast-contracts.json",
+        "contracts": 17,
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430",
+        "checkoutRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95",
+        "lockfileSha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+        "themeType": "derived from live JS factory; not a claimed upstream interface",
+        "reportedGate": "context-contracts"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "route-exemplar",
+      "status": "pass",
+      "startedAt": "2027-01-02T13:54:25.058Z",
+      "finishedAt": "2027-01-02T13:54:25.103Z",
+      "diagnostics": [],
+      "measurements": {
+        "artifact": "conductor/tracks/diagram_usecase_20270102_78011916/context-slice.json",
+        "topology": "DirectedGraph",
+        "exemplar": "usecase",
+        "contextBytes": 125901,
+        "files": 5,
+        "reportedGate": "context-exemplar"
+      }
+    }
+  ]
+}

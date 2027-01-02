@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-native-preflight-and-pending-checkpoint-audit",
+  "reviewer": "/root/quality4_receiving_audit",
+  "reviewedAtUtc": "2027-01-02 20:27:07 UTC",
+  "repository": "edithatogo/mermaid",
+  "status": "historical_original_verified_current_quality5_pending",
+  "execution": {
+    "id": 53352497928,
+    "head": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+    "tree": "855c5e0d458f689e6ba0355f8afc709076ec9c77",
+    "attempt": 1,
+    "branch": "conductor/production-completion-usecase-20270102",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2027-01-02T20:18:02Z",
+    "updatedAt": "2027-01-02T20:21:01Z"
+  },
+  "originalNativeLog": {
+    "runId": 53352497928,
+    "jobId": 165230053123,
+    "bytes": 3466517,
+    "sha256": "51bc5a9da05eba7ec80fe82e6c1b9b1145913d79b6d53f4f8526405526b97634"
+  },
+  "stream": {
+    "records": 81,
+    "chunks": 73,
+    "documents": 4,
+    "canonicalBase64PerChunkAndWholeFileHashesVerified": true,
+    "independentOrigins": true,
+    "preserved": [
+      {
+        "origin": "completed-history",
+        "runId": 53329430360,
+        "path": "conductor/acceptance/usecase-receiving-20270102/quality5-native-preflight-53352497928/historical-original-member-index.json",
+        "documentKind": "member-index",
+        "blob": "aedd3553dedc9c312d39863d75f251d11a072693",
+        "bytes": 672489,
+        "sha256": "4fec492e813b9cb391a4714d10083364d83d0e93b77d6289b5cd575e0b5136de",
+        "readbackExact": true
+      },
+      {
+        "origin": "completed-history",
+        "runId": 53329430360,
+        "path": "conductor/acceptance/usecase-receiving-20270102/quality5-native-preflight-53352497928/historical-runtime-artifact-audit.json",
+        "documentKind": "runtime-audit",
+        "blob": "932aeed3a5aea010d306ab3b41979f52fc94675b",
+        "bytes": 351832,
+        "sha256": "39441b7f9548704763d52074bab0c3f4b02fd2ed5202c1e3ab1ad10d1d25eff1",
+        "readbackExact": true
+      },
+      {
+        "origin": "current-upload",
+        "runId": 53352497928,
+        "path": "conductor/acceptance/usecase-receiving-20270102/quality5-native-preflight-53352497928/checkpoint-original-member-index.json",
+        "documentKind": "member-index",
+        "blob": "0ba37fcd79d826e12b8170c9d131becb5754bfd6",
+        "bytes": 664200,
+        "sha256": "8b59e064d1fa5fd72cddab70ebc85753cc8bcbfe23fddb84643143894e14c9bd",
+        "readbackExact": true
+      },
+      {
+        "origin": "current-upload",
+        "runId": 53352497928,
+        "path": "conductor/acceptance/usecase-receiving-20270102/quality5-native-preflight-53352497928/checkpoint-runtime-artifact-audit.json",
+        "documentKind": "runtime-audit",
+        "blob": "6b4ed18ff93b01ee9d5389df081f2c96b4d9fc96",
+        "bytes": 3295,
+        "sha256": "a0da4115f60444843618ba5e1703a05e51120b238611810a6e91ea7d553cec23",
+        "readbackExact": true
+      }
+    ]
+  },
+  "historical": {
+    "origin": {
+      "artifactBytes": 40515869,
+      "artifactId": 18480010282,
+      "artifactSha256": "07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c",
+      "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+      "headCommit": "5404c772607982ca48688153594ad3b8f6263e80",
+      "mode": "completed-history",
+      "repository": "edithatogo/mermaid",
+      "runAttempt": 1,
+      "runId": 53329430360,
+      "schemaVersion": 1,
+      "sourceCommit": "5404c772607982ca48688153594ad3b8f6263e80"
+    },
+    "originalZip": {
+      "bytes": 40515869,
+      "path": "native-runtime.original.zip",
+      "sha256": "07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c"
+    },
+    "archive": {
+      "allMembers": 2647,
+      "crc": "pass",
+      "regularFiles": 2647,
+      "uncompressedBytes": 152156215
+    },
+    "auditorSource": {
+      "bytes": 61637,
+      "commit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+      "path": "scripts/audit-conductor-runtime-artifact.py",
+      "sha256": "f6546b1d35979e2086c9690adaf3e53764c1b3aeade319c8e97a7917122265df"
+    },
+    "sourceVerifier": {
+      "bytes": 31681,
+      "commit": "5404c772607982ca48688153594ad3b8f6263e80",
+      "path": "scripts/conductor-task.py",
+      "sha256": "28f7b125acfb30c094a99196e4efb152f1c598c1cea731cda75066050cf9df3c"
+    },
+    "originalNativeLog": {
+      "runId": 53329430360,
+      "jobId": 165156264649,
+      "bytes": 1255189,
+      "sha256": "f82f12c1eff369f1b24d5722b036c37e3e5f0bbf06e44c98e2945ba876c4071d"
+    },
+    "original48Inventory": {
+      "bytes": 10561,
+      "sha256": "8de874b94816a88579348973de77bf3d4d133830b6b0545de3a5b1c0d8590548",
+      "blob": "04575288cc84968d3099e313bc40bfe649ea8ace",
+      "path": "conductor/acceptance/usecase-receiving-20270102/final-source-reviews/historical-53329430360-original-inventory.json",
+      "readbackExact": true
+    },
+    "all48OriginalsCompared": true,
+    "originalZipBindingsMatched": 47,
+    "archiveGitBinding": {
+      "path": "conductor/tracks/archive/diagram_usecase_20270102_78011916/metadata.json",
+      "blob": "315c8160d214c8ab6dbb17a352b149e6fb857ca7",
+      "sourceCommit": "5404c772607982ca48688153594ad3b8f6263e80",
+      "bytes": 3473,
+      "sha256": "e920d5dad307cf9dfc5f0bbdc988e67efc7fa9f2678d3d2e8df38249d4e23598",
+      "exactNativeContent": true
+    },
+    "payloadBindings": {
+      "original48Match": true,
+      "originalZipReceipts47": true,
+      "currentCapturePairsVerified": 133,
+      "capturePayloadsIndependentlyBoundToMemberIndex": 266,
+      "captureManifestsPresent": 133,
+      "bundleOutputsIndependentlyBoundToMemberIndex": 227,
+      "sourceInputManifestFilesBound": 2,
+      "documentationRenders": 192,
+      "documentationSourceAndSvgFilesBound": 384,
+      "dedicatedCaptionGeometryFixtures": 8,
+      "captionSummaryAndDedicatedPayloadBindings": 24,
+      "allMemberCrcsVerifiedByExactNativeAuditor": true
+    },
+    "bundleSnapshots": [
+      {
+        "build": {
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4",
+          "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+          "tool": "esbuild",
+          "version": "0.28.2"
+        },
+        "outputsVerified": 112,
+        "snapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/baseline/bundle-snapshot.json",
+        "snapshotSha256": "0efb794c0a6475de606428422c2f4765fec5f79450b02ce36f521edd79f80a96",
+        "sourceInputCounts": {
+          "currentBoundPhysicalRecords": 0,
+          "totalRecords": 2564,
+          "uniquePhysicalRecords": 2564,
+          "virtualRecords": 0
+        },
+        "sourceInputFile": {
+          "bytes": 504717,
+          "path": "conductor/.runtime/diagram_usecase_20270102_78011916/baseline/source-inputs.json",
+          "sha256": "a303d1dad10d974c9def5dca3c7623937fc40b327f0f8a9d7de69e9ef820b5c1"
+        },
+        "sourceManifestSha256": "49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "stage": "baseline"
+      },
+      {
+        "build": {
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4",
+          "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0",
+          "tool": "esbuild",
+          "version": "0.28.2"
+        },
+        "outputsVerified": 115,
+        "snapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "snapshotSha256": "8de2e4867ebf1edce777ca9c6974b4b88dc56bd71b6fc32d30337c26716f5ade",
+        "sourceInputCounts": {
+          "currentBoundPhysicalRecords": 2568,
+          "totalRecords": 2568,
+          "uniquePhysicalRecords": 2568,
+          "virtualRecords": 0
+        },
+        "sourceInputFile": {
+          "bytes": 505388,
+          "path": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/source-inputs.json",
+          "sha256": "63c137facd33b74998cf756eca931d21476b86e7be77a8a3c8150fecf80d7560"
+        },
+        "sourceManifestSha256": "31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0",
+        "stage": "candidate"
+      }
+    ],
+    "bundleMeasurement": {
+      "addedBytes": -877,
+      "baseline": {
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4",
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "tool": "esbuild",
+        "version": "0.28.2"
+      },
+      "candidate": {
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4",
+        "sourceRevision": "12458b502598a5c6ed3caee1ec22d6cb40f3bc95:inputs-sha256:31327c0e5542843779a283643abf1af55f829be12503ad33317873447d717ec0",
+        "tool": "esbuild",
+        "version": "0.28.2"
+      },
+      "currentBytes": 754448,
+      "detectorChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+      ],
+      "diagramChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-ZXYYJCGI.mjs"
+      ],
+      "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated.",
+      "previousBytes": 755325,
+      "strictBudgetBytes": 500
+    },
+    "gateOrder": [
+      "lint-diagram-ast",
+      "verify-grammar",
+      "fuzz-grammar",
+      "verify-db-isolation",
+      "verify-svg-geometry",
+      "verify-quality-matrix"
+    ],
+    "reportedAggregateSeconds": 137.394,
+    "taskTimeoutSeconds": 240,
+    "matrices": [
+      {
+        "axeIncomplete": [
+          "color-contrast"
+        ],
+        "browserVersion": "159.0.8154.6",
+        "cellCount": 56,
+        "concurrencyLimit": 2,
+        "elapsedSeconds": 90.953,
+        "expectedCells": 56,
+        "finishedAt": "2027-01-02T17:18:14.278Z",
+        "gate": "quality-matrix",
+        "minimumContrast": 5.349398888896999,
+        "seed": 20261118,
+        "startedAt": "2027-01-02T17:16:43.325Z",
+        "taskId": "T03-10",
+        "zeroViolations": true,
+        "securityCategories": {
+          "html": true,
+          "javascriptUrl": true,
+          "prototype": true
+        },
+        "configurationPollutionObserved": false
+      },
+      {
+        "axeIncomplete": [
+          "color-contrast"
+        ],
+        "browserVersion": "159.0.8154.6",
+        "cellCount": 56,
+        "concurrencyLimit": 2,
+        "elapsedSeconds": 88.689,
+        "expectedCells": 56,
+        "finishedAt": "2027-01-02T17:28:01.354Z",
+        "gate": "verify-quality-matrix",
+        "minimumContrast": 5.349398888896999,
+        "seed": 20261118,
+        "startedAt": "2027-01-02T17:26:32.665Z",
+        "taskId": "T04-08",
+        "zeroViolations": true,
+        "securityCategories": {
+          "html": true,
+          "javascriptUrl": true,
+          "prototype": true
+        },
+        "configurationPollutionObserved": false
+      }
+    ],
+    "documentationRenders": 192,
+    "dedicatedCaptionGeometryFixtures": 8,
+    "captionScope": "Dedicated SVG/PNG retained-byte bindings only; no expected-pixel reference exists.",
+    "fuzz": {
+      "valid": 1000,
+      "mutations": 1000,
+      "maxParseMs": 7.744134000000031,
+      "exclusiveLimitMs": 15
+    },
+    "existingExplicitlyFilteredTaskCommands": 43,
+    "fullCountGuardedCommands": 9,
+    "taskAuditScope": "Contract/command/test-count binding only; the independent receiving review retains full source/dependency admission.",
+    "currentReceivingSourceAccepted": false
+  },
+  "checkpoint": {
+    "sourceCommit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+    "sourceTree": "e0014e229b770ef0940aac2e9205a4f7b6a47b66",
+    "reopenCommit": "e39555301436e40ab0e630d420b69f6888fd33b9",
+    "initialSource": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+    "originalZip": {
+      "bytes": 41218473,
+      "path": "native-runtime.original.zip",
+      "sha256": "dc3e3841e457291969198ceadb23b9256fac068b0d989f2b3bd5974210f323f2"
+    },
+    "archive": {
+      "allMembers": 2600,
+      "crc": "pass",
+      "regularFiles": 2600,
+      "uncompressedBytes": 152788903
+    },
+    "sourceCheckpointBundle": {
+      "bytes": 681550,
+      "path": "source-checkpoint.bundle",
+      "scope": "Original bundle bytes and HEAD header; no pack objects are extracted or executed.",
+      "sha256": "4a2b6319e47ce976fb7ea3aa2148fff820d57ce2fe87c7f2220cea100f823126"
+    },
+    "status": "checkpoint_not_completed",
+    "controllerStatus": "awaiting_provider",
+    "request": {
+      "id": "f60a40e3c2de422db77c5080e89bfc03",
+      "blob": "451d38ab4002c8f2fbaaa0775a89b8031016d4bd",
+      "bytes": 830234,
+      "sha256": "77b397eccd8bf8f44fb05a535a475da0f95ce86369480dea870f75d56bcc904a",
+      "currentFiles": 65
+    },
+    "workerAwaitingDispatchBlob": "992712ba7594e204f6cd8b0a32db56dcfe09b75e",
+    "workerAwaitingDispatchIsNotLiveProviderInvocation": true,
+    "freshAll39Executed": false,
+    "productionAcceptanceClaimed": false
+  },
+  "independentApiArtifactBindingsVerified": true,
+  "nativeAuditArtifact": {
+    "id": 18488011160,
+    "name": "mermaid-conductor-runtime-byte-audits-53352497928",
+    "size_in_bytes": 80857657,
+    "url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18488011160",
+    "archive_download_url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18488011160/zip",
+    "expired": false,
+    "created_at": "2027-01-02T20:20:56Z",
+    "expires_at": "2027-02-01T20:20:54Z",
+    "updated_at": "2027-01-02T20:20:56Z",
+    "digest": "sha256:e4be9412ffd15e6f43e5bc58ae8ae3695e186173e2bcbfe171eb3ab8741bb6d5",
+    "workflow_run": {
+      "id": 53352497928,
+      "repository_id": 1515122631,
+      "head_repository_id": 1515122631,
+      "head_branch": "conductor/production-completion-usecase-20270102",
+      "head_sha": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394"
+    }
+  },
+  "limitations": [
+    "This audits the bound uploaded runtime bytes and recorded observations, not the eventual workflow conclusion or receiving merge.",
+    "Provider/controller phase gate records are separate from this fresh six-gate audit; no phase count or acceptance is inferred.",
+    "Axe color-contrast may remain incomplete; the separate computed contrast observations are retained.",
+    "Dedicated caption PNG/SVG hashes describe retained bytes; the source summaries have no expected pixel/hash reference.",
+    "Finite declared fixtures and captured sources do not establish universal geometry, security or aesthetic correctness.",
+    "The independent receiving audit retains full current-source, dependency and protected-receiving checks."
+  ],
+  "localZipExtractionClaimed": false,
+  "packObjectVerificationClaimed": false,
+  "programmeAccepted": false,
+  "protectedReceivingApproved": false
+}

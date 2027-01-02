@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "refresh-ast",
+      "status": "pass",
+      "startedAt": "2027-01-02T20:37:54.541Z",
+      "finishedAt": "2027-01-02T20:37:55.528Z",
+      "diagnostics": [],
+      "measurements": {
+        "artifact": "conductor/ast-contracts.json",
+        "contracts": 17,
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430",
+        "checkoutRevision": "70bfbca0606a5bf7a2199f93b38c8d2ddd82c134",
+        "lockfileSha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+        "themeType": "derived from live JS factory; not a claimed upstream interface",
+        "reportedGate": "context-contracts"
+      }
+    }
+  ]
+}

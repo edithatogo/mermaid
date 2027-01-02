@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "stem": "native-float-tangent-red",
+      "receiptSha256": "439787a48355a161a7d2e21d294e3100287392adfde995effb869147dbdea751",
+      "reportSha256": "e9c7a5fefd575c86ed1c1eee94218588d826a32dbc6d41cec98219f6d685c1e0",
+      "total": 12,
+      "passed": 11,
+      "failed": 1,
+      "pending": 0,
+      "exitCode": 1,
+      "logHashVerified": true
+    },
+    {
+      "stem": "native-float-tangent-green",
+      "receiptSha256": "5e1b1b6cb9e7147f195df11ca97bbc43f64017da889d8693ce92434900ac7db6",
+      "reportSha256": "35b9eacd05d5ab5a0c9c8c96091ae28e5196058a44e009ea24ddb93ad3916b30",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "logHashVerified": true
+    },
+    {
+      "stem": "candidate-v6-related-green",
+      "receiptSha256": "bc27c0238d7900badc60f8df9ace4bf365d24019634771224e3f0446680b2810",
+      "reportSha256": "7e93e145367722d3db400557185c56552451f797662edacfc75e962b9fda7168",
+      "total": 49,
+      "passed": 49,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "logHashVerified": true
+    }
+  ],
+  "originalTestFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+      "sha256": "acf01ed8994952d7ff1706f218c272d54713135a54d12ac1ea341cb6a30eacdc",
+      "unchanged": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+      "sha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4",
+      "unchanged": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "sha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d",
+      "unchanged": true
+    }
+  ],
+  "scope": "Verify retained focused runtime receipts and exact test preimages; no re-execution",
+  "nativeAcceptance": false
+}

@@ -1,0 +1,86 @@
+{
+  "archive": {
+    "allMembers": 2600,
+    "crc": "pass",
+    "regularFiles": 2600,
+    "uncompressedBytes": 152788903
+  },
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18487623221/zip",
+    "created_at": "2027-01-02T20:20:26Z",
+    "digest": "sha256:dc3e3841e457291969198ceadb23b9256fac068b0d989f2b3bd5974210f323f2",
+    "expired": false,
+    "expires_at": "2027-02-01T20:20:23Z",
+    "id": 18487623221,
+    "name": "mermaid-conductor-synthesis-runtime-53352497928",
+    "node_id": "MDg6QXJ0aWZhY3QxODQ4NzYyMzIyMQ==",
+    "size_in_bytes": 41218473,
+    "updated_at": "2027-01-02T20:20:26Z",
+    "url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18487623221",
+    "workflow_run": {
+      "head_branch": "conductor/production-completion-usecase-20270102",
+      "head_repository_id": 1515122631,
+      "head_sha": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+      "id": 53352497928,
+      "repository_id": 1515122631
+    }
+  },
+  "artifactId": 18487623221,
+  "auditExecution": {
+    "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+    "checkoutCommit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+    "observedHead": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+    "runAttempt": 1,
+    "runId": 53352497928
+  },
+  "auditorOperations": {
+    "browserInvoked": false,
+    "providerInvoked": false,
+    "scannerInvoked": false
+  },
+  "auditorSource": {
+    "bytes": 61637,
+    "commit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+    "path": "scripts/audit-conductor-runtime-artifact.py",
+    "sha256": "f6546b1d35979e2086c9690adaf3e53764c1b3aeade319c8e97a7917122265df"
+  },
+  "checkoutCommit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+  "controllerStatus": "awaiting_provider",
+  "origin": {
+    "artifactId": 18487623221,
+    "artifactSha256": "dc3e3841e457291969198ceadb23b9256fac068b0d989f2b3bd5974210f323f2",
+    "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+    "headCommit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+    "mode": "current-upload",
+    "repository": "edithatogo/mermaid",
+    "runAttempt": 1,
+    "runId": 53352497928,
+    "schemaVersion": 1,
+    "sourceCommit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394"
+  },
+  "originalZip": {
+    "bytes": 41218473,
+    "path": "native-runtime.original.zip",
+    "sha256": "dc3e3841e457291969198ceadb23b9256fac068b0d989f2b3bd5974210f323f2"
+  },
+  "productionAcceptanceClaimed": false,
+  "runAttempt": 1,
+  "runId": 53352497928,
+  "schemaVersion": 1,
+  "scope": "Bound uploaded runtime byte/receipt audit; no acceptance gate is executed.",
+  "sourceCheckpointBundle": {
+    "bytes": 681550,
+    "path": "source-checkpoint.bundle",
+    "scope": "Original bundle bytes and HEAD header; no pack objects are extracted or executed.",
+    "sha256": "4a2b6319e47ce976fb7ea3aa2148fff820d57ce2fe87c7f2220cea100f823126"
+  },
+  "sourceCommit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+  "sourceVerifier": {
+    "bytes": 31681,
+    "commit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+    "path": "scripts/conductor-task.py",
+    "sha256": "28f7b125acfb30c094a99196e4efb152f1c598c1cea731cda75066050cf9df3c"
+  },
+  "status": "checkpoint_not_completed",
+  "workflowRunStatusObserved": "in_progress"
+}

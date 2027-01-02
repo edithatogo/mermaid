@@ -221,9 +221,10 @@ describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fix
     expect(failures('label-overlap').some((failure) => failure.code === 'LABEL_OVERLAP')).toBe(
       true
     );
-    const measurements = report.measurements.fixtures as Array<
-      Record<string, unknown> & { capture: BrowserCapture; handDrawnSeed: number }
-    >;
+    const measurements = report.measurements.fixtures as (Record<string, unknown> & {
+      capture: BrowserCapture;
+      handDrawnSeed: number;
+    })[];
     expect(
       measurements.map(({ capture, handDrawnSeed, ...geometry }) => {
         expect(handDrawnSeed).toBe(42);
@@ -241,10 +242,14 @@ describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fix
       }))
     );
     expect(report.measurements.handDrawnSeed).toBe(42);
+    const captureDirectory = report.measurements.browserEvidenceDirectory;
+    if (typeof captureDirectory !== 'string') {
+      throw new TypeError('Geometry report must identify its retained capture directory.');
+    }
     for (const [index, measurement] of measurements.entries()) {
       const fixture = variants[index];
       const capture = measurement.capture;
-      const prefix = `${report.measurements.browserEvidenceDirectory}/${index}`;
+      const prefix = `${captureDirectory}/${index}`;
       expect(capture.input).toEqual({
         fixture,
         source: `fixture owners ${fixture === 'ok' ? '' : fixture}`,

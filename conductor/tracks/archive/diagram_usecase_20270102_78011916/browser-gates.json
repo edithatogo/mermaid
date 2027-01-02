@@ -1,0 +1,2925 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-02T20:35:56.390Z",
+      "finishedAt": "2027-01-02T20:36:07.461Z",
+      "diagnostics": [],
+      "measurements": {
+        "handDrawnSeed": 20261118,
+        "browserEvidenceDirectory": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09",
+        "browserVersion": "159.0.8154.6",
+        "fixtures": [
+          {
+            "fixture": "01-basic-use-cases",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/0.svg",
+                "sha256": "edd1e6c7ebf4281cb4e1b6a89404c40f26ef2c8ad0eadc2fa91849b9e2105a1e",
+                "bytes": 22227
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/0.sample.json",
+                "sha256": "f906609daab11504eb5c225ca56c007c0f237a19972b532a19fe969a1eea10e4",
+                "bytes": 78282
+              }
+            },
+            "nodes": 5,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Browse catalog",
+              "Administrator",
+              "Place order",
+              "Customer"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 4
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/1.svg",
+                "sha256": "7d6e6e20a7b5294bd9a9c3447df48ed2d720aee81dec284a3515d66476df8e64",
+                "bytes": 30656
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/1.sample.json",
+                "sha256": "c4f80dad0b86a9069781477a5d9a5969348a21bb1bfb594907a873c421053dc1",
+                "bytes": 99928
+              }
+            },
+            "nodes": 9,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "edges": 6,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/2.svg",
+                "sha256": "6d7d4bfa6a82eeaaa4a1387563d238d1c6820bf7dc2d1b24c7d5e6275dd1fac8",
+                "bytes": 23712
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/2.sample.json",
+                "sha256": "428c4517b4480dececca402de3092aefd9a4b0b7807a07fc884170b8b79ddeb7",
+                "bytes": 91123
+              }
+            },
+            "nodes": 5,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Process payment",
+              "Person",
+              "Apply coupon",
+              "Admin"
+            ],
+            "edges": 4,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "03-actor-variants",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/3.svg",
+                "sha256": "945977cc8f29b19b20ef91666923709e048310205c2a00da054d4d512fe9ca59",
+                "bytes": 26875
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/3.sample.json",
+                "sha256": "b5bebaffba86a65b9b008f3d2573dbe05f9986e720d190812152c8f5c20e4bd4",
+                "bytes": 407601
+              }
+            },
+            "nodes": 6,
+            "labels": 8,
+            "labelTexts": [
+              "Manage catalog",
+              "Awesome actor",
+              "Icon actor",
+              "?",
+              "Missing icon fallback",
+              "?",
+              "Normal actor",
+              "Hollow actor"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 6
+          },
+          {
+            "fixture": "08-json-table",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/4.svg",
+                "sha256": "6c2c198d60a90cf494e10049c7370161a7f1e0ab9ab2fba01e6743ca49276696",
+                "bytes": 29196
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/4.sample.json",
+                "sha256": "998e92d5449ce6c57581aa296eb702c6721a97d2d3f4ec162461bd114ca6dc3d",
+                "bytes": 61701
+              }
+            },
+            "nodes": 3,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 2
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/5.svg",
+                "sha256": "5441b54b2fb6a259329b889f8491dba10eeb333224fc31f41687e6cb3c8d3970",
+                "bytes": 24083
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/5.sample.json",
+                "sha256": "0b99e56f67bae90585a52edc64a545d04458671225ca672482614c5a86d1a22f",
+                "bytes": 118828
+              }
+            },
+            "nodes": 4,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 3
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/6.svg",
+                "sha256": "e4bc4472004871dc98e781bb5b9cd4f3846bd27b21aaa92404b7d80d04082507",
+                "bytes": 21469
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/geometry-d367f506-1944-4bbc-b610-01c23c491a09/6.sample.json",
+                "sha256": "d17ac7f6745a87ef2f5d6b0b473bc0e92d7be71a8647a8b44c711369792b8356",
+                "bytes": 76552
+              }
+            },
+            "nodes": 4,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "International account review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 4
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
+        "reportedGate": "svg-geometry"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "pass",
+      "startedAt": "2027-01-02T20:36:08.423Z",
+      "finishedAt": "2027-01-02T20:37:53.832Z",
+      "diagnostics": [],
+      "measurements": {
+        "handDrawnSeed": 20261118,
+        "browserEvidenceDirectory": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304",
+        "cells": [
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-0.svg",
+                "sha256": "1d11f96dace500319b189aecf36e1150541381abd43b37ec3193afb64dbb681a",
+                "bytes": 24051
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-0.sample.json",
+                "sha256": "fd4e31cd37e20d6f97004d69bea481e9abe73da8ceddb0f0b4d8ec62076bbf5b",
+                "bytes": 78586
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Place order",
+              "Administrator",
+              "Browse catalog"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-1.svg",
+                "sha256": "2dab263e1bb2e7d01b9c20329513ec22d1824ed42b5911f4fe4caa23484c84ba",
+                "bytes": 32640
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-1.sample.json",
+                "sha256": "71fee1600e6f1f89baaeb66b5221d340624af31849914f68498ea13282db1947",
+                "bytes": 100520
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 12.400483244911284,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-2.svg",
+                "sha256": "659e989dbda92bf200e22801ad42330cbe1e6ade14b484232af9987fc68dc074",
+                "bytes": 25600
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-2.sample.json",
+                "sha256": "2bc471393d7c18eb7462f0094b53630658c30c5ca07a200f2501a2f74325778f",
+                "bytes": 91651
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Person",
+              "Process payment",
+              "Admin",
+              "Apply coupon"
+            ],
+            "minimumContrast": 15.94588770863576,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-3.svg",
+                "sha256": "fbdeb6a44ccfde0004a688b6b5b831c684d72591f2b69696d2481809f22cc843",
+                "bytes": 28779
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-3.sample.json",
+                "sha256": "815e2acd830598520f35d453723e4b9968832c05ed3e503cb6867ea88ebd283f",
+                "bytes": 408097
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Normal actor",
+              "Manage catalog",
+              "Icon actor",
+              "?",
+              "Hollow actor",
+              "Awesome actor",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-4.svg",
+                "sha256": "b052a785902f73104d1fa82d8e3404afe6605c65c04a4791995dd1b28e068e79",
+                "bytes": 30956
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-4.sample.json",
+                "sha256": "45a8366e9ef65b682ed05479118d4fde8b92c1d879de312be59c137831c01fee",
+                "bytes": 61909
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-5.svg",
+                "sha256": "db21dd79805a5093937a6611ba4069b40488c83c98a4e10824eb4450ce42a791",
+                "bytes": 25891
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-5.sample.json",
+                "sha256": "b8aa9f3f19c0868ae495e79e1e6e3fa8dd577c20c1f7478ca4c635e6a988a3c9",
+                "bytes": 119132
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "classic",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-6.svg",
+                "sha256": "511f42c96768094e69479d2b472c5961e0eaad6ca361c196636c2777e48403e8",
+                "bytes": 23261
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-default-6.sample.json",
+                "sha256": "81091f1b6b32bc5ca9d2e49a10ca7a7e478bdfb09bc1c7e14786119ed3e3f8cd",
+                "bytes": 76776
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "classic",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-0.svg",
+                "sha256": "0e3d11125fe4c194393b73ce494f289ac3d3524a9240ed5cbeb60ac507d4c93f",
+                "bytes": 24516
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-0.sample.json",
+                "sha256": "7fa3756a7518db917e6149352744b4a73820d55ae9150c7f47a7b5b47369a515",
+                "bytes": 78571
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Place order",
+              "Administrator",
+              "Browse catalog"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "classic",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-1.svg",
+                "sha256": "274ebf73288f9f53d119969e18a67034e8b47b7f4e7ec7eb77b80e77beca9965",
+                "bytes": 33087
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-1.sample.json",
+                "sha256": "bac1d48f2a79ea258765cf2c466cc073d03982b5f77a672b23dde72c5a031af8",
+                "bytes": 100510
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "classic",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-2.svg",
+                "sha256": "5ff38fef776d7524e783792ea1b3fc0565a8d64d92232cb40b13b7755b10eca2",
+                "bytes": 26065
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-2.sample.json",
+                "sha256": "2d383e209b39fbeeb4daebc97ed3e348dbe17509377fecd7d0af3b795361b648",
+                "bytes": 91602
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Apply coupon",
+              "Process payment",
+              "Person",
+              "Checkout"
+            ],
+            "minimumContrast": 5.349398888896999,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "classic",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-3.svg",
+                "sha256": "61dcb088d1746e23e092293bff636ce61f3cada9e692c6d1362d5c3f7d8f1267",
+                "bytes": 29223
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-3.sample.json",
+                "sha256": "354cb2f7284f0865acdcdabefb0b3a71be358b6b8e584eaf01f4694f852a3b9c",
+                "bytes": 408083
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Awesome actor",
+              "Normal actor",
+              "Manage catalog",
+              "Hollow actor",
+              "Missing icon fallback",
+              "?",
+              "Icon actor",
+              "?"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "classic",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-4.svg",
+                "sha256": "9b161cc9d3e9672594a6bf10a83914ffbb6155d03fb7db3ef3e77d9a3929cb2d",
+                "bytes": 31403
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-4.sample.json",
+                "sha256": "1c1b82382c7497d611c6920ec467fbee3296ec7e81f89ad83c3a46aa885562a9",
+                "bytes": 61903
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "classic",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-5.svg",
+                "sha256": "6cab5c23184c009b050e32645c132372a4ed8d60456a2e8aa935a5b2457ed92b",
+                "bytes": 26413
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-5.sample.json",
+                "sha256": "e7e91af1172b530b3a9491f064b2f44c9d06e1b1cd98372f508e97a3c1943aee",
+                "bytes": 119129
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "classic",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-6.svg",
+                "sha256": "86725caf0c3801ccf1063c980da4b2f46815a60bda1f45037a6adba21f8d1cdb",
+                "bytes": 23762
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-dark-6.sample.json",
+                "sha256": "ee01ffb6ab5d08769064b192908ce5b164a38e5ab3c9e03a60c76b057aabbde1",
+                "bytes": 76766
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 7.867507073708571,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "classic",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-0.svg",
+                "sha256": "b7c14dd6e521dd856ff0a8240b4db9143b71f1762741775d0e4d6dd82dc73184",
+                "bytes": 24597
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-0.sample.json",
+                "sha256": "b09f7b4b1c01d9f3971c9c00be69ad7136ee51bc1198b320e4762e3c69663654",
+                "bytes": 78518
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Place order",
+              "Administrator",
+              "Customer",
+              "Browse catalog"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "classic",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-1.svg",
+                "sha256": "e4e48027ccefaf3ad3a30e650c3ac909679d8666a0ab9d178db754bacdb0498a",
+                "bytes": 33188
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-1.sample.json",
+                "sha256": "745cb2cf63012a13a2630f6063ee5c366831e3367a62ede06e7b27ba395499da",
+                "bytes": 100396
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "classic",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-2.svg",
+                "sha256": "00e6e5645e2627315efd7c5529e410cc8aadccbaa0eda9bc51f64d027e9d1db3",
+                "bytes": 26154
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-2.sample.json",
+                "sha256": "53a6335c7708c29309e1a991e9972f5bc5bdb7e0591d0e4a87109692744305f5",
+                "bytes": 91537
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Checkout",
+              "Admin",
+              "Process payment",
+              "Apply coupon"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "classic",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-3.svg",
+                "sha256": "60178891cf362553eee9259dd0ab2daaf4c0d41dc44e0df304d47fbf9d280ffd",
+                "bytes": 29314
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-3.sample.json",
+                "sha256": "daba5db4f24e7f7c10e7b24232af9c25326eb4627cc3cfa6a3862052ddbb2002",
+                "bytes": 407994
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Hollow actor",
+              "Manage catalog",
+              "Awesome actor",
+              "Normal actor",
+              "Icon actor",
+              "?",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "classic",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-4.svg",
+                "sha256": "fbb158062bfadca00023695112e3b464d832f8d472a78688d670747c52a38646",
+                "bytes": 31476
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-4.sample.json",
+                "sha256": "e423167de3f5a34fc2fb07239546e3671770a9e5f9fd3c56a3fe3fd969895a9d",
+                "bytes": 61894
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "classic",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-5.svg",
+                "sha256": "5247fb3b323912824279d1fcde6965e728d07e10ffe8635a11cee6cd13c22484",
+                "bytes": 26492
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-5.sample.json",
+                "sha256": "16e1cced56ff3526a5ef0e8ea876a49b874e6cdcc503ce647e863858b63deeb8",
+                "bytes": 119065
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "classic",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-6.svg",
+                "sha256": "8edb25d118521173fdbc20973714c0d271da04d922b50ddbe1fa8c1e4ce0c1ed",
+                "bytes": 23839
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-forest-6.sample.json",
+                "sha256": "9eecea59bde257d63370d2eea27f7b2c9c202d939124adb878924e40c3ecb215",
+                "bytes": 76723
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "classic",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-0.svg",
+                "sha256": "2345339ff7a2e93e97f4e064829c8dd80d38045148468ea6f0dee235ecea70c8",
+                "bytes": 24552
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-0.sample.json",
+                "sha256": "e001c1fd34a86cd27a60d7885c5596598296b9bea0a6c5aed61f9a6a2591b35c",
+                "bytes": 78631
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Browse catalog",
+              "Customer",
+              "Place order"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "classic",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-1.svg",
+                "sha256": "05ea875a70c12aea8b80436e04951bdd9eb99b4f0a4262ac40e637b14bb18c37",
+                "bytes": 33153
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-1.sample.json",
+                "sha256": "2b0d469e4aaf0c28c731940174b806aad2491d8317fb0d6b4ce71fab51eea988",
+                "bytes": 100606
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 12.315121413949878,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "classic",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-2.svg",
+                "sha256": "0c5b67393a48416e8374b3d43d9356620661b4f4633a644ad5bec8c7b3014eb9",
+                "bytes": 26113
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-2.sample.json",
+                "sha256": "0b62a10c3fdbffc0ac9a32513772ef655fd0783ce907185601e4110451ea6981",
+                "bytes": 91710
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Checkout",
+              "Admin",
+              "Process payment",
+              "Apply coupon"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "classic",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-3.svg",
+                "sha256": "77eb4c3ecbce7a347db0a2beeaf202d6e3d9c516ca2c4fd2399690d79f2b7bd6",
+                "bytes": 29274
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-3.sample.json",
+                "sha256": "843fdd6e08a187ed923c8617a2c931e7a5cd4df55990e20c1d91646d168536e0",
+                "bytes": 408179
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Hollow actor",
+              "Manage catalog",
+              "Awesome actor",
+              "Normal actor",
+              "Icon actor",
+              "?",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 10.88977979803735,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "classic",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-4.svg",
+                "sha256": "af57eba5a6c7202e837d5dc3d004c43b1cb70298d7779139df804cbd87924c95",
+                "bytes": 31427
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-4.sample.json",
+                "sha256": "3c6bcbcf20f46ee5b14f1706fa2bab67278696cce8bf55b12195d004244ccfdf",
+                "bytes": 61951
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Analyst",
+              "Inspect payload",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "classic",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-5.svg",
+                "sha256": "ba8e39f428b245f23dc22a055ca2c237139c4df325fe1480f644014fce9a90dd",
+                "bytes": 26446
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-5.sample.json",
+                "sha256": "0efa68b256a1efe64276604df0593f575eb8593305f448b133b07968a4f11c7b",
+                "bytes": 119180
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "classic",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-6.svg",
+                "sha256": "29c391e9be5de5d36fded7b29eb9c305b147af6c8a06d95d42a4fb01e502592b",
+                "bytes": 23792
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/classic-neutral-6.sample.json",
+                "sha256": "24bddd052ffc6c4668f57fff767d376f5955bc7fd9d54ed0331a8a1bb29ea7bf",
+                "bytes": 76805
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Zoë — Αθήνα — 東京",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "handDrawn",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-0.svg",
+                "sha256": "f3a29cad27f771246886ec10d9afb67a09264bcd7ddaabf1264e8047d6f62d28",
+                "bytes": 49644
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-0.sample.json",
+                "sha256": "337d4b4fb8e917292d2689b12d8a899deef588b8308a053465be887716d56d69",
+                "bytes": 122614
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Administrator",
+              "Place order",
+              "Browse catalog"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "handDrawn",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-1.svg",
+                "sha256": "a2daf22d917529ac456a2a2463c379726cd5cec218d7af306bd335044e0825ee",
+                "bytes": 78690
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-1.sample.json",
+                "sha256": "2b656f14036d8b9c2e1ffec7f519a3ffd4eb9ba3e656b037d5187b352c9950e1",
+                "bytes": 196494
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 12.400483244911284,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "handDrawn",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-2.svg",
+                "sha256": "e49b79c9a35d1b4295ff929c8e56f32e654dc053834f67f97b0cdb50ac28b93c",
+                "bytes": 56736
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-2.sample.json",
+                "sha256": "6dfbea00c90c1b1bd6068ae1a8f34ee5ab3bf96a5f98576e52778e13e68a6ffb",
+                "bytes": 156841
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Person",
+              "Process payment",
+              "Checkout",
+              "Apply coupon"
+            ],
+            "minimumContrast": 15.94588770863576,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "handDrawn",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-3.svg",
+                "sha256": "497a9130fb492db1af0c6793a9ba260e085428267780aadd9dfab584ca973fed",
+                "bytes": 62123
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-3.sample.json",
+                "sha256": "501fc41c6b3630d954b7ea79c6a6cd75b7785b4dbbf02bdde77f3f2728cdee4f",
+                "bytes": 142472
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Normal actor",
+              "Hollow actor",
+              "Icon actor",
+              "?",
+              "Awesome actor",
+              "Manage catalog",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "handDrawn",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-4.svg",
+                "sha256": "fecf68500741c36667b7c3e039dcf075e8f660b86cce8f8288469bc96b9fa243",
+                "bytes": 65895
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-4.sample.json",
+                "sha256": "328562b6a10e0298549d612aceb9d02f12697dad34f89ba0ca5abbf6d7c7704d",
+                "bytes": 173220
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Inspect payload",
+              "Analyst"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "handDrawn",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-5.svg",
+                "sha256": "457aef218f312e4708e7287dd36acaca289c02c1d0721a94c083a5020b9703f4",
+                "bytes": 49380
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-5.sample.json",
+                "sha256": "67c01576eefe46e1030959434699a92fe86a57b78c6c8334645a703bab8ec86b",
+                "bytes": 100535
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Broker",
+              "Sales agent",
+              "«Employee»"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "default",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "handDrawn",
+                "theme": "default",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-6.svg",
+                "sha256": "f419922658557b448596453bb368aeb7103f1f4ee406775d8a336f430856a31d",
+                "bytes": 45541
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-default-6.sample.json",
+                "sha256": "787a2cb0ec9a0abc662433701b24878ac9d037f4422186c36a948ede82ddc75d",
+                "bytes": 132235
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "handDrawn",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-0.svg",
+                "sha256": "65a818da7926cfcecd8108342076415475cd2c93a9b35a91569d9bab06bc7a43",
+                "bytes": 50124
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-0.sample.json",
+                "sha256": "6a97f7b8ad3c943c9619dc2af48912441a5c4b5ae559ec07ba7b3c7a42942869",
+                "bytes": 122599
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Place order",
+              "Customer",
+              "Browse catalog"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "handDrawn",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-1.svg",
+                "sha256": "7084807e39da0e935eaf46c42169a2e6c55d3aac64c65df3a4b1ed7a397b7ffb",
+                "bytes": 79176
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-1.sample.json",
+                "sha256": "e8705eb1b395d7edf5275cc37a6819831331a955ac1bb0a1d818df669b46dbc8",
+                "bytes": 196652
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "handDrawn",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-2.svg",
+                "sha256": "cabe71fe5b5d76e3d954d402d52df43f585d60798a90557aec528b65493cfd27",
+                "bytes": 57222
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-2.sample.json",
+                "sha256": "1e77e5f99126d4b3a4dca46859eb20563a6214455a9e513870a0e7ec0de3ecbc",
+                "bytes": 156792
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Process payment",
+              "Admin",
+              "Checkout",
+              "Apply coupon"
+            ],
+            "minimumContrast": 5.349398888896999,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "handDrawn",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-3.svg",
+                "sha256": "5d791d8823b5fe87d83347d968fde7582bcfa44b018ad06e955450b010c1bd4a",
+                "bytes": 62579
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-3.sample.json",
+                "sha256": "688efdda67ce118119becfd6a318a6b160af7e6ef629fc1388e293b82c454876",
+                "bytes": 142458
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Normal actor",
+              "Icon actor",
+              "?",
+              "Awesome actor",
+              "Missing icon fallback",
+              "?",
+              "Hollow actor",
+              "Manage catalog"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "handDrawn",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-4.svg",
+                "sha256": "4ff1beea3df90d9d5a053242b2fbdf2b99d67bd198fe8a2130322a2ca0f2aba9",
+                "bytes": 66372
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-4.sample.json",
+                "sha256": "25a03d782fd159f69bed9d3ac1360daf763f2db29fff8e8ab98c88f9f3805bba",
+                "bytes": 173214
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "handDrawn",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-5.svg",
+                "sha256": "08160ab6d6389a086dc871c8d1ec5d8ba2121316cedcf0879c32e3b7093e6c46",
+                "bytes": 49917
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-5.sample.json",
+                "sha256": "5253c805d928a88158290c8d5bcad4e290fa0b47b19074ff70b737099aba7a9c",
+                "bytes": 100532
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»",
+              "Broker"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "dark",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "handDrawn",
+                "theme": "dark",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-6.svg",
+                "sha256": "060fbcb405a4ad48119f3ee51f5de961f9fbedc81c372692643155a5ec2c5117",
+                "bytes": 46066
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-dark-6.sample.json",
+                "sha256": "72a3d8129cd0965624c09475ca7e69fa355d31fbd00d36db274037a0ff981b32",
+                "bytes": 132225
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "International account review"
+            ],
+            "minimumContrast": 7.867507073708571,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "handDrawn",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-0.svg",
+                "sha256": "efdf1ecf1de463be4768efdbbd085d1ca28a0c0c90a94cad019616e271eb4b37",
+                "bytes": 50164
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-0.sample.json",
+                "sha256": "3bd28f629976ed2a0322a72f9ca19b2055df757634b9fc01cc8b0d321694fcc1",
+                "bytes": 122421
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Browse catalog",
+              "Place order",
+              "Administrator"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "handDrawn",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-1.svg",
+                "sha256": "34f927e4954d1deb8606dc9cc31a97e083ecb4f97a3668c9ae7637f55901446b",
+                "bytes": 79212
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-1.sample.json",
+                "sha256": "7f1a23398bbbd7cef4409b33675cbace8579cf82299fd182e0bcdcfb2e06af13",
+                "bytes": 196221
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "handDrawn",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-2.svg",
+                "sha256": "d79e3e3fca4793bc1eecd0b4e3a44b336f283edef79e3924d1ae2822e10f8229",
+                "bytes": 57264
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-2.sample.json",
+                "sha256": "99318548f2faee217e5e5a18dbcb3a1eddc90c8443ca338ee54868b1628b9e7a",
+                "bytes": 156620
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Apply coupon",
+              "Admin",
+              "Checkout",
+              "Process payment",
+              "Person"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "handDrawn",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-3.svg",
+                "sha256": "8afc9734859674da8f0b3c75b1f54bed1ed17cbde0859357868be7d22c79a08c",
+                "bytes": 62632
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-3.sample.json",
+                "sha256": "21a043999cf4026512fc65443cfcea8cf43fd1fe1b4bd49c5f3f4fd33aff6167",
+                "bytes": 142137
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Hollow actor",
+              "Awesome actor",
+              "Manage catalog",
+              "Normal actor",
+              "Missing icon fallback",
+              "?",
+              "Icon actor",
+              "?"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "handDrawn",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-4.svg",
+                "sha256": "8d7516b23d31288e2fc277bda250d6f45a9255e8730c35b51bb2ac8dbad6636d",
+                "bytes": 66389
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-4.sample.json",
+                "sha256": "e032215e655125c46eca3d62ca0ea258b65fd4e59a35bb0324850057d8852cbc",
+                "bytes": 173153
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Inspect payload",
+              "Analyst"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "handDrawn",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-5.svg",
+                "sha256": "66b5d7067b6f5d95a8b42d979ec62a8fb17f00ef1c931c38aed30952e2432030",
+                "bytes": 49955
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-5.sample.json",
+                "sha256": "01932ace3cd1e05ba2074e8fa30b398009a93fcc4865a00be7326a41b72dc24d",
+                "bytes": 100325
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Broker",
+              "Sales agent",
+              "«Employee»"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "forest",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "handDrawn",
+                "theme": "forest",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-6.svg",
+                "sha256": "f554506572c16a68b4001bf954a9ce5fddbeeda88fcd045553aaf6173fde5664",
+                "bytes": 46093
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-forest-6.sample.json",
+                "sha256": "c25f1fff9f109414a7c1f5d3f15286f76c04dd228df7bb6d5303deb0580988dc",
+                "bytes": 132078
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-0.capture.json",
+              "input": {
+                "fixture": "01-basic-use-cases",
+                "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-0.svg",
+                "sha256": "4746766f4ddf01f160bfc08ec69d48a3812e6aed484c3568d25dc4d2cf992495",
+                "bytes": 50131
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-0.sample.json",
+                "sha256": "a877e29a6927a06445dfd7f7842163c6f8e4eba821fd1b2bd82462d291581b96",
+                "bytes": 122659
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Customer",
+              "Place order",
+              "Browse catalog"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-1.capture.json",
+              "input": {
+                "fixture": "02-system-boundaries",
+                "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-1.svg",
+                "sha256": "4f6a4520d80c648bb5660e03c8210b9ab053a75a4db3daf0512cbadf454b292d",
+                "bytes": 79180
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-1.sample.json",
+                "sha256": "4a09127b8d4024abaf7775e38057a67d38cf34bea15cae310133f597ed26c6d4",
+                "bytes": 196601
+              }
+            },
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 12.315121413949878,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-2.capture.json",
+              "input": {
+                "fixture": "06-uml-relationships",
+                "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-2.svg",
+                "sha256": "876c6f344f112614aba649b435027fd753e5ff669d239de10645218a7dfcf794",
+                "bytes": 57232
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-2.sample.json",
+                "sha256": "5f855af8f6bfaa5a4d21e1b9030c79067c950e2ae654b040e7a6ab6de909e00d",
+                "bytes": 156900
+              }
+            },
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Checkout",
+              "Admin",
+              "Apply coupon",
+              "Process payment"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-3.capture.json",
+              "input": {
+                "fixture": "03-actor-variants",
+                "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-3.svg",
+                "sha256": "e97ae660f9739d11456933d4093d4ed1e30d36c2cc9705be2386c1e4f326a275",
+                "bytes": 62589
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-3.sample.json",
+                "sha256": "5496bfac1a6d52af4261b9d28393af594cd1a10fe5f7c90fa151d0d8bfd7208b",
+                "bytes": 142554
+              }
+            },
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Missing icon fallback",
+              "?",
+              "Normal actor",
+              "Awesome actor",
+              "Manage catalog",
+              "Icon actor",
+              "?",
+              "Hollow actor"
+            ],
+            "minimumContrast": 10.88977979803735,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-4.capture.json",
+              "input": {
+                "fixture": "08-json-table",
+                "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-4.svg",
+                "sha256": "fb72b6a6b4443a0c65a3daf27dd3eef25d0fef93aac1acf6fce2b9d5c2b4b99c",
+                "bytes": 66319
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-4.sample.json",
+                "sha256": "e437011f4bce3e706cb3f295fd8740e202a220a2f912b97d61477525470b7957",
+                "bytes": 173262
+              }
+            },
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-5.capture.json",
+              "input": {
+                "fixture": "09-business-and-stereotypes",
+                "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-5.svg",
+                "sha256": "db89195b543cfb83013fe9a45f7702ee935e89ed6c11797e8924d0610fa141c7",
+                "bytes": 49927
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-5.sample.json",
+                "sha256": "3f10aa19749a96ef2532a770b0b4c639381d856990d4c4b16d46369c96e2ba15",
+                "bytes": 100583
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "handDrawnSeed": 20261118,
+            "capture": {
+              "manifestPath": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-6.capture.json",
+              "input": {
+                "fixture": "long-and-unicode-labels",
+                "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+                "look": "handDrawn",
+                "theme": "neutral",
+                "handDrawnSeed": 20261118
+              },
+              "svg": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-6.svg",
+                "sha256": "03184bbe7e3abe5e39c335b932e7ab7894ee0caec6acd1e479e5bafdd4debefc",
+                "bytes": 46061
+              },
+              "sample": {
+                "path": "conductor/.runtime/browser-evidence/quality-aed9210f-edcd-4c38-8c85-47e58db7e304/handDrawn-neutral-6.sample.json",
+                "sha256": "147f073a18c59c72f05e35d654b72160c990919dd98db82f9c61a8dd8d3437fb",
+                "bytes": 132264
+              }
+            },
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          }
+        ],
+        "expectedCells": 56,
+        "browserVersion": "159.0.8154.6",
+        "matrixConcurrencyLimit": 2,
+        "security": {
+          "categories": {
+            "html": true,
+            "javascriptUrl": true,
+            "prototype": true
+          },
+          "outcomes": [
+            {
+              "securityLevel": "strict",
+              "index": 0,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 1,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 2,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 3,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            },
+            {
+              "securityLevel": "loose",
+              "index": 0,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 1,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 2,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 3,
+              "handDrawnSeed": 20261118,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            }
+          ],
+          "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+        },
+        "bundle": {
+          "baseline": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "candidate": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "e1333c68ce4ced3b06d946324aad8cd9e134f872:inputs-sha256:516299c1732b12908a31336f69101d6cdf858de5a11afdd0698e48f7b851bd71",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "previousBytes": 755325,
+          "currentBytes": 754448,
+          "addedBytes": -877,
+          "strictBudgetBytes": 500,
+          "diagramChunks": [
+            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-UUYWZXS7.mjs"
+          ],
+          "detectorChunks": [
+            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+          ],
+          "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+        },
+        "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+        "reportedGate": "quality-matrix"
+      }
+    }
+  ]
+}

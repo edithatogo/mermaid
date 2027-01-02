@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "--import",
+    "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/quality4-receiving-audit-20270102/validate-provider.mjs",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/response-proposal.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0",
+  "startedAt": "2027-01-02T13:42:40.608859+00:00",
+  "finishedAt": "2027-01-02T13:42:44.057024+00:00",
+  "exitCode": 0,
+  "stdoutSha256": "c0d03544fd0928c96b2f0ffd83b07f52543352b8889ba9be6f2fa58a9f38f0a3",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "appliedProductionFiles": false,
+  "invokedProvider": false,
+  "productionAcceptance": false
+}

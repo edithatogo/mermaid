@@ -1,0 +1,125 @@
+{
+  "track_id": "track_03_geometry_visual_quality",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-11-18T10:52:50.473168Z",
+  "updated_at": "2027-01-02T06:19:58.174632+00:00",
+  "description": "Qualify the existing production Usecase implementation under the unchanged applicable T03-09, T03-10 contracts; preserve historical Carepath and infrastructure evidence.",
+  "dependencies": ["track_01_context_engine_ast", "track_02_formal_grammar_harness"],
+  "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+  "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "evidence_paths": [
+    "skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+    "validation/REPORT.md",
+    "validation/test-results.json",
+    "validation/delivery.json",
+    "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+    "packages/mermaid/src/diagrams/carepath",
+    "conductor/acceptance/carepath-20270101/README.md",
+    "conductor/acceptance/carepath-20270101/acceptance.json",
+    "conductor/acceptance/carepath-20270101/source-binding.json",
+    "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts",
+    "conductor/acceptance/reconciliation-20270101/README.md",
+    "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json",
+    "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md",
+    "conductor/acceptance/quality5-20270102/README.md",
+    "conductor/acceptance/receiving-reconciliation-20270102/base-records.json"
+  ],
+  "acceptance": {
+    "infrastructure": "historical_evidence_preserved_current_receipts_required",
+    "production_target": "usecase",
+    "new_diagram": "existing_production_qualification_in_progress",
+    "outstanding": ["T03-09", "T03-10"],
+    "production_grammar_acceptance": false,
+    "production_rendering_acceptance": false,
+    "production_diagram_acceptance": false,
+    "current_source_acceptance": false,
+    "provider_invoked": false,
+    "installed_task_ids": []
+  },
+  "historical_acceptance": {
+    "updated_at": "2027-01-01",
+    "status": "in_progress",
+    "acceptance": {
+      "infrastructure": "implemented_and_locally_verified",
+      "new_diagram": "implemented_geometry_label_ownership_refinement_in_progress",
+      "outstanding": [
+        "Qualify explicit edge/title ownership against all four unchanged production fixtures after the original eleven UNBOUND_LABEL diagnostics.",
+        "Complete the actual eight-cell production look/theme/accessibility matrix and unchanged release-bundle gate.",
+        "Retain fresh current-source task receipts and normal rcagent protected receiving evidence."
+      ]
+    },
+    "note": "State recorded before the successful hosted qualification; preserved without rewriting earlier failures.",
+    "recorded_in_source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21"
+  },
+  "separate_work": {
+    "provider_tasks": ["T04-07", "T04-08", "T04-09"],
+    "portable_overlay_tasks": ["T04-10", "T04-11", "T04-12"],
+    "provider_lane": "Historical Carepath provider execution remains in immutable receipts. Current Usecase provider execution and all nine acceptance tasks are pending.",
+    "later_checkpoint_ci": "Completed-checkpoint replay and current CI required on the later documentation commit.",
+    "rcagent_receiving": "Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record."
+  },
+  "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
+  "requalification": {
+    "reason": "Receiving c33f3c86 combines new implementation and stricter granular contracts with the provider-qualified 3eb2d12f; historical qualification cannot accept the combined source.",
+    "receiving_candidate": "15c7e337605e6f39bdc88b3ab8cd8dfc57666d25",
+    "historical_state": "conductor/acceptance/reconciliation-20270101/received-track-state.json",
+    "required_tasks": ["T03-01", "T03-06", "T03-07", "T03-08", "T03-09", "T03-10"],
+    "status": "completed",
+    "qualification_run_id": 53185496284,
+    "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523"
+  },
+  "historical_qualifications": [
+    {
+      "source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21",
+      "run_id": 53166687532,
+      "scope": "36-task manual production profile; provider acceptance false."
+    },
+    {
+      "source_revision": "3eb2d12fa45befd31e26712e764d0f5fb2f026cb",
+      "run_id": 53172750522,
+      "scope": "Historical 39-task provider acceptance before reconciliation."
+    },
+    {
+      "source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+      "source_tree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
+      "run_id": 53185496284,
+      "scope": "Historical quality4 acceptance of all 39 installed tasks before manifest-writer repair and guarded quality attempt 5.",
+      "evidence": "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json"
+    },
+    {
+      "source_revision": "11c7e48ecb8a6888e2685cc33a0e6db92f089cb7",
+      "source_tree": "57d9e444925e89534ea4f684f05a4b75de7c1577",
+      "run_id": 53233919341,
+      "run_url": "https://github.com/edithatogo/mermaid/actions/runs/53233919341",
+      "scope": "Carepath quality5 only; no Usecase production acceptance is transferred.",
+      "quality_requalification": {
+        "status": "completed",
+        "previous_run_id": 53185496284,
+        "previous_checkpoint": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+        "failed_lint_run_id": 53230328949,
+        "formatter_commit": "ad79893b2ba271d7b1d99e0eacf46ea7a3395724",
+        "quality_attempt": 5,
+        "original_phase_attempt_limit": 5,
+        "reason": "Native lint 53230328949 rejected the controller-produced validation manifest. Preserve autofix commit ad79893b2ba271d7b1d99e0eacf46ea7a3395724 and requalify canonical production JSON after the manifestFor writer was corrected with the existing pinned Prettier and a failing-then-passing regression. T04-08 now binds the repository formatter configuration. Retain the original specification, all four prior quality attempts, archive bytes, provider responses, strict gates and original five-attempt phase budget.",
+        "qualification_run_id": 53233919341,
+        "qualified_source_revision": "11c7e48ecb8a6888e2685cc33a0e6db92f089cb7",
+        "qualified_source_tree": "57d9e444925e89534ea4f684f05a4b75de7c1577",
+        "qualification_evidence": "conductor/acceptance/quality5-20270102/provider-acceptance.json"
+      },
+      "original_records": "conductor/acceptance/receiving-reconciliation-20270102/base-records.json",
+      "merged_source_revision": "33247f05f47633f23fcce7fa0c489fc497085911",
+      "source_receiving_pr": 6,
+      "rcagent_receiving_pr": 383,
+      "rcagent_merge_revision": "fba5fb4e60b7c90e3e8930f888af702acb4606a8"
+    }
+  ],
+  "production_requalification": {
+    "reason": "Current owner excludes illustrative Carepath and requires an existing real production diagram. Historical completed work is preserved.",
+    "historical_state": "conductor/acceptance/usecase-20270102/preparation/prior-track-metadata.json",
+    "required_tasks": ["T03-09", "T03-10"],
+    "status": "in_progress",
+    "specification": "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md"
+  }
+}

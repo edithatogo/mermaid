@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-03",
+  "sourceCommit": "1959d177b4427a6cfddaf4d5e8aa805debc65b28",
+  "observationRunId": 53315716028,
+  "observationJobId": 165112705456,
+  "scope": "Presentation formatting of six retained Markdown copies with the repository's locked Prettier. Original evidence bytes and historical indexes remain available.",
+  "changes": [
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/diagnosis/render-cpu-profile.md",
+      "original": {
+        "bytes": 5926,
+        "sha256": "a328b717a84fc8820a92e59128f0e5afbf70211ac9b41766b75cc99ae2165251",
+        "retainedPath": "conductor/acceptance/usecase-receiving-20270102/receipt-formatting-before/quality3-continuation/diagnosis/render-cpu-profile.md.txt"
+      },
+      "formatted": {
+        "bytes": 6022,
+        "sha256": "59a2b54bfb9ed874ca6eee669044c0505c841f42580318851bd23e9f37973626"
+      },
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/diagnosis/render-cpu-profile.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/native-quality2-acceptance.md",
+      "original": {
+        "bytes": 4271,
+        "sha256": "49fbff0b3ed4e2df5c0b7273126c7322d79b7395e1a0baf5b12cd87a49bd2b8a",
+        "retainedPath": "conductor/acceptance/usecase-receiving-20270102/receipt-formatting-before/quality3-continuation/reviews/native-quality2-acceptance.md.txt"
+      },
+      "formatted": {
+        "bytes": 4597,
+        "sha256": "60bd54e39beba08dd6661751f1c6ce3ea3590d7f233b26325e7eeaf5eb25c4d8"
+      },
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/native-quality2-acceptance.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/native-request3-provenance.md",
+      "original": {
+        "bytes": 5048,
+        "sha256": "92e0da3abe79f25a46c4928f22afe25a79e95ef36535a11cb9bf02a94addf60a",
+        "retainedPath": "conductor/acceptance/usecase-receiving-20270102/receipt-formatting-before/quality3-continuation/reviews/native-request3-provenance.md.txt"
+      },
+      "formatted": {
+        "bytes": 5451,
+        "sha256": "18590ba2c2b9915038f7941443411ee0ced0bfdd8d582a9807eb8e8c1846d538"
+      },
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/native-request3-provenance.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/provider3-acceptance.md",
+      "original": {
+        "bytes": 6749,
+        "sha256": "7cb1385ff96e339822b5c8ff0f7c0fd8b17c7a85c3b4944b377c22395c315997",
+        "retainedPath": "conductor/acceptance/usecase-receiving-20270102/receipt-formatting-before/quality3-continuation/reviews/provider3-acceptance.md.txt"
+      },
+      "formatted": {
+        "bytes": 7458,
+        "sha256": "477de0ac21cef64da576c0a88c6496e8fcee896bf34b9630bf7637832f5102b2"
+      },
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/provider3-acceptance.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/provider3-performance-geometry.md",
+      "original": {
+        "bytes": 5659,
+        "sha256": "f6e6322eb638f26af624b536e05fd35523496954d8f330ea3dc64f4e03612e08",
+        "retainedPath": "conductor/acceptance/usecase-receiving-20270102/receipt-formatting-before/quality3-continuation/reviews/provider3-performance-geometry.md.txt"
+      },
+      "formatted": {
+        "bytes": 6073,
+        "sha256": "5535dbc30b22ef688379b2bb8919be794675cd896cbcb0bc7e8028563c2d6df1"
+      },
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/provider3-performance-geometry.md"
+      ],
+      "exitCode": 0
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality4-submission/reviews/geometry/independent-review.md",
+      "original": {
+        "bytes": 6365,
+        "sha256": "c0073e8a92ba3ad171923b9c47a52ac8a2d73c5eb091a5fa8684c2f9ce4031e1",
+        "retainedPath": "conductor/acceptance/usecase-receiving-20270102/receipt-formatting-before/quality4-submission/reviews/geometry/independent-review.md.txt"
+      },
+      "formatted": {
+        "bytes": 6664,
+        "sha256": "c93bdf705c7f43bd9a0c89f5e7f0cdf9755da0e8c96af11411b6b3587317834c"
+      },
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "conductor/acceptance/usecase-receiving-20270102/quality4-submission/reviews/geometry/independent-review.md"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "currentCompactInventory": {
+    "path": "conductor/acceptance/usecase-receiving-20270102/quality4-submission/retained-evidence.json",
+    "originalSha256": "0f1638d9e8bd1f6002bc0ba4f252c1d24077e841dd9ec7cb43da3162d535fb1b",
+    "sha256": "e8b2c145eaf3c3169466137ced51739519544ef58eeeb261c85c535031e46c3f",
+    "unchangedEntries": 111,
+    "changedEntries": 1,
+    "totalEntries": 112
+  },
+  "historicalGeometryInventory": {
+    "unchanged": true,
+    "scope": "Resolves to all11 original geometry-review archive members, including the original unformatted review, not only compact presentation copies.",
+    "libraryFileId": "libfile_fde3_f-580f8e9d781c8191a9342ab9c2fc7e54_605af75a60648191a02355f2b028b722",
+    "archiveSha256": "3a899fb625b4211ebd997955069ab2804f8bc2b1f2bd0ee387ad2a1cd21ad95f"
+  },
+  "gatesChanged": false,
+  "thresholdsChanged": false,
+  "productionAcceptance": false
+}

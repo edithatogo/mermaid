@@ -1,0 +1,49 @@
+{
+  "createdAt": "2027-01-02T13:45:13.336197+00:00",
+  "sourceCheckpoint": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "sourceIndexSha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248",
+  "responseSha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f",
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946",
+      "previousSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 14498,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2",
+      "previousSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 18090,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "1d22e383a118fe48f9f4c909e831b78528a2d788ab0f14f1fabff3cfd3f48331",
+      "previousSha256": null,
+      "bytes": 13907,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2",
+      "previousSha256": null,
+      "bytes": 6706,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "b0764b6cc4ae903dded533e003da695ed01b1be27f7f76bf19cf3c64b8d79574",
+      "previousSha256": null,
+      "bytes": 8134,
+      "proposalAndCandidateFilesIdentical": true,
+      "basePreimageVerified": true
+    }
+  ],
+  "nativeAcceptance": false
+}

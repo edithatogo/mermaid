@@ -1,0 +1,1343 @@
+{
+  "schemaVersion": 1,
+  "providerInvocation": "actual-quality-provider4",
+  "taskName": "/root/quality_provider1",
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "receivedAt": "2027-01-02T12:14:36Z",
+  "completedAt": "2027-01-02T13:43:58.116226Z",
+  "timestampSource": "Actual first observed provider clock retained in received-observation.json; completion is this seal execution UTC time after final source, protocol and evidence checks.",
+  "model": "GPT-6 Astra Pro",
+  "immutableRevision": null,
+  "modelOverride": false,
+  "externalProviderCalls": 0,
+  "externalProviderSpend": 0,
+  "sessionBilling": null,
+  "sessionBillingNote": "No external provider was called. Existing-session billing is not exposed and is not claimed to be zero.",
+  "qualityAttempt": 4,
+  "maxAttempts": 5,
+  "countersReset": false,
+  "nativeAcceptance": false,
+  "all39TasksAccepted": false,
+  "responseConsumed": false,
+  "phaseState": "awaiting actual native response consumption and qualification",
+  "inputSourceRevision": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "rootReportedIntegrationParent": "862ec366eac5f5a3e91feb4fd1e39e36ea47ebf9",
+  "integrationParentNote": "Root-owned shared harness changes; no provider input preimage changed. Provider did not publish or consume a response.",
+  "request": {
+    "path": "request-original.json",
+    "bytes": 798073,
+    "sha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+    "originalPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/concurrent-quality3-audit-20270102/native/53294044877/selected/runtime/provider-requests/dd71dc2f2e324ffdbdb2fec126ca624f/request.json"
+  },
+  "requestMetadata": {
+    "path": "request-metadata.json",
+    "bytes": 304,
+    "sha256": "88284dc257d08c876665ea086721ada7956be269380e96652bd2b5e832d0adb2"
+  },
+  "pending": {
+    "path": "pending.json",
+    "bytes": 248,
+    "sha256": "e4c76f98a58d6eda7cec278045c650c94df97991222f0e2fa93d7a765a014202"
+  },
+  "liveDispatch": {
+    "path": "live-dispatch.json",
+    "bytes": 1473,
+    "sha256": "63209cde39586b9d45facf26411e4a2102362f3deb3ab2eba0e4acaaf6382ddf"
+  },
+  "firstObserved": {
+    "path": "received-observation.json",
+    "bytes": 718,
+    "sha256": "c0549d0e3ec1f90835352c47daf4be4a3136f2430a415df28fcd72156e8b5faa"
+  },
+  "rawResponse": {
+    "path": "response-proposal.json",
+    "bytes": 64688,
+    "sha256": "e735099cddd801d0e6dfebe826f62396babc5bb292a564a01f6b6cd1a713104f"
+  },
+  "sourceIndex": {
+    "path": "final-source-index.json",
+    "bytes": 1301,
+    "sha256": "2a5562a8bb32cb079f9cf366c75eeab9530de7b77619a165f8e0015fba5bd248"
+  },
+  "proposedSources": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "cedfec1404cd420a97019296850b1c38b3989297261cce95d3ece3c256c44946",
+      "previousSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "fa97c704b5dadd638daa457fc4e33aa35b0da8904eadc38e398225eb18d286e2",
+      "previousSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+      "sha256": "1d22e383a118fe48f9f4c909e831b78528a2d788ab0f14f1fabff3cfd3f48331",
+      "previousSha256": null
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "sha256": "b7efe1a9e1cd5d8fda5622cba9178abf9583f4887f102ef161d4bbeecce108b2",
+      "previousSha256": null
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts",
+      "sha256": "b0764b6cc4ae903dded533e003da695ed01b1be27f7f76bf19cf3c64b8d79574",
+      "previousSha256": null
+    }
+  ],
+  "assessedFiles": [
+    {
+      "path": ".build/jsonSchema.ts",
+      "sha256": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+      "bytes": 3947
+    },
+    {
+      "path": ".changeset/conductor-usecase.md",
+      "sha256": "d295bb6b7af69ab92f666d0d8a58543c8d1d8998653a321d682480250321cdfc",
+      "bytes": 489
+    },
+    {
+      "path": "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+      "sha256": "05fd89ada3b4b1afbdf6913e0c253c057e20d104d8d667e01014fa48ea52f081",
+      "bytes": 4475
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.chevrotain.ts",
+      "sha256": "2036cf116eb644775e37496073222bbc4611acd1e6725a2606aacc4d92e3571f",
+      "bytes": 4573
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.errors.ts",
+      "sha256": "c5fe653b728d688b855eb74951032a5eaf3fb56d2b31eccc39621d7cfd6336a8",
+      "bytes": 1367
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts",
+      "sha256": "48e92d96c40f9e81bd8c267955e016049277f53fed48a069c755cc1d69201066",
+      "bytes": 6150
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.ts",
+      "sha256": "c2e95d2f15ce74cb00a26eb30754e0a96ffd4f5dde515b34243ffef0fba11f5c",
+      "bytes": 434
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+      "sha256": "08b09c334536c86350293fa4ffaa15e63824f586dfc8793accd3ffa0e7999fae",
+      "bytes": 8243
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+      "sha256": "aca0922c04ae1c1a98ecf1b75461ef0723c82ca7b26980373656694361ef6650",
+      "bytes": 21351
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.tokens.ts",
+      "sha256": "09c87f0956042298d433cc3a1927262ed6cc4322f656123ac96fcdb633614f59",
+      "bytes": 13409
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
+      "sha256": "5f254df0e575f10c66e821a11ce0754a1d44a8504bf8b1d751f571459318c21b",
+      "bytes": 34163
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseAst.ts",
+      "sha256": "5a9f8b98a65253e86bee44348cbef312f717ec94b4c8c8a932e2f6bc3ec5b406",
+      "bytes": 5693
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts",
+      "sha256": "b5c7610c8563713cc8f2973b3a6c020df61617311cfd4c031b45f05d3b6e11d8",
+      "bytes": 4443
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.ts",
+      "sha256": "c2b98cfa609a0dabec407ccce4b3310779676ab9ac4332e07e3e7a8253ce6245",
+      "bytes": 10704
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+      "sha256": "c238f6205b2cbe1817b57652811b8cafab3efe2bcc759c3c0cb6a79289595948",
+      "bytes": 35953
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/styles.ts",
+      "sha256": "f59e061a502db8907ab4c9fc7dba720cf200b49190c587409353b67788fdf708",
+      "bytes": 15507
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+      "sha256": "a177de5cd8c9488599c72e702974c74ea1d89f89c815021da932c75a3f48362c",
+      "bytes": 5877
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+      "sha256": "c549851b071147426489511a5aebb199cee4f1f6b960c2f84b5505abf2d03fc5",
+      "bytes": 4163
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+      "sha256": "6a40a1683fbdb955397c3aea60236619004b8861f9073cb9fd8a84add0755651",
+      "bytes": 38713
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+      "sha256": "6a3fb7e8568c813c3d1e5cfd992f3acf7df6cd5580f716e929d13f18591381e9",
+      "bytes": 36458
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+      "sha256": "a8972fe1443ccc36effaf7d6d9d60a2fcde3ab3acb8cd1d81a506d8b12c4b022",
+      "bytes": 1381
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+      "sha256": "62c81790d26019da6c84ebffc301a6c3c26497d0410f0db2391387e7a7c18a57",
+      "bytes": 129
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+      "sha256": "acf01ed8994952d7ff1706f218c272d54713135a54d12ac1ea341cb6a30eacdc",
+      "bytes": 11908
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 11393
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+      "sha256": "2a51e44fc3b94e296bada147c98e77e50c797a08ff85a35200b5c81fb8567283",
+      "bytes": 5618
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+      "sha256": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+      "bytes": 22441
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+      "sha256": "451c1d2f51444e0bccbc604285d85b83447b4cd7c0e4df8183ce2f9bd98494bc",
+      "bytes": 452
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+      "sha256": "91dd372fc07171159b6729ab1b26c0df4043fda5f47380213441b0aefad7496b",
+      "bytes": 639
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+      "sha256": "cb40dfdf4878ca8a290eec80ea82a40b31e121ea2c35acf0cf48b6fc66774f39",
+      "bytes": 7024
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+      "sha256": "fb534a7ab4077c10b595f79edb7e9271adfe1e4ca9a0a9cffa2ce42097b7df1e",
+      "bytes": 3262
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+      "sha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4",
+      "bytes": 5339
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "sha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d",
+      "bytes": 8629
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 17598
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+      "sha256": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba",
+      "bytes": 20540
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+      "sha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+      "bytes": 19155
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+      "sha256": "9163fecdf288c3b6d77a9afe881a29c51d7f7e46eff6a4059c5a64dddc3a5903",
+      "bytes": 8253
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts",
+      "sha256": "8598127cf98a3591e25c37c0f0f6dce5009571d9c3fd0b9274736a2241c3d486",
+      "bytes": 8920
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+      "sha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+      "bytes": 1210
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+      "sha256": "868f2c48157198c9c62588cbb2bcbe84de25b4559fa3d96ff22f03fd8cb649db",
+      "bytes": 3489
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6",
+      "bytes": 11831
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+      "sha256": "bfcfa0b3c6f00e38ca8a1e2875ad3f5af06409ad9fb4206c0f4533467cc1e0f6",
+      "bytes": 4108
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+      "sha256": "764de2efb0075f1564421f7d8fcd13602febb68a25dea3cbbccea3602767de06",
+      "bytes": 12315
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+      "sha256": "1999da5eaf4844dd5ae15d983677d9b74c8c467811fdbce9d0a426b518eaacf1",
+      "bytes": 3025
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+      "bytes": 9581
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/model.ts",
+      "sha256": "c963d3e1878d16238d7efcf625839d3db5960b354c6853b0a0579180f95737ba",
+      "bytes": 6881
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+      "sha256": "1c265916b4794b41327fe9fd6980251b8ff00af52016126dacb9256b2b9ba7a2",
+      "bytes": 5924
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+      "sha256": "13bca4891a4502323e9180d8ed01c904e28b6c9712c15418c47011b6aeb9b7a2",
+      "bytes": 2420
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+      "sha256": "a6d4719113e5e0df8fceb5f9f2d1fca96242a47916ea0030c48262a55cb59353",
+      "bytes": 5899
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+      "sha256": "cb8be5f1be1cfa7b7bec33db93ceab66c987876ebe9310aa33e6831d06833ffe",
+      "bytes": 578
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts",
+      "sha256": "ff29fec2d92a76bdb7acd73a0f9a0e18f730efaa96e4f72b81694d62a0729677",
+      "bytes": 3748
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+      "sha256": "8c683268fa33660d4643fee5cd3aeb2150590195e777e0c36227688e5fb82776",
+      "bytes": 14609
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+      "sha256": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+      "bytes": 956
+    },
+    {
+      "path": "packages/mermaid/src/docs/syntax/usecase.md",
+      "sha256": "2875c66f8dc907257e189b8e582f1f37ba9976644d7c6302c08d12c5f17956d1",
+      "bytes": 27426
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+      "sha256": "515f8a4d9dc2fccca26af591ef0b24969de88d1a2f4ab308616319ba4517bc9c",
+      "bytes": 3096
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+      "sha256": "a1b17fb2dade291768ab41fdf314e692bae1acf71e68db9e4b8a831e89f0ed7d",
+      "bytes": 1098
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorHollow.ts",
+      "sha256": "a7a00c5c6cfb3fa8f916e1edfd665d03422421aa8a12d422afbabae18ada8188",
+      "bytes": 836
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+      "sha256": "32d661fea144c7560600037013610a6d44ebc71bc5f909ad40ebee3c95b63721",
+      "bytes": 2437
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+      "sha256": "56db545fc12b6f4ec282aae13b9a6c3ff029727b13b8a76fcab694a48a0929f9",
+      "bytes": 5222
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+      "sha256": "93add3941ddb3b7d99f01fab6092e2b4a3804c7e5f02f45c584961520111eec6",
+      "bytes": 2759
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+      "sha256": "766742905b9c66f888a5d23ccd590799d971cde22baa5a51689142b04c325b29",
+      "bytes": 6394
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+      "sha256": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8",
+      "bytes": 34679
+    },
+    {
+      "path": "packages/mermaid/src/schemas/config.schema.yaml",
+      "sha256": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977",
+      "bytes": 115685
+    }
+  ],
+  "contextInputs": [
+    {
+      "path": "instructions.txt",
+      "bytes": 2393,
+      "sha256": "be8a9426037cc6df981989b214915df976d2f01b2fc1ea0609868994ed39a8cf"
+    },
+    {
+      "path": "specification.txt",
+      "bytes": 2288,
+      "sha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+    },
+    {
+      "path": "context.json",
+      "bytes": 31872,
+      "sha256": "d77318c8b8e4c1565886ef43633dc7e70bf30356cc0baa2984fac309349e7922"
+    },
+    {
+      "path": "contracts.json",
+      "bytes": 8886,
+      "sha256": "752af5e2fd9695d18b71415734f7acf5655b4b36b76689cb1647b28616a0ebe4"
+    },
+    {
+      "path": "diagnostics.json",
+      "bytes": 47307,
+      "sha256": "5afc3d72236e4336443ec53f8f9aa1357d69578f2a83716a1efa0c5a82933350"
+    }
+  ],
+  "sourceAndEvidenceBinding": {
+    "workerSourceSha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+    "exactNativeFunctionSliceSha256": "d091c8512860d81365bd295848f7ee7cf82de429d5ca22383ed8797b423f32d2",
+    "transformationReceipt": {
+      "path": "native-overlay/transformation-receipt.json",
+      "bytes": 3884,
+      "sha256": "5f431adcc0476ff3934a70e09ec510b1430a643e88c8d5fefad4ea13255eac21"
+    },
+    "preservation": {
+      "path": "preservation-check.json",
+      "bytes": 20409,
+      "sha256": "64a2aafe505928d4c30187ea0a4095f0ce657aa12e99cf81ddb48fd0660bead0"
+    },
+    "validation": {
+      "path": "validation-summary.json",
+      "bytes": 39844,
+      "sha256": "81cd6afbe125873c27142e5ac19988f8403f72659bb88e8798de09ecb39bc20a"
+    },
+    "assessment": {
+      "path": "assessment.md",
+      "bytes": 3456,
+      "sha256": "cea5fbd045e7ef2e52c45561c51a0f2d791d5cb975b7f0d8288456fdd8efa910"
+    }
+  },
+  "focusedCommandsAndReceipts": [
+    {
+      "path": "candidate-v6-related-green.receipt.json",
+      "bytes": 2236,
+      "sha256": "bc27c0238d7900badc60f8df9ace4bf365d24019634771224e3f0446680b2810",
+      "startedAt": "2027-01-02T13:33:06.707541Z",
+      "completedAt": "2027-01-02T13:33:32.851633Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.complete-focused.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/candidate-v6-related-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 49,
+      "passedTests": 49,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "complete-contact-green.receipt.json",
+      "bytes": 2232,
+      "sha256": "fd87797f245afb9cce456edb3bb3537f77f5e07f0141e6f89227a2a4696334f0",
+      "startedAt": "2027-01-02T12:49:42.371043Z",
+      "completedAt": "2027-01-02T12:50:01.100105Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.complete-focused.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/complete-contact-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 42,
+      "passedTests": 42,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "contact-face-and-clip-red.receipt.json",
+      "bytes": 2223,
+      "sha256": "8a979d8a35a78d797b40f6fe38f5881468ee49e951b570cfa51120ee6ab6f0a3",
+      "startedAt": "2027-01-02T13:03:39.934323Z",
+      "completedAt": "2027-01-02T13:03:47.354494Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/contact-face-and-clip-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 8,
+      "passedTests": 5,
+      "failedTests": 3,
+      "pendingTests": 0
+    },
+    {
+      "path": "contact-face-green.receipt.json",
+      "bytes": 2216,
+      "sha256": "0bd1c3eb125cbc0fabfa4cc04bda036be3a1a99fd2a4936d575980767d532344",
+      "startedAt": "2027-01-02T13:06:03.651042Z",
+      "completedAt": "2027-01-02T13:06:10.788488Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/contact-face-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 8,
+      "passedTests": 8,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "contact-face-red.receipt.json",
+      "bytes": 2214,
+      "sha256": "76c622bfa1f770c7f4daef7ab1e20eaca4fb812732afb6a4153c50251c47f8bf",
+      "startedAt": "2027-01-02T13:01:50.030302Z",
+      "completedAt": "2027-01-02T13:01:54.838394Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/contact-face-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 7,
+      "passedTests": 5,
+      "failedTests": 2,
+      "pendingTests": 0
+    },
+    {
+      "path": "endpoint-baseline-complete.receipt.json",
+      "bytes": 619,
+      "sha256": "9d74e97ca38f0e023e66966454f8b72142ff3569ff522cc9895876b92a3f4042",
+      "startedAt": "2027-01-02T12:21:55.698440Z",
+      "completedAt": "2027-01-02T12:22:42.588202Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/capture-endpoint-resume.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "endpoint-baseline.receipt.json",
+      "bytes": 621,
+      "sha256": "62d4c9ba3eaa73762f4cc4fb0a6fb3104d789d138e6745d84e19f706dcee8730",
+      "startedAt": "2027-01-02T12:20:52.828869Z",
+      "completedAt": "2027-01-02T12:21:13.165920Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/capture-endpoint-baseline.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false
+    },
+    {
+      "path": "face-contacts-related-green.receipt.json",
+      "bytes": 2237,
+      "sha256": "97274c1062147f34d9cf22dbdfb5bfacfff00a9cab53c9fdc0430bda4ca9a113",
+      "startedAt": "2027-01-02T13:07:09.347086Z",
+      "completedAt": "2027-01-02T13:07:33.484188Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.complete-focused.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/face-contacts-related-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 45,
+      "passedTests": 45,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "final-prettier-check.receipt.json",
+      "bytes": 2800,
+      "sha256": "0cc10cdcca2ce284ce003de3db5cb133b9438afc083cfcd6dd84eeebe2dde9f8",
+      "startedAt": "2027-01-02T13:39:48.015150Z",
+      "completedAt": "2027-01-02T13:39:49.879431Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "final-worker-contract.receipt.json",
+      "bytes": 620,
+      "sha256": "ff50839dd8ffe9e2633ad494b62feb0b009eb6a25adc0695f8f60fb8efc927f0",
+      "startedAt": "2027-01-02T13:40:33.779590Z",
+      "completedAt": "2027-01-02T13:40:34.404341Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/validate-worker-response.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "focused-eslint-bounded-heap.receipt.json",
+      "bytes": 2962,
+      "sha256": "7fa25df44ce7a639128ebffd04668f007518d6eacb28e73ce0325396235a0740",
+      "startedAt": "2027-01-02T13:18:11.371980Z",
+      "completedAt": "2027-01-02T13:18:32.653360Z",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/eslint/bin/eslint.js",
+        "--no-cache",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/eslint.focused.config.mjs",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": -9,
+      "timedOut": false
+    },
+    {
+      "path": "focused-eslint-fix.receipt.json",
+      "bytes": 2943,
+      "sha256": "2d8fb1cfaa59c9bdbd1cc77baa833f89933fd23b518be3a7caf84b4783991470",
+      "startedAt": "2027-01-02T13:07:33.851975Z",
+      "completedAt": "2027-01-02T13:07:59.384528Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/eslint/bin/eslint.js",
+        "--no-cache",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/eslint.focused.config.mjs",
+        "--fix",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": -9,
+      "timedOut": false
+    },
+    {
+      "path": "focused-eslint-initial.receipt.json",
+      "bytes": 2799,
+      "sha256": "dea1757026a57b678e66cc4d0e5a3603013dd533bca96e3b773ffd1b9aed828c",
+      "startedAt": "2027-01-02T12:56:52.419951Z",
+      "completedAt": "2027-01-02T12:57:06.576430Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/eslint/bin/eslint.js",
+        "--no-cache",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": -9,
+      "timedOut": false
+    },
+    {
+      "path": "focused-eslint-selected-project.receipt.json",
+      "bytes": 2929,
+      "sha256": "e0445469c2293594b675fa8ab89c82a571467b0c01eefb6543beb28d356e3c23",
+      "startedAt": "2027-01-02T12:58:06.255319Z",
+      "completedAt": "2027-01-02T12:58:29.236722Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/eslint/bin/eslint.js",
+        "--no-cache",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/eslint.focused.config.mjs",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": 1,
+      "timedOut": false
+    },
+    {
+      "path": "focused-format-final.receipt.json",
+      "bytes": 2800,
+      "sha256": "62ce78e8c08b26150f1402663bc69653a5491c7ce6133ac1930e3d1499c27608",
+      "startedAt": "2027-01-02T13:08:42.292978Z",
+      "completedAt": "2027-01-02T13:08:43.586523Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "interior-witness-format.receipt.json",
+      "bytes": 2800,
+      "sha256": "a18d7e68339adc8aac983e01446fdf552bbb7600d95667308e5f9a49b5119f04",
+      "startedAt": "2027-01-02T13:16:46.550818Z",
+      "completedAt": "2027-01-02T13:16:48.980953Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "marker-contact-green-2.receipt.json",
+      "bytes": 2220,
+      "sha256": "8c2bac5380021b6b1ed8f5050318e05e653320e4f4c79fa0cbfff0f620d15646",
+      "startedAt": "2027-01-02T12:47:00.916026Z",
+      "completedAt": "2027-01-02T12:47:03.867773Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-contact-green-2.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 4,
+      "passedTests": 4,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "marker-contact-green.receipt.json",
+      "bytes": 2218,
+      "sha256": "d103a2fc64b24b62993d24a5b34d9278515f129c5d7c56500fa8a7f56468dec6",
+      "startedAt": "2027-01-02T12:45:43.833373Z",
+      "completedAt": "2027-01-02T12:45:47.728686Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-contact-green.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 4,
+      "passedTests": 3,
+      "failedTests": 1,
+      "pendingTests": 0
+    },
+    {
+      "path": "marker-contact-red.receipt.json",
+      "bytes": 1859,
+      "sha256": "b93b61620f52f78044bfaae022b3c8a4ccc1d9424e74b9df2a05c5a23db81564",
+      "startedAt": "2027-01-02T12:42:03.515197Z",
+      "completedAt": "2027-01-02T12:42:06.857488Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-contact-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 4,
+      "passedTests": 0,
+      "failedTests": 4,
+      "pendingTests": 0
+    },
+    {
+      "path": "marker-interior-witness-green.receipt.json",
+      "bytes": 2229,
+      "sha256": "d2691b9d0b359eae1e1670b96e9ebb83cec379484aef9265841a8c8f140d073a",
+      "startedAt": "2027-01-02T13:15:55.275267Z",
+      "completedAt": "2027-01-02T13:16:02.690509Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-interior-witness-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 10,
+      "passedTests": 10,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "marker-interior-witness-red.receipt.json",
+      "bytes": 2226,
+      "sha256": "380fc73fd506f134594803415c006a50daaa06afe1aa20226639f70ee6a659d1",
+      "startedAt": "2027-01-02T13:15:33.559639Z",
+      "completedAt": "2027-01-02T13:15:40.144290Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-interior-witness-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 10,
+      "passedTests": 8,
+      "failedTests": 2,
+      "pendingTests": 0
+    },
+    {
+      "path": "marker-units-green.receipt.json",
+      "bytes": 2216,
+      "sha256": "1211d0ac47752160ae97e0c13cd50deb823cfa62fd9bb4c3ac82fb3581860e69",
+      "startedAt": "2027-01-02T12:55:53.004978Z",
+      "completedAt": "2027-01-02T12:55:59.861273Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-units-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 7,
+      "passedTests": 7,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "marker-units-red.receipt.json",
+      "bytes": 2214,
+      "sha256": "e01ac510f52af8798406e04eb5f8092dc33b8380eecc0254d5b28ebe8f74a6bf",
+      "startedAt": "2027-01-02T12:55:20.041051Z",
+      "completedAt": "2027-01-02T12:55:29.645404Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/marker-units-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 7,
+      "passedTests": 5,
+      "failedTests": 2,
+      "pendingTests": 0
+    },
+    {
+      "path": "native-canonical-actor.receipt.json",
+      "bytes": 618,
+      "sha256": "4412d3b92e298be7eb5ebaf88410fefa8e9da0ccade96597ca6e9d70e95cf29b",
+      "startedAt": "2027-01-02T13:39:02.168697Z",
+      "completedAt": "2027-01-02T13:39:17.432828Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-canonical-actor.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-measured.receipt.json",
+      "bytes": 627,
+      "sha256": "fc79a1a333974f304e9dc8b5f0ca9a78d265dd5c5e7cc5d2cc4178e8c032a909",
+      "startedAt": "2027-01-02T12:37:31.252760Z",
+      "completedAt": "2027-01-02T12:37:36.953360Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-measure-retained.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-trace.receipt.json",
+      "bytes": 616,
+      "sha256": "c658bad9d49bc2294e8a8677ad670abde03e1e920301aecaba821cc77c11451b",
+      "startedAt": "2027-01-02T13:13:12.727321Z",
+      "completedAt": "2027-01-02T13:13:37.224423Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-trace.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-v1.receipt.json",
+      "bytes": 616,
+      "sha256": "3f5caba422f75ce8bcbda98fa5fa6be611dee61cc9259a754ebd9a0200f386d8",
+      "startedAt": "2027-01-02T12:36:08.813948Z",
+      "completedAt": "2027-01-02T12:36:57.792300Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-probe.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-v2.receipt.json",
+      "bytes": 613,
+      "sha256": "84190294026f298c9a396321ae5170be90af3cc54f7a0a7a8b8b831830554100",
+      "startedAt": "2027-01-02T12:51:51.313258Z",
+      "completedAt": "2027-01-02T12:52:22.753992Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-v2.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-v3.receipt.json",
+      "bytes": 613,
+      "sha256": "bd6d5ab80749784ce8cf27dfb8205083555a7734e65c3afd6189ea1283672468",
+      "startedAt": "2027-01-02T12:56:07.524898Z",
+      "completedAt": "2027-01-02T12:56:49.140739Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-v3.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-v4.receipt.json",
+      "bytes": 613,
+      "sha256": "751410d739bd2a36b6956273631f0e04e7b856c239143965ff1f34894c6e8cf8",
+      "startedAt": "2027-01-02T13:10:00.114288Z",
+      "completedAt": "2027-01-02T13:10:48.362061Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-v4.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-v5.receipt.json",
+      "bytes": 613,
+      "sha256": "57badcc72078f2b65f195decef3c7f9073da4775a7323a8a1803990eb92516f0",
+      "startedAt": "2027-01-02T13:10:48.008197Z",
+      "completedAt": "2027-01-02T13:11:43.501076Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-v5.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-v6-final.receipt.json",
+      "bytes": 619,
+      "sha256": "5248bf500a2dd30cb97fc158d133c3e71bc6d1d8d21318a1b1b156ef1bbafe04",
+      "startedAt": "2027-01-02T13:38:14.750975Z",
+      "completedAt": "2027-01-02T13:38:34.544166Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-v6-final.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-contact-v6.receipt.json",
+      "bytes": 613,
+      "sha256": "1af572b97a8d8d3c312f59b06a83029397cc19824145b6c972d73397e58d8307",
+      "startedAt": "2027-01-02T13:32:48.063559Z",
+      "completedAt": "2027-01-02T13:33:31.849948Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-contact-v6.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false
+    },
+    {
+      "path": "native-corner-refresh.receipt.json",
+      "bytes": 617,
+      "sha256": "efe7aecdfc943e93b1f98df57be2b81ab82a2b391097626cc85d8e9cbd16d6ee",
+      "startedAt": "2027-01-02T13:16:22.814033Z",
+      "completedAt": "2027-01-02T13:16:36.301501Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-corner-refresh.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-corner-stable.receipt.json",
+      "bytes": 616,
+      "sha256": "395a47b86bef8dac9bd6c1c11c2c43f79fe045c1868efc37d4b12dc20ce60776",
+      "startedAt": "2027-01-02T13:28:22.323498Z",
+      "completedAt": "2027-01-02T13:28:27.942999Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-corner-stable.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-float-tangent-green.receipt.json",
+      "bytes": 2226,
+      "sha256": "5e1b1b6cb9e7147f195df11ca97bbc43f64017da889d8693ce92434900ac7db6",
+      "startedAt": "2027-01-02T13:27:25.998875Z",
+      "completedAt": "2027-01-02T13:27:30.793424Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-float-tangent-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 12,
+      "passedTests": 12,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "native-float-tangent-red.receipt.json",
+      "bytes": 2224,
+      "sha256": "439787a48355a161a7d2e21d294e3100287392adfde995effb869147dbdea751",
+      "startedAt": "2027-01-02T13:26:36.792523Z",
+      "completedAt": "2027-01-02T13:26:40.881427Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.marker.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-float-tangent-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 12,
+      "passedTests": 11,
+      "failedTests": 1,
+      "pendingTests": 0
+    },
+    {
+      "path": "native-marker-comparison.receipt.json",
+      "bytes": 620,
+      "sha256": "e0293d5b2571ca8e206e26a2032f0d409bf4f9daf2de42313bb3b3bf7582597b",
+      "startedAt": "2027-01-02T12:57:47.937097Z",
+      "completedAt": "2027-01-02T12:58:01.350889Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-marker-comparison.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "native-marker-units.receipt.json",
+      "bytes": 621,
+      "sha256": "8da09a8b205425110e0f29494a78be937042ffcad82ca89c233013d6f5dabb23",
+      "startedAt": "2027-01-02T12:55:32.341677Z",
+      "completedAt": "2027-01-02T12:55:36.676745Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/native-marker-units-probe.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "related-contacts-green.receipt.json",
+      "bytes": 1866,
+      "sha256": "4d2b528d8149fb4c12fc561ada7020cc46b44334ed3bf91d6249302da7d2c59c",
+      "startedAt": "2027-01-02T12:34:16.994164Z",
+      "completedAt": "2027-01-02T12:34:31.548000Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.related.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/related-contacts-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 36,
+      "passedTests": 36,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "rendered-contacts-green.receipt.json",
+      "bytes": 1865,
+      "sha256": "752741280dd3aaa633b047800b8e245214e295a65b4fb26d000d83a8e1ce3817",
+      "startedAt": "2027-01-02T12:32:38.470410Z",
+      "completedAt": "2027-01-02T12:32:44.104377Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.focused.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/rendered-contacts-green.vitest.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "totalTests": 6,
+      "passedTests": 6,
+      "failedTests": 0,
+      "pendingTests": 0
+    },
+    {
+      "path": "rendered-contacts-red.receipt.json",
+      "bytes": 1863,
+      "sha256": "c12bfaca4b63727fcc17cf07c78bb6153a7317402a0ccd283f17f9926399522f",
+      "startedAt": "2027-01-02T12:31:45.450966Z",
+      "completedAt": "2027-01-02T12:31:53.659513Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.focused.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/rendered-contacts-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 6,
+      "passedTests": 0,
+      "failedTests": 6,
+      "pendingTests": 0
+    },
+    {
+      "path": "required-style-format.receipt.json",
+      "bytes": 2800,
+      "sha256": "959b91abffa6f03be31dafcd6ca21fb1f894b30b07ee2395cc340ac421a5b3ed",
+      "startedAt": "2027-01-02T13:09:47.975805Z",
+      "completedAt": "2027-01-02T13:09:49.870520Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "path": "residual-and-marker-css-red.receipt.json",
+      "bytes": 2237,
+      "sha256": "333d3cef8b016f26a3ec1a7a29e7584bd84bd660ff44406b00333a5431911554",
+      "startedAt": "2027-01-02T12:48:53.379717Z",
+      "completedAt": "2027-01-02T12:49:14.370817Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/vitest.complete-focused.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/residual-and-marker-css-red.vitest.json"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "totalTests": 42,
+      "passedTests": 40,
+      "failedTests": 2,
+      "pendingTests": 0
+    },
+    {
+      "path": "stable-tangent-format.receipt.json",
+      "bytes": 2800,
+      "sha256": "e1b470b74a80ad015e257df528433ec51d1ff42e9e260d1930eba90a4d5090b7",
+      "startedAt": "2027-01-02T13:28:00.848238Z",
+      "completedAt": "2027-01-02T13:28:03.333803Z",
+      "command": [
+        "node",
+        "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider4/focused-overlay/node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    }
+  ],
+  "nativeDiagnosticReports": [
+    {
+      "path": "native-v6-final/native-contact-report.json",
+      "bytes": 31145,
+      "sha256": "f22f9b2ab3814e4a532f8589f7e00be5fcdb6b3e7894d7dc16e1dce8df689bc2"
+    },
+    {
+      "path": "native-canonical-actor/native-contact-report.json",
+      "bytes": 12883,
+      "sha256": "a1b326af59b144ece143de90b47e6bb21beeed11977ef921d64c750027f51d1a"
+    }
+  ],
+  "sharedSampler": {
+    "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+    "publishedByRootIn": "b5b414fabab0c12b9725283c60fd96aaecb7c67b",
+    "includedInProviderResponse": false
+  },
+  "limitations": [
+    "This is a completed provider proposal, not native quality-phase or all-39-task acceptance. The response has not been consumed and attempt 4 of max 5 remains pending.",
+    "Focused Vitest checks import production functions but use jsdom and mocked native SVG measurements. Rendered-attachment tests also mock the production edge builder; direct marker tests do not. Python 3.12 orchestrates local receipts, not native qualification.",
+    "Browser diagnostics use real Chromium 159.0.8154.6 and exact archived native bundle bytes plus explicitly source-bound production module overlays. They are not a release build, full 56-cell matrix, all caption/documentation cells, or full a11y/contrast/performance/bundle qualification.",
+    "Original seed 0/random native failures had no retained SVG. Later renders are new observations, not reconstructions. The original random Manage/Browse invalid-region cause remains unestablished; no sampler threshold or region bypass is proposed.",
+    "The first v6 seed 20261118 target crashed before a captured result while another local test process was active. Cause is not established. Only that same unfinished seed was retried after the other process ended; the other three SVGs were remeasured byte-identically without redraw.",
+    "Final geometry diagnostics use separately reviewed published shared sampler cf935ea3. The original frozen-sampler seed 17 unsupported marker outcome remains retained. The shared repair is outside the provider response and preserves analytic selection and explicit error charging.",
+    "An auxiliary 0.001px helper-versus-analytic coincidence diagnostic still fails at 0.0056211598248834755px on a retained older SVG because edge tangent orientation is numerically approximated. It is not an external gate and is not relabelled green. Current native gate measurements use the actual terminal and unchanged error budget.",
+    "The 0.25-unit chord/span tangent guard addresses the measured Float32 built-in cross defect and rejects its separated subpath jump. It is not a general proof for arbitrary disconnected/curved SVG marker geometry. Unsupported nested/transformed primitives still fail visibly.",
+    "Final Prettier passed. Earlier full-rule focused ESLint reported 25 style errors, corrected without changing rules. Subsequent full-rule attempts were SIGKILLed before a final verdict; failed receipts remain. Full native lint/typecheck remains required; no final ESLint/typecheck pass is claimed.",
+    "A v4 diagnostic launched after failed module preparation and used the previous overlay. It is retained with an explicit setup-failure record and excluded from current-source support. All earlier failures remain, including the first marker-contact-green run that actually failed one case."
+  ],
+  "artifactIndex": {
+    "path": "artifact-index.json",
+    "binding": "Index includes this provenance SHA; detached completion-seal.json supplies index/provenance hashes without circular self-hashing."
+  }
+}

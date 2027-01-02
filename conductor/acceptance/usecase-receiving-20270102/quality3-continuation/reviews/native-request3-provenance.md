@@ -6,12 +6,12 @@ Run 53288564193 produced the original runtime archive `9cb2752997232bfc3f3e2cdd6
 
 ## Actual source and response sequence
 
-| Object | Exact identity | Meaning |
-|---|---|---|
-| Previous checkpoint | `7e7281deb54c42befae81e3c0e4cdb0dd42f7823` | Pending quality attempt2 |
-| External publication | `fb6f75195bfced90d402dfc6bb8260d7cb960c42` | Changes only the request/run control binding, response envelope and retained evidence |
-| Native blocked execution | `f5c7e33080e3727e118f59834f5fbef61e1a8560` | Records actual quality2 result and pending quality3 |
-| Native source checkpoint | `31b7a215509199064f49803b55b1a4914423dfb8` | Retains the three unaccepted source files for exact resume |
+| Object                   | Exact identity                             | Meaning                                                                               |
+| ------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Previous checkpoint      | `7e7281deb54c42befae81e3c0e4cdb0dd42f7823` | Pending quality attempt2                                                              |
+| External publication     | `fb6f75195bfced90d402dfc6bb8260d7cb960c42` | Changes only the request/run control binding, response envelope and retained evidence |
+| Native blocked execution | `f5c7e33080e3727e118f59834f5fbef61e1a8560` | Records actual quality2 result and pending quality3                                   |
+| Native source checkpoint | `31b7a215509199064f49803b55b1a4914423dfb8` | Retains the three unaccepted source files for exact resume                            |
 
 The native accepted/received/response copies are byte-identical to external envelope `74bc60dbd5a94154f7402e4c1d872ba2685f631c8066caed9c7ac7fb8ceef7c1`. The worker's sorted JSON proposal digest is `c61af87291c4d38ce2995bb1823df953fb4cd1da6db269e1b885ca2d3891fa48`; raw proposal serialization is separately bound as `476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd`. These represent different serialization layers, not conflicting receipts.
 

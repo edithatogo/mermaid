@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-12",
+  "taskDigest": "950799ce6b1182210fb414e07510f92ab9269bb6d248e84eceaa6a0dc3b341c9",
+  "at": "2027-01-02T15:53:14.215655+00:00",
+  "status": "pass",
+  "inputs": {
+    "packages/mermaid/src/diagrams/usecase/validation/manifest.json": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+    "packages/mermaid/src/diagrams/usecase/validation/adapter.ts": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "packages/mermaid/src/diagrams/usecase/parser": "904e81b9f8c4b854514b3564b35d8d3e0180be636d12aebc25d9d65f2aa56a89",
+    "packages/mermaid/src/diagrams/usecase/usecaseDb.ts": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+    "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts": "8598127cf98a3591e25c37c0f0f6dce5009571d9c3fd0b9274736a2241c3d486",
+    ".vite/jsonSchemaPlugin.ts": "a74e2483e057d666b2121e56eeba0d24ddd1272a46d1fe02eb7054a335ce4758",
+    ".build/jsonSchema.ts": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+    "pnpm-lock.yaml": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+    "packages/mermaid/tsconfig.json": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+    "tsconfig.json": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3",
+    "packages/mermaid/src/config.ts": "a2dcc81b3764fec09626dc5a13f97c2bdd860378d6c06e9894357b4af2e87d9e",
+    "packages/mermaid/src/defaultConfig.ts": "ca856a9d585d0954a750c8aa3187896c0b7135605e7706ff97eae4743032d7b3",
+    "packages/mermaid/src/config.type.ts": "85eb7d673167e8c0cf5aa1754e0252727f1e1a12824270353f35cd60860de67e",
+    "packages/mermaid/src/schemas/config.schema.yaml": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977",
+    "packages/mermaid/src/utils.ts": "4880a24ada719172bc45652cefa9a2defd6e8aaeba9ebbd7862108dd930baca9",
+    "packages/mermaid/src/diagrams/common": "af73efa725242ef41fcaf1c33652eaf1961a46eabb7cfb6a2df9c9c1b7571d7c",
+    "packages/mermaid/src/tests/setup.ts": "f018849def19f620b8e849ba9bc245e396c017e3e3917e959453d1bddd38a6aa",
+    "packages/parser/package.json": "6ff662b18dd1642e86493ee7b4f77aef2ca20600aff770bb5ac63eb748f207d9",
+    "packages/parser/scripts/prepack.ts": "9755fa9d0972042c400c99350bec82b714fc0a709c99915926f9110750e32434",
+    "packages/parser/api-extractor.json": "1be27396423cf07c727261e8ddc881f71d3116079b2db74c1e49f8c15cf9e5dc",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9",
+    "scripts/tsc-check.ts": "14178e6cfcbed898a65369a1dbd691807386ef8bcbc6c43b90e564d96680bbf1"
+  },
+  "reads": {
+    "packages/mermaid/src/diagrams/usecase/validation/adapter.ts": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts": "411b09106e6db3219d03c887bef4c802470e5d49c1c2471937d7017c7d5c156c",
+    "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+    "packages/mermaid/src/diagrams/usecase/validation/cases.ts": "764de2efb0075f1564421f7d8fcd13602febb68a25dea3cbbccea3602767de06",
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts": "7966b7dcaeb4594f0612408038db339e696a213fa0ae68f1e3b1aee0f87a1743",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts": "66caef6790f776586ff2fababc8ad537186af953b1d9022948e9f9fc823c4f38",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts": "04ecf819204d223e6edf89912f071478a47d20c6aaad75910f559896ba6000ec",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "949cf4496201a8ec8ef0a210285a0a014ddd68bc01b8bd729cddc726b712523b"
+  },
+  "outputs": {
+    "packages/mermaid/src/diagrams/usecase/validation/manifest.json": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+    "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts": "ff29fec2d92a76bdb7acd73a0f9a0e18f730efaa96e4f72b81694d62a0729677",
+    "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+    "packages/mermaid/tsconfig.validation.json": "68442f7a35f0eb2012ee452c9a9de4995741740000b6ea560027ea82fa24429a",
+    ".build/jsonSchema.ts": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+    "packages/mermaid/tsconfig.json": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+    "eslint.config.js": "08e8ce0ff21e8afecace2edc744599e879d7f38f64e436cab383aaca04a73630",
+    ".prettierignore": "42016700a0bec8725d71992531749aa01eb5ba2b3fc7c117ab7b23825cd0b3e1",
+    ".github/workflows/test.yml": "0328d9b89c576a820f2a9033eab44232558ce6c2f1c21587c9092859e7ce68cf",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "a5a79bc6619fda0b0880819a2f8d7751aecc4cb01b34ab43339bc14ffb6454e9",
+    ".cspell/mermaid-terms.txt": "30c9496d7d93779586b4dca4b2602754e3fecabcc822f8757a618a93e313d346"
+  },
+  "testFirstRun": {
+    "argv": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "--config",
+      "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+      "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m24 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1092\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m matches varied independently generated UML models and canonical round trips \u001b[33m 606\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m24 passed\u001b[39m\u001b[22m\u001b[90m (24)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:53:14\n\u001b[2m   Duration \u001b[22m 2.62s\u001b[2m (transform 140ms, setup 41ms, import 1.36s, tests 1.09s, environment 0ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/"
+      ],
+      "exitCode": 0,
+      "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m79 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 117\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.spec.ts \u001b[2m(\u001b[22m\u001b[2m39 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1446\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 148\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 115\u001b[2mms\u001b[22m\u001b[39m\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":true}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n{\"gate\":\"usecase-actor-caption-clearance\",\"fixture\":\"01-basic-use-cases-TB\",\"look\":\"classic\",\"theme\":\"default\",\"passed\":false}\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 137\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 33\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 85\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m77 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 30\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseMarkerGeometry.spec.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 157\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 239\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 122\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 16\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 376\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 89\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 4134\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m parses and renders every mermaid-example fence from the canonical page \u001b[33m 4133\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 15\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m24 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1117\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m matches varied independently generated UML models and canonical round trips \u001b[33m 615\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 5\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 133\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m usecase-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 34\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m22 passed\u001b[39m\u001b[22m\u001b[90m (22)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m379 passed\u001b[39m\u001b[22m\u001b[90m (379)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:53:18\n\u001b[2m   Duration \u001b[22m 28.76s\u001b[2m (transform 2.21s, setup 148ms, import 11.02s, tests 8.57s, environment 6.05s)\u001b[22m\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/parser/tsconfig.json",
+        "--emitDeclarationOnly"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/mermaid/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/mermaid/tsconfig.validation.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "test:check:tsc"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> node --import tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-hlK8jI/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-hlK8jI/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-hlK8jI/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 5s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n03:54:30 PM - Projects in this build: \n    * tsconfig.json\n\n03:54:30 PM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n03:54:30 PM - Building project 'tsconfig.json'...\n\n",
+      "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-hlK8jI\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-hlK8jI/dist/pack-PcrMLb\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-hlK8jI/dist/pack-B7j7wj\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-hlK8jI/dist/pack-g18hUt\n... creating /tmp/mermaid-tsc-check-hlK8jI/package.json\n... creating /tmp/mermaid-tsc-check-hlK8jI/tsconfig.json\n... creating /tmp/mermaid-tsc-check-hlK8jI/src/index.ts\n... in /tmp/mermaid-tsc-check-hlK8jI\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-hlK8jI\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-hlK8jI/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-hlK8jI/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-hlK8jI/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-hlK8jI/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-hlK8jI\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n"
+    },
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+        "--root",
+        ".",
+        "--manifest",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "--report",
+        "conductor/usecase-grammar-report.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"grammar\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2027-01-02T15:54:31.625Z\",\n  \"finishedAt\": \"2027-01-02T15:54:33.767Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"diagramId\": \"usecase\",\n    \"tokenCount\": 69,\n    \"ruleCount\": 47,\n    \"coveredFeatures\": [\n      \"unicode\",\n      \"emoji\",\n      \"escaped-quotes\",\n      \"crlf\",\n      \"comments\",\n      \"accTitle\",\n      \"accDescr\"\n    ],\n    \"lexicalErrors\": 1,\n    \"syntacticErrors\": 10,\n    \"scope\": \"Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.\",\n    \"processTimeoutMs\": 120000,\n    \"adapterPath\": \"packages/mermaid/src/diagrams/usecase/validation/adapter.ts\",\n    \"adapterSha256\": \"88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
+        "--root",
+        ".",
+        "--manifest",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "--report",
+        "conductor/usecase-fuzz-report.json",
+        "--seed",
+        "20270101"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"fuzz\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2027-01-02T15:54:33.938Z\",\n  \"finishedAt\": \"2027-01-02T15:55:19.518Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"diagramId\": \"usecase\",\n    \"seed\": 20270101,\n    \"requiredCasesPerFamily\": 1000,\n    \"validCases\": 1000,\n    \"mutations\": {\n      \"accepted\": 208,\n      \"rejected\": 792\n    },\n    \"maxParseMsExclusive\": 15,\n    \"scope\": \"Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.\",\n    \"latencyMs\": {\n      \"count\": 3222,\n      \"maximum\": 12.266474000000017,\n      \"p50\": 1.675995999998122,\n      \"p95\": 2.258821999999782,\n      \"p99\": 4.967507000000069\n    },\n    \"runtime\": {\n      \"node\": \"v24.24.0\",\n      \"platform\": \"linux\",\n      \"architecture\": \"x64\"\n    },\n    \"processTimeoutMs\": 120000,\n    \"adapterPath\": \"packages/mermaid/src/diagrams/usecase/validation/adapter.ts\",\n    \"adapterSha256\": \"88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
+        "--root",
+        ".",
+        "--manifest",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "--report",
+        "conductor/usecase-isolation-report.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"isolation\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2027-01-02T15:55:19.772Z\",\n  \"finishedAt\": \"2027-01-02T15:55:22.210Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"diagramId\": \"usecase\",\n    \"sequentialParses\": 100,\n    \"concurrentParses\": 50,\n    \"scope\": \"One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.\",\n    \"clearedState\": {\n      \"accDescription\": \"\",\n      \"accTitle\": \"\",\n      \"actors\": [],\n      \"ast\": null,\n      \"classDefs\": [],\n      \"config\": {\n        \"actorFontFamily\": \"\\\"Open Sans\\\", sans-serif\",\n        \"actorFontSize\": 14,\n        \"actorFontWeight\": \"normal\",\n        \"colorScheme\": \"role\",\n        \"diagramPadding\": 20,\n        \"look\": \"neo\",\n        \"minNodeWidth\": 120,\n        \"nodeSpacing\": 50,\n        \"rankSpacing\": 50,\n        \"theme\": \"redux-color\",\n        \"useMaxWidth\": true,\n        \"usecaseFontFamily\": \"\\\"Open Sans\\\", sans-serif\",\n        \"usecaseFontSize\": 12,\n        \"usecaseFontWeight\": \"normal\",\n        \"wrappingWidth\": 120\n      },\n      \"diagramTitle\": \"\",\n      \"direction\": \"LR\",\n      \"frontmatterLineOffset\": 0,\n      \"jsonNodes\": [],\n      \"noteCounter\": 0,\n      \"notes\": [],\n      \"relationshipCounter\": 0,\n      \"relationships\": [],\n      \"symbols\": [],\n      \"systemBoundaries\": [],\n      \"useCases\": []\n    },\n    \"processTimeoutMs\": 120000,\n    \"adapterPath\": \"packages/mermaid/src/diagrams/usecase/validation/adapter.ts\",\n    \"adapterSha256\": \"88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

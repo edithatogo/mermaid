@@ -205,11 +205,34 @@ export async function verifyQualityMatrix(options: GateOptions) {
     const captureDirectory = browserEvidenceDirectory('quality');
     report.measurements.browserEvidenceDirectory = captureDirectory;
     report.measurements.cells = cells;
+    report.measurements.expectedCells = 8 * manifest.browser.fixtures.length;
     try {
       report.measurements.browserVersion = session.browser.version();
-      for (const look of ['classic', 'handDrawn']) {
-        for (const theme of ['default', 'dark', 'forest', 'neutral']) {
-          for (const [fixtureIndex, fixture] of manifest.browser.fixtures.entries()) {
+      const batchSize = 2;
+      report.measurements.matrixConcurrencyLimit = batchSize;
+      const matrix = ['classic', 'handDrawn'].flatMap((look) =>
+        ['default', 'dark', 'forest', 'neutral'].flatMap((theme) =>
+          manifest.browser.fixtures.map((fixture, fixtureIndex) => ({
+            look,
+            theme,
+            fixture,
+            fixtureIndex,
+          }))
+        )
+      );
+      for (let offset = 0; offset < matrix.length; offset += batchSize) {
+        const batch = matrix.slice(offset, offset + batchSize);
+        const results = batch.map<{
+          cell: Record<string, unknown>;
+          diagnostics: Diagnostic[];
+        }>(({ fixture, look, theme }) => ({
+          cell: { fixture: fixture.id, look, theme, handDrawnSeed: options.seed, labelTexts: null },
+          diagnostics: [],
+        }));
+        // Both independently owned contexts must settle before another pair is admitted.
+        const settled = await Promise.allSettled(
+          batch.map(async ({ look, theme, fixtureIndex, fixture }, index) => {
+            const result = results[index];
             const rendered = await newRenderPage(session);
             let labelTexts: string[] | null = null;
             let capture: BrowserCapture | undefined;
@@ -320,7 +343,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                   details: { errors: rendered.errors },
                 });
               }
-              report.diagnostics.push(
+              result.diagnostics.push(
                 ...failures.map((diagnostic) => ({
                   ...diagnostic,
                   details: {
@@ -332,7 +355,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                   },
                 }))
               );
-              cells.push({
+              result.cell = {
                 fixture: fixture.id,
                 look,
                 theme,
@@ -345,14 +368,14 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 minimumContrast: contrast.minimumRatio,
                 violations: failures.length,
                 axeIncomplete: axeResult.incomplete.map((finding) => finding.id),
-              });
+              };
             } catch (error) {
-              report.diagnostics.push({
+              result.diagnostics.push({
                 code: 'MATRIX_CELL_FAILED',
                 message: error instanceof Error ? error.message : String(error),
                 details: { fixture: fixture.id, look, theme, handDrawnSeed: options.seed },
               });
-              cells.push({
+              result.cell = {
                 fixture: fixture.id,
                 look,
                 theme,
@@ -360,11 +383,46 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 ...(capture ? { capture } : {}),
                 failed: true,
                 labelTexts,
-              });
+              };
             } finally {
               await rendered.close();
             }
+          })
+        );
+        let unsafeContext = false;
+        for (const [index, settlement] of settled.entries()) {
+          const result = results[index];
+          if (settlement.status === 'rejected') {
+            unsafeContext = true;
+            const error: unknown = settlement.reason;
+            const { fixture, look, theme } = batch[index];
+            const causes =
+              error instanceof AggregateError
+                ? error.errors.map((cause: unknown) =>
+                    cause instanceof Error ? cause.message : String(cause)
+                  )
+                : undefined;
+            result.cell.failed = true;
+            result.diagnostics.push({
+              code: 'MATRIX_CELL_FAILED',
+              message: error instanceof Error ? error.message : String(error),
+              details: {
+                fixture: fixture.id,
+                look,
+                theme,
+                handDrawnSeed: options.seed,
+                ...(causes ? { causes } : {}),
+              },
+            });
           }
+          // Preserve specification order even when the sibling completed first.
+          cells.push(result.cell);
+          report.diagnostics.push(...result.diagnostics);
+        }
+        if (unsafeContext) {
+          throw new Error(
+            'Matrix context setup or cleanup failed; no further contexts were admitted.'
+          );
         }
       }
       const security = await securityAudit(session, manifest, options.seed);
@@ -374,7 +432,6 @@ export async function verifyQualityMatrix(options: GateOptions) {
       await session.close();
     }
     report.measurements.cells = cells;
-    report.measurements.expectedCells = 8 * manifest.browser.fixtures.length;
     const bundle = await auditBundle(options.root, manifest.bundle);
     report.diagnostics.push(...bundle.diagnostics);
     report.measurements.bundle = bundle.measurements;

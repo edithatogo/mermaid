@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "status": "tests_first_red_verified_source_proposed_for_native_validation",
+  "testsFirstCommit": "6f5163592d46ea960bd2f6e3a74941d40be47131",
+  "productionParent": "e55348555e38d2075221d7df2720e87a8f7ddfc8",
+  "sourceProposal": {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+    "blob": "9723a4d5c20375574d2ee8f684bccb0014a2f00a",
+    "bytes": 19017,
+    "sha256": "d1ee0f3d52106ec77b7f150ba4c321393f1962516a85ad3d16358522b410e3cf"
+  },
+  "reviews": [
+    {
+      "reviewer": "/root",
+      "scope": "Independent source review before native validation",
+      "source_blob": "9723a4d5c20375574d2ee8f684bccb0014a2f00a",
+      "source_bytes": 19017,
+      "source_sha256": "d1ee0f3d52106ec77b7f150ba4c321393f1962516a85ad3d16358522b410e3cf",
+      "base_sha256": "ec6c16869a59872c0f004bf79bb90a90d429281fe656ca632457fa407b18ee82",
+      "changed_scope": [
+        "contourLead",
+        "actorLead contourLead arguments",
+        "ellipseLead contourLead arguments"
+      ],
+      "all_other_source_bytes_preserved": true,
+      "thresholds_unchanged": true,
+      "maximum_reconstructions": 2,
+      "screen_space_measurement_preserved": true,
+      "native_post_reconstruction_check_preserved": true,
+      "status": "suitable_for_native_validation_after_tests_first_RED",
+      "native_acceptance": false
+    },
+    {
+      "reviewer": "/root/quality4_receiving_audit",
+      "reviewSha256": "271f2f77818d8b98c2904dc810d160f8cdd91477c6d55d093d8685f0782521d2",
+      "status": "approved_for_native_validation_after_verified_red"
+    }
+  ],
+  "nativeAcceptance": false,
+  "qualityAttempt5Consumed": false,
+  "limits": {
+    "maxReconstructions": 2,
+    "handdrawnClearanceCssPixels": 1.75,
+    "externalAcceptanceCssPixels": 2,
+    "unchanged": true
+  },
+  "logs": [
+    {
+      "run": 53343910013,
+      "job": 165202593930,
+      "source": "6f5163592d46ea960bd2f6e3a74941d40be47131",
+      "bytes": 684767,
+      "sha256": "04310ddcf81be39256d2d40175fff6afcd1295a5d668c96a427d2a809a18a8bd",
+      "conclusion": "failure",
+      "observed": "Five new regressions fail; eleven original focused cases pass. Full suite 9047 passed, five failed, seventeen existing skips, two todo.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-unit-red-53343910013-job-165202593930.log",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    },
+    {
+      "run": 53343909976,
+      "job": 165202593722,
+      "source": "6f5163592d46ea960bd2f6e3a74941d40be47131",
+      "bytes": 191364,
+      "sha256": "650fc964023e6fef935cb2fe11ac65671ca3e1eacabfcb801a16c5d182856818",
+      "conclusion": "failure",
+      "observed": "Same five new cases fail; 383 original production tests and 452 Chromium harness tests pass. Sequential 36-task phase did not run.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-installed-red-53343909976-job-165202593722.log",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    },
+    {
+      "run": 53343910049,
+      "job": 165202594239,
+      "source": "6f5163592d46ea960bd2f6e3a74941d40be47131",
+      "bytes": 74606,
+      "sha256": "e79aacfebf6fc32ffb6e6b46ba1bd6984fc2474f8caaa13c5a22ba21652fc0bb",
+      "conclusion": "failure",
+      "observed": "Prettier rejects new test formatting; ESLint and Jison completed.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-lint-red-53343910049-job-165202594239.log",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    },
+    {
+      "run": 53341920111,
+      "job": 165196561476,
+      "source": "e55348555e38d2075221d7df2720e87a8f7ddfc8",
+      "bytes": 2389787,
+      "sha256": "8644c0edaeae6a0ea206f8c61c8439bdad7086887789cbdb8bf8e3fd010c4606",
+      "conclusion": "failure",
+      "observed": "Two original complete-handdrawn Usecase cases fail, 433 pass. Bounded repair throws; target Normal glyph was omitted in all four diagnostic captures.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-failed-53341920111-job-165196561476.log",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    },
+    {
+      "run": 53341126805,
+      "job": 165193905249,
+      "source": "b2521b8095b1b8a02f3ddc6c50509b3ccd07af17",
+      "bytes": 751418,
+      "sha256": "e39ff305c25d81e63a8f0d21613bb9429e4ab3fe21d564ff48451482b0b695a7",
+      "conclusion": "cancelled",
+      "observed": "One complete bounded diagnostic before cancellation by formatter successor; no completed-suite acceptance.",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-cancelled-53341126805-job-165193905249.log",
+      "representation": "original_decoded_GitHub_Actions_job_log"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-10",
+  "taskDigest": "7c25668cb25a67d31a0da8bc179223b31ec2a0ff52125f627a3dbd02177b7e49",
+  "at": "2027-01-02T15:15:09.294931+00:00",
+  "status": "blocked",
+  "inputs": {
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.tokens.ts": "09c87f0956042298d433cc3a1927262ed6cc4322f656123ac96fcdb633614f59",
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.ts": "c2e95d2f15ce74cb00a26eb30754e0a96ffd4f5dde515b34243ffef0fba11f5c",
+    "pnpm-lock.yaml": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+    "packages/mermaid/tsconfig.json": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+    "packages/mermaid/tsconfig.validation.json": "68442f7a35f0eb2012ee452c9a9de4995741740000b6ea560027ea82fa24429a",
+    "tsconfig.json": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3",
+    "packages/parser/package.json": "6ff662b18dd1642e86493ee7b4f77aef2ca20600aff770bb5ac63eb748f207d9",
+    "packages/parser/scripts/prepack.ts": "9755fa9d0972042c400c99350bec82b714fc0a709c99915926f9110750e32434",
+    "packages/parser/api-extractor.json": "1be27396423cf07c727261e8ddc881f71d3116079b2db74c1e49f8c15cf9e5dc",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9",
+    "scripts/tsc-check.ts": "14178e6cfcbed898a65369a1dbd691807386ef8bcbc6c43b90e564d96680bbf1"
+  },
+  "reads": {
+    "conductor/code_styleguides/chevrotain-parser.md": "a632da2b1bbd8785db7ac569742ce8ffac5429605cd626fc821db4f98c88d0e0",
+    "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+    "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9"
+  },
+  "outputs": {
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts": "aca0922c04ae1c1a98ecf1b75461ef0723c82ca7b26980373656694361ef6650",
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts": "5f254df0e575f10c66e821a11ce0754a1d44a8504bf8b1d751f571459318c21b",
+    "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts": "c238f6205b2cbe1817b57652811b8cafab3efe2bcc759c3c0cb6a79289595948",
+    "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts": "08b09c334536c86350293fa4ffaa15e63824f586dfc8793accd3ffa0e7999fae",
+    "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts": "6a40a1683fbdb955397c3aea60236619004b8861f9073cb9fd8a84add0755651",
+    "packages/mermaid/src/diagrams/usecase/usecase.spec.ts": "6a3fb7e8568c813c3d1e5cfd992f3acf7df6cd5580f716e929d13f18591381e9"
+  },
+  "testFirstRun": null,
+  "commands": [],
+  "diagnostics": [
+    "Unverified dependencies: T02-09"
+  ]
+}

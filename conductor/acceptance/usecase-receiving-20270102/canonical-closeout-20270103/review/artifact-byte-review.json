@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "runId": 53319876297,
+  "artifactId": 18476082263,
+  "originalZip": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality4-native-audit-20270102/recovered-20270103/native/53319876297/mermaid-conductor-qualified-53319876297.zip",
+  "bytes": 27288011,
+  "sha256": "3bf9096e92ec3b886fbb7adab62df9ab7a1fbf65217f7949a99e1bfae7d8d954",
+  "members": 1849,
+  "uncompressedBytes": 104060645,
+  "zipCrc": "pass",
+  "originalJsonMatches": 48,
+  "zipJsonMatches": 47,
+  "gitJsonMatches": 1,
+  "bindings": [
+    {
+      "path": "checkpoint.json",
+      "bytes": 452,
+      "sha256": "2caf98f63e0955636ee86c977ab17a4bfa6b22356649879b272597ccf4381374",
+      "binding": {
+        "kind": "native-zip",
+        "member": "checkpoint.json"
+      }
+    },
+    {
+      "path": "outcome.json",
+      "bytes": 609,
+      "sha256": "3eee90bfa7faf67461371611e41c6f849bab84cc3b1e83d0176dc3aaf869d709",
+      "binding": {
+        "kind": "native-zip",
+        "member": "outcome.json"
+      }
+    },
+    {
+      "path": "task-acceptance.json",
+      "bytes": 5835,
+      "sha256": "e7e143895d0f69377adcaf2565ba562c311ca1119e9dff17b79f590df09ecb3a",
+      "binding": {
+        "kind": "native-zip",
+        "member": "task-acceptance.json"
+      }
+    },
+    {
+      "path": "task-status.json",
+      "bytes": 5898,
+      "sha256": "3fa6a28a1ba59f4199700cc3866cf73e67c00d7a7709dd0e2d04b3434357689d",
+      "binding": {
+        "kind": "native-zip",
+        "member": "task-status.json"
+      }
+    },
+    {
+      "path": "acceptance.json",
+      "bytes": 307,
+      "sha256": "d1cfb187676401fbce68f07791770e861e708bc01fb5e7c28efafb537d848f1e",
+      "binding": {
+        "kind": "native-zip",
+        "member": "acceptance.json"
+      }
+    },
+    {
+      "path": "acceptance-exit.json",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e",
+      "binding": {
+        "kind": "native-zip",
+        "member": "acceptance-exit.json"
+      }
+    },
+    {
+      "path": "qualification-replay.json",
+      "bytes": 256,
+      "sha256": "b7b209a4bfe6c794a625e35325fe3ab6d77fb17aed80fe6ccebb2627a0d19b42",
+      "binding": {
+        "kind": "native-zip",
+        "member": "qualification-replay.json"
+      }
+    },
+    {
+      "path": "qualification-build-exit.json",
+      "bytes": 83,
+      "sha256": "3c9f3cd05edaa26a623eb52346736d34066e42ae860c7577f4e8a832d54b86bb",
+      "binding": {
+        "kind": "native-zip",
+        "member": "qualification-build-exit.json"
+      }
+    },
+    {
+      "path": "conductor/tracks/archive/diagram_usecase_20270102_78011916/metadata.json",
+      "bytes": 3473,
+      "sha256": "e920d5dad307cf9dfc5f0bbdc988e67efc7fa9f2678d3d2e8df38249d4e23598",
+      "binding": {
+        "kind": "immutable-git-source",
+        "commit": "c10f6514762ce7debdadac62f5f8052945245b85",
+        "blob": "315c8160d214c8ab6dbb17a352b149e6fb857ca7",
+        "inheritedUnchangedFrom": "1959d177b4427a6cfddaf4d5e8aa805debc65b28"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-01.json",
+      "bytes": 4844,
+      "sha256": "113d4d0aec592add7488cb2feb193013db267adeb799c26d202194afda00c560",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-01.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-02.json",
+      "bytes": 7862,
+      "sha256": "fea1d26da4000eb48694da34b9dc247308cc93a07f7b6c4b88307f44415a0c3f",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-02.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-03.json",
+      "bytes": 4669,
+      "sha256": "ab4156a6b0ff91e8b00c8af9788f212f686be31a2740448173597ff5d077cc6e",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-03.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-04.json",
+      "bytes": 5233,
+      "sha256": "060c33ffa90d640ccbc978bd327217032c933b724b01695122b8b7d67d44e057",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-04.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-05.json",
+      "bytes": 3683,
+      "sha256": "42091d6853c97cf0824e459f254bec3782f3a5663a55b9aa9edd023ae5253ced",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-05.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-06.json",
+      "bytes": 4505,
+      "sha256": "204cd86d1d7d6574ba48271431db9dcadaaefa1d36b2db6bb654e3b9b8559b12",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-06.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-07.json",
+      "bytes": 4166,
+      "sha256": "106f19fccf777d0fc05c079d7a96a526e21faf1ef2bfe8e37ff5e7fadd4fd975",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-07.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T01-08.json",
+      "bytes": 5080,
+      "sha256": "76ed5a78a25de2e6df41dca140ce29089d39066d69a5cf556b1cbbf7dff7c2b8",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T01-08.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-01.json",
+      "bytes": 3817,
+      "sha256": "4b320bdafe792baeb94de05cd62c30d18865b24c5e6dafb131433ecc42a9aa81",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-01.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-02.json",
+      "bytes": 3772,
+      "sha256": "86ba8bd9c59e7cf78e28474b9d8e257a60ba6aaa358adf7d9734d9dc817f8a87",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-02.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-03.json",
+      "bytes": 3527,
+      "sha256": "abe73ec9954d367af67fbae3871b1b2c5987111dd5144f44e317dac3e704255b",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-03.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-04.json",
+      "bytes": 3661,
+      "sha256": "8b03e22e4f3812dc3221800005c7fab93acbcb9b5724d78a1af16696497b5dae",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-04.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-05.json",
+      "bytes": 3862,
+      "sha256": "403f9d0a090146f6c5fdb8dbfdb498ba24768611cda0b3be456301d68ea12407",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-05.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-06.json",
+      "bytes": 3687,
+      "sha256": "f66a5410056030422c69d3a876ad09225e6aad5366f16352f5b73cc3e8bd745a",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-06.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-07.json",
+      "bytes": 3677,
+      "sha256": "5e42c061e84ef0a2c0aff107aadcc97fa4b52dfa9a3da71a614aa570e692bd6b",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-07.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-08.json",
+      "bytes": 3350,
+      "sha256": "af6958310bd1044f6506f2a00ba94a33d614ae9ada3dc06dd8fb7c931c38260f",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-08.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-09.json",
+      "bytes": 11371,
+      "sha256": "690465c5150c96bd10c5df4ea8e5febd8383217f700ef4da5c0b7fff4eff82c1",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-09.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-10.json",
+      "bytes": 12492,
+      "sha256": "2f73c62996cbd656fe4065602161360ece9c993beb19557eee0c1da0aa856e13",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-10.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-11.json",
+      "bytes": 14209,
+      "sha256": "a624dcdcc54af0c1035ed0bce2e3e3b0eab897c79f3c8df5e78a82f07b8f66f7",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-11.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T02-12.json",
+      "bytes": 26493,
+      "sha256": "99fa60cb757c072014785b3c8840a2623f56adda590f348000c301388838c9dc",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T02-12.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-01.json",
+      "bytes": 3987,
+      "sha256": "558a50478b9ed18c57316997a74caca0107b6c0e50bc61075a21f02f8cedb0b0",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-01.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-02.json",
+      "bytes": 3351,
+      "sha256": "fc6be7370783ae3f8ba5e64eaecd05dbb3795d2b752db87a7556b407af6db974",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-02.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-03.json",
+      "bytes": 3303,
+      "sha256": "ee9f72d427c8b28b4919a44cc9a5ba7272f5b887b96c230d8b3391b2c732f877",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-03.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-04.json",
+      "bytes": 3286,
+      "sha256": "477c2f7bfcdc06c36949fe8b64557b673bfa3a48e323ae189db6cb85df582fd3",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-04.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-05.json",
+      "bytes": 3427,
+      "sha256": "cc279bdb3fa2b0a9c60f63a77e05d53e3fa76930e0ca4145ded66552bfb6851a",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-05.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-06.json",
+      "bytes": 8269,
+      "sha256": "40fd129874aed81df312580cf293f505f4c9253ac7767a228b025bd685c4a5de",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-06.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-07.json",
+      "bytes": 6602,
+      "sha256": "fa8edd2c3f269753630575646758974c8ec7a487269af7310137fab0c1642f6b",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-07.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-08.json",
+      "bytes": 4955,
+      "sha256": "1fc6d8fdeae9c1d31dd1c04fd59ff0662858388b85eb84b5658867340313fb2e",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-08.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-09.json",
+      "bytes": 111843,
+      "sha256": "51503415b5743cf31532e25648363821ffb6b6a2b89f85cac2e3071457c8d012",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-09.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T03-10.json",
+      "bytes": 503932,
+      "sha256": "295ce3a9cd4503bbfc8fe1242c22be489bead4262dc163484dc839fb24b9ad9f",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T03-10.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-01.json",
+      "bytes": 1468,
+      "sha256": "14ae7fd2c908d7230e99d25dab225d38628e1b37204026f28370b25b9dd75a14",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-01.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-02.json",
+      "bytes": 9408,
+      "sha256": "a3bf4d3ccd94e1b6e59d3ba179a1736f98c718f2934ac4463c6c9074a50a1493",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-02.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-03.json",
+      "bytes": 1447,
+      "sha256": "3be37b74ff59ac1b4a9f855c026fb6d976ad03d12631f769fff96941086d4f44",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-03.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-04.json",
+      "bytes": 3316,
+      "sha256": "a7524885f658cea14c0a3e7781dacbeea238ac2a43d1e5650a78a351d528bb27",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-04.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-05.json",
+      "bytes": 6311,
+      "sha256": "18da16dc08a7756449b455c41e712c92ae27218d7e9948af6cc33e26f7a2b196",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-05.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-06.json",
+      "bytes": 3649,
+      "sha256": "d0edb99137a95beee1f272b00601feb87acfd488d8e7cb9c5147dd520421d5d5",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-06.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-07.json",
+      "bytes": 2985,
+      "sha256": "ba4863262b2bc67dbbd5b11c1b1cacb21803a1f8bd20b676047274c90c980f1e",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-07.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-08.json",
+      "bytes": 81981,
+      "sha256": "fcae8ce000d2eab1204c1b81fb7408c3e712cb38ef44912a6818892cc4577927",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-08.json"
+      }
+    },
+    {
+      "path": "runtime/task-receipts/T04-09.json",
+      "bytes": 3238,
+      "sha256": "14d1f6c303b9a653a93c678e762964f55b7d288eae0aa9aa060c11863498e780",
+      "binding": {
+        "kind": "native-zip",
+        "member": "runtime/task-receipts/T04-09.json"
+      }
+    }
+  ],
+  "reports": {
+    "runtime/usecase-caption-clearance/classic-dark/summary.json": {
+      "bytes": 177525,
+      "sha256": "37ed36e335262e4e461c74dbb9b033719b9b22ee49f09322d8f9c011265afa59",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "classic",
+        "theme": "dark",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:04:34.816Z"
+      }
+    },
+    "runtime/usecase-caption-clearance/classic-default/summary.json": {
+      "bytes": 177487,
+      "sha256": "fa406ecb961d3be1e768da9bdfc73b0660780697bfeb3ecd3ff6f55f3e237533",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "classic",
+        "theme": "default",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:03:58.289Z"
+      }
+    },
+    "runtime/usecase-caption-clearance/classic-forest/summary.json": {
+      "bytes": 177437,
+      "sha256": "d23f4ea14478a2170c05ebe4559a31a4fb0b7c31aa7f664a165a195ce3ad3889",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "classic",
+        "theme": "forest",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:05:11.281Z"
+      }
+    },
+    "runtime/usecase-caption-clearance/classic-neutral/summary.json": {
+      "bytes": 177531,
+      "sha256": "85f7f126fe8d2faa5c689033a3e7d8bde2f549775f3a55844cd8f4e23620878a",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "classic",
+        "theme": "neutral",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:05:48.385Z"
+      }
+    },
+    "runtime/usecase-caption-clearance/handDrawn-dark/summary.json": {
+      "bytes": 300490,
+      "sha256": "7dd4ad98d5925e09b4c3e961122ad15675d214a098ab2133fa8e591730eec3b4",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "handDrawn",
+        "theme": "dark",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:08:31.708Z"
+      }
+    },
+    "runtime/usecase-caption-clearance/handDrawn-default/summary.json": {
+      "bytes": 300452,
+      "sha256": "321b7af8c147ceef18a610c738b31572f35efa8196b1a988cce8a86be0701212",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "handDrawn",
+        "theme": "default",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:07:08.821Z"
+      }
+    },
+    "runtime/usecase-caption-clearance/handDrawn-forest/summary.json": {
+      "bytes": 300277,
+      "sha256": "12c0aaadc2bfb118d7e3cd2ec5e6774d3e8988abf4eb2acf14a06d38c5151384",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "handDrawn",
+        "theme": "forest",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:09:53.201Z"
+      }
+    },
+    "runtime/usecase-caption-clearance/handDrawn-neutral/summary.json": {
+      "bytes": 300496,
+      "sha256": "31632235bb6d98d0e542980d5b50fd2836084707b97f058723013fd85f01dc74",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "fixture",
+        "look",
+        "theme",
+        "manifest",
+        "manifestSha256",
+        "binding",
+        "browserVersion",
+        "sourceSha256",
+        "sampling",
+        "sample",
+        "geometry",
+        "contrast",
+        "externalLabelCrossings",
+        "documentation",
+        "passed",
+        "errors",
+        "dialogs",
+        "blockedRequests",
+        "cleanupErrors",
+        "completedAt"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "usecase-actor-caption-clearance",
+        "fixture": "01-basic-use-cases-TB",
+        "look": "handDrawn",
+        "theme": "neutral",
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "browserVersion": "159.0.8154.6",
+        "sourceSha256": "92d81c162884251ff2c2dfd5343e424e4cb0078006db3bb22a29a20959495f75",
+        "passed": true,
+        "completedAt": "2027-01-02T16:11:17.728Z"
+      }
+    },
+    "source-evidence/conductor/usecase-all-gates.json": {
+      "bytes": 162410,
+      "sha256": "ce5882803450833e1807f9225d7544a05f557afa1d534ef8ceb4137cee289283",
+      "keys": [
+        "schemaVersion",
+        "status",
+        "reports"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "status": "pass"
+      }
+    },
+    "source-evidence/conductor/usecase-fuzz-report.json": {
+      "bytes": 1019,
+      "sha256": "d2ae2ffc69f5e15a2b25ebf5c14afbc7c731d6e480b416f8ab6878f10df00ae3",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "status",
+        "startedAt",
+        "finishedAt",
+        "diagnostics",
+        "measurements"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "fuzz",
+        "status": "pass",
+        "startedAt": "2027-01-02T15:54:33.938Z",
+        "finishedAt": "2027-01-02T15:55:19.518Z"
+      }
+    },
+    "source-evidence/conductor/usecase-geometry.json": {
+      "bytes": 15019,
+      "sha256": "f9522f7206309e8fd98e08d128bea65f6bdfb9bfca4b43455cec06e04c838fd3",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "status",
+        "startedAt",
+        "finishedAt",
+        "diagnostics",
+        "measurements"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "svg-geometry",
+        "status": "pass",
+        "startedAt": "2027-01-02T16:01:03.011Z",
+        "finishedAt": "2027-01-02T16:01:16.190Z"
+      }
+    },
+    "source-evidence/conductor/usecase-grammar-report.json": {
+      "bytes": 790,
+      "sha256": "bfd100c06eec446bf60f0479575b83c58f8d5e27773a6b15aa3201c2f4c1102f",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "status",
+        "startedAt",
+        "finishedAt",
+        "diagnostics",
+        "measurements"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "grammar",
+        "status": "pass",
+        "startedAt": "2027-01-02T15:54:31.625Z",
+        "finishedAt": "2027-01-02T15:54:33.767Z"
+      }
+    },
+    "source-evidence/conductor/usecase-native-examples.json": {
+      "bytes": 3675,
+      "sha256": "593ffc20004a9c891439195e263f01331e6732ee0f1106e6c7881d1ee19cebf6",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "status",
+        "runtimeExecuted",
+        "manifest",
+        "manifestSha256",
+        "examples",
+        "fixtures",
+        "bindings",
+        "blockers",
+        "scope"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "native-examples",
+        "status": "pass",
+        "runtimeExecuted": false,
+        "manifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "manifestSha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "scope": "Static native source preservation only; no parser, provider, browser or visual execution."
+      }
+    },
+    "source-evidence/conductor/usecase-isolation-report.json": {
+      "bytes": 1577,
+      "sha256": "0c4f39deb59210f09b7a86e05ca7ac21c456f47ac68c7c5968a9a94f3da8d7ba",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "status",
+        "startedAt",
+        "finishedAt",
+        "diagnostics",
+        "measurements"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "isolation",
+        "status": "pass",
+        "startedAt": "2027-01-02T15:55:19.772Z",
+        "finishedAt": "2027-01-02T15:55:22.210Z"
+      }
+    },
+    "source-evidence/conductor/usecase-quality.json": {
+      "bytes": 131148,
+      "sha256": "6e724848344845aa39b3c4ad947a257f9271814c77ee66aa4e9739c629b21e28",
+      "keys": [
+        "schemaVersion",
+        "gate",
+        "status",
+        "startedAt",
+        "finishedAt",
+        "diagnostics",
+        "measurements"
+      ],
+      "summary": {
+        "schemaVersion": 1,
+        "gate": "quality-matrix",
+        "status": "pass",
+        "startedAt": "2027-01-02T16:01:17.500Z",
+        "finishedAt": "2027-01-02T16:03:20.460Z"
+      }
+    }
+  }
+}
