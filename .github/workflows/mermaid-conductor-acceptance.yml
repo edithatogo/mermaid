@@ -254,14 +254,20 @@ jobs:
 
       - name: Generate current source context before immutable receipt checks
         run: |
-          node --import tsx skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts \
-            --root . --report conductor/context-contracts-report.json \
-            2>&1 | tee "$EVIDENCE/context-extraction.log"
-          node --import tsx skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts \
-            --root . --name usecase --spec 'Qualify the existing production usecase actors, system boundaries and UML relationships' \
-            --topology DirectedGraph --track conductor/tracks/context_smoke \
-            --report conductor/context-route-report.json \
-            2>&1 | tee "$EVIDENCE/context-routing.log"
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+
+          tasks = {task['id']: task for task in json.loads(Path('conductor/task-catalog.json').read_text())['tasks']}
+          for task_id, log in (('T01-05', 'context-extraction.log'), ('T01-06', 'context-routing.log')):
+              # Prime the exact request that the immutable task receipt will verify.
+              command, = [argv for argv in tasks[task_id]['verify'] if argv[0] == 'node']
+              result = subprocess.run(command, text=True, capture_output=True, check=False)
+              (Path(os.environ['EVIDENCE']) / log).write_text(result.stdout + result.stderr)
+              print(result.stdout, end='')
+              print(result.stderr, end='', file=sys.stderr)
+              result.check_returncode()
+          PY
 
       - name: Verify all 36 provider-independent tasks in dependency order
         run: |

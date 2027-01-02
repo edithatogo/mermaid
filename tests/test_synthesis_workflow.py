@@ -21,6 +21,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / '.github/workflows/mermaid-conductor-synthesis.yml'
+ACCEPTANCE_WORKFLOW = ROOT / '.github/workflows/mermaid-conductor-acceptance.yml'
 ADMIT = 'Admit the exact control record and writable leaf branch'
 RESTORE = 'Validate the checkpoint and deliver only its matching live response'
 CONTROLLER = 'Execute the actual provider/controller sequence and fixed gates'
@@ -40,6 +41,47 @@ def inline_python(step: str) -> str:
     section = section.split('\n      - ', 1)[0]
     return textwrap.dedent(section.split("          python3 - <<'PY'\n", 1)[1]
                           .split('          PY\n', 1)[0])
+
+
+class AcceptanceContextTests(unittest.TestCase):
+    def test_preparation_executes_exact_immutable_task_requests(self):
+        """Run the real preparation step; record only its external Node boundary."""
+        step = 'Generate current source context before immutable receipt checks'
+        section = ACCEPTANCE_WORKFLOW.read_text().split(f'      - name: {step}\n', 1)[1]
+        script = textwrap.dedent(section.split('\n      - ', 1)[0].split('        run: |\n', 1)[1])
+        catalog = json.loads((ROOT / 'conductor/task-catalog.json').read_text())
+        tasks = {task['id']: task for task in catalog['tasks']}
+        expected = [command for task_id in ('T01-05', 'T01-06')
+                    for command in tasks[task_id]['verify'] if command[0] == 'node']
+        with tempfile.TemporaryDirectory(prefix='acceptance-context-') as directory:
+            root = Path(directory)
+            (root / 'conductor').mkdir()
+            (root / 'conductor/task-catalog.json').write_text(json.dumps(catalog))
+            evidence = root / 'evidence'
+            evidence.mkdir()
+            binary = root / 'bin'
+            binary.mkdir()
+            node = binary / 'node'
+            node.write_text(f'#!{sys.executable}\n' + textwrap.dedent("""
+                import json, sys
+                from pathlib import Path
+                with Path('commands.jsonl').open('a') as output:
+                    output.write(json.dumps(['node', *sys.argv[1:]]) + '\\n')
+                print('{}')
+            """))
+            node.chmod(0o755)
+            result = subprocess.run(
+                ['bash', '-e', '-o', 'pipefail', '-c', script], cwd=root,
+                env={**os.environ, 'EVIDENCE': str(evidence),
+                     'PATH': str(binary) + os.pathsep + os.environ['PATH']},
+                capture_output=True, text=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            observed = [json.loads(line) for line in (root / 'commands.jsonl').read_text().splitlines()]
+            self.assertEqual(observed, expected)
+            self.assertEqual([command[command.index('--track') + 1] for command in observed
+                              if '--track' in command], ['conductor/tracks/context_smoke'])
+            for name in ('context-extraction.log', 'context-routing.log'):
+                self.assertEqual((evidence / name).read_text(), '{}\n')
 
 
 class CheckpointValidatorTests(unittest.TestCase):
