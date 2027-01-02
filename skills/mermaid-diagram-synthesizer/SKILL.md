@@ -48,6 +48,25 @@ pnpm tsx skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts \
 
 The runner creates a date-and-specification-hash track, records the specification, captures scoped contracts and a bundle baseline, and performs the remaining stages. Supply the exact original specification and `--resume` with the recorded track id to resume. Read the recorded blocker before retrying; five failed repair attempts never become an accepted phase.
 
+For an already registered production diagram, use `--requalify-existing` on its
+first invocation. This mode records the immutable pre-change source and explicitly
+preserves the existing syntax, detector/configuration identity, semantics and
+native tests. It is distinct from `--adopt-existing`, which admits only an
+unregistered grammar. Do not remove registration merely to make adoption pass.
+Resume uses the recorded mode and exact specification; modes cannot be switched.
+In existing-production grammar work, changing the definition's factory binding
+and adapting same-diagram native tests is atomic with removal of a singleton.
+Renderer implementation and shared wiring remain outside that grammar scope.
+Retain every assertion unless an independently reviewed contract change requires
+otherwise. Do not move singleton state elsewhere to evade the isolation gate.
+
+Select a real existing production implementation and preserve its independent
+documented examples. An illustrative specification or successful protocol
+fixture is not production acceptance. Final admission binds the complete owning
+diagram directory and the shared integration source to the accepted Git tree;
+added, deleted, modified and later-committed source drift all invalidate admission.
+Audit historical acceptance at its exact checkout instead of bypassing freshness.
+
 If a later repository check requires a correction to an already archived quality
 deliverable, use the same track and original specification with
 `--resume <track-id> --reopen-quality '<specific failed check and required repair>'`.
@@ -98,6 +117,16 @@ pnpm tsx scripts/conductor-gate-runner.ts --name assurancegrid --phase all
 ```
 
 The complete gate runner expects the diagram's `validation/manifest.json` and real baseline/candidate build artifacts. The browser gates require Chromium; `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` can select an installed compatible binary. Do not omit live browser acceptance because unit tests passed.
+
+Verify the package-manager version from the repository's `packageManager` pin;
+an unrelated global `pnpm` may ignore it. Use the pinned Corepack invocation or
+an equivalent version-verified executable for child commands. A browser wrapper
+on `PATH` does not establish an installed browser: retain its executable version
+and a real launch through the shared browser helper. If the native download is
+unavailable, an exact matching build from the vendor's official distribution may
+be used through the existing executable-path setting. Preserve download failures,
+source/version/hash evidence and the successful launch; do not relabel a different
+browser version or a smoke test as complete browser qualification.
 
 ## Report the actual result
 

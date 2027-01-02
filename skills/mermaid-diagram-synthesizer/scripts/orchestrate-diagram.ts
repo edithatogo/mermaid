@@ -19,6 +19,7 @@ import {
   assertAllowedPath,
   currentStageFiles,
   invokeWorker,
+  preserveExistingWiring,
   sha256,
   validatePendingRequest,
   WorkerAwaitingProvider,
@@ -27,6 +28,7 @@ import type { SynthesisStage, WorkerRequest } from './lib/worker.js';
 
 type Phase = 'context' | SynthesisStage;
 type PhaseState = 'pending' | 'in_progress' | 'completed' | 'blocked' | 'awaiting_provider';
+type QualificationKind = 'new-diagram' | 'adopted-grammar' | 'existing-production';
 interface Metadata {
   track_id: string;
   type: 'feature';
@@ -48,6 +50,8 @@ interface Metadata {
   };
   blocker?: string;
   adoptedSource?: string;
+  qualificationKind?: QualificationKind;
+  baselineSource?: string;
   qualityReopen?: { reason: string; attempt: number; history: string };
 }
 interface ContextSlice {
@@ -240,6 +244,8 @@ async function recordCapability(root: string, relative: string, metadata: Metada
     track: relative,
     specification: metadata.description,
     specificationHash: metadata.specificationHash,
+    qualificationKind: qualificationKind(metadata),
+    ...(metadata.baselineSource ? { baselineSource: metadata.baselineSource } : {}),
     topology: context.topology,
     acceptedAt: metadata.updated_at,
     commits: metadata.commits,
@@ -272,6 +278,56 @@ async function pathExists(filename: string): Promise<boolean> {
   }
 }
 
+function qualificationKind(metadata: Metadata): QualificationKind {
+  return metadata.qualificationKind ?? (metadata.adoptedSource ? 'adopted-grammar' : 'new-diagram');
+}
+
+async function validateQualificationIdentity(
+  root: string,
+  metadata: Metadata,
+  options: OrchestrateOptions
+): Promise<void> {
+  const kind = qualificationKind(metadata);
+  const requested = options.requalifyExisting
+    ? 'existing-production'
+    : options.adoptExisting
+      ? 'adopted-grammar'
+      : undefined;
+  if (
+    !['new-diagram', 'adopted-grammar', 'existing-production'].includes(kind) ||
+    (requested !== undefined && requested !== kind)
+  ) {
+    throw new Error('Resume cannot change the recorded qualification mode.');
+  }
+  if (
+    metadata.qualificationKind !== undefined &&
+    !/^[\da-f]{40}$/.test(metadata.baselineSource ?? '')
+  ) {
+    throw new Error('Qualification requires its immutable exact baseline source commit.');
+  }
+  if (metadata.baselineSource) {
+    await mustRun('git', ['merge-base', '--is-ancestor', metadata.baselineSource, 'HEAD'], root);
+  }
+  const context = metadata.commits.find((entry) => entry.phase === 'context');
+  if (context) {
+    const original = JSON.parse(
+      await mustRun(
+        'git',
+        ['show', `${context.commit}:conductor/tracks/${metadata.track_id}/metadata.json`],
+        root
+      )
+    ) as Metadata;
+    if (
+      original.baselineSource !== metadata.baselineSource ||
+      qualificationKind(original) !== kind
+    ) {
+      throw new Error(
+        'The baseline source and qualification mode are immutable after context capture.'
+      );
+    }
+  }
+}
+
 async function reopenQuality(
   root: string,
   relative: string,
@@ -288,6 +344,7 @@ async function reopenQuality(
   const metadataPath = await safeOutputWithinRoot(root, `${archived}/metadata.json`);
   const metadataBytes = await readFile(metadataPath);
   const metadata = JSON.parse(metadataBytes.toString('utf8')) as Metadata;
+  await validateQualificationIdentity(root, metadata, options);
   if (
     metadata.track_id !== id ||
     metadata.diagramId !== options.name ||
@@ -466,12 +523,21 @@ function stageInstructions(
   name: string,
   stage: SynthesisStage,
   track: string,
-  topology: string
+  topology: string,
+  kind: QualificationKind
 ): string {
   const prefix = `packages/mermaid/src/diagrams/${name}`;
-  const common = `Create complete, typed production source for Mermaid at ${prefix}. Never change harness scripts, acceptance thresholds or unrelated diagrams. Return full UTF-8 file contents and SHA256 preconditions, not patches. Production parsing must use diagrams/common/parser/runChevrotainParse.ts and enrich lexical/syntax failures with finite positive line and column fields. Keep all model and metadata state inside DB instances; commonDb helpers are globally stateful and must not become instance storage. A createDiagramDefinition factory must bind a parser, renderer and DB to the same instance. Seven responsibilities can require twelve source files. Validation manifests must import the real production parser and DB. Set grammar.cases >=1000, maxParseMs <=15, timeoutMs <=120000; never lower thresholds. Add real Vitest *.spec.ts tests inside the diagram folder. Add positive and negative semantics checks independent of production parse output. Track ${track}; topology ${topology}.`;
+  const operation =
+    kind === 'existing-production'
+      ? 'Preserve the existing production syntax and registration, supported semantics, public compatibility and documentation. Improve and qualify the existing implementation; do not replace it with an illustrative or simplified diagram. Retain the current detector/configuration identities and every existing acceptance test.'
+      : 'Create complete, typed production source.';
+  const common = `${operation} Target Mermaid source at ${prefix}. Never change harness scripts, acceptance thresholds or unrelated diagrams. Return full UTF-8 file contents and SHA256 preconditions, not patches. Production parsing must use diagrams/common/parser/runChevrotainParse.ts and enrich lexical/syntax failures with finite positive line and column fields. Keep all model and metadata state inside DB instances; commonDb helpers are globally stateful and must not become instance storage. A createDiagramDefinition factory must bind a parser, renderer and DB to the same instance. Seven responsibilities can require twelve source files. Validation manifests must import the real production parser and DB. Set grammar.cases >=1000, maxParseMs <=15, timeoutMs <=120000; never lower thresholds. Add real Vitest *.spec.ts tests inside the diagram folder. Add positive and negative semantics checks independent of production parse output. Track ${track}; topology ${topology}.`;
   if (stage === 'grammar') {
-    return `${common}\nCreate parser/${name}.tokens.ts, .lexer.ts, .parser.ts, .visitor.ts, ${name}ModelBuilder.ts, ${name}.chevrotain.ts, plus ${name}Types.ts, ${name}Db.ts, validation/adapter.ts and validation/manifest.json. The adapter must implement the supplied GrammarAdapter contract, support all seven mandatory coverage cases and serialize snapshots. Manifest adapter paths are repository relative. Import harness types/fast-check through the installed skill package where needed. Use CstParser constructor self-analysis exactly once and no skipped validations. Do not import D3 or rendering code. Use a lexical and syntactic invalid case. Expose snapshot() as plain JSON including all accessibility metadata.`;
+    const integration =
+      kind === 'existing-production'
+        ? ` Bind the instance factories atomically in the existing ${name}Diagram.ts, retaining its renderer import, and adapt the existing native *.spec.ts tests in this diagram to the factory API while retaining their acceptance assertions. Preserve renderer implementation and shared registration during grammar qualification.`
+        : '';
+    return `${common}\nCreate parser/${name}.tokens.ts, .lexer.ts, .parser.ts, .visitor.ts, ${name}ModelBuilder.ts, ${name}.chevrotain.ts, plus ${name}Types.ts, ${name}Db.ts, validation/adapter.ts and validation/manifest.json. The adapter must implement the supplied GrammarAdapter contract, support all seven mandatory coverage cases and serialize snapshots. Manifest adapter paths are repository relative. Import harness types/fast-check through the installed skill package where needed. Use CstParser constructor self-analysis exactly once and no skipped validations. Parser, DB and adapter code must not import D3 or rendering code. Use a lexical and syntactic invalid case. Expose snapshot() as plain JSON including all accessibility metadata.${integration}`;
   }
   if (stage === 'layout') {
     return `${common}\nCreate ${name}Renderer.ts, styles.ts, ${name}Diagram.ts and ${name}Detector.ts. Use D3/classic and Rough.js/handDrawn through live helpers, theme-only colours, measured text and setupViewPortForSVG. Wire only the new detector import/registration in packages/mermaid/src/diagram-api/diagram-orchestration.ts and only this diagram's config in packages/mermaid/src/schemas/config.schema.yaml. Name the diagram's schema definition <PascalName>Config or <PascalName>DiagramConfig, and use a $ref to that definition. If its configuration needs base or nested defaults, append only '${name}' to MERMAID_CONFIG_DIAGRAM_KEYS in .build/jsonSchema.ts; preserve every other key and all default-generation logic. This optional third wiring edit is narrowly allowed for the live Mermaid defaults registry. No runtime imports from other diagram folders. Emit data-node-id on each node, data-source/data-target on each edge and a stable containing shape for labels. Update validation/manifest.json browser fixtures for ordinary, long-label and Unicode diagrams, with minimum node/label counts >=1 and expected nonzero edges for directed graphs. Include accTitle/accDescr in rendered examples; accessible SVG role must be graphics-document. Do not put telemetry in product UI. Existing wiring must be preserved except the scoped detector, configuration and default-key additions.`;
@@ -556,6 +622,7 @@ export interface OrchestrateOptions {
   reopenQuality?: string;
   seed?: number;
   adoptExisting?: boolean;
+  requalifyExisting?: boolean;
 }
 
 export async function orchestrate(options: OrchestrateOptions): Promise<{
@@ -565,6 +632,9 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
   blocker?: string;
 }> {
   const root = path.resolve(options.root);
+  if (options.adoptExisting && options.requalifyExisting) {
+    throw new Error('--adopt-existing and --requalify-existing are mutually exclusive modes.');
+  }
   if (options.reopenQuality !== undefined) {
     if (!options.resume) {
       throw new Error('--reopen-quality requires --resume with the original archived track id.');
@@ -600,30 +670,54 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
   if (pkg.name !== 'mermaid') {
     throw new Error('The target must be the Mermaid monorepo.');
   }
-  if (!options.resume && options.adoptExisting) {
+  if (!options.resume && (options.adoptExisting || options.requalifyExisting)) {
     await existingWithinRoot(root, `packages/mermaid/src/diagrams/${options.name}`);
     await mustRun(
       'git',
       ['ls-files', '--error-unmatch', `packages/mermaid/src/diagrams/${options.name}`],
       root
     );
-    for (const suffix of ['Diagram', 'Detector', 'Renderer']) {
-      const candidatePath = `packages/mermaid/src/diagrams/${options.name}/${options.name}${suffix}.ts`;
-      try {
-        await existingWithinRoot(root, candidatePath);
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-          continue;
+    if (options.requalifyExisting) {
+      const prefix = `packages/mermaid/src/diagrams/${options.name}`;
+      const required = [
+        ...['Db', 'Types', 'Diagram', 'Detector', 'Renderer'].map(
+          (suffix) => `${prefix}/${options.name}${suffix}.ts`
+        ),
+        `${prefix}/styles.ts`,
+        ...['tokens', 'lexer', 'parser', 'visitor', 'chevrotain'].map(
+          (suffix) => `${prefix}/parser/${options.name}.${suffix}.ts`
+        ),
+        `${prefix}/parser/${options.name}ModelBuilder.ts`,
+        'packages/mermaid/src/diagram-api/diagram-orchestration.ts',
+      ];
+      for (const filename of required) {
+        const bytes = await readFile(await existingWithinRoot(root, filename), 'utf8');
+        if (!bytes.trim()) {
+          throw new Error(`Existing production source is empty: ${filename}`);
+        }
+        await mustRun('git', ['ls-files', '--error-unmatch', '--', filename], root);
+      }
+      const registry = required.at(-1)!;
+      const source = await readFile(withinRoot(root, registry), 'utf8');
+      preserveExistingWiring(options.name, registry, source, source);
+    } else
+      for (const suffix of ['Diagram', 'Detector', 'Renderer']) {
+        const candidatePath = `packages/mermaid/src/diagrams/${options.name}/${options.name}${suffix}.ts`;
+        try {
+          await existingWithinRoot(root, candidatePath);
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+            continue;
+          }
+          throw new Error(
+            `Adoption pre-check could not verify ${candidatePath}: ${error instanceof Error ? error.message : String(error)}`,
+            { cause: error }
+          );
         }
         throw new Error(
-          `Adoption pre-check could not verify ${candidatePath}: ${error instanceof Error ? error.message : String(error)}`,
-          { cause: error }
+          'Adoption requires unregistered grammar so the baseline excludes the new diagram.'
         );
       }
-      throw new Error(
-        'Adoption requires unregistered grammar so the baseline excludes the new diagram.'
-      );
-    }
     for (const directory of ['conductor/tracks', 'conductor/tracks/archive']) {
       const entries = await readdir(withinRoot(root, directory), { withFileTypes: true }).catch(
         (error: NodeJS.ErrnoException) => {
@@ -639,7 +733,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
         )
       ) {
         throw new Error(
-          'Resume the existing track for this diagram; adoption cannot create a competing track.'
+          'Resume the existing track for this diagram; qualification cannot create a competing track.'
         );
       }
     }
@@ -663,6 +757,13 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
   ]) {
     await existingWithinRoot(root, filename);
   }
+  const resumeMetadata =
+    options.resume && options.reopenQuality === undefined
+      ? await jsonFile<Metadata>(withinRoot(root, `${relative}/metadata.json`))
+      : undefined;
+  if (resumeMetadata) {
+    await validateQualificationIdentity(root, resumeMetadata, options);
+  }
   await mkdir(lock);
   await writeJson(path.join(lock, 'owner.json'), {
     pid: process.pid,
@@ -674,7 +775,7 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
     if (options.reopenQuality !== undefined) {
       metadata = await reopenQuality(root, relative, id, options);
     } else if (options.resume) {
-      metadata = await jsonFile<Metadata>(withinRoot(root, `${relative}/metadata.json`));
+      metadata = resumeMetadata!;
       if (
         metadata.diagramId !== options.name ||
         metadata.specificationHash !== sha256(options.spec)
@@ -701,6 +802,12 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
         description: options.spec,
         diagramId: options.name,
         specificationHash: sha256(options.spec),
+        qualificationKind: options.requalifyExisting
+          ? 'existing-production'
+          : options.adoptExisting
+            ? 'adopted-grammar'
+            : 'new-diagram',
+        baselineSource: await mustRun('git', ['rev-parse', 'HEAD'], root),
         phases: {
           context: 'pending',
           grammar: 'pending',
@@ -784,9 +891,16 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
     }
     const baseline = await jsonFile<{
       outputs: Record<string, { sha256: string; bytes: number }>;
+      build?: { sourceRevision?: string };
     }>(await existingWithinRoot(root, `${runtime}/baseline/bundle-snapshot.json`));
     if (!baseline.outputs || Object.keys(baseline.outputs).length === 0) {
       throw new Error('Baseline bundle snapshot is empty.');
+    }
+    if (
+      metadata.baselineSource &&
+      baseline.build?.sourceRevision?.split(':')[0] !== metadata.baselineSource
+    ) {
+      throw new Error('Baseline bundle does not identify the immutable baseline source commit.');
     }
     for (const [filename, record] of Object.entries(baseline.outputs)) {
       const bytes = await readFile(await existingWithinRoot(root, filename));
@@ -860,9 +974,20 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
           stage,
           specification: options.spec,
           context: context.stages[stage],
-          instructions: stageInstructions(options.name, stage, relative, context.topology),
+          instructions: stageInstructions(
+            options.name,
+            stage,
+            relative,
+            context.topology,
+            qualificationKind(metadata)
+          ),
           contracts: stage === 'grammar' ? { grammar: contracts.grammar } : contracts,
-          currentFiles: await currentStageFiles(root, options.name, stage),
+          currentFiles: await currentStageFiles(
+            root,
+            options.name,
+            stage,
+            qualificationKind(metadata) === 'existing-production'
+          ),
           diagnostics,
         };
         if (metadata.pendingProvider) {
@@ -888,7 +1013,13 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
             `${relative}/provider-${stage}-${attempt}`
           );
           delete metadata.pendingProvider;
-          for (const filename of await applyProposal(root, options.name, stage, response)) {
+          for (const filename of await applyProposal(
+            root,
+            options.name,
+            stage,
+            response,
+            qualificationKind(metadata) === 'existing-production'
+          )) {
             changed.add(filename);
           }
           await requireCompleteDiagram(root, options.name, stage !== 'grammar');
@@ -1181,6 +1312,7 @@ if (isMain(import.meta.url)) {
     resume: { type: 'string' },
     'reopen-quality': { type: 'string' },
     'adopt-existing': { type: 'boolean' },
+    'requalify-existing': { type: 'boolean' },
   });
   if (typeof args.name !== 'string' || typeof args.spec !== 'string') {
     throw new Error('--name and --spec are required.');
@@ -1197,6 +1329,7 @@ if (isMain(import.meta.url)) {
       reopenQuality:
         typeof args['reopen-quality'] === 'string' ? args['reopen-quality'] : undefined,
       adoptExisting: args['adopt-existing'] === true,
+      requalifyExisting: args['requalify-existing'] === true,
     });
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     process.exitCode =

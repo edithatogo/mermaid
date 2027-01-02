@@ -60,13 +60,15 @@ jobs:
           if file.is_symlink():
               raise SystemExit('Control must be a regular tracked file')
           control = json.loads(file.read_text())
-          permitted = {'schemaVersion', 'name', 'spec', 'topology', 'track', 'previousRunId', 'response', 'reopenQuality'}
+          permitted = {'schemaVersion', 'name', 'spec', 'topology', 'track', 'previousRunId', 'response', 'reopenQuality', 'requalifyExisting'}
           if (not isinstance(control, dict) or set(control) - permitted
               or control.get('schemaVersion') != 1
               or not isinstance(control.get('name'), str)
               or not re.fullmatch(r'[a-z][a-z0-9_-]{1,39}', control['name'])
               or not isinstance(control.get('spec'), str) or not 1 <= len(control['spec'].strip()) <= 32000):
               raise SystemExit('Invalid synthesis control')
+          if 'requalifyExisting' in control and type(control['requalifyExisting']) is not bool:
+              raise SystemExit('Existing-production mode must be a boolean')
           track = control.get('track')
           previous = control.get('previousRunId')
           if track is not None and (not isinstance(track, str) or not re.fullmatch(r'diagram_[a-z0-9_-]+', track)):
@@ -159,7 +161,9 @@ jobs:
           npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
           npm exec --prefix skills/mermaid-diagram-synthesizer -- playwright install --with-deps chromium
           bash scripts/bootstrap-conductor.sh
-          pnpm build
+          # Test-first source may deliberately require the provider's missing factories.
+          # Bootstrap runtime bundles only; full native types/build remain phase and task gates.
+          pnpm build:esbuild
           git config user.name 'Conductor Automation'
           git config user.email 'conductor@users.noreply.github.com'
 
@@ -245,7 +249,12 @@ jobs:
                          '--root', '.', '--name', control['name'], '--spec', control['spec']]
               if control.get('topology'):
                   command += ['--topology', control['topology']]
-              command += ['--resume', control['track']] if control.get('track') else ['--adopt-existing']
+              if control.get('track'):
+                  command += ['--resume', control['track']]
+              if control.get('requalifyExisting'):
+                  command += ['--requalify-existing']
+              elif not control.get('track'):
+                  command += ['--adopt-existing']
               if 'reopenQuality' in control:
                   command += ['--reopen-quality', control['reopenQuality']]
               process = subprocess.run(command, text=True, capture_output=True, check=False)

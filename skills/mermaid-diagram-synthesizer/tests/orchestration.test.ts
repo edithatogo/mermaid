@@ -102,6 +102,9 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
             path.join(options.root, output, 'bundle-snapshot.json'),
             JSON.stringify({
               entry: `${output}/entry.mjs`,
+              build: {
+                sourceRevision: `${await mustRun('git', ['rev-parse', 'HEAD'], options.root)}:inputs-sha256:${sha256(content)}`,
+              },
               outputs: {
                 [`${output}/entry.mjs`]: {
                   sha256: sha256(content),
@@ -222,7 +225,10 @@ async function orchestrationRepository(): Promise<string> {
   return root;
 }
 
-function configureStateMachineWorker(rejectFirst = false): void {
+function configureStateMachineWorker(
+  rejectFirst = false,
+  existingGrammarIntegration = false
+): void {
   // Gates are replaced only for these state-machine tests; no generated fixture is qualified as production code.
   const source = `let input = ''; process.stdin.on('data', part => input += part); process.stdin.on('end', () => {
     if (${rejectFirst}) {
@@ -235,6 +241,7 @@ function configureStateMachineWorker(rejectFirst = false): void {
     }
     const request = JSON.parse(input); const prefix = 'packages/mermaid/src/diagrams/sample/';
     const grammar = ['parser/sample.tokens.ts','parser/sample.lexer.ts','parser/sample.parser.ts','parser/sample.visitor.ts','parser/sampleModelBuilder.ts','parser/sample.chevrotain.ts','sampleTypes.ts','sampleDb.ts','validation/adapter.ts','validation/manifest.json'];
+    if (${existingGrammarIntegration}) grammar.push('sampleDiagram.ts', 'sample.spec.ts');
     const layout = ['sampleRenderer.ts','styles.ts','sampleDiagram.ts','sampleDetector.ts'];
     const paths = request.stage === 'grammar' ? grammar.map(name => prefix + name) : request.stage === 'layout' ? layout.map(name => prefix + name) : ['packages/mermaid/src/docs/syntax/sample.md','.changeset/conductor-sample.md'];
     const manifest = {schemaVersion:1,diagramId:'sample',grammar:{adapter:prefix+'validation/adapter.ts',cases:1000,maxParseMs:15},browser:{fixtures:[{id:'ordinary',source:'sample',minNodes:1,minLabels:1},{id:'long',source:'sample',minNodes:1,minLabels:1},{id:'unicode',source:'sample',minNodes:1,minLabels:1}]}};
@@ -577,6 +584,186 @@ async function fixtureCommit(root: string): Promise<void> {
     root
   );
 }
+
+async function registeredProductionFixture(root: string): Promise<string> {
+  const prefix = 'packages/mermaid/src/diagrams/sample';
+  for (const file of [
+    'sampleDb.ts',
+    'sampleTypes.ts',
+    'sampleDiagram.ts',
+    'sampleRenderer.ts',
+    'sampleDetector.ts',
+    'sample.spec.ts',
+    'styles.ts',
+    'parser/sample.tokens.ts',
+    'parser/sample.lexer.ts',
+    'parser/sample.parser.ts',
+    'parser/sample.visitor.ts',
+    'parser/sampleModelBuilder.ts',
+    'parser/sample.chevrotain.ts',
+  ]) {
+    await put(root, `${prefix}/${file}`, 'export const existing = true;\n');
+  }
+  await put(
+    root,
+    'packages/mermaid/src/diagram-api/diagram-orchestration.ts',
+    "import { sample } from '../diagrams/sample/sampleDetector.js';\nregisterLazyLoadedDiagrams(sample);\n"
+  );
+  await fixtureCommit(root);
+  return mustRun('git', ['rev-parse', 'HEAD'], root);
+}
+
+describe('Existing production requalification', () => {
+  it('retains the exact baseline and mode through sequential provider phases and archive', async () => {
+    const root = await orchestrationRepository();
+    const baselineSource = await registeredProductionFixture(root);
+    configureStateMachineWorker(false, true);
+    state.mockContext = true;
+    const outcome = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'Preserve the existing syntax.',
+      requalifyExisting: true,
+    });
+    expect(outcome.status, JSON.stringify(outcome)).toBe('completed');
+    const metadata = JSON.parse(
+      await readFile(path.join(root, outcome.track, 'metadata.json'), 'utf8')
+    );
+    const capabilities = JSON.parse(
+      await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')
+    );
+    expect(metadata.qualificationKind).toBe('existing-production');
+    expect(metadata.baselineSource).toBe(baselineSource);
+    expect(capabilities.diagrams.sample.qualificationKind).toBe('existing-production');
+    expect(capabilities.diagrams.sample.baselineSource).toBe(baselineSource);
+    expect(metadata.commits.map((item: { phase: string }) => item.phase)).toEqual([
+      'context',
+      'grammar',
+      'layout',
+      'quality',
+      'archive',
+    ]);
+    for (const phase of ['grammar', 'layout', 'quality']) {
+      const request = JSON.parse(
+        await readFile(path.join(root, outcome.track, `provider-${phase}-1/request.json`), 'utf8')
+      );
+      expect(request.instructions).toContain(
+        'Preserve the existing production syntax and registration'
+      );
+      if (phase === 'grammar') {
+        expect(request.instructions).toContain('Bind the instance factories atomically');
+        const paths = request.currentFiles.map((file: { path: string }) => file.path);
+        expect(paths).toContain('packages/mermaid/src/diagrams/sample/sampleDiagram.ts');
+        expect(paths).toContain('packages/mermaid/src/diagrams/sample/sample.spec.ts');
+        expect(paths).not.toContain('packages/mermaid/src/diagrams/sample/sampleRenderer.ts');
+        expect(paths).not.toContain('packages/mermaid/src/diagram-api/diagram-orchestration.ts');
+      }
+    }
+    const lastQuality = [...state.gateCommands]
+      .reverse()
+      .find(({ gates }) => gates.some(({ gate }) => gate === 'quality'));
+    expect(lastQuality?.gates.map(({ gate }) => gate)).toEqual(['geometry', 'quality']);
+  });
+
+  it('rejects conflicting creation modes without changing the repository', async () => {
+    const root = await orchestrationRepository();
+    await registeredProductionFixture(root);
+    const before = await repositoryBytes(root);
+    await expect(
+      orchestrate({
+        root,
+        name: 'sample',
+        spec: 'A graph.',
+        adoptExisting: true,
+        requalifyExisting: true,
+      })
+    ).rejects.toThrow(/conflict|exclusive/i);
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+
+  it.each(['unregistered', 'missing parser', 'untracked detector'])(
+    'rejects %s source before creating a track',
+    async (condition) => {
+      const root = await orchestrationRepository();
+      await registeredProductionFixture(root);
+      const detector = 'packages/mermaid/src/diagrams/sample/sampleDetector.ts';
+      if (condition === 'unregistered') {
+        await put(
+          root,
+          'packages/mermaid/src/diagram-api/diagram-orchestration.ts',
+          "import { sample } from '../diagrams/sample/sampleDetector.js';\n"
+        );
+      } else if (condition === 'missing parser') {
+        await rm(path.join(root, 'packages/mermaid/src/diagrams/sample/parser/sample.parser.ts'));
+      } else {
+        await mustRun('git', ['rm', '--cached', detector], root);
+        await put(root, '.gitignore', `.conductor-lock/\nconductor/.runtime/\n${detector}\n`);
+      }
+      await fixtureCommit(root);
+      const before = await repositoryBytes(root);
+      await expect(
+        orchestrate({ root, name: 'sample', spec: 'A graph.', requalifyExisting: true })
+      ).rejects.toThrow();
+      expect(await repositoryBytes(root)).toEqual(before);
+    }
+  );
+
+  it('resumes its recorded mode without a flag and rejects explicit mode drift or competing tracks', async () => {
+    const root = await orchestrationRepository();
+    const baselineSource = await registeredProductionFixture(root);
+    state.mockContext = true;
+    configurePendingWorker();
+    const options = { root, name: 'sample', spec: 'Preserve the existing syntax.' };
+    const first = await orchestrate({ ...options, requalifyExisting: true });
+    expect(first.status).toBe('awaiting_provider');
+    const metadata = JSON.parse(
+      await readFile(path.join(root, first.track, 'metadata.json'), 'utf8')
+    );
+    const before = await repositoryBytes(root);
+    await expect(
+      orchestrate({ ...options, resume: metadata.track_id, adoptExisting: true })
+    ).rejects.toThrow(/mode/i);
+    expect(await repositoryBytes(root)).toEqual(before);
+    await expect(
+      orchestrate({ ...options, spec: 'A competing contract.', requalifyExisting: true })
+    ).rejects.toThrow(/existing track|competing/i);
+    configureStateMachineWorker();
+    const resumed = await orchestrate({ ...options, resume: metadata.track_id });
+    expect(resumed.status, JSON.stringify(resumed)).toBe('completed');
+    const finished = JSON.parse(
+      await readFile(path.join(root, resumed.track, 'metadata.json'), 'utf8')
+    );
+    expect(finished.baselineSource).toBe(baselineSource);
+    expect(finished.qualificationKind).toBe('existing-production');
+  });
+
+  it.each(['changed', 'removed'])(
+    'rejects %s baseline identity even when metadata was committed',
+    async (change) => {
+      const root = await orchestrationRepository();
+      await registeredProductionFixture(root);
+      state.mockContext = true;
+      configurePendingWorker();
+      const options = { root, name: 'sample', spec: 'Preserve the existing syntax.' };
+      const first = await orchestrate({ ...options, requalifyExisting: true });
+      const file = path.join(root, first.track, 'metadata.json');
+      const metadata = JSON.parse(await readFile(file, 'utf8'));
+      if (change === 'changed') {
+        metadata.baselineSource = await mustRun('git', ['rev-parse', 'HEAD'], root);
+      } else {
+        delete metadata.baselineSource;
+        delete metadata.qualificationKind;
+      }
+      await writeFile(file, JSON.stringify(metadata));
+      await fixtureCommit(root);
+      const before = await repositoryBytes(root);
+      await expect(orchestrate({ ...options, resume: metadata.track_id })).rejects.toThrow(
+        /baseline|immutable/i
+      );
+      expect(await repositoryBytes(root)).toEqual(before);
+    }
+  );
+});
 
 async function treeBytes(root: string, relative: string): Promise<Record<string, string>> {
   const result: Record<string, string> = {};

@@ -58,7 +58,14 @@ class SynthesisWorkflowTests(unittest.TestCase):
             original = json.loads(snapshot.read_text())
             original['outputs'] = {str(artifact.relative_to(self.root)):
                                    next(iter(original['outputs'].values()))}
+            original['entry'] = str(artifact.relative_to(self.root))
             snapshot.write_text(json.dumps(original))
+            metafile = snapshot.parent / 'metafile.json'
+            if metafile.is_file():
+                metadata = json.loads(metafile.read_text())
+                metadata['outputs'] = {str(artifact.relative_to(self.root)):
+                                       next(iter(metadata['outputs'].values()))}
+                metafile.write_text(json.dumps(metadata))
         self.git('rm', '-rq', '--cached', '--', 'conductor/.runtime')
         (self.root / '.gitignore').write_text('conductor/.runtime/\n')
         self.git('add', '--', '.gitignore')
@@ -83,6 +90,7 @@ class SynthesisWorkflowTests(unittest.TestCase):
         scripts = self.root / 'scripts'
         scripts.mkdir()
         shutil.copy2(ROOT / 'scripts/verify-production-acceptance.py', scripts)
+        shutil.copy2(ROOT / 'scripts/conductor-task.py', scripts)
         (scripts / 'acceptance-preflight.py').write_text(
             '# Process fixture: prerequisite checks are outside this workflow-control test.\n')
         self.git('add', '--', 'scripts')
@@ -108,7 +116,7 @@ class SynthesisWorkflowTests(unittest.TestCase):
             (evidence / 'controller-invocation.json').write_text(json.dumps(observed))
             control = json.loads(Path('conductor/synthesis-control.json').read_text())
             print(json.dumps({'status': 'awaiting_provider',
-                              'track': 'conductor/tracks/' + control['track']}))
+                              'track': 'conductor/tracks/' + control.get('track', 'diagram_fixture_new')}))
             sys.exit(75)
         """))
         node.chmod(0o755)
@@ -183,6 +191,25 @@ class SynthesisWorkflowTests(unittest.TestCase):
                 self.assert_passes(self.run_step(ADMIT))
                 self.assertEqual(json.loads((self.root / 'conductor/synthesis-control.json')
                                             .read_text())['reopenQuality'], reason)
+
+    def test_explicit_existing_production_mode_is_admitted_and_forwarded(self):
+        self.control.pop('track')
+        self.control.pop('previousRunId')
+        self.control['requalifyExisting'] = True
+        self.save_control()
+        self.assert_passes(self.run_step(ADMIT))
+        self.assert_passes(self.run_step(CONTROLLER))
+        invocation = json.loads((self.evidence / 'controller-invocation.json').read_text())
+        self.assertIn('--requalify-existing', invocation['argv'])
+        self.assertNotIn('--adopt-existing', invocation['argv'])
+        self.assertNotIn('--resume', invocation['argv'])
+
+    def test_existing_production_mode_rejects_non_boolean_values(self):
+        for value in (None, 0, 1, 'true', [], {}):
+            with self.subTest(value=value):
+                self.control['requalifyExisting'] = value
+                self.save_control()
+                self.assertNotEqual(self.run_step(ADMIT).returncode, 0)
 
     def test_reopen_requires_bounded_reason_exact_resume_and_no_response(self):
         original = dict(self.control)

@@ -8,16 +8,23 @@ These canonical `- [ ] **Track: ...**` entries are discoverable by Conductor's
 `conductor-status` skill. The registry uses the native pending marker for
 blocked work and records the reason in each track's `metadata.json` and plan.
 
-- [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight original tasks preserved and freshly requalified within the 39-task installed profile.
-- [x] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). All twelve tasks accepted at `031ca2280acb34db2d10986f07a89b50ec4dd523` in native run `53185496284`; see the [current provider acceptance](./acceptance/reconciliation-20270101/README.md).
-- [x] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). All ten tasks accepted at the same checkpoint, with eight Chromium geometry fixtures, 64 matrix cells, finite security cases and actual source-bound bundle measurements.
-- [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). Installed tasks T04-01–09 accepted through the actual provider/controller sequence; portable-overlay tasks T04-10–12 remain pending outside installed scope.
+- [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight original infrastructure tasks and their historical qualification evidence are preserved.
+- [~] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). T02-09–12 now require the existing production Usecase implementation. The earlier Carepath qualification at `031ca2280acb34db2d10986f07a89b50ec4dd523` remains [historical evidence](./acceptance/reconciliation-20270101/README.md).
+- [~] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). T03-09–10 require real Usecase rendering and full measurements, including composite actors and external labels. Prior Carepath measurements remain historical.
+- [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). T04-07–09 require actual Usecase provider execution and current source-bound acceptance. Portable-overlay tasks T04-10–12 remain outside installed scope.
 
-Current qualification state: all 39 installed tasks passed on the reconciled checkpoint. The later documentation replay, protected source merge and rcagent gitlink receiving remain separate steps. The earlier manual and provider-qualified `3eb2d12f` sources remain historical checkpoints.
+Current qualification state: 30 earlier infrastructure qualifications are preserved;
+the nine active production contracts are pending qualification against Usecase.
+The current owner excludes illustrative Carepath acceptance. Historical 39-task
+Carepath receipts remain intact and do not qualify the current production target.
+Protected source receiving and the exact rcagent gitlink remain separate gates.
 
 ## User-triggered diagram tracks
 
-The reconciled Carepath provider track is complete and archived. Its current installed acceptance includes all requested T02-09–12, T03-09–10 and T04-07–09 tasks.
+The reconciled Carepath provider track remains archived. The new
+[Usecase production specification](./tracks/track_02_formal_grammar_harness/usecase-production-20270102.md)
+preserves the existing diagram and requires actual sequential provider execution,
+native tests and complete browser/build acceptance before any completion claim.
 
 ### Historical manual checkpoint
 

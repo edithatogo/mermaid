@@ -24,6 +24,8 @@ export default defineConfig({
       // Their real validation.spec.ts remains included and runs in Node.
       'packages/mermaid/src/diagrams/carepath/validation/adapter.ts',
       'packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts',
+      'packages/mermaid/src/diagrams/usecase/validation/adapter.ts',
+      'packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts',
       'e2e/rendering/**',
       'e2e/other/**',
       './tests/**',

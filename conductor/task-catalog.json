@@ -638,19 +638,18 @@
       "id": "T02-09",
       "track": "track_02_formal_grammar_harness",
       "title": "Real diagram tokens and lexer",
-      "description": "Generate named tokens and lexer for carepath in the actual Mermaid diagrams directory; write failing lexical tests first and avoid JISON. Do not accept fixture-only parser tests; require real Mermaid TypeScript acceptance.",
+      "description": "Qualify the existing production usecase named tokens and lexer in the actual Mermaid diagrams directory. Preserve all supported syntax and strengthen lexical regressions; do not replace it with an illustrative grammar. Require real Mermaid TypeScript acceptance.",
       "dependsOn": ["T01-05", "T02-03"],
       "reads": [
         "conductor/code_styleguides/chevrotain-parser.md",
-        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/parser/tsconfig.json"
       ],
       "writes": [
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.received-lexer.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.tokens.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts"
       ],
       "inputs": [
         "packages/mermaid/package.json",
@@ -671,9 +670,8 @@
         "vitest",
         "run",
         "--config",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.received-lexer.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts"
       ],
       "verify": [
         [
@@ -692,9 +690,8 @@
           "vitest",
           "run",
           "--config",
-          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.received-lexer.spec.ts"
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts"
         ],
         ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
         ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
@@ -707,24 +704,25 @@
       "id": "T02-10",
       "track": "track_02_formal_grammar_harness",
       "title": "Real diagram CST parser and visitor",
-      "description": "Implement grammar rules, CST visitor and model builder in separately typed modules with negative and Unicode cases.",
+      "description": "Qualify the existing usecase CST parser, instance-bound visitor and model builder. Preserve supported production syntax and independently expected negative, Unicode and UML semantics cases.",
       "dependsOn": ["T02-09"],
       "reads": [
         "conductor/code_styleguides/chevrotain-parser.md",
-        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/parser/tsconfig.json"
       ],
       "writes": [
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.received-parser.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecase.spec.ts"
       ],
       "inputs": [
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.tokens.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.ts",
         "pnpm-lock.yaml",
         "packages/mermaid/tsconfig.json",
         "packages/mermaid/tsconfig.validation.json",
@@ -741,9 +739,9 @@
         "vitest",
         "run",
         "--config",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.received-parser.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts"
       ],
       "verify": [
         [
@@ -762,9 +760,9 @@
           "vitest",
           "run",
           "--config",
-          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.received-parser.spec.ts"
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts"
         ],
         ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
         ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
@@ -777,12 +775,12 @@
       "id": "T02-11",
       "track": "track_02_formal_grammar_harness",
       "title": "Production DB and parser helper binding",
-      "description": "Implement instance-owned state, accTitle/accDescr/diagram title, clear(), real runChevrotainParse wrapper and independent adapter snapshots. Require the public carepath-beta header while preserving the frozen internal carepath grammar and keyword identifiers; execute the explicit beta-header regression.",
+      "description": "Bind the existing production usecase parser, visitor, model and all metadata to independent DB instances. Clear every field exactly; use the real runChevrotainParse helper and structured actual source locations. Preserve the public usecase-beta header and all existing production syntax. Minimal definition-factory wiring is atomic with removal of the previous singleton.",
       "dependsOn": ["T02-10"],
       "reads": [
         "conductor/code_styleguides/db-state-isolation.md",
-        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/mermaid/src/diagrams/common/parser/runChevrotainParse.ts",
         "packages/mermaid/src/diagrams/common/common.ts",
         "packages/mermaid/src/diagrams/common/commonDb.ts",
@@ -790,19 +788,18 @@
         "packages/parser/tsconfig.json"
       ],
       "writes": [
-        "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
-        "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/validation/cases.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.received-chevrotain.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.chevrotain.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/cases.ts"
       ],
       "inputs": [
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
         "pnpm-lock.yaml",
         "packages/mermaid/tsconfig.json",
         "packages/mermaid/tsconfig.validation.json",
@@ -826,11 +823,9 @@
         "vitest",
         "run",
         "--config",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.received-chevrotain.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts"
       ],
       "verify": [
         [
@@ -849,11 +844,9 @@
           "vitest",
           "run",
           "--config",
-          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/parser/carepath.received-chevrotain.spec.ts"
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts"
         ],
         ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
         ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
@@ -867,13 +860,13 @@
       "id": "T02-12",
       "track": "track_02_formal_grammar_harness",
       "title": "Qualify real diagram grammar and DB",
-      "description": "Run the actual carepath adapter through grammar analysis, 1000-case fuzzer, DB isolation and diagram-focused Vitest; synthetic fixture reports do not count.",
+      "description": "Run the actual usecase adapter through grammar analysis, 1000-case fuzzer, DB isolation and diagram-focused Vitest; synthetic fixture reports do not count.",
       "dependsOn": ["T02-11"],
       "reads": [
-        "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
         "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
-        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
-        "packages/mermaid/src/diagrams/carepath/validation/cases.ts",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
+        "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
         "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
         "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
         "packages/parser/tsconfig.json",
@@ -881,9 +874,9 @@
         "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts"
       ],
       "writes": [
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
-        "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/mermaid/tsconfig.validation.json",
         ".build/jsonSchema.ts",
         "packages/mermaid/tsconfig.json",
@@ -894,12 +887,12 @@
         ".cspell/mermaid-terms.txt"
       ],
       "inputs": [
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
-        "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
-        "packages/mermaid/src/diagrams/carepath/parser",
-        "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
+        "packages/mermaid/src/diagrams/usecase/parser",
+        "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts",
         ".vite/jsonSchemaPlugin.ts",
         ".build/jsonSchema.ts",
         "pnpm-lock.yaml",
@@ -924,8 +917,8 @@
         "vitest",
         "run",
         "--config",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-        "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts"
       ],
       "verify": [
         [
@@ -934,8 +927,8 @@
           "vitest",
           "run",
           "--config",
-          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-          "packages/mermaid/src/diagrams/carepath/"
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/"
         ],
         ["pnpm", "exec", "tsc", "-p", "packages/parser/tsconfig.json", "--emitDeclarationOnly"],
         ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"],
@@ -949,9 +942,9 @@
           "--root",
           ".",
           "--manifest",
-          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "--report",
-          "conductor/carepath-grammar-report.json"
+          "conductor/usecase-grammar-report.json"
         ],
         [
           "node",
@@ -961,9 +954,9 @@
           "--root",
           ".",
           "--manifest",
-          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "--report",
-          "conductor/carepath-fuzz-report.json",
+          "conductor/usecase-fuzz-report.json",
           "--seed",
           "20270101"
         ],
@@ -975,9 +968,9 @@
           "--root",
           ".",
           "--manifest",
-          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "--report",
-          "conductor/carepath-isolation-report.json"
+          "conductor/usecase-isolation-report.json"
         ]
       ],
       "success": "All production Vitest tests execute without skips; strict source and validation TypeScript checks, built-package checks, real grammar analysis, at least 1000 valid and 1000 mutated inputs at seed 20270101 within the unchanged 15 ms parse budget, and DB isolation pass. Preserve source-bound receipts and actual reports; this qualifies grammar/DB only, with rendering and provider acceptance remaining separate.",
@@ -1321,74 +1314,38 @@
     {
       "id": "T03-09",
       "track": "track_03_geometry_visual_quality",
-      "title": "Real carepath renderer and registration",
-      "description": "Complete the real carepath renderer using existing Dagre, scoped SVG text, measured boxes, theme colours and deterministic Rough.js outlines. Bind isolated diagram instances through the actual Mermaid lifecycle and retain literal labels. Qualify production tests, registration and standards-based graphics accessibility; preserve predecessor grammar. Verify public parse/render preprocessing and final SVG literal fidelity, EOF comments and metadata precedence while preserving legacy diagram preprocessing. Keep packaging repeatable: regenerate parser declarations before the existing API Extractor rollup and verify two real packages with strict declaration checks. Preserve both production renderer/lifecycle histories, exact detector behavior and strict positive test-count admission; rebuild real packages and recheck source declarations. After parser packaging removes internal declarations, cross-diagram consumers must retain their exact types through the public Radar API.",
+      "title": "Real usecase renderer and registration",
+      "description": "Qualify the real existing usecase renderer and its per-instance definition factory, preserving current detector/configuration identity, lazy registration and documented actors, boundaries and UML relationships. Retain all native public API and integration tests.",
       "dependsOn": ["T02-12", "T03-02"],
       "reads": [
         "conductor/code_styleguides/d3-rough-renderer.md",
-        "conductor/tracks/track_03_geometry_visual_quality/carepath-rendering.md",
-        "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
-        "conductor/tracks/track_03_geometry_visual_quality/carepath-production-20270101.md",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
         "packages/mermaid/src/Diagram.ts",
         "packages/mermaid/src/rendering-util/setupViewPortForSVG.ts",
         "packages/parser/src/index.ts",
         "packages/parser/src/language/index.ts"
       ],
       "writes": [
-        "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
-        "packages/mermaid/src/diagrams/carepath/styles.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+        "packages/mermaid/src/diagrams/usecase/styles.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathLayout.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
-        "packages/mermaid/src/Diagram.ts",
-        "packages/mermaid/src/diagram.spec.ts",
-        "packages/mermaid/src/diagram-api/types.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
-        "e2e/diagrams/carepath/basic.mmd",
-        ".github/triage-labels.json",
-        "vite.config.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathPreprocess.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts",
-        "packages/mermaid/src/diagram-api/detectType.ts",
-        "packages/mermaid/src/diagram-api/diagramAPI.ts",
-        "packages/mermaid/src/preprocess.ts",
-        "packages/mermaid/src/preprocess.spec.ts",
-        "packages/mermaid/src/mermaidAPI.ts",
-        "packages/mermaid/src/mermaidAPI.spec.ts",
-        "packages/examples/src/examples/carepath.ts",
-        "packages/examples/src/index.ts",
-        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
-        "packages/parser/package.json",
-        "packages/parser/tests/prepack.test.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
-        "e2e/diagrams/carepath/pr-check/basic.mmd",
-        "e2e/diagrams/carepath/nightly-check/graph-features.mmd",
-        "packages/mermaid/src/docs/syntax/carepath.md",
-        ".changeset/carepath-production.md",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-        "packages/mermaid/src/diagrams/carepath/validation/jison.d.ts",
-        "docs/syntax/carepath.md",
-        "docs/config/setup/mermaid/interfaces/ExternalDiagramDefinition.md",
-        "docs/config/setup/mermaid/type-aliases/SVG.md",
-        "docs/config/setup/mermaid/type-aliases/SVGGroup.md",
-        "docs/syntax/all-examples.md",
-        "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathReceivedDiagram.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathReceivedRenderer.spec.ts",
-        "packages/examples/src/example.spec.ts",
-        "packages/mermaid/src/diagrams/radar/db.ts",
-        "packages/mermaid/src/diagrams/radar/types.ts"
+        "packages/mermaid/src/docs/syntax/usecase.md",
+        ".changeset/conductor-usecase.md"
       ],
       "inputs": [
-        "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
         "packages/mermaid/src/schemas/config.schema.yaml",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
-        "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.chevrotain.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
+        "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
         "packages/examples/src/example.spec.ts",
         "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
         "packages/parser/scripts/prepack.ts",
@@ -1396,9 +1353,9 @@
         "packages/parser/tsconfig.json",
         "scripts/tsc-check.ts",
         "tsconfig.json",
-        "packages/mermaid/src/diagrams/carepath/parser",
-        "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/parser",
+        "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
         "packages/mermaid/src/diagram-api/types.ts",
         "pnpm-lock.yaml",
         "packages/mermaid/tsconfig.json",
@@ -1415,14 +1372,11 @@
         "vitest",
         "run",
         "--config",
-        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathReceivedDiagram.spec.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathReceivedRenderer.spec.ts"
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts"
       ],
       "verify": [
         ["pnpm", "build"],
@@ -1433,8 +1387,8 @@
           "vitest",
           "run",
           "--config",
-          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-          "packages/mermaid/src/diagrams/carepath/"
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/"
         ],
         [
           "pnpm",
@@ -1453,7 +1407,7 @@
           "--root",
           ".",
           "--name",
-          "carepath"
+          "usecase"
         ],
         [
           "pnpm",
@@ -1481,14 +1435,11 @@
           "vitest",
           "run",
           "--config",
-          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathDetector.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathReceivedDiagram.spec.ts",
-          "packages/mermaid/src/diagrams/carepath/carepathReceivedRenderer.spec.ts"
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseDiagram.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts"
         ],
         [
           "pnpm",
@@ -1496,8 +1447,8 @@
           "vitest",
           "run",
           "--config",
-          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
-          "packages/mermaid/src/diagrams/carepath/"
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/"
         ],
         [
           "pnpm",
@@ -1528,32 +1479,34 @@
       "id": "T03-10",
       "track": "track_03_geometry_visual_quality",
       "title": "Real baseline/candidate build and browser qualification",
-      "description": "Capture pristine baseline and candidate release builds; compare actual rendered text with exact independently specified labels; run geometry, every fixture/look/theme cell, defensive security and axe; enforce strictly less than 500 added eager bytes with a reachable lazy implementation chunk.",
+      "description": "Capture exact pre-change and candidate release builds of the real existing usecase implementation. Compare all rendered labels with independently specified native examples, and run geometry, every fixture/look/theme cell, defensive security and axe. Preserve actors, boundaries and UML relationships; no invisible proxies or omitted labels. Enforce strictly less than 500 added eager bytes and a reachable lazy implementation chunk.",
       "dependsOn": ["T03-05", "T03-07", "T03-08", "T03-09"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts",
-        "conductor/tracks/track_03_geometry_visual_quality/carepath-rendering.md"
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md"
       ],
-      "writes": ["packages/mermaid/src/diagrams/carepath/validation/manifest.json"],
+      "writes": ["packages/mermaid/src/diagrams/usecase/validation/manifest.json"],
       "inputs": [
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
-        "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathLayout.ts",
-        "packages/mermaid/src/diagrams/carepath/styles.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+        "packages/mermaid/src/diagrams/usecase/styles.ts",
         "packages/mermaid/src/Diagram.ts",
         "packages/mermaid/src/diagram-api/types.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathPreprocess.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
-        "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
         "packages/mermaid/src/diagram-api/detectType.ts",
         "packages/mermaid/src/diagram-api/diagramAPI.ts",
         "packages/mermaid/src/preprocess.ts",
         "packages/mermaid/src/mermaidAPI.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
-        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts"
+        "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+        "packages/mermaid/src/diagrams/usecase",
+        "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
+        "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
+        "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd"
       ],
-      "bundleManifest": "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+      "bundleManifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
       "testFirst": [
         "node",
         "--import",
@@ -1562,9 +1515,9 @@
         "--root",
         ".",
         "--manifest",
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
         "--report",
-        "conductor/carepath-geometry.json"
+        "conductor/usecase-geometry.json"
       ],
       "verify": [
         [
@@ -1575,9 +1528,9 @@
           "--root",
           ".",
           "--manifest",
-          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "--report",
-          "conductor/carepath-geometry.json"
+          "conductor/usecase-geometry.json"
         ],
         [
           "node",
@@ -1587,9 +1540,9 @@
           "--root",
           ".",
           "--manifest",
-          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "--report",
-          "conductor/carepath-quality.json"
+          "conductor/usecase-quality.json"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
@@ -1795,7 +1748,8 @@
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts",
-        "conductor/agent-provider.md"
+        "conductor/agent-provider.md",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md"
       ],
       "writes": ["scripts/acceptance-preflight.py"],
       "inputs": [
@@ -1807,8 +1761,8 @@
         "scripts/conductor-agent-worker.py",
         "tests/test_agent_worker.py"
       ],
-      "testFirst": ["python3", "scripts/acceptance-preflight.py", "--diagram", "carepath"],
-      "verify": [["python3", "scripts/acceptance-preflight.py", "--diagram", "carepath"]],
+      "testFirst": ["python3", "scripts/acceptance-preflight.py", "--diagram", "usecase"],
+      "verify": [["python3", "scripts/acceptance-preflight.py", "--diagram", "usecase"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
       "blockedAction": "Requires a configured synthesis provider and a live browser-capable installation. Never fake either with an adapter that returns canned content."
     },
@@ -1816,28 +1770,30 @@
       "id": "T04-08",
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Run provider-backed sequential synthesis",
-      "description": "Drive the real carepath track from context to grammar to layout to quality; independently verify gate reports and phase commits before archive. Reconcile the existing docs beta registry and canonical source-guide warning, then execute its existing policy tests without changing them. Reopen an accepted quality phase only through the explicit guarded controller path, retaining original attempts and acceptance history.",
+      "description": "Drive the existing production usecase diagram through explicit --requalify-existing context, grammar, layout and quality stages using actual provider requests. Preserve all supported semantics, prior history and fixed gates. Independently verify complete phase reports and commits before archive; keep original failed attempts and source-bound evidence.",
       "dependsOn": ["T02-12", "T03-10", "T04-05", "T04-06", "T04-07"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/SKILL.md",
         "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
-        "conductor/agent-provider.md"
+        "conductor/agent-provider.md",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md"
       ],
       "writes": [
-        "packages/mermaid/src/diagrams/carepath",
+        "packages/mermaid/src/diagrams/usecase",
         "conductor/tracks/archive",
         "cspell.config.yaml",
         "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
-        "packages/mermaid/src/docs/syntax/carepath.md",
-        ".changeset/conductor-carepath.md",
+        "packages/mermaid/src/docs/syntax/usecase.md",
+        ".changeset/conductor-usecase.md",
         ".github/workflows/mermaid-conductor-synthesis.yml",
         "tests/test_synthesis_workflow.py",
         "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
-        "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts"
       ],
       "inputs": [
         "packages/mermaid/package.json",
-        "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
         "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json",
         "scripts/conductor-agent-worker.py",
         "tests/test_agent_worker.py",
@@ -1846,7 +1802,7 @@
         "packages/parser/api-extractor.json",
         "packages/parser/tsconfig.json",
         "scripts/tsc-check.ts",
-        "packages/mermaid/src/docs/syntax/carepath.md",
+        "packages/mermaid/src/docs/syntax/usecase.md",
         "tsconfig.json",
         "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
         "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
@@ -1867,6 +1823,16 @@
         "State records"
       ],
       "verify": [
+        [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/orchestration.test.ts",
+          "-t",
+          "Existing production"
+        ],
         [
           "npm",
           "--prefix",
@@ -1904,27 +1870,30 @@
           "--root",
           ".",
           "--name",
-          "carepath",
+          "usecase",
           "--phase",
           "all",
           "--manifest",
-          "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "--report",
-          "conductor/carepath-all-gates.json"
+          "conductor/usecase-all-gates.json"
         ],
         ["pnpm", "test:check:tsc"],
         ["pnpm", "build"]
       ],
-      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. All gates must run against actual carepath manifest, not synthetic fixtures, with live build and browser evidence.",
+      "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. All gates must run against actual usecase manifest, not synthetic fixtures, with live build and browser evidence.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },
     {
       "id": "T04-09",
       "track": "track_04_autonomous_mermaid_skill",
       "title": "Archive and publish acceptance evidence",
-      "description": "Retain exact accepted source revisions, every fixture/look/theme cell and its actual label text, defensive security results, original build bytes, bound provider responses, task receipts and capability record; no missing checks.",
+      "description": "Archive the actual usecase production acceptance and exact provider execution with complete owning source and shared integration bindings. Retain all fixture/look/theme cells and labels, defensive security, original build bytes, provider responses, task receipts, attempts and capabilities. Missing checks or source drift block acceptance.",
       "dependsOn": ["T04-08"],
-      "reads": ["conductor/workflow.md"],
+      "reads": [
+        "conductor/workflow.md",
+        "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md"
+      ],
       "writes": ["conductor/capabilities.json", "conductor/tracks.md", "validation/REPORT.md"],
       "inputs": [
         "conductor/capabilities.json",
@@ -1942,7 +1911,7 @@
         "-t",
         "archives accepted state"
       ],
-      "verify": [["python3", "scripts/verify-production-acceptance.py", "--diagram", "carepath"]],
+      "verify": [["python3", "scripts/verify-production-acceptance.py", "--diagram", "usecase"]],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status. Independent production audit must pass with all ordered phase reports, immutable artifacts and commit ancestry.",
       "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
     },

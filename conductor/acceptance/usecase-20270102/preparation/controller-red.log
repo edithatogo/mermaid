@@ -1,0 +1,80 @@
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/orchestration.test.ts -t Existing production requalification
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ ❯ tests/orchestration.test.ts (65 tests | 4 failed | 58 skipped) 2328ms
+     × retains the exact baseline and mode through sequential provider phases and archive 460ms
+     × rejects conflicting creation modes without changing the repository 396ms
+     × resumes its recorded mode without a flag and rejects explicit mode drift or competing tracks 169ms
+     × rejects changed baseline identity even when changed metadata was committed 356ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed | 58 skipped (65)
+   Start at  12:35:38
+   Duration  6.35s (transform 1.83s, setup 0ms, import 3.08s, tests 2.33s, environment 0ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/orchestration.test.ts > Existing production requalification > retains the exact baseline and mode through sequential provider phases and archive
+Error: A diagram with this id already exists; use its existing track rather than creating a competing track.
+ ❯ Module.orchestrate scripts/orchestrate-diagram.ts:649:13
+    647|     try {
+    648|       await existingWithinRoot(root, `packages/mermaid/src/diagrams/${…
+    649|       throw new Error(
+       |             ^
+    650|         'A diagram with this id already exists; use its existing track…
+    651|       );
+ ❯ tests/orchestration.test.ts:603:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/orchestration.test.ts > Existing production requalification > rejects conflicting creation modes without changing the repository
+AssertionError: expected [Function] to throw error matching /conflict|exclusive/i but got 'Adoption requires unregistered gramma…'
+
+- Expected:
+/conflict|exclusive/i
+
++ Received:
+"Adoption requires unregistered grammar so the baseline excludes the new diagram."
+
+ ❯ tests/orchestration.test.ts:624:119
+    622|     await registeredProductionFixture(root);
+    623|     const before = await repositoryBytes(root);
+    624|     await expect(orchestrate({ root, name: 'sample', spec: 'A graph.',…
+       |                                                                                                                       ^
+    625|     expect(await repositoryBytes(root)).toEqual(before);
+    626|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/orchestration.test.ts > Existing production requalification > resumes its recorded mode without a flag and rejects explicit mode drift or competing tracks
+Error: A diagram with this id already exists; use its existing track rather than creating a competing track.
+ ❯ Module.orchestrate scripts/orchestrate-diagram.ts:649:13
+    647|     try {
+    648|       await existingWithinRoot(root, `packages/mermaid/src/diagrams/${…
+    649|       throw new Error(
+       |             ^
+    650|         'A diagram with this id already exists; use its existing track…
+    651|       );
+ ❯ tests/orchestration.test.ts:652:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/orchestration.test.ts > Existing production requalification > rejects changed baseline identity even when changed metadata was committed
+Error: A diagram with this id already exists; use its existing track rather than creating a competing track.
+ ❯ Module.orchestrate scripts/orchestrate-diagram.ts:649:13
+    647|     try {
+    648|       await existingWithinRoot(root, `packages/mermaid/src/diagrams/${…
+    649|       throw new Error(
+       |             ^
+    650|         'A diagram with this id already exists; use its existing track…
+    651|       );
+ ❯ tests/orchestration.test.ts:673:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

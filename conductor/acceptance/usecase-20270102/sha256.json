@@ -1,0 +1,22 @@
+{
+  "preparation/admission-final.log": "1d8c87a35bd7782f0ce6f9241030655d71943fcd63bdc2e173d34861d7cf7f57",
+  "preparation/admission-red.log": "c8cfcfec5e385a368f877dfab003523ba76a44dda67985136efd87191dfeaa50",
+  "preparation/catalog-target-green.log": "82539bbbe4b08b26737f2351c384efd251e45cb839c86602995160a0134076f6",
+  "preparation/catalog-target-red.log": "94099ca135a10cd630cefaa33aeaecba340d3fd85de87ea98f5f23634eae8d0f",
+  "preparation/controller-final.log": "58d16509d2fcdf006902c74c9270b9ac77e2baddae3da90b44fa93ce43b5f871",
+  "preparation/controller-green-attempt-1.log": "da61afb4e66535fe083c5c4e3c17627a5032ad9872cf237ea8da366f9e6a25dc",
+  "preparation/controller-red.log": "70d91572583f4ba855264c6a25e551065d71a31df327296fd0de5866d3a6808d",
+  "preparation/doctor-reconciled.json": "f774f263263c22b2d96c324d37be163bc7de98d972d619a5e890d9bdd1128a49",
+  "preparation/infra-typecheck-final.log": "f1bcc02b816c9c2f998b1bddd0aeb964cdcfabb2c397a022bf7138e439c3a399",
+  "preparation/instance-isolation-red.log": "f89609ff07e8f728bb602566cc1562a30aa9ab3203fdb1c2f764cf34a8da35e3",
+  "preparation/metadata-reconciled-green.log": "335f577a636afc8a1bfcb9dc8ffa35efe6058d416a884265c818df582a8ac106",
+  "preparation/preflight.json": "f21b931cd343cc3c74331c7acbde27ffd64ee24a046a5cf7b6efaeb4cc3b7f7d",
+  "preparation/prior-track-metadata.json": "09af14562c6a101805fe75cb6433a550fe23812d5fd9df403cadd1fec4c7c4bb",
+  "preparation/python-preparation.log": "e3ba7e4fbd4d5a3397d78d5f84bf292374ce805efa307c8c85de4f2f804b8f64",
+  "preparation/receipt.json": "df0800de4227305abf6ed69b9c405c0e0b4b3c30abe3b63c529c41035cfd468c",
+  "preparation/source-manifest.json": "61fdc09e1aaae0fb4b95fa828d895d2871bab15859168cc77db283cf4303619e",
+  "preparation/worker-mode-green.log": "601736884cc9feea16c5e8ce035205ffa11ac9ddfae5727172d0d28d649c2faf",
+  "preparation/worker-mode-red.log": "2c74113d8bc2217972b903e009a82edc2a22f87793414e1d14c798d225aed599",
+  "preparation/workflow-mode-green.log": "786e1ceea22a3fb6f440ee2f125c78be105137f67028ac5439266c5fa8a9062e",
+  "preparation/workflow-mode-red.log": "36456d4d56e5026802253c7ef401015398e2113f12bc85399442cff41433f79c"
+}

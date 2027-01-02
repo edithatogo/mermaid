@@ -1,0 +1,105 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/production-worker.test.ts
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ ❯ tests/production-worker.test.ts (10 tests | 4 failed) 549ms
+     × permits same-diagram factory integration and tests only in explicit mode: sampleDiagram.ts 29ms
+     × permits same-diagram factory integration and tests only in explicit mode: sample.parser.spec.ts 3ms
+     × permits same-diagram factory integration and tests only in explicit mode: sampleIsolation.spec.ts 6ms
+     × supplies exact definition/test inputs and enforces their content preconditions 503ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/production-worker.test.ts > Existing production grammar transaction > permits same-diagram factory integration and tests only in explicit mode: sampleDiagram.ts
+AssertionError: expected [Function] to not throw an error but 'Error: Grammar worker cannot edit ren…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: Grammar worker cannot edit rendering files: packages/mermaid/src/diagrams/sample/sampleDiagram.ts"
+
+ ❯ tests/production-worker.test.ts:19:89
+     17|     (filename) => {
+     18|       expect(() => assertAllowedPath('sample', 'grammar', prefix + fil…
+     19|       expect(() => assertAllowedPath('sample', 'grammar', prefix + fil…
+       |                                                                                         ^
+     20|     }
+     21|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/production-worker.test.ts > Existing production grammar transaction > permits same-diagram factory integration and tests only in explicit mode: sample.parser.spec.ts
+AssertionError: expected [Function] to not throw an error but 'Error: Grammar worker cannot edit ren…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: Grammar worker cannot edit rendering files: packages/mermaid/src/diagrams/sample/sample.parser.spec.ts"
+
+ ❯ tests/production-worker.test.ts:19:89
+     17|     (filename) => {
+     18|       expect(() => assertAllowedPath('sample', 'grammar', prefix + fil…
+     19|       expect(() => assertAllowedPath('sample', 'grammar', prefix + fil…
+       |                                                                                         ^
+     20|     }
+     21|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/production-worker.test.ts > Existing production grammar transaction > permits same-diagram factory integration and tests only in explicit mode: sampleIsolation.spec.ts
+AssertionError: expected [Function] to not throw an error but 'Error: Grammar worker cannot edit ren…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: Grammar worker cannot edit rendering files: packages/mermaid/src/diagrams/sample/sampleIsolation.spec.ts"
+
+ ❯ tests/production-worker.test.ts:19:89
+     17|     (filename) => {
+     18|       expect(() => assertAllowedPath('sample', 'grammar', prefix + fil…
+     19|       expect(() => assertAllowedPath('sample', 'grammar', prefix + fil…
+       |                                                                                         ^
+     20|     }
+     21|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/production-worker.test.ts > Existing production grammar transaction > supplies exact definition/test inputs and enforces their content preconditions
+AssertionError: expected [] to deeply equal [ { …(3) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "content": "export const diagram = existingDefinition;
+- ",
+-     "path": "packages/mermaid/src/diagrams/sample/sampleDiagram.ts",
+-     "sha256": "d0f9f1c6bad827abcaa287bd71f879d9f953fd91cd46dc20090b1b6bc4f552ba",
+-   },
+- ]
++ []
+
+ ❯ tests/production-worker.test.ts:42:70
+     40|     await writeFile(path.join(root, filename), old);
+     41|     expect(await currentStageFiles(root, 'sample', 'grammar')).toEqual…
+     42|     expect(await currentStageFiles(root, 'sample', 'grammar', true)).t…
+       |                                                                      ^
+     43|       { path: filename, content: old, sha256: sha256(old) },
+     44|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  12:42:15
+   Duration  3.10s (transform 642ms, setup 0ms, import 1.68s, tests 549ms, environment 0ms)
+

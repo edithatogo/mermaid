@@ -1,0 +1,14 @@
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/orchestration.test.ts
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+
+ Test Files  1 passed (1)
+      Tests  65 passed (65)
+   Start at  12:37:35
+   Duration  308.98s (transform 1.87s, setup 0ms, import 4.59s, tests 302.68s, environment 0ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
