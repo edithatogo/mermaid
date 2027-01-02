@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scope": "Integrated synthesizer TypeScript check",
+  "observedBeforeDispatchUtc": "2027-01-02T07:22:27Z",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "cwd": "/workspace/scratch/da2dcf43800f/mermaid-integrator/skills/mermaid-diagram-synthesizer",
+  "exitCode": 0,
+  "elapsedSeconds": 16.81516984100017,
+  "sourceBefore": {
+    "scripts/prepare-captured-manifest.ts": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a",
+    "scripts/orchestrate-diagram.ts": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75",
+    "scripts/lib/browser-sampling.ts": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+    "tests/orchestration.test.ts": "51ccae2905c85aa9a31b82a89adcbaea508a118af1d3093a745243538f95297c",
+    "tests/composite-geometry.test.ts": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+    "tests/winding-geometry.test.ts": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e"
+  },
+  "sourceAfter": {
+    "scripts/prepare-captured-manifest.ts": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a",
+    "scripts/orchestrate-diagram.ts": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75",
+    "scripts/lib/browser-sampling.ts": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+    "tests/orchestration.test.ts": "51ccae2905c85aa9a31b82a89adcbaea508a118af1d3093a745243538f95297c",
+    "tests/composite-geometry.test.ts": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+    "tests/winding-geometry.test.ts": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e"
+  },
+  "log": "/workspace/scratch/da2dcf43800f/evidence/takeover/integrated-typecheck.log",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "productionAcceptance": false
+}

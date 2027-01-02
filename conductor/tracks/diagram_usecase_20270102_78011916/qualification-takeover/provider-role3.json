@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/provider2_review_provenance",
+  "observedAtUtc": "2027-01-02T07:51:03.966668+00:00",
+  "scope": "Independent read-only source, protocol and gate-evidence audit. No production tests, providers, browser runs or remote mutations executed.",
+  "productionAcceptance": false,
+  "verdict": "provider envelope integrity verified; receiving and final required gates remain separate",
+  "checkpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "request": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/request2-native/extracted/runtime/provider-requests/22fe1e36cb5e47778eb21e5f4598b17c/request.json",
+    "bytes": 651727,
+    "sha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7"
+  },
+  "expectedRequestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "requestCopyByteExact": true,
+  "proposal": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/proposal-draft.json",
+    "bytes": 230332,
+    "sha256": "49ccaa4ac865de5ec21f13cdd27b0389c5fba9a8c013aa2ff6619d42f111d3fe"
+  },
+  "proposalFileManifest": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/proposal-file-manifest.json",
+    "bytes": 7933,
+    "sha256": "003e03188a37f373a1a72d557d1d6d488e97c34894f8ff55dd2307cbf8f0268e"
+  },
+  "dispatch": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/takeover/provider-layout2-dispatch.json",
+    "bytes": 715,
+    "sha256": "27f2e195e7d7f626bc8f520a6c6be57e3c361a1dfb18afbea0efa945dfbc9000"
+  },
+  "dispatchRecord": {
+    "schemaVersion": 1,
+    "providerKind": "chatgpt-collaboration-agent",
+    "taskName": "/root/provider_layout2",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null,
+    "observedAfterSpawnUtc": "2027-01-02T07:21:00Z",
+    "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+    "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+    "requestPath": "/workspace/scratch/da2dcf43800f/evidence/request2-native/extracted/runtime/provider-requests/22fe1e36cb5e47778eb21e5f4598b17c/request.json",
+    "sourceCheckpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+    "scope": "Actual deferred layout synthesis for request2; prior response used only as reference",
+    "productionAcceptance": false
+  },
+  "liveAgentObservation": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/review-provider2-role3/live-agent-observation.json",
+    "bytes": 419,
+    "sha256": "313481427d063592b9961ec158e0c8a1b730dd2a6a87087e3093fbd675c37040"
+  },
+  "preconditions": {
+    "requestFileCount": 49,
+    "requestEmbeddedHashMismatches": [],
+    "checkpointHashMismatches": [],
+    "integratorHashMismatches": [],
+    "proposalCount": 28,
+    "proposalPreconditionMismatches": [],
+    "proposedBytesDifferFromProvider": [],
+    "nullPreconditionAlreadyExistsAtIntegrator": [],
+    "nonOwningProposalPaths": [],
+    "historicalProposalBinding": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/response-proposal.json",
+      "bytes": 224900,
+      "sha256": "9a857cd7271dfef23619fe54c6ab1a40e27033dfcb46d067ec8a04a9598cdbb1"
+    },
+    "historicalProposalCount": 27,
+    "historicalContentChanges": [],
+    "newPathsSinceHistoricalProposal": [
+      "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts"
+    ],
+    "integratedHarnessManifest": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/takeover/integrated-source-manifest.json",
+      "bytes": 2534,
+      "sha256": "89a9c98fbc7308877f43f170d42e74cfc01ff8c5669acd623380e7b1d30eaaf6"
+    },
+    "integratedHarnessFileCount": 13,
+    "integratedHarnessHashMismatches": []
+  },
+  "capture": {
+    "candidate": {
+      "snapshot": {
+        "path": "/workspace/scratch/da2dcf43800f/provider-layout2/worktree/conductor/.runtime/provider-layout2/candidate/bundle-snapshot.json",
+        "bytes": 308044,
+        "sha256": "5c7d05408968570ee7646caf883cd619884760bd2d8edd4467464b8f9be9671e"
+      },
+      "sourceManifest": {
+        "path": "/workspace/scratch/da2dcf43800f/provider-layout2/worktree/conductor/.runtime/provider-layout2/candidate/source-inputs.json",
+        "bytes": 505221,
+        "sha256": "265d9768f81bcc7fe8ae4a3b0c9c43b248653f6f867564c2ee50a98abf9e9305"
+      },
+      "build": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "recordedInputCount": 2567,
+      "currentSourceRequired": true,
+      "bindingPassed": true,
+      "artifactCount": 118,
+      "currentInputCount": 2567,
+      "missing": [],
+      "entry": "conductor/.runtime/provider-layout2/candidate/chunks/mermaid.esm.min.mjs"
+    },
+    "baseline": {
+      "snapshot": {
+        "path": "/workspace/scratch/da2dcf43800f/provider-layout2/worktree/conductor/.runtime/diagram_usecase_20270102_78011916/baseline/bundle-snapshot.json",
+        "bytes": 317316,
+        "sha256": "0efb794c0a6475de606428422c2f4765fec5f79450b02ce36f521edd79f80a96"
+      },
+      "sourceManifest": {
+        "path": "/workspace/scratch/da2dcf43800f/provider-layout2/worktree/conductor/.runtime/diagram_usecase_20270102_78011916/baseline/source-inputs.json",
+        "bytes": 504717,
+        "sha256": "a303d1dad10d974c9def5dca3c7623937fc40b327f0f8a9d7de69e9ef820b5c1"
+      },
+      "build": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "recordedInputCount": 2564,
+      "currentSourceRequired": false,
+      "bindingPassed": true,
+      "artifactCount": 115,
+      "currentInputCount": 0,
+      "missing": [],
+      "entry": "conductor/.runtime/diagram_usecase_20270102_78011916/baseline/chunks/mermaid.esm.min.mjs"
+    },
+    "candidateReport": {
+      "path": "/workspace/scratch/da2dcf43800f/provider-layout2/worktree/conductor/.runtime/provider-layout2/candidate-report.json",
+      "bytes": 907,
+      "sha256": "b66bb192e6bd8a48596d01ee2cf8c7f524e662e0bae9151c97aca2c9b5fb3990"
+    },
+    "candidateGate": {
+      "schemaVersion": 1,
+      "gate": "capture-mermaid-bundle",
+      "status": "pass",
+      "startedAt": "2027-01-02T07:31:10.515Z",
+      "finishedAt": "2027-01-02T07:31:27.887Z",
+      "diagnostics": [],
+      "measurements": {
+        "entry": "conductor/.runtime/provider-layout2/candidate/chunks/mermaid.esm.min.mjs",
+        "snapshot": "conductor/.runtime/provider-layout2/candidate/bundle-snapshot.json",
+        "sourceManifest": "conductor/.runtime/provider-layout2/candidate/source-inputs.json",
+        "sourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+        "outputCount": 115,
+        "build": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        }
+      }
+    }
+  },
+  "receipts": [
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/capture-freshness-after-native.json",
+        "bytes": 688,
+        "sha256": "6e00c31b74c4c1150f6572652ed8a3a61487ee8def48133aa2477f3ee8408af8"
+      },
+      "validJson": true,
+      "diagramAccepted": false
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/capture-initial.json",
+        "bytes": 19940,
+        "sha256": "38ac744b183b78e54d71cb68ccd7bcef0323c5e5dc3ac87ff5fa1bf8df81811b"
+      },
+      "validJson": true,
+      "label": "capture-initial",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:31:04.341758+00:00",
+      "completedAt": "2027-01-02T07:31:28.014114+00:00",
+      "exitCode": 0,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts",
+        "--root",
+        ".",
+        "--out",
+        "conductor/.runtime/provider-layout2/candidate",
+        "--report",
+        "conductor/.runtime/provider-layout2/candidate-report.json"
+      ],
+      "boundSourceCount": 67,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/capture-initial.log",
+        "bytes": 907,
+        "sha256": "b66bb192e6bd8a48596d01ee2cf8c7f524e662e0bae9151c97aca2c9b5fb3990"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/completion-provenance.json",
+        "bytes": 2346,
+        "sha256": "b61df0c6655b007c2b73771462201452be21e456d2b65bb4cf456c77cb39e208"
+      },
+      "validJson": true,
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c"
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/geometry-classic-default.json",
+        "bytes": 20031,
+        "sha256": "a96a0353028f2f36cd1e076a00527f382a01d3cdbbad6051b5a09da964e9354a"
+      },
+      "validJson": true,
+      "label": "geometry-classic-default",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:43:33.245843+00:00",
+      "completedAt": "2027-01-02T07:45:17.980925+00:00",
+      "exitCode": 0,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=768",
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+        "--root",
+        ".",
+        "--manifest",
+        "conductor/.runtime/provider-layout2/development-manifest.json",
+        "--report",
+        "conductor/.runtime/provider-layout2/geometry-classic-default.json"
+      ],
+      "boundSourceCount": 67,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/geometry-classic-default.log",
+        "bytes": 3526,
+        "sha256": "2e91f64707ed310d976189c95c848417306164a6a89c6c2496c1bbe0d40a547b"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-after-storage.json",
+        "bytes": 19879,
+        "sha256": "1cff2db6e5b63575900c423eb98201a6242aa2bf7bef642a39d173aef99f1f34"
+      },
+      "validJson": true,
+      "label": "native-after-storage",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:29:22.934218+00:00",
+      "completedAt": "2027-01-02T07:30:22.373404+00:00",
+      "exitCode": 137,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/mermaid/src/diagrams/usecase",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+        "--maxWorkers=1"
+      ],
+      "boundSourceCount": 67,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-after-storage.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-existing-profile.json",
+        "bytes": 19895,
+        "sha256": "bfc7e691032e513109349d4d3c43321188b568d320c81966989463265119f37e"
+      },
+      "validJson": true,
+      "label": "native-existing-profile",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:37:42.112097+00:00",
+      "completedAt": "2027-01-02T07:40:04.382697+00:00",
+      "exitCode": 0,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=768",
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+        "--reporter=verbose"
+      ],
+      "boundSourceCount": 67,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-existing-profile.log",
+        "bytes": 67759,
+        "sha256": "7dca3372bfaa8e5b0412d9b63eacd28ae1f19ef6ecaf4ad7b2b6e50e9d339234"
+      },
+      "logHashMatches": true,
+      "testSummary": {
+        "passed": 340,
+        "total": 340
+      },
+      "fileSummary": {
+        "passed": 19,
+        "total": 19
+      }
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-initial-storage-blocker.json",
+        "bytes": 653,
+        "sha256": "e6255b0e2bf246f6bb71cf7375bc2642e12556a4907cd0590e98672066dcc9f8"
+      },
+      "validJson": true,
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "diagramAccepted": false,
+      "status": "blocked",
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-initial.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-initial.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "validJson": false,
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "acceptanceEvidence": false
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-shared-shapes.json",
+        "bytes": 20544,
+        "sha256": "11a82b077dbf35eca8a9968238eded6feb6fe31124c63e918c3c1b195c24619e"
+      },
+      "validJson": true,
+      "label": "native-shared-shapes",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:46:41.312275+00:00",
+      "completedAt": "2027-01-02T07:47:08.347835+00:00",
+      "exitCode": 0,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=768",
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "conductor/.runtime/provider-layout2/native-shape-vitest.config.ts",
+        "--reporter=verbose"
+      ],
+      "boundSourceCount": 70,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/native-shared-shapes.log",
+        "bytes": 6152,
+        "sha256": "e5e4f6f3c232ee804fa601320c49c7dd48dd0b01e1f6fe32fa519ac182fa0ddb"
+      },
+      "logHashMatches": true,
+      "testSummary": {
+        "passed": 28,
+        "total": 28
+      },
+      "fileSummary": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/prettier-proposal-bounded.json",
+        "bytes": 22162,
+        "sha256": "21f43e74d8cce7ff5ddfa34c49b6cb90e9864af0551e93581ea7ec90b2cf6f25"
+      },
+      "validJson": true,
+      "label": "prettier-proposal-bounded",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:48:03.122017+00:00",
+      "completedAt": "2027-01-02T07:48:10.326123+00:00",
+      "exitCode": 0,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=256",
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
+      ],
+      "boundSourceCount": 68,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/prettier-proposal-bounded.log",
+        "bytes": 66,
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/prettier-proposal.json",
+        "bytes": 21760,
+        "sha256": "1fca922be3956e6779a1fa83a04068149927e197c718099746c47068c2d27b91"
+      },
+      "validJson": true,
+      "label": "prettier-proposal",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:35:03.628279+00:00",
+      "completedAt": "2027-01-02T07:35:35.788239+00:00",
+      "exitCode": -9,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
+      ],
+      "boundSourceCount": 67,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/prettier-proposal.log",
+        "bytes": 23,
+        "sha256": "ebe82dad128d5e5d8936334ceac09492f3c60bd9e0b4a16cc7fd7075513b33de"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/quality-matrix-bounded-heap.json",
+        "bytes": 20040,
+        "sha256": "b4f66ae149f10679d35495dc72a1fda8921a00779846492dcaccc29864b340ea"
+      },
+      "validJson": true,
+      "label": "quality-matrix-bounded-heap",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:40:45.957068+00:00",
+      "completedAt": "2027-01-02T07:42:18.647737+00:00",
+      "exitCode": 137,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=768",
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "--root",
+        ".",
+        "--manifest",
+        "conductor/.runtime/provider-layout2/development-manifest.json",
+        "--report",
+        "conductor/.runtime/provider-layout2/quality-matrix-bounded-heap.json"
+      ],
+      "boundSourceCount": 67,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/quality-matrix-bounded-heap.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/quality-matrix-initial.json",
+        "bytes": 19974,
+        "sha256": "77944a92702b3512c5b2b1c2c02087f95732e88767758f25195e4404fc1791c3"
+      },
+      "validJson": true,
+      "label": "quality-matrix-initial",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "providerTask": "/root/provider_layout2",
+      "startedAt": "2027-01-02T07:31:50.568200+00:00",
+      "completedAt": "2027-01-02T07:35:02.257444+00:00",
+      "exitCode": 137,
+      "timeout": false,
+      "sourceChanged": [],
+      "scope": "Actual provider development validation; native sequential controller acceptance remains separate.",
+      "diagramAccepted": false,
+      "command": [
+        "flock",
+        "-w",
+        "55",
+        "-E",
+        "75",
+        "/workspace/scratch/275e81ef0fff/mermaid-heavy.lock",
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "--root",
+        ".",
+        "--manifest",
+        "conductor/.runtime/provider-layout2/development-manifest.json",
+        "--report",
+        "conductor/.runtime/provider-layout2/quality-matrix-initial.json"
+      ],
+      "boundSourceCount": 67,
+      "beforeAfterIdentical": true,
+      "currentSourceMismatches": [],
+      "logBinding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/quality-matrix-initial.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "logHashMatches": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/request-metadata.json",
+        "bytes": 303,
+        "sha256": "427ecbf4b0c81c988345dfabc838c5cd752da0d8d4240c30dd31366b4aefe2c0"
+      },
+      "validJson": true,
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "startedAt": "2027-01-02T07:08:21.489574Z"
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/response-envelope.json",
+        "bytes": 231776,
+        "sha256": "94be3c9fd20aeb894cfb6f1f3ed592acd7833e34ac9b0bb9aacd026ed99d6cb5"
+      },
+      "validJson": true,
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "completedAt": "2027-01-02T07:49:01Z"
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/response-file-manifest.json",
+        "bytes": 8470,
+        "sha256": "a699f40678dad70da5995f913ec5475fcef73252215a3d6e15ec18876bee3627"
+      },
+      "validJson": true,
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "completedAt": "2027-01-02T07:49:01Z"
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/response-proposal.json",
+        "bytes": 231105,
+        "sha256": "3d05132d62587cadef6a7489f8b67f126a6036436296764df0f491c1a66549db"
+      },
+      "validJson": true
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/review-role2-provider-layout2-49ccaa4a.json",
+        "bytes": 37868,
+        "sha256": "f5d238d4b4279c5c243262b2b57a9e1c41cb8bbe5c25731ee8cb6ac6e188cda6"
+      },
+      "validJson": true,
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "diagramAccepted": false
+    },
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/toolchain.json",
+        "bytes": 502,
+        "sha256": "3bad98a9f2350a33df6bddcf5237dd6e152eeb78bdde7a00c02498704d12286c"
+      },
+      "validJson": true
+    }
+  ],
+  "request1Preservation": {
+    "reconciliation": {
+      "path": "/workspace/scratch/da2dcf43800f/mermaid-integrator/conductor/tracks/diagram_usecase_20270102_78011916/provider-reconciliation-history/e7d0c9f5ca1e49e696e3e35802fa45a9/reconciliation.json",
+      "bytes": 11054,
+      "sha256": "f7ba17a2ca2aad5aaf1d3a9a23d4fbaf0e47fc9222af59c878fcf4f47de66b8b"
+    },
+    "originalMetadata": {
+      "path": "/workspace/scratch/da2dcf43800f/mermaid-integrator/conductor/tracks/diagram_usecase_20270102_78011916/provider-reconciliation-history/e7d0c9f5ca1e49e696e3e35802fa45a9/original-metadata.json",
+      "bytes": 662673,
+      "sha256": "70db6540511b9b7499c1ad89622c2daffabfa9c6c17da5440fcb9db0aed9728c"
+    },
+    "originalMetadataHashMatches": true,
+    "originalMetadataEqualsNativeCheckpoint": true,
+    "originalResponse": {
+      "path": "/workspace/scratch/da2dcf43800f/mermaid-integrator/conductor/provider-responses/e7d0c9f5ca1e49e696e3e35802fa45a9.json",
+      "bytes": 225572,
+      "sha256": "d404460005cf813a79068b8cf003f9b5acb34b08836d9d664ae71a2aa9577320"
+    },
+    "originalResponseHashMatches": true,
+    "originalProviderFileChecks": [
+      {
+        "path": "request.json",
+        "sha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+        "recordedHashMatches": true,
+        "nativeCheckpointBytesMatch": true
+      },
+      {
+        "path": "dispatch-6b3416d1-0651-4642-adc3-a3aa2a5be6a9.json",
+        "sha256": "dd1b30c6a257245d087ecea4132d77af5b81c17fff8b6051de805236848e4247",
+        "recordedHashMatches": true,
+        "nativeCheckpointBytesMatch": true
+      }
+    ],
+    "layout1ReceiptExists": false,
+    "attempt1": {
+      "schemaVersion": 1,
+      "status": "blocked",
+      "diagramAccepted": false,
+      "diagnostics": [
+        {
+          "code": "PROVIDER_CONTEXT_SUPERSEDED",
+          "message": "The externally completed layout-attempt-1 response was not consumed: the native context guard rejected the changed compound-fill browser contract. The request and response remain immutable. This response is conservatively charged within the unchanged five-attempt limit; a fresh request is required."
+        }
+      ],
+      "nativeRunId": 53260706250,
+      "providerResponseConsumed": false,
+      "reconciliation": "conductor/tracks/diagram_usecase_20270102_78011916/provider-reconciliation-history/e7d0c9f5ca1e49e696e3e35802fa45a9/reconciliation.json"
+    },
+    "attemptBudget": {
+      "maximum": 5,
+      "chargedSupersededResponse": 1,
+      "nextAttempt": 2,
+      "reset": false
+    },
+    "currentAttempts": {
+      "grammar": 1,
+      "layout": 1
+    },
+    "currentPendingAttempt": 2,
+    "pendingRequestMatchesExactBytes": true
+  },
+  "gateIntegrity": {
+    "files": [
+      {
+        "path": "scripts/conductor-agent-worker.py",
+        "sha256": "6a8e5affdcb60d7a4418f9aa072ff81afe705998df1917663a66c3920b6ae612",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "scripts/verify-production-acceptance.py",
+        "sha256": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "scripts/conductor-task.py",
+        "sha256": "28f7b125acfb30c094a99196e4efb152f1c598c1cea731cda75066050cf9df3c",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "scripts/verify-native-examples.py",
+        "sha256": "2f11dbf781e36bf1a68cf2158a95f61133c864cc73da2e8c5f08a46faf15b943",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+        "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts",
+        "sha256": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts",
+        "sha256": "2256830c62538e38b374c7c4da973dcf9af9099c558927006ebfc78301fe367a",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+        "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+        "sha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts",
+        "sha256": "e4ed59eb9f10e8f1f0dffdd94dc581c1edbfd3daab7da28942a1d4f7c5e1b71e",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+        "sha256": "411b09106e6db3219d03c887bef4c802470e5d49c1c2471937d7017c7d5c156c",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
+        "sha256": "7966b7dcaeb4594f0612408038db339e696a213fa0ae68f1e3b1aee0f87a1743",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
+        "sha256": "66caef6790f776586ff2fababc8ad537186af953b1d9022948e9f9fc823c4f38",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+        "sha256": "a4eadb0bbaa4ec80d7da549f17b86f0c73aafa458502fe580e85398780ecebd2",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "sha256": "e3e7252b38283aa356bb7e47fb26f99e2043523058118a693a8bf89eb3eb7c1e",
+        "sameAsCheckpoint": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts",
+        "sha256": "9742abd20cf60652bd359da3af03aa3da06b393716efb6bd0696210c0551e923",
+        "sameAsCheckpoint": true
+      }
+    ],
+    "phaseGates": {
+      "grammar": [
+        "ast",
+        "grammar",
+        "fuzz",
+        "isolation",
+        "diagram-tests"
+      ],
+      "layout": [
+        "ast",
+        "grammar",
+        "fuzz",
+        "isolation",
+        "config-types",
+        "diagram-tests",
+        "native-build",
+        "repository-types",
+        "candidate-build",
+        "geometry"
+      ],
+      "quality": [
+        "ast",
+        "grammar",
+        "fuzz",
+        "isolation",
+        "config-types",
+        "diagram-tests",
+        "native-build",
+        "repository-types",
+        "candidate-build",
+        "geometry",
+        "quality"
+      ]
+    },
+    "catalogTaskCount": 42,
+    "catalogChanges": [
+      {
+        "id": "T03-10",
+        "changedFields": [
+          "inputs"
+        ]
+      }
+    ],
+    "requiredCaptionCells": 8,
+    "captionCommands": [
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-default",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "default"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-dark",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "dark"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-forest",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "forest"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-neutral",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "neutral"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-default",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "default"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-dark",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "dark"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-forest",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "forest"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-neutral",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "neutral"
+      ]
+    ],
+    "manifest": {
+      "grammar": {
+        "adapter": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "cases": 1000,
+        "maxParseMs": 15,
+        "timeoutMs": 120000
+      },
+      "priorGrammarEqual": true,
+      "fixtureCount": 7,
+      "requiredLookThemeCells": 8,
+      "requiredMatrixCells": 56,
+      "securityInputCount": 3,
+      "priorSecurityInputsPreserved": true,
+      "priorFixtureChecks": [
+        {
+          "id": "01-basic-use-cases",
+          "present": true,
+          "sourceByteExact": true,
+          "minimumCountsNotLowered": true,
+          "originalExpectedLabelsPreserved": true,
+          "changedFields": [
+            "expectedLabels"
+          ]
+        },
+        {
+          "id": "02-system-boundaries",
+          "present": true,
+          "sourceByteExact": true,
+          "minimumCountsNotLowered": true,
+          "originalExpectedLabelsPreserved": true,
+          "changedFields": [
+            "expectedLabels",
+            "minNodes"
+          ]
+        },
+        {
+          "id": "06-uml-relationships",
+          "present": true,
+          "sourceByteExact": true,
+          "minimumCountsNotLowered": true,
+          "originalExpectedLabelsPreserved": true,
+          "changedFields": [
+            "expectedLabels"
+          ]
+        }
+      ],
+      "controllerOwnsBundleBinding": true
+    }
+  },
+  "assertionAudit": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/review-provider2-role3/assertion-counts.json",
+    "bytes": 2698,
+    "sha256": "418a3c5b2318eb9d107b6cf58845ce6cba127830e8d76b78cc78d760c63a4fe1"
+  },
+  "assertionReview": {
+    "changedSpecSourceCallSitesBefore": 134,
+    "changedSpecSourceCallSitesAfter": 269,
+    "sourceCountsAreNotRuntimeCounts": true,
+    "unmatchedPriorExpressions": [
+      "Equivalent bracket-to-dot __proto__ property access.",
+      "The invisible rectangle intersection expectation is replaced with real-paint four-direction checks, preserving footprint equality. This matches the explicit request and historical independent-layout-review.json."
+    ],
+    "historicalIndependentReview": {
+      "path": "/workspace/scratch/da2dcf43800f/mermaid-integrator/conductor/acceptance/usecase-receiving-20270102/actual-layout-provider/independent-layout-review.json",
+      "bytes": 10281,
+      "sha256": "82671542fc207816a782b66ba223115e8072c30accd9827a4d17afc1c876503f"
+    }
+  },
+  "nativeCheckpoint": {
+    "schemaVersion": 1,
+    "runId": 53263191262,
+    "runAttempt": 1,
+    "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+    "sourceCommit": "d356947f638d79f3aff28328df32d291184fd651",
+    "headCommit": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+    "name": "usecase",
+    "track": "diagram_usecase_20270102_78011916",
+    "status": "awaiting_provider",
+    "specificationSha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+  },
+  "currentTrack": {
+    "status": "awaiting_provider",
+    "phases": {
+      "context": "completed",
+      "grammar": "completed",
+      "layout": "awaiting_provider",
+      "quality": "pending"
+    },
+    "baselineSource": "1dae2e49f92d1349abedcad78015e37cc3da3430"
+  },
+  "finalEnvelopesObserved": [
+    {
+      "binding": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/response-envelope.json",
+        "bytes": 231776,
+        "sha256": "94be3c9fd20aeb894cfb6f1f3ed592acd7833e34ac9b0bb9aacd026ed99d6cb5"
+      },
+      "provider": {
+        "kind": "chatgpt-collaboration-agent",
+        "taskName": "/root/provider_layout2",
+        "model": "GPT-6 Astra Pro",
+        "modelRevision": null
+      },
+      "completedAt": "2027-01-02T07:49:01Z",
+      "schemaAndIdentityValid": true,
+      "responseMatchesDraftIncludingSummary": false,
+      "responseFilesEqualReviewedDraft": true,
+      "responseMatchesFinalProposalFile": true,
+      "workerCanonicalProposalSha256": "5bfdc4f105842a977b43a0f8c28cb95e8305c494aa3bfba7f7bfe07ace926c6b",
+      "providerMatchesDispatch": true,
+      "manifestChecks": {
+        "envelopeShaMatches": true,
+        "proposalShaMatches": true,
+        "canonicalShaMatches": true,
+        "fileCountMatches": true,
+        "fileHashMismatches": []
+      }
+    }
+  ],
+  "finalProposal": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/response-proposal.json",
+    "bytes": 231105,
+    "sha256": "3d05132d62587cadef6a7489f8b67f126a6036436296764df0f491c1a66549db"
+  },
+  "finalFileManifest": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/response-file-manifest.json",
+    "bytes": 8470,
+    "sha256": "a699f40678dad70da5995f913ec5475fcef73252215a3d6e15ec18876bee3627"
+  },
+  "completionProvenance": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/provider-layout2/completion-provenance.json",
+    "bytes": 2346,
+    "sha256": "b61df0c6655b007c2b73771462201452be21e456d2b65bb4cf456c77cb39e208"
+  },
+  "beforeEnvelopeAudit": {
+    "path": "/workspace/scratch/da2dcf43800f/evidence/review-provider2-role3/before-envelope-audit.json",
+    "bytes": 47664,
+    "sha256": "060fba79f048bd5ba3d0933b7cb99e6764e02ee065bf830ff42bfa209864ba91"
+  },
+  "developmentGeometryReport": {
+    "binding": {
+      "path": "/workspace/scratch/da2dcf43800f/provider-layout2/worktree/conductor/.runtime/provider-layout2/geometry-classic-default.json",
+      "bytes": 3526,
+      "sha256": "2e91f64707ed310d976189c95c848417306164a6a89c6c2496c1bbe0d40a547b"
+    },
+    "report": {
+      "schemaVersion": 1,
+      "gate": "svg-geometry",
+      "status": "pass",
+      "startedAt": "2027-01-02T07:43:46.596Z",
+      "finishedAt": "2027-01-02T07:45:17.823Z",
+      "diagnostics": [],
+      "measurements": {
+        "fixtures": [
+          {
+            "fixture": "01-basic-use-cases",
+            "nodes": 5,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Place order",
+              "Administrator",
+              "Customer",
+              "Browse catalog"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 4
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "nodes": 9,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "edges": 6,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "nodes": 5,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Apply coupon",
+              "Process payment",
+              "Person",
+              "Checkout"
+            ],
+            "edges": 4,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "03-actor-variants",
+            "nodes": 6,
+            "labels": 8,
+            "labelTexts": [
+              "Missing icon fallback",
+              "?",
+              "Normal actor",
+              "Hollow actor",
+              "Awesome actor",
+              "Manage catalog",
+              "Icon actor",
+              "?"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 6
+          },
+          {
+            "fixture": "08-json-table",
+            "nodes": 3,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 2
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "nodes": 4,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 3
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "nodes": 4,
+            "labels": 5,
+            "labelTexts": [
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 4
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof."
+      }
+    }
+  },
+  "reviewToolingCorrections": {
+    "preservedInitialAudit": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/review-provider2-role3/audit-initial.json",
+      "bytes": 36809,
+      "sha256": "846fbc2863987584f579897928139be5fd74ca6a900559019bc4f3e605bf3065"
+    },
+    "changes": [
+      "Use commandLabel to locate the initial storage-blocker log.",
+      "Compare original fixture source, expected-label preservation and nondecreasing counts; the proposal intentionally adds expectedLabels and raises system-boundary minNodes from 7 to 9.",
+      "Record newly arrived successful shared-shape development run separately from pending full sequential acceptance."
+    ]
+  },
+  "unqualified": [
+    "Real worker and controller receipt; schema validation is not consumption.",
+    "Successful 56-cell quality matrix and separate 8-cell actor-caption/documentation checks.",
+    "Complete ordered layout and quality phase gates, including full native build and repository types.",
+    "Fresh all-39 installed task qualification, final archived production admission and protected receiving."
+  ]
+}

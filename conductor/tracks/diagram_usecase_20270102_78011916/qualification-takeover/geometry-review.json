@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/qualification_audit",
+  "role": "independent source and evidence receiving review",
+  "reviewedAt": "2027-01-02T07:26:59.168501+00:00",
+  "head": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "comparisonBase": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "checksPassed": 14,
+  "checkCount": 14,
+  "checks": [
+    {
+      "check": "delivered_patch_bytes",
+      "pass": true,
+      "patches": [
+        {
+          "patch": "geometry-code.patch",
+          "sha256": "2ca28b48c1e2269675449dbffe6c3efc0d55d4f746080f5f3ba215fade8aaca2",
+          "matches": true
+        },
+        {
+          "patch": "geometry-docs.patch",
+          "sha256": "793d9bc37d4eb008da535b4f5acaea510822f55da46c74382d531a95cf65b4be",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "check": "all_three_applied_files_and_preimages_match",
+      "pass": true,
+      "files": [
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+          "sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+          "matchesDelivered": true,
+          "matchesFrozen": true,
+          "preimageSha256": "5ae127e53eada32169f8917516ef864d3870a6706ca7fb90431a9dd24abbc03e",
+          "preimageMatches": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+          "sha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+          "matchesDelivered": true,
+          "matchesFrozen": true,
+          "preimageSha256": "02e4ba670e532bdeea8fa5f97e1be69deda8454aa1a57dc320b9717e2ab6b0b4",
+          "preimageMatches": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+          "sha256": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e",
+          "matchesDelivered": true,
+          "matchesFrozen": true,
+          "preimageSha256": "28faf989d0c1a40cb19f0eda397832124bfb680ab8e6afefd3aae424990f10e7",
+          "preimageMatches": true
+        }
+      ]
+    },
+    {
+      "check": "all_indexed_evidence_bytes",
+      "pass": true,
+      "indexedFiles": 583,
+      "failures": [],
+      "indexSha256": "27a4ffb74cca374df29bfeb60553f8bb1e09fd5430b0ddaefb02dd4e44e147ff"
+    },
+    {
+      "check": "frozen_final_source_manifest",
+      "pass": true,
+      "sourceFiles": 69,
+      "sha256": "6c535319225516720de04cd0ecc1e338123fefc5e3832ce479544549afd27a9c",
+      "failures": []
+    },
+    {
+      "check": "original_test_bytes_and_assertions_preserved",
+      "pass": true,
+      "files": [
+        {
+          "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+          "originalBytesPreservedInOrder": true,
+          "insertedBlocks": 1
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+          "originalBytesPreservedInOrder": true,
+          "insertedBlocks": 1
+        }
+      ]
+    },
+    {
+      "check": "prior_classifier_thresholds_and_native_dependencies_preserved",
+      "pass": true,
+      "samplerPrefixIncludingPriorClassifierUnchanged": true,
+      "files": [
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+          "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+          "matchesFrozen": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+          "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+          "matchesFrozen": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+          "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc",
+          "matchesFrozen": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+          "sha256": "a4eadb0bbaa4ec80d7da549f17b86f0c73aafa458502fe580e85398780ecebd2",
+          "matchesFrozen": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/package.json",
+          "sha256": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415",
+          "matchesFrozen": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/package-lock.json",
+          "sha256": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c",
+          "matchesFrozen": true
+        }
+      ],
+      "limits": {
+        "endpointTolerancePx": 2,
+        "approximationEnvelopePx": 0.1,
+        "fillRegionPoints": 4096,
+        "newDependencies": false
+      }
+    },
+    {
+      "check": "native_chromium_125_test_receipt",
+      "pass": true,
+      "tests": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "27699b89540dc2425bacac2f6c4d732f9f5e7402c30390b651a8a8e1ffe9d3b8",
+      "reportSha256": "75807d151141f3a7c3895535aea042f9bc51f17dfe6154011a3eecdcfe8ab29d",
+      "browser": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+      "browserSha256": "24eb0a14de64ab0c9c2e283a5512ca817db64af8fd853cdb4d818f19a8e23b9b"
+    },
+    {
+      "check": "prior_109_cases_retained_with_16_additions",
+      "pass": true,
+      "redSelectedPassed": 2,
+      "redSelectedFailed": 11,
+      "redIntentionallyUnselected": 109
+    },
+    {
+      "check": "native_eight_row_probe_is_bound_and_fail_closed",
+      "pass": true,
+      "rows": 8,
+      "uniqueCases": 4,
+      "repeatCount": 2,
+      "sameImplementationRepeated": true,
+      "reportSha256": "78640ba25d815044f18578748c3c6f922637f0288dc598811080b617e9560002",
+      "logSha256": "fbe30e3979199964e57a78c1f13f128bef5e7fec547a503055e6fffcbb9660a6",
+      "sampledModulesMatchDeliveredSource": true,
+      "summary": [
+        {
+          "case": "ordinary-fill-positive-control",
+          "snapshot": "combined-repeat-1",
+          "rejected": false,
+          "silentOmission": false
+        },
+        {
+          "case": "serialized-point-collapse-real-fill",
+          "snapshot": "combined-repeat-1",
+          "rejected": true,
+          "silentOmission": false
+        },
+        {
+          "case": "serialized-point-collapse-real-round-stroke",
+          "snapshot": "combined-repeat-1",
+          "rejected": true,
+          "silentOmission": false
+        },
+        {
+          "case": "zero-width-stroke-retains-fill",
+          "snapshot": "combined-repeat-1",
+          "rejected": false,
+          "silentOmission": false
+        },
+        {
+          "case": "ordinary-fill-positive-control",
+          "snapshot": "combined-repeat-2",
+          "rejected": false,
+          "silentOmission": false
+        },
+        {
+          "case": "serialized-point-collapse-real-fill",
+          "snapshot": "combined-repeat-2",
+          "rejected": true,
+          "silentOmission": false
+        },
+        {
+          "case": "serialized-point-collapse-real-round-stroke",
+          "snapshot": "combined-repeat-2",
+          "rejected": true,
+          "silentOmission": false
+        },
+        {
+          "case": "zero-width-stroke-retains-fill",
+          "snapshot": "combined-repeat-2",
+          "rejected": false,
+          "silentOmission": false
+        }
+      ]
+    },
+    {
+      "check": "probe_body_preserved_except_evidence_directory",
+      "pass": true,
+      "changes": [
+        {
+          "tag": "replace",
+          "before": [
+            "const evidence = '/workspace/scratch/da2dcf43800f/evidence/review-role2';"
+          ],
+          "after": [
+            "const evidence = \"/workspace/scratch/da2dcf43800f/evidence/geometry-repair/retained-probe-green\";"
+          ]
+        }
+      ],
+      "originalSha256": "ed028bda44dc9117a3428f7599262971c0495ad34de3fc1e958ebb55e74fde00",
+      "adaptedSha256": "9a354dced28aafbbe016daee4d767b8124cafa85ef0c8b7412566bd5004b7901"
+    },
+    {
+      "check": "final_typecheck_and_format_bound_to_source",
+      "pass": true,
+      "receipts": [
+        {
+          "check": "typecheck",
+          "exitCode": 0,
+          "sourceMatches": true,
+          "logMatches": true,
+          "sourceUnchanged": true,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "check": "format",
+          "exitCode": 0,
+          "sourceMatches": true,
+          "logMatches": true,
+          "sourceUnchanged": true,
+          "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+        }
+      ]
+    },
+    {
+      "check": "failed_and_unexecuted_attempts_retained",
+      "pass": true,
+      "records": [
+        {
+          "receipt": "red-execution.json",
+          "exitCode": 1,
+          "sha256": "0044ada3bc7d249a3f1a076cd1fc5c0519d3ed02d73b9c7009c8be60355172f9"
+        },
+        {
+          "receipt": "red-width-execution.json",
+          "exitCode": 1,
+          "sha256": "5b0c8e90b97c013722a1e8c028fd861ac3fa99be483ea86eae0d27580dfb4379"
+        },
+        {
+          "receipt": "red-control-execution.json",
+          "exitCode": 1,
+          "sha256": "05e6e49cad610ee5c7ea8ad9ea14a1c48eb4168eee2409784d964fda3a175a0d"
+        },
+        {
+          "receipt": "red-marker-execution.json",
+          "exitCode": 1,
+          "sha256": "ad54ea4a2e26d9fc035c1a2e1299ffad262cf95b8bb96aaf398a299a4260b0f8"
+        },
+        {
+          "receipt": "red-control-lock-timeout-execution.json",
+          "exitCode": 75,
+          "sha256": "7ab42b476d79258200e8b95b49fb79a380963872878a2791c737e922143175a2"
+        },
+        {
+          "receipt": "green-lock-timeout-execution.json",
+          "exitCode": 75,
+          "sha256": "60973acdcda713b18abedd76f16899a4c8e5ce11519da0ffc0b8bc05cffca410"
+        },
+        {
+          "receipt": "green-attempt-1-execution.json",
+          "exitCode": 1,
+          "sha256": "8c6986eb44bccb7e487dfa1c28493e60f669200da9d88f361789705eace93ae7"
+        },
+        {
+          "receipt": "format-pre-format-execution.json",
+          "exitCode": 1,
+          "sha256": "88b26577971b73eb07b4b24da9e93a67356e232f0e290d26618b873b87e69d21"
+        }
+      ],
+      "note": "Two exit75 lock timeouts are unexecuted; the125-case attempt1 had124 passes and1 failure, retained without acceptance."
+    },
+    {
+      "check": "integrated_python_closes_helper_source_age_finding",
+      "pass": true,
+      "tests": 172,
+      "helperCases": 5,
+      "logSha256": "a0df878fc962dabb4cc49bbe97fdd7c2b904095216b17a8755b1907b5b34cf8c",
+      "receiptSha256": "a60e42363386eb73dae4b61bc4a5fa5b08dc9588d00ea4af445e94d235735c43",
+      "files": [
+        {
+          "path": "tests/test_captured_manifest.py",
+          "sha256": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        },
+        {
+          "path": "tests/test_synthesis_workflow.py",
+          "sha256": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        },
+        {
+          "path": ".github/workflows/mermaid-conductor-acceptance.yml",
+          "sha256": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        },
+        {
+          "path": "conductor/task-catalog.json",
+          "sha256": "b26e5d69a5a06234a81407a0a543d36ceb365fb5142f3de59be7c26c6af51e53",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        },
+        {
+          "path": "conductor/tasks/T03-10.md",
+          "sha256": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts",
+          "sha256": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+          "sha256": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        },
+        {
+          "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+          "sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+          "stableDuringRun": true,
+          "matchesCurrent": true
+        }
+      ]
+    },
+    {
+      "check": "pending_request2_guide_and_request_retained",
+      "pass": true,
+      "guideSha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+      "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7"
+    }
+  ],
+  "verdict": "signed_off_bounded_geometry_receiving",
+  "productionAcceptance": false,
+  "priorHelperSourceAgeFindingResolved": true,
+  "reviewerExecutionScope": "Only read-only source, byte/hash and report consistency audit. No native tests, provider/controller, browser runs, CI triggers or source/ref writes."
+}

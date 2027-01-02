@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2027-01-02T08:17:41.058763+00:00",
+  "reviewer": "/root/provider2_review_provenance",
+  "verdict": "Actual materialized union passes the read-only provenance and preservation audit; fresh native qualification remains required.",
+  "productionAcceptance": false,
+  "base": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "incomingCommit": "9827fe24fe7c2d710c63667ea1fc26445fabe1cc",
+  "incomingTree": "0ffe60fbddd4c01f297ee6f3bac985eeddfe785e",
+  "preparedTree": "837df1115747ae9212ffece9bcc7d4c08005365d",
+  "actualHead": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "comparison": {
+    "remoteChangedFiles": 88,
+    "remoteEvidenceFiles": 79,
+    "preparedFiles": 44,
+    "overlap": [
+      "conductor/provider-responses/22fe1e36cb5e47778eb21e5f4598b17c.json",
+      "conductor/synthesis-control.json",
+      "conductor/task-catalog.json"
+    ],
+    "incomingNonoverlapCount": 85,
+    "incomingNonoverlapMismatches": []
+  },
+  "request": {
+    "sha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+    "fileCount": 49,
+    "currentPreconditionMismatches": [],
+    "incomingPreconditionMismatches": [],
+    "metadataByteExactToBase": true,
+    "pendingAttempt": 2,
+    "attempts": {
+      "grammar": 1,
+      "layout": 1
+    },
+    "embeddedRequestByteExact": true,
+    "contextFiles": [
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts",
+        "sha256": "e4ed59eb9f10e8f1f0dffdd94dc581c1edbfd3daab7da28942a1d4f7c5e1b71e",
+        "baseExact": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+        "baseExact": true
+      },
+      {
+        "path": "conductor/code_styleguides/d3-rough-renderer.md",
+        "sha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+        "baseExact": true
+      },
+      {
+        "path": "conductor/ast-contracts.json",
+        "sha256": "c298e06b06825febca286d7ba915547cbee579ecd68c5a4e2a0869861c266431",
+        "baseExact": true
+      }
+    ]
+  },
+  "control": {
+    "sha256": "954bb7b64b794fb7fc03a5b854c5e442dd5c82490704a69b1921c22aa660eb52",
+    "sameAsIncoming": true,
+    "sameAsPrepared": true
+  },
+  "responses": {
+    "incomingSha256": "a0df1e0415e18004f910f127cd7be8a0bc1cbb676457ce2109985a1522fabf1c",
+    "preparedSha256": "94be3c9fd20aeb894cfb6f1f3ed592acd7833e34ac9b0bb9aacd026ed99d6cb5",
+    "canonicalMatchesPrepared": true,
+    "historicalCopyPath": "conductor/tracks/diagram_usecase_20270102_78011916/qualification-takeover/competing-response-9827.json",
+    "historicalCopyByteExact": true,
+    "incomingProvider": {
+      "kind": "chatgpt-collaboration-agent",
+      "taskName": "/root/layout_provider2",
+      "model": "GPT-6 Astra Pro",
+      "modelRevision": null
+    },
+    "preparedProvider": {
+      "kind": "chatgpt-collaboration-agent",
+      "taskName": "/root/provider_layout2",
+      "model": "GPT-6 Astra Pro",
+      "modelRevision": null
+    },
+    "incomingFiles": 27,
+    "preparedFiles": 28,
+    "commonFileDifferences": [],
+    "missingFromIncoming": [
+      "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts"
+    ]
+  },
+  "catalog": {
+    "count": 42,
+    "actualChangedObjects": [
+      "T03-09",
+      "T03-10"
+    ],
+    "unionObjectMismatches": [],
+    "other40Unchanged": true,
+    "T03-09OriginalCommandsRetained": {
+      "verify": true,
+      "requireTestsRunFor": true
+    },
+    "T03-09CommandCount": 9,
+    "T03-09DependenciesUnchanged": true,
+    "T03-09TestFirstUnchanged": true,
+    "captionCells": 8
+  },
+  "supportChecks": [
+    {
+      "path": "packages/examples/src/example.spec.ts",
+      "sha256": "f46d774997dd6e370bd8dde66195746a80aaca199eaaa214b0693b2f54d7657b",
+      "incomingExact": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "sha256": "0cda5a5321011491ddce0a163bfbac8e10e248380927ac3d1043c3329c193c1a",
+      "incomingExact": true
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.ts",
+      "sha256": "f0c6226c346f1cbcb01f274c6ad52a5df9d0585ece66cdd0759d5b4e2561013a",
+      "incomingExact": true
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+      "sha256": "3df7603ae7f7ba3898779d28c83c80b229a74325df0b3e89c833d1948213641a",
+      "incomingExact": true
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+      "incomingExact": true
+    }
+  ],
+  "preparedSourceChecks": [
+    {
+      "path": ".github/workflows/mermaid-conductor-acceptance.yml",
+      "expectedSha256": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+      "actualSha256": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+      "match": true
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "expectedSha256": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+      "actualSha256": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
+      "expectedSha256": "4a2d8ad954b2b1257de1267b03d7a910ee82cecdf1313c52f54d792c2ed5934d",
+      "actualSha256": "4a2d8ad954b2b1257de1267b03d7a910ee82cecdf1313c52f54d792c2ed5934d",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+      "expectedSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+      "actualSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "expectedSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "actualSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+      "expectedSha256": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75",
+      "actualSha256": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts",
+      "expectedSha256": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a",
+      "actualSha256": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "expectedSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+      "actualSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts",
+      "expectedSha256": "51ccae2905c85aa9a31b82a89adcbaea508a118af1d3093a745243538f95297c",
+      "actualSha256": "51ccae2905c85aa9a31b82a89adcbaea508a118af1d3093a745243538f95297c",
+      "match": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+      "expectedSha256": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e",
+      "actualSha256": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e",
+      "match": true
+    },
+    {
+      "path": "tests/test_captured_manifest.py",
+      "expectedSha256": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c",
+      "actualSha256": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c",
+      "match": true
+    },
+    {
+      "path": "tests/test_synthesis_workflow.py",
+      "expectedSha256": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac",
+      "actualSha256": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac",
+      "match": true
+    }
+  ],
+  "criticalGuardChecks": [
+    {
+      "path": "scripts/conductor-agent-worker.py",
+      "baseExact": true
+    },
+    {
+      "path": "scripts/conductor-task.py",
+      "baseExact": true
+    },
+    {
+      "path": "scripts/verify-production-acceptance.py",
+      "baseExact": true
+    },
+    {
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "baseExact": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+      "baseExact": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "baseExact": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts",
+      "baseExact": true
+    }
+  ],
+  "workflowRunObservation": {
+    "id": 53270118872,
+    "status": "queued",
+    "conclusion": null,
+    "head_sha": "9827fe24fe7c2d710c63667ea1fc26445fabe1cc",
+    "head_branch": "conductor/production-completion-usecase-20270102",
+    "event": "push",
+    "created_at": "2027-01-02T08:07:10Z",
+    "updated_at": "2027-01-02T08:07:10Z",
+    "html_url": "https://github.com/edithatogo/mermaid/actions/runs/53270118872"
+  },
+  "sharedSupportAssessment": [
+    "Existing integration assertions/fixtures retained; changes are additive setup and restoration only.",
+    "Helper supplies missing JSDOM methods on the selected SVG realm and restores descriptors and host computed-style function.",
+    "Explicit paint values are preserved; the new three-case helper spec covers restoration, existing methods and defaults.",
+    "Unit-circle stand-ins are structural test support, never Chromium geometry evidence.",
+    "T03-09 requires the helper regression within the existing integration invocation; all native build/type and T03-10 browser/caption gates remain."
+  ],
+  "requiredNext": [
+    "Publish only as an ordinary descendant of 9827 with the existing source lease; retain both ancestral histories.",
+    "Retain queued/run53270118872 only against its exact9827 source and competing27-file response, never as acceptance of this union.",
+    "Run focused contracts and full native ordered/all-39 qualification on the final union."
+  ],
+  "scope": "No tests, builds, browsers, providers or mutations to remote/worktrees. Only review evidence written."
+}

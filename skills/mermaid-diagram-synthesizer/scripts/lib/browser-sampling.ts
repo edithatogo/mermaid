@@ -596,8 +596,16 @@ export function sampleGeometry(
         throw new Error(`Composite ${id} contains non-geometric paint.`);
       }
       const style = getComputedStyle(element);
+      if (
+        [style.markerStart, style.markerMid, style.markerEnd].some((marker) => marker !== 'none')
+      ) {
+        unsupported.push('Composite marker paint needs an explicit measured geometry adapter.');
+      }
       const filled = visiblePaint(style.fill, opacity(element, 'fillOpacity'));
-      const stroked = visiblePaint(style.stroke, opacity(element, 'strokeOpacity'));
+      // A computed zero width paints no stroke, even with an inherited stroke color.
+      let stroked =
+        Number.parseFloat(style.strokeWidth) !== 0 &&
+        visiblePaint(style.stroke, opacity(element, 'strokeOpacity'));
       if (!filled && !stroked) {
         continue;
       }
@@ -618,7 +626,7 @@ export function sampleGeometry(
       const similarity =
         Math.abs(scaleX - scaleY) <= 1e-6 * Math.max(scaleX, scaleY) &&
         Math.abs(matrix.a * matrix.c + matrix.b * matrix.d) <= 1e-6 * scaleX * scaleY;
-      let strokeWidthPx = Number.parseFloat(style.strokeWidth) * scaleX;
+      const strokeWidthPx = Number.parseFloat(style.strokeWidth) * scaleX;
       if (
         stroked &&
         (!similarity ||
@@ -633,12 +641,8 @@ export function sampleGeometry(
         unsupported.push(
           `Composite ${id} stroke requires a similarity transform, solid dash-free paint, round caps/joins and positive width.`
         );
-        strokeWidthPx = Number.isFinite(strokeWidthPx) && strokeWidthPx > 0 ? strokeWidthPx : 1;
-      }
-      if (
-        [style.markerStart, style.markerMid, style.markerEnd].some((marker) => marker !== 'none')
-      ) {
-        unsupported.push('Composite marker paint needs an explicit measured geometry adapter.');
+        // Retain actual fill, but do not manufacture a measured stroke for unsupported paint.
+        stroked = false;
       }
       const geometries: {
         geometry: SVGGeometryElement;
@@ -693,6 +697,9 @@ export function sampleGeometry(
       }
       const elementParts: PaintedGeometryPart[] = [];
       for (const [subpath, { geometry, closed, canFill, path }] of geometries.entries()) {
+        if (!stroked && !(filled && canFill)) {
+          continue;
+        }
         const rect = geometry instanceof SVGRectElement ? geometry.getBBox() : undefined;
         if (
           rect &&
@@ -731,6 +738,9 @@ export function sampleGeometry(
             points = points.slice(0, -1);
           }
           if (points.length < 2) {
+            unsupported.push(
+              `Composite ${id} computed path collapsed to a point; native paint cannot be certified.`
+            );
             continue;
           }
         } else if (sharpRectangle) {
@@ -756,6 +766,9 @@ export function sampleGeometry(
             throw new Error(`Composite ${id} has invalid path length.`);
           }
           if (length === 0) {
+            unsupported.push(
+              `Composite ${id} reconstructed path collapsed to zero length; native paint cannot be certified.`
+            );
             continue;
           }
           const scaleBound = Math.hypot(matrix.a, matrix.b, matrix.c, matrix.d);

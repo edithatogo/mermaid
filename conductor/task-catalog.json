@@ -1559,7 +1559,10 @@
         "tests/test_native_example_binding.py",
         "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
         "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
-        "packages/mermaid/src/docs/syntax/usecase.md"
+        "packages/mermaid/src/docs/syntax/usecase.md",
+        "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+        "tests/test_captured_manifest.py"
       ],
       "bundleManifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
       "testFirst": [

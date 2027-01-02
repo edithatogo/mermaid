@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scope": "Integrated native Python contract/workflow regression suite after receiving repairs",
+  "observedBeforeDispatchUtc": "2027-01-02 07:16:43 UTC",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/da2dcf43800f/mermaid-integrator",
+  "exitCode": 0,
+  "elapsedSeconds": 256.627160101998,
+  "sourceBefore": {
+    "tests/test_captured_manifest.py": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c",
+    "tests/test_synthesis_workflow.py": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+    "conductor/task-catalog.json": "b26e5d69a5a06234a81407a0a543d36ceb365fb5142f3de59be7c26c6af51e53",
+    "conductor/tasks/T03-10.md": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+    "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a",
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77"
+  },
+  "sourceAfter": {
+    "tests/test_captured_manifest.py": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c",
+    "tests/test_synthesis_workflow.py": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+    "conductor/task-catalog.json": "b26e5d69a5a06234a81407a0a543d36ceb365fb5142f3de59be7c26c6af51e53",
+    "conductor/tasks/T03-10.md": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+    "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a",
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77"
+  },
+  "log": "/workspace/scratch/da2dcf43800f/evidence/takeover/integrated-python.log",
+  "logSha256": "a0df878fc962dabb4cc49bbe97fdd7c2b904095216b17a8755b1907b5b34cf8c",
+  "productionAcceptance": false
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "providerKind": "chatgpt-collaboration-agent",
+  "taskName": "/root/provider_layout2",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "observedAfterSpawnUtc": "2027-01-02T07:21:00Z",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "requestPath": "/workspace/scratch/da2dcf43800f/evidence/request2-native/extracted/runtime/provider-requests/22fe1e36cb5e47778eb21e5f4598b17c/request.json",
+  "sourceCheckpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "scope": "Actual deferred layout synthesis for request2; prior response used only as reference",
+  "productionAcceptance": false
+}

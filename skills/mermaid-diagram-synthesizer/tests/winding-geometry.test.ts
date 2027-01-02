@@ -388,6 +388,58 @@ describe('actual browser nonzero winding paint', () => {
       )
     ).toBe(true);
   });
+  it.each([
+    {
+      name: 'cubic fill',
+      path: 'M 100 100 C 100.0002 100 100.0002 100.0002 100 100.0002 Z',
+      attributes: 'stroke="none"',
+      stroke: false,
+    },
+    {
+      name: 'cubic round stroke',
+      path: 'M 100 100 C 100.0002 100 100.0002 100.0002 100 100.0002 Z',
+      attributes: 'style="fill:none" stroke="black" stroke-width="2"',
+      stroke: true,
+    },
+    {
+      name: 'native-sampled fill',
+      path: 'M 100 100 H 100.0002 V 100.0002 H 100 Z',
+      attributes: 'stroke="none"',
+      stroke: false,
+    },
+    {
+      name: 'native-sampled round stroke',
+      path: 'M 100 100 H 100.0002 V 100.0002 H 100 Z',
+      attributes: 'style="fill:none" stroke="black" stroke-width="2"',
+      stroke: true,
+    },
+  ])(
+    'fails closed when computed serialization collapses actual $name to a point',
+    async (entry) => {
+      const result = await sample(
+        markup(
+          entry.path,
+          '<rect x="20" y="20" width="40" height="40" fill="black"/>',
+          entry.attributes
+        )
+      );
+      const native = await page.locator('#paint').evaluate((element, stroke) => {
+        const geometry = element as SVGGeometryElement;
+        return {
+          length: geometry.getTotalLength(),
+          painted: stroke
+            ? geometry.isPointInStroke(new DOMPoint(100.5, 100.0001))
+            : geometry.isPointInFill(new DOMPoint(100.00005, 100.0001)),
+        };
+      }, entry.stroke);
+      expect(native.length).toBeGreaterThan(0);
+      expect(native.painted).toBe(true);
+      expect(result.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+      expect(
+        auditGeometry(result, fixture).some((diagnostic) => /UNSUPPORTED/.test(diagnostic.code))
+      ).toBe(true);
+    }
+  );
   it('fails closed when computed coordinate precision alone exceeds the allowed envelope', async () => {
     await expect(
       sample(

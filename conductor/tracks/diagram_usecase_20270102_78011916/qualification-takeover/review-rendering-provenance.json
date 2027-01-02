@@ -1,0 +1,35 @@
+{
+  "scope": "Repository Markdown projections of original independent reviews; original evidence remains verbatim outside this checkout",
+  "files": [
+    {
+      "publishedPath": "capture-binding-review.md",
+      "beforeFormattingSha256": "0423d0a96ba9904aa94bc3372188140bd68627cf25fa9359a22708a3c50b4ec3",
+      "publishedSha256": "0423d0a96ba9904aa94bc3372188140bd68627cf25fa9359a22708a3c50b4ec3"
+    },
+    {
+      "publishedPath": "geometry-review.md",
+      "beforeFormattingSha256": "143c450f8eaa82567171dc08fa49fb50908d62c8459a4423a74dc0730f060aba",
+      "publishedSha256": "dc3957c7b132d7708e3875c943ea62b3104e448a3f6624feb0ef22e53ef39ea9"
+    },
+    {
+      "publishedPath": "native-feedback-review.md",
+      "beforeFormattingSha256": "54cde50351d565a8164a0d2fb2efc8e0d9cc73afae808bada0ecf529c6a3e248",
+      "publishedSha256": "2c4c00e1b353017c78c2f962471735b35779c28bdeee59a36490ab3ad2f0af0d"
+    },
+    {
+      "publishedPath": "provider-role1.md",
+      "beforeFormattingSha256": "8d128e04a1e7e0183b979e4610aafc5ad836359de1add450e7e85b3e8acf328b",
+      "publishedSha256": "fefda77491bbd831b864e1aa60614921d2aac4706b25ca09eb0d5b32feeb0038"
+    },
+    {
+      "publishedPath": "provider-role2.md",
+      "beforeFormattingSha256": "8fd466515c74988117607b2ebe239b37aa81fcb441dd79988c207bf864fc5c99",
+      "publishedSha256": "d37fbea5ef5bbc419a2d693a52bb0e2f6b6356d5ed3a0099be21be94df87274c"
+    },
+    {
+      "publishedPath": "provider-role3.md",
+      "beforeFormattingSha256": "2955a82d3e1c1c30cc5a3b9c3a6c75a267328f4a51b53f61ff2a0fda422e6c86",
+      "publishedSha256": "6e3171d76cb587792bccd1f0a8928bed6e965c01b2ba74a04ebdf67198a68343"
+    }
+  ]
+}

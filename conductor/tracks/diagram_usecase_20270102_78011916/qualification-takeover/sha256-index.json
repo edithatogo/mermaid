@@ -1,0 +1,167 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 8180,
+    "sha256": "765f3eaf2ac06d3575a2249e69993ef701eea09da5a3370f1e4972d9100d4ce5"
+  },
+  {
+    "path": "capture-binding-review.md",
+    "bytes": 4191,
+    "sha256": "0423d0a96ba9904aa94bc3372188140bd68627cf25fa9359a22708a3c50b4ec3"
+  },
+  {
+    "path": "competing-response-9827.json",
+    "bytes": 224945,
+    "sha256": "a0df1e0415e18004f910f127cd7be8a0bc1cbb676457ce2109985a1522fabf1c"
+  },
+  {
+    "path": "external-merge-reconciliation.json",
+    "bytes": 1175,
+    "sha256": "53634f4f46b486db0cdd6b7f6e3454fb5e14ab8683d5c362b62e0582c625e956"
+  },
+  {
+    "path": "geometry-qualification.json",
+    "bytes": 6647,
+    "sha256": "5a0cc748c96ff7b42b1f83d67733d145fc1d96952425b8c657c7466c7e7146d1"
+  },
+  {
+    "path": "geometry-review.json",
+    "bytes": 13341,
+    "sha256": "d8f2e10cf3568aba48b7b73803040b877c0adf1b7ad7622f4784a3974f7d1268"
+  },
+  {
+    "path": "geometry-review.md",
+    "bytes": 6613,
+    "sha256": "dc3957c7b132d7708e3875c943ea62b3104e448a3f6624feb0ef22e53ef39ea9"
+  },
+  {
+    "path": "native-feedback-review.md",
+    "bytes": 2637,
+    "sha256": "2c4c00e1b353017c78c2f962471735b35779c28bdeee59a36490ab3ad2f0af0d"
+  },
+  {
+    "path": "provider-capture-freshness.json",
+    "bytes": 688,
+    "sha256": "6e00c31b74c4c1150f6572652ed8a3a61487ee8def48133aa2477f3ee8408af8"
+  },
+  {
+    "path": "provider-capture.json",
+    "bytes": 19940,
+    "sha256": "38ac744b183b78e54d71cb68ccd7bcef0323c5e5dc3ac87ff5fa1bf8df81811b"
+  },
+  {
+    "path": "provider-completion.json",
+    "bytes": 2346,
+    "sha256": "b61df0c6655b007c2b73771462201452be21e456d2b65bb4cf456c77cb39e208"
+  },
+  {
+    "path": "provider-dispatch.json",
+    "bytes": 715,
+    "sha256": "27f2e195e7d7f626bc8f520a6c6be57e3c361a1dfb18afbea0efa945dfbc9000"
+  },
+  {
+    "path": "provider-format.json",
+    "bytes": 22162,
+    "sha256": "21f43e74d8cce7ff5ddfa34c49b6cb90e9864af0551e93581ea7ec90b2cf6f25"
+  },
+  {
+    "path": "provider-geometry.json",
+    "bytes": 20031,
+    "sha256": "a96a0353028f2f36cd1e076a00527f382a01d3cdbbad6051b5a09da964e9354a"
+  },
+  {
+    "path": "provider-native-diagram.json",
+    "bytes": 19895,
+    "sha256": "bfc7e691032e513109349d4d3c43321188b568d320c81966989463265119f37e"
+  },
+  {
+    "path": "provider-native-shapes.json",
+    "bytes": 20544,
+    "sha256": "11a82b077dbf35eca8a9968238eded6feb6fe31124c63e918c3c1b195c24619e"
+  },
+  {
+    "path": "provider-response-files.json",
+    "bytes": 8470,
+    "sha256": "a699f40678dad70da5995f913ec5475fcef73252215a3d6e15ec18876bee3627"
+  },
+  {
+    "path": "provider-role1.json",
+    "bytes": 21620,
+    "sha256": "fe9fc7798d7ee546a532ab07bb74b5d9ade2873851694d3d4435c7fd5933c6c8"
+  },
+  {
+    "path": "provider-role1.md",
+    "bytes": 11247,
+    "sha256": "fefda77491bbd831b864e1aa60614921d2aac4706b25ca09eb0d5b32feeb0038"
+  },
+  {
+    "path": "provider-role2.json",
+    "bytes": 37868,
+    "sha256": "f5d238d4b4279c5c243262b2b57a9e1c41cb8bbe5c25731ee8cb6ac6e188cda6"
+  },
+  {
+    "path": "provider-role2.md",
+    "bytes": 8882,
+    "sha256": "d37fbea5ef5bbc419a2d693a52bb0e2f6b6356d5ed3a0099be21be94df87274c"
+  },
+  {
+    "path": "provider-role3.json",
+    "bytes": 50922,
+    "sha256": "e5267a166eab65e6745a8533a14b93ff609a43a9d93798426497bd567a6e4307"
+  },
+  {
+    "path": "provider-role3.md",
+    "bytes": 9373,
+    "sha256": "6e3171d76cb587792bccd1f0a8928bed6e965c01b2ba74a04ebdf67198a68343"
+  },
+  {
+    "path": "python-suite.log",
+    "bytes": 29808,
+    "sha256": "a0df878fc962dabb4cc49bbe97fdd7c2b904095216b17a8755b1907b5b34cf8c"
+  },
+  {
+    "path": "python-suite.receipt.json",
+    "bytes": 2605,
+    "sha256": "a60e42363386eb73dae4b61bc4a5fa5b08dc9588d00ea4af445e94d235735c43"
+  },
+  {
+    "path": "request2-preconditions.json",
+    "bytes": 14430,
+    "sha256": "921e1a9d64130cdbb4a90d8bec8faec37d0aec7a17451a9d7f8065ba74f19122"
+  },
+  {
+    "path": "restored-continuation-reconciliation.json",
+    "bytes": 21595,
+    "sha256": "b2dafc64635d0982e40077e6f4989f0c2caf77bad9ec9f9eccff1adaaf59652f"
+  },
+  {
+    "path": "restored-union-contracts.metadata-correction.json",
+    "bytes": 728,
+    "sha256": "591c1b52db9412ce3f8cdc797f18baf0b9c1ecda4bdd38d9c01b15f709d70d76"
+  },
+  {
+    "path": "restored-union-contracts.receipt.json",
+    "bytes": 2547,
+    "sha256": "1ceb1a1b3ee2a11f615d61b17d3372ea1e6d06d4d5d3e2074ee8378a217ef98a"
+  },
+  {
+    "path": "restored-union-independent-audit.json",
+    "bytes": 10468,
+    "sha256": "3d329e26164a3ad16068da26b3011611d7540919954c839ba06dcc8ed2e34ace"
+  },
+  {
+    "path": "review-rendering-provenance.json",
+    "bytes": 1667,
+    "sha256": "aae3e43411ef599314e515fc992d47f8f49c89b28d3198993ced05fe658ccce2"
+  },
+  {
+    "path": "source-manifest.json",
+    "bytes": 2534,
+    "sha256": "89a9c98fbc7308877f43f170d42e74cfc01ff8c5669acd623380e7b1d30eaaf6"
+  },
+  {
+    "path": "typecheck.receipt.json",
+    "bytes": 1908,
+    "sha256": "bfd717f11eef26461fea3946f558e8a2f0fce6e48bd43e47a069c091e72b1754"
+  }
+]

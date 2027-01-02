@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "scope": "Timestamp metadata correction; test process and source bindings unchanged",
+  "originalConfigSha256": "6a519ea8a0c1294fa8903c112bc16eef6bceef957eade0330a134eed579ec84f",
+  "invalidProvidedTimestamp": "2027-01-02T08:17:00Z",
+  "correction": "The supplied timestamp was accidentally future-valued. It is not execution-time evidence. The call was dispatched after the clock tool observed 2027-01-02 08:14:09 UTC and before it observed 2027-01-02 08:15:32 UTC. Original config and resulting receipt are retained without retroactive rewriting.",
+  "toolObservedBeforeDispatchUtc": "2027-01-02T08:14:09Z",
+  "toolObservedAfterDispatchUtc": "2027-01-02T08:15:32Z",
+  "productionAcceptance": false
+}

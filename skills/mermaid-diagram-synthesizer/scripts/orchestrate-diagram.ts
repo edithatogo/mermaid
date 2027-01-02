@@ -553,7 +553,7 @@ function stageInstructions(
   return `${common}\nHarden the production code against gate diagnostics. Add packages/mermaid/src/docs/syntax/${name}.md with syntax, examples, accessibility and limitations, and .changeset/conductor-${name}.md with a mermaid minor changeset. Follow the existing packages/mermaid/src/docs/.vitepress/betaDiagrams.ts registry and betaDiagrams.spec.ts contract: beta syntax pages require the canonical fenced warning, with an opening \`\`\`warning fence, a line stating the diagram is in beta and describing the caveat, and a closing \`\`\` fence. Preserve the beta registry and its tests. Add browser.securityInputs containing syntactically valid label payloads for <img src=x onerror=alert(1)>, javascript:, and __proto__. At least one adversarial source must render safely in each strict/loose level. Keep the bundle and browser module paths set by the orchestrator. All eight look/theme cells, contrast, axe, geometry, prototype safety and measured bundle growth must pass. Rendering must not silently claim unsupported transforms, clips or contrast backgrounds were measured.`;
 }
 
-async function manifestFor(
+export async function manifestFor(
   root: string,
   name: string,
   runtime: string,
@@ -665,8 +665,8 @@ export async function orchestrate(options: OrchestrateOptions): Promise<{
     }
   }
   const created = new Date();
-  const id = options.resume ?? trackId(options.name, options.spec, created);
-  trackId(options.name, options.spec, created);
+  const generatedId = trackId(options.name, options.spec, created);
+  const id = options.resume ?? generatedId;
   if (!/^diagram_[\d_a-z-]+$/.test(id)) {
     throw new Error('Invalid resume track id.');
   }

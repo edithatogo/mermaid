@@ -369,6 +369,18 @@ class SynthesisWorkflowTests(unittest.TestCase):
         self.assertNotIn('--adopt-existing', invocation['argv'])
         self.assertNotIn('--resume', invocation['argv'])
 
+    def test_first_run_false_existing_production_mode_retains_adoption(self):
+        self.control.pop('track')
+        self.control.pop('previousRunId')
+        self.control['requalifyExisting'] = False
+        self.save_control()
+        self.assert_passes(self.run_step(ADMIT))
+        self.assert_passes(self.run_step(CONTROLLER))
+        invocation = json.loads((self.evidence / 'controller-invocation.json').read_text())
+        self.assertIn('--adopt-existing', invocation['argv'])
+        self.assertNotIn('--requalify-existing', invocation['argv'])
+        self.assertNotIn('--resume', invocation['argv'])
+
     def test_existing_production_mode_rejects_non_boolean_values(self):
         for value in (None, 0, 1, 'true', [], {}):
             with self.subTest(value=value):

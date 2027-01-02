@@ -130,11 +130,23 @@ viewport clipping, live CSS path geometry, unsupported paint failures and the
 unchanged two-pixel boundary in real Chromium. These remain harness tests;
 the selected production diagram must still qualify every required browser cell.
 
+Composite path fills with multiple or self-crossing contours use one typed
+nonzero-winding region per actual paint operation. The region preserves holes,
+filled lobes and one-time opacity; its empty legacy points never become a proxy
+outline. The pinned-browser cubic adapter includes computed-path serialization
+uncertainty and retains the existing error and capacity limits. See
+[compound fill and cubic measurement](./winding-fill-geometry.md) for the proof,
+endpoint certificates, explicit unsupported cases and execution-evidence rules.
+
 ## Build snapshots
 
 `capture-mermaid-bundle.ts` uses the target repository's esbuild package and `getBuildConfig` implementation. It captures minified ESM output, byte counts, hashes, imports and module membership. Compare baseline and candidate with the same options, tool version and dependency lockfile. The gate counts the complete eager import closure; it also checks that the detector is eager and the diagram implementation is reachable only through an asynchronous branch.
 
 A snapshot's hashes must match the actual files on disk. A source-file length, compressed-size estimate or missing baseline is insufficient. The default budget rejects growth of 500 bytes or more. Committed reports retain measurements; replaying the comparison also requires the captured artifact files.
+
+Installed-production qualification prepares the manifest after both captures and before generating context or immutable task receipts. Run `scripts/prepare-captured-manifest.ts` with the same repository root, diagram name and runtime directory used for those captures. It reuses the controller's manifest binding logic; its preparation result does not grant diagram acceptance. The later capture, source freshness and task validators remain mandatory.
+
+Keep this preparation in the independent installed-acceptance checkout. A pending synthesis request already freezes its manifest as a source precondition; preparing that checkout again would invalidate the outstanding request. Preserve the original request and response when correcting surrounding qualification infrastructure.
 
 ## Worker protocol
 
