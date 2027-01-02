@@ -56,7 +56,10 @@ const contourLead = (
   port: RoutePoint,
   adjacent: RoutePoint,
   intersect: (point: Point) => Point,
-  residual: Point | undefined
+  residual: Point | undefined,
+  path: SVGPathElement,
+  start: boolean,
+  screen: DOMMatrix
 ): RoutePoint[] | undefined => {
   let first = points[0];
   let last = first;
@@ -90,10 +93,106 @@ const contourLead = (
     return undefined;
   }
   const contact = residual ? { x: port.x + residual.x, y: port.y + residual.y } : nearest;
-  return [
+  const direct: RoutePoint[] = [
     { ...port, ...contact },
     { x: contact.x + (normal.x / size) * reach, y: contact.y + (normal.y / size) * reach },
   ];
+  if (!residual) {
+    return direct;
+  }
+
+  // At an open stroke's cap, query-minus-nearest is radial to the cap rather
+  // than normal to the contour. Moving one tip there can leave the other tip
+  // detached. Fit the complete observed face to actual interior paint instead.
+  const pathLength = path.getTotalLength();
+  const endpoint = path.getPointAtLength(start ? 0 : pathLength);
+  const step = Math.min(0.01, pathLength / 2);
+  const inward = path.getPointAtLength(start ? step : pathLength - step);
+  const outLength = Math.hypot(inward.x - endpoint.x, inward.y - endpoint.y);
+  if (outLength === 0) {
+    return direct;
+  }
+  const outward = {
+    x: (inward.x - endpoint.x) / outLength,
+    y: (inward.y - endpoint.y) / outLength,
+  };
+  // Keep the measured constructor residual in path coordinates, while rotating
+  // the marker's actual face-to-native-endpoint offset with its new orientation.
+  const bias = { x: port.x - endpoint.x, y: port.y - endpoint.y };
+  const rotation = (from: Point, to: Point) => {
+    const cosine = from.x * to.x + from.y * to.y;
+    const sine = from.x * to.y - from.y * to.x;
+    return (point: Point): Point => ({
+      x: cosine * point.x - sine * point.y,
+      y: sine * point.x + cosine * point.y,
+    });
+  };
+  const turnDirect = rotation(outward, { x: normal.x / size, y: normal.y / size });
+  let bestDistance = measureContacts(
+    points.map((point) => {
+      const turned = turnDirect({ x: point.x - endpoint.x, y: point.y - endpoint.y });
+      return { x: contact.x - bias.x + turned.x, y: contact.y - bias.y + turned.y };
+    }),
+    screen,
+    intersect
+  ).distance;
+  if (bestDistance <= HAND_DRAWN_CONTACT_CLEARANCE) {
+    return direct;
+  }
+  let selected = direct;
+  const faceAxis = { x: (last.x - first.x) / span, y: (last.y - first.y) / span };
+  // Four fixed probes are independent of the rendering seed. Each endpoint is
+  // projected onto real paint; a candidate must span the complete marker face.
+  for (const [dx, dy] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ]) {
+    const other = intersect({ x: nearest.x + dx * reach, y: nearest.y + dy * reach });
+    const chord = { x: other.x - nearest.x, y: other.y - nearest.y };
+    const chordLength = Math.hypot(chord.x, chord.y);
+    if (chordLength < span) {
+      continue;
+    }
+    const targetCenter = { x: (nearest.x + other.x) / 2, y: (nearest.y + other.y) / 2 };
+    let axis = { x: chord.x / chordLength, y: chord.y / chordLength };
+    let turn = rotation(faceAxis, axis);
+    let leadDirection = turn(outward);
+    if (
+      leadDirection.x * (adjacent.x - targetCenter.x) +
+        leadDirection.y * (adjacent.y - targetCenter.y) <
+      0
+    ) {
+      axis = { x: -axis.x, y: -axis.y };
+      turn = rotation(faceAxis, axis);
+      leadDirection = turn(outward);
+    }
+    const predicted = points.map((point) => {
+      const turned = turn({ x: point.x - center.x, y: point.y - center.y });
+      return { x: targetCenter.x + turned.x, y: targetCenter.y + turned.y };
+    });
+    // Screen-space ranking uses every actual forward witness, including distinct
+    // cross tips. The unchanged post-reconstruction measurement still decides.
+    const distance = measureContacts(predicted, screen, intersect).distance;
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      const offset = turn({ x: endpoint.x - center.x, y: endpoint.y - center.y });
+      const fitted = {
+        ...port,
+        x: targetCenter.x + offset.x + bias.x,
+        y: targetCenter.y + offset.y + bias.y,
+      };
+      selected = [
+        fitted,
+        {
+          x: fitted.x + leadDirection.x * reach,
+          y: fitted.y + leadDirection.y * reach,
+        },
+      ];
+    }
+  }
+  return selected;
 };
 
 const bounds = (points: Point[]): Box => ({
@@ -201,7 +300,10 @@ const actorLead = (
     port,
     adjacent,
     intersect,
-    residual ? { x: nearest.x - terminal.x, y: nearest.y - terminal.y } : undefined
+    residual ? { x: nearest.x - terminal.x, y: nearest.y - terminal.y } : undefined,
+    path,
+    start,
+    screen
   );
   let lead: Point[] = normal ?? [contact, anchor];
   if (
@@ -302,7 +404,10 @@ const ellipseLead = (
     port,
     adjacent,
     intersect,
-    residual ? { x: nearest.x - terminal.x, y: nearest.y - terminal.y } : undefined
+    residual ? { x: nearest.x - terminal.x, y: nearest.y - terminal.y } : undefined,
+    path,
+    start,
+    screen
   );
   if (normal) {
     return normal;
