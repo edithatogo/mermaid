@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { BrowserSession } from '../scripts/lib/browser-core.js';
+import type * as BrowserCore from '../scripts/lib/browser-core.js';
 import { verifyQualityMatrix } from '../scripts/verify-quality-matrix.js';
 
 const state = vi.hoisted(() => ({
@@ -17,7 +17,10 @@ const state = vi.hoisted(() => ({
   retained: [] as string[],
   sampled: [] as string[],
 }));
-type SyntheticPage = { id: string; ordinal: number };
+interface SyntheticPage {
+  id: string;
+  ordinal: number;
+}
 
 // These stand-ins test scheduling and failure propagation, not acceptance.
 // No security source or configuration callback is evaluated by these pages.
@@ -293,9 +296,9 @@ describe('actual browser page setup cleanup', () => {
   it.each(['route', 'page', 'runtime', 'runtime-and-close'])(
     'retains the original %s failure and closes the context before returning',
     async (stage) => {
-      const { newRenderPage } = await vi.importActual<
-        typeof import('../scripts/lib/browser-core.js')
-      >('../scripts/lib/browser-core.js');
+      const { newRenderPage } = await vi.importActual<typeof BrowserCore>(
+        '../scripts/lib/browser-core.js'
+      );
       const original = new Error(`${stage} setup unavailable`);
       const cleanup = new Error('context cleanup unavailable');
       const close = vi.fn(() =>
@@ -320,7 +323,7 @@ describe('actual browser page setup cleanup', () => {
         origin: 'http://127.0.0.1:1',
         moduleUrl: '/runtime.mjs',
         timeoutMs: 100,
-      } as unknown as BrowserSession;
+      } as unknown as BrowserCore.BrowserSession;
       if (stage === 'runtime-and-close') {
         await expect(newRenderPage(session)).rejects.toMatchObject({
           cause: original,

@@ -149,6 +149,9 @@ class ProductionTargetTests(unittest.TestCase):
     def test_geometry_receipts_bind_the_sampler_and_its_regression_sources(self):
         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
         task = next(task for task in tasks if task['id'] == 'T03-10')
+        guide = 'conductor/code_styleguides/d3-rough-renderer.md'
+        self.assertIn(guide, task['inputs'])
+        self.assertIn(guide, task['writes'])
         harness = 'skills/mermaid-diagram-synthesizer/'
         for source in ('scripts/lib/browser-sampling.ts',
                        'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts',

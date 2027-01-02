@@ -62,10 +62,23 @@ intersection does not qualify.
 
 Composite strokes require solid computed colors, positive pixel widths, round
 caps and joins, and a finite similarity transform. Path subpaths use absolute
-moveto coordinates and bounded screen-space sampling error. Multiple filled
-subpaths in one path need a fill-rule-aware union/hole adapter and currently
-fail. Dashed paint, markers, gradients, masks, clipping, filters and unsupported
-transforms likewise fail instead of disappearing from the measurements.
+moveto coordinates and bounded screen-space sampling error.
+
+Multiple filled subpaths in one path use the bounded `nonzero` fill-region
+adapter as a single paint operation. Preserve winding, holes, overlap and
+cancellation; do not paint each contour as a separate polygon or apply opacity
+more than once to the same path. Supported contour crossings are resolved
+within the existing limits of 256 contours, 4096 total contour samples and
+4096 segment intersections. Every admitted fill region must satisfy the
+unchanged 0.1 px approximation envelope. An `evenodd` fill rule, excessive
+geometry or a region that cannot be certified fails instead of being
+simplified into a proxy.
+
+Dashed paint, markers attached to composite node primitives, gradients, masks,
+clipping, filters and unsupported transforms still fail instead of disappearing
+from the measurements. Referenced edge markers use the separate bounded
+visible-marker adapter below. The existing 2 px endpoint criterion and both
+node and marker approximation envelopes remain unchanged.
 
 If labels use `foreignObject`, explicitly include their actual plain HTML label
 elements in `labelSelector`, for example `text, [data-audit-html-label]`. The

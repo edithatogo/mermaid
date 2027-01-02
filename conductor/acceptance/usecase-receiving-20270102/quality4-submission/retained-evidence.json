@@ -379,8 +379,8 @@
     },
     {
       "path": "reviews/geometry/independent-review.md",
-      "bytes": 6365,
-      "sha256": "c0073e8a92ba3ad171923b9c47a52ac8a2d73c5eb091a5fa8684c2f9ce4031e1"
+      "bytes": 6664,
+      "sha256": "c93bdf705c7f43bd9a0c89f5e7f0cdf9755da0e8c96af11411b6b3587317834c"
     },
     {
       "path": "reviews/geometry/native-binding-and-offline-audit.json",

@@ -12,13 +12,13 @@ The source/request checkpoint is **7e7281deb54c42befae81e3c0e4cdb0dd42f7823**, r
 
 The follow-up used one fresh browser context for **handDrawn/default**. It kept the same configuration and source, and instrumented only the temporary wrapper around the same browser operations. It recorded native browser phase boundaries and profiled `runtime.render`; no geometry sampling, security corpus, provider/controller or task verification ran. The original two-cell evidence and copied harness hashes were rechecked and remain unchanged.
 
-| Browser phase | Measured duration |
-|---|---:|
-| `runtime.initialize` | 36.100 ms |
-| `runtime.render` | 36224.300 ms |
-| `insertSvgAndBind` | 2.600 ms |
-| `document.fonts.ready` | 9.200 ms |
-| `twoAnimationFrames` | 21.800 ms |
+| Browser phase          | Measured duration |
+| ---------------------- | ----------------: |
+| `runtime.initialize`   |         36.100 ms |
+| `runtime.render`       |      36224.300 ms |
+| `insertSvgAndBind`     |          2.600 ms |
+| `document.fonts.ready` |          9.200 ms |
+| `twoAnimationFrames`   |         21.800 ms |
 
 The successful diagnostic completed in **47.129 seconds** with exit0, no timeout, no termination signals and no browser errors/dialogs/blocked requests. Node was **v24.24.0** with its default **2,348,810,240-byte** heap limit and no `NODE_OPTIONS` override. Chromium **159.0.8154.6** and the existing exact locked dependencies were reused. Its supervisor limit was **120 seconds**.
 
@@ -27,8 +27,7 @@ The successful diagnostic completed in **47.129 seconds** with exit0, no timeout
 The browser profile contains **18288 samples** over **36.613533 seconds**. SHA-256: **5a18fe72b3b88662c3e32ca4a26bf4406660fe07a343d5223c255c421054428c**. The dominant executed closure is:
 
 ```ts
-const atLength = (offset: number) =>
-  transformPoint(toOwner, element.getPointAtLength(offset));
+const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));
 ```
 
 In the actual browser-served `chunk-T2S4KAQJ.mjs`, this is `r=>U(y,o.getPointAtLength(r))`, line1/column2473 (one-based). The captured executed-source SHA-256 is **511f48d07977f0e3673a3b93a988a621dd49ab7232bb9a1bd0a7c838a3603345**. Five retained call-stack contexts reach this closure, including ELK's `node.intersect` work and the Usecase renderer's terminal attachment work. The source loop queries many arc-length offsets and refines the best point on each attachment call.

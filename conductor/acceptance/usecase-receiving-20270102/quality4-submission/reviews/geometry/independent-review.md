@@ -26,13 +26,13 @@ I independently reconstructed each candidate browser module in memory from the f
 
 I then reran the unchanged geometry audit on the retained samples, without launching a browser or renderer. All **66 recorded endpoint distances and errors reproduce exactly**:
 
-| Retained fixture | Seed | Endpoints | Maximum distance plus error | Diagnostics |
-| --- | ---: | ---: | ---: | ---: |
-| Contact primitives, dark | 1 | 14 | 0.876942415 px | 0 |
-| Contact primitives, dark | 17 | 14 | 1.111035330 px | 0 |
-| Contact primitives, dark | 12345 | 14 | 0.850304921 px | 0 |
-| Contact primitives, dark | 20261118 | 14 | 1.036147135 px | 0 |
-| Canonical actor variants, default | 1 | 10 | 0.650411860 px | 0 |
+| Retained fixture                  |     Seed | Endpoints | Maximum distance plus error | Diagnostics |
+| --------------------------------- | -------: | --------: | --------------------------: | ----------: |
+| Contact primitives, dark          |        1 |        14 |              0.876942415 px |           0 |
+| Contact primitives, dark          |       17 |        14 |              1.111035330 px |           0 |
+| Contact primitives, dark          |    12345 |        14 |              0.850304921 px |           0 |
+| Contact primitives, dark          | 20261118 |        14 |              1.036147135 px |           0 |
+| Canonical actor variants, default |        1 |        10 |              0.650411860 px |           0 |
 
 The old v5 seed 1 sample remains rejected with the exact **4.114014231538139 px** cross-start drift. This discriminates the repaired output without weakening the audit. The independent source-binding and offline-audit command completed in 1.656 seconds with exit code 0.
 

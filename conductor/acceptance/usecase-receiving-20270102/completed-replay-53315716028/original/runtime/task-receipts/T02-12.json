@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-12",
+  "taskDigest": "950799ce6b1182210fb414e07510f92ab9269bb6d248e84eceaa6a0dc3b341c9",
+  "at": "2027-01-02T15:15:09.389710+00:00",
+  "status": "blocked",
+  "inputs": {
+    "packages/mermaid/src/diagrams/usecase/validation/manifest.json": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+    "packages/mermaid/src/diagrams/usecase/validation/adapter.ts": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "packages/mermaid/src/diagrams/usecase/parser": "904e81b9f8c4b854514b3564b35d8d3e0180be636d12aebc25d9d65f2aa56a89",
+    "packages/mermaid/src/diagrams/usecase/usecaseDb.ts": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+    "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts": "8598127cf98a3591e25c37c0f0f6dce5009571d9c3fd0b9274736a2241c3d486",
+    ".vite/jsonSchemaPlugin.ts": "a74e2483e057d666b2121e56eeba0d24ddd1272a46d1fe02eb7054a335ce4758",
+    ".build/jsonSchema.ts": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+    "pnpm-lock.yaml": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+    "packages/mermaid/tsconfig.json": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+    "tsconfig.json": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3",
+    "packages/mermaid/src/config.ts": "a2dcc81b3764fec09626dc5a13f97c2bdd860378d6c06e9894357b4af2e87d9e",
+    "packages/mermaid/src/defaultConfig.ts": "ca856a9d585d0954a750c8aa3187896c0b7135605e7706ff97eae4743032d7b3",
+    "packages/mermaid/src/config.type.ts": "85eb7d673167e8c0cf5aa1754e0252727f1e1a12824270353f35cd60860de67e",
+    "packages/mermaid/src/schemas/config.schema.yaml": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977",
+    "packages/mermaid/src/utils.ts": "4880a24ada719172bc45652cefa9a2defd6e8aaeba9ebbd7862108dd930baca9",
+    "packages/mermaid/src/diagrams/common": "af73efa725242ef41fcaf1c33652eaf1961a46eabb7cfb6a2df9c9c1b7571d7c",
+    "packages/mermaid/src/tests/setup.ts": "f018849def19f620b8e849ba9bc245e396c017e3e3917e959453d1bddd38a6aa",
+    "packages/parser/package.json": "6ff662b18dd1642e86493ee7b4f77aef2ca20600aff770bb5ac63eb748f207d9",
+    "packages/parser/scripts/prepack.ts": "9755fa9d0972042c400c99350bec82b714fc0a709c99915926f9110750e32434",
+    "packages/parser/api-extractor.json": "1be27396423cf07c727261e8ddc881f71d3116079b2db74c1e49f8c15cf9e5dc",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9",
+    "scripts/tsc-check.ts": "14178e6cfcbed898a65369a1dbd691807386ef8bcbc6c43b90e564d96680bbf1"
+  },
+  "reads": {
+    "packages/mermaid/src/diagrams/usecase/validation/adapter.ts": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts": "411b09106e6db3219d03c887bef4c802470e5d49c1c2471937d7017c7d5c156c",
+    "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+    "packages/mermaid/src/diagrams/usecase/validation/cases.ts": "764de2efb0075f1564421f7d8fcd13602febb68a25dea3cbbccea3602767de06",
+    "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts": "7966b7dcaeb4594f0612408038db339e696a213fa0ae68f1e3b1aee0f87a1743",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts": "66caef6790f776586ff2fababc8ad537186af953b1d9022948e9f9fc823c4f38",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts": "04ecf819204d223e6edf89912f071478a47d20c6aaad75910f559896ba6000ec",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "949cf4496201a8ec8ef0a210285a0a014ddd68bc01b8bd729cddc726b712523b"
+  },
+  "outputs": {
+    "packages/mermaid/src/diagrams/usecase/validation/manifest.json": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+    "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts": "ff29fec2d92a76bdb7acd73a0f9a0e18f730efaa96e4f72b81694d62a0729677",
+    "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+    "packages/mermaid/tsconfig.validation.json": "68442f7a35f0eb2012ee452c9a9de4995741740000b6ea560027ea82fa24429a",
+    ".build/jsonSchema.ts": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+    "packages/mermaid/tsconfig.json": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+    "eslint.config.js": "08e8ce0ff21e8afecace2edc744599e879d7f38f64e436cab383aaca04a73630",
+    ".prettierignore": "42016700a0bec8725d71992531749aa01eb5ba2b3fc7c117ab7b23825cd0b3e1",
+    ".github/workflows/test.yml": "0328d9b89c576a820f2a9033eab44232558ce6c2f1c21587c9092859e7ce68cf",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "a5a79bc6619fda0b0880819a2f8d7751aecc4cb01b34ab43339bc14ffb6454e9",
+    ".cspell/mermaid-terms.txt": "30c9496d7d93779586b4dca4b2602754e3fecabcc822f8757a618a93e313d346"
+  },
+  "testFirstRun": null,
+  "commands": [],
+  "diagnostics": [
+    "Unverified dependencies: T02-11"
+  ]
+}

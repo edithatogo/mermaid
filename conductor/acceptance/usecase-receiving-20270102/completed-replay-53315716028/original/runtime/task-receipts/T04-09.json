@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T04-09",
+  "taskDigest": "92dadc4b6078636d9fe5053bb44f92ab9a2717fec3a924c1f8cd276d98e56ceb",
+  "at": "2027-01-02T15:16:46.159146+00:00",
+  "status": "blocked",
+  "inputs": {
+    "conductor/capabilities.json": "132b8997fff66ca7c04281056e07783faae51a1a6680deb877ca2208d42ad7cd",
+    "conductor/tracks/archive": "c557d777106cadbe17ad77cae724ee61a9666eb368afc30d1b77585336f76a3d",
+    "validation/REPORT.md": "b7c3950a6bd7416bbdf6220b3605074908452ed3039a802e30b4f606fec318d5",
+    "scripts/verify-production-acceptance.py": "4e7f5dd031fee51529686fd2d45fa4345be5d0231a0b320002b30d86cb5862e1"
+  },
+  "reads": {
+    "conductor/workflow.md": "2dcfcd53aaf17eed7aace93d8ec124e6a0b5cd9f38cf270b4a783cd59a8dbc32",
+    "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+  },
+  "outputs": {
+    "conductor/capabilities.json": "132b8997fff66ca7c04281056e07783faae51a1a6680deb877ca2208d42ad7cd",
+    "conductor/tracks.md": "256aff46335802e26e7e487e1bf28307d58cb14dc81ea4e0d278219df7836ee9",
+    "validation/REPORT.md": "b7c3950a6bd7416bbdf6220b3605074908452ed3039a802e30b4f606fec318d5"
+  },
+  "testFirstRun": null,
+  "commands": [],
+  "diagnostics": [
+    "Unverified dependencies: T04-08"
+  ]
+}

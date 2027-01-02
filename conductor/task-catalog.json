@@ -1553,7 +1553,8 @@
         "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
         "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
-        "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+        "conductor/code_styleguides/d3-rough-renderer.md"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
@@ -1595,7 +1596,8 @@
         "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
         "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
-        "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+        "conductor/code_styleguides/d3-rough-renderer.md"
       ],
       "bundleManifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
       "testFirst": [
