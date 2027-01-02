@@ -5,14 +5,14 @@
       "schemaVersion": 1,
       "gate": "extract-ast-contracts",
       "status": "pass",
-      "startedAt": "2027-01-02T02:45:33.363Z",
-      "finishedAt": "2027-01-02T02:45:34.644Z",
+      "startedAt": "2027-01-02T06:39:54.515Z",
+      "finishedAt": "2027-01-02T06:39:55.513Z",
       "diagnostics": [],
       "measurements": {
         "artifact": "conductor/ast-contracts.json",
         "contracts": 17,
         "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430",
-        "checkoutRevision": "2b7b97d0fd27a7bcca053823427a01114873a000",
+        "checkoutRevision": "87bed2012a33df6d880714c8e8eaedc57ee87847",
         "lockfileSha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
         "themeType": "derived from live JS factory; not a claimed upstream interface",
         "reportedGate": "context-contracts"
@@ -22,8 +22,8 @@
       "schemaVersion": 1,
       "gate": "route-exemplar",
       "status": "pass",
-      "startedAt": "2027-01-02T02:45:35.267Z",
-      "finishedAt": "2027-01-02T02:45:35.319Z",
+      "startedAt": "2027-01-02T06:39:56.070Z",
+      "finishedAt": "2027-01-02T06:39:56.112Z",
       "diagnostics": [],
       "measurements": {
         "artifact": "conductor/tracks/diagram_usecase_20270102_78011916/context-slice.json",

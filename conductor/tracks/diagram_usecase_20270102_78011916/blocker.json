@@ -1,5 +1,5 @@
 {
   "schemaVersion": 1,
-  "at": "2027-01-02T02:45:35.499Z",
-  "message": "The exact outstanding request awaits a live provider response."
+  "at": "2027-01-02T06:39:56.201Z",
+  "message": "Pending provider request context/source changed; retain it and reconcile before resuming."
 }
