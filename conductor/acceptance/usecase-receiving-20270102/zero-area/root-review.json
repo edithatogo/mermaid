@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T06:47:53.534613+00:00",
+  "reviewer": "/root",
+  "reviewedPatchSha256": "a32bf38af57f251782c84a7252bb39f257cf05028553d7f45035b19c3ba0a517",
+  "independentReviewSha256": "eb4a3f659e20d96f603923e3da664b58600b6b046adaa2fdbfa2ccfdf707fcda",
+  "decision": "Apply the independently qualified exact-zero-area fail-closed classification repair to the owned candidate.",
+  "source": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "previousSha256": "43ff5829a75bd80ed6685a2ddb8cbe571652cc0e01a0d5deab650818000b594a",
+      "sha256": "5ae127e53eada32169f8917516ef864d3870a6706ca7fb90431a9dd24abbc03e"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+      "previousSha256": "3aca235294f4513f2d9030fd9776491600fba45a7d7e5a3c86df10a702364547",
+      "sha256": "28faf989d0c1a40cb19f0eda397832124bfb680ab8e6afefd3aae424990f10e7"
+    }
+  ],
+  "basis": [
+    "Native paint controls distinguish absent interior from actual thin paint before both original rejection assertions fail.",
+    "Existing region validation is reused with contours retained.",
+    "Endpoint, approximation, capacity, opacity and winding thresholds remain unchanged.",
+    "All original107 focused cases plus2new cases passed under real Chromium."
+  ],
+  "currentProductionAcceptance": false,
+  "remoteCheckpointChanged": false
+}

@@ -49,6 +49,13 @@ def safe_argv(argv: list[str]) -> bool:
     if exe == 'bash':
         return len(args) >= 2 and args[0] == '-n' and all(relpath(a) for a in args[1:])
     if exe == 'node':
+        if args[:3] == ['--import', 'tsx',
+                       'packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts']:
+            return (len(args) == 7
+                    and args[4] == 'packages/mermaid/src/diagrams/usecase/validation/manifest.json'
+                    and args[5] in ('classic', 'handDrawn')
+                    and args[6] in ('default', 'dark', 'forest', 'neutral')
+                    and args[3] == f'conductor/.runtime/usecase-caption-clearance/{args[5]}-{args[6]}')
         return (args == ['--version'] or
                 args == ['--experimental-strip-types', '--test', 'tests/contract-integrity.test.mts'] or
                 (len(args) >= 3 and args[:2] == ['--import', 'tsx']

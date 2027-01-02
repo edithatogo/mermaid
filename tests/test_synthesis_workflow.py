@@ -44,6 +44,23 @@ def inline_python(step: str) -> str:
 
 
 class AcceptanceContextTests(unittest.TestCase):
+    def test_installed_upload_retains_caption_documentation_evidence_on_failure(self):
+        step = 'Retain logs, actual reports and task receipts, including failed runs'
+        section = ACCEPTANCE_WORKFLOW.read_text().split(f'      - name: {step}\n', 1)[1]
+        section = section.split('\n      - ', 1)[0]
+        self.assertIn('        if: always()\n', section)
+        self.assertIn('          include-hidden-files: true\n', section)
+        self.assertIn('          if-no-files-found: error\n', section)
+        self.assertIn('          retention-days: 30\n', section)
+        block = section.split('          path: |\n', 1)[1]
+        block = block.split('          include-hidden-files:', 1)[0]
+        paths = [line.strip() for line in block.splitlines() if line.strip()]
+        for path in ('conductor/.runtime/task-receipts/',
+                     'conductor/.runtime/diagram_usecase_*/',
+                     'conductor/.runtime/usecase-caption-clearance/'):
+            with self.subTest(path=path):
+                self.assertEqual(paths.count(path), 1)
+
     def test_preparation_executes_exact_immutable_task_requests(self):
         """Run the real preparation step; record only its external Node boundary."""
         step = 'Generate current source context before immutable receipt checks'

@@ -365,6 +365,29 @@ describe('actual browser nonzero winding paint', () => {
     expect(part.approximationErrorPx).toBeGreaterThan(0);
     expect(part.approximationErrorPx).toBeLessThanOrEqual(0.1);
   });
+  it('does not certify a zero-area filled cubic from its nonzero diagonal bounds', async () => {
+    const result = await sample(markup('M 60 60 C 100 100 140 140 180 180 L 120 120 Z'));
+    expect(
+      await painted([
+        { x: 100, y: 101 },
+        { x: 101, y: 100 },
+      ])
+    ).toEqual([false, false]);
+    expect(
+      auditGeometry(result, fixture).some((diagnostic) =>
+        /INVALID_|UNSUPPORTED/.test(diagnostic.code)
+      )
+    ).toBe(true);
+  });
+  it('fails closed when serialized collinearity hides an actually painted thin fill', async () => {
+    const result = await sample(markup('M 60 60 C 100 100.0004 140 140.0004 180 180 L 120 120 Z'));
+    expect(await painted([{ x: 120, y: 120.00015 }])).toEqual([true]);
+    expect(
+      auditGeometry(result, fixture).some((diagnostic) =>
+        /INVALID_|UNSUPPORTED/.test(diagnostic.code)
+      )
+    ).toBe(true);
+  });
   it('fails closed when computed coordinate precision alone exceeds the allowed envelope', async () => {
     await expect(
       sample(

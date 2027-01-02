@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T06:56:44.069684+00:00",
+  "files": [
+    {
+      "path": "context-reconciliation/native-failure.json",
+      "sha256": "1d515c43cb71a55f0502903120576a4d226706829e7de306b5b62ca537f0004b",
+      "bytes": 4349
+    },
+    {
+      "path": "context-reconciliation/independent-review.json",
+      "sha256": "1eee1543e0f109222cacb29deec4982a2dfee9fc15f995f70d50de81e6d69092",
+      "bytes": 4915
+    },
+    {
+      "path": "context-reconciliation/concrete-review.json",
+      "sha256": "31b173a15501c8c15d19c76186b73ac85af82da49b8d4b9ba99a27fb07b8a7aa",
+      "bytes": 2263
+    },
+    {
+      "path": "caption-contract/root-review.json",
+      "sha256": "23e72432b2c738a4bd704a85caf9d1f614ba2f1cf03c1943a66ff8ad68de47cd",
+      "bytes": 2792
+    },
+    {
+      "path": "caption-contract/contract-red.json",
+      "sha256": "b7cc8e696c3693b3528ee63f113063162fd79e86dd595634602c64c80382ec13",
+      "bytes": 936
+    },
+    {
+      "path": "caption-contract/contract-green.json",
+      "sha256": "eedb71bdbc04251050d8688cd5246e8fbbb408d8a8c5ad4a1432d6407fc723a0",
+      "bytes": 1494
+    },
+    {
+      "path": "caption-contract/artifact-retention-red.json",
+      "sha256": "74bbcd870451a536d2fb7578f12b8d19a81336e00ee031c9bd3e1c6acad8e93a",
+      "bytes": 945
+    },
+    {
+      "path": "caption-contract/artifact-retention-green.json",
+      "sha256": "e1b53df782c924a528ec8519f61477774181bfdf9dddde9e98620c28cf69e344",
+      "bytes": 1196
+    },
+    {
+      "path": "caption-contract/preservation.json",
+      "sha256": "b2ccc360ce4733b05b30ebe54bd986d62315219369942735c2dd147f6cac1ffe",
+      "bytes": 2635
+    },
+    {
+      "path": "caption-contract/patch-guards.json",
+      "sha256": "37ad2a3e33231ec3bba99714297e2c53df5061d8bbbf48c05b95c977da398c5b",
+      "bytes": 1959
+    },
+    {
+      "path": "caption-contract/handoff.json",
+      "sha256": "2b18b18aaf657b32617c4bfd10b0d2a1bd09a44b669e7c1730f67635a67ecaca",
+      "bytes": 6299
+    },
+    {
+      "path": "zero-area/independent-review.json",
+      "sha256": "eb4a3f659e20d96f603923e3da664b58600b6b046adaa2fdbfa2ccfdf707fcda",
+      "bytes": 7196
+    },
+    {
+      "path": "zero-area/root-review.json",
+      "sha256": "91f7d29c9c65b4f8961e6edab889625eb766973c502711372e2723068eaf12a3",
+      "bytes": 1436
+    },
+    {
+      "path": "zero-area/independent-red.json",
+      "sha256": "82a477e4654040bb491836ba63f517b4fb0c0efc7d7d9718d3733bedc6d244ca",
+      "bytes": 997
+    },
+    {
+      "path": "zero-area/independent-green.json",
+      "sha256": "0bef89c876aa431a71027a7a5116aaf0c0325b581e6538848370f418281a67b7",
+      "bytes": 1043
+    },
+    {
+      "path": "actual-layout-provider/independent-layout-review.json",
+      "sha256": "82671542fc207816a782b66ba223115e8072c30accd9827a4d17afc1c876503f",
+      "bytes": 10281
+    }
+  ]
+}

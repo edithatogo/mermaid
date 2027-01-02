@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2027-01-02T06:46:46.810282+00:00",
+  "repository": "edithatogo/mermaid",
+  "run_id": 53260706250,
+  "job_id": 164938839895,
+  "url": "https://github.com/edithatogo/mermaid/actions/runs/53260706250/job/164938839895",
+  "source_head": "87bed2012a33df6d880714c8e8eaedc57ee87847",
+  "native_conclusion": "failure",
+  "controller_outcome": {
+    "status": "blocked",
+    "track": "conductor/tracks/diagram_usecase_20270102_78011916",
+    "commits": [
+      {
+        "phase": "context",
+        "commit": "818a7c8d7072912b9faa056c2a08b30c1548c879"
+      },
+      {
+        "phase": "grammar",
+        "commit": "dba9721f2c628c49c95bbd38dd9824d946c8dbd8"
+      }
+    ],
+    "blocker": "Pending provider request context/source changed; retain it and reconcile before resuming."
+  },
+  "final_failed_step": "Enforce the observed controller outcome",
+  "failure_diagnostic": "The controller recorded a genuine blocked or failed gate",
+  "actual_blocker": "Pending provider request context/source changed; retain it and reconcile before resuming.",
+  "checkpoint": {
+    "schemaVersion": 1,
+    "runId": 53260706250,
+    "runAttempt": 1,
+    "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+    "sourceCommit": "87bed2012a33df6d880714c8e8eaedc57ee87847",
+    "headCommit": "d8846de4859e55897156dcaea3ede9e389fb9ee7",
+    "name": "usecase",
+    "track": "diagram_usecase_20270102_78011916",
+    "status": "blocked",
+    "specificationSha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+  },
+  "checkpoint_tree": "b1ac9ff008250ea5d77f659eda46179f6335bd8f",
+  "checkpoint_parent": "87bed2012a33df6d880714c8e8eaedc57ee87847",
+  "original_artifact": {
+    "id": 18450497736,
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime.zip",
+    "bytes": 2528905,
+    "sha256": "5846b7f09c41e82198308737f9cb1a8a6971184819cef83259db66471fd5961a",
+    "zip_members": 138,
+    "safe_extraction_verified": true
+  },
+  "provider_request": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime/runtime/provider-requests/e7d0c9f5ca1e49e696e3e35802fa45a9/request.json",
+    "sha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+    "request_id": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+    "stage": "layout",
+    "started_at": "2027-01-02T02:45:35.443300Z",
+    "fresh_request_generated_by_this_run": false,
+    "state": "retained original stale pending request; requires guarded reconciliation"
+  },
+  "request_ids_in_retained_runtime": [
+    "14bb3ff95ba54c8b8c1378e1dc8dafbb",
+    "e7d0c9f5ca1e49e696e3e35802fa45a9"
+  ],
+  "new_layout_or_quality_phase_commit": false,
+  "fresh_39_task_acceptance_executed": false,
+  "bundle_heads": "d8846de4859e55897156dcaea3ede9e389fb9ee7 HEAD\n",
+  "no_mutation_or_rerun_by_reviewer": true,
+  "evidence": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/synthesize-job-164938839895.log",
+      "bytes": 146508,
+      "sha256": "4f8c22ee46da07534897a8cf0b8fd57c8010f685845a851167fda763fd0eca00"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime/controller.stdout.log",
+      "bytes": 412,
+      "sha256": "beba9936af78608427506e493a53d8f9a91e854c35b90b9ca8f290af5ee26a14"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime/controller.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime/outcome.json",
+      "bytes": 412,
+      "sha256": "beba9936af78608427506e493a53d8f9a91e854c35b90b9ca8f290af5ee26a14"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime/checkpoint.json",
+      "bytes": 450,
+      "sha256": "f427a2c234ebdb636281b97656ef3134054948ab2e53d5fcd978da7836655ac1"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime/source-checkpoint.bundle",
+      "bytes": 1201,
+      "sha256": "33ff73668d33b2ad0e4c1b8ab496a8cc48481d22e75df3558c2e827068d011aa"
+    }
+  ]
+}

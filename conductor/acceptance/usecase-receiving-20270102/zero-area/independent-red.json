@@ -1,0 +1,22 @@
+{
+  "purpose": "Independent actual Chromium focused RED, not phase acceptance",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/winding-geometry.test.ts",
+    "-t",
+    "zero-area filled cubic|serialized collinearity",
+    "--reporter=verbose",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/zero-area-review/independent-red-tests.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-zero-area-review/skills/mermaid-diagram-synthesizer",
+  "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+  "startedAt": "2027-01-02T06:38:16.774062+00:00",
+  "sourceManifestSha256": "4c613715fb86c29ededed397bc2b66962668e34e7de1f80bdb9194e7f32a7dca",
+  "exitCode": 1,
+  "completedAt": "2027-01-02T06:38:25.324549+00:00",
+  "elapsedSeconds": 8.550108088002162,
+  "logSha256": "a7aabd92cd4e46a2d966e5ba96cc62f90f20ededd6de0eb6fd6f0846306706fd"
+}

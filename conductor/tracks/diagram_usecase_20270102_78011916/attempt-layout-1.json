@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "diagramAccepted": false,
+  "diagnostics": [
+    {
+      "code": "PROVIDER_CONTEXT_SUPERSEDED",
+      "message": "The externally completed layout-attempt-1 response was not consumed: the native context guard rejected the changed compound-fill browser contract. The request and response remain immutable. This response is conservatively charged within the unchanged five-attempt limit; a fresh request is required."
+    }
+  ],
+  "nativeRunId": 53260706250,
+  "providerResponseConsumed": false,
+  "reconciliation": "conductor/tracks/diagram_usecase_20270102_78011916/provider-reconciliation-history/e7d0c9f5ca1e49e696e3e35802fa45a9/reconciliation.json"
+}

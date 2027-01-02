@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-bounded-reconciliation-review",
+  "verdict": "compatible-with-existing-controller-and-archive-verifier",
+  "phaseAcceptance": false,
+  "checkpoint": "d8846de4859e55897156dcaea3ede9e389fb9ee7",
+  "requestId": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+  "reconstructionReportSha256": "98d7c3b92648969626c634d56ea8d70ed7778b4825832342f5eb87728a1eb1b9",
+  "originalMetadataSha256": "70db6540511b9b7499c1ad89622c2daffabfa9c6c17da5440fcb9db0aed9728c",
+  "allowedMetadataDelta": [
+    {
+      "operation": "replace",
+      "path": "/attempts/layout",
+      "before": 0,
+      "after": 1,
+      "reason": "Conservatively count the actual externally completed response against the existing maximum-five budget although native consumption was prevented by a changed request contract."
+    },
+    {
+      "operation": "remove",
+      "path": "/pendingProvider",
+      "reason": "Retire the stale marker only after the original metadata and complete immutable protocol/failure history have been bound and retained."
+    }
+  ],
+  "preserveMetadataFields": [
+    "track_id",
+    "type",
+    "status",
+    "created_at",
+    "updated_at",
+    "description",
+    "diagramId",
+    "specificationHash",
+    "qualificationKind",
+    "baselineSource",
+    "phases",
+    "commits",
+    "attempts.grammar",
+    "pendingChanges",
+    "blocker"
+  ],
+  "preserveProtocol": {
+    "trackAttemptFiles": [
+      {
+        "path": "conductor/tracks/diagram_usecase_20270102_78011916/provider-layout-1/dispatch-6b3416d1-0651-4642-adc3-a3aa2a5be6a9.json",
+        "sha256": "dd1b30c6a257245d087ecea4132d77af5b81c17fff8b6051de805236848e4247",
+        "bytes": 442
+      },
+      {
+        "path": "conductor/tracks/diagram_usecase_20270102_78011916/provider-layout-1/request.json",
+        "sha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+        "bytes": 651546
+      }
+    ],
+    "runtimeFiles": [
+      {
+        "path": "original-runtime/runtime/provider-requests/e7d0c9f5ca1e49e696e3e35802fa45a9/pending.json",
+        "sha256": "90724f43785d017ab68071f9bb2754bb4a76cf733f9854fc2ca755c5c780abb0",
+        "bytes": 248
+      },
+      {
+        "path": "original-runtime/runtime/provider-requests/e7d0c9f5ca1e49e696e3e35802fa45a9/request-metadata.json",
+        "sha256": "f13df5545a78bf7f4125a1b5fa1d21ad541e93a79af991fe3e0039280fcb08d5",
+        "bytes": 303
+      },
+      {
+        "path": "original-runtime/runtime/provider-requests/e7d0c9f5ca1e49e696e3e35802fa45a9/request.json",
+        "sha256": "6218f4fc062bc3dd7afc226726f085f266e6f698b9f8a332d15d3035bd977cbe",
+        "bytes": 651546
+      },
+      {
+        "path": "original-runtime/runtime/provider-requests/e7d0c9f5ca1e49e696e3e35802fa45a9/response.json",
+        "sha256": "d404460005cf813a79068b8cf003f9b5acb34b08836d9d664ae71a2aa9577320",
+        "bytes": 225572
+      }
+    ],
+    "noNativeResponseOrReceiptForAttempt1": true
+  },
+  "bookkeeping": [
+    "Keep provider-layout-1 byte-exact and in place. Do not create a response_received receipt.",
+    "Retain original metadata bytes and bind old request, original externally delivered response, failed native artifact and checkpoint in immutable history.",
+    "Create attempt-layout-1.json only if absent; record status blocked, context superseded, no native consumption, no reports passed, and original evidence hashes.",
+    "Do not lower any counter, repeat attempt 1, mark any phase completed, alter source or modify the strict pending-request comparator."
+  ],
+  "controlDelta": {
+    "previousRunId": {
+      "before": 53237308460,
+      "after": 53260706250
+    },
+    "response": "remove; response.json already exists in the restored old runtime, and no fresh pendingProvider exists until the controller creates attempt 2"
+  },
+  "expectedNativeBehavior": [
+    "Native resume refreshes live context and constructs layout attempt 2 under the changed browser contract.",
+    "Worker writes provider-layout-2 and creates a distinct runtime request.",
+    "The new request requires a fresh actual provider dispatch and response bound to its exact bytes.",
+    "Only real sequential successful gates can qualify the phase."
+  ],
+  "archiveCompatibility": {
+    "method": "Static review of exact checkpoint controller/worker and verify-production-acceptance.py; not a production acceptance run.",
+    "worker": "invokeWorker uses exclusive request creation, rejects different existing request bytes, and refuses an already-consumed response.",
+    "archive": "The verifier binds the final metadata.attempts.layout value to attempt-layout-N.json and provider-layout-N with exact request/response/receipt hashes and complete ordered passing gates. It does not require earlier blocked attempts to contain fabricated receipts.",
+    "maximumAttempts": 5
+  },
+  "noSourceOrGitHubWrites": true,
+  "noProviderDispatch": true,
+  "noTestsOrGatesRerun": true
+}

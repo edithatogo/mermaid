@@ -70,6 +70,79 @@ class ProductionTargetTests(unittest.TestCase):
         self.assertFalse(runner.safe_argv(['python3', 'scripts/verify-native-examples.py',
                                           '-c', 'print(1)']))
 
+    def test_browser_acceptance_requires_all_caption_and_documentation_cells(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-10')
+        manifest = 'packages/mermaid/src/diagrams/usecase/validation/manifest.json'
+        harness = 'skills/mermaid-diagram-synthesizer/scripts/'
+        original_commands = [
+            ['python3', 'scripts/verify-native-examples.py', '--root', '.',
+             '--manifest', manifest, '--examples',
+             'e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd',
+             'e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd',
+             'e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd',
+             '--report', 'conductor/usecase-native-examples.json'],
+            ['node', '--import', 'tsx', harness + 'verify-svg-geometry.ts',
+             '--root', '.', '--manifest', manifest, '--report', 'conductor/usecase-geometry.json'],
+            ['node', '--import', 'tsx', harness + 'verify-quality-matrix.ts',
+             '--root', '.', '--manifest', manifest, '--report', 'conductor/usecase-quality.json'],
+        ]
+        script = 'packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts'
+        cells = [(look, theme) for look in ('classic', 'handDrawn')
+                 for theme in ('default', 'dark', 'forest', 'neutral')]
+        caption_commands = [
+            ['node', '--import', 'tsx', script,
+             f'conductor/.runtime/usecase-caption-clearance/{look}-{theme}',
+             manifest, look, theme]
+            for look, theme in cells
+        ]
+        self.assertEqual(task['testFirst'], original_commands[1])
+        self.assertEqual(task['verify'], original_commands + caption_commands)
+
+    def test_caption_receipts_bind_the_verifier_and_canonical_documentation(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-10')
+        for path in (
+            'packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts',
+            'packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json',
+            'packages/mermaid/src/docs/syntax/usecase.md',
+        ):
+            with self.subTest(path=path):
+                self.assertIn(path, task['inputs'])
+
+    def test_task_runner_admits_only_the_exact_caption_documentation_invocations(self):
+        spec = importlib.util.spec_from_file_location('caption_gate_task_runner',
+                                                      ROOT / 'scripts/conductor-task.py')
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        prefix = ['node', '--import', 'tsx',
+                  'packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts']
+        manifest = 'packages/mermaid/src/diagrams/usecase/validation/manifest.json'
+        for look in ('classic', 'handDrawn'):
+            for theme in ('default', 'dark', 'forest', 'neutral'):
+                with self.subTest(look=look, theme=theme):
+                    self.assertTrue(runner.safe_argv(prefix + [
+                        f'conductor/.runtime/usecase-caption-clearance/{look}-{theme}',
+                        manifest, look, theme]))
+        command = prefix + ['conductor/.runtime/usecase-caption-clearance/classic-default',
+                            manifest, 'classic', 'default']
+        invalid = [command[:-1], command + ['extra']]
+        for index, value in (
+            (3, 'packages/mermaid/src/diagrams/usecase/validation/unlisted-helper.ts'),
+            (4, 'conductor/.runtime/usecase-caption-clearance/handDrawn-dark'),
+            (4, 'conductor/unbound-caption-output'),
+            (4, '../caption-output'),
+            (5, 'packages/mermaid/src/diagrams/carepath/validation/manifest.json'),
+            (6, 'neo'),
+            (7, 'base'),
+        ):
+            changed = command.copy()
+            changed[index] = value
+            invalid.append(changed)
+        for argv in invalid:
+            with self.subTest(argv=argv):
+                self.assertFalse(runner.safe_argv(argv))
+
 
 if __name__ == '__main__':
     unittest.main()

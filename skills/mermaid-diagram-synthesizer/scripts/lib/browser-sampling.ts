@@ -402,7 +402,7 @@ export function sampleGeometry(
     }
     return { points, error: baseError + flatness };
   };
-  const sampledSelfCrosses = (points: { x: number; y: number }[]) => {
+  const needsFillRegion = (points: { x: number; y: number }[]) => {
     const turn = (
       a: { x: number; y: number },
       b: { x: number; y: number },
@@ -422,7 +422,19 @@ export function sampleGeometry(
         }
       }
     }
-    return false;
+    // A collinear sampled contour can describe either no fill or a thin real
+    // fill inside the declared error envelope. Keep its contours and require
+    // region validation to fail closed; never substitute its nonzero bounds.
+    const origin = points[0];
+    const signedArea = points.reduce((sum, point, index) => {
+      const next = points[(index + 1) % points.length];
+      return (
+        sum +
+        (point.x - origin.x) * (next.y - origin.y) -
+        (next.x - origin.x) * (point.y - origin.y)
+      );
+    }, 0);
+    return signedArea === 0;
   };
   const sampleEllipse = (element: SVGCircleElement | SVGEllipseElement, description: string) => {
     const box = element.getBBox();
@@ -804,7 +816,7 @@ export function sampleGeometry(
         }
       }
       const fills = elementParts.filter((part) => part.kind === 'fill');
-      if (fills.length > 1 || fills.some((part) => sampledSelfCrosses(part.points))) {
+      if (fills.length > 1 || fills.some((part) => needsFillRegion(part.points))) {
         const contours = fills.map((part) => part.points);
         if (contours.reduce((sum, contour) => sum + contour.length, 0) > 4096) {
           unsupported.push(`Composite ${id} exceeds the 4096 fill-region sampling capacity.`);

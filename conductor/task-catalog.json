@@ -1519,7 +1519,7 @@
       "id": "T03-10",
       "track": "track_03_geometry_visual_quality",
       "title": "Real baseline/candidate build and browser qualification",
-      "description": "Capture exact pre-change and candidate release builds of the real existing usecase implementation. Compare all rendered labels with independently specified native examples, and run geometry, every fixture/look/theme cell, defensive security and axe. Preserve actors, boundaries and UML relationships; no invisible proxies or omitted labels. Enforce strictly less than 500 added eager bytes and a reachable lazy implementation chunk. Independently bind every named native example to exactly one browser fixture before browser verification, preserving its complete statements, labels and frontmatter.",
+      "description": "Capture exact pre-change and candidate release builds of the real existing usecase implementation. Compare all rendered labels with independently specified native examples, and run geometry, every fixture/look/theme cell, defensive security and axe. Preserve actors, boundaries and UML relationships; no invisible proxies or omitted labels. Enforce strictly less than 500 added eager bytes and a reachable lazy implementation chunk. Independently bind every named native example to exactly one browser fixture before browser verification, preserving its complete statements, labels and frontmatter. After those existing checks, run the source-bound actor-caption and canonical documentation verifier for every classic/handDrawn and default/dark/forest/neutral cell. Each cell must retain both exact actor captions and all 24 independently bound documentation examples. Preserve the complete conductor/.runtime/usecase-caption-clearance evidence directory with each receiving run before any rerun.",
       "dependsOn": ["T03-05", "T03-07", "T03-08", "T03-09"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts",
@@ -1547,7 +1547,10 @@
         "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
         "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
         "scripts/verify-native-examples.py",
-        "tests/test_native_example_binding.py"
+        "tests/test_native_example_binding.py",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+        "packages/mermaid/src/docs/syntax/usecase.md"
       ],
       "bundleManifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
       "testFirst": [
@@ -1600,6 +1603,86 @@
           "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "--report",
           "conductor/usecase-quality.json"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/classic-default",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "classic",
+          "default"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/classic-dark",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "classic",
+          "dark"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/classic-forest",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "classic",
+          "forest"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/classic-neutral",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "classic",
+          "neutral"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/handDrawn-default",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "handDrawn",
+          "default"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/handDrawn-dark",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "handDrawn",
+          "dark"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/handDrawn-forest",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "handDrawn",
+          "forest"
+        ],
+        [
+          "node",
+          "--import",
+          "tsx",
+          "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+          "conductor/.runtime/usecase-caption-clearance/handDrawn-neutral",
+          "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+          "handDrawn",
+          "neutral"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",

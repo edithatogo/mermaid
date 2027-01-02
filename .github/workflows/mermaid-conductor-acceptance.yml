@@ -353,6 +353,7 @@ jobs:
           path: |
             ${{ runner.temp }}/mermaid-conductor-acceptance/
             conductor/.runtime/task-receipts/
+            conductor/.runtime/usecase-caption-clearance/
             conductor/context-contracts-report.json
             conductor/context-route-report.json
             conductor/tracks/context_smoke/context-slice.json

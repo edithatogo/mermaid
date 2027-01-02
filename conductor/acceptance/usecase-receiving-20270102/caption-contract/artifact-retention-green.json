@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "purpose": "GREEN: full existing workflow-control regressions plus exact failed-run caption/docs artifact retention; not actual provider/browser acceptance",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_synthesis_workflow.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/usecase-caption-contract-repair",
+  "startedAt": "2027-01-02T06:52:53.206815+00:00",
+  "completedAt": "2027-01-02T06:53:32.345954+00:00",
+  "elapsedSeconds": 39.13916889000029,
+  "exitCode": 0,
+  "sourceBefore": {
+    "tests/test_synthesis_workflow.py": "cd7a2f56e90530a3d57ad078244503756d2a6fd780ae9c2cba9323a4b0408557",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "e1800e759b64ba559c6a825a6b852d9267b7d6d3b17ff341a7d7ea3480337b91"
+  },
+  "sourceAfter": {
+    "tests/test_synthesis_workflow.py": "cd7a2f56e90530a3d57ad078244503756d2a6fd780ae9c2cba9323a4b0408557",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "e1800e759b64ba559c6a825a6b852d9267b7d6d3b17ff341a7d7ea3480337b91"
+  },
+  "sourceStable": true,
+  "logSha256": "4d678c31c35b765bdf3afa8d5a12206cbca78765ec61c31d0ddec02fbf0a40f1"
+}

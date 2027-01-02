@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "concrete-reconciliation-byte-guard-review",
+  "checkpoint": "d8846de4859e55897156dcaea3ede9e389fb9ee7",
+  "verdict": "approved-for-native-fresh-request",
+  "phaseAcceptance": false,
+  "sourceFilePreconditionsVerified": 49,
+  "metadataDeltaExactlyApproved": true,
+  "controlDeltaExactlyApproved": true,
+  "originalMetadataByteExact": true,
+  "diagnosisByteExact": true,
+  "providerLayout1ByteExact": true,
+  "originalResponseByteExact": true,
+  "nativeAttempt1ReceiptAbsent": true,
+  "blockedAttempt1HasNoGateOrProviderAcceptanceClaims": true,
+  "controllerWorkerAndArchiveVerifierUnchanged": true,
+  "reviewedFiles": [
+    {
+      "path": "conductor/tracks/diagram_usecase_20270102_78011916/metadata.json",
+      "sha256": "bd0fc61f0bdd8f9766d8f6c577640ef822248bc42e0ce211a73872c2d954305a"
+    },
+    {
+      "path": "conductor/synthesis-control.json",
+      "sha256": "2ec7f8aafc26d826839db6d09c6f3da45df571bf201aadc15ad60e4a832e889e"
+    },
+    {
+      "path": "conductor/tracks/diagram_usecase_20270102_78011916/attempt-layout-1.json",
+      "sha256": "886276ece22d6894309445262355d027adcc04d6a9481fa6d9eac042af05fdd8"
+    },
+    {
+      "path": "conductor/tracks/diagram_usecase_20270102_78011916/provider-reconciliation-history/e7d0c9f5ca1e49e696e3e35802fa45a9/original-metadata.json",
+      "sha256": "70db6540511b9b7499c1ad89622c2daffabfa9c6c17da5440fcb9db0aed9728c"
+    },
+    {
+      "path": "conductor/tracks/diagram_usecase_20270102_78011916/provider-reconciliation-history/e7d0c9f5ca1e49e696e3e35802fa45a9/context-drift-diagnosis.json",
+      "sha256": "98d7c3b92648969626c634d56ea8d70ed7778b4825832342f5eb87728a1eb1b9"
+    },
+    {
+      "path": "conductor/tracks/diagram_usecase_20270102_78011916/provider-reconciliation-history/e7d0c9f5ca1e49e696e3e35802fa45a9/reconciliation.json",
+      "sha256": "f7ba17a2ca2aad5aaf1d3a9a23d4fbaf0e47fc9222af59c878fcf4f47de66b8b"
+    }
+  ],
+  "scopeNote": "The native future request is authoritative. The historical reconstructed SHA 5e42a027... applies to d884 browser contract d583d1ba..., and must not be asserted as the eventual request SHA after later contract edits.",
+  "noProviderInvocation": true,
+  "noGateExecution": true,
+  "noRepositoryMutationByReviewer": true
+}
