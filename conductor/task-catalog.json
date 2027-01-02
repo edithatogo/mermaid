@@ -1854,6 +1854,7 @@
         "tests/test_synthesis_workflow.py",
         "tests/test_final_admission.py",
         "scripts/verify-production-acceptance.py",
+        ".prettierrc.json",
         "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts"
       ],
       "testFirst": [

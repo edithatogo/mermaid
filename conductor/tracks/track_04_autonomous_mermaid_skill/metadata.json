@@ -25,6 +25,8 @@
     "infrastructure": "preserved_and_requalified",
     "new_diagram": "provider_backed_production_qualified",
     "outstanding": [
+      "T04-08: guarded fifth quality attempt and fresh installed-task receipts required after the production manifest writer repair.",
+      "T04-09: fresh archive/source verification required for the canonical production manifest.",
       "T04-10: portable-overlay CI integration, outside installed profile.",
       "T04-11: portable-overlay installation regression contract, outside installed profile.",
       "T04-12: portable-overlay SHA256 source manifest, outside installed profile."
@@ -32,7 +34,7 @@
     "production_grammar_acceptance": true,
     "production_rendering_acceptance": true,
     "production_diagram_acceptance": true,
-    "current_source_acceptance": true,
+    "current_source_acceptance": false,
     "provider_invoked": true,
     "historical_manual_run_id": 53166687532,
     "historical_provider_run_id": 53172750522,
@@ -80,8 +82,18 @@
   ],
   "separate_work": {
     "portable_overlay_tasks": ["T04-10", "T04-11", "T04-12"],
-    "provider_lane": "T04-07\u201309 accepted in the current 39-task installed profile; original manual acceptance remains historical.",
+    "provider_lane": "T04-07–09 accepted in the current 39-task installed profile; original manual acceptance remains historical.",
     "later_checkpoint_ci": "Completed-checkpoint replay and current CI required on the later documentation commit.",
     "rcagent_receiving": "Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record."
+  },
+  "quality_requalification": {
+    "status": "pending",
+    "previous_run_id": 53185496284,
+    "previous_checkpoint": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+    "failed_lint_run_id": 53230328949,
+    "formatter_commit": "ad79893b2ba271d7b1d99e0eacf46ea7a3395724",
+    "quality_attempt": 5,
+    "original_phase_attempt_limit": 5,
+    "reason": "Native lint 53230328949 rejected the controller-produced validation manifest. Preserve autofix commit ad79893b2ba271d7b1d99e0eacf46ea7a3395724 and requalify canonical production JSON after the manifestFor writer was corrected with the existing pinned Prettier and a failing-then-passing regression. T04-08 now binds the repository formatter configuration. Retain the original specification, all four prior quality attempts, archive bytes, provider responses, strict gates and original five-attempt phase budget."
   }
 }
