@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "scripts/generate-task-pages.py",
+    "--root",
+    ".",
+    "--check"
+  ],
+  "startedAt": "2027-01-02T12:49:23.184100+00:00",
+  "finishedAt": "2027-01-02T12:49:23.306585+00:00",
+  "exitCode": 0,
+  "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126",
+  "previousAttempt": "pages-check.json retained the CLI missing-mode usage error"
+}

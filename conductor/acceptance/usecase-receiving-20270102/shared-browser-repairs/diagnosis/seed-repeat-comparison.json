@@ -1,0 +1,46 @@
+{
+  "seed": 20261118,
+  "fixture": "03-actor-variants",
+  "look": "handDrawn",
+  "theme": "default",
+  "method": "Independent fresh browser contexts using exact same archived native candidate and actual frozen renderFixture.",
+  "comparisons": [
+    {
+      "artifact": "native.svg",
+      "firstSha256": "ef5276da614c1e8b558cbb2424652baff2e70083a4fc748fa43753ad865ec229",
+      "repeatSha256": "9b79b35420ad71e404fd5074f6dd993e2c5ba62a505064a70c97b001f8810c13",
+      "byteIdentical": false,
+      "bytes": 62120
+    },
+    {
+      "artifact": "geometry-sample.json",
+      "firstSha256": "2b84f97fc491d7ef87eb25d224caa8d080d9f6748fd058817bc6ae08e1e0c3ad",
+      "repeatSha256": "ff502d86df94f2e0856c54e6ea82e17b950b2584e44ea4ec2da9b4b2a58e501f",
+      "byteIdentical": false,
+      "bytes": 300336
+    },
+    {
+      "artifact": "manage-node.json",
+      "firstSha256": "c814bf79fa46ae8f75b82fadebc8bcd93523848028c2eefe617985cdeac41c44",
+      "repeatSha256": "c814bf79fa46ae8f75b82fadebc8bcd93523848028c2eefe617985cdeac41c44",
+      "byteIdentical": true,
+      "bytes": 69274
+    },
+    {
+      "artifact": "manage-native-paint.json",
+      "firstSha256": "8df67a892ce7f772f3135adeab3cc8197a7aec3869927247117eab0532e510c4",
+      "repeatSha256": "8df67a892ce7f772f3135adeab3cc8197a7aec3869927247117eab0532e510c4",
+      "byteIdentical": true,
+      "bytes": 11412
+    },
+    {
+      "artifact": "geometry-audit.json",
+      "firstSha256": "9b367aa34429180e38200d678cc143e65dcca2d090fd7a6da01373e16cf94f08",
+      "repeatSha256": "9b367aa34429180e38200d678cc143e65dcca2d090fd7a6da01373e16cf94f08",
+      "byteIdentical": true,
+      "bytes": 192
+    }
+  ],
+  "allByteIdentical": false,
+  "nativeAcceptance": false
+}

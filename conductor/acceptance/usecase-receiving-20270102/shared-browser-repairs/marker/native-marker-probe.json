@@ -1,0 +1,955 @@
+{
+  "startedAt": "2027-01-02T12:42:21.754Z",
+  "planSha256": "7d7a55274f22336b446ed66daa93dfe1d574a57baf6f7f9771ef87a930f122f7",
+  "purpose": "Independent localization of native marker rejection on8 retained production-module diagnostic SVGs. No rerender, no source/gate change; original acceptance decisions preserved.",
+  "nodeVersion": "v24.24.0",
+  "temporaryDirectory": "/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-browser-tmp-l3q587qw",
+  "playwrightVersion": "1.65.1",
+  "cases": [
+    {
+      "mode": "original",
+      "seed": 1,
+      "path": "original-seed-1.svg",
+      "sha256": "38e1973f967962116d07460bad22d254cd1bf02578da7166beabc3833ee04a56",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "1ce10f48c68d8acfe6db75713e9d0d312342ceb8f5ba3a8c977fe38292f248f6",
+      "unsupported": [
+        "Marker end: terminal candidate is not in the actual browser-painted fill/stroke."
+      ],
+      "failures": [
+        {
+          "markerId": "contact_1_usecase-crossEnd",
+          "end": "end",
+          "edgeId": "usecase-contact_1-edge-3",
+          "origin": {
+            "x": 184.19081650855972,
+            "y": 84.66835863742236
+          },
+          "direction": {
+            "x": 0.999813056292384,
+            "y": -0.019335264861962322
+          },
+          "angle": -0.019336469820766932,
+          "clip": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 11,
+            "maxY": 11
+          },
+          "selected": {
+            "point": {
+              "x": 182.83076098194334,
+              "y": 81.20145351126325
+            },
+            "local": {
+              "x": 10.707106781186548,
+              "y": 1.7071067811865475
+            },
+            "kind": "stroke",
+            "regionPoints": [
+              {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              {
+                "x": 0.29289321881345254,
+                "y": 9.292893218813452
+              },
+              {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              }
+            ],
+            "regionError": 0
+          },
+          "center": {
+            "x": 5.5,
+            "y": 5.5
+          },
+          "inward": {
+            "x": 10.70710626047587,
+            "y": 1.7071071604758694
+          },
+          "nativeHitLocal": false,
+          "nativeHitInward": false,
+          "element": {
+            "tag": "path",
+            "attributes": {
+              "d": "M 1,1 l 9,9 M 10,1 l -9,9",
+              "class": "arrowMarkerPath",
+              "style": "stroke-width: 2; stroke-dasharray: 1, 0;"
+            },
+            "style": {
+              "fill": "rgb(211, 211, 211)",
+              "stroke": "rgb(211, 211, 211)",
+              "strokeWidth": "2px",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "miter",
+              "strokeMiterlimit": "4"
+            }
+          },
+          "inwardProbes": [
+            {
+              "fraction": 1e-8,
+              "point": {
+                "x": 10.70710672911548,
+                "y": 1.7071068191154797
+              },
+              "localDisplacement": 6.44204933646031e-8,
+              "nativeHit": false
+            },
+            {
+              "fraction": 1e-7,
+              "point": {
+                "x": 10.70710626047587,
+                "y": 1.7071071604758694
+              },
+              "localDisplacement": 6.442049363869551e-7,
+              "nativeHit": false
+            },
+            {
+              "fraction": 0.000001,
+              "point": {
+                "x": 10.707101574079767,
+                "y": 1.7071105740797663
+              },
+              "localDisplacement": 0.00000644204936347735,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.00001,
+              "point": {
+                "x": 10.707054710118737,
+                "y": 1.7071447101187356
+              },
+              "localDisplacement": 0.00006442049363320694,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.0001,
+              "point": {
+                "x": 10.706586070508429,
+                "y": 1.7074860705084287
+              },
+              "localDisplacement": 0.0006442049363363768,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.001,
+              "point": {
+                "x": 10.701899674405361,
+                "y": 1.7108996744053608
+              },
+              "localDisplacement": 0.0064420493633628555,
+              "nativeHit": true
+            }
+          ],
+          "leadingCandidates": [
+            {
+              "point": {
+                "x": 182.83076098194334,
+                "y": 81.20145351126325
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              },
+              "kind": "stroke",
+              "projection": -1.2927677439280876,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 182.97741993731358,
+                "y": 88.78508577325802
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 9.292893218813452
+              },
+              "kind": "stroke",
+              "projection": -1.292767743928109,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 181.38960748117182,
+                "y": 79.81498309060042
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -2.7068440573141377,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 181.59094951665077,
+                "y": 90.22623927402955
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -2.7068440573141497,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 173.80597521917707,
+                "y": 79.96164204597068
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723099,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 174.00731725465602,
+                "y": 90.37289822939981
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723111,
+              "nativeHit": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "seed": 17,
+      "path": "original-seed-17.svg",
+      "sha256": "da73b19a8712f2e422850e840bcdaed83d870a70990245232987ee60eaedc6dc",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "5344018141fcf0b57fa2948813fb85056873c48fc2642e530739d5e6466c7ef2",
+      "unsupported": [],
+      "failures": []
+    },
+    {
+      "mode": "original",
+      "seed": 12345,
+      "path": "original-seed-12345.svg",
+      "sha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "61bcc51ab9d92bb0027d77b03a9741aac0faa40fabaf540991875fce910b206c",
+      "unsupported": [],
+      "failures": []
+    },
+    {
+      "mode": "original",
+      "seed": 20261118,
+      "path": "original-seed-20261118.svg",
+      "sha256": "5ac0c01e9454ff74584dd805b7c0c313f1feb3b6bbda309d4f02b3a3d96acef2",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "69fe8369530a72e8c1d7170928a38c84cc6fa9b507ca51065964287f5e25659f",
+      "unsupported": [
+        "Marker end: terminal candidate is not in the actual browser-painted fill/stroke."
+      ],
+      "failures": [
+        {
+          "markerId": "contact_20261118_usecase-crossEnd",
+          "end": "end",
+          "edgeId": "usecase-contact_20261118-edge-3",
+          "origin": {
+            "x": 184.01900161435142,
+            "y": 84.52047299107143
+          },
+          "direction": {
+            "x": 0.9999999999011269,
+            "y": -0.000014062225345738043
+          },
+          "angle": -0.000014062225346201502,
+          "clip": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 11,
+            "maxY": 11
+          },
+          "selected": {
+            "point": {
+              "x": 182.72618475746918,
+              "y": 81.02793712671313
+            },
+            "local": {
+              "x": 10.707106781186548,
+              "y": 1.7071067811865475
+            },
+            "kind": "stroke",
+            "regionPoints": [
+              {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              {
+                "x": 0.29289321881345254,
+                "y": 9.292893218813452
+              },
+              {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              }
+            ],
+            "regionError": 0
+          },
+          "center": {
+            "x": 5.5,
+            "y": 5.5
+          },
+          "inward": {
+            "x": 10.70710626047587,
+            "y": 1.7071071604758694
+          },
+          "nativeHitLocal": false,
+          "nativeHitInward": false,
+          "element": {
+            "tag": "path",
+            "attributes": {
+              "d": "M 1,1 l 9,9 M 10,1 l -9,9",
+              "class": "arrowMarkerPath",
+              "style": "stroke-width: 2; stroke-dasharray: 1, 0;"
+            },
+            "style": {
+              "fill": "rgb(211, 211, 211)",
+              "stroke": "rgb(211, 211, 211)",
+              "strokeWidth": "2px",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "miter",
+              "strokeMiterlimit": "4"
+            }
+          },
+          "inwardProbes": [
+            {
+              "fraction": 1e-8,
+              "point": {
+                "x": 10.70710672911548,
+                "y": 1.7071068191154797
+              },
+              "localDisplacement": 6.44204933646031e-8,
+              "nativeHit": false
+            },
+            {
+              "fraction": 1e-7,
+              "point": {
+                "x": 10.70710626047587,
+                "y": 1.7071071604758694
+              },
+              "localDisplacement": 6.442049363869551e-7,
+              "nativeHit": false
+            },
+            {
+              "fraction": 0.000001,
+              "point": {
+                "x": 10.707101574079767,
+                "y": 1.7071105740797663
+              },
+              "localDisplacement": 0.00000644204936347735,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.00001,
+              "point": {
+                "x": 10.707054710118737,
+                "y": 1.7071447101187356
+              },
+              "localDisplacement": 0.00006442049363320694,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.0001,
+              "point": {
+                "x": 10.706586070508429,
+                "y": 1.7074860705084287
+              },
+              "localDisplacement": 0.0006442049363363768,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.001,
+              "point": {
+                "x": 10.701899674405361,
+                "y": 1.7108996744053608
+              },
+              "localDisplacement": 0.0064420493633628555,
+              "nativeHit": true
+            }
+          ],
+          "leadingCandidates": [
+            {
+              "point": {
+                "x": 182.72618475746918,
+                "y": 81.02793712671313
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              },
+              "kind": "stroke",
+              "projection": -1.2927677439280625,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 182.7262914201549,
+                "y": 88.61298736537213
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 9.292893218813452
+              },
+              "kind": "stroke",
+              "projection": -1.2927677439280783,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 181.31223499196844,
+                "y": 90.02708356367818
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -2.706844057314123,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 181.31208855916316,
+                "y": 79.61388069852666
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -2.706844057314128,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 173.72718475330942,
+                "y": 90.02719022636387
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723102,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 173.72703832050414,
+                "y": 79.61398736121237
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723108,
+              "nativeHit": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 1,
+      "path": "candidate-seed-1.svg",
+      "sha256": "a1ff0c1ae1ee344abe29515ae88e305d1d7de23007cf2a237842c56cde8fdad3",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "07329da6c9235fd07fa7ed7b26e5f1705890632a14ffe94bcda9d53ecf73fa20",
+      "unsupported": [
+        "Marker end: terminal candidate is not in the actual browser-painted fill/stroke."
+      ],
+      "failures": [
+        {
+          "markerId": "contact_1_usecase-crossEnd",
+          "end": "end",
+          "edgeId": "usecase-contact_1-edge-3",
+          "origin": {
+            "x": 184.19081650855972,
+            "y": 84.66835863742236
+          },
+          "direction": {
+            "x": 0.999813056292384,
+            "y": -0.019335264861962322
+          },
+          "angle": -0.019336469820766932,
+          "clip": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 11,
+            "maxY": 11
+          },
+          "selected": {
+            "point": {
+              "x": 182.83076098194334,
+              "y": 81.20145351126325
+            },
+            "local": {
+              "x": 10.707106781186548,
+              "y": 1.7071067811865475
+            },
+            "kind": "stroke",
+            "regionPoints": [
+              {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              {
+                "x": 0.29289321881345254,
+                "y": 9.292893218813452
+              },
+              {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              }
+            ],
+            "regionError": 0
+          },
+          "center": {
+            "x": 5.5,
+            "y": 5.5
+          },
+          "inward": {
+            "x": 10.70710626047587,
+            "y": 1.7071071604758694
+          },
+          "nativeHitLocal": false,
+          "nativeHitInward": false,
+          "element": {
+            "tag": "path",
+            "attributes": {
+              "d": "M 1,1 l 9,9 M 10,1 l -9,9",
+              "class": "arrowMarkerPath",
+              "style": "stroke-width: 2; stroke-dasharray: 1, 0;"
+            },
+            "style": {
+              "fill": "rgb(211, 211, 211)",
+              "stroke": "rgb(211, 211, 211)",
+              "strokeWidth": "2px",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "miter",
+              "strokeMiterlimit": "4"
+            }
+          },
+          "inwardProbes": [
+            {
+              "fraction": 1e-8,
+              "point": {
+                "x": 10.70710672911548,
+                "y": 1.7071068191154797
+              },
+              "localDisplacement": 6.44204933646031e-8,
+              "nativeHit": false
+            },
+            {
+              "fraction": 1e-7,
+              "point": {
+                "x": 10.70710626047587,
+                "y": 1.7071071604758694
+              },
+              "localDisplacement": 6.442049363869551e-7,
+              "nativeHit": false
+            },
+            {
+              "fraction": 0.000001,
+              "point": {
+                "x": 10.707101574079767,
+                "y": 1.7071105740797663
+              },
+              "localDisplacement": 0.00000644204936347735,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.00001,
+              "point": {
+                "x": 10.707054710118737,
+                "y": 1.7071447101187356
+              },
+              "localDisplacement": 0.00006442049363320694,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.0001,
+              "point": {
+                "x": 10.706586070508429,
+                "y": 1.7074860705084287
+              },
+              "localDisplacement": 0.0006442049363363768,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.001,
+              "point": {
+                "x": 10.701899674405361,
+                "y": 1.7108996744053608
+              },
+              "localDisplacement": 0.0064420493633628555,
+              "nativeHit": true
+            }
+          ],
+          "leadingCandidates": [
+            {
+              "point": {
+                "x": 182.83076098194334,
+                "y": 81.20145351126325
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              },
+              "kind": "stroke",
+              "projection": -1.2927677439280876,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 182.97741993731358,
+                "y": 88.78508577325802
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 9.292893218813452
+              },
+              "kind": "stroke",
+              "projection": -1.292767743928109,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 181.38960748117182,
+                "y": 79.81498309060042
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -2.7068440573141377,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 181.59094951665077,
+                "y": 90.22623927402955
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -2.7068440573141497,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 173.80597521917707,
+                "y": 79.96164204597068
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723099,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 174.00731725465602,
+                "y": 90.37289822939981
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723111,
+              "nativeHit": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 17,
+      "path": "candidate-seed-17.svg",
+      "sha256": "adef369027b4d3626950febf09330e6aad93694daa10d570d99908331591867e",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "f24848750f89b73f923cd13744447b572c6b4d69ccc760bb5c91d4a0a543c6ba",
+      "unsupported": [],
+      "failures": []
+    },
+    {
+      "mode": "candidate",
+      "seed": 12345,
+      "path": "candidate-seed-12345.svg",
+      "sha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "61bcc51ab9d92bb0027d77b03a9741aac0faa40fabaf540991875fce910b206c",
+      "unsupported": [],
+      "failures": []
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261118,
+      "path": "candidate-seed-20261118.svg",
+      "sha256": "c0dea0a104c70a3c96e24f7fe0c2ec3c237873769017428b27aa83bc23faad1c",
+      "sampledGeometryUnchangedByInstrumentation": true,
+      "sampleSha256": "ba3d8b38b29441d890fa195561c2caf9723ed1bc069b372541c4a0457f5b3e33",
+      "unsupported": [
+        "Marker end: terminal candidate is not in the actual browser-painted fill/stroke."
+      ],
+      "failures": [
+        {
+          "markerId": "contact_20261118_usecase-crossEnd",
+          "end": "end",
+          "edgeId": "usecase-contact_20261118-edge-3",
+          "origin": {
+            "x": 184.01900161435142,
+            "y": 84.52047299107143
+          },
+          "direction": {
+            "x": 0.9999999999011269,
+            "y": -0.000014062225345738043
+          },
+          "angle": -0.000014062225346201502,
+          "clip": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 11,
+            "maxY": 11
+          },
+          "selected": {
+            "point": {
+              "x": 182.72618475746918,
+              "y": 81.02793712671313
+            },
+            "local": {
+              "x": 10.707106781186548,
+              "y": 1.7071067811865475
+            },
+            "kind": "stroke",
+            "regionPoints": [
+              {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              {
+                "x": 0.29289321881345254,
+                "y": 9.292893218813452
+              },
+              {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              }
+            ],
+            "regionError": 0
+          },
+          "center": {
+            "x": 5.5,
+            "y": 5.5
+          },
+          "inward": {
+            "x": 10.70710626047587,
+            "y": 1.7071071604758694
+          },
+          "nativeHitLocal": false,
+          "nativeHitInward": false,
+          "element": {
+            "tag": "path",
+            "attributes": {
+              "d": "M 1,1 l 9,9 M 10,1 l -9,9",
+              "class": "arrowMarkerPath",
+              "style": "stroke-width: 2; stroke-dasharray: 1, 0;"
+            },
+            "style": {
+              "fill": "rgb(211, 211, 211)",
+              "stroke": "rgb(211, 211, 211)",
+              "strokeWidth": "2px",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "miter",
+              "strokeMiterlimit": "4"
+            }
+          },
+          "inwardProbes": [
+            {
+              "fraction": 1e-8,
+              "point": {
+                "x": 10.70710672911548,
+                "y": 1.7071068191154797
+              },
+              "localDisplacement": 6.44204933646031e-8,
+              "nativeHit": false
+            },
+            {
+              "fraction": 1e-7,
+              "point": {
+                "x": 10.70710626047587,
+                "y": 1.7071071604758694
+              },
+              "localDisplacement": 6.442049363869551e-7,
+              "nativeHit": false
+            },
+            {
+              "fraction": 0.000001,
+              "point": {
+                "x": 10.707101574079767,
+                "y": 1.7071105740797663
+              },
+              "localDisplacement": 0.00000644204936347735,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.00001,
+              "point": {
+                "x": 10.707054710118737,
+                "y": 1.7071447101187356
+              },
+              "localDisplacement": 0.00006442049363320694,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.0001,
+              "point": {
+                "x": 10.706586070508429,
+                "y": 1.7074860705084287
+              },
+              "localDisplacement": 0.0006442049363363768,
+              "nativeHit": true
+            },
+            {
+              "fraction": 0.001,
+              "point": {
+                "x": 10.701899674405361,
+                "y": 1.7108996744053608
+              },
+              "localDisplacement": 0.0064420493633628555,
+              "nativeHit": true
+            }
+          ],
+          "leadingCandidates": [
+            {
+              "point": {
+                "x": 182.72618475746918,
+                "y": 81.02793712671313
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 1.7071067811865475
+              },
+              "kind": "stroke",
+              "projection": -1.2927677439280625,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 182.7262914201549,
+                "y": 88.61298736537213
+              },
+              "local": {
+                "x": 10.707106781186548,
+                "y": 9.292893218813452
+              },
+              "kind": "stroke",
+              "projection": -1.2927677439280783,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 181.31223499196844,
+                "y": 90.02708356367818
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -2.706844057314123,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 181.31208855916316,
+                "y": 79.61388069852666
+              },
+              "local": {
+                "x": 9.292893218813452,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -2.706844057314128,
+              "nativeHit": false
+            },
+            {
+              "point": {
+                "x": 173.72718475330942,
+                "y": 90.02719022636387
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 10.707106781186548
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723102,
+              "nativeHit": true
+            },
+            {
+              "point": {
+                "x": 173.72703832050414,
+                "y": 79.61398736121237
+              },
+              "local": {
+                "x": 1.7071067811865475,
+                "y": 0.29289321881345254
+              },
+              "kind": "stroke",
+              "projection": -10.291894296723108,
+              "nativeHit": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "blockedRequests": [],
+  "pageErrors": [],
+  "nativeAcceptance": false,
+  "browserVersion": "159.0.8154.6",
+  "finishedAt": "2027-01-02T12:42:27.565Z"
+}

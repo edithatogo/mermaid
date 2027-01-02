@@ -1545,7 +1545,14 @@
         "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
         "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
-        "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts"
+        "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
+        "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts"
       ],
       "inputs": [
         "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
@@ -1580,7 +1587,13 @@
         "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
         "skills/mermaid-diagram-synthesizer/package.json",
         "skills/mermaid-diagram-synthesizer/package-lock.json",
-        "skills/mermaid-diagram-synthesizer/vitest.config.ts"
+        "skills/mermaid-diagram-synthesizer/vitest.config.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
+        "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts"
       ],
       "bundleManifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
       "testFirst": [
@@ -1721,7 +1734,10 @@
           "test",
           "--",
           "tests/composite-geometry.test.ts",
-          "tests/winding-geometry.test.ts"
+          "tests/winding-geometry.test.ts",
+          "tests/browser-seed.test.ts",
+          "tests/quality-core.test.ts",
+          "tests/marker-geometry.test.ts"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
@@ -1737,7 +1753,10 @@
           "test",
           "--",
           "tests/composite-geometry.test.ts",
-          "tests/winding-geometry.test.ts"
+          "tests/winding-geometry.test.ts",
+          "tests/browser-seed.test.ts",
+          "tests/quality-core.test.ts",
+          "tests/marker-geometry.test.ts"
         ]
       ]
     },

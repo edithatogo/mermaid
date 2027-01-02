@@ -1,0 +1,25 @@
+{
+  "startedAt": "2027-01-02T12:57:03.451153+00:00",
+  "finishedAt": "2027-01-02T12:57:08.582840+00:00",
+  "elapsedSeconds": 5.131694256000628,
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "scripts/lib/browser-sampling.ts",
+    "tests/marker-geometry.test.ts"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/candidate/skills/mermaid-diagram-synthesizer",
+  "exitCode": 0,
+  "nodeVersion": "v24.24.0",
+  "RUN_BROWSER_TESTS": "1",
+  "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+  "sourceHashes": {
+    "scripts/lib/browser-sampling.ts": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+    "tests/marker-geometry.test.ts": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+  },
+  "sourceUnchangedDuringCheck": true,
+  "ownedTmpDirRemoved": true,
+  "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+  "nativeAcceptance": false
+}

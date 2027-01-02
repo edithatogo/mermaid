@@ -1,0 +1,20 @@
+{
+  "completedAt": "2027-01-02T12:42:45.830757+00:00",
+  "finding": "The observed native-helper/auditor delta is consistent with broader Chromium stroke hit-testing, not an out-of-bound audit polyline approximation.",
+  "sourceCapture": "endpoint-numerical-plan.json",
+  "rawPathBytesAndOwnerMatrixMatch": true,
+  "nativeStrokedCenterlineDistanceLocal": 2.2232093777533772,
+  "nominalStrokeRadiusLocal": 0.65,
+  "nominalStrokeBoundaryDistanceScreen": 1.5731566842805584,
+  "auditDistanceScreen": 1.5673521517141895,
+  "absoluteDifference": 0.005804532566368925,
+  "auditApproximationErrorPx": 0.02440438928884357,
+  "differenceWithinAuditBound": true,
+  "helperWitnessCenterlineDistanceLocal": 0.7322469353675771,
+  "nativeHitOffset025BeyondRadius": true,
+  "nativeHitOffset075BeyondRadius": true,
+  "nativeMissOffset100BeyondRadius": true,
+  "assessment": "Contact on a native sampled stroked centerline is a conservative geometric witness. A source guard should not equate the expanded native hit-test boundary with an exact nominal-width stroke boundary. This measurement does not prove raster paint extents or justify relaxing geometry acceptance. Native geometry hit APIs can return true for unpainted primitives; production code must retain computed paint visibility filters.",
+  "searchScope": "One retained Browse path pair. Coarse native arc-length step<=0.25 plus35 local refinement iterations,12546 native point calls. Native Float32 point quantization retained. Initial0.02-step90s timeout retained as failed-dense files; no gate was run or changed.",
+  "nativeAcceptance": false
+}

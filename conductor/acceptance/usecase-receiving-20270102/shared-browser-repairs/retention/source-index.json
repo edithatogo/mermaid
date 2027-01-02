@@ -1,0 +1,52 @@
+[
+  {
+    "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
+    "bytes": 2629,
+    "sha256": "24b6f673e1ec2aa114bc83e09ddd4a0eca0cfc475c1192273851d7bc577c93ec"
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+    "bytes": 8604,
+    "sha256": "3842af31b5754d9463fb1dd18abd27b1f4bf9715134b65ade785ad25f87c8d0b"
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+    "bytes": 15316,
+    "sha256": "ae7077ab65260fd4819519b8f3393d89700052fdb7b2c8984a4333685b67a33a"
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+    "bytes": 3753,
+    "sha256": "9214d0e8b174b18bcd7e26e8add79c03b030dcb4545ce8ef00c64aff4c91f174"
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+    "bytes": 12575,
+    "sha256": "ee52e55f351fd91605c4fe6c72e661746faa92346f7c61ee41b3a0f316b7c0e1"
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+    "bytes": 2702,
+    "sha256": "aefdae917f53da19879a23ef59e2aab37c9687daec1cdccc2c5e955cd4b06e8c"
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+    "bytes": 16659,
+    "sha256": "dc7c65b0b1fce13be18d98a86c591a127b295c99fd6fd828bcb1abc0e7262d48"
+  },
+  {
+    "path": "conductor/task-catalog.json",
+    "bytes": 99808,
+    "sha256": "5932220cc39adf2ad05522fa5af11e99847128328bc8de9a42edc4f2d5e74965"
+  },
+  {
+    "path": "conductor/tasks/T03-10.md",
+    "bytes": 11256,
+    "sha256": "c54f72556cd37d8ea32bff20e4c3523ecaddb479444aaba31ccb64f5ae5730a9"
+  },
+  {
+    "path": "tests/test_production_target.py",
+    "bytes": 12842,
+    "sha256": "e908aef142352de21c10c0ff5a1dd910ab581aeb44b9d1dab4dd1edea8f017c6"
+  }
+]

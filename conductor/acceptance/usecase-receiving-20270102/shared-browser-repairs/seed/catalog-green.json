@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_production_target.py",
+    "-v"
+  ],
+  "startedAt": "2027-01-02T12:31:20.371882+00:00",
+  "finishedAt": "2027-01-02T12:31:20.639695+00:00",
+  "exitCode": 0,
+  "sourceIndexSha256": "145624673768a122374912ea78ac2414b484423d09136c278711833adcb5c930",
+  "pythonVersion": "Python 3.12.16"
+}

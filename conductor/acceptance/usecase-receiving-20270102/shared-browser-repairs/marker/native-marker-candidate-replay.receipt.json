@@ -1,0 +1,22 @@
+{
+  "startedAt": "2027-01-02T12:57:03.453565+00:00",
+  "finishedAt": "2027-01-02T12:57:31.942362+00:00",
+  "elapsedSeconds": 28.48880296399875,
+  "command": [
+    "node",
+    "native-marker-candidate-replay.mjs"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102",
+  "exitCode": 0,
+  "nodeVersion": "v24.24.0",
+  "RUN_BROWSER_TESTS": "1",
+  "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+  "sourceHashes": {
+    "scripts/lib/browser-sampling.ts": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+    "tests/marker-geometry.test.ts": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+  },
+  "sourceUnchangedDuringCheck": true,
+  "ownedTmpDirRemoved": true,
+  "logSha256": "79c135d5525e92e4979adb5633f0b9c147dd8844d3a04596a69001afc1cddd51",
+  "nativeAcceptance": false
+}

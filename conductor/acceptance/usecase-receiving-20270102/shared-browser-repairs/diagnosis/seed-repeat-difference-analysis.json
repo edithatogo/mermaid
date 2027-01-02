@@ -1,0 +1,55 @@
+{
+  "nodeComparisons": [
+    {
+      "node": "Awesome",
+      "changedFields": [
+        "id"
+      ],
+      "identicalExceptSampleId": true
+    },
+    {
+      "node": "Icon",
+      "changedFields": [
+        "id"
+      ],
+      "identicalExceptSampleId": true
+    },
+    {
+      "node": "Hollow",
+      "changedFields": [
+        "id"
+      ],
+      "identicalExceptSampleId": true
+    },
+    {
+      "node": "Fallback",
+      "changedFields": [
+        "id"
+      ],
+      "identicalExceptSampleId": true
+    },
+    {
+      "node": "Manage",
+      "changedFields": [],
+      "identicalExceptSampleId": true
+    },
+    {
+      "node": "Normal",
+      "changedFields": [],
+      "identicalExceptSampleId": true
+    }
+  ],
+  "labelsBySemanticOwnerTextPlacementIdenticalExceptSampleId": true,
+  "nativeNodeSubtreesByteIdenticalAfterIndependentXMLSerialization": {
+    "Awesome": true,
+    "Icon": true,
+    "Hollow": true,
+    "Fallback": true,
+    "Manage": true,
+    "Normal": true
+  },
+  "edgeSamplesIdentical": true,
+  "rawSvgStable": false,
+  "rawGeometrySampleStable": false,
+  "interpretation": "DOM insertion order and sampler index-derived IDs differ; this is not a claim of raw repeatability."
+}

@@ -1,0 +1,67 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/marker-geometry.test.ts --reporter=default --reporter=json --outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-green.vitest.json
+
+
+ RUN  v4.1.11 /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/candidate/skills/mermaid-diagram-synthesizer
+
+ ❯ tests/marker-geometry.test.ts (32 tests | 2 failed) 4993ms
+     ✓ locates a rotated circular terminal analytically without mistaking chord sag for point error  959ms
+     ✓ measures the native point tip instead of its correctly shortened centerline 129ms
+     ✓ measures the actual native point stroke with a continuous zero-gap dash pattern 79ms
+     ✓ rejects marker samples whose claimed painted parts have nonfinite opacity 46ms
+     ✓ adds marker approximation uncertainty at the unchanged two-pixel boundary 69ms
+     ✓ uses the live CSS d geometry instead of a displaced presentation attribute 118ms
+     ✓ derives changed marker size and reference from actual DOM geometry, without a trim table 79ms
+     ✓ measures the actual native start triangle 88ms
+     ✓ honors auto-start-reverse for one marker shared at both ends 150ms
+     ✓ applies markerUnits strokeWidth using the actual edge style 30ms
+     ✓ applies a nonzero viewBox, ref and xMaxYMin meet alignment 70ms
+     ✓ applies a nonzero viewBox, ref and xMinYMax slice alignment 61ms
+     ✓ applies a nonzero viewBox, ref and none alignment 48ms
+     ✓ transforms the measured tip through the actual edge CTM 42ms
+     ✓ uses the exact final cubic tangent for auto orientation 65ms
+     ✓ honors a fixed numeric marker orientation 51ms
+     ✓ clips marker paint to the actual default marker viewport 62ms
+     ✓ uses unclipped paint when marker overflow is explicitly visible 173ms
+     ✓ measures a native extension including its actual miter stroke and viewport clipping 130ms
+     ✓ measures native circle marker paint including viewport-clipped stroke 85ms
+     ✓ measures a native cross with relative line commands 46ms
+     × accounts for native cross-corner witness precision from seed 1 53ms
+     × accounts for native cross-corner witness precision from seed 20261118 71ms
+     ✓ keeps the actual-tip two-pixel boundary at 2 35ms
+     ✓ keeps the actual-tip two-pixel boundary at 2.001 41ms
+     ✓ rejects unsupported marker paint, clipping or references 0 27ms
+     ✓ rejects unsupported marker paint, clipping or references 1 31ms
+     ✓ rejects unsupported marker paint, clipping or references 2 28ms
+     ✓ rejects unsupported marker paint, clipping or references 3 51ms
+     ✓ rejects unsupported marker paint, clipping or references 4 53ms
+     ✓ rejects unsupported marker paint, clipping or references 5 81ms
+     ✓ rejects unsupported marker paint, clipping or references 6 154ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > accounts for native cross-corner witness precision from seed 1
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > accounts for native cross-corner witness precision from seed 20261118
+Error: page.evaluate: TypeError: Failed to execute 'multiply' on 'SVGMatrix': parameter 1 is not of type 'SVGMatrix'.
+    at eval (eval at evaluate (:370:30), <anonymous>:8:47)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ tests/marker-geometry.test.ts:325:34
+    323|       const marker = sample.edges[0].endMarker;
+    324|       expect(marker).toBeDefined();
+    325|       const witness = await page.evaluate((terminal) => {
+       |                                  ^
+    326|         const edge = document.querySelector<SVGPathElement>("#edge")!;
+    327|         const paint = document.querySelector<SVGPathElement>("#tip pat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 30 passed (32)
+   Start at  23:50:34
+   Duration  8.59s (transform 928ms, setup 0ms, import 2.81s, tests 4.99s, environment 0ms)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-green.vitest.json

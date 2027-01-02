@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "sha256": "3842af31b5754d9463fb1dd18abd27b1f4bf9715134b65ade785ad25f87c8d0b",
+      "bytes": 8604
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "sha256": "a905f3169d73b6e0cc9e7d6dbd144ebf456a35a0c98231707bcfe7a74ab0a5bb",
+      "bytes": 14361
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "sha256": "f93e9b24769d81101bb495d97783f4c0e0171c45b76cb3fa76a70ea1fef2098c",
+      "bytes": 2764
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+      "sha256": "aefdae917f53da19879a23ef59e2aab37c9687daec1cdccc2c5e955cd4b06e8c",
+      "bytes": 2702
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+      "sha256": "ad462b1a89556b758bcd51b92dee6f7dcd5fcdd18c233baa30a30812aa60c63b",
+      "bytes": 9440
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+      "sha256": "e13e05c8e0be24bb654d968b39d05cb955715a9c79d576d9b372a80d2b605c94",
+      "bytes": 16120
+    },
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "a0d4f4cb72404d355170dc49541f505d52dd667654d66021e045e5addfdff368",
+      "bytes": 99652
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "sha256": "4b633e61ab58fbe591dbfd8320972fa70c4f5f93be33f87675b46299f5a0c72a",
+      "bytes": 11114
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "8ba340853915b8ceb88b7d6f6ee97bf4a0a704613e8c25043e247a56b858c78d",
+      "bytes": 12807
+    }
+  ]
+}

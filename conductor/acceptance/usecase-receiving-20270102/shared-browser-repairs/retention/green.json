@@ -1,0 +1,29 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/browser-render-retention-20270102/green.results.json"
+  ],
+  "startedAt": "2027-01-02T12:48:59.843283+00:00",
+  "finishedAt": "2027-01-02T12:49:15.355385+00:00",
+  "exitCode": 0,
+  "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126",
+  "counts": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 4,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 59,
+    "numPassedTests": 59,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true
+  }
+}

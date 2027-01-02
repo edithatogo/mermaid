@@ -1632,7 +1632,7 @@ export function sampleGeometry(
       }
     }
     const parts: PaintedGeometryPart[] = [];
-    const candidates: { point: V; local: V; region: Region; verified?: boolean }[] = [];
+    const candidates: { point: V; local: V; region: Region; witness?: V }[] = [];
     for (const region of regions) {
       const local = clipPolygon(region.points);
       if (local.length < 3) {
@@ -1754,12 +1754,13 @@ export function sampleGeometry(
           x: local.x + (curve.center.x + (local.x - curve.center.x) * factor - local.x) * 1e-7,
           y: local.y + (curve.center.y + (local.y - curve.center.y) * factor - local.y) * 1e-7,
         };
-        if (hit(local) || hit(inward)) {
+        const witness = hit(local) ? local : hit(inward) ? inward : undefined;
+        if (witness) {
           candidates.push({
             local,
             point: screenPoint(local),
             region: curve.region,
-            verified: true,
+            witness,
           });
         }
       }
@@ -1780,23 +1781,53 @@ export function sampleGeometry(
       selected.region.kind === 'fill'
         ? selected.region.element.isPointInFill(new DOMPoint(point.x, point.y))
         : selected.region.element.isPointInStroke(new DOMPoint(point.x, point.y));
-    const center = selected.region.points.reduce(
-      (sum, point) => ({
-        x: sum.x + point.x / selected.region.points.length,
-        y: sum.y + point.y / selected.region.points.length,
-      }),
-      { x: 0, y: 0 }
-    );
-    const inward = {
-      x: selected.local.x + (center.x - selected.local.x) * 1e-7,
-      y: selected.local.y + (center.y - selected.local.y) * 1e-7,
-    };
-    if (!selected.verified && !hit(selected.local) && !hit(inward)) {
+    const nativeWitness = (point: V) =>
+      (markerStyle.overflow !== 'hidden' ||
+        (point.x >= clip.minX &&
+          point.x <= clip.maxX &&
+          point.y >= clip.minY &&
+          point.y <= clip.maxY)) &&
+      hit(point);
+    const paintError = Math.max(...parts.map((part) => part.approximationErrorPx));
+    let witness = selected.witness ?? selected.local;
+    if (!nativeWitness(witness)) {
+      const visible = clipPolygon(selected.region.points);
+      const center = visible.reduce(
+        (sum, point) => ({
+          x: sum.x + point.x / visible.length,
+          y: sum.y + point.y / visible.length,
+        }),
+        { x: 0, y: 0 }
+      );
+      // Native hit tests quantize boundary coordinates. Keep the selected support
+      // and account for the full screen displacement of a real interior witness.
+      for (const fraction of [1e-7, 1e-6, 1e-5, 1e-4, 1e-3]) {
+        const inward = {
+          x: selected.local.x + (center.x - selected.local.x) * fraction,
+          y: selected.local.y + (center.y - selected.local.y) * fraction,
+        };
+        const point = screenPoint(inward);
+        if (paintError + Math.hypot(point.x - selected.point.x, point.y - selected.point.y) > 0.1) {
+          break;
+        }
+        if (visible.length && nativeWitness(inward)) {
+          witness = inward;
+          break;
+        }
+      }
+    }
+    if (!nativeWitness(witness)) {
       return fail('terminal candidate is not in the actual browser-painted fill/stroke.');
+    }
+    const point = screenPoint(witness);
+    const approximationErrorPx =
+      paintError + Math.hypot(point.x - selected.point.x, point.y - selected.point.y);
+    if (!Number.isFinite(approximationErrorPx) || approximationErrorPx > 0.1) {
+      return fail('terminal native witness exceeds the 0.1 pixel marker envelope.');
     }
     return {
       markerId,
-      point: selected.point,
+      point,
       parts,
       bounds: {
         minX: Math.min(...parts.map((part) => part.bounds.minX)),
@@ -1804,7 +1835,7 @@ export function sampleGeometry(
         maxX: Math.max(...parts.map((part) => part.bounds.maxX)),
         maxY: Math.max(...parts.map((part) => part.bounds.maxY)),
       },
-      approximationErrorPx: Math.max(...parts.map((part) => part.approximationErrorPx)),
+      approximationErrorPx,
       orientationDegrees: (angle * 180) / Math.PI,
       markerUnits,
     };

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_production_target.py"
+  ],
+  "startedAt": "2027-01-02T12:54:28.103846+00:00",
+  "finishedAt": "2027-01-02T12:54:28.299206+00:00",
+  "exitCode": 1,
+  "workflowSha256": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+  "catalogSha256": "5932220cc39adf2ad05522fa5af11e99847128328bc8de9a42edc4f2d5e74965",
+  "testSha256": "c790aa336e238b83b8c2e678c75c1d9613af1199853c5dc86604bd2ddbd4e2a9"
+}

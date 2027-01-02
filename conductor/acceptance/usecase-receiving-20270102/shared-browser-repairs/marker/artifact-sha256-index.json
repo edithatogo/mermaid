@@ -1,0 +1,687 @@
+{
+  "scope": "Sealed external shared marker repair; failures and successes retained. No receiving/production acceptance.",
+  "files": [
+    {
+      "path": "browser-contracts.ts",
+      "bytes": 6799,
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0"
+    },
+    {
+      "path": "browser-sampling.instrumented.ts",
+      "bytes": 87989,
+      "sha256": "2db45720e501e52099fed01bc612230ccfe7a8ec3e49b31f2639d31c628dcaf2"
+    },
+    {
+      "path": "browser-sampling.ts",
+      "bytes": 86452,
+      "sha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/.prettierrc.json",
+      "bytes": 133,
+      "sha256": "9fccfbc6dc8f7ccb136726c53d9b505a46924ffd5468351760cafb51a3d35f41"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/package.json",
+      "bytes": 802,
+      "sha256": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts",
+      "bytes": 6144,
+      "sha256": "9742abd20cf60652bd359da3af03aa3da06b393716efb6bd0696210c0551e923"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts",
+      "bytes": 8160,
+      "sha256": "ca7aa3591219fdb4bbbddf48bd7139bbe145bf14cd99d9331888e1d62ae076bb"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
+      "bytes": 426,
+      "sha256": "7966b7dcaeb4594f0612408038db339e696a213fa0ae68f1e3b1aee0f87a1743"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "bytes": 6799,
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "bytes": 8179,
+      "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "bytes": 87705,
+      "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts",
+      "bytes": 9707,
+      "sha256": "2256830c62538e38b374c7c4da973dcf9af9099c558927006ebfc78301fe367a"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/context.ts",
+      "bytes": 4385,
+      "sha256": "0ae638e5eff6ed11f94faa055e11fd75331c70fbeb1a36410d86e19762229814"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/contract-integrity.ts",
+      "bytes": 7130,
+      "sha256": "c1b569659304cf2740f38d8a5ad147c4a19aba9659053ba4345fdbf8b20ec837"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts",
+      "bytes": 5251,
+      "sha256": "61ae32f55bf43761bc2e80476ffc993ed900bbd3ebf8764813fb65567b2f6bae"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "bytes": 52952,
+      "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts",
+      "bytes": 19843,
+      "sha256": "949cf4496201a8ec8ef0a210285a0a014ddd68bc01b8bd729cddc726b712523b"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts",
+      "bytes": 1767,
+      "sha256": "e4ed59eb9f10e8f1f0dffdd94dc581c1edbfd3daab7da28942a1d4f7c5e1b71e"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts",
+      "bytes": 6715,
+      "sha256": "04ecf819204d223e6edf89912f071478a47d20c6aaad75910f559896ba6000ec"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/grammar-supervisor.ts",
+      "bytes": 4479,
+      "sha256": "304d3432649b44f9de0a61779f4a5c7cf53058b8df5d582b17ea3252582992d8"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/grammar-worker.ts",
+      "bytes": 707,
+      "sha256": "76340a35b7c87a724b7fba82cd84b2cdd061a42b41065fc9b1cb9ddb25eca10e"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/process.ts",
+      "bytes": 2639,
+      "sha256": "5a710643484f63a00db51ba84937dd438621cffb15e6fded9d15fd3b64f8a336"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "bytes": 5912,
+      "sha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/run-gates.ts",
+      "bytes": 5131,
+      "sha256": "e9f8d94380c4d4d0f69e6523dc252099eb3370535fd6512bef1fe5cc742adf33"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+      "bytes": 25807,
+      "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts",
+      "bytes": 17763,
+      "sha256": "c6a700a4756f0ad09d2b9d035672fcfbc98dc1f4d08717f90fa8394520016f7d"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+      "bytes": 55150,
+      "sha256": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts",
+      "bytes": 2038,
+      "sha256": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts",
+      "bytes": 10961,
+      "sha256": "529947927bafe8fcc57b8c6a561dfb6c97a6076d83a18ff8d6c8899b8694edee"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
+      "bytes": 443,
+      "sha256": "66caef6790f776586ff2fababc8ad537186af953b1d9022948e9f9fc823c4f38"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+      "bytes": 433,
+      "sha256": "411b09106e6db3219d03c887bef4c802470e5d49c1c2471937d7017c7d5c156c"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "bytes": 13897,
+      "sha256": "e3e7252b38283aa356bb7e47fb26f99e2043523058118a693a8bf89eb3eb7c1e"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "bytes": 2549,
+      "sha256": "a4eadb0bbaa4ec80d7da549f17b86f0c73aafa458502fe580e85398780ecebd2"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts",
+      "bytes": 18633,
+      "sha256": "f8d2d7d5aff3faff0391bdf70d6175a45b6c2e68a3cdda55f63073fc693bbd73"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/browser-launch.test.ts",
+      "bytes": 1777,
+      "sha256": "94dffc77d149ae46c5caab93da2c92fc60485db360f8afa3c1f3e84414f7147e"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/browser-preflight.test.ts",
+      "bytes": 3434,
+      "sha256": "270c78fac450a7527e7bd9cf1c45738e6bb7af1cf85a0315db8f8de9c1bf4648"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts",
+      "bytes": 3423,
+      "sha256": "157b56f67d3a290791d81ee44f7c4577bdb7e5060f58f57335095ce4f67507b7"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/browser-serialization.test.ts",
+      "bytes": 6373,
+      "sha256": "132aa9702c624b59f04101a38f070ce72af14dc12f361c82a0bc60fe1a6dd560"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "bytes": 46222,
+      "sha256": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/context.test.ts",
+      "bytes": 29836,
+      "sha256": "8de04d74a174ea303e5aed1d1fbe4d192206c3df762243ba911bf61b314ebcfe"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/browser/fixture-runtime.mjs",
+      "bytes": 5152,
+      "sha256": "6749ea39aaadbd4d68e82f7e5ff0381b9ab0fc393ee35f4496fa2f2ead23c970"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json",
+      "bytes": 734,
+      "sha256": "07fdff708f293d061ee18d0c5741f9aa01a6d85bd3bf064e8672572ba293be15"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/adapter.ts",
+      "bytes": 8625,
+      "sha256": "07a6d1feda609e1a152cdc0831618053676c1958e148089aafc83cea96906e77"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/ambiguous-adapter.ts",
+      "bytes": 511,
+      "sha256": "6d40573f529a8150fd4d61a55e0035bb5c2bce1102af35be2d138562698857b3"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/hanging-adapter.ts",
+      "bytes": 235,
+      "sha256": "0b5bbdb2d270ab27a2b9afd66ba3e31c248acff4f8d9e2a9844110a893518856"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/incorrect-adapter.ts",
+      "bytes": 247,
+      "sha256": "a747b0218004e5ba921e9300f720119cf546fed9103abd26441fd521ac077ab5"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/leaking-adapter.ts",
+      "bytes": 976,
+      "sha256": "09c39d505c3580d05a8450397c9c25b8c4279165c02f98bac2df1a02f6faed76"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json",
+      "bytes": 222,
+      "sha256": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/message-only-adapter.ts",
+      "bytes": 503,
+      "sha256": "b6e0cc71c22c019a0c0101788b61fc51ca346ce0204b74a8468529d40695a105"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/shadowed-adapter.ts",
+      "bytes": 288,
+      "sha256": "528eedfcf84eef7ed21a16953211f77bc10f37f9128a19b76a1d448df621ea3f"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/unlocated-adapter.ts",
+      "bytes": 348,
+      "sha256": "91412498c83b7e1cc5b130562fdb92a138451cdd907a8296d063f13a50fa02e2"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/geometry.test.ts",
+      "bytes": 21990,
+      "sha256": "7ed2a59747e2741c665c0a0e12428d0c8aa13fe6442c95ae4a15a49f8f6d8441"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/grammar.test.ts",
+      "bytes": 6172,
+      "sha256": "d4e7e088744d8c47429bd119bb4eeef268341bd6f1fb5d922875c57ee22d1e28"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/install.test.ts",
+      "bytes": 6608,
+      "sha256": "a236dd3b4567fe41729072225b19e8f54af540d057a703b328fab0f4adc4ac86"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "bytes": 16872,
+      "sha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts",
+      "bytes": 68971,
+      "sha256": "51ccae2905c85aa9a31b82a89adcbaea508a118af1d3093a745243538f95297c"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/production-worker.test.ts",
+      "bytes": 5070,
+      "sha256": "cc9611679ff493717c84e79205691db1d2607b57d68d8b008c0de4150d01cb78"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+      "bytes": 7551,
+      "sha256": "23cac4cf7b373af0dd5c8ebc1c321643935a3d64ed95ed541379f8bffb959f07"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+      "bytes": 13491,
+      "sha256": "12112fb6532a6e735c1961c78ecd96230f9532642f5273c761f81c4abc217153"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+      "bytes": 20457,
+      "sha256": "4d583fbfc91f19578e13c84ebe7fc970cf8526a1ad14d8060d04307c228a71b4"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/tsconfig.json",
+      "bytes": 513,
+      "sha256": "021f8ac4779e85515973257f98a8734db258ead049f10668588dbb6cdd6219bf"
+    },
+    {
+      "path": "candidate/skills/mermaid-diagram-synthesizer/vitest.config.ts",
+      "bytes": 228,
+      "sha256": "5833e039cc484b33458c9c4f2d8a18fbbd175cf549a50a30925cb0c9b37b9e0b"
+    },
+    {
+      "path": "candidate-browser-sampling.ts",
+      "bytes": 87705,
+      "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c"
+    },
+    {
+      "path": "candidate-seed-1-sample.json",
+      "bytes": 320313,
+      "sha256": "16efeea9ec3a79288a32419e69ddc0c42e6a13c0bd36069ae1282864e7a26c34"
+    },
+    {
+      "path": "candidate-seed-1.svg",
+      "bytes": 50232,
+      "sha256": "a1ff0c1ae1ee344abe29515ae88e305d1d7de23007cf2a237842c56cde8fdad3"
+    },
+    {
+      "path": "candidate-seed-12345-sample.json",
+      "bytes": 322890,
+      "sha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c"
+    },
+    {
+      "path": "candidate-seed-12345.svg",
+      "bytes": 50651,
+      "sha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11"
+    },
+    {
+      "path": "candidate-seed-17-sample.json",
+      "bytes": 322380,
+      "sha256": "5d5063cf6cf38d9e6b63a25d0eee69677900dc8869d57e0946561067d2b0ebf3"
+    },
+    {
+      "path": "candidate-seed-17.svg",
+      "bytes": 50976,
+      "sha256": "adef369027b4d3626950febf09330e6aad93694daa10d570d99908331591867e"
+    },
+    {
+      "path": "candidate-seed-20261118-sample.json",
+      "bytes": 318846,
+      "sha256": "1aef3452646f9adec95d7bf1af67a8f6f7e94bc680f6fe559f8e9850b46519e4"
+    },
+    {
+      "path": "candidate-seed-20261118.svg",
+      "bytes": 51723,
+      "sha256": "c0dea0a104c70a3c96e24f7fe0c2ec3c237873769017428b27aa83bc23faad1c"
+    },
+    {
+      "path": "candidate.patch",
+      "bytes": 8600,
+      "sha256": "d0c731d4493cf84c6b540461867ced21a949c4672a1f2be129fa0c9dff20296a"
+    },
+    {
+      "path": "diagnostic-instrumentation.diff",
+      "bytes": 1896,
+      "sha256": "a9d722e19e4a82db827bd7a08f0d711cf7cd7d8e1e9b73f620423494eb907b7a"
+    },
+    {
+      "path": "failed-transplant-browser-sampling.ts",
+      "bytes": 87644,
+      "sha256": "e73d75f73b8f48dad9655aeccd9919a78cb27b3b3e14e02af6432596d46a45c2"
+    },
+    {
+      "path": "first-candidate-source/browser-sampling.ts",
+      "bytes": 92184,
+      "sha256": "4bd6f6472458de3e7230c56f6ab52c2860de7d9db93239885544ce2b9f58a356"
+    },
+    {
+      "path": "first-candidate-source/marker-geometry.test.ts",
+      "bytes": 16640,
+      "sha256": "1f9c3d7822539a97828c851ee07903f9eb8c47c33ed084313d7792d2fd798013"
+    },
+    {
+      "path": "first-marker-green.log",
+      "bytes": 4526,
+      "sha256": "e856ac6ea9ecb76f67e80d95fe951a2f090f8ee602e08b9cf56c409b9a609ce3"
+    },
+    {
+      "path": "first-marker-green.receipt.json",
+      "bytes": 1143,
+      "sha256": "5090d4a4e5c5a5701e5febac3368dfe978658b836c3d24899fda446d1dc265f5"
+    },
+    {
+      "path": "first-marker-green.vitest.json",
+      "bytes": 12912,
+      "sha256": "9db9f1896fba81ed5b928a04069ce242969270811eb9597b4e42cad951312e0b"
+    },
+    {
+      "path": "first-marker-typecheck.log",
+      "bytes": 220,
+      "sha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618"
+    },
+    {
+      "path": "first-marker-typecheck.receipt.json",
+      "bytes": 935,
+      "sha256": "88da2ead891c9548d9acba3b38f7bc51d08b7e93507d3d49e0cb72e0cd2389ab"
+    },
+    {
+      "path": "marker-corrected-format.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "marker-corrected-format.receipt.json",
+      "bytes": 1082,
+      "sha256": "70762cda8e7e21ba4dcfdf18b3271285b5bac4936319bb35908947ed004ca80e"
+    },
+    {
+      "path": "marker-corrected-green.log",
+      "bytes": 1087,
+      "sha256": "a425d30b5d52c2f084ecdb6776a0dff648d8713f911ddd3a2380bb75331bfbab"
+    },
+    {
+      "path": "marker-corrected-green.receipt.json",
+      "bytes": 1190,
+      "sha256": "c5be43b7c1e080b287bb06b538768ca57f09239f3a29a2c757afa344d0c860e2"
+    },
+    {
+      "path": "marker-corrected-green.vitest.json",
+      "bytes": 12088,
+      "sha256": "ae74caa90348495f8a9add60436225b7f96044cca9ebca6db72f292854eb1aa8"
+    },
+    {
+      "path": "marker-corrected-typecheck.log",
+      "bytes": 220,
+      "sha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618"
+    },
+    {
+      "path": "marker-corrected-typecheck.receipt.json",
+      "bytes": 973,
+      "sha256": "413b16491f6a4591e320c2e92bdc8d4fe2925b4d15dfb173f953dab3c4043d09"
+    },
+    {
+      "path": "marker-final-format.log",
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "marker-final-format.receipt.json",
+      "bytes": 1082,
+      "sha256": "e21a50893ddd8217e86e9ca264cc357de9407d94022c6dddcfb20d63224292d8"
+    },
+    {
+      "path": "marker-final-green.log",
+      "bytes": 1186,
+      "sha256": "6878b866684d9899aa621c727df31de30b71418b85e9c4d10d6c0ca22978f7ff"
+    },
+    {
+      "path": "marker-final-green.receipt.json",
+      "bytes": 1186,
+      "sha256": "8964d3afdf3d03f00d360ec1e736d6dc92ced068e420062983bfc827cf6f935c"
+    },
+    {
+      "path": "marker-final-green.vitest.json",
+      "bytes": 12091,
+      "sha256": "7f4d61f8356c8d600dfc6d03fc91d7c9630050bda200cfefa1ec8ecd278fa63b"
+    },
+    {
+      "path": "marker-final-typecheck.log",
+      "bytes": 398,
+      "sha256": "3df8118ab106e86fbf389e8a74f3223af64288484c7754ae7c917c0bb5f8be8b"
+    },
+    {
+      "path": "marker-final-typecheck.receipt.json",
+      "bytes": 973,
+      "sha256": "f6613ac81f51246c763c97c5ce0b353c9b377bea5e7ad3c5f00dd8209538f66c"
+    },
+    {
+      "path": "marker-green.log",
+      "bytes": 4526,
+      "sha256": "e856ac6ea9ecb76f67e80d95fe951a2f090f8ee602e08b9cf56c409b9a609ce3"
+    },
+    {
+      "path": "marker-green.receipt.json",
+      "bytes": 1143,
+      "sha256": "5090d4a4e5c5a5701e5febac3368dfe978658b836c3d24899fda446d1dc265f5"
+    },
+    {
+      "path": "marker-green.vitest.json",
+      "bytes": 12912,
+      "sha256": "9db9f1896fba81ed5b928a04069ce242969270811eb9597b4e42cad951312e0b"
+    },
+    {
+      "path": "marker-preimage.test.ts",
+      "bytes": 12986,
+      "sha256": "fb3033e4e42a274a29cff2e7ff918ad2679c77732818b7cadd535d89a9942dad"
+    },
+    {
+      "path": "marker-red-corrected.log",
+      "bytes": 4459,
+      "sha256": "afa15460402457c82407f5f010af2742cadc9f90362497fb26de607cc5584544"
+    },
+    {
+      "path": "marker-red-corrected.receipt.json",
+      "bytes": 1188,
+      "sha256": "0a9b0a4fdbb78d471026cf162c059cf0ceacaf908c96f1a76a9f738b503de6fc"
+    },
+    {
+      "path": "marker-red-corrected.vitest.json",
+      "bytes": 12863,
+      "sha256": "59d88d6322dce7f3bd172f7f9b7e0e4c46f6f3c1f9bccfb7b5629613dd6fc69a"
+    },
+    {
+      "path": "marker-red.log",
+      "bytes": 4234,
+      "sha256": "ea79b500a0349ac95f2cc09dea87be712c7e36a9eb4a5f080fbef13b80083e3f"
+    },
+    {
+      "path": "marker-red.receipt.json",
+      "bytes": 1190,
+      "sha256": "6325c337862cf5deca2de5b54b46151b0432d50fc5ccab9d59407916de552ac8"
+    },
+    {
+      "path": "marker-red.vitest.json",
+      "bytes": 11637,
+      "sha256": "d1e6599ba131ec47df8241e269e78dae5121895c1297f38a30e4506d2044d64e"
+    },
+    {
+      "path": "marker-repair-report.json",
+      "bytes": 4219,
+      "sha256": "03c2611a2a930750a3ea4cbe36159d28d0052eafc6ba53b0f0046ec3f6ddaffb"
+    },
+    {
+      "path": "marker-typecheck.log",
+      "bytes": 220,
+      "sha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618"
+    },
+    {
+      "path": "marker-typecheck.receipt.json",
+      "bytes": 935,
+      "sha256": "88da2ead891c9548d9acba3b38f7bc51d08b7e93507d3d49e0cb72e0cd2389ab"
+    },
+    {
+      "path": "native-marker-candidate-replay.json",
+      "bytes": 41623,
+      "sha256": "d956a77ce1a93b14c21c49b538c31d0b3ecc64d0d03f391b073b72bd16a77e03"
+    },
+    {
+      "path": "native-marker-candidate-replay.log",
+      "bytes": 2212,
+      "sha256": "79c135d5525e92e4979adb5633f0b9c147dd8844d3a04596a69001afc1cddd51"
+    },
+    {
+      "path": "native-marker-candidate-replay.mjs",
+      "bytes": 7531,
+      "sha256": "57fef4700151b8aa5186b05ae92c7c097182ba6567093d46f56712cfb75cf8e4"
+    },
+    {
+      "path": "native-marker-candidate-replay.receipt.json",
+      "bytes": 942,
+      "sha256": "2af617dd294b0ee0231af7ef3ab5e876489c56018b559d8c52d5b746f62cd9e4"
+    },
+    {
+      "path": "native-marker-execution.json",
+      "bytes": 732,
+      "sha256": "ae6dda1f26c36769e649fd56d100a514ccf55d62dffcfcb5eb73566a9c4914de"
+    },
+    {
+      "path": "native-marker-execution.log",
+      "bytes": 13081,
+      "sha256": "97125f100983001df097737ff8b3458362b950d7140d7cc55928539528693573"
+    },
+    {
+      "path": "native-marker-probe.json",
+      "bytes": 29028,
+      "sha256": "df6408c24fc1656220f36300e8a5fddfbbec997327ab8b40e0846213a5175827"
+    },
+    {
+      "path": "native-marker-probe.mjs",
+      "bytes": 5133,
+      "sha256": "06838af109f42d7f5acba5e8ca5bb14b57fdbea286ca8aa8083887f06e43c336"
+    },
+    {
+      "path": "new-sampler-candidate-seed-1-sample.json",
+      "bytes": 322702,
+      "sha256": "2a566af0de4c76c3d436178c5f1a9766e7605712441bbeef6b88951970cc32f6"
+    },
+    {
+      "path": "new-sampler-candidate-seed-12345-sample.json",
+      "bytes": 322890,
+      "sha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c"
+    },
+    {
+      "path": "new-sampler-candidate-seed-17-sample.json",
+      "bytes": 322398,
+      "sha256": "383e60d48edbe6de7dd240f644a70e10618e8e97be8c6e23eb5127936e8a8e85"
+    },
+    {
+      "path": "new-sampler-candidate-seed-20261118-sample.json",
+      "bytes": 321260,
+      "sha256": "a52d5e739a0de993935bd4c669aaed359747f332828fafdb4901ba2b9e93a387"
+    },
+    {
+      "path": "new-sampler-original-seed-1-sample.json",
+      "bytes": 322783,
+      "sha256": "9d8e130328d3c21a9d6b3f5abca1fdea6d7c7b2c1ce5c0ee472e6b8b27476db1"
+    },
+    {
+      "path": "new-sampler-original-seed-12345-sample.json",
+      "bytes": 322890,
+      "sha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c"
+    },
+    {
+      "path": "new-sampler-original-seed-17-sample.json",
+      "bytes": 322403,
+      "sha256": "0d446bdf4043d44ddca3b11e00577329bd27eb19574c24975b3377e7cc91aea4"
+    },
+    {
+      "path": "new-sampler-original-seed-20261118-sample.json",
+      "bytes": 321228,
+      "sha256": "90805a0d99b6d6007a52767d5ce165e0769f3ecf012a1f9e90cf8278d4a6caa0"
+    },
+    {
+      "path": "original-seed-1-sample.json",
+      "bytes": 320394,
+      "sha256": "a00893fd6db35355a1a46275ccac8c24912d0f3dd63183153ee28dfce0d87ec2"
+    },
+    {
+      "path": "original-seed-1.svg",
+      "bytes": 49879,
+      "sha256": "38e1973f967962116d07460bad22d254cd1bf02578da7166beabc3833ee04a56"
+    },
+    {
+      "path": "original-seed-12345-sample.json",
+      "bytes": 322890,
+      "sha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c"
+    },
+    {
+      "path": "original-seed-12345.svg",
+      "bytes": 50651,
+      "sha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11"
+    },
+    {
+      "path": "original-seed-17-sample.json",
+      "bytes": 322385,
+      "sha256": "f28be9cb6e9393581ca3bb32a8bdbd0184f1521adf00db456ab37fd76040d06c"
+    },
+    {
+      "path": "original-seed-17.svg",
+      "bytes": 50688,
+      "sha256": "da73b19a8712f2e422850e840bcdaed83d870a70990245232987ee60eaedc6dc"
+    },
+    {
+      "path": "original-seed-20261118-sample.json",
+      "bytes": 318814,
+      "sha256": "226c29abe028bdd4bf1f08b6a4ebe36e51f0caa161dbc1020d89eb9d58bfdd23"
+    },
+    {
+      "path": "original-seed-20261118.svg",
+      "bytes": 51067,
+      "sha256": "5ac0c01e9454ff74584dd805b7c0c313f1feb3b6bbda309d4f02b3a3d96acef2"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 1821,
+      "sha256": "7d7a55274f22336b446ed66daa93dfe1d574a57baf6f7f9771ef87a930f122f7"
+    },
+    {
+      "path": "provider-v1-measured-report.json",
+      "bytes": 57818,
+      "sha256": "6bb9335d1bfecebb7473ce989bfd1208cf75e6258fbad9051e5cd92fb881378b"
+    },
+    {
+      "path": "provider-v1-plan.json",
+      "bytes": 880,
+      "sha256": "b94e4a9a5ac0b9a3997d1a719549b45863279827276b7d17e43e209d05fc0837"
+    },
+    {
+      "path": "sampler.patch",
+      "bytes": 4234,
+      "sha256": "1d8a63d17102dc77ee2d4ab2522c3064f6a987c61f2313e5680c02accef2584d"
+    }
+  ],
+  "totalBytes": 6989682,
+  "nativeAcceptance": false
+}

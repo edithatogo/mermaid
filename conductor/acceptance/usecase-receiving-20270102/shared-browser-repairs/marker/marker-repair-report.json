@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "completedAt": "2027-01-02T13:00:57.261690+00:00",
+  "status": "external candidate ready for independent review; not integrated or production-qualified",
+  "task": "T03-10",
+  "sourceCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "preimageSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+  "candidateFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "sha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+    }
+  ],
+  "original30MarkerTestsBytePreserved": true,
+  "sourceBeforeMarkerCandidateListAndAfterSampleMarkerUnchanged": true,
+  "nativeAcceptance": false,
+  "received": false,
+  "rootCause": "Native stroke hit tests reject an analytic butt-cap cross corner and the former6.442e-7px inward witness, while accepting a nearby6.442e-6px interior point. Co-forward corners differ in floating screen projection by~2e-14, exposing this in particular rotations.",
+  "repair": "Preserve analytic support selection and every painted part/bound. Require a native-painted visible witness; return its actual coordinate and add the full screen-space displacement to existing marker error. At most5 bounded inward probes; no witness or total error over0.1px rejects. Curve proof retains its actual existing inward witness too.",
+  "unchanged": [
+    "all node/composite/winding samplers, visibility/effects/CSS authority guards",
+    "marker0.1px cap, polygon/circle/curve limits and combined2px endpoint threshold",
+    "all Conductor contracts and records; receiving checkout untouched"
+  ],
+  "finalReceipts": [
+    "marker-corrected-green.receipt.json",
+    "marker-corrected-typecheck.receipt.json",
+    "marker-corrected-format.receipt.json",
+    "native-marker-candidate-replay.receipt.json"
+  ],
+  "testFirst": {
+    "red": {
+      "failed": 2,
+      "passed": 31,
+      "skipped": 0,
+      "receipt": "marker-red-corrected.receipt.json"
+    },
+    "green": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "receipt": "marker-corrected-green.receipt.json"
+    }
+  },
+  "retainedDevelopmentFailures": [
+    "marker-red.*:initial2fail/30filtered; marker-red-corrected.* is the final test-source RED",
+    "first-marker-green.*:30pass/2regression-helper SVGMatrix/DOMMatrix failures; exact source in first-candidate-source",
+    "marker-final-green/typecheck/format.*:intermediate e73d75f source,33runtime passes but typecheck failure from unrelated shorthand; exact source failed-transplant-browser-sampling.ts; corrected before final cf935ea3 checks"
+  ],
+  "nativeReplay": {
+    "report": "native-marker-candidate-replay.json",
+    "retainedSvgCount": 8,
+    "newRendererRuns": 0,
+    "unsupported": 0,
+    "allCrossWitnessesNativePaintedAndClipped": true,
+    "nodesLabelsEdgePathsPreserved": true,
+    "priorMarkerPaintPreserved": true,
+    "remainingEndpointDriftCounts": [
+      {
+        "mode": "original",
+        "seed": 1,
+        "count": 3
+      },
+      {
+        "mode": "original",
+        "seed": 17,
+        "count": 2
+      },
+      {
+        "mode": "original",
+        "seed": 12345,
+        "count": 2
+      },
+      {
+        "mode": "original",
+        "seed": 20261118,
+        "count": 3
+      },
+      {
+        "mode": "candidate",
+        "seed": 1,
+        "count": 2
+      },
+      {
+        "mode": "candidate",
+        "seed": 17,
+        "count": 3
+      },
+      {
+        "mode": "candidate",
+        "seed": 12345,
+        "count": 2
+      },
+      {
+        "mode": "candidate",
+        "seed": 20261118,
+        "count": 2
+      }
+    ]
+  },
+  "remainingIntegration": [
+    "independent agent-panel review",
+    "root applies only proposed files after matching preimage",
+    "append marker suite/file to existing T03-10 guarded command and writes/inputs without altering original30 infrastructure contracts",
+    "fresh native production/controller/receiving qualification; endpoint drifts in frozen provider-v1 captures remain failures"
+  ]
+}

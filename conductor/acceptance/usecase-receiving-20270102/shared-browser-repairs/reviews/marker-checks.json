@@ -1,0 +1,863 @@
+{
+  "source": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts": {
+      "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+      "bytes": 87705
+    },
+    "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts": {
+      "sha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a",
+      "bytes": 16872
+    }
+  },
+  "planSha256": "7d7a55274f22336b446ed66daa93dfe1d574a57baf6f7f9771ef87a930f122f7",
+  "replaySha256": "d956a77ce1a93b14c21c49b538c31d0b3ecc64d0d03f391b073b72bd16a77e03",
+  "originalProbeSha256": "df6408c24fc1656220f36300e8a5fddfbbec997327ab8b40e0846213a5175827",
+  "captureCount": 8,
+  "previouslyMeasuredMarkers": 52,
+  "newlyMeasuredCrossMarkers": 4,
+  "maximumNewCrossDisplacementPx": 6.441424189981881e-06,
+  "previouslyMeasuredMovedMarkers": [
+    {
+      "mode": "original",
+      "seed": 1,
+      "edge": "usecase-contact_1-edge-6",
+      "end": "startMarker",
+      "previouslyMeasured": true,
+      "error": 4.81290898521061e-07,
+      "pointDisplacement": 4.81290898521061e-07,
+      "partsIdentical": true,
+      "boundsIdentical": true,
+      "fullMovementCharged": true
+    },
+    {
+      "mode": "original",
+      "seed": 17,
+      "edge": "usecase-contact_17-edge-6",
+      "end": "startMarker",
+      "previouslyMeasured": true,
+      "error": 4.812908979660577e-07,
+      "pointDisplacement": 4.812908979660577e-07,
+      "partsIdentical": true,
+      "boundsIdentical": true,
+      "fullMovementCharged": true
+    },
+    {
+      "mode": "original",
+      "seed": 20261118,
+      "edge": "usecase-contact_20261118-edge-6",
+      "end": "startMarker",
+      "previouslyMeasured": true,
+      "error": 4.812908887331107e-07,
+      "pointDisplacement": 4.812908887331107e-07,
+      "partsIdentical": true,
+      "boundsIdentical": true,
+      "fullMovementCharged": true
+    },
+    {
+      "mode": "candidate",
+      "seed": 1,
+      "edge": "usecase-contact_1-edge-6",
+      "end": "startMarker",
+      "previouslyMeasured": true,
+      "error": 4.81290898521061e-07,
+      "pointDisplacement": 4.81290898521061e-07,
+      "partsIdentical": true,
+      "boundsIdentical": true,
+      "fullMovementCharged": true
+    },
+    {
+      "mode": "candidate",
+      "seed": 17,
+      "edge": "usecase-contact_17-edge-6",
+      "end": "startMarker",
+      "previouslyMeasured": true,
+      "error": 4.812908979660577e-07,
+      "pointDisplacement": 4.812908979660577e-07,
+      "partsIdentical": true,
+      "boundsIdentical": true,
+      "fullMovementCharged": true
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261118,
+      "edge": "usecase-contact_20261118-edge-6",
+      "end": "startMarker",
+      "previouslyMeasured": true,
+      "error": 4.812908887331107e-07,
+      "pointDisplacement": 4.812908887331107e-07,
+      "partsIdentical": true,
+      "boundsIdentical": true,
+      "fullMovementCharged": true
+    }
+  ],
+  "originalTestBytesRetainedAsSubsequence": true,
+  "testDiffOperations": [
+    [
+      "insert",
+      0,
+      93
+    ]
+  ],
+  "productionDiagnosticCount": 19,
+  "cases": [
+    {
+      "mode": "original",
+      "seed": 1,
+      "svgSha256": "38e1973f967962116d07460bad22d254cd1bf02578da7166beabc3833ee04a56",
+      "oldSampleSha256": "a00893fd6db35355a1a46275ccac8c24912d0f3dd63183153ee28dfce0d87ec2",
+      "newSampleSha256": "9d8e130328d3c21a9d6b3f5abca1fdea6d7c7b2c1ce5c0ee472e6b8b27476db1",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.02397518942531901,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": false,
+          "error": 6.441424189981881e-06,
+          "displacementFromOriginalAnalyticSupport": 6.441424189981881e-06,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.02397518942531886,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 4.81290898521061e-07,
+          "pointDisplacement": 4.81290898521061e-07,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_1-edge-2",
+          "distancePx": 3.571550392699505
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_1-edge-3",
+          "distancePx": 2.894966589489442
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_1-edge-4",
+          "distancePx": 2.773824611137729
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "seed": 17,
+      "svgSha256": "da73b19a8712f2e422850e840bcdaed83d870a70990245232987ee60eaedc6dc",
+      "oldSampleSha256": "f28be9cb6e9393581ca3bb32a8bdbd0184f1521adf00db456ab37fd76040d06c",
+      "newSampleSha256": "0d446bdf4043d44ddca3b11e00577329bd27eb19574c24975b3377e7cc91aea4",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.02397518942531903,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319114,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 4.812908979660577e-07,
+          "pointDisplacement": 4.812908979660577e-07,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_17-edge-2",
+          "distancePx": 2.216322799727197
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_17-edge-4",
+          "distancePx": 2.1773649805611877
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "seed": 12345,
+      "svgSha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11",
+      "oldSampleSha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c",
+      "newSampleSha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319076,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.02397518942531908,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_12345-edge-2",
+          "distancePx": 2.3715906969227
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_12345-edge-5",
+          "distancePx": 2.2419994860670895
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "seed": 20261118,
+      "svgSha256": "5ac0c01e9454ff74584dd805b7c0c313f1feb3b6bbda309d4f02b3a3d96acef2",
+      "oldSampleSha256": "226c29abe028bdd4bf1f08b6a4ebe36e51f0caa161dbc1020d89eb9d58bfdd23",
+      "newSampleSha256": "90805a0d99b6d6007a52767d5ce165e0769f3ecf012a1f9e90cf8278d4a6caa0",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": false,
+          "error": 6.441424171077418e-06,
+          "displacementFromOriginalAnalyticSupport": 6.4414241710774175e-06,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319086,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 4.812908887331107e-07,
+          "pointDisplacement": 4.812908887331107e-07,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_20261118-edge-2",
+          "distancePx": 2.1569152156075893
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_20261118-edge-3",
+          "distancePx": 3.0940997840982774
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_20261118-edge-5",
+          "distancePx": 2.6064624493168247
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 1,
+      "svgSha256": "a1ff0c1ae1ee344abe29515ae88e305d1d7de23007cf2a237842c56cde8fdad3",
+      "oldSampleSha256": "16efeea9ec3a79288a32419e69ddc0c42e6a13c0bd36069ae1282864e7a26c34",
+      "newSampleSha256": "2a566af0de4c76c3d436178c5f1a9766e7605712441bbeef6b88951970cc32f6",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319003,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": false,
+          "error": 6.441424189981881e-06,
+          "displacementFromOriginalAnalyticSupport": 6.441424189981881e-06,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425318857,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 4.81290898521061e-07,
+          "pointDisplacement": 4.81290898521061e-07,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_1-edge-3",
+          "distancePx": 2.894966589489442
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_1-edge-5",
+          "distancePx": 2.7077236079437723
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 17,
+      "svgSha256": "adef369027b4d3626950febf09330e6aad93694daa10d570d99908331591867e",
+      "oldSampleSha256": "5d5063cf6cf38d9e6b63a25d0eee69677900dc8869d57e0946561067d2b0ebf3",
+      "newSampleSha256": "383e60d48edbe6de7dd240f644a70e10618e8e97be8c6e23eb5127936e8a8e85",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.02397518942531903,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319114,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 4.812908979660577e-07,
+          "pointDisplacement": 4.812908979660577e-07,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_17-edge-2",
+          "distancePx": 2.216322799727197
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_17-edge-4",
+          "distancePx": 2.1773649805611877
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_17-edge-5",
+          "distancePx": 3.157162548619923
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 12345,
+      "svgSha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11",
+      "oldSampleSha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c",
+      "newSampleSha256": "8c5696118314ca23aa55b4228dfca584eeb4b596b619e291fc4a3f322845833c",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319076,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.02397518942531908,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_12345-edge-2",
+          "distancePx": 2.3715906969227
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_12345-edge-5",
+          "distancePx": 2.2419994860670895
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261118,
+      "svgSha256": "c0dea0a104c70a3c96e24f7fe0c2ec3c237873769017428b27aa83bc23faad1c",
+      "oldSampleSha256": "1aef3452646f9adec95d7bf1af67a8f6f7e94bc680f6fe559f8e9850b46519e4",
+      "newSampleSha256": "a52d5e739a0de993935bd4c669aaed359747f332828fafdb4901ba2b9e93a387",
+      "nonMarkerDataIdentical": true,
+      "unsupportedCount": 0,
+      "nativeCrossWitnessPaintedAndClipped": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "endMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425318753,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "endMarker",
+          "previouslyMeasured": false,
+          "error": 6.441424171077418e-06,
+          "displacementFromOriginalAnalyticSupport": 6.4414241710774175e-06,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0.023975189425319086,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 0,
+          "pointDisplacement": 0.0,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "startMarker",
+          "previouslyMeasured": true,
+          "error": 4.812908887331107e-07,
+          "pointDisplacement": 4.812908887331107e-07,
+          "partsIdentical": true,
+          "boundsIdentical": true,
+          "fullMovementCharged": true
+        }
+      ],
+      "productionDiagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_20261118-edge-3",
+          "distancePx": 3.0940997840982774
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "edge": "usecase-contact_20261118-edge-5",
+          "distancePx": 2.6064624493168247
+        }
+      ]
+    }
+  ]
+}

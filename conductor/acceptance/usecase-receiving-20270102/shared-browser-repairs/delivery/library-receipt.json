@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/mermaid-conductor-shared-browser-repairs-20270102.zip",
+  "file_id": "file_00000000e0fc91fab1d07b5cc55f5775",
+  "library_file_id": "libfile_fde3_f-d9954059ad308191a2978111d801cb39_605af75a60648191a02355f2b028b722",
+  "file_name": "mermaid-conductor-shared-browser-repairs-20270102.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 8956151,
+  "external_connectors_accessed": false
+}

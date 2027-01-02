@@ -1,0 +1,31 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-contract-20270102/setup-red.results.json"
+  ],
+  "startedAt": "2027-01-02T12:28:29.970406+00:00",
+  "finishedAt": "2027-01-02T12:28:50.961850+00:00",
+  "exitCode": 1,
+  "counts": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 2,
+    "numFailedTestSuites": 2,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 56,
+    "numPassedTests": 54,
+    "numFailedTests": 2,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": false
+  },
+  "testsSha256": "ad462b1a89556b758bcd51b92dee6f7dcd5fcdd18c233baa30a30812aa60c63b",
+  "qualitySha256": "ac87f0ae41537503d326f2fdb7fe58aa08bd5b255c771abe68163e2159af669b",
+  "geometrySha256": "cc14946af98c574c5bd7dbe9c08e3df56c5af99ba3825742d271423be099c4cc"
+}

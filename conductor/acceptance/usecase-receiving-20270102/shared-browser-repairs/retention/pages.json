@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "scripts/generate-task-pages.py",
+    "--root",
+    ".",
+    "--write"
+  ],
+  "startedAt": "2027-01-02T12:48:34.631157+00:00",
+  "finishedAt": "2027-01-02T12:48:34.862790+00:00",
+  "exitCode": 0
+}

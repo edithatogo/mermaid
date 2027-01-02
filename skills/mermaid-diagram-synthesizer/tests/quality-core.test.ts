@@ -1,9 +1,11 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { GeometrySample } from '../scripts/lib/browser-contracts.js';
 import { verifyQualityMatrix } from '../scripts/verify-quality-matrix.js';
+import { verifySvgGeometry } from '../scripts/verify-svg-geometry.js';
 
 const metadata = vi.hoisted(() => ({
   role: null as string | null,
@@ -11,6 +13,9 @@ const metadata = vi.hoisted(() => ({
   description: 'Audit description' as string | null,
   titleAssociated: true,
   descriptionAssociated: true,
+  renderSeeds: [] as (number | undefined)[],
+  launchFailure: false,
+  sampleFailure: false,
 }));
 
 // Synthetic browser responses exercise the real quality gate's metadata check.
@@ -60,10 +65,12 @@ vi.mock('../scripts/lib/browser-core.js', () => {
   };
   return {
     launchSession: () =>
-      Promise.resolve({
-        browser: { version: () => 'synthetic metadata test' },
-        close: () => Promise.resolve(),
-      }),
+      metadata.launchFailure
+        ? Promise.reject(new Error('Browser launch unavailable'))
+        : Promise.resolve({
+            browser: { version: () => 'synthetic metadata test' },
+            close: () => Promise.resolve(),
+          }),
     newRenderPage: () =>
       Promise.resolve({
         page: {
@@ -76,8 +83,22 @@ vi.mock('../scripts/lib/browser-core.js', () => {
         blockedRequests: [],
         close: () => Promise.resolve(),
       }),
-    renderFixture: () => Promise.resolve(),
-    sampleGeometry: () => Promise.resolve(sample),
+    renderFixture: (
+      _page: unknown,
+      _id: string,
+      _source: string,
+      _look: string,
+      _theme: string,
+      _level?: string,
+      seed?: number
+    ) => {
+      metadata.renderSeeds.push(seed);
+      return Promise.resolve();
+    },
+    sampleGeometry: () =>
+      metadata.sampleFailure
+        ? Promise.reject(new Error('Geometry sampling unavailable'))
+        : Promise.resolve(sample),
   };
 });
 vi.mock('../scripts/lib/bundle-core.js', () => ({
@@ -85,6 +106,8 @@ vi.mock('../scripts/lib/bundle-core.js', () => ({
 }));
 
 class MetadataSvg {
+  outerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><text>Input</text></svg>';
+
   getAttribute(name: string) {
     if (name === 'role') {
       return metadata.role;
@@ -117,6 +140,9 @@ beforeEach(() => {
     description: 'Audit description',
     titleAssociated: true,
     descriptionAssociated: true,
+    renderSeeds: [],
+    launchFailure: false,
+    sampleFailure: false,
   });
   const svg = new MetadataSvg();
   vi.stubGlobal('SVGSVGElement', MetadataSvg);
@@ -141,7 +167,7 @@ afterEach(async () => {
   );
 });
 
-async function auditRole(role: string | null) {
+async function auditRole(role: string | null, gate: 'quality' | 'geometry' = 'quality') {
   metadata.role = role;
   const root = await mkdtemp(path.join(os.tmpdir(), 'mermaid-role-metadata-'));
   directories.push(root);
@@ -157,10 +183,102 @@ async function auditRole(role: string | null) {
       },
     })
   );
-  return verifyQualityMatrix({ root, manifest: 'manifest.json', seed: 42 });
+  const verify = gate === 'quality' ? verifyQualityMatrix : verifySvgGeometry;
+  return verify({ root, manifest: 'manifest.json', seed: 42 });
 }
 
 describe('quality matrix SVG role metadata with synthetic browser responses', () => {
+  it('retains each quality render and its sampled geometry before auditing', async () => {
+    const report = await auditRole('graphics-document');
+    expect(report.status).toBe('pass');
+    const root = directories.at(-1)!;
+    const cells = report.measurements.cells as Record<string, unknown>[];
+    const paths: string[] = [];
+    for (const cell of cells) {
+      const capture = cell.capture as {
+        svg: { path: string; sha256: string; bytes: number };
+        sample?: { path: string; sha256: string; bytes: number };
+        input: { fixture: string; source: string; handDrawnSeed: number };
+      };
+      expect(capture).toBeDefined();
+      expect(capture.input).toMatchObject({
+        fixture: 'metadata',
+        source: 'fixture',
+        handDrawnSeed: 42,
+      });
+      expect(capture.svg.path).toMatch(/^conductor\/\.runtime\/browser-evidence\//);
+      const svg = await readFile(path.join(root, capture.svg.path));
+      expect(svg.toString()).toBe(new MetadataSvg().outerHTML);
+      expect(capture.svg.bytes).toBe(svg.length);
+      expect(capture.svg.sha256).toBe(createHash('sha256').update(svg).digest('hex'));
+      expect(capture.sample).toBeDefined();
+      const sample = await readFile(path.join(root, capture.sample!.path));
+      expect(JSON.parse(sample.toString()).labels[0].text).toBe('Input');
+      expect(capture.sample!.bytes).toBe(sample.length);
+      expect(capture.sample!.sha256).toBe(createHash('sha256').update(sample).digest('hex'));
+      paths.push(capture.svg.path, capture.sample!.path);
+    }
+    expect(paths).toHaveLength(16);
+    expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it.each(['quality', 'geometry'] as const)(
+    'retains the actual %s SVG when geometry sampling fails',
+    async (gate) => {
+      metadata.sampleFailure = true;
+      const report = await auditRole('graphics-document', gate);
+      expect(report.status).toBe(gate === 'quality' ? 'fail' : 'blocked');
+      const root = directories.at(-1)!;
+      const records = (
+        gate === 'quality' ? report.measurements.cells : report.measurements.fixtures
+      ) as Record<string, unknown>[];
+      expect(records).toHaveLength(gate === 'quality' ? 8 : 1);
+      for (const record of records) {
+        const capture = record.capture as {
+          svg: { path: string; sha256: string };
+          sample?: unknown;
+        };
+        expect(capture).toBeDefined();
+        expect(capture.sample).toBeUndefined();
+        const svg = await readFile(path.join(root, capture.svg.path));
+        expect(svg.toString()).toBe(new MetadataSvg().outerHTML);
+        expect(capture.svg.sha256).toBe(createHash('sha256').update(svg).digest('hex'));
+      }
+      expect(
+        report.diagnostics.some((finding) => finding.message === 'Geometry sampling unavailable')
+      ).toBe(true);
+    }
+  );
+
+  it.each(['quality', 'geometry'] as const)(
+    'retains the declared seed when the %s browser cannot launch',
+    async (gate) => {
+      metadata.launchFailure = true;
+      const report = await auditRole('graphics-document', gate);
+      expect(report.status).toBe('blocked');
+      expect(report.measurements.handDrawnSeed).toBe(42);
+      expect(metadata.renderSeeds).toEqual([]);
+    }
+  );
+
+  it('forwards and reports the declared seed for every quality and security render', async () => {
+    const report = await auditRole('graphics-document');
+    expect(report.status).toBe('pass');
+    expect(metadata.renderSeeds).toHaveLength(14);
+    expect(metadata.renderSeeds.every((seed) => seed === 42)).toBe(true);
+    expect(report.measurements.handDrawnSeed).toBe(42);
+    const cells = report.measurements.cells as Record<string, unknown>[];
+    expect(cells).toHaveLength(8);
+    expect(cells.every((cell) => cell.handDrawnSeed === 42)).toBe(true);
+  });
+
+  it('forwards and reports the declared seed in the geometry gate', async () => {
+    const report = await auditRole('graphics-document', 'geometry');
+    expect(report.status).toBe('pass');
+    expect(metadata.renderSeeds).toEqual([42]);
+    expect(report.measurements.handDrawnSeed).toBe(42);
+  });
+
   it.each([
     'graphics-document',
     'graphics-document document',

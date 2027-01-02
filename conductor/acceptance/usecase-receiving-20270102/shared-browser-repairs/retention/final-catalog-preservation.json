@@ -1,0 +1,27 @@
+{
+  "baseCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "changedTaskIds": [
+    "T03-10"
+  ],
+  "otherTaskObjectsUnchanged": 41,
+  "originalInfrastructureTaskObjectsUnchanged": 30,
+  "verificationCommandCountUnchanged": 12,
+  "firstElevenT0310CommandsUnchanged": true,
+  "testFirstUnchanged": true,
+  "dependenciesUnchanged": true,
+  "finalCommand": [
+    "npm",
+    "--prefix",
+    "skills/mermaid-diagram-synthesizer",
+    "test",
+    "--",
+    "tests/composite-geometry.test.ts",
+    "tests/winding-geometry.test.ts",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts",
+    "tests/marker-geometry.test.ts"
+  ],
+  "finalCommandRequiresPositiveTestsAndZeroSkips": true,
+  "catalogSha256": "0ab629252791c6bf52020baf3a58e13130e37d42d9302576903cbd59586082a0",
+  "finalSourceIndexSha256": "d2aadabfbead7b9fdeeae244b0c69832300674237d405e46b83e4451127d0c16"
+}

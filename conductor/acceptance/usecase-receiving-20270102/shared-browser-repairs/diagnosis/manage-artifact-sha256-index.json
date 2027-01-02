@@ -1,0 +1,862 @@
+{
+  "scope": "Completed independent Manage and repeatability diagnostic packet. Separate endpoint numerical work excluded.",
+  "files": [
+    {
+      "path": "browser-contracts.diagnostic.js",
+      "bytes": 6799,
+      "sha256": "60a904fe3b837e2f4d598b6142146ca4c6d52edc663e7b2e5e272195a23baa6c"
+    },
+    {
+      "path": "browser-sampling.diagnostic.js",
+      "bytes": 86452,
+      "sha256": "abd32cb02bd5e9591aabb138fd6001983888d091ef49cd194d6145afb55b4066"
+    },
+    {
+      "path": "bundle-source-inputs.json",
+      "bytes": 505221,
+      "sha256": "6cd805b141d03e528d628c00facbb7d637574c507873bd2eb561a082b7a91da1"
+    },
+    {
+      "path": "dom-order-scope.json",
+      "bytes": 4825,
+      "sha256": "db2250882e87fb950b03203d56f658ca8ece29d439695f5f3515e05011070ba7"
+    },
+    {
+      "path": "fixture.json",
+      "bytes": 1351,
+      "sha256": "c47df61a0bf23a9a4e5261332c8fbda890512bad65e3f1afac7595cd8e28d2b5"
+    },
+    {
+      "path": "handDrawn-geometry-sample.json",
+      "bytes": 304196,
+      "sha256": "bbb92376697f071cb45a242c849de1a5b6f5e321b4aa291d8d360ccd88bcd679"
+    },
+    {
+      "path": "handDrawn-native.svg",
+      "bytes": 62094,
+      "sha256": "5cf50164d1c875f1e703340de977060feed24544a1179f95c5eab981fcdd057e"
+    },
+    {
+      "path": "manage-diagnosis.json",
+      "bytes": 2296,
+      "sha256": "2d1ccd8f8937a22d3fba3c9c15b77317e5302440232be0dd9b2fefdd03971df5"
+    },
+    {
+      "path": "manage-native-paint.json",
+      "bytes": 11206,
+      "sha256": "7cfb8ec993d7a23fe5d56d1a4d1e1e8d03cab19a46fb2d329bc8969fe8679aa9"
+    },
+    {
+      "path": "manage-node.json",
+      "bytes": 68678,
+      "sha256": "eb45c65d08ba9860054d1f7f34c9716a5a03e0c6aed0de586349203690fe356c"
+    },
+    {
+      "path": "native-manage-execution.json",
+      "bytes": 861,
+      "sha256": "287bcfeb9b5b7e0e59106da9e8b352c54b8037fe4a61d22b2e77c85e2630f2bf"
+    },
+    {
+      "path": "native-manage-execution.log",
+      "bytes": 407,
+      "sha256": "7bc555de70c03e51dffca88132fcccd83c30ab3f0cca8021554e3d8e1e004f78"
+    },
+    {
+      "path": "native-manage-primitive-execution.json",
+      "bytes": 747,
+      "sha256": "4331e481977b3b8c8985a5845658d2de0e4c79394a66d091e93cbf06304a58a0"
+    },
+    {
+      "path": "native-manage-primitive-execution.log",
+      "bytes": 8389,
+      "sha256": "7cc5c296ad66e899cec9bb1b2d3159062ea64148e03957c782b161dd921a479a"
+    },
+    {
+      "path": "native-manage-primitive-probe.json",
+      "bytes": 13758,
+      "sha256": "48381dff87ebb900857cf2120c5a9113966e6d85118ac2915548bf2dc527206f"
+    },
+    {
+      "path": "native-manage-primitive-probe.mjs",
+      "bytes": 8305,
+      "sha256": "e93ffcdeb77cf379b943f8940d38b60f98229442451d051e7b2f40ee13dc8703"
+    },
+    {
+      "path": "native-manage-probe.json",
+      "bytes": 8929,
+      "sha256": "e6a8ca7f04d1df5ef86a6cd5cd8bf8cbf56fa97a9c1cbe3671bc347927ada37f"
+    },
+    {
+      "path": "native-manage-probe.mjs",
+      "bytes": 9164,
+      "sha256": "966b19cb03d20e83aa3a35d84760a1ea8b1b05b1f2d0f0accf3156495107429c"
+    },
+    {
+      "path": "native-manage-seeded-execution.json",
+      "bytes": 901,
+      "sha256": "5408f3011d951643d7cdbe6270a6fa9db0335fbe52fa3c6093b55d16f6f7d73d"
+    },
+    {
+      "path": "native-manage-seeded-execution.log",
+      "bytes": 1938,
+      "sha256": "69985b4e9ee1cdc2f7e8bc8db12f056ddcb588da392d32b6f14ca0bde5397fe9"
+    },
+    {
+      "path": "native-manage-seeded-probe.json",
+      "bytes": 40401,
+      "sha256": "6febd8ec4f5a4352df7ae080903bb625ab751af84a69922e27c5e3e689b9b937"
+    },
+    {
+      "path": "native-manage-seeded-probe.mjs",
+      "bytes": 9695,
+      "sha256": "7e4d88ca57c7fbdc34b33125d6a8fa8e97c49ea5d8d394834757bc4ee2f3e11c"
+    },
+    {
+      "path": "original-failure-evidence.json",
+      "bytes": 6438,
+      "sha256": "7ee441ed47f21d0489ae780452b0a6a7842220b787a0506254f12b0d44de814a"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 2336,
+      "sha256": "1a740ca63008d171f504a5e28aa84ca19c28a37e8b978d2110041bf300c923b8"
+    },
+    {
+      "path": "primitive-binding-node-comparison.json",
+      "bytes": 875,
+      "sha256": "ce056d37ba9844a0375bfc1fb6370934ba2a7550fa97b69015ec0900b090c0c1"
+    },
+    {
+      "path": "primitive-binding.json",
+      "bytes": 875,
+      "sha256": "ce056d37ba9844a0375bfc1fb6370934ba2a7550fa97b69015ec0900b090c0c1"
+    },
+    {
+      "path": "primitive-browser-binding.json",
+      "bytes": 554,
+      "sha256": "4ead657ffff5714585326b4fef2e812efa633f0a25ddbca6c5c86f0450dc1cc9"
+    },
+    {
+      "path": "primitive-seed-1-paint.json",
+      "bytes": 10493,
+      "sha256": "7470e313f40951315532286ac79c5cc403dc2898d2ad7a027f8e9c40c082878a"
+    },
+    {
+      "path": "primitive-seed-1-sample.json",
+      "bytes": 82216,
+      "sha256": "fb2b4321de4d0c4bb90cd069bb244838cc44f5346c421f4a1c8098655a8ed45d"
+    },
+    {
+      "path": "primitive-seed-1.svg",
+      "bytes": 17563,
+      "sha256": "f8daf67ba30def30f078ff4e4a8a3abed6b47471157cc7f6ee1484e385acf587"
+    },
+    {
+      "path": "primitive-seed-10-paint.json",
+      "bytes": 10474,
+      "sha256": "d9381f158fab460770410c48c19db204b09dfaa6577d474242bcefa71d831e1c"
+    },
+    {
+      "path": "primitive-seed-10-sample.json",
+      "bytes": 82638,
+      "sha256": "ce71e8b55ef317b1df03b9f6bbacfa207a491389be26343e40ef0ff1dd633cfe"
+    },
+    {
+      "path": "primitive-seed-10.svg",
+      "bytes": 17547,
+      "sha256": "3289d42a87776620b1f038916b00e18e90cd62f83a52f80f20121bec800476af"
+    },
+    {
+      "path": "primitive-seed-11-paint.json",
+      "bytes": 10499,
+      "sha256": "4a6f01488886aa6b99da6310ba6c757c78320bbe253f26d17fd8c2f46dfc7e34"
+    },
+    {
+      "path": "primitive-seed-11-sample.json",
+      "bytes": 84181,
+      "sha256": "a29a5d47915a5e5f09c105e8acc02b7bada9b9d243405054d982971021dd298e"
+    },
+    {
+      "path": "primitive-seed-11.svg",
+      "bytes": 17556,
+      "sha256": "9e5e575bf0ec4082b36947ffb63f737406855382e185faee8ee68125b289411d"
+    },
+    {
+      "path": "primitive-seed-12-paint.json",
+      "bytes": 10459,
+      "sha256": "2f8f3b8aa924c5f17d842e31f42092d7ebdbd54d60db8ca8c5c4190c752df796"
+    },
+    {
+      "path": "primitive-seed-12-sample.json",
+      "bytes": 81064,
+      "sha256": "bc867c0c46a22237245f00c7b2886151d11f844d0c85c5cbfdf63f8772f52195"
+    },
+    {
+      "path": "primitive-seed-12.svg",
+      "bytes": 17536,
+      "sha256": "0e8bbf5ab2f58e4128e2a8e12302a0c4c4c802139179730d5fe3e4fc371dcb0b"
+    },
+    {
+      "path": "primitive-seed-13-paint.json",
+      "bytes": 10468,
+      "sha256": "6db8e188b87b6d554cfa2c46283b7b41292320bac6f54c64e12628886df366f5"
+    },
+    {
+      "path": "primitive-seed-13-sample.json",
+      "bytes": 81451,
+      "sha256": "33f5ade2194d92982f084727e67b36c7e2704f54611158a59e8cd34917e8f371"
+    },
+    {
+      "path": "primitive-seed-13.svg",
+      "bytes": 17544,
+      "sha256": "bbb54f8ffff07d494fcd75ba4b378bd4d6bcfd668201c9d1001bc6b2b1b3953c"
+    },
+    {
+      "path": "primitive-seed-14-paint.json",
+      "bytes": 10469,
+      "sha256": "53056d934cfa1345dde6b40bba7b120350df286ba618beddb99dbe208bb18da4"
+    },
+    {
+      "path": "primitive-seed-14-sample.json",
+      "bytes": 79911,
+      "sha256": "ef760f749742390dbeceb55b66439dd52ec030bb6e91ae5c55ccd188fecf3df5"
+    },
+    {
+      "path": "primitive-seed-14.svg",
+      "bytes": 17540,
+      "sha256": "fce649e9949e843188c983729d416554b182a0c5050961a2918ea6d5028fc253"
+    },
+    {
+      "path": "primitive-seed-15-paint.json",
+      "bytes": 10459,
+      "sha256": "50c39fbf4164908b1a853b6689636cbf9b125c77fa670c63daaad1176e0ca990"
+    },
+    {
+      "path": "primitive-seed-15-sample.json",
+      "bytes": 81804,
+      "sha256": "992ee7d2af59b9e026ad8667e0e95be30de4f7191dab4d26549f85ba804bd9d7"
+    },
+    {
+      "path": "primitive-seed-15.svg",
+      "bytes": 17543,
+      "sha256": "5d16ca20a3d781ad63aae48c1dec2dac41b1f5b39c469da357ce3b635b53bb68"
+    },
+    {
+      "path": "primitive-seed-16-paint.json",
+      "bytes": 10502,
+      "sha256": "072400f0acbef2aac992193769fdcee0105a4bc08a51ed65c639c7f5f2fb0db6"
+    },
+    {
+      "path": "primitive-seed-16-sample.json",
+      "bytes": 80816,
+      "sha256": "d89036725f36e075bc245c082ccfa5a6c135f0b10acb3789d2d608e6171c245a"
+    },
+    {
+      "path": "primitive-seed-16.svg",
+      "bytes": 17556,
+      "sha256": "1162579b0925ea85ec67ae622ff41c4a8937815e130c5a203318cef2e8964938"
+    },
+    {
+      "path": "primitive-seed-17-paint.json",
+      "bytes": 10478,
+      "sha256": "4b0d3fdefa4434abc16323ae1e866a7a57deb81d47712c6c73e1d399eed2a45d"
+    },
+    {
+      "path": "primitive-seed-17-sample.json",
+      "bytes": 82782,
+      "sha256": "f515fc8586bb480da5bbd65b92ae4bff7941a103f0c5a0c06c46b13041794b50"
+    },
+    {
+      "path": "primitive-seed-17.svg",
+      "bytes": 17553,
+      "sha256": "344f915b781a754b97a1de4f3a41534be9cb3e76125a21c87da70882c7b34eb3"
+    },
+    {
+      "path": "primitive-seed-18-paint.json",
+      "bytes": 10491,
+      "sha256": "77e043b7b68a1adbdcff9ec1cf31cd474c8bf3dfaa1d826e0c66c1b1b54f9e94"
+    },
+    {
+      "path": "primitive-seed-18-sample.json",
+      "bytes": 81853,
+      "sha256": "9d615efabf6fad06e05c940e5fda07c0801b9e1b6a8c97f19c8c1dee8d40be13"
+    },
+    {
+      "path": "primitive-seed-18.svg",
+      "bytes": 17550,
+      "sha256": "8dd7f90913be0d7524f514d498e4cb98cbc643e408eb5498552ee6927b591879"
+    },
+    {
+      "path": "primitive-seed-19-paint.json",
+      "bytes": 10484,
+      "sha256": "34f9df1a8a02c115253ab7b27d227f1e64340d359e4d867dbbd757d976a2b4cb"
+    },
+    {
+      "path": "primitive-seed-19-sample.json",
+      "bytes": 81062,
+      "sha256": "eabab41e5996339c5f173e68046eedff23853efdfcd7f59596d41538ef7e5e68"
+    },
+    {
+      "path": "primitive-seed-19.svg",
+      "bytes": 17551,
+      "sha256": "4daae31109336d7a73f21e83e203c2d72809aeb67aaa0e522b62afc6d2c69e74"
+    },
+    {
+      "path": "primitive-seed-2-paint.json",
+      "bytes": 10484,
+      "sha256": "cb81a2799681545c34ddcf62d532d8561b97b737e30623239372e2976a88c705"
+    },
+    {
+      "path": "primitive-seed-2-sample.json",
+      "bytes": 82616,
+      "sha256": "836a9ff29ce8ad85d610dbfab3ea9fb67947f070ce853a89472d704ba2686c89"
+    },
+    {
+      "path": "primitive-seed-2.svg",
+      "bytes": 17547,
+      "sha256": "1769486fcbbe4057714866da824a121ac3f5a95ec1c78e840475e6912c4e7c29"
+    },
+    {
+      "path": "primitive-seed-20-paint.json",
+      "bytes": 10453,
+      "sha256": "609732e16c27b968fe75615c0c966a830fd9941e683f9b1c379e3a9092a194e0"
+    },
+    {
+      "path": "primitive-seed-20-sample.json",
+      "bytes": 81685,
+      "sha256": "aebf79adbc674fd2f2d42a7935fec4e901e2c62198e35129b0617a85e7d06b41"
+    },
+    {
+      "path": "primitive-seed-20.svg",
+      "bytes": 17526,
+      "sha256": "b10b4f37368d67208acbf01655e2434820276d6edf807468fd46590f664cce5d"
+    },
+    {
+      "path": "primitive-seed-21-paint.json",
+      "bytes": 10476,
+      "sha256": "6fc981f192c7ef92c98d5472183ef97b3b4b4aa937a13489d5eb3e42a6442bb0"
+    },
+    {
+      "path": "primitive-seed-21-sample.json",
+      "bytes": 83333,
+      "sha256": "52fe164fd74041d0547f51c9005383492dc982fb9ecbeee8bc5128d48605b541"
+    },
+    {
+      "path": "primitive-seed-21.svg",
+      "bytes": 17553,
+      "sha256": "7c2786ba31b3a0f5d8e0d12561df3bfc9f82b3f13e0b4f596600fdd1b7fd0d63"
+    },
+    {
+      "path": "primitive-seed-22-paint.json",
+      "bytes": 10478,
+      "sha256": "2c4edfd2500599e42dfe981ff1c694ad34f86666cbdf76e597fcfcb5cf0eef85"
+    },
+    {
+      "path": "primitive-seed-22-sample.json",
+      "bytes": 82157,
+      "sha256": "a2f7a9de330f54d58799c449bee911e688f8199da412786ad6b9217d85421542"
+    },
+    {
+      "path": "primitive-seed-22.svg",
+      "bytes": 17541,
+      "sha256": "44476de882de52839df1c462c7a20d4006e1698bb80ad8805d8a39f1cb3bce72"
+    },
+    {
+      "path": "primitive-seed-23-paint.json",
+      "bytes": 10481,
+      "sha256": "3cc07b7dc32efe03d70b39eae2bc0daae690d6b6831fb282cfaf5f06db0a4ece"
+    },
+    {
+      "path": "primitive-seed-23-sample.json",
+      "bytes": 84377,
+      "sha256": "def7879c519753e0e1fd8adbe73081df6b0c8fb2f4edfb3a69160992ee2e2f3a"
+    },
+    {
+      "path": "primitive-seed-23.svg",
+      "bytes": 17553,
+      "sha256": "e829a5e08925940128ac1bc9ba2136cac49675731100ca3eb3c8df00dce7b741"
+    },
+    {
+      "path": "primitive-seed-24-paint.json",
+      "bytes": 10470,
+      "sha256": "622f9d885d17be5bc2dfe82471f6a8d36967ae8f2cf4fa79222e3d66bdf7191f"
+    },
+    {
+      "path": "primitive-seed-24-sample.json",
+      "bytes": 81431,
+      "sha256": "b33499c6a4638051c833fc1816eff3d157cc98f5129e7f779e6dd10a86796c65"
+    },
+    {
+      "path": "primitive-seed-24.svg",
+      "bytes": 17541,
+      "sha256": "711243eea5e923e0e9d24dae1a88381467661307226b19e3ca42bec14acc125e"
+    },
+    {
+      "path": "primitive-seed-25-paint.json",
+      "bytes": 10468,
+      "sha256": "4116f75cf91e3bc465159228582df489bade46378ed10e313681e0f3fed67bbd"
+    },
+    {
+      "path": "primitive-seed-25-sample.json",
+      "bytes": 80108,
+      "sha256": "7c1e1797a2f568618eb0463f956c1a3770c081e90dd3da53d0f8d8ac812ae48b"
+    },
+    {
+      "path": "primitive-seed-25.svg",
+      "bytes": 17536,
+      "sha256": "4a2794641c1f66138918c05bc4f8b9178f2f12cf1c9c376892e5d2e3c582dcf6"
+    },
+    {
+      "path": "primitive-seed-26-paint.json",
+      "bytes": 10482,
+      "sha256": "41c369e49f66b78c77fc945f5654bbcb040eed1ecb193fa1dfd49235e38ccf85"
+    },
+    {
+      "path": "primitive-seed-26-sample.json",
+      "bytes": 83760,
+      "sha256": "357e2c034f99dea54272c2f9d2559d8c61d16732ac32903a718725c92a4c8a38"
+    },
+    {
+      "path": "primitive-seed-26.svg",
+      "bytes": 17550,
+      "sha256": "964c906d6888b6af43f6dba9d663d22b9ca70dec3d7f51ba39eeea542661ae4a"
+    },
+    {
+      "path": "primitive-seed-27-paint.json",
+      "bytes": 10475,
+      "sha256": "75dab66ca26ea54a02c9e056f2136d25b5d1d3a7281d7d9a47e8a4a30f6d3a87"
+    },
+    {
+      "path": "primitive-seed-27-sample.json",
+      "bytes": 83830,
+      "sha256": "252561aba5a1a14cdb4c1e686e2666182092f203ba72696b828637428658e85e"
+    },
+    {
+      "path": "primitive-seed-27.svg",
+      "bytes": 17542,
+      "sha256": "7f58384c64b3adc43916d5d46ff3ae0d648c05e3f083fbc778938f0ed1810c81"
+    },
+    {
+      "path": "primitive-seed-28-paint.json",
+      "bytes": 10460,
+      "sha256": "c28038ad489ce0c2851a2432d271b3617a4b14d19a5a2fa7540598189f06c187"
+    },
+    {
+      "path": "primitive-seed-28-sample.json",
+      "bytes": 80360,
+      "sha256": "a5964252a76b48a00bba02cfcf8fbf543a2157399dbb4ec6ff80c6a7235cff41"
+    },
+    {
+      "path": "primitive-seed-28.svg",
+      "bytes": 17536,
+      "sha256": "959170da0edc067c8a807430bdb8fc0dd6d05cd1c73cdc1954a56d881a728eab"
+    },
+    {
+      "path": "primitive-seed-29-paint.json",
+      "bytes": 10490,
+      "sha256": "23ac8a333d4b77a4e77e8b30a6ec5e2a6f506aaa6cd5acfdeea89515644c6789"
+    },
+    {
+      "path": "primitive-seed-29-sample.json",
+      "bytes": 82203,
+      "sha256": "d608745fecb8226c5947a6c9e8971aab783df71df367734466e98944b21818c7"
+    },
+    {
+      "path": "primitive-seed-29.svg",
+      "bytes": 17550,
+      "sha256": "98f4d8e76acf6a8604e0d8f4f6cd32d2c8969085f7c8b9e8113d627dc4722f58"
+    },
+    {
+      "path": "primitive-seed-3-paint.json",
+      "bytes": 10489,
+      "sha256": "e3ee99f434742f6e535aaf8a2bbb5705eed6ac1869795face0bbbe1b3251e31e"
+    },
+    {
+      "path": "primitive-seed-3-sample.json",
+      "bytes": 82257,
+      "sha256": "954172a1ce64ebbf209c3612bb5d3cfdc4fb6a52d9aba6d8d1b0df1b480be808"
+    },
+    {
+      "path": "primitive-seed-3.svg",
+      "bytes": 17543,
+      "sha256": "a7520e3734d23d892de1d6f470aedb7344a4f60671b0e9d96a976c68f6d230ed"
+    },
+    {
+      "path": "primitive-seed-30-paint.json",
+      "bytes": 10506,
+      "sha256": "5a8d6cf5ac2061431accf815c7569a28e591a3ef1ab749c4350ce85e22b4ba19"
+    },
+    {
+      "path": "primitive-seed-30-sample.json",
+      "bytes": 82070,
+      "sha256": "837dbe3fc7ad0609bc0906d415cd8df4a3a50e95a93d63667b8601d0b92226a1"
+    },
+    {
+      "path": "primitive-seed-30.svg",
+      "bytes": 17571,
+      "sha256": "e1cdb4fc03bef1999c96a22a41ad06fc09e12a333c7cb60c2c8ddff06f920dc2"
+    },
+    {
+      "path": "primitive-seed-31-paint.json",
+      "bytes": 10482,
+      "sha256": "0a8b417d1d5ed8f58f738d32b387e8d236048739955c0c018f22ab806a62776d"
+    },
+    {
+      "path": "primitive-seed-31-sample.json",
+      "bytes": 81425,
+      "sha256": "a263c483e6f58df460aff405ef350b42df16d5892811abd1abe2c1637964dab3"
+    },
+    {
+      "path": "primitive-seed-31.svg",
+      "bytes": 17553,
+      "sha256": "dc96bc292439e7e4f7e1d13e51b5bf3ed7a1518f9666ce265a6e5a28ef67afe2"
+    },
+    {
+      "path": "primitive-seed-32-paint.json",
+      "bytes": 10458,
+      "sha256": "da35bf619aee38ad2b6f24e2cee4ff6836ea9cc9ce893273a7803b5a0b879391"
+    },
+    {
+      "path": "primitive-seed-32-sample.json",
+      "bytes": 81347,
+      "sha256": "8a8830e9819ca6cbdf034639f3f8cb2edf453e20ecb0561cc3281495b8b4d165"
+    },
+    {
+      "path": "primitive-seed-32.svg",
+      "bytes": 17524,
+      "sha256": "fabe168c0bddbc347edc49b410dc8bcbfb728bbdfe76e6c6b459124bf83facd8"
+    },
+    {
+      "path": "primitive-seed-4-paint.json",
+      "bytes": 10449,
+      "sha256": "769e0993e4c08a82ef2180d46db8bd1c7627757af2898702d51bf3d8ae8a6936"
+    },
+    {
+      "path": "primitive-seed-4-sample.json",
+      "bytes": 81647,
+      "sha256": "bd12faf636dcbb3c4cb30ab6d76a8ab4985251c03e428d992949844f41b99744"
+    },
+    {
+      "path": "primitive-seed-4.svg",
+      "bytes": 17528,
+      "sha256": "2a1f5f7471adb4bad4e393a15e85fd311c82567dac88117e3a65bcc6c3fd574b"
+    },
+    {
+      "path": "primitive-seed-5-paint.json",
+      "bytes": 10462,
+      "sha256": "934b34694b86cb29f15cbe60c37da894fb6e873b1a6c280bf9657d596aec7624"
+    },
+    {
+      "path": "primitive-seed-5-sample.json",
+      "bytes": 83513,
+      "sha256": "1eb5a4ae45d179e17e22e186a4f76c0f47fa37e9a71f58f516b6f9d65c1a20cd"
+    },
+    {
+      "path": "primitive-seed-5.svg",
+      "bytes": 17542,
+      "sha256": "5449eff468a1308d290cef7f76f754b917121523949c81740b912ab8eebac597"
+    },
+    {
+      "path": "primitive-seed-6-paint.json",
+      "bytes": 10483,
+      "sha256": "9209bc21b56a7f38aba125ddb8585a0738a8d5e4f20d103e55f213f0bf6c9246"
+    },
+    {
+      "path": "primitive-seed-6-sample.json",
+      "bytes": 83782,
+      "sha256": "1356b97892b95853e85dd32892875d2b5d8779cbb8b3e4966b98113e6bec866a"
+    },
+    {
+      "path": "primitive-seed-6.svg",
+      "bytes": 17543,
+      "sha256": "8e60e8faf38f75d67adf56e79369758bcb6baa44f51ee79841bc97df562b66be"
+    },
+    {
+      "path": "primitive-seed-7-paint.json",
+      "bytes": 10471,
+      "sha256": "a3f49fe1cc7c4a76228963e371f8136172d5ebde727e3dc8bec3548b5cd6ce37"
+    },
+    {
+      "path": "primitive-seed-7-sample.json",
+      "bytes": 82138,
+      "sha256": "6ec645f69071cfa628207faf271e709b2ba7656a97e68d49bfbd23e8190c5423"
+    },
+    {
+      "path": "primitive-seed-7.svg",
+      "bytes": 17535,
+      "sha256": "9198298c998036da1635b98e38ac612074835ad788ee2fbfc7de7460e5623b08"
+    },
+    {
+      "path": "primitive-seed-8-paint.json",
+      "bytes": 10470,
+      "sha256": "26a37e8cd6c022f33b6abe8247bd5a549fb90ee1f808e799072fd40a8f4804ad"
+    },
+    {
+      "path": "primitive-seed-8-sample.json",
+      "bytes": 82631,
+      "sha256": "a174e96acfc968397256e37f6062b57adfc0ab13f1ec9a9b61e59ad134b3ba0b"
+    },
+    {
+      "path": "primitive-seed-8.svg",
+      "bytes": 17543,
+      "sha256": "2760682dfef338d0f05fa5fa0cf22f68d5497656d92f83c801ba7c0a1b30a356"
+    },
+    {
+      "path": "primitive-seed-9-paint.json",
+      "bytes": 10466,
+      "sha256": "5e2a01e142470aeca20b9468f69b19666d07f1b938d28326a317f6038497f78b"
+    },
+    {
+      "path": "primitive-seed-9-sample.json",
+      "bytes": 82673,
+      "sha256": "03c5c81efaba35f96d46fc4a750ebeb069d07119a84750a695a243ed3870ef2a"
+    },
+    {
+      "path": "primitive-seed-9.svg",
+      "bytes": 17549,
+      "sha256": "f55f8e14e6da88c03eca0d0639a59733de463a07ccbbb1f20745a74b490385bf"
+    },
+    {
+      "path": "primitive-sweep-plan.json",
+      "bytes": 1220,
+      "sha256": "b12cad5f696ec958ddf3bc04355af95cf5bc5ffe4e081e7aa0a0d8c74d65a1c5"
+    },
+    {
+      "path": "read-zip-member.py",
+      "bytes": 370,
+      "sha256": "039cffd62b5faf9a1830934c223b539476ad8170bb9f5b1388ace9483c51b2bc"
+    },
+    {
+      "path": "replay-geometry-audit.json",
+      "bytes": 192,
+      "sha256": "50c82945097f1039081408f449922f8f15196b8b6e1c45b958777d098711b42f"
+    },
+    {
+      "path": "rough-exact.mjs",
+      "bytes": 27748,
+      "sha256": "e921535f216ebc93d422489d614da955b5286812220b3149fc70978f4cb5bd45"
+    },
+    {
+      "path": "seed-1-geometry-audit.json",
+      "bytes": 646,
+      "sha256": "875041b2e91ecdf90201e05604921cda78b308dfaa44be992aa89fa799248cd5"
+    },
+    {
+      "path": "seed-1-geometry-sample.json",
+      "bytes": 303681,
+      "sha256": "0a591690a7bf3913d271c712a0e705a0124a4370f757a084f6d190573d674857"
+    },
+    {
+      "path": "seed-1-manage-native-paint.json",
+      "bytes": 11420,
+      "sha256": "af0266e6ea517013066f56b17f0753ccf2453728f64a53af0af1e52e6147c67e"
+    },
+    {
+      "path": "seed-1-manage-node.json",
+      "bytes": 69228,
+      "sha256": "b74234d472b90ef4452601fd2fde28fbde56bd5e32c32da4a1e29fe05a81252d"
+    },
+    {
+      "path": "seed-1-native.svg",
+      "bytes": 62189,
+      "sha256": "195eb19a935c7d9ddf90c0ec36d6f0b770b61c91dbb67a6b4da17b67a2421111"
+    },
+    {
+      "path": "seed-12345-geometry-audit.json",
+      "bytes": 192,
+      "sha256": "92446fe180c190e8bc5260ebfbd02e875f72a56b081f82560ae3360bca243a98"
+    },
+    {
+      "path": "seed-12345-geometry-sample.json",
+      "bytes": 310470,
+      "sha256": "cacb0432b692828f187e123ac55a8614661fc2049c24024f28159dadb2a33e6e"
+    },
+    {
+      "path": "seed-12345-manage-native-paint.json",
+      "bytes": 11423,
+      "sha256": "daa8d53ba5653b67dcae891c1a3633a9580dd36694677409b2f44cc755cb1748"
+    },
+    {
+      "path": "seed-12345-manage-node.json",
+      "bytes": 70199,
+      "sha256": "24212e427f838d878388ebaa6dce9ede2366fb0606c98988f2712bc89c8ecb3a"
+    },
+    {
+      "path": "seed-12345-native.svg",
+      "bytes": 62076,
+      "sha256": "82e31f515c5845f4c8288af330f1b3b45c2f3f2a4505f03ac057e47b52a80de3"
+    },
+    {
+      "path": "seed-17-geometry-audit.json",
+      "bytes": 192,
+      "sha256": "86ee1847dbb6ca931fb18ac7883d15d1c50227da0e6ed25aa0462819d579f6de"
+    },
+    {
+      "path": "seed-17-geometry-sample.json",
+      "bytes": 300005,
+      "sha256": "5b40773d3c0d5b59ad01b1ecf884f540b8cf72686888b47e096dafb40fccc69a"
+    },
+    {
+      "path": "seed-17-manage-native-paint.json",
+      "bytes": 11415,
+      "sha256": "85f5844ddbdfaad55dfd3cc08527d3515eead6b6e7c527c75cad2179c8f24d63"
+    },
+    {
+      "path": "seed-17-manage-node.json",
+      "bytes": 69715,
+      "sha256": "f1f68accee60a8640c87f494bd7165d8dd955de889f7585da5bf8cebe8df51fe"
+    },
+    {
+      "path": "seed-17-native.svg",
+      "bytes": 62083,
+      "sha256": "f672a31643b7beff05bb22cf6ce099fa542f2f15e373dba548563bbfbb54db76"
+    },
+    {
+      "path": "seed-20261118-geometry-audit.json",
+      "bytes": 192,
+      "sha256": "9b367aa34429180e38200d678cc143e65dcca2d090fd7a6da01373e16cf94f08"
+    },
+    {
+      "path": "seed-20261118-geometry-sample.json",
+      "bytes": 300336,
+      "sha256": "2b84f97fc491d7ef87eb25d224caa8d080d9f6748fd058817bc6ae08e1e0c3ad"
+    },
+    {
+      "path": "seed-20261118-manage-native-paint.json",
+      "bytes": 11412,
+      "sha256": "8df67a892ce7f772f3135adeab3cc8197a7aec3869927247117eab0532e510c4"
+    },
+    {
+      "path": "seed-20261118-manage-node.json",
+      "bytes": 69274,
+      "sha256": "c814bf79fa46ae8f75b82fadebc8bcd93523848028c2eefe617985cdeac41c44"
+    },
+    {
+      "path": "seed-20261118-native.svg",
+      "bytes": 62120,
+      "sha256": "ef5276da614c1e8b558cbb2424652baff2e70083a4fc748fa43753ad865ec229"
+    },
+    {
+      "path": "seed-20261118-repeat-geometry-audit.json",
+      "bytes": 192,
+      "sha256": "9b367aa34429180e38200d678cc143e65dcca2d090fd7a6da01373e16cf94f08"
+    },
+    {
+      "path": "seed-20261118-repeat-geometry-sample.json",
+      "bytes": 300336,
+      "sha256": "ff502d86df94f2e0856c54e6ea82e17b950b2584e44ea4ec2da9b4b2a58e501f"
+    },
+    {
+      "path": "seed-20261118-repeat-manage-native-paint.json",
+      "bytes": 11412,
+      "sha256": "8df67a892ce7f772f3135adeab3cc8197a7aec3869927247117eab0532e510c4"
+    },
+    {
+      "path": "seed-20261118-repeat-manage-node.json",
+      "bytes": 69274,
+      "sha256": "c814bf79fa46ae8f75b82fadebc8bcd93523848028c2eefe617985cdeac41c44"
+    },
+    {
+      "path": "seed-20261118-repeat-native.svg",
+      "bytes": 62120,
+      "sha256": "9b79b35420ad71e404fd5074f6dd993e2c5ba62a505064a70c97b001f8810c13"
+    },
+    {
+      "path": "seed-repeat-comparison.json",
+      "bytes": 1719,
+      "sha256": "1ac6c141c3160632cd47674fda0136f53aeb2922ea7f42bd252537c8573355ea"
+    },
+    {
+      "path": "seed-repeat-difference-analysis.json",
+      "bytes": 1204,
+      "sha256": "30edf30ac028aaf795886d2d200633d9b3efe5500e7f55b7d8d1994fba5a82c3"
+    },
+    {
+      "path": "seeded-source/skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "bytes": 6799,
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0"
+    },
+    {
+      "path": "seeded-source/skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "bytes": 8605,
+      "sha256": "848d7332c1251ba7ae96382538267baff0b059d677bae38fc38dad9539bf2493"
+    },
+    {
+      "path": "seeded-source/skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts",
+      "bytes": 5251,
+      "sha256": "61ae32f55bf43761bc2e80476ffc993ed900bbd3ebf8764813fb65567b2f6bae"
+    },
+    {
+      "path": "seeded-source-bindings.json",
+      "bytes": 837,
+      "sha256": "0f725cb63b5265c631c24c826e305f301223daeafd220604ea3d434b7fce5d10"
+    },
+    {
+      "path": "source/packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+      "bytes": 22441,
+      "sha256": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664"
+    },
+    {
+      "path": "source/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "bytes": 17598,
+      "sha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1"
+    },
+    {
+      "path": "source/packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "bytes": 9581,
+      "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68"
+    },
+    {
+      "path": "source/packages/mermaid/src/rendering-util/createGraph.ts",
+      "bytes": 8398,
+      "sha256": "85a18b2793d88712219a58ce8805c135826aa7931f93bdc0b8529fa7e34d8aba"
+    },
+    {
+      "path": "source/packages/mermaid/src/rendering-util/rendering-elements/shapes/handDrawnShapeStyles.ts",
+      "bytes": 4298,
+      "sha256": "b7a84b5ff180d3f26c704b35706494ffeaed6f60f450ec62a31c18b7e1adfc35"
+    },
+    {
+      "path": "source/packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+      "bytes": 3096,
+      "sha256": "515f8a4d9dc2fccca26af591ef0b24969de88d1a2f4ab308616319ba4517bc9c"
+    },
+    {
+      "path": "source/packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+      "bytes": 2759,
+      "sha256": "93add3941ddb3b7d99f01fab6092e2b4a3804c7e5f02f45c584961520111eec6"
+    },
+    {
+      "path": "source/packages/mermaid/src/rendering-util/rendering-elements/shapes/util.ts",
+      "bytes": 14126,
+      "sha256": "926009e084946af0a94f4d24abaf3ef3056163f8b9bf7fce246a51d3d17615c5"
+    },
+    {
+      "path": "source/skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "bytes": 6799,
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0"
+    },
+    {
+      "path": "source/skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "bytes": 8179,
+      "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc"
+    },
+    {
+      "path": "source/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "bytes": 86452,
+      "sha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea"
+    },
+    {
+      "path": "source/skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "bytes": 52952,
+      "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1"
+    },
+    {
+      "path": "source/skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "bytes": 5912,
+      "sha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05"
+    }
+  ],
+  "totalBytes": 7221624,
+  "nativeAcceptance": false
+}

@@ -1,0 +1,10 @@
+{
+  "path": "/workspace/scratch/3ba0dbd6c5e0/deliverables/mermaid-conductor-shared-browser-repairs-20270102.zip",
+  "bytes": 8956151,
+  "sha256": "5a82a0e4d9cfd8fa2507e3b6ec0937530b48194b1489ee33fe7a619f72c15bff",
+  "files": 587,
+  "sourceFiles": 14,
+  "manifestSha256": "a1c0ccf955b2930bcfa6a36717071fd5583ed80e9b0954c1423d55ee4fa5a2e6",
+  "readmeSha256": "cacf5e70779f6d7bf8183d7283c69a73678ce4f8f28561b3f6d08eea5ec0e5d9",
+  "nativeProductionAcceptance": false
+}

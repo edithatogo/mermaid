@@ -1,0 +1,13 @@
+{
+  "baseCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "changedTaskIds": [
+    "T03-10"
+  ],
+  "otherTaskObjectsUnchanged": 41,
+  "originalInfrastructureTaskObjectsUnchanged": 30,
+  "firstElevenT0310VerificationCommandsUnchanged": true,
+  "testFirstUnchanged": true,
+  "dependenciesUnchanged": true,
+  "newCaptureHelperOwnedAndBound": true,
+  "catalogSha256": "5932220cc39adf2ad05522fa5af11e99847128328bc8de9a42edc4f2d5e74965"
+}

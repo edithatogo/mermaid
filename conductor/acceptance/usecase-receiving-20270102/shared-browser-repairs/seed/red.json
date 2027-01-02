@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "phase": "red",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-contract-20270102/red.results.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer",
+  "startedAt": "2027-01-02T12:18:38.708849+00:00",
+  "finishedAt": "2027-01-02T12:18:45.337965+00:00",
+  "exitCode": 1,
+  "counts": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 0,
+    "numFailedTestSuites": 4,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 53,
+    "numPassedTests": 43,
+    "numFailedTests": 10,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": false
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "sha256": "e3e7252b38283aa356bb7e47fb26f99e2043523058118a693a8bf89eb3eb7c1e"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "sha256": "a4eadb0bbaa4ec80d7da549f17b86f0c73aafa458502fe580e85398780ecebd2"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+      "sha256": "071952c05abccc3e338bb842c80ff9038635e9c077620170083e385955e78ce2"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+      "sha256": "1dca4536aaad231f92c65746164f34efebb6e95d799cf47054dcc1da81cd4e41"
+    }
+  ],
+  "stdoutSha256": "c8d075da7af550a60b86197e6c24fdad40686bbe6db6784372d311d264a9222f",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Discriminating seed protocol tests using explicit DOM/runtime stand-ins; not native rendering acceptance."
+}

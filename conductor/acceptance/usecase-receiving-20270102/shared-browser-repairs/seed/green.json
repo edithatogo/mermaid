@@ -1,0 +1,51 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-contract-20270102/green.results.json"
+  ],
+  "startedAt": "2027-01-02T12:20:09.689905+00:00",
+  "finishedAt": "2027-01-02T12:20:15.309504+00:00",
+  "exitCode": 0,
+  "counts": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 4,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 53,
+    "numPassedTests": 53,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "sha256": "848d7332c1251ba7ae96382538267baff0b059d677bae38fc38dad9539bf2493"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "sha256": "ac87f0ae41537503d326f2fdb7fe58aa08bd5b255c771abe68163e2159af669b"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "sha256": "cc14946af98c574c5bd7dbe9c08e3df56c5af99ba3825742d271423be099c4cc"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+      "sha256": "071952c05abccc3e338bb842c80ff9038635e9c077620170083e385955e78ce2"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+      "sha256": "1dca4536aaad231f92c65746164f34efebb6e95d799cf47054dcc1da81cd4e41"
+    }
+  ],
+  "scope": "Seed initializer/forwarding contracts with explicit runtime/DOM stand-ins; native evidence separate."
+}

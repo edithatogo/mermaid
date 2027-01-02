@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_production_target.py"
+  ],
+  "startedAt": "2027-01-02T12:48:12.323410+00:00",
+  "finishedAt": "2027-01-02T12:48:12.519541+00:00",
+  "exitCode": 1,
+  "pythonVersion": "Python 3.12.16"
+}

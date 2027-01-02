@@ -1,0 +1,1316 @@
+{
+  "startedAt": "2027-01-02T12:57:05.377Z",
+  "planSha256": "7d7a55274f22336b446ed66daa93dfe1d574a57baf6f7f9771ef87a930f122f7",
+  "purpose": "Independent localization of native marker rejection on8 retained production-module diagnostic SVGs. No rerender, no source/gate change; original acceptance decisions preserved.",
+  "nodeVersion": "v24.24.0",
+  "temporaryDirectory": "/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/native-marker-candidate-replay-tmp-n7_lum0p",
+  "playwrightVersion": "1.65.1",
+  "cases": [
+    {
+      "mode": "original",
+      "seed": 1,
+      "path": "original-seed-1.svg",
+      "sha256": "38e1973f967962116d07460bad22d254cd1bf02578da7166beabc3833ee04a56",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.02397518942531901,
+          "error": 0.02397518942531901,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-crossEnd",
+          "wasMeasured": false,
+          "partsPreserved": null,
+          "boundsPreserved": null,
+          "shift": null,
+          "error": 0.000006441424189981881,
+          "movementAccounted": null
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_1_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.02397518942531886,
+          "error": 0.02397518942531886,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_1_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_1_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 4.81290898521061e-7,
+          "previousError": 0,
+          "error": 4.81290898521061e-7,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.70710157407973,
+          "y": 1.7071105740797634
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_1-edge-2",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 187.19545017056865,
+              "y": 74.86703618876008
+            },
+            "distancePx": 3.571550392699505,
+            "requiredCorrectionPx": 1.5715503926995051,
+            "nearestPerimeter": {
+              "x": 189.4344926635585,
+              "y": 77.6495999206767
+            },
+            "deltaPx": {
+              "x": 2.239042492989853,
+              "y": 2.7825637319166248
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_1-edge-3",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 182.8307558496447,
+              "y": 81.20145740375041
+            },
+            "distancePx": 2.894966589489442,
+            "requiredCorrectionPx": 0.8949665894894419,
+            "nearestPerimeter": {
+              "x": 185.4108875745438,
+              "y": 82.51437470367044
+            },
+            "deltaPx": {
+              "x": 2.580131724899104,
+              "y": 1.3129172999200307
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_1-edge-4",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 183.18476658803291,
+              "y": 95.05018715767315
+            },
+            "distancePx": 2.773824611137729,
+            "requiredCorrectionPx": 0.7738246111377292,
+            "nearestPerimeter": {
+              "x": 185.5404296253778,
+              "y": 93.58562079596727
+            },
+            "deltaPx": {
+              "x": 2.355663037344897,
+              "y": -1.4645663617058773
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "seed": 17,
+      "path": "original-seed-17.svg",
+      "sha256": "da73b19a8712f2e422850e840bcdaed83d870a70990245232987ee60eaedc6dc",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.02397518942531903,
+          "error": 0.02397518942531903,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-crossEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_17_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319114,
+          "error": 0.023975189425319114,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_17_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_17_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 4.812908979660577e-7,
+          "previousError": 0,
+          "error": 4.812908979660577e-7,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.707106781186553,
+          "y": 9.292893218813461
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_17-edge-2",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 187.44374599167506,
+              "y": 76.12844904026684
+            },
+            "distancePx": 2.216322799727197,
+            "requiredCorrectionPx": 0.2163227997271968,
+            "nearestPerimeter": {
+              "x": 189.43036146917018,
+              "y": 78.1945573898781
+            },
+            "deltaPx": {
+              "x": 1.9866154774951212,
+              "y": 2.0661083496112553
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_17-edge-4",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 182.4356749188862,
+              "y": 94.1564311045564
+            },
+            "distancePx": 2.1773649805611877,
+            "requiredCorrectionPx": 0.17736498056118766,
+            "nearestPerimeter": {
+              "x": 185.0309913254227,
+              "y": 93.0348390334876
+            },
+            "deltaPx": {
+              "x": 2.595316406536483,
+              "y": -1.1215920710688039
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "seed": 12345,
+      "path": "original-seed-12345.svg",
+      "sha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319076,
+          "error": 0.023975189425319076,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-crossEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_12345_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.02397518942531908,
+          "error": 0.02397518942531908,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_12345_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_12345_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.707106781186582,
+          "y": 9.292893218813461
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_12345-edge-2",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 189.42342848394037,
+              "y": 74.00779756365478
+            },
+            "distancePx": 2.3715906969227,
+            "requiredCorrectionPx": 0.37159069692269986,
+            "nearestPerimeter": {
+              "x": 191.35258728398153,
+              "y": 76.33330298187305
+            },
+            "deltaPx": {
+              "x": 1.929158800041165,
+              "y": 2.3255054182182704
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_12345-edge-5",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 188.9814299353897,
+              "y": 103.90279619172131
+            },
+            "distancePx": 2.2419994860670895,
+            "requiredCorrectionPx": 0.24199948606708954,
+            "nearestPerimeter": {
+              "x": 190.7886602158138,
+              "y": 101.6450949544088
+            },
+            "deltaPx": {
+              "x": 1.8072302804240792,
+              "y": -2.257701237312503
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "seed": 20261118,
+      "path": "original-seed-20261118.svg",
+      "sha256": "5ac0c01e9454ff74584dd805b7c0c313f1feb3b6bbda309d4f02b3a3d96acef2",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319,
+          "error": 0.023975189425319,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-crossEnd",
+          "wasMeasured": false,
+          "partsPreserved": null,
+          "boundsPreserved": null,
+          "shift": null,
+          "error": 0.000006441424171077418,
+          "movementAccounted": null
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_20261118_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319086,
+          "error": 0.023975189425319086,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_20261118_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_20261118_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 4.812908887331107e-7,
+          "previousError": 0,
+          "error": 4.812908887331107e-7,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.707101574079786,
+          "y": 1.7071105740797776
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_20261118-edge-2",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 189.45712123073525,
+              "y": 74.36087511706036
+            },
+            "distancePx": 2.1569152156075893,
+            "requiredCorrectionPx": 0.15691521560758925,
+            "nearestPerimeter": {
+              "x": 191.25472595871315,
+              "y": 76.51657364427035
+            },
+            "deltaPx": {
+              "x": 1.7976047279778982,
+              "y": 2.155698527209992
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_20261118-edge-3",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 182.72617955092107,
+              "y": 81.02794091931146
+            },
+            "distancePx": 3.0940997840982774,
+            "requiredCorrectionPx": 1.0940997840982774,
+            "nearestPerimeter": {
+              "x": 186.10564327667186,
+              "y": 82.63947303216591
+            },
+            "deltaPx": {
+              "x": 3.3794637257507816,
+              "y": 1.611532112854448
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_20261118-edge-5",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 189.8938152627151,
+              "y": 103.62512878542726
+            },
+            "distancePx": 2.6064624493168247,
+            "requiredCorrectionPx": 0.6064624493168247,
+            "nearestPerimeter": {
+              "x": 191.86125980342385,
+              "y": 101.03026870890001
+            },
+            "deltaPx": {
+              "x": 1.9674445407087546,
+              "y": -2.5948600765272545
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 1,
+      "path": "candidate-seed-1.svg",
+      "sha256": "a1ff0c1ae1ee344abe29515ae88e305d1d7de23007cf2a237842c56cde8fdad3",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_1-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319003,
+          "error": 0.023975189425319003,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_1_usecase-crossEnd",
+          "wasMeasured": false,
+          "partsPreserved": null,
+          "boundsPreserved": null,
+          "shift": null,
+          "error": 0.000006441424189981881,
+          "movementAccounted": null
+        },
+        {
+          "edge": "usecase-contact_1-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_1_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425318857,
+          "error": 0.023975189425318857,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_1_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_1-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_1_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 4.81290898521061e-7,
+          "previousError": 0,
+          "error": 4.81290898521061e-7,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.70710157407973,
+          "y": 1.7071105740797634
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_1-edge-3",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 182.8307558496447,
+              "y": 81.20145740375041
+            },
+            "distancePx": 2.894966589489442,
+            "requiredCorrectionPx": 0.8949665894894419,
+            "nearestPerimeter": {
+              "x": 185.4108875745438,
+              "y": 82.51437470367044
+            },
+            "deltaPx": {
+              "x": 2.580131724899104,
+              "y": 1.3129172999200307
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_1-edge-5",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 189.2741487476129,
+              "y": 102.26034175997147
+            },
+            "distancePx": 2.7077236079437723,
+            "requiredCorrectionPx": 0.7077236079437723,
+            "nearestPerimeter": {
+              "x": 191.56773999570729,
+              "y": 99.80813389925822
+            },
+            "deltaPx": {
+              "x": 2.2935912480943728,
+              "y": -2.4522078607132443
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 17,
+      "path": "candidate-seed-17.svg",
+      "sha256": "adef369027b4d3626950febf09330e6aad93694daa10d570d99908331591867e",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_17-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.02397518942531903,
+          "error": 0.02397518942531903,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_17_usecase-crossEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_17_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319114,
+          "error": 0.023975189425319114,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_17_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_17-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_17_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 4.812908979660577e-7,
+          "previousError": 0,
+          "error": 4.812908979660577e-7,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.707106781186553,
+          "y": 9.292893218813461
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_17-edge-2",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 187.44374599167506,
+              "y": 76.12844904026684
+            },
+            "distancePx": 2.216322799727197,
+            "requiredCorrectionPx": 0.2163227997271968,
+            "nearestPerimeter": {
+              "x": 189.43036146917018,
+              "y": 78.1945573898781
+            },
+            "deltaPx": {
+              "x": 1.9866154774951212,
+              "y": 2.0661083496112553
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_17-edge-4",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 182.4356749188862,
+              "y": 94.1564311045564
+            },
+            "distancePx": 2.1773649805611877,
+            "requiredCorrectionPx": 0.17736498056118766,
+            "nearestPerimeter": {
+              "x": 185.0309913254227,
+              "y": 93.0348390334876
+            },
+            "deltaPx": {
+              "x": 2.595316406536483,
+              "y": -1.1215920710688039
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_17-edge-5",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 187.73274630428912,
+              "y": 102.3533000187404
+            },
+            "distancePx": 3.157162548619923,
+            "requiredCorrectionPx": 1.1571625486199228,
+            "nearestPerimeter": {
+              "x": 190.30450576135198,
+              "y": 99.54615562603891
+            },
+            "deltaPx": {
+              "x": 2.5717594570628535,
+              "y": -2.8071443927014883
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 12345,
+      "path": "candidate-seed-12345.svg",
+      "sha256": "e4113e7267b9b478ec1522da0fb02d60753ccc4c0a2446cc6c049de1275d0d11",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_12345-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319076,
+          "error": 0.023975189425319076,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_12345_usecase-crossEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_12345_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.02397518942531908,
+          "error": 0.02397518942531908,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_12345_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_12345-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_12345_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.707106781186582,
+          "y": 9.292893218813461
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_12345-edge-2",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 189.42342848394037,
+              "y": 74.00779756365478
+            },
+            "distancePx": 2.3715906969227,
+            "requiredCorrectionPx": 0.37159069692269986,
+            "nearestPerimeter": {
+              "x": 191.35258728398153,
+              "y": 76.33330298187305
+            },
+            "deltaPx": {
+              "x": 1.929158800041165,
+              "y": 2.3255054182182704
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_12345-edge-5",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 188.9814299353897,
+              "y": 103.90279619172131
+            },
+            "distancePx": 2.2419994860670895,
+            "requiredCorrectionPx": 0.24199948606708954,
+            "nearestPerimeter": {
+              "x": 190.7886602158138,
+              "y": 101.6450949544088
+            },
+            "deltaPx": {
+              "x": 1.8072302804240792,
+              "y": -2.257701237312503
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261118,
+      "path": "candidate-seed-20261118.svg",
+      "sha256": "c0dea0a104c70a3c96e24f7fe0c2ec3c237873769017428b27aa83bc23faad1c",
+      "unsupported": [],
+      "nodesPreserved": true,
+      "labelsPreserved": true,
+      "edgePathsPreserved": true,
+      "markers": [
+        {
+          "edge": "usecase-contact_20261118-edge-0",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-pointEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-1",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-extensionEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-2",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-circleEnd",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425318753,
+          "error": 0.023975189425318753,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-3",
+          "end": "endMarker",
+          "markerId": "contact_20261118_usecase-crossEnd",
+          "wasMeasured": false,
+          "partsPreserved": null,
+          "boundsPreserved": null,
+          "shift": null,
+          "error": 0.000006441424171077418,
+          "movementAccounted": null
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-4",
+          "end": "startMarker",
+          "markerId": "contact_20261118_usecase-circleStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0.023975189425319086,
+          "error": 0.023975189425319086,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-5",
+          "end": "startMarker",
+          "markerId": "contact_20261118_usecase-crossStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 0,
+          "previousError": 0,
+          "error": 0,
+          "movementAccounted": true
+        },
+        {
+          "edge": "usecase-contact_20261118-edge-6",
+          "end": "startMarker",
+          "markerId": "contact_20261118_usecase-pointStart",
+          "wasMeasured": true,
+          "partsPreserved": true,
+          "boundsPreserved": true,
+          "shift": 4.812908887331107e-7,
+          "previousError": 0,
+          "error": 4.812908887331107e-7,
+          "movementAccounted": true
+        }
+      ],
+      "crossWitness": {
+        "local": {
+          "x": 10.707101574079786,
+          "y": 1.7071105740797776
+        },
+        "nativePainted": true,
+        "insideViewport": true
+      },
+      "diagnostics": [
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_20261118-edge-3",
+            "end": "target",
+            "node": "B",
+            "point": {
+              "x": 182.72617955092107,
+              "y": 81.02794091931146
+            },
+            "distancePx": 3.0940997840982774,
+            "requiredCorrectionPx": 1.0940997840982774,
+            "nearestPerimeter": {
+              "x": 186.10564327667186,
+              "y": 82.63947303216591
+            },
+            "deltaPx": {
+              "x": 3.3794637257507816,
+              "y": 1.611532112854448
+            }
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "contact-primitives",
+            "edge": "usecase-contact_20261118-edge-5",
+            "end": "source",
+            "node": "B",
+            "point": {
+              "x": 189.8938152627151,
+              "y": 103.62512878542726
+            },
+            "distancePx": 2.6064624493168247,
+            "requiredCorrectionPx": 0.6064624493168247,
+            "nearestPerimeter": {
+              "x": 191.86125980342385,
+              "y": 101.03026870890001
+            },
+            "deltaPx": {
+              "x": 1.9674445407087546,
+              "y": -2.5948600765272545
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "blockedRequests": [],
+  "pageErrors": [],
+  "nativeAcceptance": false,
+  "candidateSamplerSha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+  "browserVersion": "159.0.8154.6",
+  "finishedAt": "2027-01-02T12:57:31.869Z"
+}

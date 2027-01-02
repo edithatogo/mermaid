@@ -1,0 +1,26 @@
+{
+  "startedAt": "2027-01-02T12:50:32.703333+00:00",
+  "finishedAt": "2027-01-02T12:50:43.229068+00:00",
+  "elapsedSeconds": 10.525738763004483,
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "tests/marker-geometry.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-green.vitest.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/candidate/skills/mermaid-diagram-synthesizer",
+  "exitCode": 1,
+  "nodeVersion": "v24.24.0",
+  "RUN_BROWSER_TESTS": "1",
+  "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+  "sourceHashes": {
+    "scripts/lib/browser-sampling.ts": "4bd6f6472458de3e7230c56f6ab52c2860de7d9db93239885544ce2b9f58a356",
+    "tests/marker-geometry.test.ts": "1f9c3d7822539a97828c851ee07903f9eb8c47c33ed084313d7792d2fd798013"
+  },
+  "ownedTmpDirRemoved": true,
+  "logSha256": "e856ac6ea9ecb76f67e80d95fe951a2f090f8ee602e08b9cf56c409b9a609ce3",
+  "nativeAcceptance": false
+}

@@ -15,6 +15,8 @@ PRODUCTION_TASKS = {
 GEOMETRY_REGRESSION_COMMAND = [
     'npm', '--prefix', 'skills/mermaid-diagram-synthesizer', 'test', '--',
     'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts',
+    'tests/browser-seed.test.ts', 'tests/quality-core.test.ts',
+    'tests/marker-geometry.test.ts',
 ]
 
 
@@ -148,7 +150,8 @@ class ProductionTargetTests(unittest.TestCase):
         task = next(task for task in tasks if task['id'] == 'T03-10')
         harness = 'skills/mermaid-diagram-synthesizer/'
         for source in ('scripts/lib/browser-sampling.ts',
-                       'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts'):
+                       'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts',
+                       'tests/marker-geometry.test.ts'):
             with self.subTest(source=source):
                 self.assertIn(harness + source, task['inputs'])
                 self.assertIn(harness + source, task['writes'])
@@ -157,6 +160,17 @@ class ProductionTargetTests(unittest.TestCase):
                        'package.json', 'package-lock.json', 'vitest.config.ts'):
             with self.subTest(source=source):
                 self.assertIn(harness + source, task['inputs'])
+
+    def test_browser_seed_repairs_and_regressions_are_owned_and_bound(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-10')
+        harness = 'skills/mermaid-diagram-synthesizer/'
+        for source in ('scripts/lib/browser-core.ts', 'scripts/lib/browser-evidence.ts',
+                       'scripts/verify-svg-geometry.ts', 'scripts/verify-quality-matrix.ts',
+                       'tests/browser-seed.test.ts', 'tests/quality-core.test.ts'):
+            with self.subTest(source=source):
+                self.assertIn(harness + source, task['inputs'])
+                self.assertIn(harness + source, task['writes'])
 
     def test_caption_receipts_bind_the_verifier_and_canonical_documentation(self):
         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']

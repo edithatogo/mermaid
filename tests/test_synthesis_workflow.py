@@ -57,6 +57,7 @@ class AcceptanceContextTests(unittest.TestCase):
         paths = [line.strip() for line in block.splitlines() if line.strip()]
         for path in ('conductor/.runtime/task-receipts/',
                      'conductor/.runtime/diagram_usecase_*/',
+                     'conductor/.runtime/browser-evidence/',
                      'conductor/.runtime/usecase-caption-clearance/'):
             with self.subTest(path=path):
                 self.assertEqual(paths.count(path), 1)
