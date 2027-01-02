@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "recordKind": "native-quality5-preflight-and-pending-evidence",
+  "recordedAtUtc": "2027-01-02T20:23:05Z",
+  "repository": "edithatogo/mermaid",
+  "runId": 53352497928,
+  "runAttempt": 1,
+  "jobId": 165230053123,
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53352497928",
+  "workflowConclusion": "success",
+  "checkoutCommit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+  "checkpointCommit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+  "checkpointTree": "e0014e229b770ef0940aac2e9205a4f7b6a47b66",
+  "originalJobLog": {
+    "path": "conductor/acceptance/usecase-receiving-20270102/quality5-final-20270102/preflight/native-53352497928-job-165230053123.log",
+    "bytes": 3466517,
+    "sha256": "51bc5a9da05eba7ec80fe82e6c1b9b1145913d79b6d53f4f8526405526b97634"
+  },
+  "streamReconstruction": {
+    "auditorRecords": 81,
+    "chunkRecords": 73,
+    "documents": 4,
+    "allChunkByteCountsAndSha256Verified": true,
+    "allFullDocumentByteCountsAndSha256Verified": true,
+    "exactNativeDocumentBytesPreserved": true
+  },
+  "documents": [
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality5-final-20270102/preflight/historical/original-member-index.json",
+      "bytes": 672489,
+      "sha256": "4fec492e813b9cb391a4714d10083364d83d0e93b77d6289b5cd575e0b5136de"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality5-final-20270102/preflight/historical/runtime-artifact-audit.json",
+      "bytes": 351832,
+      "sha256": "39441b7f9548704763d52074bab0c3f4b02fd2ed5202c1e3ab1ad10d1d25eff1"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality5-final-20270102/preflight/pending/original-member-index.json",
+      "bytes": 664200,
+      "sha256": "8b59e064d1fa5fd72cddab70ebc85753cc8bcbfe23fddb84643143894e14c9bd"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality5-final-20270102/preflight/pending/runtime-artifact-audit.json",
+      "bytes": 3295,
+      "sha256": "a0da4115f60444843618ba5e1703a05e51120b238611810a6e91ea7d553cec23"
+    }
+  ],
+  "historicalOriginal": {
+    "runId": 53329430360,
+    "commit": "5404c772607982ca48688153594ad3b8f6263e80",
+    "artifactId": 18480010282,
+    "bytes": 40515869,
+    "sha256": "07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c",
+    "status": "pass",
+    "allMembers": 2647,
+    "crc": "pass",
+    "originalJsonCount": 48,
+    "currentReceivingSourceAccepted": false
+  },
+  "pending": {
+    "controllerStatus": "awaiting_provider",
+    "requestId": "f60a40e3c2de422db77c5080e89bfc03",
+    "requestBytes": 830234,
+    "requestSha256": "77b397eccd8bf8f44fb05a535a475da0f95ce86369480dea870f75d56bcc904a",
+    "requestBlob": "451d38ab4002c8f2fbaaa0775a89b8031016d4bd",
+    "qualityAttempt": 5,
+    "completedQualityAttempts": 4,
+    "phaseAttemptBudget": 5,
+    "artifactId": 18487623221,
+    "artifactBytes": 41218473,
+    "artifactSha256": "dc3e3841e457291969198ceadb23b9256fac068b0d989f2b3bd5974210f323f2",
+    "auditStatus": "checkpoint_not_completed",
+    "productionAcceptanceClaimed": false,
+    "fresh39TaskExecution": false
+  },
+  "independentReview": {
+    "path": "conductor/acceptance/usecase-receiving-20270102/final-source-reviews/compound-aa4ae2c-review.json",
+    "blob": "6101c866c04312cb99748419b97d1a0b315b2439"
+  },
+  "scope": "Historical byte/receipt admission and genuine deferred-provider checkpoint only. Restored task receipts are historical; no fresh current production, 39-task, provider-completion or receiving acceptance is inferred."
+}

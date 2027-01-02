@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-historical-native-original-inventory",
+  "reviewer": "/root/quality4_receiving_audit",
+  "repository": "edithatogo/mermaid",
+  "runId": 53329430360,
+  "jobId": 165156264649,
+  "sourceCommit": "5404c772607982ca48688153594ad3b8f6263e80",
+  "sourceTree": "eb28dbbbea512797def58fbf97c73c92ca84d06f",
+  "originalNativeLog": {
+    "runId": 53329430360,
+    "jobId": 165156264649,
+    "bytes": 1255189,
+    "sha256": "f82f12c1eff369f1b24d5722b036c37e3e5f0bbf06e44c98e2945ba876c4071d"
+  },
+  "uniqueOriginals": 48,
+  "taskReceipts": 39,
+  "allEmittedByteCountsAndSha256Verified": true,
+  "allRunAndCheckoutBindingsVerified": true,
+  "originals": [
+    {
+      "path": "checkpoint.json",
+      "bytes": 452,
+      "sha256": "0c1e4d724113099eb9ff4f4c5c094e1f498db8e400a68a94f548429bdff720b8",
+      "kind": "original-json"
+    },
+    {
+      "path": "outcome.json",
+      "bytes": 609,
+      "sha256": "3eee90bfa7faf67461371611e41c6f849bab84cc3b1e83d0176dc3aaf869d709",
+      "kind": "original-json"
+    },
+    {
+      "path": "task-acceptance.json",
+      "bytes": 5835,
+      "sha256": "e2f8a7eea49c6f4837a90715e8dbd677ad7403d9f6034f41be32bdfa91a23aaf",
+      "kind": "original-json"
+    },
+    {
+      "path": "task-status.json",
+      "bytes": 5898,
+      "sha256": "3fa6a28a1ba59f4199700cc3866cf73e67c00d7a7709dd0e2d04b3434357689d",
+      "kind": "original-json"
+    },
+    {
+      "path": "acceptance.json",
+      "bytes": 307,
+      "sha256": "d1cfb187676401fbce68f07791770e861e708bc01fb5e7c28efafb537d848f1e",
+      "kind": "original-json"
+    },
+    {
+      "path": "acceptance-exit.json",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e",
+      "kind": "original-json"
+    },
+    {
+      "path": "qualification-replay.json",
+      "bytes": 256,
+      "sha256": "771a6996e4fbfe019a2264fa60ad15c7405d3a57188436f26dbb7f9149f31a1d",
+      "kind": "original-json"
+    },
+    {
+      "path": "qualification-build-exit.json",
+      "bytes": 83,
+      "sha256": "3c9f3cd05edaa26a623eb52346736d34066e42ae860c7577f4e8a832d54b86bb",
+      "kind": "original-json"
+    },
+    {
+      "path": "conductor/tracks/archive/diagram_usecase_20270102_78011916/metadata.json",
+      "bytes": 3473,
+      "sha256": "e920d5dad307cf9dfc5f0bbdc988e67efc7fa9f2678d3d2e8df38249d4e23598",
+      "kind": "original-json"
+    },
+    {
+      "path": "runtime/task-receipts/T01-01.json",
+      "bytes": 4844,
+      "sha256": "3a64f9b3d1244b1d61d583be4a75f73e9821b100a72cd6d21f0a80cb3702ff19",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T01-02.json",
+      "bytes": 7862,
+      "sha256": "aef365893508cb2cf9296abfe8d292096189d63097cd86798fe974c38d57240c",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T01-03.json",
+      "bytes": 4669,
+      "sha256": "14e01d62e040367e57a7961e96fc78900d8c4a49588658dfa23b0e0e5433d68d",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T01-04.json",
+      "bytes": 5233,
+      "sha256": "7cb1faa7f9bcd18ee2b1362fabcc41b5bf1d309ba438875842d3bd134c2eca9f",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T01-05.json",
+      "bytes": 3682,
+      "sha256": "221bb19db56de9903e7a8796e1fb897f9a31dc6134adceb11013556487bad9f2",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T01-06.json",
+      "bytes": 4503,
+      "sha256": "135e4e2221608430e9bcf3773274a2ce20a63ab3c49432cc2edc5753b43edff9",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T01-07.json",
+      "bytes": 3818,
+      "sha256": "8d3206580f9c667c2c9dc17fcec84862abe9812fa593c1f782eb3354a32e39fe",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T01-08.json",
+      "bytes": 5078,
+      "sha256": "df095bd7bd961dbae1bdd3475f07934f7675dd10180a443519233242f8f92863",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-01.json",
+      "bytes": 3650,
+      "sha256": "a84282c5001ab845985ce233f495992c414cd3d802ae9986c991cc010cf6205f",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-02.json",
+      "bytes": 3636,
+      "sha256": "64e8aa16a511453498358ca291f800c785398521141f7a42cc19e93b1649acd8",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-03.json",
+      "bytes": 3363,
+      "sha256": "27bfc6f6d4455e65e3108db50b700c074d81789a90ff1acdf750df2804ab6bd1",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-04.json",
+      "bytes": 3498,
+      "sha256": "41b94e8da168db129a528bee22fd90b8fec0e68bd2705a09cd49567281fe035e",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-05.json",
+      "bytes": 3862,
+      "sha256": "f8128c657829884d12ef4ae6ac6ccd73ae2f2b4857eee5dfb1521260b21e07f6",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-06.json",
+      "bytes": 3685,
+      "sha256": "39624547f076f78611a24a39685b0809f9e322e4d870b9581909868acff35358",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-07.json",
+      "bytes": 3675,
+      "sha256": "b598b21295db31e7ab6899b5d003eecb3807356ef9a604ca006533fc9fef102b",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-08.json",
+      "bytes": 3349,
+      "sha256": "f6324547ea8e25daa4251a02c063a2035d69b81869086c7f9865a6905ee25370",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-09.json",
+      "bytes": 11370,
+      "sha256": "8394d506c19059377ddf79fee35a11e61bdd629726e7801d9476aa36adce4ab2",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-10.json",
+      "bytes": 12487,
+      "sha256": "90d50071798f119cd63f4af365c6ca3d716314b2d085942319147f51fb60accf",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-11.json",
+      "bytes": 14203,
+      "sha256": "32de0cd090aac0ee09451175b6a19f27074b4b143e315ebe734cb752a159716d",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T02-12.json",
+      "bytes": 26482,
+      "sha256": "41aa9ff28e9ce4f5bdd55a1fa43ac83582650d0946b39527300c2ca59cbfa121",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-01.json",
+      "bytes": 3985,
+      "sha256": "ddc5ec6fdb5c1c0e50dfdcc3ee2b6c6aac6b6177e6fd54b5fbbdb792c06528e4",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-02.json",
+      "bytes": 3349,
+      "sha256": "c8484e96fb2c560020adb4e9e1ebbc7161560ab3e23138ed29857beba674d498",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-03.json",
+      "bytes": 3301,
+      "sha256": "fe0be2d34991365ff233471b12c1a42574f3b97ec94365f8fad34eb8e6050235",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-04.json",
+      "bytes": 3286,
+      "sha256": "791a28b4fa8bf01f8cb0e1c1b0292113294f3f4d28e06e1a05187c6589021731",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-05.json",
+      "bytes": 3427,
+      "sha256": "1455a43880ee0e94dc7a9ea74d7840590508490499ea34cba9a5208029d5d566",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-06.json",
+      "bytes": 8254,
+      "sha256": "c85128be7de7b1ba0f7f57a6d235cc8108c90f84725dfb5e7171660c8a79003e",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-07.json",
+      "bytes": 6424,
+      "sha256": "9f78235638fe2a7d6c05ea9f39b01089b04082674c28577632305889fc0da931",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-08.json",
+      "bytes": 4947,
+      "sha256": "6fd50346012a5dddfcddc033540cd1008aacdb9fbe18764ef317256c9a35575b",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-09.json",
+      "bytes": 110792,
+      "sha256": "0c45c8cb3b9d3e185be9f74d2bb1c0b78a515827bf7149cf719e98138ff22de1",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T03-10.json",
+      "bytes": 503758,
+      "sha256": "a4eb608f7adcc7a2c046eca71619e50e01dd2742c5233ce0b4c0bd92107688f6",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-01.json",
+      "bytes": 1468,
+      "sha256": "24cb1ae3ed72fe666ec478c9adc8b4904a21d9f4fef351b8930b36709fca9d08",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-02.json",
+      "bytes": 9408,
+      "sha256": "51201ac4e68678712bc0457a8d52998836be2a6079959d3f41d223621fde5afe",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-03.json",
+      "bytes": 1447,
+      "sha256": "70576883186fe58dd562e2cb6caf5461866ddbc33ef70329db1f02136174ee8e",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-04.json",
+      "bytes": 3316,
+      "sha256": "7fba405cbbcd21455995c93be90ef96b535398c096d33482057c2f6e4f09472f",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-05.json",
+      "bytes": 5967,
+      "sha256": "c7018373c9bc145d04373bc76a803232f76b089a646876dfdb612b3bdb3251c3",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-06.json",
+      "bytes": 3321,
+      "sha256": "460f25b31da7b4447870492778859f889bb21475b836846a7177632d78f0912a",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-07.json",
+      "bytes": 2985,
+      "sha256": "10d98f446b2beffb6d8a691ddb90d60fe84456105a32a7dcb667fe8efebba12f",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-08.json",
+      "bytes": 81471,
+      "sha256": "e0016e999db3472aa64976d8f0ce7f48ee109b043fc72f85987db6aa5f6edbb1",
+      "kind": "original-task-receipt"
+    },
+    {
+      "path": "runtime/task-receipts/T04-09.json",
+      "bytes": 3238,
+      "sha256": "47dfbc00dc32d65b5fe48eb6ff4bed0939e7f63c810aafbf0273c3b8b9881d9f",
+      "kind": "original-task-receipt"
+    }
+  ],
+  "zipMemberComparisonCompleted": false,
+  "providerInvokedByReview": false
+}

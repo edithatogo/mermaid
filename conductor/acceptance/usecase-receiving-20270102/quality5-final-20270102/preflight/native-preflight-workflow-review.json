@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "scope": "Independent read-only native workflow and log-stream review. The native auditor performs ZIP byte/CRC/report checks; the separate receiving reviewer compares the historical 48 originals.",
+  "repository": "edithatogo/mermaid",
+  "execution": {
+    "runId": 53352497928,
+    "jobId": 165230053123,
+    "checkoutCommit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394",
+    "observedHead": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+    "conclusion": "success"
+  },
+  "originalDecodedJobLog": {
+    "bytes": 3466517,
+    "sha256": "51bc5a9da05eba7ec80fe82e6c1b9b1145913d79b6d53f4f8526405526b97634"
+  },
+  "streamVerification": {
+    "auditRecords": 81,
+    "chunkHashes": 73,
+    "completeDocumentHashes": 4,
+    "allMatched": true
+  },
+  "documents": [
+    {
+      "kind": "member-index",
+      "mode": "completed-history",
+      "path": "original-member-index.json",
+      "bytes": 672489,
+      "sha256": "4fec492e813b9cb391a4714d10083364d83d0e93b77d6289b5cd575e0b5136de"
+    },
+    {
+      "kind": "runtime-audit",
+      "mode": "completed-history",
+      "path": "runtime-artifact-audit.json",
+      "bytes": 351832,
+      "sha256": "39441b7f9548704763d52074bab0c3f4b02fd2ed5202c1e3ab1ad10d1d25eff1"
+    },
+    {
+      "kind": "member-index",
+      "mode": "current-upload",
+      "path": "original-member-index.json",
+      "bytes": 664200,
+      "sha256": "8b59e064d1fa5fd72cddab70ebc85753cc8bcbfe23fddb84643143894e14c9bd"
+    },
+    {
+      "kind": "runtime-audit",
+      "mode": "current-upload",
+      "path": "runtime-artifact-audit.json",
+      "bytes": 3295,
+      "sha256": "a0da4115f60444843618ba5e1703a05e51120b238611810a6e91ea7d553cec23"
+    }
+  ],
+  "historicalPreflight": {
+    "status": "pass",
+    "origin": {
+      "artifactBytes": 40515869,
+      "artifactId": 18480010282,
+      "artifactSha256": "07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c",
+      "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+      "headCommit": "5404c772607982ca48688153594ad3b8f6263e80",
+      "mode": "completed-history",
+      "repository": "edithatogo/mermaid",
+      "runAttempt": 1,
+      "runId": 53329430360,
+      "schemaVersion": 1,
+      "sourceCommit": "5404c772607982ca48688153594ad3b8f6263e80"
+    },
+    "originalZip": {
+      "bytes": 40515869,
+      "path": "native-runtime.original.zip",
+      "sha256": "07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c"
+    },
+    "archive": {
+      "allMembers": 2647,
+      "crc": "pass",
+      "regularFiles": 2647,
+      "uncompressedBytes": 152156215
+    },
+    "historicalOriginalVerified": true,
+    "currentReceivingSourceAccepted": false,
+    "originalJsonRecords": 48,
+    "capturePairs": 133,
+    "documentationRenders": 192,
+    "captionSummaries": 8,
+    "bundleOutputs": 227,
+    "workflowOrdering": "Existing historical archive admission and original ZIP preflight completed before the controller produced the pending checkpoint."
+  },
+  "currentUpload": {
+    "status": "checkpoint_not_completed",
+    "origin": {
+      "artifactId": 18487623221,
+      "artifactSha256": "dc3e3841e457291969198ceadb23b9256fac068b0d989f2b3bd5974210f323f2",
+      "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+      "headCommit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+      "mode": "current-upload",
+      "repository": "edithatogo/mermaid",
+      "runAttempt": 1,
+      "runId": 53352497928,
+      "schemaVersion": 1,
+      "sourceCommit": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394"
+    },
+    "originalZip": {
+      "bytes": 41218473,
+      "path": "native-runtime.original.zip",
+      "sha256": "dc3e3841e457291969198ceadb23b9256fac068b0d989f2b3bd5974210f323f2"
+    },
+    "archive": {
+      "allMembers": 2600,
+      "crc": "pass",
+      "regularFiles": 2600,
+      "uncompressedBytes": 152788903
+    },
+    "controllerStatus": "awaiting_provider",
+    "productionAcceptanceClaimed": false
+  },
+  "pendingProvider": {
+    "checkpointCommit": "62e303efdf27a23d08d797b0ab98d6788c410c4e",
+    "recordedAttempts": {
+      "grammar": 1,
+      "layout": 2,
+      "quality": 4
+    },
+    "pendingAttempt": 5,
+    "runtimeRequestPath": "conductor/.runtime/provider-requests/f60a40e3c2de422db77c5080e89bfc03/request.json",
+    "trackedRequestPath": "conductor/tracks/diagram_usecase_20270102_78011916/provider-quality-5/request.json",
+    "requestGitBlob": "451d38ab4002c8f2fbaaa0775a89b8031016d4bd",
+    "requestBytes": 830234,
+    "requestSha256": "77b397eccd8bf8f44fb05a535a475da0f95ce86369480dea870f75d56bcc904a",
+    "requestMatchesPendingMetadata": true,
+    "metadataGitBlob": "e6c9316bccbe9871c01d273474fdd64eb7b82384",
+    "metadataBytes": 842155,
+    "metadataSha256": "9bfe2486fffa70b4baa7d4276e0d5af4c31ba13c9b36a65dd0f9c1bffc95a323"
+  },
+  "findings": [],
+  "verdict": "No native workflow preflight blocker found. Current source awaits its live quality-five response and fresh qualification.",
+  "limitations": [
+    "This review does not claim a completed current quality phase, fresh all39 task acceptance, or protected receiving.",
+    "The reviewer independently reconstructed the exact native log stream; no duplicate local ZIP extraction or browser/provider execution was performed.",
+    "Historical-original-to-ZIP equivalence is separately reviewed by the receiving auditor."
+  ]
+}
