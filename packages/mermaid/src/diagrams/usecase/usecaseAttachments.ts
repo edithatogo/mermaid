@@ -139,8 +139,8 @@ const crosses = (start: Point, end: Point, box: Box): boolean => {
  * Native routers reserve the complete actor footprint, including its external caption.
  * Their centre-ray outline clipping assumes a filled, star-shaped node. Verify the
  * resulting terminal against the actual glyph and only repair a demonstrable miss.
- * The original port and all interior route points remain; a short lead uses the
- * already reserved caption margin when a direct lead would cross visible text.
+ * The original routing spine remains; a short lead uses the already reserved
+ * caption margin when a direct lead would cross visible text.
  */
 const actorLead = (
   node: UsecaseLayoutNode,
@@ -148,6 +148,7 @@ const actorLead = (
   path: SVGPathElement,
   port: RoutePoint,
   adjacent: RoutePoint,
+  routedAdjacent: RoutePoint,
   edge: UsecaseLayoutEdge,
   start: boolean,
   residual: boolean
@@ -185,11 +186,12 @@ const actorLead = (
       )
     );
   });
-  const crossesCaption = labels.some((label) => crosses(port, adjacent, label));
+  const crossesCaption = labels.some((label) => crosses(port, routedAdjacent, label));
   if (attached && !crossesCaption) {
     return undefined;
   }
-  const anchor = crossesCaption ? adjacent : port;
+  const anchor =
+    crossesCaption || labels.some((label) => crosses(port, adjacent, label)) ? adjacent : port;
   const contact =
     residual && node.look === 'handDrawn'
       ? { x: port.x + nearest.x - terminal.x, y: port.y + nearest.y - terminal.y }
@@ -201,11 +203,11 @@ const actorLead = (
     intersect,
     residual ? { x: nearest.x - terminal.x, y: nearest.y - terminal.y } : undefined
   );
-  let lead: Point[] = normal ? [...normal, anchor] : [contact, anchor];
+  let lead: Point[] = normal ?? [contact, anchor];
   if (
     crossesCaption ||
     labels.some((label) =>
-      lead.some((point, index) => index > 0 && crosses(lead[index - 1], point, label))
+      lead.some((point, index) => crosses(point, lead[index + 1] ?? adjacent, label))
     )
   ) {
     const glyph = owner.querySelector<SVGGElement>('.usecase-actor-glyph');
@@ -329,6 +331,10 @@ export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData)
     if (!points || points.length < 2) {
       return;
     }
+    const originalPoints = points;
+    const spine = originalPoints.slice(1, -1);
+    let startLead = [originalPoints[0]];
+    let endLead = [originalPoints.at(-1)!];
     const source = nodes.get(edge.source);
     const target = nodes.get(edge.target);
     // At most two reconstructions: a repaired Rough route is measured again, not
@@ -338,7 +344,7 @@ export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData)
       const lead = (
         node: typeof source,
         at: number,
-        adjacent: number,
+        routedAdjacent: number,
         start: boolean
       ): RoutePoint[] | undefined => {
         if (!node || node.isGroup) {
@@ -348,13 +354,17 @@ export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData)
         if (!owner) {
           return undefined;
         }
+        // Build every new contact against the original router spine; caption
+        // checks still inspect the current route after any accepted detour.
+        const adjacent = start ? originalPoints[1] : originalPoints.at(-2)!;
         return node.shape.startsWith('usecaseActor')
           ? actorLead(
               node,
               owner,
               path,
               currentPoints[at],
-              currentPoints[adjacent],
+              adjacent,
+              currentPoints[routedAdjacent],
               edge,
               start,
               reconstruction > 0
@@ -366,7 +376,7 @@ export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData)
               edge,
               start,
               currentPoints[at],
-              currentPoints[adjacent],
+              adjacent,
               reconstruction > 0
             );
       };
@@ -378,11 +388,11 @@ export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData)
       if (reconstruction === 2) {
         throw new Error('Usecase painted terminal remains detached after bounded native repair.');
       }
-      const route = [
-        ...(start ?? [currentPoints[0]]),
-        ...currentPoints.slice(1, -1),
-        ...(end?.reverse() ?? [currentPoints.at(-1)!]),
-      ].filter(
+      // Replace each corrected lead independently. An accepted opposite lead
+      // remains, while prior correction points never become part of the spine.
+      startLead = start ?? startLead;
+      endLead = end ?? endLead;
+      const route = [...startLead, ...spine, ...[...endLead].reverse()].filter(
         (point, index, all) =>
           index === 0 || Math.hypot(point.x - all[index - 1].x, point.y - all[index - 1].y) > 1e-6
       );

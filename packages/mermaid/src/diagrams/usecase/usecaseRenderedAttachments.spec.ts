@@ -5,6 +5,7 @@ import type { Point } from '../../types.js';
 import { createUsecaseDb } from './usecaseDb.js';
 import { intersectUsecasePaint } from './usecasePaintGeometry.js';
 import { repairUsecaseActorAttachments } from './usecaseAttachments.js';
+import * as markerGeometry from './usecaseMarkerGeometry.js';
 import type { UsecaseLayoutData, UsecaseLayoutEdge, UsecaseLayoutNode } from './usecaseTypes.js';
 
 const nativeEdge = vi.hoisted(() => vi.fn());
@@ -240,7 +241,12 @@ describe('rendered Usecase contact precision', () => {
         repeatStart ? firstRoute.slice(-2) : firstRoute.slice(0, 2)
       );
       expect(repairedRoute).not.toContainEqual(repeatStart ? nominalStart : nominalEnd);
-      expect(points).toEqual([nominalStart, ...spine, nominalEnd]);
+      expect(points).toEqual([
+        { x: 12, y: 0 },
+        { x: 30, y: 0 },
+        { x: 40, y: 0 },
+        { x: 48, y: 0 },
+      ]);
       const replacement = document.querySelector<SVGPathElement>('#edges path')!;
       const actualStart = replacement.getPointAtLength(0);
       const actualEnd = replacement.getPointAtLength(replacement.getTotalLength());
@@ -250,6 +256,112 @@ describe('rendered Usecase contact precision', () => {
       expect(actualEnd.y).toBeCloseTo(0, 3);
       repairUsecaseActorAttachments(select('#stable-spine') as unknown as SVG, data);
       expect(nativeEdge).toHaveBeenCalledTimes(2);
+    }
+  );
+
+  it.each([0, 2.2])(
+    'checks a wide marker lead and its replacement bridge for captions at drift=%s',
+    (jitter) => {
+      document.body.innerHTML =
+        '<svg id="caption-bridge"><g id="paint"><g class="usecase-actor-glyph"><circle r="10" style="fill:black;fill-opacity:1;stroke:none;stroke-opacity:1;opacity:1"/></g><text data-label-placement="external">Actor caption</text></g><g id="other"/><g id="edges"><path id="original" data-et="edge" data-id="relationship"/></g></svg>';
+      const owner = document.getElementById('paint') as unknown as SVGGElement;
+      const glyph = owner.querySelector('g')!;
+      const circle = glyph.querySelector('circle')!;
+      Object.assign(circle, {
+        getTotalLength: () => 20 * Math.PI,
+        getPointAtLength: (offset: number) => ({
+          x: 10 * Math.cos(offset / 10),
+          y: 10 * Math.sin(offset / 10),
+        }),
+        isPointInFill: ({ x, y }: Point) => Math.hypot(x, y) <= 10,
+        isPointInStroke: () => false,
+      });
+      Object.assign(glyph, { getBBox: () => ({ x: -10, y: -10, width: 20, height: 20 }) });
+      Object.assign(owner.querySelector('text')!, {
+        getBoundingClientRect: () => ({ left: -40, right: 40, top: 8, bottom: 30 }),
+      });
+      const node = {
+        id: 'paint',
+        domId: 'paint',
+        shape: 'usecaseActor',
+        look: 'handDrawn',
+        isGroup: false,
+        labelType: 'text',
+        x: 0,
+        y: 0,
+        width: 160,
+        height: 80,
+      } as UsecaseLayoutNode;
+      node.intersect = (point) => intersectUsecasePaint(node, owner, glyph, point);
+      const other = { id: 'other', domId: 'other', shape: 'rect' } as UsecaseLayoutNode;
+      const adjacent = { x: 50, y: 60 };
+      const remote = { x: 50, y: 100 };
+      const points = [{ x: 50, y: 0 }, adjacent, remote];
+      const edge = {
+        id: 'relationship',
+        source: 'paint',
+        target: 'other',
+        start: 'paint',
+        end: 'other',
+        arrowTypeStart: 'arrow_cross',
+        arrowTypeEnd: 'none',
+        points,
+        curve: 'linear',
+      } as UsecaseLayoutEdge;
+      const original = document.getElementById('original') as unknown as SVGPathElement;
+      original.setAttribute('data-points', btoa(JSON.stringify(points)));
+      measureEdge(original, points[0], remote);
+      const data: UsecaseLayoutData = {
+        ...createUsecaseDb().getData(),
+        nodes: [node, other],
+        edges: [edge],
+        diagramId: 'caption-bridge',
+        layoutAlgorithm: 'elk',
+      };
+      // Isolate route validation with a wide terminal witness. Actual circle paint
+      // is still measured; the marker helper has its own native primitive tests.
+      const terminals = vi
+        .spyOn(markerGeometry, 'renderedUsecaseTerminals')
+        .mockImplementation((path, _edge, start) =>
+          path === original
+            ? [
+                { x: -2, y: -40 },
+                { x: 2, y: -40 },
+              ]
+            : [path.getPointAtLength(start ? 0 : path.getTotalLength())]
+        );
+      if (jitter) {
+        nativeEdge.mockImplementation((parent, rebuilt) => {
+          const path = parent.append('path').attr('data-et', 'edge').attr('data-id', rebuilt.id);
+          const first = rebuilt.points[0] as Point;
+          measureEdge(path.node(), { x: first.x + jitter, y: first.y }, rebuilt.points.at(-1));
+        });
+      }
+      try {
+        repairUsecaseActorAttachments(select('#caption-bridge') as unknown as SVG, data);
+        expect(nativeEdge).toHaveBeenCalledTimes(jitter ? 2 : 1);
+        const route = nativeEdge.mock.calls.at(-1)![1].points as Point[];
+        const replacement = document.querySelector<SVGPathElement>('#edges path')!;
+        const actual = replacement.getPointAtLength(0);
+        expect(Math.hypot(actual.x, actual.y)).toBeCloseTo(10, 5);
+        expect(route).toContainEqual(adjacent);
+        expect(route.at(-1)).toEqual(remote);
+        // At caption y=20, every crossing must remain beyond its painted width.
+        // The unguarded normal-to-spine bridge crosses here inside (-40, 40).
+        const crossings = route.slice(1).flatMap((to, index) => {
+          const from = route[index];
+          if (from.y === to.y || (from.y - 20) * (to.y - 20) > 0) {
+            return [];
+          }
+          return [from.x + ((20 - from.y) * (to.x - from.x)) / (to.y - from.y)];
+        });
+        expect(crossings.length).toBeGreaterThan(0);
+        expect(crossings.every((x) => Math.abs(x) > 40)).toBe(true);
+        repairUsecaseActorAttachments(select('#caption-bridge') as unknown as SVG, data);
+        expect(nativeEdge).toHaveBeenCalledTimes(jitter ? 2 : 1);
+      } finally {
+        terminals.mockRestore();
+      }
     }
   );
 });
