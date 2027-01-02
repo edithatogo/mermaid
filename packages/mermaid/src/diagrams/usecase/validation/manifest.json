@@ -8,29 +8,144 @@
     "timeoutMs": 120000
   },
   "browser": {
-    "module": "packages/mermaid/dist/mermaid.esm.min.mjs",
+    "module": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
     "fixtures": [
       {
         "id": "01-basic-use-cases",
         "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
         "minNodes": 5,
         "minEdges": 3,
-        "minLabels": 5
+        "minLabels": 5,
+        "expectedLabels": [
+          "Customer",
+          "Administrator",
+          "Browse catalog",
+          "Place order",
+          "Manage catalog"
+        ]
       },
       {
         "id": "02-system-boundaries",
         "source": "---\ndescription: >-\n  Two system boundaries (a default-type \"Storefront\" and a \"package\"-type\n  \"Admin Panel\" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer(\"Customer\")\n  actor Support(\"Support agent\")\n  systemBoundary Storefront\n    Browse(\"Browse products\")\n    Order(\"Place order\")\n    Track(\"Track order\")\n  end\n  systemBoundary admin[\"Admin Panel\"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n",
-        "minNodes": 7,
+        "minNodes": 9,
         "minEdges": 6,
-        "minLabels": 9
+        "minLabels": 9,
+        "expectedLabels": [
+          "Storefront",
+          "Browse products",
+          "Place order",
+          "Track order",
+          "Admin Panel",
+          "Process orders",
+          "Handle returns",
+          "Customer",
+          "Support agent"
+        ]
       },
       {
         "id": "06-uml-relationships",
         "source": "---\ndescription: >-\n  The UML relationship set — generalization between two actors, an\n  `include` and an `extend` relationship between use cases, and a\n  generalization between two use cases.\n---\nusecase-beta\n    direction LR\n    actor Admin\n    actor Person\n    Checkout(\"Checkout\")\n    Payment(\"Process payment\")\n    Coupon(\"Apply coupon\")\n    Admin --|> Person\n    Checkout ..> : include Payment\n    Coupon ..> : extend Checkout\n    Coupon --|> Checkout\naccTitle: UML relationships\naccDescr: Generalization include and extend relationships\n",
         "minNodes": 5,
         "minEdges": 4,
-        "minLabels": 7
+        "minLabels": 7,
+        "expectedLabels": [
+          "Admin",
+          "Person",
+          "Checkout",
+          "Process payment",
+          "Apply coupon",
+          "«include»",
+          "«extend»"
+        ]
+      },
+      {
+        "id": "03-actor-variants",
+        "source": "---\ndescription: >-\n  Every actor rendering variant side by side — normal, hollow, awesome\n  (silhouette), icon (registered fa:user), and an icon fallback for an\n  unregistered icon name — each connected to the same use case.\n---\nusecase-beta\n    direction LR\n    actor Normal(\"Normal actor\")\n    actor Hollow(\"Hollow actor\")@{ type: hollow }\n    actor Awesome(\"Awesome actor\")@{ type: awesome }\n    actor Icon(\"Icon actor\")@{ icon: \"fa:user\" }\n    actor Fallback(\"Missing icon fallback\")@{ icon: \"not-registered:user\" }\n    Manage(\"Manage catalog\")\n    Normal --> Manage\n    Hollow --> Manage\n    Awesome --> Manage\n    Icon --> Manage\n    Fallback --> Manage\naccTitle: Native actor variants\naccDescr: Normal hollow awesome icon and missing-icon actors manage a catalogue\n",
+        "minNodes": 6,
+        "minEdges": 5,
+        "minLabels": 8,
+        "expectedLabels": [
+          "Normal actor",
+          "Hollow actor",
+          "Awesome actor",
+          "Icon actor",
+          "Missing icon fallback",
+          "Manage catalog",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "id": "08-json-table",
+        "source": "---\ndescription: >-\n  A `json` block attached to a use case via a relationship, with mixed\n  value types (out-of-order numeric-looking keys, an array, a nested\n  object) and a classDef plus inline style applied to the json node.\n---\nusecase-beta\n  direction LR\n\n  actor Analyst\n  Inspect(\"Inspect payload\")\n  json Payload@{\n    \"2\": \"second in source\",\n    \"1\": \"first after 2\",\n    \"colors\": [\"Red\", \"Green\"],\n    \"address\": { \"city\": \"Oslo\" },\n    \"items\": [{ \"name\": \"Book\" }],\n    \"empty\": {}\n  }:::data\n\n  Analyst --> Inspect\n  Inspect --> Payload\n\n  classDef data stroke:#3572a5\n  style Payload stroke-width:2px\naccTitle: Native JSON table\naccDescr: An analyst inspects ordered JSON values and nested records\n",
+        "minNodes": 3,
+        "minEdges": 2,
+        "minLabels": 16,
+        "expectedLabels": [
+          "Analyst",
+          "Inspect payload",
+          "Payload",
+          "2",
+          "second in source",
+          "1",
+          "first after 2",
+          "colors",
+          "Red",
+          "Green",
+          "address.city",
+          "Oslo",
+          "items[0].name",
+          "Book",
+          "empty",
+          "{}"
+        ]
+      },
+      {
+        "id": "09-business-and-stereotypes",
+        "source": "---\ndescription: >-\n  The `business: true` marker combined with stereotypes\n  (`<<Employee>>`, `<<Core>>`, `<<Record>>`)\n  across an actor, a hollow business actor, a use case, and a\n  square-bracket node.\n---\nusecase-beta\n    direction LR\n\n    actor SalesAgent(\"Sales agent\")@{ business: true } <<Employee>>\n    actor Broker@{ type: hollow, business: true }\n    Quote(\"Prepare quote\")@{ business: true } <<Core>>\n    Archive[Archive quote] <<Record>>\n\n    SalesAgent --> Quote\n    Broker --> Quote\n    Quote --> Archive\naccTitle: Native business use cases\naccDescr: Business actors and stereotyped quote and archive use cases\n",
+        "minNodes": 4,
+        "minEdges": 3,
+        "minLabels": 6,
+        "expectedLabels": [
+          "«Employee»",
+          "Sales agent",
+          "Broker",
+          "«Core»",
+          "Prepare quote",
+          "«Record»Archive quote"
+        ]
+      },
+      {
+        "id": "long-and-unicode-labels",
+        "source": "---\ntitle: International account review\n---\nusecase-beta\n  direction LR\n  actor Coordinator(\"Customer account administrator responsible for international catalogue access and scheduled order management\")\n  Review(\"Review the complete catalogue availability and delivery preferences before approving a recurring international order\")\n  actor Reader(\"Zoë — Αθήνα — 東京\")\n  Translate(\"Réviser le catalogue — Δοκιμή — 注文\")\n  Coordinator --> Review\n  Reader --> Translate\naccTitle: Long and Unicode labels\naccDescr: Long labels and non-ASCII labels remain visible and accessible\n",
+        "minNodes": 4,
+        "minEdges": 2,
+        "minLabels": 5,
+        "expectedLabels": [
+          "Customer account administrator responsible for international catalogue access and scheduled order management",
+          "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+          "Zoë — Αθήνα — 東京",
+          "Réviser le catalogue — Δοκιμή — 注文",
+          "International account review"
+        ]
       }
+    ],
+    "geometry": {
+      "nodeSelector": "[data-node-id]",
+      "labelSelector": "text, [data-audit-html-label]"
+    },
+    "securityInputs": [
+      "usecase-beta\nactor Viewer(\"<img src=missing onerror=''>\")\nInspect(\"Inspect safe text\")\nViewer --> Inspect\naccTitle: HTML label safety\naccDescr: Markup is displayed as safe text\n",
+      "usecase-beta\nactor Viewer(\"javascript:void(0)\")\nInspect(\"Inspect URL-like text\")\nViewer --> Inspect\naccTitle: URL label safety\naccDescr: A URL-like label remains inert text\n",
+      "usecase-beta\nactor __proto__(\"External actor\")\nconstructor(\"Create account\")\n__proto__ --> constructor\njson Payload@{\"__proto__\":{\"owned\":true},\"constructor\":\"literal\",\"toString\":1}\naccTitle: Prototype-like identifier safety\naccDescr: Prototype-like identifiers and JSON keys remain data\n",
+      "usecase-beta\nactor Viewer(\"<img src=x onerror=alert(1)>\")\nInspect(\"Inspect literal label text\")\nViewer --> Inspect\naccTitle: Literal HTML label safety\naccDescr: The literal label remains inert and cannot create executable markup\n"
     ]
+  },
+  "bundle": {
+    "baseline": "conductor/.runtime/diagram_usecase_20270102_78011916/baseline/bundle-snapshot.json",
+    "candidate": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+    "diagramModule": "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+    "detectorModule": "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+    "maxAddedBytes": 500
   }
 }

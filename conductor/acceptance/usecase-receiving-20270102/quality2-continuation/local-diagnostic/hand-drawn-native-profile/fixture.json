@@ -1,0 +1,14 @@
+{
+  "id": "01-basic-use-cases",
+  "source": "---\ndescription: >-\n  Two actors (Customer, Administrator) with three use cases, one of them\n  written with square-bracket node shorthand — the simplest baseline\n  use-case diagram.\n---\nusecase-beta\n    direction LR\n    actor Customer(\"Customer\")\n    actor Admin(\"Administrator\")\n    Browse(\"Browse catalog\")\n    Checkout(\"Place order\")\n    Manage[Manage catalog]\n    Customer --> Browse\n    Customer --> Checkout\n    Admin --> Manage\naccTitle: Basic use cases\naccDescr: Customer and Administrator use the catalogue\n",
+  "minNodes": 5,
+  "minEdges": 3,
+  "minLabels": 5,
+  "expectedLabels": [
+    "Customer",
+    "Administrator",
+    "Browse catalog",
+    "Place order",
+    "Manage catalog"
+  ]
+}

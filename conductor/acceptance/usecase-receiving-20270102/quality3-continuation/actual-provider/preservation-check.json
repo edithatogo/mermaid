@@ -1,0 +1,11 @@
+{
+  "externalElevenTestBodiesPreservedExactly": true,
+  "testPreimageReconstructedByRemovingOnlyNewCasesAndNativeApiStandins": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+  "expectedTestPreimage": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+  "unchangedOtherCurrentFiles": 60,
+  "captionFixPreservedSha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6",
+  "originalCacheKeysAndInvalidationRetained": true,
+  "noCallerOrAttachmentRewrite": true,
+  "noFixtureThresholdManifestChanges": true,
+  "priorRequest2EnvelopeNotReplayed": true
+}

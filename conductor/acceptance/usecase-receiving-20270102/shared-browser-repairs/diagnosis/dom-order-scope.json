@@ -1,0 +1,236 @@
+{
+  "rawSvgByteStable": false,
+  "physicalNodeGeometryStable": true,
+  "nodeInsertionMechanism": "Source createGraph.ts awaits Promise.all over node insertions; individual shape handlers await lazy module imports before labelHelper inserts their owner groups. This permits DOM insertion order to depend on asynchronous scheduling. The captures prove sibling order changed; scheduling of each individual continuation was not instrumented.",
+  "observedScope": "Only sibling node order and sampler enumeration-derived IDs differ; all per-node SVG subtrees and semantic physical geometry match. Edge samples are identical; edge/container group order is unchanged.",
+  "paintOrderAssessment": "All15 node-pair painted-part union bounds are disjoint in this captured fixture, so the observed actor sibling reorder cannot change inter-node occlusion here. The existing geometry gate rejects unrelated node paint overlap and uncertain curve clearance; it also rejects label overlaps. This does not establish order-independence for arbitrary overlapping/ancestor-related diagrams or accessibility reading order.",
+  "pairs": [
+    {
+      "nodes": [
+        "Awesome",
+        "Icon"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 99.74442623335352
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Awesome",
+        "Hollow"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 95.65498095490307
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Awesome",
+        "Fallback"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 260.7383351316585
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Awesome",
+        "Manage"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 94.09839673203848,
+        "y": 0
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Awesome",
+        "Normal"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 257.18216967690677
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Icon",
+        "Hollow"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 263.3562360850484
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Icon",
+        "Fallback"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 105.6911012447033
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Icon",
+        "Manage"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 74.89502327940531,
+        "y": 86.88476218459016
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Icon",
+        "Normal"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 424.8834248070521
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Hollow",
+        "Fallback"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 424.3501449833534
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Hollow",
+        "Manage"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 87.77228607639381,
+        "y": 116.82090925708974
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Hollow",
+        "Normal"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 98.85738362216908
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Fallback",
+        "Manage"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 102.47991712256889,
+        "y": 247.87867108289515
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Fallback",
+        "Normal"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 0,
+        "y": 585.877333705357
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    },
+    {
+      "nodes": [
+        "Manage",
+        "Normal"
+      ],
+      "boundsDisjoint": true,
+      "axisSeparation": {
+        "x": 95.1248203979548,
+        "y": 278.34809797909344
+      },
+      "ancestors": [
+        [],
+        []
+      ]
+    }
+  ],
+  "newImplementation": false,
+  "nativeAcceptance": false
+}

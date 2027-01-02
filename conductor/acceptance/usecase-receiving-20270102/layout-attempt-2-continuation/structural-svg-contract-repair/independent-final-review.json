@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "recordedAt": "2027-01-02T07:56:39.370464+00:00",
+  "verdict": "approve-seven-file-contract-and-test-support-source-for-hosted-validation",
+  "productionAcceptanceClaimed": false,
+  "initialContractReview": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-contract-review.json",
+    "sha256": "4351612ea12f311dad9a3427f2e2d039cc2920570ce639a1ecca5f6b495f5908"
+  },
+  "finalContractAddendum": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/wording-review-addendum.json",
+    "sha256": "4dbda1423f70eb447637983bef29d9e84e9c184872309c0ba86a3a18f7941453"
+  },
+  "sharedShimReview": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/independent-review.json",
+    "sha256": "68bff4408e64f7864e87dc64f9a17ccc6404e6d29af68607a2446a5fcf13cc7c"
+  },
+  "finalSourceHashes": [
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "7aa9d71effa5a4f6a9740f23b662d79256a73841bd580203c25d69737ad65bc5",
+      "retainedAt": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/final-source/conductor/task-catalog.json"
+    },
+    {
+      "path": "conductor/tasks/T03-09.md",
+      "sha256": "e306b15ff64ce61b869c572b6ed6a5684d8933dc7ded0919a06265ebcd87f76d",
+      "retainedAt": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/final-source/conductor/tasks/T03-09.md"
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+      "retainedAt": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/final-source/tests/test_production_target.py"
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.ts",
+      "sha256": "f0c6226c346f1cbcb01f274c6ad52a5df9d0585ece66cdd0759d5b4e2561013a"
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+      "sha256": "3df7603ae7f7ba3898779d28c83c80b229a74325df0b3e89c833d1948213641a"
+    },
+    {
+      "path": "packages/examples/src/example.spec.ts",
+      "sha256": "f46d774997dd6e370bd8dde66195746a80aaca199eaaa214b0693b2f54d7657b"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "sha256": "0cda5a5321011491ddce0a163bfbac8e10e248380927ac3d1043c3329c193c1a"
+    }
+  ],
+  "openSourceReviewFindings": [],
+  "remainingAcceptance": [
+    "Native original integration-test GREEN on final shared shim",
+    "Native lint GREEN",
+    "Unchanged full task/provider/Chromium and protected receiving gates"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "conductor.provider-transport-binding.v1",
+  "observedAt": "2027-01-02T11:03:07.851786+00:00",
+  "verdict": "PASS for native submission of exact assembled transport",
+  "providerReview": {
+    "path": "provenance-review.json",
+    "sha256": "cd5856b30743b14d61c61edbc8ba4e4ec28c326de4a0faaf49eff7b92d4e0c84"
+  },
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "publishedTransportCandidate": {
+    "path": "conductor/provider-responses/1f44857473ec4fbd8b5b02bedf5c4101.json",
+    "bytes": 37211,
+    "sha256": "74bc60dbd5a94154f7402e4c1d872ba2685f631c8066caed9c7ac7fb8ceef7c1",
+    "byteIdenticalToIndependentlyDerivedEnvelope": true
+  },
+  "assemblyReceipt": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/envelope-assembly.json",
+    "sha256": "c1ee3e8ba421aff23a383e54b6856b9d98153aed812ca6be603db4df31f0d598"
+  },
+  "controlChanges": {
+    "response": {
+      "before": "conductor/provider-responses/4d70c4feb63e4127a781844992887136.json",
+      "after": "conductor/provider-responses/1f44857473ec4fbd8b5b02bedf5c4101.json"
+    },
+    "previousRunId": {
+      "before": 53276335148,
+      "after": 53280807623
+    }
+  },
+  "unchangedOtherControlFields": true,
+  "proposalNotYetApplied": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "sha256": null
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "sha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a"
+    }
+  ],
+  "nativeQualificationAcceptance": false,
+  "sourceOrGitHubWritesByAudit": false
+}

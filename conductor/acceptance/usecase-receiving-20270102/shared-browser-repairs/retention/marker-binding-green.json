@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_production_target.py"
+  ],
+  "startedAt": "2027-01-02T12:55:15.455605+00:00",
+  "finishedAt": "2027-01-02T12:55:15.695559+00:00",
+  "exitCode": 0
+}

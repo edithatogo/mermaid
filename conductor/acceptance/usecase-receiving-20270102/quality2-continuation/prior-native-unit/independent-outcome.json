@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2027-01-02T09:58:38.377394+00:00",
+  "runId": 53280807655,
+  "jobId": 165002860535,
+  "url": "https://github.com/edithatogo/mermaid/actions/runs/53280807655",
+  "head": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+  "treeProvidedByReceivingWriter": "84d9166c0a6183c9053dc40a9522e6da0d554b46",
+  "runAttempt": 1,
+  "conclusion": "success",
+  "jobStartedAtUtc": "2027-01-02T09:51:59Z",
+  "jobCompletedAtUtc": "2027-01-02T09:56:38Z",
+  "log": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53280807655/job-165002860535.log",
+    "bytes": 807295,
+    "sha256": "8a4d1cfde356b63ec9dd0187c4327d2c6080ed03b445d403dbbbd8b28a6a4254"
+  },
+  "stepConclusions": {
+    "Set up job": "success",
+    "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+    "Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda": "success",
+    "Setup Node.js": "success",
+    "Install Packages": "success",
+    "Install isolated Conductor grammar validation dependencies": "success",
+    "Run Unit Tests": "success",
+    "Run ganttDb tests using California timezone": "success",
+    "Verify out-of-tree build with TypeScript": "success",
+    "Upload Coverage to Codecov": "skipped",
+    "Post Setup Node.js": "success",
+    "Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda": "success",
+    "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+    "Complete job": "success"
+  },
+  "testSummaries": [
+    "2027-01-02T09:56:03.7705890Z  Test Files  429 passed | 1 skipped (430)",
+    "2027-01-02T09:56:03.7775250Z       Tests  9011 passed | 17 skipped | 2 todo (9030)",
+    "2027-01-02T09:56:03.7779511Z    Duration  168.41s (transform 15.16s, setup 2.66s, import 128.50s, tests 128.15s, environment 129.76s)",
+    "2027-01-02T09:56:21.6589020Z  Test Files  1 passed (1)",
+    "2027-01-02T09:56:21.6589613Z       Tests  53 passed (53)",
+    "2027-01-02T09:56:21.6591165Z    Duration  1.06s (transform 464ms, setup 26ms, import 629ms, tests 107ms, environment 206ms)"
+  ],
+  "monorepoSuite": {
+    "passedFiles": 429,
+    "skippedFiles": 1,
+    "failedFiles": 0,
+    "passedTests": 9011,
+    "skippedTests": 17,
+    "todoTests": 2,
+    "failedTests": 0
+  },
+  "californiaTimezoneSuite": {
+    "passedFiles": 1,
+    "passedTests": 53,
+    "skippedTests": 0,
+    "todoTests": 0,
+    "failedTests": 0
+  },
+  "skipTodoFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "457771bad421e9f12463c113aee86ce6e3f58a4b",
+      "receivingBaseBlob": "457771bad421e9f12463c113aee86ce6e3f58a4b",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "d2a18c1f17c4ff90335e901f5774b2130422e3ee",
+      "receivingBaseBlob": "d2a18c1f17c4ff90335e901f5774b2130422e3ee",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/git/gitGraph.spec.ts",
+      "count": 4,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "74eece9d6ff30d2f5bd164a30ebb634a4ed1baf3",
+      "receivingBaseBlob": "74eece9d6ff30d2f5bd164a30ebb634a4ed1baf3",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.router.spec.ts",
+      "count": 2,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "2b732285698ba5be05d4110c459169bd0b2b36d1",
+      "receivingBaseBlob": "2b732285698ba5be05d4110c459169bd0b2b36d1",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/gantt/ganttDb.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "ea3523c963447a7637d05bb8ff55e79911607850",
+      "receivingBaseBlob": "ea3523c963447a7637d05bb8ff55e79911607850",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/flowchart/parser/flow-node-data.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "e95e0bdc2e44a2525727d4708801f59ff1e2d3f1",
+      "receivingBaseBlob": "e95e0bdc2e44a2525727d4708801f59ff1e2d3f1",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/scripts/docs.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "b46dd9b897ed1879ff105a591bcae70400b30720",
+      "receivingBaseBlob": "b46dd9b897ed1879ff105a591bcae70400b30720",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/layout-algorithms/grid/performance.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "8d01c53618856c928b4cee77c1aba28600c0f88a",
+      "receivingBaseBlob": "8d01c53618856c928b4cee77c1aba28600c0f88a",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/flowchart/parser/subgraph.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "850479a6a4598d6066d737ca0f06be5a9597ed9f",
+      "receivingBaseBlob": "850479a6a4598d6066d737ca0f06be5a9597ed9f",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/state/stateDiagram.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "c33ed51d7b2460bb590aa7d3466bace1ddf870a3",
+      "receivingBaseBlob": "c33ed51d7b2460bb590aa7d3466bace1ddf870a3",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/handle-markdown-text.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "5519195abcc7e641b528fba09c8f2d7073c35dae",
+      "receivingBaseBlob": "5519195abcc7e641b528fba09c8f2d7073c35dae",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/pie/pie.spec.ts",
+      "count": 2,
+      "classification": "todo",
+      "blobComparisonAvailable": true,
+      "currentBlob": "60fff01e1aa4c96b3de8a376b72e7d5cd324edcc",
+      "receivingBaseBlob": "60fff01e1aa4c96b3de8a376b72e7d5cd324edcc",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/postProcessing.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "771bcac8511a227da899d16d66bc22de6abfb917",
+      "receivingBaseBlob": "771bcac8511a227da899d16d66bc22de6abfb917",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/flowchart/parser/flow-huge.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "blobComparisonAvailable": true,
+      "currentBlob": "5c4bc0d0779a8347890acbbb0dbdff9fd98dae23",
+      "receivingBaseBlob": "5c4bc0d0779a8347890acbbb0dbdff9fd98dae23",
+      "unchangedFromReceivingBase": true
+    }
+  ],
+  "scope": "Exact c5 source includes the accepted provider3 layout/runtime and pending embedded quality proposal. This verifies native monorepo tests and build/type boundaries; final quality-source checks and all39 acceptance remain separately required.",
+  "zeroSkipConductorGates": "Not replaced by global Unit workflow; existing skipped/todo cases are excluded from Conductor zero-skip gate acceptance.",
+  "codecovUpload": {
+    "conclusion": "skipped",
+    "guard": "Only pull_request events or refs/heads/develop; current event is a conductor-branch push."
+  },
+  "artifacts": [],
+  "sourceEdits": false,
+  "rerunsRequested": false,
+  "finalQualitySourceAccepted": false,
+  "productionAccepted": false,
+  "tree": "84d9166c0a6183c9053dc40a9522e6da0d554b46",
+  "sourceCommitApiVerified": true,
+  "sourceCommitParents": [
+    "d848878efcb2e6687c433eae39f55b9deb895224"
+  ],
+  "sourceCommitApi": "https://api.github.com/repos/edithatogo/mermaid/commits/c5ebbdd804a67d76e808f7c76757bd01fc8aaf67"
+}

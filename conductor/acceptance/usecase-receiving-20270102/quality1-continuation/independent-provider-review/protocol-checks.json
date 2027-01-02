@@ -1,0 +1,119 @@
+{
+  "identity": {
+    "request": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+    "proposal": "ec2292326c7e73195a4001f8ea091f0015377e08380a2b2f08a36541db89140e",
+    "provenance": "52828bf3ada468c03d78a0af3f73da1ee79dff7edd093f16243d50a18b086512",
+    "envelope": "3435e39a402f3d9dd85ba2c742a749305922ad5d0e2c6020d8c65b639ef15a7b"
+  },
+  "inventory": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/response-proposal.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/completion-provenance.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/ASSESSMENT.md",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/received-observation.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/assessed-files.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/source-manifest.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/context-source-hashes.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/proposal.diff",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/check_quality_contract.py",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/validate-worker-response.mjs",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/contract-red.log",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/contract-red.receipt.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/contract-green.log",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/contract-green.receipt.json",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/worker-contract.log",
+      "valid": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/worker-contract.receipt.json",
+      "valid": true
+    }
+  ],
+  "receipts": [
+    {
+      "name": "contract-red",
+      "hash": "845c8e068d7d849ab0e84094e39bec08646bf061c22ea105aa0520227d09cc12",
+      "logValid": true,
+      "exit": 1,
+      "startedAt": "2027-01-02T09:34:58.764176Z",
+      "completedAt": "2027-01-02T09:34:58.875097Z"
+    },
+    {
+      "name": "contract-green",
+      "hash": "062b1d5249408136096c8b3a3ce90fdcc4f033afc147f84493afdc896de473c3",
+      "logValid": true,
+      "exit": 0,
+      "startedAt": "2027-01-02T09:35:42.506454Z",
+      "completedAt": "2027-01-02T09:35:42.695927Z"
+    },
+    {
+      "name": "worker-contract",
+      "hash": "33cccea9446e8f2866699133dcc240995e17dc3b27a489d74c16af1c1507bf13",
+      "logValid": true,
+      "exit": 0,
+      "startedAt": "2027-01-02T09:35:42.696174Z",
+      "completedAt": "2027-01-02T09:35:43.165943Z"
+    }
+  ],
+  "timestampsOrdered": true,
+  "completionNotFuture": true,
+  "envelope": {
+    "requestMatches": true,
+    "proposalMatches": true,
+    "completedAtMatches": true,
+    "taskMatches": true,
+    "hashMatchesAssembly": true
+  },
+  "control": {
+    "changedFields": [
+      "previousRunId",
+      "response"
+    ],
+    "previousRunId": 53276335148,
+    "response": "conductor/provider-responses/4d70c4feb63e4127a781844992887136.json",
+    "identityPreserved": true,
+    "afterHashMatches": true
+  }
+}

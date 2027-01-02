@@ -57,6 +57,7 @@ class AcceptanceContextTests(unittest.TestCase):
         paths = [line.strip() for line in block.splitlines() if line.strip()]
         for path in ('conductor/.runtime/task-receipts/',
                      'conductor/.runtime/diagram_usecase_*/',
+                     'conductor/.runtime/browser-evidence/',
                      'conductor/.runtime/usecase-caption-clearance/'):
             with self.subTest(path=path):
                 self.assertEqual(paths.count(path), 1)
@@ -367,6 +368,18 @@ class SynthesisWorkflowTests(unittest.TestCase):
         invocation = json.loads((self.evidence / 'controller-invocation.json').read_text())
         self.assertIn('--requalify-existing', invocation['argv'])
         self.assertNotIn('--adopt-existing', invocation['argv'])
+        self.assertNotIn('--resume', invocation['argv'])
+
+    def test_first_run_false_existing_production_mode_retains_adoption(self):
+        self.control.pop('track')
+        self.control.pop('previousRunId')
+        self.control['requalifyExisting'] = False
+        self.save_control()
+        self.assert_passes(self.run_step(ADMIT))
+        self.assert_passes(self.run_step(CONTROLLER))
+        invocation = json.loads((self.evidence / 'controller-invocation.json').read_text())
+        self.assertIn('--adopt-existing', invocation['argv'])
+        self.assertNotIn('--requalify-existing', invocation['argv'])
         self.assertNotIn('--resume', invocation['argv'])
 
     def test_existing_production_mode_rejects_non_boolean_values(self):

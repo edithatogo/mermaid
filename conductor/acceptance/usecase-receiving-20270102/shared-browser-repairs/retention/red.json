@@ -1,0 +1,30 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/browser-render-retention-20270102/red.results.json"
+  ],
+  "startedAt": "2027-01-02T12:46:56.822638+00:00",
+  "finishedAt": "2027-01-02T12:47:01.197064+00:00",
+  "exitCode": 1,
+  "counts": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 2,
+    "numFailedTestSuites": 2,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 59,
+    "numPassedTests": 56,
+    "numFailedTests": 3,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": false
+  },
+  "sourceIndexSha256": "8f0dff569a4d02237a465fcdd5eea6ce8fa48d07ae9539fe42c741b1171f0c0c",
+  "scope": "Synthetic page and sample inputs exercise real gate retention. No native browser qualification claim."
+}

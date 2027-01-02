@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "restoredAtUtc": "2027-01-02T08:55:41.086887+00:00",
+  "recoverySource": "Previously retrieved original GitHub job-log tool result retained in agent store; restored bytes independently rehashed after runtime outage.",
+  "runId": 53270118868,
+  "jobId": 164968529015,
+  "url": "https://github.com/edithatogo/mermaid/actions/runs/53270118868",
+  "head": "9827fe24fe7c2d710c63667ea1fc26445fabe1cc",
+  "conclusion": "failure",
+  "failedStep": "Install Packages",
+  "failure": "TS6059: packages/examples/src/example.spec.ts imports packages/mermaid/src/tests/structuralSvg.ts outside the examples rootDir; Failed to build types for examples.",
+  "unitTestsReached": false,
+  "logSha256": "b9e74bcdf41a92253327751b85fd645eb4eabf227bf11f1c94a776471095696b",
+  "logBytes": 69573,
+  "sourceEdited": false,
+  "rerunRequested": false,
+  "readOnlyReviewer": true
+}

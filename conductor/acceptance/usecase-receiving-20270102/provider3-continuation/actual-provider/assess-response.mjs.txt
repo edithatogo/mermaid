@@ -1,0 +1,240 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { lstat, readFile, readdir, writeFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const evidence = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(evidence, '../../mermaid-receiving');
+const candidate = path.join(evidence, 'candidate-source');
+const requestId = '22fe1e36cb5e47778eb21e5f4598b17c';
+const requestSha256 = '5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7';
+const hash = (value) => createHash('sha256').update(value).digest('hex');
+const bytes = (filename) => readFile(filename);
+const text = (filename) => readFile(filename, 'utf8');
+const writeJson = (filename, value) => writeFile(path.join(evidence, filename), JSON.stringify(value, null, 2) + '\n');
+
+async function pathsUnder(directory, prefix = '') {
+  const found = [];
+  for (const entry of await readdir(path.join(directory, prefix), { withFileTypes: true })) {
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    assert(!entry.isSymbolicLink(), `Symlink input: ${relative}`);
+    if (entry.isDirectory()) found.push(...await pathsUnder(directory, relative));
+    else if (entry.isFile()) found.push(relative);
+    else assert.fail(`Nonregular input: ${relative}`);
+  }
+  return found.sort();
+}
+
+async function currentHashAndTargetCheck(relative) {
+  const absolute = path.resolve(root, relative);
+  assert(absolute.startsWith(root + path.sep));
+  let cursor = absolute;
+  while (cursor !== root) {
+    try {
+      const info = await lstat(cursor);
+      assert(!info.isSymbolicLink(), `Symlink target or ancestor: ${relative}`);
+      assert(cursor !== absolute || info.isFile(), `Target is not a file: ${relative}`);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    cursor = path.dirname(cursor);
+  }
+  try { return hash(await bytes(absolute)); }
+  catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+}
+
+const startedAt = new Date().toISOString();
+const gitHead = () => execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+const headBefore = gitHead();
+const requestBytes = await bytes(path.join(evidence, 'request.json'));
+assert.equal(hash(requestBytes), requestSha256);
+const request = JSON.parse(requestBytes.toString('utf8'));
+assert.equal(hash(JSON.stringify(request)), requestSha256);
+assert.equal(request.schemaVersion, 1);
+assert.equal(request.diagramId, 'usecase');
+assert.equal(request.stage, 'layout');
+assert.equal(request.currentFiles.length, 49);
+
+const preparationBytes = await bytes(path.join(evidence, 'dispatch-preparation.json'));
+const preparation = JSON.parse(preparationBytes.toString('utf8'));
+assert.equal(preparation.requestId, requestId);
+assert.equal(preparation.requestSha256, requestSha256);
+assert.equal(preparation.attempt, 2);
+assert.equal(preparation.maximumAttempts, 5);
+const candidatePaths = await pathsUnder(candidate);
+assert.deepEqual(candidatePaths, preparation.candidateFiles.map((file) => file.path).sort());
+assert.equal(candidatePaths.length, 28);
+
+// Execute the actual read-only worker validators, with only TypeScript erasure.
+// This range has no side effects or imports except the supplied node:path dependency.
+const workerPath = 'skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts';
+const workerSource = await text(path.join(root, workerPath));
+const validatorSource = workerSource.slice(
+  workerSource.indexOf('export function parseWorkerResponse('),
+  workerSource.indexOf('export function preserveExistingWiring(')
+);
+assert(validatorSource.includes('export function assertAllowedPath('));
+assert(!validatorSource.includes('applyProposal'));
+const validators = await import('data:text/javascript;base64,' + Buffer.from(
+  "import path from 'node:path';\n" + stripTypeScriptTypes(validatorSource)
+).toString('base64'));
+
+const original = new Map();
+const originalRecords = [];
+for (const file of request.currentFiles) {
+  assert(!original.has(file.path));
+  assert.equal(hash(file.content), file.sha256, `Request content hash: ${file.path}`);
+  validators.assertAllowedPath('usecase', 'layout', file.path, true);
+  assert.equal(await currentHashAndTargetCheck(file.path), file.sha256, `Current source: ${file.path}`);
+  assert.equal(await text(path.join(root, file.path)), file.content);
+  original.set(file.path, file);
+  originalRecords.push({ path: file.path, sha256: file.sha256, matchesRequestAndCurrent: true });
+}
+
+const contextRecords = [];
+for (const [kind, entries] of [
+  ['contract', request.context.contracts],
+  ['styleguide', request.context.styleguides],
+  ['exemplar', request.context.exemplar.files],
+]) {
+  for (const entry of entries) {
+    const sourcePath = entry.sourcePath ?? entry.path;
+    const actual = await bytes(path.join(root, sourcePath));
+    assert.equal(hash(actual), entry.sha256, `Embedded context source: ${sourcePath}`);
+    if (entry.text !== undefined) assert.equal(actual.toString('utf8'), entry.text);
+    contextRecords.push({ kind, name: entry.name ?? sourcePath, path: sourcePath, sha256: entry.sha256, matchesCurrent: true });
+  }
+}
+assert.equal(contextRecords.length, 13);
+for (const kind of ['grammar', 'browser']) {
+  assert.equal(await text(path.join(root, `skills/mermaid-diagram-synthesizer/scripts/lib/${kind}-contracts.ts`)), request.contracts[kind]);
+}
+
+const track = 'conductor/tracks/diagram_usecase_20270102_78011916';
+const metadataPath = `${track}/metadata.json`;
+const metadataBytes = await bytes(path.join(root, metadataPath));
+const metadata = JSON.parse(metadataBytes.toString('utf8'));
+assert.deepEqual(metadata.pendingProvider.request, request);
+assert.equal(metadata.pendingProvider.requestSha256, requestSha256);
+assert.equal(metadata.pendingProvider.requestPath, `conductor/.runtime/provider-requests/${requestId}/request.json`);
+assert.equal(metadata.pendingProvider.attempt, 2);
+assert.equal(metadata.attempts.layout, 1);
+assert.equal(metadata.phases.layout, 'awaiting_provider');
+assert.equal(metadata.phases.quality, 'pending');
+assert.equal(hash(metadata.description), metadata.specificationHash);
+assert.equal(metadata.description, request.specification);
+assert.equal(hash(await bytes(path.join(root, `${track}/provider-layout-2/request.json`))), requestSha256);
+const controllerPath = 'skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts';
+const controllerSource = await text(path.join(root, controllerPath));
+assert(controllerSource.includes('attempt <= 5; attempt++'));
+
+const prepared = new Map(preparation.candidateFiles.map((file) => [file.path, file]));
+const proposedFiles = [];
+const fileRecords = [];
+for (const relative of candidatePaths) {
+  const contentBytes = await bytes(path.join(candidate, relative));
+  const content = contentBytes.toString('utf8');
+  assert(Buffer.from(content).equals(contentBytes), `UTF-8 round trip: ${relative}`);
+  assert.equal(hash(contentBytes), prepared.get(relative).sha256, `Prepared input: ${relative}`);
+  const previousSha256 = original.get(relative)?.sha256 ?? null;
+  assert.equal(await currentHashAndTargetCheck(relative), previousSha256, `Proposal precondition: ${relative}`);
+  validators.assertAllowedPath('usecase', 'layout', relative, true);
+  if (relative.endsWith('.ts')) stripTypeScriptTypes(content);
+  if (relative.endsWith('.json')) JSON.parse(content);
+  proposedFiles.push({ path: relative, content, previousSha256 });
+  fileRecords.push({ path: relative, sha256: hash(contentBytes), bytes: contentBytes.length, previousSha256, preservedFromCandidateInput: true });
+}
+assert.equal(fileRecords.filter((file) => file.previousSha256 !== null).length, 18);
+assert.equal(fileRecords.filter((file) => file.previousSha256 === null).length, 10);
+
+const manifestPath = 'packages/mermaid/src/diagrams/usecase/validation/manifest.json';
+const manifest = JSON.parse(proposedFiles.find((file) => file.path === manifestPath).content);
+const previousManifest = JSON.parse(original.get(manifestPath).content);
+const browserContracts = await import('data:text/javascript;base64,' + Buffer.from(
+  stripTypeScriptTypes(request.contracts.browser)
+).toString('base64'));
+browserContracts.validateBrowserManifest(manifest);
+assert.deepEqual(manifest.grammar, previousManifest.grammar);
+assert.equal(manifest.grammar.cases, 1000);
+assert.equal(manifest.grammar.maxParseMs, 15);
+assert.equal(manifest.grammar.timeoutMs, 120000);
+assert.equal(manifest.browser.fixtures.length, 7);
+const preservedFixtures = [];
+for (const before of previousManifest.browser.fixtures) {
+  const after = manifest.browser.fixtures.find((fixture) => fixture.id === before.id);
+  assert(after);
+  assert.equal(after.source, before.source);
+  for (const key of ['minNodes', 'minLabels', 'minEdges']) assert(after[key] >= before[key]);
+  preservedFixtures.push({ id: before.id, sourceSha256: hash(before.source), sourceUnchanged: true,
+    beforeCounts: { nodes: before.minNodes, labels: before.minLabels, edges: before.minEdges },
+    proposedCounts: { nodes: after.minNodes, labels: after.minLabels, edges: after.minEdges } });
+}
+for (const fixture of manifest.browser.fixtures) {
+  assert(fixture.minNodes >= 1 && fixture.minLabels >= 1 && fixture.minEdges >= 1);
+  assert.equal(fixture.expectedLabels.length, fixture.minLabels);
+  assert(fixture.source.includes('accTitle:') && fixture.source.includes('accDescr:'));
+}
+const nativeSource = proposedFiles.find((file) => file.path.endsWith('/validation/native-examples.ts')).content;
+const nativeDeclaration = nativeSource.slice(nativeSource.indexOf('export const nativeExamples'), nativeSource.indexOf('const grammarSource'));
+const { nativeExamples } = await import('data:text/javascript;base64,' + Buffer.from(stripTypeScriptTypes(nativeDeclaration)).toString('base64'));
+for (const fixture of nativeExamples) assert.deepEqual(manifest.browser.fixtures.find((entry) => entry.id === fixture.id), fixture);
+for (const id of ['03-actor-variants', '08-json-table', '09-business-and-stereotypes']) {
+  let source = (await text(path.join(root, `e2e/diagrams/usecase/nightly-check/${id}.mmd`))).trimEnd();
+  if (id === '09-business-and-stereotypes') source = source.replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+  const fixture = manifest.browser.fixtures.find((entry) => entry.id === id);
+  assert(fixture.source.startsWith(source + '\n'));
+  assert.match(fixture.source.slice(source.length), /^\naccTitle: [^\n]+\naccDescr: [^\n]+\n$/);
+}
+
+const inventory = JSON.parse(proposedFiles.find((file) => file.path.endsWith('/documentation-examples.json')).content);
+const markdown = await text(path.join(root, inventory.path));
+assert.equal(hash(markdown), inventory.documentSha256);
+const snippets = [...markdown.matchAll(/^```mermaid-example[^\n]*\r?\n([\S\s]*?)\r?\n```$/gm)].map((match) => match[1]);
+assert.equal(snippets.length, 24);
+assert.equal(inventory.expectedCount, 24);
+assert.equal(inventory.snippets.length, 24);
+for (const [index, snippet] of snippets.entries()) {
+  assert.equal(inventory.snippets[index].index, index);
+  assert.equal(hash(snippet), inventory.snippets[index].sha256);
+}
+
+const response = validators.parseWorkerResponse({
+  summary: 'Fresh assessment in the existing authorized ChatGPT provider session of the complete 28-file layout candidate for pending request 22fe1e36cb5e47778eb21e5f4598b17c. Retain the assessed source bytes: real actor-glyph and hand-drawn ellipse attachment, caption-aware native edge repair, complete visible-label ownership, semantic boundary ancestry, measured label bodies and viewports, the compatible AST publisher, and production-bound fixtures and documentation checks. Include the independently reviewed five-case real-paint attachment regression and USECASE-STATIC-001 lifecycle cleanup/failure handling. Original parser, DB, factory definition, detector, styles, wiring, supported UML semantics, the three frozen fixture sources, and all 24 canonical documentation snippets remain preserved. The reviewed actor test replaces the obsolete rectangle-anchor assertion with four-direction actual-glyph assertions while retaining equal-footprint coverage; other original assertions are retained. Exact worker schema, allowed paths, all 49 original source preconditions, and 13 embedded context records are checked. This is a source proposal, not native or production acceptance: the 56 fixture matrix cells, eight caption/documentation receipts, sequential native gates and receiving remain outstanding. Pending layout attempt 2 and maximum five attempts are unchanged.',
+  files: proposedFiles,
+});
+
+for (const record of originalRecords) assert.equal(await currentHashAndTargetCheck(record.path), record.sha256);
+assert.equal(hash(await bytes(path.join(root, metadataPath))), hash(metadataBytes));
+assert.equal(gitHead(), headBefore);
+
+await writeJson('response-proposal.json', response);
+const responseBytes = await bytes(path.join(evidence, 'response-proposal.json'));
+assert.deepEqual(validators.parseWorkerResponse(JSON.parse(responseBytes.toString('utf8'))), response);
+await writeJson('protocol-validation.json', {
+  schemaVersion: 1,
+  task: '/root/layout_provider3',
+  startedAt,
+  completedAt: new Date().toISOString(),
+  status: 'pass',
+  scope: 'Read-only source/protocol validation and provider proposal creation; no candidate application, native tests, build or browser gate.',
+  sourceCommit: headBefore,
+  requestId,
+  requestSha256,
+  preparationSha256: hash(preparationBytes),
+  responseSha256: hash(responseBytes),
+  responseBytes: responseBytes.length,
+  responseFileCount: response.files.length,
+  previousSha256: { originalRequestPreimages: 18, genuinelyAbsentNewFiles: 10, intermediateCandidateHashesUsed: false },
+  worker: { path: workerPath, sha256: hash(workerSource), extractedReadOnlyDeclarationsSha256: hash(validatorSource), parseWorkerResponse: 'pass', assertAllowedPath: 'pass for all 28 files; usecase/layout/existing-production=true', method: 'Exact source declarations with Node built-in TypeScript erasure; no worker invocation, applyProposal, dependency installation or controller execution.' },
+  sourceChecks: { originalFiles: originalRecords, embeddedContext: contextRecords, bothEmbeddedContractModulesEqualCurrent: true, noSymbolicLinkTargetsOrAncestors: true, allCandidateInputHashesEqualPreparation: true, allFullUtf8ContentsPreserved: true, syntaxErasureParsedAllTypeScript: true, syntaxCheckIsNotTypecheck: true, jsonParsedAllJson: true },
+  pending: { metadataPath, metadataSha256: hash(metadataBytes), requestMatchesMetadata: true, archivedRequestBytesMatch: true, attempt: 2, recordedCompletedLayoutAttempts: 1, maximumAttempts: 5, controllerPath, controllerSha256: hash(controllerSource), metadataUnchangedDuringValidation: true },
+  acceptanceInputs: { preservedFixtures, grammar: manifest.grammar, fixtureCount: 7, requiredLookThemeCells: 8, requiredFixtureCells: 56, requiredCaptionDocumentationReceipts: 8, allVisibleLabelsRetainedInSelectors: manifest.browser.geometry, document: { path: inventory.path, sha256: hash(markdown), snippetCount: 24, allExactSnippetHashesMatch: true }, supplementalBusinessFixture: 'Native HTML-hosted fixture decoded to direct-API source, with only accessibility metadata appended; not claimed byte-identical to its encoded native file.' },
+  files: fileRecords,
+  phaseAccepted: false,
+  productionAccepted: false,
+  receivingComplete: false,
+});
+console.log(JSON.stringify({ status: 'pass', requestSha256, responseSha256: hash(responseBytes), responseBytes: responseBytes.length, files: response.files.length, existingPreconditions: 18, nullPreconditions: 10 }));

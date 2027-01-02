@@ -21,10 +21,17 @@ import {
 import { auditGeometry } from './lib/geometry-core.js';
 import { auditContrast, hasGraphicsDocumentRole } from './lib/quality-core.js';
 import { auditBundle } from './lib/bundle-core.js';
+import {
+  browserEvidenceDirectory,
+  retainBrowserRender,
+  retainBrowserSample,
+  type BrowserCapture,
+} from './lib/browser-evidence.js';
 
 async function securityAudit(
   session: BrowserSession,
-  manifest: BrowserManifest
+  manifest: BrowserManifest,
+  handDrawnSeed: number
 ): Promise<{
   diagnostics: Diagnostic[];
   measurements: Record<string, unknown>;
@@ -61,7 +68,8 @@ async function securityAudit(
             input,
             'classic',
             'default',
-            securityLevel
+            securityLevel,
+            handDrawnSeed
           );
           accepted++;
         } catch (error) {
@@ -125,6 +133,7 @@ async function securityAudit(
         outcomes.push({
           securityLevel,
           index,
+          handDrawnSeed,
           outcome: rejection ? 'rejected' : 'rendered',
           ...(rejection ? { rejection } : {}),
         });
@@ -184,6 +193,7 @@ async function securityAudit(
 
 export async function verifyQualityMatrix(options: GateOptions) {
   return executeGate('quality-matrix', options, async (report) => {
+    report.measurements.handDrawnSeed = options.seed;
     if (!options.manifest) {
       throw new Error('--manifest is required.');
     }
@@ -192,22 +202,41 @@ export async function verifyQualityMatrix(options: GateOptions) {
     );
     const session = await launchSession(options.root, manifest);
     const cells: Record<string, unknown>[] = [];
+    const captureDirectory = browserEvidenceDirectory('quality');
+    report.measurements.browserEvidenceDirectory = captureDirectory;
+    report.measurements.cells = cells;
     try {
       report.measurements.browserVersion = session.browser.version();
       for (const look of ['classic', 'handDrawn']) {
         for (const theme of ['default', 'dark', 'forest', 'neutral']) {
-          for (const fixture of manifest.browser.fixtures) {
+          for (const [fixtureIndex, fixture] of manifest.browser.fixtures.entries()) {
             const rendered = await newRenderPage(session);
             let labelTexts: string[] | null = null;
+            let capture: BrowserCapture | undefined;
             try {
               await renderFixture(
                 rendered.page,
                 `${fixture.id}_${look}_${theme}`,
                 fixture.source,
                 look,
-                theme
+                theme,
+                'strict',
+                options.seed
+              );
+              capture = await retainBrowserRender(
+                options.root,
+                rendered.page,
+                `${captureDirectory}/${look}-${theme}-${fixtureIndex}`,
+                {
+                  fixture: fixture.id,
+                  source: fixture.source,
+                  look,
+                  theme,
+                  handDrawnSeed: options.seed,
+                }
               );
               const sample = await sampleGeometry(rendered.page, manifest.browser.geometry);
+              await retainBrowserSample(options.root, capture, sample);
               labelTexts = sample.labels.map((label) => label.text);
               const geometric = auditGeometry(sample, fixture);
               const contrast = auditContrast(sample);
@@ -299,6 +328,7 @@ export async function verifyQualityMatrix(options: GateOptions) {
                     fixture: fixture.id,
                     look,
                     theme,
+                    handDrawnSeed: options.seed,
                   },
                 }))
               );
@@ -306,6 +336,8 @@ export async function verifyQualityMatrix(options: GateOptions) {
                 fixture: fixture.id,
                 look,
                 theme,
+                handDrawnSeed: options.seed,
+                capture,
                 nodes: sample.nodes.length,
                 labelContainers: sample.labelContainers?.length ?? 0,
                 labels: contrast.labels,
@@ -318,16 +350,24 @@ export async function verifyQualityMatrix(options: GateOptions) {
               report.diagnostics.push({
                 code: 'MATRIX_CELL_FAILED',
                 message: error instanceof Error ? error.message : String(error),
-                details: { fixture: fixture.id, look, theme },
+                details: { fixture: fixture.id, look, theme, handDrawnSeed: options.seed },
               });
-              cells.push({ fixture: fixture.id, look, theme, failed: true, labelTexts });
+              cells.push({
+                fixture: fixture.id,
+                look,
+                theme,
+                handDrawnSeed: options.seed,
+                ...(capture ? { capture } : {}),
+                failed: true,
+                labelTexts,
+              });
             } finally {
               await rendered.close();
             }
           }
         }
       }
-      const security = await securityAudit(session, manifest);
+      const security = await securityAudit(session, manifest, options.seed);
       report.diagnostics.push(...security.diagnostics);
       report.measurements.security = security.measurements;
     } finally {

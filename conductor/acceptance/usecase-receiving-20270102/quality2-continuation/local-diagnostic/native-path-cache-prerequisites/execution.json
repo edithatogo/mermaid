@@ -1,0 +1,17 @@
+{
+  "diagnosticOnly": true,
+  "scope": "Native Chromium prerequisites for the proposed path-only cache, not a diagram acceptance result",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/native-path-cache-prerequisites/probe.mjs"
+  ],
+  "driverSha256": "408cb5bceeb354cb0afaaf30d45409277274eea752bd8c1489bae20eba74b1a9",
+  "exitCode": 0,
+  "durationSeconds": 2.2955821259965887,
+  "recordedAt": "2027-01-02T10:48:13.503109+00:00",
+  "environment": {
+    "TMPDIR": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/native-path-cache-prerequisites/tmp"
+  },
+  "stdoutSha256": "1fe2718888354141917d11e1825a381623b16abc2b3a3215612388ef21d349fc",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

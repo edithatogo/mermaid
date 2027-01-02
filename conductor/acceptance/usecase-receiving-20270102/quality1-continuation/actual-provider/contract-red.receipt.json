@@ -1,0 +1,13 @@
+{
+  "kind": "source-contract-red",
+  "command": [
+    "python3",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/check_quality_contract.py",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/request-files"
+  ],
+  "startedAt": "2027-01-02T09:34:58.764176Z",
+  "completedAt": "2027-01-02T09:34:58.875097Z",
+  "exitCode": 1,
+  "nativeAcceptance": false,
+  "logSha256": "efe30d5a168856954e802a74be68d42e8d94e0a090dcbcf7b603fe2cf0ddf67a"
+}

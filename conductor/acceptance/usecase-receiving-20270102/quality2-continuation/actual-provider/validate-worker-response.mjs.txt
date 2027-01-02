@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { access, readFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const workspace = path.resolve(here, '../..');
+const workerPath = path.join(workspace, 'mermaid-receiving/skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts');
+const requestPath = path.join(workspace, 'evidence/usecase-hosted/53280807623/selected/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/request.json');
+const responsePath = path.join(here, 'response-proposal.json');
+const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+const [worker, requestBytes, responseBytes] = await Promise.all([
+  readFile(workerPath, 'utf8'), readFile(requestPath), readFile(responsePath),
+]);
+
+assert.equal(sha256(requestBytes), '74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e');
+assert.equal(requestBytes.length, 758734);
+// Run the actual unchanged native response/path functions. This source check
+// does not import worker dependencies, apply files, or execute a native gate.
+const start = worker.indexOf('export function parseWorkerResponse(');
+const end = worker.indexOf('\nexport function preserveExistingWiring(', start);
+assert(start >= 0 && end > start);
+const exactSource = worker.slice(start, end);
+const executable = stripTypeScriptTypes(exactSource, { mode: 'strip' }).replace(/^export /gm, '');
+const native = new Function('path', `${executable}\nreturn { parseWorkerResponse, assertAllowedPath };`)(path);
+const request = JSON.parse(requestBytes);
+const response = native.parseWorkerResponse(JSON.parse(responseBytes));
+const originals = new Map(request.currentFiles.map((file) => [file.path, file]));
+assert.equal(originals.size, 61);
+assert.equal(response.files.length, 3);
+assert.deepEqual(response.files.map((file) => file.path), [
+  'packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts',
+  'packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts',
+  'packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts',
+]);
+const proposed = [];
+for (const file of response.files) {
+  native.assertAllowedPath(request.diagramId, request.stage, file.path, true);
+  const original = originals.get(file.path);
+  if (original) {
+    assert.equal(file.previousSha256, original.sha256);
+    assert.equal(sha256(original.content), original.sha256);
+    assert.equal(sha256(await readFile(path.join(workspace, 'mermaid-receiving', file.path))), original.sha256);
+  } else {
+    assert.equal(file.path, 'packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts');
+    assert.equal(file.previousSha256, null);
+    await assert.rejects(access(path.join(workspace, 'mermaid-receiving', file.path)), { code: 'ENOENT' });
+  }
+  assert.equal(await readFile(path.join(here, 'candidate-files', file.path), 'utf8'), file.content);
+  proposed.push({ path: file.path, previousSha256: file.previousSha256, sha256: sha256(file.content) });
+}
+
+console.log(JSON.stringify({
+  kind: 'native-worker-source-contract-check',
+  nativeAcceptance: false,
+  nativePendingAttempt: 2,
+  workerPath,
+  workerSha256: sha256(worker),
+  exactFunctionSourceSha256: sha256(exactSource),
+  requestSha256: sha256(requestBytes),
+  responseSha256: sha256(responseBytes),
+  functions: ['parseWorkerResponse', 'assertAllowedPath'],
+  proposed,
+  pass: true,
+}, null, 2));

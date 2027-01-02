@@ -1,0 +1,23 @@
+{
+  "purpose": "Focused structural SVG support development regression; not native acceptance",
+  "argv": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "diagnostic.vitest.config.ts",
+    "--configLoader",
+    "runner",
+    "packages/examples/src/example.spec.ts",
+    "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+    "-t",
+    "use-case registry example|\"usecase\""
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/diagnostic-workspace",
+  "startedAt": "2027-01-02T07:41:44.608498+00:00",
+  "completedAt": "2027-01-02T07:42:17.956826+00:00",
+  "elapsedSeconds": 33.34834355599742,
+  "exitCode": -9,
+  "timedOut": false,
+  "logSha256": "8099fef08e1d49fe0eacfd1b002e7022c7f26c553c4194218690d54ae075940a"
+}

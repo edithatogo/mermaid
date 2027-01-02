@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2027-01-02T13:10:17.311062+00:00",
+  "observer": "/root/quality4_receiving_audit",
+  "source": "Live collaboration message received from /root/quality_provider1 during this independent audit",
+  "providerTask": "/root/quality_provider1",
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "requestInputFiles": 62,
+  "sourceCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "qualityAttempt": 4,
+  "maximumAttempts": 5,
+  "providerFirstObservedReceiptAt": "2027-01-02T12:14:36Z",
+  "model": "GPT-6 Astra Pro",
+  "immutableModelRevision": null,
+  "providerConfirmedNoModelOverride": true,
+  "providerConfirmedNoExternalPaidApiCalls": true,
+  "responseSealedAtAcknowledgement": false,
+  "responseConsumedAtAcknowledgement": false,
+  "writesReportedAsOwnedEvidenceOverlayOnly": true,
+  "provenanceLimit": "Peer execution acknowledgement and preserved root dispatch metadata; no independent billing-system access or immutable model revision is available."
+}

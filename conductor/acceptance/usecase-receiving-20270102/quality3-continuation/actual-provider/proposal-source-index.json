@@ -1,0 +1,18 @@
+[
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "previousSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+    "contentSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+    "contentBytes": 17598,
+    "proposedPath": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "preimagePath": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preimages/usecasePaintGeometry.ts"
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+    "previousSha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+    "contentSha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d",
+    "contentBytes": 8629,
+    "proposedPath": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+    "preimagePath": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preimages/usecasePaintGeometry.spec.ts"
+  }
+]

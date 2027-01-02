@@ -1,0 +1,19 @@
+{
+  "preparedAt": "2027-01-02T11:29:06.846052+00:00",
+  "base": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "originalSha256": "c22ce9cfe7c26d8244361d08b3c8e33d7505ccea04debfbd16d70505d2dcf7c2",
+  "preparedSha256": "49a3ac83f3d3cd2a0f405c4dc27a2d8167a46fdd259002445ca8cbc99cb5d7dd",
+  "changes": {
+    "response": {
+      "old": "conductor/provider-responses/1f44857473ec4fbd8b5b02bedf5c4101.json",
+      "new": "conductor/provider-responses/49cadf125b2c4371bb46d8afc7f57d3b.json"
+    },
+    "previousRunId": {
+      "old": 53280807623,
+      "new": 53288564193
+    }
+  },
+  "published": false,
+  "responseIncluded": false,
+  "requestConsumed": false
+}

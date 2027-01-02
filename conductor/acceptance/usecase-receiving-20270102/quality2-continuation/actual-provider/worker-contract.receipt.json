@@ -1,0 +1,14 @@
+{
+  "kind": "native-worker-source-contract-check",
+  "startedAt": "2027-01-02T10:58:12.002923Z",
+  "completedAt": "2027-01-02T10:58:12.681442Z",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/validate-worker-response.mjs"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2",
+  "exitCode": 0,
+  "nativeAcceptance": false,
+  "logSha256": "7efa5209d981c686559e2267d3ec4c66c102738586575bf100fa28dd5cf31d31",
+  "validatorSha256": "8b454dc26efe287ff6ce6b2a18c6e37182420b426b6d328406d54c53ba729a3c"
+}

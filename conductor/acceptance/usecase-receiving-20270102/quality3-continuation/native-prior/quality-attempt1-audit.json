@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2027-01-02T10:14:00.481356+00:00",
+  "reviewer": "/root/upstream_feedback",
+  "scope": "Read-only hosted-run observation, raw-log preservation and original-artifact binding audit. No test, provider, controller, source, approval or remote mutation.",
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53280807623",
+  "runId": 53280807623,
+  "jobId": 165002860595,
+  "workflowConclusion": "success",
+  "controllerConclusion": "awaiting_provider",
+  "artifact": {
+    "id": 18459941253,
+    "archivePath": "/tmp/mermaid-native-53280807623/original-runtime.zip",
+    "archiveSha256": "bbcae67595d2ed1f3a5c5ecc53d15ca5abca4a4949329ea701a26ab63aa5534f",
+    "archiveBytes": 5418758,
+    "regularFiles": 273,
+    "expandedBytes": 23728007,
+    "githubDigestMatched": true,
+    "zipCrcChecked": true,
+    "allWrittenMembersVerified": true,
+    "materializationReceipt": {
+      "path": "/tmp/mermaid-native-53280807623/materialization-receipt.json",
+      "bytes": 64005,
+      "sha256": "0a411b0a783062fa83ad41569bf78f3277231b072647c55849774e210af53efd"
+    }
+  },
+  "checkpoint": {
+    "schemaVersion": 1,
+    "runId": 53280807623,
+    "runAttempt": 1,
+    "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+    "sourceCommit": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+    "headCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+    "name": "usecase",
+    "track": "diagram_usecase_20270102_78011916",
+    "status": "awaiting_provider",
+    "specificationSha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+  },
+  "outcome": {
+    "status": "awaiting_provider",
+    "track": "conductor/tracks/diagram_usecase_20270102_78011916",
+    "commits": [
+      {
+        "phase": "context",
+        "commit": "818a7c8d7072912b9faa056c2a08b30c1548c879"
+      },
+      {
+        "phase": "grammar",
+        "commit": "dba9721f2c628c49c95bbd38dd9824d946c8dbd8"
+      },
+      {
+        "phase": "layout",
+        "commit": "37b2f0ec008fb4721b8d593abf2ef27976e74487"
+      }
+    ],
+    "blocker": "The exact outstanding request awaits a live provider response."
+  },
+  "phaseMetadata": {
+    "status": "awaiting_provider",
+    "phases": {
+      "context": "completed",
+      "grammar": "completed",
+      "layout": "completed",
+      "quality": "awaiting_provider"
+    },
+    "attempts": {
+      "grammar": 1,
+      "layout": 2,
+      "quality": 1
+    },
+    "commits": [
+      {
+        "phase": "context",
+        "commit": "818a7c8d7072912b9faa056c2a08b30c1548c879"
+      },
+      {
+        "phase": "grammar",
+        "commit": "dba9721f2c628c49c95bbd38dd9824d946c8dbd8"
+      },
+      {
+        "phase": "layout",
+        "commit": "37b2f0ec008fb4721b8d593abf2ef27976e74487"
+      }
+    ],
+    "blocker": "The exact outstanding request awaits a live provider response.",
+    "pendingProvider": {
+      "requestPath": "conductor/.runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/request.json",
+      "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+      "attempt": 2,
+      "diagnostics": [
+        {
+          "schemaVersion": 1,
+          "gate": "quality",
+          "status": "fail",
+          "startedAt": "2027-01-02T10:09:24.541Z",
+          "finishedAt": "2027-01-02T10:09:24.541Z",
+          "diagnostics": [
+            {
+              "code": "COMMAND_FAILED",
+              "message": "quality failed or did not produce its required report."
+            }
+          ],
+          "measurements": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": true
+          }
+        }
+      ]
+    }
+  },
+  "gateSequence": [
+    {
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:01:47.853Z",
+      "finishedAt": "2027-01-02T10:01:50.299Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "usecase",
+        "checkedFiles": 26,
+        "scope": "structural anti-patterns; not a whole-program soundness proof",
+        "reportedGate": "diagram-ast"
+      }
+    },
+    {
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:01:50.468Z",
+      "finishedAt": "2027-01-02T10:01:52.094Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "usecase",
+        "tokenCount": 69,
+        "ruleCount": 47,
+        "coveredFeatures": [
+          "unicode",
+          "emoji",
+          "escaped-quotes",
+          "crlf",
+          "comments",
+          "accTitle",
+          "accDescr"
+        ],
+        "lexicalErrors": 1,
+        "syntacticErrors": 10,
+        "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+        "processTimeoutMs": 120000,
+        "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+        "reportedGate": "grammar"
+      }
+    },
+    {
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:01:52.212Z",
+      "finishedAt": "2027-01-02T10:02:25.576Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "usecase",
+        "seed": 20261118,
+        "requiredCasesPerFamily": 1000,
+        "validCases": 1000,
+        "mutations": {
+          "accepted": 217,
+          "rejected": 783
+        },
+        "maxParseMsExclusive": 15,
+        "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+        "latencyMs": {
+          "count": 3231,
+          "maximum": 7.424756000000343,
+          "p50": 1.0706110000028275,
+          "p95": 1.479142000000138,
+          "p99": 2.6903380000001107
+        },
+        "runtime": {
+          "node": "v24.24.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "processTimeoutMs": 120000,
+        "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+        "reportedGate": "fuzz"
+      }
+    },
+    {
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:02:25.675Z",
+      "finishedAt": "2027-01-02T10:02:27.581Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "usecase",
+        "sequentialParses": 100,
+        "concurrentParses": 50,
+        "scope": "One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.",
+        "clearedState": {
+          "accDescription": "",
+          "accTitle": "",
+          "actors": [],
+          "ast": null,
+          "classDefs": [],
+          "config": {
+            "actorFontFamily": "\"Open Sans\", sans-serif",
+            "actorFontSize": 14,
+            "actorFontWeight": "normal",
+            "colorScheme": "role",
+            "diagramPadding": 20,
+            "look": "neo",
+            "minNodeWidth": 120,
+            "nodeSpacing": 50,
+            "rankSpacing": 50,
+            "theme": "redux-color",
+            "useMaxWidth": true,
+            "usecaseFontFamily": "\"Open Sans\", sans-serif",
+            "usecaseFontSize": 12,
+            "usecaseFontWeight": "normal",
+            "wrappingWidth": 120
+          },
+          "diagramTitle": "",
+          "direction": "LR",
+          "frontmatterLineOffset": 0,
+          "jsonNodes": [],
+          "noteCounter": 0,
+          "notes": [],
+          "relationshipCounter": 0,
+          "relationships": [],
+          "symbols": [],
+          "systemBoundaries": [],
+          "useCases": []
+        },
+        "processTimeoutMs": 120000,
+        "adapterPath": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "adapterSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+        "reportedGate": "isolation"
+      }
+    },
+    {
+      "gate": "config-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:02:28.645Z",
+      "finishedAt": "2027-01-02T10:02:28.645Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "timedOut": false
+      },
+      "outputCharacters": {
+        "stdout": 199,
+        "stderr": 0
+      }
+    },
+    {
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:03:20.335Z",
+      "finishedAt": "2027-01-02T10:03:20.335Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "timedOut": false
+      },
+      "outputCharacters": {
+        "stdout": 5376,
+        "stderr": 16000
+      }
+    },
+    {
+      "gate": "native-build",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:03:48.988Z",
+      "finishedAt": "2027-01-02T10:03:48.988Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "timedOut": false
+      },
+      "outputCharacters": {
+        "stdout": 1753,
+        "stderr": 16000
+      }
+    },
+    {
+      "gate": "repository-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:04:03.046Z",
+      "finishedAt": "2027-01-02T10:04:03.046Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "timedOut": false
+      },
+      "outputCharacters": {
+        "stdout": 1668,
+        "stderr": 2962
+      }
+    },
+    {
+      "gate": "candidate-build",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:04:03.588Z",
+      "finishedAt": "2027-01-02T10:04:05.649Z",
+      "diagnostics": [],
+      "measurements": {
+        "entry": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+        "snapshot": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "sourceManifest": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/source-inputs.json",
+        "sourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+        "outputCount": 115,
+        "build": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "reportedGate": "capture-mermaid-bundle"
+      }
+    },
+    {
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-02T10:04:06.406Z",
+      "finishedAt": "2027-01-02T10:04:24.383Z",
+      "diagnostics": [],
+      "measurements": {
+        "fixtures": [
+          {
+            "fixture": "01-basic-use-cases",
+            "nodes": 5,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Place order",
+              "Administrator",
+              "Browse catalog"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 4
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "nodes": 9,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "edges": 6,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "nodes": 5,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Process payment",
+              "Apply coupon",
+              "Admin",
+              "Person"
+            ],
+            "edges": 4,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "03-actor-variants",
+            "nodes": 6,
+            "labels": 8,
+            "labelTexts": [
+              "Manage catalog",
+              "Awesome actor",
+              "Icon actor",
+              "?",
+              "Missing icon fallback",
+              "?",
+              "Normal actor",
+              "Hollow actor"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 6
+          },
+          {
+            "fixture": "08-json-table",
+            "nodes": 3,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 2
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "nodes": 4,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 3
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "nodes": 4,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 4
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
+        "reportedGate": "svg-geometry"
+      }
+    },
+    {
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-02T10:09:24.541Z",
+      "finishedAt": "2027-01-02T10:09:24.541Z",
+      "diagnostics": [
+        {
+          "code": "COMMAND_FAILED",
+          "message": "quality failed or did not produce its required report."
+        }
+      ],
+      "measurements": {
+        "exitCode": 1,
+        "timedOut": true
+      },
+      "outputCharacters": {
+        "stdout": 0,
+        "stderr": 0
+      }
+    }
+  ],
+  "nativeTests": {
+    "filesPassed": 21,
+    "testsPassed": 447,
+    "failures": 0,
+    "skipsReported": 0,
+    "durationSeconds": 10.51,
+    "betaDiagramTests": 72,
+    "summary": [
+      "✓ packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts (72 tests) 38ms",
+      "Test Files  21 passed (21)",
+      "Tests  447 passed (447)",
+      "Duration  10.51s (transform 3.06s, setup 167ms, import 12.36s, tests 8.82s, environment 5.34s)"
+    ]
+  },
+  "qualityFailure": {
+    "gate": {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-02T10:09:24.541Z",
+      "finishedAt": "2027-01-02T10:09:24.541Z",
+      "diagnostics": [
+        {
+          "code": "COMMAND_FAILED",
+          "message": "quality failed or did not produce its required report."
+        }
+      ],
+      "measurements": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "",
+        "timedOut": true
+      }
+    },
+    "precedingGeometryFinishedAt": "2027-01-02T10:04:24.383Z",
+    "qualityTimeoutReceiptAt": "2027-01-02T10:09:24.541Z",
+    "observedIntervalSeconds": 300.158,
+    "individualMatrixCellsObserved": false,
+    "securityAccessibilityBundleVerdictsObserved": false,
+    "limit": "Only timeout and absence of required report are established; no cell-level cause or successful quality subgate can be inferred. Equal wrapper timestamps do not measure actual command duration."
+  },
+  "providerReceipt": {
+    "schemaVersion": 1,
+    "requestId": "4d70c4feb63e4127a781844992887136",
+    "requestSha256": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+    "startedAt": "2027-01-02T09:27:41.007599Z",
+    "diagramId": "usecase",
+    "stage": "quality",
+    "timeoutSeconds": 110,
+    "mode": "deferred",
+    "status": "response_received",
+    "diagramAccepted": false,
+    "responseSha256": "3435e39a402f3d9dd85ba2c742a749305922ad5d0e2c6020d8c65b639ef15a7b",
+    "proposalSha256": "fb03f117e6568b35258ce30c5f2788a0bc3864349803540071500a26b7660d8f",
+    "provider": {
+      "kind": "chatgpt-collaboration-agent",
+      "taskName": "/root/quality_provider1",
+      "model": "GPT-6 Astra Pro",
+      "modelRevision": null
+    },
+    "providerCompletedAt": "2027-01-02T09:37:42.752900Z",
+    "provenanceLimit": "Identity is reported by the mediating session; verify its live agent dispatch separately. Receiving a response does not establish diagram acceptance.",
+    "finishedAt": "2027-01-02T10:01:47.401775Z",
+    "wallSeconds": 0.0006470040000010613
+  },
+  "providerCommandArchiveReceipt": {
+    "schemaVersion": 1,
+    "status": "response_received",
+    "diagramAccepted": false,
+    "diagramId": "usecase",
+    "stage": "quality",
+    "requestSha256": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+    "responseSha256": "2d221fb17bafe4eba00250ecc918753fc35953f107f3d18bdd5efbae32eb570e",
+    "startedAt": "2027-01-02T10:01:47.349Z",
+    "finishedAt": "2027-01-02T10:01:47.408Z",
+    "provider": {
+      "kind": "command",
+      "executable": "python3",
+      "commandSha256": "bf903b8a8769506ec8cba50132c095c748087b624bbc5c6ddd6b74ebdc347d3a"
+    }
+  },
+  "providerBinding": {
+    "originalProposalSha256": "ec2292326c7e73195a4001f8ea091f0015377e08380a2b2f08a36541db89140e",
+    "runtimeResponseObjectExactlyMatchesReviewedProposal": true,
+    "requestAndEnvelopeAndProposalHashesVerified": true,
+    "allThreeCandidateContentsPreservedInNextRequest": true,
+    "files": [
+      {
+        "path": "packages/mermaid/src/docs/syntax/usecase.md",
+        "sha256": "2875c66f8dc907257e189b8e582f1f37ba9976644d7c6302c08d12c5f17956d1",
+        "nextRequestExactContentMatch": true
+      },
+      {
+        "path": ".changeset/conductor-usecase.md",
+        "sha256": "d295bb6b7af69ab92f666d0d8a58543c8d1d8998653a321d682480250321cdfc",
+        "nextRequestExactContentMatch": true
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+        "nextRequestExactContentMatch": true
+      }
+    ],
+    "modelRevisionExposed": false,
+    "receiptWallTimeMeaning": "Response receipt/import processing, not generation latency.",
+    "acceptedResponseFilenameMeaning": "Worker response acceptance, not diagram or quality gate acceptance; receipt diagramAccepted is false."
+  },
+  "pendingQualityRequest": {
+    "requestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+    "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+    "attempt": 2,
+    "maximumAttemptsUnchanged": 5,
+    "request": {
+      "path": "/tmp/mermaid-native-53280807623/extracted/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/request.json",
+      "bytes": 758734,
+      "sha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e"
+    },
+    "metadata": {
+      "schemaVersion": 1,
+      "requestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+      "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+      "startedAt": "2027-01-02T10:09:26.335130Z",
+      "diagramId": "usecase",
+      "stage": "quality",
+      "timeoutSeconds": 110,
+      "mode": "deferred"
+    },
+    "diagnosticsExactlyMatchFailedQualityGate": true,
+    "responsePresentInOriginalArtifact": false
+  },
+  "captures": [
+    {
+      "lane": "baseline",
+      "sourceCommit": "1dae2e49f92d1349abedcad78015e37cc3da3430",
+      "sourceManifestSha256": "49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+      "inputCount": 2564,
+      "outputCount": 112,
+      "allOutputByteAndHashBindingsVerified": true,
+      "build": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "sourceManifestFile": {
+        "path": "/tmp/mermaid-native-53280807623/extracted/runtime/diagram_usecase_20270102_78011916/baseline/source-inputs.json",
+        "bytes": 504717,
+        "sha256": "a303d1dad10d974c9def5dca3c7623937fc40b327f0f8a9d7de69e9ef820b5c1"
+      },
+      "snapshotFile": {
+        "path": "/tmp/mermaid-native-53280807623/extracted/runtime/diagram_usecase_20270102_78011916/baseline/bundle-snapshot.json",
+        "bytes": 317316,
+        "sha256": "0efb794c0a6475de606428422c2f4765fec5f79450b02ce36f521edd79f80a96"
+      }
+    },
+    {
+      "lane": "candidate",
+      "sourceCommit": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+      "sourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+      "inputCount": 2567,
+      "outputCount": 115,
+      "allOutputByteAndHashBindingsVerified": true,
+      "build": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "sourceManifestFile": {
+        "path": "/tmp/mermaid-native-53280807623/extracted/runtime/diagram_usecase_20270102_78011916/candidate/source-inputs.json",
+        "bytes": 505221,
+        "sha256": "e4fec0984c51c773d3ab298699256771062325a86f449cfd55487735bf7ba88f"
+      },
+      "snapshotFile": {
+        "path": "/tmp/mermaid-native-53280807623/extracted/runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+        "bytes": 327917,
+        "sha256": "0a84296aff2ee11d6e870c33454897d343ceac0bd2bc95a483851317ddcf861b"
+      }
+    }
+  ],
+  "all39Qualification": {
+    "executed": false,
+    "stepReturnedEarly": true,
+    "actualControllerLine": "2027-01-02T10:09:26.4664577Z Controller state: awaiting_provider; this is not an installed task-acceptance claim.",
+    "actualGuardLine": "2027-01-02T10:09:29.0076098Z Task qualification awaits the completed sequential controller.",
+    "taskAcceptanceArtifactPresent": false,
+    "sourceCatalogSha256": "5cf29f77c5d086e6eac8aa66cde2712a1a4f4c4bdcbbb5eefa5277b48966cc75",
+    "greenStepDoesNotEstablishQualification": true
+  },
+  "otherCi": {
+    "unit": {
+      "runId": 53280807655,
+      "sourceCommit": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+      "conclusion": "success",
+      "updatedAt": "2027-01-02T09:56:39Z"
+    },
+    "lint": {
+      "runId": 53280807670,
+      "jobId": 165002860907,
+      "sourceCommit": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+      "conclusion": "failure",
+      "updatedAt": "2027-01-02T10:04:10Z",
+      "diagnostic": {
+        "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+        "line": 207,
+        "column": 64,
+        "rule": "@typescript-eslint/require-await",
+        "message": "Async arrow function has no 'await' expression"
+      },
+      "errorCount": 1,
+      "warningCount": 0,
+      "subsequentLintChecksSkipped": true,
+      "rawLog": {
+        "path": "/tmp/mermaid-receiving-deliverables/native-quality-c5-lint-53280807670.log",
+        "bytes": 72450,
+        "sha256": "4714321695f4b8c8ce006330465da73bc053ad21c967cbd248dfa34d58ca2efc"
+      }
+    },
+    "installedAcceptance": {
+      "runId": 53280807675,
+      "lastObservedStatus": "in_progress",
+      "observedAtUtc": "2027-01-02T10:07:56.575Z",
+      "conclusion": null
+    }
+  },
+  "nextActions": [
+    "Coordinate sole ownership before any response to exact quality request2; no duplicate dispatch/consumption",
+    "Diagnose the retained quality timeout while preserving all fixtures, thresholds, time budgets and original attempts",
+    "Address the independently recorded native lint defect through the authorized receiving path",
+    "Execute actual remaining quality gates and then fresh all39 installed-task qualification before protected receiving"
+  ],
+  "noCompletionClaims": [
+    "No quality phase completion",
+    "No 56-cell matrix acceptance",
+    "No security/axe/contrast/bundle acceptance from timed-out gate",
+    "No all39 qualification or protected receiving"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "/tmp/mermaid-native-53280807623/extracted/checkpoint.json",
+      "bytes": 460,
+      "sha256": "e4a882e8a6cd8fc4bc64253743c011c8786a493330d0ff781636fb711b6eb884"
+    },
+    {
+      "path": "/tmp/mermaid-native-53280807623/extracted/outcome.json",
+      "bytes": 492,
+      "sha256": "d14b30c7e4351472af5f55c3112c2f8a2d4f1a8431ff8c858b570c4d2fbf4723"
+    },
+    {
+      "path": "/tmp/mermaid-native-53280807623/extracted/controller.stdout.log",
+      "bytes": 492,
+      "sha256": "d14b30c7e4351472af5f55c3112c2f8a2d4f1a8431ff8c858b570c4d2fbf4723"
+    },
+    {
+      "path": "/tmp/mermaid-native-53280807623/extracted/controller.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/mermaid-native-53280807623/extracted/preflight.json",
+      "bytes": 269,
+      "sha256": "f21b931cd343cc3c74331c7acbde27ffd64ee24a046a5cf7b6efaeb4cc3b7f7d"
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality-audit-53280807623/sources/gate-report.json",
+      "bytes": 61423,
+      "sha256": "11515d293775d3a3522b16214337a5f56f8236b01d9beea81d169322157e9a3d"
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality-audit-53280807623/sources/attempt-quality-1.json",
+      "bytes": 62106,
+      "sha256": "2b24d3ea3bfdd89c6c2f7667de06cae1860fceed94914cd861a2013eee4b42e8"
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality-audit-53280807623/sources/metadata-summary.json",
+      "bytes": 1414,
+      "sha256": "6f0f78e71f74a51d3157d660bf12a1699d59916e1996dfceb8409c7c461e388f"
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality-audit-53280807623/sources/provider-quality-1-receipt.json",
+      "bytes": 557,
+      "sha256": "7b69fa01af35c61d880eb555df98c533e76f323d0c430e175169c80ecb56c62a"
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality-audit-53280807623/sources/native-job.log",
+      "bytes": 147688,
+      "sha256": "25335f2e952ffa0ab4cdc3df797014bc76393ccbc7dd3eb2b0ce0f93de93e4cc"
+    }
+  ]
+}

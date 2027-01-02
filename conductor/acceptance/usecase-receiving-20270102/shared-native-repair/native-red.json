@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2027-01-02T13:32:59.303671+00:00",
+  "source": "b5b414fabab0c12b9725283c60fd96aaecb7c67b",
+  "nativeRed": {
+    "installedRun": 53303813858,
+    "installedJob": 165075406931,
+    "passed": 441,
+    "failed": 1,
+    "failure": "quality.test.ts:223 exact legacy measurement shape excludes new capture and handDrawnSeed fields; prior geometry assertions passed",
+    "lintJob": 165075407008,
+    "failure2": "marker-geometry.test.ts:299 unicorn/better-regex",
+    "preExistingLintErrors": 4
+  },
+  "existingOwners": [
+    "T03-06",
+    "T03-10"
+  ],
+  "catalogueChanged": false,
+  "files": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+      "bytes": 13491,
+      "sha256": "12112fb6532a6e735c1961c78ecd96230f9532642f5273c761f81c4abc217153"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "bytes": 16872,
+      "sha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+    }
+  ]
+}

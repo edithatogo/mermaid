@@ -1,0 +1,22 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const esbuild = require('/tmp/mermaid-local-continuation-26e60/node_modules/esbuild');
+const base = __dirname;
+const request = JSON.parse(fs.readFileSync(path.join(base, 'input-request.json'), 'utf8'));
+const sourcePath = 'packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts';
+const historical = JSON.parse(fs.readFileSync('/tmp/mermaid-quality-provider2-1f448574/input-request.json', 'utf8'));
+const originals = { reference: historical.currentFiles.find(file => file.path === sourcePath).content, before: request.currentFiles.find(file => file.path === sourcePath).content, after: fs.readFileSync(path.join(base, 'source-overlay', sourcePath), 'utf8') };
+(async () => {
+  const records = [];
+  for (const [name, source] of Object.entries(originals)) {
+    const fragment = source.slice(source.indexOf('const transformPoint ='), source.indexOf('const ACTOR_FIGURE_WIDTH ='));
+    if (!fragment.includes('export const intersectUsecasePaint')) throw new Error('Missing exact native helper');
+    const entry = "import { color as parseColor } from 'd3';\n" + fragment;
+    fs.writeFileSync(path.join(base, name + '-native-helper.ts'), entry);
+    await esbuild.build({ stdin: { contents: entry, loader: 'ts', sourcefile: name + '-native-helper.ts', resolveDir: base }, bundle: true, platform: 'browser', format: 'iife', globalName: name + 'Paint', target: 'es2022', nodePaths: ['/tmp/mermaid-local-continuation-26e60/packages/mermaid/node_modules'], outfile: path.join(base, name + '-native-helper.js'), logLevel: 'silent' });
+    records.push({ name, sourcePath, sourceSha256: crypto.createHash('sha256').update(source).digest('hex'), fragmentSha256: crypto.createHash('sha256').update(fragment).digest('hex'), helperSha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(base, name + '-native-helper.js'))).digest('hex') });
+  }
+  fs.writeFileSync(path.join(base, 'helper-build-bindings.json'), JSON.stringify({ scope: 'Extracted exact native intersection/helper declarations bundled only for isolated retained-SVG differential checks; not a Mermaid release build', esbuildVersion: esbuild.version, records }, null, 2) + '\n');
+  console.log(JSON.stringify(records, null, 2));
+})().catch(error => { console.error(error); process.exitCode = 1; });

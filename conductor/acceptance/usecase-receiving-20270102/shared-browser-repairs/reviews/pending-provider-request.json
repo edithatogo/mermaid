@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/quality4_receiving_audit",
+  "startedAt": "2027-01-02T13:08:26.478408+00:00",
+  "finishedAt": "2027-01-02T13:08:27.911981+00:00",
+  "status": "pending_request_and_invocation_bound_final_response_not_yet_reviewed",
+  "requestId": "dd71dc2f2e324ffdbdb2fec126ca624f",
+  "requestSha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+  "requestBytes": 798073,
+  "sourceCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "sourceTree": "d3f331581b724365e24ffbc1edeefbabf2b0c022",
+  "currentFilesVerified": 62,
+  "currentFilesReceipt": {
+    "path": "evidence/quality4-receiving-audit-20270102/current-file-checks.json",
+    "sha256": "89ad128ec3cc1a2351d7200c98fffbe2f510750a612f4a817f627e8d5c7535b9"
+  },
+  "styleguidesVerified": [
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c"
+    },
+    {
+      "path": "conductor/code_styleguides/db-state-isolation.md",
+      "sha256": "1be17bfa2d4f5f8f49c44598dfefeae22cda4320846c6d7beb83dfac96c5159e"
+    }
+  ],
+  "pendingContextMatchesCurrentRecordedQualitySlice": true,
+  "grammarAndBrowserContractBytesMatchRequest": true,
+  "specificationSha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+  "track": "diagram_usecase_20270102_78011916",
+  "checkpoint": {
+    "schemaVersion": 1,
+    "runId": 53294044877,
+    "runAttempt": 1,
+    "branch": "refs/heads/conductor/production-completion-usecase-20270102",
+    "sourceCommit": "d1efc87ee51758a05e8c77b16b6209a8c6d40c07",
+    "headCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+    "name": "usecase",
+    "track": "diagram_usecase_20270102_78011916",
+    "status": "awaiting_provider",
+    "specificationSha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+  },
+  "nativeArtifact": {
+    "sha256": "b2b9f1f6f6886bdbab2aa6f1534d372d2f59d4aa18f57c4b22ca36b2ad4793f8",
+    "bytes": 7599641,
+    "members": 341,
+    "exactRequestAndMetadataMemberMatch": true,
+    "all39ReceiptPresent": false
+  },
+  "attemptsConsumed": {
+    "grammar": 1,
+    "layout": 2,
+    "quality": 3
+  },
+  "pendingQualityAttempt": 4,
+  "maximumAttempts": 5,
+  "controlSourcesUnchanged": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+      "sha256": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+      "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766"
+    },
+    {
+      "path": "scripts/conductor-agent-worker.py",
+      "sha256": "6a8e5affdcb60d7a4418f9aa072ff81afe705998df1917663a66c3920b6ae612"
+    },
+    {
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "sha256": "63147da8b20f03e0e91c9799c63a6473a5266bcd16fa5e4302fa9bf1ab4aa980"
+    }
+  ],
+  "requiredAncestorsVerified": [
+    "1dae2e49f92d1349abedcad78015e37cc3da3430",
+    "33247f05f47633f23fcce7fa0c489fc497085911",
+    "fde896cb293b7d3fd41e2427086b580703387d96",
+    "818a7c8d7072912b9faa056c2a08b30c1548c879",
+    "dba9721f2c628c49c95bbd38dd9824d946c8dbd8",
+    "37b2f0ec008fb4721b8d593abf2ef27976e74487"
+  ],
+  "originalInfrastructureTaskObjectsUnchanged": 30,
+  "originalInfrastructureComparisonBase": "33247f05f47633f23fcce7fa0c489fc497085911",
+  "onlyCurrentTaskObjectChanged": "T03-10",
+  "integratedSharedSourcesVerified": 14,
+  "sharedSourceIndexSha256": "8789009949c70dbe065ce741038983922b64d5aa8f27af1024e20fa5010bdd26",
+  "providerProductionFilesPreapplied": false,
+  "provider": {
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/quality_provider1",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null,
+    "reportedExternalPaidProviderCalls": 0,
+    "directLiveAcknowledgementObservedByReviewer": true,
+    "earlierFailedDispatchNotCountedAsInvocation": true,
+    "provenanceLimit": "Root recorded the original dispatch; this reviewer separately received a live provider acknowledgement of the exact active request. Immutable model revision is not exposed. No independent billing-system audit is claimed."
+  },
+  "finalControlAssemblyPending": {
+    "previousRunIdMustBe": 53294044877,
+    "responsePathMustBe": "conductor/provider-responses/dd71dc2f2e324ffdbdb2fec126ca624f.json",
+    "existingControlStillRefersToQuality3": true
+  },
+  "findings": [],
+  "pending": [
+    "Frozen complete-file provider response and completion provenance",
+    "Exact envelope and permitted-path/preimage validation",
+    "Actual native quality4 consumption and sequential gates",
+    "Fresh all39 source-bound task receipts and protected receiving"
+  ],
+  "productionAcceptance": false,
+  "evidence": [
+    {
+      "path": "evidence/actual-quality-provider4/live-dispatch.json",
+      "sha256": "63209cde39586b9d45facf26411e4a2102362f3deb3ab2eba0e4acaaf6382ddf",
+      "bytes": 1473
+    },
+    {
+      "path": "evidence/actual-quality-provider4/dispatch-preparation.json",
+      "sha256": "bd4ee766e45be3d3651d5ee6f81462f50f3581160ada4d9b24493b69fcf90605",
+      "bytes": 1171
+    },
+    {
+      "path": "evidence/actual-quality-provider4/received-observation.json",
+      "sha256": "c0549d0e3ec1f90835352c47daf4be4a3136f2430a415df28fcd72156e8b5faa",
+      "bytes": 718
+    },
+    {
+      "path": "mermaid-receiving/conductor/tracks/diagram_usecase_20270102_78011916/metadata.json",
+      "sha256": "cfc3d7a49e0f7f7fed64f2a5e80bcbbd8ec94ef362e1ab854e227f0a4c937ded",
+      "bytes": 838725
+    },
+    {
+      "path": "evidence/concurrent-quality3-audit-20270102/native/53294044877/selected/checkpoint.json",
+      "sha256": "29a9323c7f475f48d8068a9269153c9134955fa7904f0d5bfe94a62687bd7ed1",
+      "bytes": 460
+    },
+    {
+      "path": "evidence/concurrent-quality3-audit-20270102/native/53294044877/selected/outcome.json",
+      "sha256": "d14b30c7e4351472af5f55c3112c2f8a2d4f1a8431ff8c858b570c4d2fbf4723",
+      "bytes": 492
+    },
+    {
+      "path": "evidence/quality4-shared-integration-20270102/source-index.json",
+      "sha256": "8789009949c70dbe065ce741038983922b64d5aa8f27af1024e20fa5010bdd26",
+      "bytes": 2484
+    }
+  ]
+}

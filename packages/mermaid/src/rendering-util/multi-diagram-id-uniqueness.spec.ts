@@ -12,6 +12,7 @@ import { describe, beforeAll, it, expect } from 'vitest';
 import mermaid from '../mermaid.js';
 import { mermaidAPI } from '../mermaidAPI.js';
 import { assertNoDuplicateIds } from '../tests/util.js';
+import { installStructuralSvgMocks } from '../tests/structuralSvg.js';
 import { detectors } from '../diagram-api/detectType.js';
 
 const DIAGRAMS: Record<string, string> = {
@@ -250,6 +251,7 @@ async function renderTwoAndCheckIds(
 ): Promise<Element> {
   const oldWindow = global.window;
   const oldDocument = global.document;
+  let restoreStructuralSvg: (() => void) | undefined;
 
   try {
     const dom = new JSDOM(`<html lang="en"><body><div id="container"></div></body></html>`, {
@@ -260,6 +262,7 @@ async function renderTwoAndCheckIds(
         _window.Element.prototype.getComputedTextLength = () => 50;
       },
     });
+    restoreStructuralSvg = installStructuralSvgMocks(dom.window);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (global as any).window = dom.window;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -279,6 +282,7 @@ async function renderTwoAndCheckIds(
     assertNoDuplicateIds(container);
     return container;
   } finally {
+    restoreStructuralSvg?.();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (global as any).window = oldWindow;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts",
+    "--maxWorkers",
+    "1",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-contract-20270102/final-green.results.json"
+  ],
+  "startedAt": "2027-01-02T12:31:20.259302+00:00",
+  "finishedAt": "2027-01-02T12:31:24.994491+00:00",
+  "exitCode": 0,
+  "counts": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 4,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 56,
+    "numPassedTests": 56,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true
+  },
+  "sourceIndexSha256": "145624673768a122374912ea78ac2414b484423d09136c278711833adcb5c930"
+}

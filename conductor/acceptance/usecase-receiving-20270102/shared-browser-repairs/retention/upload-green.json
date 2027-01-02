@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_synthesis_workflow.py",
+    "-k",
+    "test_installed_upload_retains_caption_documentation_evidence_on_failure"
+  ],
+  "startedAt": "2027-01-02T12:55:14.697897+00:00",
+  "finishedAt": "2027-01-02T12:55:15.454938+00:00",
+  "exitCode": 0
+}

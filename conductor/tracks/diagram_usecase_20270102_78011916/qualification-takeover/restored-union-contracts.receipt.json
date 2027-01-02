@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scope": "Focused combined T03-09/T03-10 and synthesis workflow contracts; not native or production acceptance",
+  "observedBeforeDispatchUtc": "2027-01-02T08:17:00Z",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "tests.test_production_target",
+    "tests.test_captured_manifest",
+    "tests.test_synthesis_workflow",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/da2dcf43800f/mermaid-integrator",
+  "exitCode": 0,
+  "elapsedSeconds": 54.57284247499774,
+  "sourceBefore": {
+    "conductor/task-catalog.json": "ee065495c019b8a74e47236a70f0fe5a71d1b61b29a965be8de38ff95404676c",
+    "conductor/tasks/T03-09.md": "e306b15ff64ce61b869c572b6ed6a5684d8933dc7ded0919a06265ebcd87f76d",
+    "conductor/tasks/T03-10.md": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+    "tests/test_production_target.py": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+    "tests/test_captured_manifest.py": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c",
+    "tests/test_synthesis_workflow.py": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+    "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a"
+  },
+  "sourceAfter": {
+    "conductor/task-catalog.json": "ee065495c019b8a74e47236a70f0fe5a71d1b61b29a965be8de38ff95404676c",
+    "conductor/tasks/T03-09.md": "e306b15ff64ce61b869c572b6ed6a5684d8933dc7ded0919a06265ebcd87f76d",
+    "conductor/tasks/T03-10.md": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+    "tests/test_production_target.py": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+    "tests/test_captured_manifest.py": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c",
+    "tests/test_synthesis_workflow.py": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac",
+    ".github/workflows/mermaid-conductor-acceptance.yml": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+    "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a"
+  },
+  "log": "/workspace/scratch/da2dcf43800f/evidence/takeover/restored-union-contracts.log",
+  "logSha256": "5a2c694c1210199bb86576ace5e136b99793dcccfec0b7f0aae36086757756b4",
+  "productionAcceptance": false
+}

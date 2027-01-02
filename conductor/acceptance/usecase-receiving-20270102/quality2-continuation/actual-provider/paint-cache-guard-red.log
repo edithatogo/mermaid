@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay
+
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts (11 tests | 1 failed) 67ms
+     × resamples unobservable contour changes when the animation API is unavailable 18ms
+     ✓ retains the 32 coarse samples and all refinements 8ms
+     ✓ retains the 160 coarse samples and all refinements 4ms
+     ✓ retains the 4096 coarse samples and all refinements 16ms
+     ✓ invalidates changed attribute path data at the same length 2ms
+     ✓ invalidates changed computed CSS path data at the same length 10ms
+     ✓ uses current node positions, matrices, targets and visibility with cached local points 4ms
+     ✓ does not cache animation geometry 1ms
+     ✓ does not cache SMIL geometry 1ms
+     ✓ does not cache circle geometry 1ms
+     ✓ does not cache unresolved CSS geometry 1ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  21:51:57
+   Duration  7.01s (transform 3.20s, setup 0ms, import 4.35s, tests 67ms, environment 1.79s)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-red.vitest.json
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable contour changes when the animation API is unavailable
+AssertionError: expected 75.64460995300564 to be close to 59.31207164209752, received difference is 16.33253831090812, but expected 0.0005
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts:95:20
+     93|     state.center = radius * 4;
+     94|     const next = intersect({ x: 0, y: radius * 2 });
+     95|     expect(next.x).toBeCloseTo(state.center - (radius * 4) / Math.sqrt…
+       |                    ^
+     96|     expect(next.y).toBeCloseTo((radius * 2) / Math.sqrt(20), 3);
+     97|     expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

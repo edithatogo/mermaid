@@ -1,0 +1,15 @@
+{
+  "name": "typescript-original-red",
+  "startedAt": "2027-01-02T08:56:13.926725+00:00",
+  "elapsedSeconds": 3.564536259997112,
+  "cwd": "/tmp/mermaid-examples-types-recovered-_x6ifzmx/baseline",
+  "argv": [
+    "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/node_modules/.bin/tsc",
+    "-p",
+    "packages/examples/tsconfig.json",
+    "--emitDeclarationOnly"
+  ],
+  "exitCode": 2,
+  "stdout": "packages/examples/src/example.spec.ts(1,21): error TS2307: Cannot find module 'mermaid' or its corresponding type declarations.\npackages/examples/src/example.spec.ts(3,43): error TS6059: File '/tmp/mermaid-examples-types-recovered-_x6ifzmx/baseline/packages/mermaid/src/tests/structuralSvg.ts' is not under 'rootDir' '/tmp/mermaid-examples-types-recovered-_x6ifzmx/baseline/packages/examples/src'. 'rootDir' is expected to contain all source files.\n  File is ECMAScript module because '/tmp/mermaid-examples-types-recovered-_x6ifzmx/baseline/package.json' has field \"type\" with value \"module\"\npackages/examples/src/example.spec.ts(68,16): error TS7006: Parameter 'd' implicitly has an 'any' type.\n",
+  "stderr": ""
+}

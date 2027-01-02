@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T07:11:54.594783+00:00",
+  "event": "Actual collaboration.spawn_agent dispatch completed",
+  "taskName": "/root/layout_provider2",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "nativeRunId": 53263191262,
+  "nativeCheckpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "attempt": 2,
+  "provider": "Existing authorised ChatGPT collaboration session",
+  "newApiAccountOrKey": false,
+  "newPaidProviderCommitment": false,
+  "instructionsSummary": "Assess exact fresh native request, preserve existing source where conformant, repair demonstrated defects test first, produce a dynamic complete-file proposal; do not read or replay earlier response JSON. Await independent full browser diagnostics before freezing response.",
+  "sourceWriterBoundary": "Own staged source/evidence only; parent sole GitHub writer.",
+  "phaseAccepted": false
+}

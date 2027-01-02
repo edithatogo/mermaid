@@ -1,0 +1,33 @@
+{
+  "kind": "native-worker-source-contract-check",
+  "nativeAcceptance": false,
+  "workerPath": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+  "workerSha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+  "exactFunctionSourceSha256": "d091c8512860d81365bd295848f7ee7cf82de429d5ca22383ed8797b423f32d2",
+  "requestSha256": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+  "responseSha256": "ec2292326c7e73195a4001f8ea091f0015377e08380a2b2f08a36541db89140e",
+  "functions": [
+    "parseWorkerResponse",
+    "assertAllowedPath"
+  ],
+  "proposed": [
+    {
+      "path": "packages/mermaid/src/docs/syntax/usecase.md",
+      "previousSha256": "eeef2451a3f07755f166a2ed46a31fad2a37e8457ac004a9b00bc707c126d063",
+      "sha256": "2875c66f8dc907257e189b8e582f1f37ba9976644d7c6302c08d12c5f17956d1"
+    },
+    {
+      "path": ".changeset/conductor-usecase.md",
+      "previousSha256": "272b151a825ea94b4b10263eefd84bade798f6665d9999c945d8291e3b98c11d",
+      "sha256": "d295bb6b7af69ab92f666d0d8a58543c8d1d8998653a321d682480250321cdfc"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "previousSha256": "983a9422b1137094b919041a81546c4625d1feba688e21306339b623867358d4",
+      "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68"
+    }
+  ],
+  "pass": true
+}
+(node:7) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

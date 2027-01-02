@@ -1,0 +1,12 @@
+{
+  "kind": "focused-source-and-promise-semantics-check",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/check-lint-repair.mjs"
+  ],
+  "startedAt": "2027-01-02T10:21:13.935923Z",
+  "completedAt": "2027-01-02T10:21:14.171679Z",
+  "exitCode": 0,
+  "nativeAcceptance": false,
+  "logSha256": "46133ba69fe732bc858dedec6142f5fe21bad3b8442ee3839b88e573df8b9306"
+}

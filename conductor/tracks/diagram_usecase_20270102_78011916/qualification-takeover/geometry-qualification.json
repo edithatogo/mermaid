@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T07:17:43.844391+00:00",
+  "author": "/root/upstream_feedback",
+  "status": "ready_for_independent_receiving_review",
+  "independentApproval": false,
+  "receivingCheckoutModified": false,
+  "githubWrites": false,
+  "installsPerformed": false,
+  "providerCalls": false,
+  "productionAcceptance": false,
+  "codePatch": {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T07:14:22.383516+00:00",
+    "baseHeadObserved": "d356947f638d79f3aff28328df32d291184fd651",
+    "snapshotOriginalHead": "d8846de4859e55897156dcaea3ede9e389fb9ee7",
+    "patch": "geometry-code.patch",
+    "patchSha256": "2ca28b48c1e2269675449dbffe6c3efc0d55d4f746080f5f3ba215fade8aaca2",
+    "files": [
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "previousSha256": "5ae127e53eada32169f8917516ef864d3870a6706ca7fb90431a9dd24abbc03e",
+        "sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77"
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+        "previousSha256": "02e4ba670e532bdeea8fa5f97e1be69deda8454aa1a57dc320b9717e2ab6b0b4",
+        "sha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5"
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+        "previousSha256": "28faf989d0c1a40cb19f0eda397832124bfb680ab8e6afefd3aae424990f10e7",
+        "sha256": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e"
+      }
+    ],
+    "applyOnlyIfEveryPreimageMatches": true,
+    "readOnlyApplyCheck": {
+      "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "rootIntegrationOnly": true,
+    "deferUntilPhaseAllowsContextChange": false,
+    "note": "Docs intentionally separated to preserve pending request2 at b3805960b3fd2f26939a76a436a5f9f331cc1dd8; no browser-contracts/controller/workflow/task edits."
+  },
+  "deferredDocumentation": {
+    "schemaVersion": 1,
+    "createdAt": "2027-01-02T07:14:22.393835+00:00",
+    "baseHeadObserved": "d356947f638d79f3aff28328df32d291184fd651",
+    "snapshotOriginalHead": "d8846de4859e55897156dcaea3ede9e389fb9ee7",
+    "patch": "geometry-docs.patch",
+    "patchSha256": "793d9bc37d4eb008da535b4f5acaea510822f55da46c74382d531a95cf65b4be",
+    "files": [
+      {
+        "path": "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
+        "previousSha256": "fd3af097f0a7f81a1cc100d3e545cd63aed786d1844edaf93f7c51810fd4f377",
+        "sha256": "d91de1e73ae599cb8718ec45d57493f7ed83fd2e70af25fd4103cca394e359ea"
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+        "previousSha256": null,
+        "sha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760"
+      },
+      {
+        "path": "conductor/code_styleguides/d3-rough-renderer.md",
+        "previousSha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+        "sha256": "4a7205d30a279af2b76bb1ee3a94d85caa088544041161aa402acd057e54c7f8"
+      }
+    ],
+    "applyOnlyIfEveryPreimageMatches": true,
+    "readOnlyApplyCheck": {
+      "cwd": "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "rootIntegrationOnly": true,
+    "deferUntilPhaseAllowsContextChange": true,
+    "note": "Docs intentionally separated to preserve pending request2 at b3805960b3fd2f26939a76a436a5f9f331cc1dd8; no browser-contracts/controller/workflow/task edits."
+  },
+  "preservation": {
+    "originalCompositeTestsBytePreserved": true,
+    "originalWindingTestsBytePreserved": true,
+    "previousZeroAreaClassifierBytePreserved": true,
+    "allNonOwnedSnapshotFilesUnchanged": true,
+    "unexpectedChanges": []
+  },
+  "qualification": {
+    "completeFocusedTests": {
+      "total": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "receipt": "green-execution.json",
+      "sourceManifestSha256": "6c535319225516720de04cd0ecc1e338123fefc5e3832ce479544549afd27a9c"
+    },
+    "retainedProbe": {
+      "rows": 8,
+      "uniqueCases": 4,
+      "repeatCount": 2,
+      "findings": [],
+      "browserErrors": [],
+      "scriptBodyChanges": "Evidence-directory literal only",
+      "purpose": "Both original loop entries execute the same combined repaired source; no claim of two distinct repaired source variants.",
+      "sampledModuleHashesMatchFinalSource": true
+    },
+    "typecheck": {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "cwd": "/workspace/scratch/da2dcf43800f/geometry-repair/snapshot/skills/mermaid-diagram-synthesizer",
+      "startedAt": "2027-01-02T07:15:00.861184+00:00",
+      "completedAt": "2027-01-02T07:15:18.887298+00:00",
+      "elapsedSeconds": 18.02610975100106,
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceManifestSha256": "6c535319225516720de04cd0ecc1e338123fefc5e3832ce479544549afd27a9c",
+      "sourceUnchanged": true
+    },
+    "format": {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "scripts/lib/browser-sampling.ts",
+        "tests/composite-geometry.test.ts",
+        "tests/winding-geometry.test.ts",
+        "references/adapter-contract.md",
+        "references/winding-fill-geometry.md",
+        "../../conductor/code_styleguides/d3-rough-renderer.md"
+      ],
+      "cwd": "/workspace/scratch/da2dcf43800f/geometry-repair/snapshot/skills/mermaid-diagram-synthesizer",
+      "startedAt": "2027-01-02T07:12:25.834655+00:00",
+      "completedAt": "2027-01-02T07:12:30.470398+00:00",
+      "exitCode": 0,
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "sourceManifestSha256": "6c535319225516720de04cd0ecc1e338123fefc5e3832ce479544549afd27a9c",
+      "sourceUnchanged": true
+    }
+  },
+  "retainedFailures": [
+    "red-execution.json",
+    "red-width-execution.json",
+    "red-control-execution.json",
+    "red-marker-execution.json",
+    "red-control-lock-timeout-execution.json",
+    "green-lock-timeout-execution.json",
+    "green-attempt-1-execution.json",
+    "format-pre-format-execution.json"
+  ],
+  "remaining": [
+    "Independent receiving review of author patch",
+    "Root-only guarded code integration and full exact-commit production/hosted qualification",
+    "Defer documentation while layout request2 context is frozen"
+  ]
+}

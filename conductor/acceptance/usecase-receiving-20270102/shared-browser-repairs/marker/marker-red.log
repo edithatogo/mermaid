@@ -1,0 +1,73 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/marker-geometry.test.ts -t accounts for native cross-corner --reporter=default --reporter=json --outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-red.vitest.json
+
+
+ RUN  v4.1.11 /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/candidate/skills/mermaid-diagram-synthesizer
+
+ ❯ tests/marker-geometry.test.ts (32 tests | 2 failed | 30 skipped) 1233ms
+     ↓ locates a rotated circular terminal analytically without mistaking chord sag for point error
+     ↓ measures the native point tip instead of its correctly shortened centerline
+     ↓ measures the actual native point stroke with a continuous zero-gap dash pattern
+     ↓ rejects marker samples whose claimed painted parts have nonfinite opacity
+     ↓ adds marker approximation uncertainty at the unchanged two-pixel boundary
+     ↓ uses the live CSS d geometry instead of a displaced presentation attribute
+     ↓ derives changed marker size and reference from actual DOM geometry, without a trim table
+     ↓ measures the actual native start triangle
+     ↓ honors auto-start-reverse for one marker shared at both ends
+     ↓ applies markerUnits strokeWidth using the actual edge style
+     ↓ applies a nonzero viewBox, ref and xMaxYMin meet alignment
+     ↓ applies a nonzero viewBox, ref and xMinYMax slice alignment
+     ↓ applies a nonzero viewBox, ref and none alignment
+     ↓ transforms the measured tip through the actual edge CTM
+     ↓ uses the exact final cubic tangent for auto orientation
+     ↓ honors a fixed numeric marker orientation
+     ↓ clips marker paint to the actual default marker viewport
+     ↓ uses unclipped paint when marker overflow is explicitly visible
+     ↓ measures a native extension including its actual miter stroke and viewport clipping
+     ↓ measures native circle marker paint including viewport-clipped stroke
+     ↓ measures a native cross with relative line commands
+     × accounts for native cross-corner witness precision from seed 1 382ms
+     × accounts for native cross-corner witness precision from seed 20261118 86ms
+     ↓ keeps the actual-tip two-pixel boundary at 2
+     ↓ keeps the actual-tip two-pixel boundary at 2.001
+     ↓ rejects unsupported marker paint, clipping or references 0
+     ↓ rejects unsupported marker paint, clipping or references 1
+     ↓ rejects unsupported marker paint, clipping or references 2
+     ↓ rejects unsupported marker paint, clipping or references 3
+     ↓ rejects unsupported marker paint, clipping or references 4
+     ↓ rejects unsupported marker paint, clipping or references 5
+     ↓ rejects unsupported marker paint, clipping or references 6
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > accounts for native cross-corner witness precision from seed 1
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > accounts for native cross-corner witness precision from seed 20261118
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Marker end: terminal candidate is not in the actual browser-painted fill/stroke.",
++ ]
+
+ ❯ tests/marker-geometry.test.ts:288:32
+    286|         .replace('font:16px Arial', `max-width:${captured.maxWidth}px;…
+    287|     );
+    288|     expect(sample.unsupported).toEqual([]);
+       |                                ^
+    289|     const marker = sample.edges[0].endMarker;
+    290|     expect(marker).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 30 skipped (32)
+   Start at  23:47:39
+   Duration  3.16s (transform 426ms, setup 0ms, import 1.38s, tests 1.23s, environment 0ms)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-red.vitest.json

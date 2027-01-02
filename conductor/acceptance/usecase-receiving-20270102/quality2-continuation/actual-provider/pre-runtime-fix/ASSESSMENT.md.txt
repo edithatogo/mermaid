@@ -1,0 +1,99 @@
+# Actual Usecase quality provider — attempt 2
+
+This task assesses the newly emitted native request
+`1f44857473ec4fbd8b5b02bedf5c4101`, SHA256
+`74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e`.
+It contains 758,734 bytes and 61 current files. All 61 file hashes were validated
+and matched the receiving source at
+`7e7281deb54c42befae81e3c0e4cdb0dd42f7823` when assessed.
+
+## Bounded proposal
+
+The proposal adopts the independently reviewed candidate for
+`packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts`.
+The original-request precondition is
+`982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a`;
+the proposed complete file has SHA256
+`436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6`.
+
+The change addresses the actual native ESLint `require-await` failure by
+returning explicit promises from the page-close mock. Ordinal zero still returns
+a rejected promise with the identical captured Error. Other ordinals still
+return a promise fulfilled with `undefined`. The mock does not throw
+synchronously. The only other change is canonical whitespace wrapping of the
+existing `EISDIR` assertion chain.
+
+An exact whole-file comparison verifies that these two replacements account
+for every changed byte. All **15 test cases**, assertion operations, cleanup
+checks, error identities and failure expectations remain intact. No production
+runtime source, gate, controller, task catalog or threshold is changed.
+
+The first provider response is already present in this request. Its minor
+changeset, documentation scope section, canonical beta warning, all 24 example
+bodies and four security fixtures remain unchanged. The original orchestration
+module paths, grammar budgets, bundle budget and production infrastructure are
+preserved.
+
+## Diagnostic assessment
+
+Native quality attempt 1 recorded ten preceding gate passes and then a quality
+command failure with `timedOut: true`, exit code 1, and empty output. It produced
+no quality report. Those earlier gates do not establish completion of the
+quality matrix, quality phase or 39-task production qualification.
+
+The exact request provides no per-cell or per-stage timing that identifies a
+production defect. The independent source review identifies possible costs in
+fresh-context loading, native paint intersections, geometry/contrast work and
+axe/cleanup, while explicitly establishing no culprit. The unchanged
+300,000-millisecond controller budget and stricter 240-second task budget both
+remain applicable. The integrator owns the bounded timing diagnosis. No
+speculative production optimization is included in this proposal.
+
+The native state records one consumed quality attempt and pending attempt 2;
+the five-attempt cumulative limit is unchanged. This is the existing pending
+request, not a reset or a completed-checkpoint reopening.
+
+## Focused evidence and limits
+
+The native Lint RED is independently retained at run `53280807670`, job
+`165002860907`: one `require-await` error at the original mock. The receipt and
+original log hashes were verified in this task. That source failure predates
+the proposed candidate.
+
+A fresh focused Node check evaluated the original and candidate callbacks for
+ordinals 0, 1 and 24, confirming Promise return, no synchronous throw, exact
+rejection identity and fulfilled `undefined`. It also verified the complete
+two-replacement diff and retention of all 15 cases. It did not execute the
+native Vitest suite or provide a native Lint GREEN.
+
+The exact unchanged `parseWorkerResponse` and `assertAllowedPath` function
+bodies from the real worker accepted the one-file response and its exact
+original-request precondition. Node's built-in TypeScript stripping was used
+to evaluate those functions without applying files or running the controller.
+Both the full-worker and extracted-function hashes are in the receipt.
+
+This task ran no native gates, browser matrix, security payload, build, package
+installation or Git operation and made no receiving-checkout edit. Source
+checks and the callback probe are bounded evidence, not phase or production
+acceptance. Independent native qualification remains required.
+
+## Artifact index
+
+| Artifact | Purpose |
+| --- | --- |
+| `response-proposal.json` | Exact full-file worker response |
+| `completion-provenance.json` | This provider attempt's actual timestamps, identities, receipts and limitations |
+| `received-observation.json` | First observed receipt time for this new request |
+| `source-manifest.json` | All 61 original hashes and receiving-byte comparisons |
+| `assessed-files.json` | Current-file assessment scope and disposition |
+| `context-source-hashes.json` | Applicable context and native worker source identities |
+| `request-diagnostics-assessment.json` | Exact new request failure and prior native report summary |
+| `external-evidence-identities.json` | Separate attribution for the independent candidate review and native Lint RED |
+| `preservation-check.json` | Canonical snippets, beta warning, paths, budgets and attempts retained |
+| `proposal.diff` | Review-only two-replacement diff |
+| `check-lint-repair.mjs` | Bounded whole-file and Promise-semantics verification |
+| `lint-repair-check.log` / `lint-repair-check.receipt.json` | Actual focused check results |
+| `validate-worker-response.mjs` | Exact native worker function validation |
+| `worker-contract.log` / `worker-contract.receipt.json` | Actual response/path/precondition check results |
+| `request-files/` | This request's original 61 complete files |
+| `candidate-files/` | The reviewed complete test-file candidate |

@@ -1,0 +1,308 @@
+{
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "currentFiles": [
+    {
+      "path": ".build/jsonSchema.ts",
+      "expected": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+      "actual": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+      "expected": "05fd89ada3b4b1afbdf6913e0c253c057e20d104d8d667e01014fa48ea52f081",
+      "actual": "05fd89ada3b4b1afbdf6913e0c253c057e20d104d8d667e01014fa48ea52f081",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.chevrotain.ts",
+      "expected": "2036cf116eb644775e37496073222bbc4611acd1e6725a2606aacc4d92e3571f",
+      "actual": "2036cf116eb644775e37496073222bbc4611acd1e6725a2606aacc4d92e3571f",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.errors.ts",
+      "expected": "c5fe653b728d688b855eb74951032a5eaf3fb56d2b31eccc39621d7cfd6336a8",
+      "actual": "c5fe653b728d688b855eb74951032a5eaf3fb56d2b31eccc39621d7cfd6336a8",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts",
+      "expected": "48e92d96c40f9e81bd8c267955e016049277f53fed48a069c755cc1d69201066",
+      "actual": "48e92d96c40f9e81bd8c267955e016049277f53fed48a069c755cc1d69201066",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.ts",
+      "expected": "c2e95d2f15ce74cb00a26eb30754e0a96ffd4f5dde515b34243ffef0fba11f5c",
+      "actual": "c2e95d2f15ce74cb00a26eb30754e0a96ffd4f5dde515b34243ffef0fba11f5c",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+      "expected": "08b09c334536c86350293fa4ffaa15e63824f586dfc8793accd3ffa0e7999fae",
+      "actual": "08b09c334536c86350293fa4ffaa15e63824f586dfc8793accd3ffa0e7999fae",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+      "expected": "aca0922c04ae1c1a98ecf1b75461ef0723c82ca7b26980373656694361ef6650",
+      "actual": "aca0922c04ae1c1a98ecf1b75461ef0723c82ca7b26980373656694361ef6650",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.tokens.ts",
+      "expected": "09c87f0956042298d433cc3a1927262ed6cc4322f656123ac96fcdb633614f59",
+      "actual": "09c87f0956042298d433cc3a1927262ed6cc4322f656123ac96fcdb633614f59",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
+      "expected": "5f254df0e575f10c66e821a11ce0754a1d44a8504bf8b1d751f571459318c21b",
+      "actual": "5f254df0e575f10c66e821a11ce0754a1d44a8504bf8b1d751f571459318c21b",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseAst.ts",
+      "expected": "5a9f8b98a65253e86bee44348cbef312f717ec94b4c8c8a932e2f6bc3ec5b406",
+      "actual": "5a9f8b98a65253e86bee44348cbef312f717ec94b4c8c8a932e2f6bc3ec5b406",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts",
+      "expected": "b5c7610c8563713cc8f2973b3a6c020df61617311cfd4c031b45f05d3b6e11d8",
+      "actual": "b5c7610c8563713cc8f2973b3a6c020df61617311cfd4c031b45f05d3b6e11d8",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.ts",
+      "expected": "c2b98cfa609a0dabec407ccce4b3310779676ab9ac4332e07e3e7a8253ce6245",
+      "actual": "c2b98cfa609a0dabec407ccce4b3310779676ab9ac4332e07e3e7a8253ce6245",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+      "expected": "c238f6205b2cbe1817b57652811b8cafab3efe2bcc759c3c0cb6a79289595948",
+      "actual": "c238f6205b2cbe1817b57652811b8cafab3efe2bcc759c3c0cb6a79289595948",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/styles.ts",
+      "expected": "f59e061a502db8907ab4c9fc7dba720cf200b49190c587409353b67788fdf708",
+      "actual": "f59e061a502db8907ab4c9fc7dba720cf200b49190c587409353b67788fdf708",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+      "expected": "a177de5cd8c9488599c72e702974c74ea1d89f89c815021da932c75a3f48362c",
+      "actual": "a177de5cd8c9488599c72e702974c74ea1d89f89c815021da932c75a3f48362c",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+      "expected": "eef23d76d9f2fde66e8b313f50c10568b459444f114d6e35d6e648f9a7d5616e",
+      "actual": "eef23d76d9f2fde66e8b313f50c10568b459444f114d6e35d6e648f9a7d5616e",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+      "expected": "6a40a1683fbdb955397c3aea60236619004b8861f9073cb9fd8a84add0755651",
+      "actual": "6a40a1683fbdb955397c3aea60236619004b8861f9073cb9fd8a84add0755651",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+      "expected": "6a3fb7e8568c813c3d1e5cfd992f3acf7df6cd5580f716e929d13f18591381e9",
+      "actual": "6a3fb7e8568c813c3d1e5cfd992f3acf7df6cd5580f716e929d13f18591381e9",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+      "expected": "401c572e58b311a075d31e7c480bb383e2a82fdb45ebd4bba008079e207b1c69",
+      "actual": "401c572e58b311a075d31e7c480bb383e2a82fdb45ebd4bba008079e207b1c69",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+      "expected": "2a51e44fc3b94e296bada147c98e77e50c797a08ff85a35200b5c81fb8567283",
+      "actual": "2a51e44fc3b94e296bada147c98e77e50c797a08ff85a35200b5c81fb8567283",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+      "expected": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+      "actual": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+      "expected": "451c1d2f51444e0bccbc604285d85b83447b4cd7c0e4df8183ce2f9bd98494bc",
+      "actual": "451c1d2f51444e0bccbc604285d85b83447b4cd7c0e4df8183ce2f9bd98494bc",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+      "expected": "91dd372fc07171159b6729ab1b26c0df4043fda5f47380213441b0aefad7496b",
+      "actual": "91dd372fc07171159b6729ab1b26c0df4043fda5f47380213441b0aefad7496b",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+      "expected": "8566d22d87d2918e9d236b284918e064d9dfb5139952b1d7c85221052ee5c5d8",
+      "actual": "8566d22d87d2918e9d236b284918e064d9dfb5139952b1d7c85221052ee5c5d8",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+      "expected": "fb534a7ab4077c10b595f79edb7e9271adfe1e4ca9a0a9cffa2ce42097b7df1e",
+      "actual": "fb534a7ab4077c10b595f79edb7e9271adfe1e4ca9a0a9cffa2ce42097b7df1e",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+      "expected": "f52dd20d0e6c0088cc713c471b92c40c9891e8374d0789f99baf10e9ecdf146d",
+      "actual": "f52dd20d0e6c0088cc713c471b92c40c9891e8374d0789f99baf10e9ecdf146d",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+      "expected": "685d73769417b27fea7149f8710828c5f0edac757eca73bbc9d9774a7e4ea8bb",
+      "actual": "685d73769417b27fea7149f8710828c5f0edac757eca73bbc9d9774a7e4ea8bb",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+      "expected": "9163fecdf288c3b6d77a9afe881a29c51d7f7e46eff6a4059c5a64dddc3a5903",
+      "actual": "9163fecdf288c3b6d77a9afe881a29c51d7f7e46eff6a4059c5a64dddc3a5903",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts",
+      "expected": "8598127cf98a3591e25c37c0f0f6dce5009571d9c3fd0b9274736a2241c3d486",
+      "actual": "8598127cf98a3591e25c37c0f0f6dce5009571d9c3fd0b9274736a2241c3d486",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+      "expected": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+      "actual": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+      "expected": "8731cb5ac992d99e1a2093fe635f1b414b528a15aa344cbffe6c92ef9b5dae51",
+      "actual": "8731cb5ac992d99e1a2093fe635f1b414b528a15aa344cbffe6c92ef9b5dae51",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "expected": "8eddb96bd36af21dcc8cfd1b64caf5d9874bc91545132fb2cebd502bbfaeb7d0",
+      "actual": "8eddb96bd36af21dcc8cfd1b64caf5d9874bc91545132fb2cebd502bbfaeb7d0",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/model.ts",
+      "expected": "c963d3e1878d16238d7efcf625839d3db5960b354c6853b0a0579180f95737ba",
+      "actual": "c963d3e1878d16238d7efcf625839d3db5960b354c6853b0a0579180f95737ba",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+      "expected": "d40dd737170f76daad58c40797e3b54897c0fdeacaad9ee0d163de976f079c7b",
+      "actual": "d40dd737170f76daad58c40797e3b54897c0fdeacaad9ee0d163de976f079c7b",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+      "expected": "5fdebd16f2b5b278e2344ff4d5d58295bc6c26dc477a2abb094cace952ba8661",
+      "actual": "5fdebd16f2b5b278e2344ff4d5d58295bc6c26dc477a2abb094cace952ba8661",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+      "expected": "af8710c266c7341e35da0f4d13c0c828d4a8276388d80a138d911be042883eac",
+      "actual": "af8710c266c7341e35da0f4d13c0c828d4a8276388d80a138d911be042883eac",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+      "expected": "bfafdb2fae3bb1a645fff07ddb0d006c63119bddb4629e52232d7ce5877d10de",
+      "actual": "bfafdb2fae3bb1a645fff07ddb0d006c63119bddb4629e52232d7ce5877d10de",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts",
+      "expected": "ff29fec2d92a76bdb7acd73a0f9a0e18f730efaa96e4f72b81694d62a0729677",
+      "actual": "ff29fec2d92a76bdb7acd73a0f9a0e18f730efaa96e4f72b81694d62a0729677",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+      "expected": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+      "actual": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+      "expected": "c11b71787542d8619d131d9687e5b61d3896492993f75e6ba5eee4fecd05edbb",
+      "actual": "c11b71787542d8619d131d9687e5b61d3896492993f75e6ba5eee4fecd05edbb",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+      "expected": "79afec5f744dcd0540ae4ab2dd3312c7efafb217cc6d6f71f2b8b657718d7163",
+      "actual": "79afec5f744dcd0540ae4ab2dd3312c7efafb217cc6d6f71f2b8b657718d7163",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorHollow.ts",
+      "expected": "a7a00c5c6cfb3fa8f916e1edfd665d03422421aa8a12d422afbabae18ada8188",
+      "actual": "a7a00c5c6cfb3fa8f916e1edfd665d03422421aa8a12d422afbabae18ada8188",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+      "expected": "6c0e9fbe5d70d845945fd08434d516763e72bac8445ea5b1e9c9926ff1925a9e",
+      "actual": "6c0e9fbe5d70d845945fd08434d516763e72bac8445ea5b1e9c9926ff1925a9e",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+      "expected": "e38f02ba5546111a4240a39408fdf7561067c1b50dfb25ccc1da7b772e78aece",
+      "actual": "e38f02ba5546111a4240a39408fdf7561067c1b50dfb25ccc1da7b772e78aece",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+      "expected": "85859c4be021e7367b613d9c854df5b45f7d430741869219b88df5ce75a80d98",
+      "actual": "85859c4be021e7367b613d9c854df5b45f7d430741869219b88df5ce75a80d98",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+      "expected": "c0c36af716ce97886b4db2fd98ec606ccf0ceb908572d6e517c67f1f1d79ee02",
+      "actual": "c0c36af716ce97886b4db2fd98ec606ccf0ceb908572d6e517c67f1f1d79ee02",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+      "expected": "d1d666f1c825923c5fe639af9eb482e7aa90b5b4223278f26adaad9afdea49f9",
+      "actual": "d1d666f1c825923c5fe639af9eb482e7aa90b5b4223278f26adaad9afdea49f9",
+      "matches": true
+    },
+    {
+      "path": "packages/mermaid/src/schemas/config.schema.yaml",
+      "expected": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977",
+      "actual": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977",
+      "matches": true
+    }
+  ],
+  "styleguides": [
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "matches": true
+    }
+  ],
+  "changedRequestInputs": 0,
+  "note": "After root installed-harness, source-guard and separate skill-reference repairs; no provider implementation applied"
+}

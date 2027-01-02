@@ -1,0 +1,12 @@
+{
+  "observedAt": "2027-01-02T11:19:51.932487+00:00",
+  "actualTaskName": "/root/quality_provider2",
+  "kind": "actual-followup-provider-invocation",
+  "requestId": "49cadf125b2c4371bb46d8afc7f57d3b",
+  "requestSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+  "providerReportedFirstObservedAt": "2027-01-02T11:19:01Z",
+  "model": "GPT-6 Astra Pro",
+  "modelRevision": null,
+  "noControllerOrPublication": true,
+  "scope": "Production response against62 current preimages; root owns shared harness; original quality attempt3 of5."
+}

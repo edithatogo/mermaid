@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/quality4_receiving_audit",
+  "reviewedAt": "2027-01-02T13:35:49.371520+00:00",
+  "verdict": "APPROVED_FOR_SHARED_CORRECTION_PUBLICATION; native full-checkpoint and production acceptance still required",
+  "scope": "Independent read-only review of the two frozen test corrections; root remains sole integration writer.",
+  "sourceIndex": {
+    "path": "evidence/shared-browser-native-repair-20270102/source-index.json",
+    "bytes": 520,
+    "sha256": "099991306a91236cad3dd48ed183a7dd9cdaccd92cf27d319ffbdd66883a3cbe"
+  },
+  "parent": "b5b414fabab0c12b9725283c60fd96aaecb7c67b",
+  "files": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality.test.ts",
+      "bytes": 15013,
+      "sha256": "6f9219a8c61cc2483a79c52c7d489307601d67967510e6285ed6b110441acd30"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "bytes": 16868,
+      "sha256": "2f13abbfa1d277ac0d298a14c2f7b010a7623663d1ad4d883a7d9d10b30577b2"
+    }
+  ],
+  "checks": {
+    "exactLegacyNineFixtureGeometryEqualityPreserved": true,
+    "allEarlierOwnerClippingAndOverlapAssertionsUnchanged": true,
+    "onlyNewMetadataFieldsSeparatedFromLegacyProjection": [
+      "capture",
+      "handDrawnSeed"
+    ],
+    "newAssertions": [
+      "report and per-fixture seed 42",
+      "all nine fixture/source/look/theme identities",
+      "exact per-fixture capture paths",
+      "retained capture manifest equality",
+      "retained SVG and sample byte lengths",
+      "retained SVG and sample SHA-256"
+    ],
+    "markerChangeExactlyOneEquivalentNumericRegexReplacement": true,
+    "catalogueAndAcceptancePredicatesUnchanged": true,
+    "providerPreimagesUnchanged": 62,
+    "sourceFilesMatchFrozenCandidateFormatTypecheckAndNativeReceipts": true
+  },
+  "nativeFocusedExecution": {
+    "executor": "root existing local Chromium 159 runtime; independently inspected retained receipts and test report",
+    "total": 60,
+    "passed": 60,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "typecheckExitCode": 0,
+    "receipts": {
+      "format": {
+        "path": "evidence/shared-browser-native-repair-20270102/format.receipt.json",
+        "bytes": 994,
+        "sha256": "e81679587bbcf32addd11014f168146bcf797b52ddc30ab51bce5c65cdb717c5"
+      },
+      "typecheck": {
+        "path": "evidence/shared-browser-native-repair-20270102/typecheck.receipt.json",
+        "bytes": 922,
+        "sha256": "d8e22a824c9a03a4415ab17ade3f10c25a4c04fa1e179fe2ad084d5a81fb6370"
+      },
+      "native-green": {
+        "path": "evidence/shared-browser-native-repair-20270102/native-green.receipt.json",
+        "bytes": 1469,
+        "sha256": "ff255a3bd10c4892e1a6d8b651437e48610c7f9ff3763552eeeb22ae320b8708"
+      },
+      "nativeResult": {
+        "path": "evidence/shared-browser-native-repair-20270102/native-green.results.json",
+        "bytes": 21388,
+        "sha256": "ef89adb709f87a1e6d3ddb3170356bd12c3e17c130402956ea7a398b6b96f2ac"
+      },
+      "nativeStdout": {
+        "path": "evidence/shared-browser-native-repair-20270102/native-green.stdout.log",
+        "bytes": 1206,
+        "sha256": "f701d66a2db1ffc024225283a3f5f0fa1a86aafc03a3e327c5df7222d75bb566"
+      },
+      "nativeStderr": {
+        "path": "evidence/shared-browser-native-repair-20270102/native-green.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "nativeRedEvidence": {
+    "pushRun": 53303807930,
+    "pushArtifact": {
+      "path": "evidence/shared-browser-native-audit-20270102/native/53303807930/original-installed.zip",
+      "bytes": 70522,
+      "sha256": "d70b2757e53962d7f2e8951268989d08edae27b04e35652e1e9a780c5e10ab5d"
+    },
+    "prRun": 53303813858,
+    "prArtifact": {
+      "path": "evidence/shared-browser-native-audit-20270102/native/53303813858/original-installed.zip",
+      "bytes": 70502,
+      "sha256": "7ff8a46d165e5fbc4d21cccbcb263d10667c1008ca02aab5909de78cda65f9fa"
+    },
+    "prLog": {
+      "path": "evidence/shared-browser-native-audit-20270102/installed-pr-log.original.log",
+      "bytes": 147097,
+      "sha256": "8c49b9944eb83b5d940327108a0b73cb92f420c26bdcc5beb1a3f7c320c54e50"
+    },
+    "pushLog": {
+      "path": "evidence/shared-browser-native-audit-20270102/installed-push-log.original.log",
+      "bytes": 145724,
+      "sha256": "3b026895b29ae3c46abd08f514feb6b7fb1f0b709ae2f30fc815435ff62dc79b"
+    },
+    "lintLog": {
+      "path": "evidence/shared-browser-native-audit-20270102/lint-log.original.log",
+      "bytes": 74586,
+      "sha256": "f588ae1ad10420e2ae3f11cc8858b133db9b625a942ee8f6ad71c30f85dc62c5"
+    }
+  },
+  "limits": [
+    "No GitHub full-suite or lint success on these corrected bytes yet.",
+    "No production geometry/matrix or all-39 acceptance is established.",
+    "No provider production source, response or control was modified by this review."
+  ],
+  "findings": []
+}

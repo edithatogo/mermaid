@@ -1,0 +1,1765 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-02T12:00:53.104Z",
+      "finishedAt": "2027-01-02T12:01:01.529Z",
+      "diagnostics": [],
+      "measurements": {
+        "fixtures": [
+          {
+            "fixture": "01-basic-use-cases",
+            "nodes": 5,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Administrator",
+              "Browse catalog",
+              "Place order"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 4
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "nodes": 9,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "edges": 6,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "nodes": 5,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Process payment",
+              "Apply coupon",
+              "Admin",
+              "Person"
+            ],
+            "edges": 4,
+            "approximatedOutlines": 5
+          },
+          {
+            "fixture": "03-actor-variants",
+            "nodes": 6,
+            "labels": 8,
+            "labelTexts": [
+              "Manage catalog",
+              "Awesome actor",
+              "Icon actor",
+              "?",
+              "Missing icon fallback",
+              "?",
+              "Normal actor",
+              "Hollow actor"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 6
+          },
+          {
+            "fixture": "08-json-table",
+            "nodes": 3,
+            "labels": 16,
+            "labelTexts": [
+              "Inspect payload",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 2
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "nodes": 4,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "edges": 3,
+            "approximatedOutlines": 3
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "nodes": 4,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 4
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
+        "reportedGate": "svg-geometry"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-02T12:01:02.203Z",
+      "finishedAt": "2027-01-02T12:03:26.949Z",
+      "diagnostics": [
+        {
+          "code": "INVALID_COMPOSITE_GEOMETRY",
+          "message": "Composite nodes require real visible painted parts with finite geometry and bounded sampling; an enclosing polygon cannot substitute for their paint.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "node": "Manage",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "LABEL_OVERFLOW",
+          "message": "An internal composite-node label must fit one actual filled part.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "label": "label-3",
+            "node": "Manage",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-0",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-1",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-2",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-3",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-4",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-5",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-6",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_CONTRAST",
+          "message": "A compound fill or its contour envelope only partly covers the measured label.",
+          "details": {
+            "label": "label-7",
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "NO_CONTRAST_SAMPLES",
+          "message": "No nonempty text labels were measured.",
+          "details": {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "06-uml-relationships",
+            "edge": "usecase-conductor_06-uml-relationships_handDrawn_dark-edge-1",
+            "end": "source",
+            "node": "Checkout",
+            "point": {
+              "x": 507.7967969487556,
+              "y": 219.66427352945743
+            },
+            "distancePx": 2.033283940686923,
+            "requiredCorrectionPx": 0.033283940686922975,
+            "nearestPerimeter": {
+              "x": 505.11454102683007,
+              "y": 219.73746961992154
+            },
+            "deltaPx": {
+              "x": -2.6822559219255595,
+              "y": 0.07319609046410847
+            },
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_DRIFT",
+          "message": "Edge endpoint is more than two pixels from its node perimeter.",
+          "details": {
+            "fixture": "09-business-and-stereotypes",
+            "edge": "usecase-conductor_09-business-and-stereotypes_handDrawn_dark-edge-1",
+            "end": "target",
+            "node": "Quote",
+            "point": {
+              "x": 165.82678764292578,
+              "y": 196.8217382614006
+            },
+            "distancePx": 2.202245826103173,
+            "requiredCorrectionPx": 0.202245826103173,
+            "nearestPerimeter": {
+              "x": 168.38291114337684,
+              "y": 195.55628538883235
+            },
+            "deltaPx": {
+              "x": 2.556123500451065,
+              "y": -1.265452872568261
+            },
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "EDGE_ENDPOINT_UNCERTAIN",
+          "message": "Endpoint lies within the outline error envelope at the two-pixel acceptance boundary.",
+          "details": {
+            "fixture": "02-system-boundaries",
+            "edge": "usecase-conductor_02-system-boundaries_handDrawn_forest-edge-3",
+            "end": "source",
+            "node": "Order",
+            "distancePx": 1.9855520845329109,
+            "approximationErrorPx": 0.02469298096331181,
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        }
+      ],
+      "measurements": {
+        "browserVersion": "159.0.8154.6",
+        "security": {
+          "categories": {
+            "html": true,
+            "javascriptUrl": true,
+            "prototype": true
+          },
+          "outcomes": [
+            {
+              "securityLevel": "strict",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            },
+            {
+              "securityLevel": "loose",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 3,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            }
+          ],
+          "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+        },
+        "cells": [
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Browse catalog",
+              "Customer",
+              "Place order"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 12.400483244911284,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Process payment",
+              "Apply coupon",
+              "Admin",
+              "Person"
+            ],
+            "minimumContrast": 15.94588770863576,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Manage catalog",
+              "Awesome actor",
+              "Icon actor",
+              "?",
+              "Missing icon fallback",
+              "?",
+              "Normal actor",
+              "Hollow actor"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Browse catalog",
+              "Customer",
+              "Place order",
+              "Administrator"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Checkout",
+              "Admin",
+              "Apply coupon",
+              "Process payment",
+              "Person"
+            ],
+            "minimumContrast": 5.349398888896999,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Icon actor",
+              "?",
+              "Normal actor",
+              "Awesome actor",
+              "Hollow actor",
+              "Missing icon fallback",
+              "?",
+              "Manage catalog"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "minimumContrast": 7.867507073708571,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Customer",
+              "Place order",
+              "Browse catalog"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Apply coupon",
+              "Person",
+              "Admin",
+              "Process payment",
+              "Checkout"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Hollow actor",
+              "Icon actor",
+              "?",
+              "Normal actor",
+              "Awesome actor",
+              "Manage catalog",
+              "Missing icon fallback",
+              "?"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Analyst",
+              "Inspect payload",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Broker",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "International account review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Administrator",
+              "Customer",
+              "Place order",
+              "Browse catalog"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 12.315121413949878,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Person",
+              "Process payment",
+              "Admin",
+              "Checkout",
+              "Apply coupon"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Manage catalog",
+              "Missing icon fallback",
+              "?",
+              "Hollow actor",
+              "Normal actor",
+              "Icon actor",
+              "?",
+              "Awesome actor"
+            ],
+            "minimumContrast": 10.88977979803735,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Analyst",
+              "Inspect payload",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Broker",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Place order",
+              "Browse catalog",
+              "Administrator"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Support agent",
+              "Customer"
+            ],
+            "minimumContrast": 12.400483244911284,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Process payment",
+              "Checkout",
+              "Apply coupon",
+              "Person"
+            ],
+            "minimumContrast": 15.94588770863576,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 0,
+            "labelTexts": [
+              "Normal actor",
+              "Icon actor",
+              "?",
+              "Manage catalog",
+              "Awesome actor",
+              "Missing icon fallback",
+              "?",
+              "Hollow actor"
+            ],
+            "minimumContrast": null,
+            "violations": 11,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Prepare quote",
+              "«Core»",
+              "Sales agent",
+              "«Employee»",
+              "Broker"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Browse catalog",
+              "Customer",
+              "Administrator",
+              "Place order"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Apply coupon",
+              "Checkout",
+              "Admin",
+              "Person",
+              "Process payment"
+            ],
+            "minimumContrast": 5.349398888896999,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Missing icon fallback",
+              "?",
+              "Awesome actor",
+              "Manage catalog",
+              "Normal actor",
+              "Hollow actor",
+              "Icon actor",
+              "?"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Inspect payload"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»",
+              "Broker"
+            ],
+            "minimumContrast": 8.440016937194008,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 7.867507073708571,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Customer",
+              "Administrator",
+              "Browse catalog",
+              "Place order"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Apply coupon",
+              "Person",
+              "Checkout",
+              "Process payment"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Normal actor",
+              "Missing icon fallback",
+              "?",
+              "Hollow actor",
+              "Manage catalog",
+              "Awesome actor",
+              "Icon actor",
+              "?"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Analyst",
+              "Inspect payload"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»",
+              "Broker"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "International account review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "01-basic-use-cases",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Manage catalog",
+              "Place order",
+              "Browse catalog",
+              "Customer",
+              "Administrator"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "02-system-boundaries",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 9,
+            "labelContainers": 0,
+            "labels": 9,
+            "labelTexts": [
+              "Storefront",
+              "Browse products",
+              "Place order",
+              "Track order",
+              "Admin Panel",
+              "Process orders",
+              "Handle returns",
+              "Customer",
+              "Support agent"
+            ],
+            "minimumContrast": 12.315121413949878,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "06-uml-relationships",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 5,
+            "labelContainers": 0,
+            "labels": 7,
+            "labelTexts": [
+              "«include»",
+              "«extend»",
+              "Admin",
+              "Apply coupon",
+              "Person",
+              "Checkout",
+              "Process payment"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "03-actor-variants",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 6,
+            "labelContainers": 0,
+            "labels": 8,
+            "labelTexts": [
+              "Normal actor",
+              "Missing icon fallback",
+              "?",
+              "Hollow actor",
+              "Manage catalog",
+              "Awesome actor",
+              "Icon actor",
+              "?"
+            ],
+            "minimumContrast": 10.88977979803735,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "08-json-table",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 3,
+            "labelContainers": 0,
+            "labels": 16,
+            "labelTexts": [
+              "Analyst",
+              "Payload",
+              "2",
+              "second in source",
+              "1",
+              "first after 2",
+              "colors",
+              "Red",
+              "Green",
+              "address.city",
+              "Oslo",
+              "items[0].name",
+              "Book",
+              "empty",
+              "{}",
+              "Inspect payload"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "09-business-and-stereotypes",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 6,
+            "labelTexts": [
+              "«Record»Archive quote",
+              "Sales agent",
+              "«Employee»",
+              "Prepare quote",
+              "«Core»",
+              "Broker"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-and-unicode-labels",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labelContainers": 0,
+            "labels": 5,
+            "labelTexts": [
+              "Réviser le catalogue — Δοκιμή — 注文",
+              "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+              "Customer account administrator responsible for international catalogue access and scheduled order management",
+              "Zoë — Αθήνα — 東京",
+              "International account review"
+            ],
+            "minimumContrast": 12.63465434445799,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          }
+        ],
+        "expectedCells": 56,
+        "bundle": {
+          "baseline": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "candidate": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "d1efc87ee51758a05e8c77b16b6209a8c6d40c07:inputs-sha256:7335bb0a5b30742dc24a43c69b18841107d30903b17b9bc82b08b214c7bba74d",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "previousBytes": 755325,
+          "currentBytes": 754448,
+          "addedBytes": -877,
+          "strictBudgetBytes": 500,
+          "diagramChunks": [
+            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs"
+          ],
+          "detectorChunks": [
+            "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+          ],
+          "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+        },
+        "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+        "reportedGate": "quality-matrix"
+      }
+    }
+  ]
+}

@@ -608,7 +608,7 @@ async function registeredProductionFixture(root: string): Promise<string> {
   await put(
     root,
     'packages/mermaid/src/diagram-api/diagram-orchestration.ts',
-    "import { sample } from '../diagrams/sample/sampleDetector.js';\nregisterLazyLoadedDiagrams(sample);\n"
+    "import { sample } from '../diagrams/sample/sampleDetector.js';\nimport { registerLazyLoadedDiagrams } from './detectType.js';\nregisterLazyLoadedDiagrams(sample);\n"
   );
   await fixtureCommit(root);
   return mustRun('git', ['rev-parse', 'HEAD'], root);
@@ -1590,6 +1590,32 @@ describe('State records, resume integrity and source evidence', () => {
       /^diagram_sample_20261119_[\da-f]{8}$/
     );
     expect(() => trackId('../sample', 'A graph.', new Date())).toThrow();
+  });
+  it.each([
+    {
+      caseName: 'invalid diagram name',
+      name: '../sample',
+      spec: 'A graph.',
+      message: 'Use a 2–40 character lowercase diagram id',
+    },
+    {
+      caseName: 'blank specification',
+      name: 'sample',
+      spec: ' \t\n',
+      message: 'Specification must contain 1–32000 characters.',
+    },
+    {
+      caseName: 'oversized specification',
+      name: 'sample',
+      spec: 'x'.repeat(32001),
+      message: 'Specification must contain 1–32000 characters.',
+    },
+  ])('validates $caseName before resume filesystem work', async ({ name, spec, message }) => {
+    const root = await temporary();
+    await expect(
+      orchestrate({ root, name, spec, resume: 'diagram_sample_20261119_abcd1234' })
+    ).rejects.toThrow(message);
+    expect(await readdir(root)).toEqual([]);
   });
   it('allows recorded failed-stage work to resume but rejects later changes', async () => {
     const root = await temporary();

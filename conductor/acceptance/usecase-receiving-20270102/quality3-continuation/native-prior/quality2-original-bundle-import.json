@@ -1,0 +1,10 @@
+{
+  "observedAt": "2027-01-02T11:17:40.625176+00:00",
+  "repository": "/workspace/scratch/da2dcf43800f/mermaid-integrator",
+  "originalBundleSha256": "e974fdab47b24366021f832c7e5673a321a24a4c6b4281812e4e5ff789e19c0f",
+  "externalPrerequisite": "fb6f75195bfced90d402dfc6bb8260d7cb960c42",
+  "nativeHead": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "originalObjectsImported": true,
+  "checkoutMoved": false,
+  "bundleVerification": "The bundle contains this ref:\n31b7a215509199064f49803b55b1a4914423dfb8 HEAD\nThe bundle requires this ref:\nfb6f75195bfced90d402dfc6bb8260d7cb960c42 \nThe bundle uses this hash algorithm: sha1\n/workspace/scratch/da2dcf43800f/native-53288564193/extracted/source-checkpoint.bundle is okay\n"
+}

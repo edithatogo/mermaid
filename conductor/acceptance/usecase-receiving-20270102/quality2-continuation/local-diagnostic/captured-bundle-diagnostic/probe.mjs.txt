@@ -1,0 +1,12 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {auditBundle,eagerClosure} from '/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts';
+const root='/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving';
+const manifest=JSON.parse(await readFile(root+'/packages/mermaid/src/diagrams/usecase/validation/manifest.json','utf8'));
+const result=await auditBundle(root,manifest.bundle);
+const candidate=JSON.parse(await readFile(root+'/'+manifest.bundle.candidate,'utf8'));
+const eager=eagerClosure(candidate);
+const helperChunks=Object.entries(candidate.outputs).filter(([,x])=>x.modules.includes('packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts')).map(([name])=>({name,eager:eager.has(name)}));
+const report={diagnosticOnly:true,source:'7e7281deb54c42befae81e3c0e4cdb0dd42f7823',nativeRuntimeRun:53280807623,...result,helperChunks};
+await writeFile(process.argv[2],JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report));
+process.exitCode=result.diagnostics.length?1:0;

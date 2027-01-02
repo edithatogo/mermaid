@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2027-01-02T13:01:14.164970+00:00",
+  "reviewer": "/root",
+  "status": "ready_for_integration_after_independent_panel",
+  "scope": "Shared marker sampler precision only; no production diagram acceptance",
+  "baseCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "sourceBindings": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "previousSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+      "candidateSha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+      "candidateBytes": 87705
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "previousSha256": "fb3033e4e42a274a29cff2e7ff918ad2679c77732818b7cadd535d89a9942dad",
+      "candidateSha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a",
+      "candidateBytes": 16872
+    }
+  ],
+  "original30MarkerTestsBytePreserved": true,
+  "nativeRegressions": {
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "frozenCaptures": 8,
+  "allFrozenCapturesHaveNoUnsupportedMarkers": true,
+  "existingNodesLabelsEdgePathsAndMeasuredMarkerPartsPreserved": true,
+  "acceptanceCoresUnchanged": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0"
+    }
+  ],
+  "findings": [],
+  "assessment": [
+    "Analytic region construction, clipping, support ordering and selected support remain unchanged.",
+    "Returned terminal is a browser-painted witness inside the marker viewport. The full Euclidean screen displacement from the selected support is added to the existing paint approximation bound.",
+    "The total bound remains finite and at most 0.1 CSS pixels; larger uncertainty still fails. The two-pixel endpoint decision and error propagation in geometry-core are unchanged.",
+    "Fixed inward fractions do not substitute another lateral terminal or drop marker paint. A negative native regression rejects witnesses outside the original error envelope.",
+    "Old marker-final-typecheck receipt exits2 and uses an earlier source; corrected receipts bind the actual cf935 candidate and retain that failure.",
+    "Production endpoint drifts in frozen earlier captures remain failures, and final native qualification is still required."
+  ],
+  "receipts": [
+    {
+      "path": "evidence/native-quality4-marker-diagnosis-20270102/marker-corrected-green.receipt.json",
+      "sha256": "c5be43b7c1e080b287bb06b538768ca57f09239f3a29a2c757afa344d0c860e2"
+    },
+    {
+      "path": "evidence/native-quality4-marker-diagnosis-20270102/marker-corrected-typecheck.receipt.json",
+      "sha256": "413b16491f6a4591e320c2e92bdc8d4fe2925b4d15dfb173f953dab3c4043d09"
+    },
+    {
+      "path": "evidence/native-quality4-marker-diagnosis-20270102/marker-corrected-format.receipt.json",
+      "sha256": "70762cda8e7e21ba4dcfdf18b3271285b5bac4936319bb35908947ed004ca80e"
+    }
+  ]
+}

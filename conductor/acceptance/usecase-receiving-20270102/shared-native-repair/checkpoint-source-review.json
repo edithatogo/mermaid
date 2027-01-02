@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/quality4_receiving_audit",
+  "observedAt": "2027-01-02T13:30:27.156313+00:00",
+  "scope": "Read-only shared checkpoint source binding, before native artifacts; no programme acceptance.",
+  "source": {
+    "repository": "edithatogo/mermaid",
+    "commit": "b5b414fabab0c12b9725283c60fd96aaecb7c67b",
+    "tree": "8bf5fabc457c1f0ce08e58ad8e2dfee9ea8d5734",
+    "parent": "3bb0aed401635ac7e41e722aee96143624e52cb2"
+  },
+  "changes": {
+    "total": 185,
+    "reviewedSharedFiles": 14,
+    "evidenceAndRecords": 171,
+    "otherPaths": [
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/README.md",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/delivery/library-receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/delivery/package-receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/diagnosis/dom-order-scope.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/diagnosis/endpoint-numerical-diagnosis.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/diagnosis/manage-artifact-sha256-index.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/diagnosis/manage-diagnosis.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/diagnosis/primitive-browser-binding.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/diagnosis/seed-repeat-comparison.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/diagnosis/seed-repeat-difference-analysis.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/integration.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/artifact-sha256-index.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/candidate.patch",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/first-marker-green.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/first-marker-green.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/first-marker-green.vitest.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/first-marker-typecheck.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/first-marker-typecheck.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-corrected-format.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-corrected-format.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-corrected-green.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-corrected-green.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-corrected-green.vitest.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-corrected-typecheck.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-corrected-typecheck.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-final-format.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-final-format.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-final-green.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-final-green.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-final-green.vitest.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-final-typecheck.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-final-typecheck.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-green.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-green.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-green.vitest.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-red-corrected.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-red-corrected.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-red-corrected.vitest.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-red.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-red.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-red.vitest.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-repair-report.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-typecheck.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/marker-typecheck.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/native-marker-candidate-replay.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/native-marker-candidate-replay.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/native-marker-candidate-replay.receipt.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/native-marker-execution.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/marker/native-marker-probe.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/predecessor/pr8-quality.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/predecessor/pr8-review.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retained-evidence.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/artifact-sha256-index.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/catalog-green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/catalog-green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/catalog-green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/catalog-preservation.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/catalog-red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/catalog-red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/catalog-red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/final-catalog-preservation.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/final-source-index.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/format.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/format.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/format.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/green.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/marker-binding-green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/marker-binding-green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/marker-binding-green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/marker-binding-red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/marker-binding-red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/marker-binding-red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-check.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-check.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-check.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-corrected.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-corrected.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-corrected.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-with-marker-check.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-with-marker-check.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-with-marker-check.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-with-marker.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-with-marker.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages-with-marker.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/pages.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/red.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/source-before.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/source-index.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/typecheck.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/typecheck.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/typecheck.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-and-catalog-format.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-and-catalog-format.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-and-catalog-format.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/retention/upload-red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/live-provider-acknowledgement.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/marker-checks.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/marker.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/pending-provider-request.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/retention-checks.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/retention-v1.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/retention.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/root-marker.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/reviews/seed.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-preservation-final.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-preservation.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/catalog-red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/contract-freeze.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-format.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-format.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-format.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-green.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-source-index.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-typecheck.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-typecheck.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/final-typecheck.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/format.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/format.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/format.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/green.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-green.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-green.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-green.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-green.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-red.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/range-red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/red.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/seed-range-correction.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/setup-red.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/setup-red.results.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/setup-red.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/setup-red.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/task-pages-check.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/task-pages-check.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/task-pages-check.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/task-pages.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/task-pages.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/task-pages.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/typecheck.json",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/typecheck.stderr.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/seed/typecheck.stdout.log",
+      "conductor/acceptance/usecase-receiving-20270102/shared-browser-repairs/source-index.json"
+    ]
+  },
+  "reviewedSharedIndex": {
+    "path": "evidence/quality4-shared-integration-20270102/source-index.json",
+    "sha256": "8789009949c70dbe065ce741038983922b64d5aa8f27af1024e20fa5010bdd26",
+    "files": [
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
+        "sha256": "24b6f673e1ec2aa114bc83e09ddd4a0eca0cfc475c1192273851d7bc577c93ec",
+        "bytes": 2629
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "sha256": "3842af31b5754d9463fb1dd18abd27b1f4bf9715134b65ade785ad25f87c8d0b",
+        "bytes": 8604
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+        "sha256": "ae7077ab65260fd4819519b8f3393d89700052fdb7b2c8984a4333685b67a33a",
+        "bytes": 15316
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+        "sha256": "9214d0e8b174b18bcd7e26e8add79c03b030dcb4545ce8ef00c64aff4c91f174",
+        "bytes": 3753
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+        "sha256": "ee52e55f351fd91605c4fe6c72e661746faa92346f7c61ee41b3a0f316b7c0e1",
+        "bytes": 12575
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+        "sha256": "aefdae917f53da19879a23ef59e2aab37c9687daec1cdccc2c5e955cd4b06e8c",
+        "bytes": 2702
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+        "sha256": "dc7c65b0b1fce13be18d98a86c591a127b295c99fd6fd828bcb1abc0e7262d48",
+        "bytes": 16659
+      },
+      {
+        "path": "conductor/task-catalog.json",
+        "sha256": "0ab629252791c6bf52020baf3a58e13130e37d42d9302576903cbd59586082a0",
+        "bytes": 100046
+      },
+      {
+        "path": "conductor/tasks/T03-10.md",
+        "sha256": "90998bc133d8c5a2ea352a0a3ba63aaa308265144627270edc5eed17560617e9",
+        "bytes": 11454
+      },
+      {
+        "path": "tests/test_production_target.py",
+        "sha256": "c790aa336e238b83b8c2e678c75c1d9613af1199853c5dc86604bd2ddbd4e2a9",
+        "bytes": 12935
+      },
+      {
+        "path": ".github/workflows/mermaid-conductor-acceptance.yml",
+        "sha256": "a5a79bc6619fda0b0880819a2f8d7751aecc4cb01b34ab43339bc14ffb6454e9",
+        "bytes": 19356
+      },
+      {
+        "path": "tests/test_synthesis_workflow.py",
+        "sha256": "5bc7dd068a5b3495e30166e6fe5dfed5ddededcf5a76d52283c374824bc17c18",
+        "bytes": 35464
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+        "bytes": 87705
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+        "sha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a",
+        "bytes": 16872
+      }
+    ]
+  },
+  "pendingProviderRequest": {
+    "id": "dd71dc2f2e324ffdbdb2fec126ca624f",
+    "sha256": "7124f35df90c2907f2f6480d9f94fb51cfe7a4c1984810dd677b9add1404a466",
+    "bytes": 798073,
+    "preimageCount": 62,
+    "allCommittedFilesExact": true,
+    "sharedPathsDisjoint": true,
+    "productionOrControlChanges": false
+  },
+  "unchangedGuards": [
+    {
+      "path": "conductor/synthesis-control.json",
+      "sha256": "49a3ac83f3d3cd2a0f405c4dc27a2d8167a46fdd259002445ca8cbc99cb5d7dd",
+      "bytes": 2611
+    },
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+      "bytes": 7663
+    },
+    {
+      "path": "conductor/code_styleguides/db-state-isolation.md",
+      "sha256": "1be17bfa2d4f5f8f49c44598dfefeae22cda4320846c6d7beb83dfac96c5159e",
+      "bytes": 2581
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+      "bytes": 52952
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "sha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05",
+      "bytes": 5912
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+      "bytes": 6799
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts",
+      "sha256": "61ae32f55bf43761bc2e80476ffc993ed900bbd3ebf8764813fb65567b2f6bae",
+      "bytes": 5251
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+      "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+      "bytes": 25807
+    },
+    {
+      "path": "scripts/conductor-agent-worker.py",
+      "sha256": "6a8e5affdcb60d7a4418f9aa072ff81afe705998df1917663a66c3920b6ae612",
+      "bytes": 11952
+    },
+    {
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "sha256": "63147da8b20f03e0e91c9799c63a6473a5266bcd16fa5e4302fa9bf1ab4aa980",
+      "bytes": 31678
+    }
+  ],
+  "originalInfrastructureContracts": {
+    "baseline": "33247f05f47633f23fcce7fa0c489fc497085911",
+    "count": 30,
+    "unchanged": true
+  },
+  "changedTaskContracts": [
+    "T03-10"
+  ],
+  "nativeSourceCheckoutAndAcceptance": "Await actual Actions logs and retained artifacts."
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-02T09:02:32.880082+00:00",
+  "reviewer": "workflow_review",
+  "scope": "Independent read-only review of NEW post-recovery examples type-boundary repair and T03-09 receipt binding. Source files were not edited; no compiler/test/build rerun or Git/GitHub mutation was performed by this reviewer.",
+  "sourceCommit": "26e60f10c7b397aa5f18f2154ef376097834ef4c",
+  "verdict": "Suitable for actual native validation; no blocking static finding in this bounded candidate. Not production or phase acceptance.",
+  "blockingFindings": [],
+  "nativeAcceptance": false,
+  "candidateManifest": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/candidate-manifest.json",
+    "sha256": "1233a5e17115fbdef372d69ecbe73a23f730871f99f635f58c56b5ac0840442a"
+  },
+  "candidatePatch": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-types-repair-recovered/candidate.patch",
+    "sha256": "f34bc60b55a9daeb76336eba1b618bffd1bbe011aa57dd1c6cbc25c954962148",
+    "includesNewBuildConfig": true
+  },
+  "sourceFiles": [
+    {
+      "path": ".build/types.ts",
+      "sha256": "0e5eeb2eff1cec6ad3666f2e8586a7c77e649a6dc86a7d954e10dc3a1db4d9a8",
+      "previousSha256": "2f093d094cdc1bc2308bc79014f2f4080b073f4df903ee99eb93907206331318",
+      "bytes": 1174,
+      "manifestHashMatches": true,
+      "manifestSizeMatches": true,
+      "preimageHashMatches": true,
+      "frozenCopyMatches": true
+    },
+    {
+      "path": "packages/examples/tsconfig.json",
+      "sha256": "bd88d6aa5c58b9b0611dbd577e75d9d4c2a2226054f557e2378a5e8829508c66",
+      "previousSha256": "1dcdd2c289706a8426aeb7668d66b4c31ab891a7445f592f74ffd0c3c610fb05",
+      "bytes": 258,
+      "manifestHashMatches": true,
+      "manifestSizeMatches": true,
+      "preimageHashMatches": true,
+      "frozenCopyMatches": true
+    },
+    {
+      "path": "packages/examples/tsconfig.build.json",
+      "sha256": "55cd2f3b24af8bb8912344f40421680529f029e953d08296367ef55523520950",
+      "previousSha256": null,
+      "bytes": 166,
+      "manifestHashMatches": true,
+      "manifestSizeMatches": true,
+      "preimageHashMatches": true,
+      "frozenCopyMatches": true
+    },
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "580a971adadbd7ab45efe5cc645b162c3c8e68f031ac94e299bdfbaae1b019b2",
+      "previousSha256": "ee065495c019b8a74e47236a70f0fe5a71d1b61b29a965be8de38ff95404676c",
+      "bytes": 97282,
+      "manifestHashMatches": true,
+      "manifestSizeMatches": true,
+      "preimageHashMatches": true,
+      "frozenCopyMatches": true
+    },
+    {
+      "path": "conductor/tasks/T03-09.md",
+      "sha256": "e7cb4dcaf7916dd8b44a859927332c1dcd1f4492f9075ff6fb1a54f07c6e626b",
+      "previousSha256": "e306b15ff64ce61b869c572b6ed6a5684d8933dc7ded0919a06265ebcd87f76d",
+      "bytes": 10648,
+      "manifestHashMatches": true,
+      "manifestSizeMatches": true,
+      "preimageHashMatches": true,
+      "frozenCopyMatches": true
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "876db0331d61a9587c921f2f224de8cdaf4268b53d93bc64ce6c3ac39456b4e3",
+      "previousSha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+      "bytes": 9912,
+      "manifestHashMatches": true,
+      "manifestSizeMatches": true,
+      "preimageHashMatches": true,
+      "frozenCopyMatches": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXAMPLES_TYPES_ORDER",
+      "status": "verified-static",
+      "finding": "For examples, synchronous tsc against the existing main config with --noEmit must return successfully before declaration emission is reached. An error prevents that emitter invocation; the unchanged CI catch rethrows. Other packages retain their original command and order. Existing non-CI log-and-continue behavior is unchanged and is not an acceptance receipt."
+    },
+    {
+      "id": "EXAMPLES_TYPES_COVERAGE",
+      "status": "verified-source-and-retained-compiler-output",
+      "finding": "The main examples include/exclude patterns and all 37 original sources, including example.spec.ts, are unchanged. Only rootDir broadens to the repository root and noEmit is enabled. Actual --listFilesOnly output includes all 37 sources and the imported shared structuralSvg.ts. Existing source/test bytes match source commit26e exactly. No skip flags, casts, assertion changes or root compiler-rule changes were added."
+    },
+    {
+      "id": "EXAMPLES_DECLARATION_LAYOUT",
+      "status": "verified-actual-output-bytes",
+      "finding": "The new build config restores ./src as declaration root and excludes spec files only from emission. The explicit prior all-source check still covers those tests. All 36 candidate public declaration paths and SHA-256 values match the original emitter non-test output exactly; candidate emitter exited0. Original emitter exited2 and is used only for byte/layout comparison, never as a passing baseline."
+    },
+    {
+      "id": "EXAMPLES_NEGATIVE_GUARD",
+      "status": "verified-retained-compiler-output-and-restoration",
+      "finding": "The isolated existing example.spec.ts received one deliberate string-to-number assignment. Actual tsc reports TS2322 at that added line, while the candidate before injection has no TS2322. Test bytes were restored to f46d774997dd6e370bd8dde66195746a80aaca199eaaa214b0693b2f54d7657b, independently equal to current/source26e. Both complete all-source invocations retain unrelated missing Mermaid declaration diagnostics and exit2; the guard demonstrates test inclusion, not a full GREEN."
+    },
+    {
+      "id": "T0309_INPUT_BINDING",
+      "status": "verified",
+      "finding": "Only T03-09 inputs and writes add .build/types.ts, packages/examples/tsconfig.json and packages/examples/tsconfig.build.json. No paths are removed. Its generated page digest is current. testFirst, verify and requireTestsRunFor are identical. All other41 task objects and all30 original infrastructure task objects are unchanged; original30 also match installed332."
+    },
+    {
+      "id": "T0309_CONTRACT_TDD",
+      "status": "verified-retained-receipts-and-diff",
+      "finding": "One new regression asserts the three paths in both inputs and writes. Retained RED reports the three expected missing-input subtest failures and GREEN runs11 tests successfully. No original test or assertion is deleted. This regression proves binding presence; the separate source review and actual compiler diagnostics establish the implementation behavior."
+    }
+  ],
+  "limitations": [
+    "The new all-source check currently exits2 in the isolated local diagnostic because genuine Mermaid declarations are absent (TS2307 with dependent TS7006). TS6059 is absent, but full all-source and native Unit/prepare GREEN remain unverified. Hosted execution must supply the established native build sequence and confirm it.",
+    "No task or phase completion, full lint/browser/geometry/security/bundle acceptance, or provider completion is certified by this review.",
+    "The earlier candidate in /tmp/mermaid-examples-types-26e-d10251sg and its historical bytes/receipts disappeared after environment recovery. This review covers only the new durable candidate; it does not reconstruct or certify the lost one."
+  ],
+  "nativeRedReference": {
+    "runId": 53270118868,
+    "jobId": 164968529015,
+    "url": "https://github.com/edithatogo/mermaid/actions/runs/53270118868/job/164968529015",
+    "failure": "TS6059: shared structuralSvg.ts is outside examples/src rootDir; build types for examples failed."
+  },
+  "evidence": {
+    "independentVerification": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-type-boundary-review/independent-verification.json",
+      "sha256": "776528956199b499c530761640887a4d0c2aa3e19c6da3f2fc8bf351b7380996"
+    },
+    "authorReceipts": [
+      {
+        "path": "evidence/examples-types-repair-recovered/candidate-manifest.json",
+        "sha256": "1233a5e17115fbdef372d69ecbe73a23f730871f99f635f58c56b5ac0840442a",
+        "bytes": 2085
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/contract-green.json",
+        "sha256": "b024edcc0a708693ceb5a9a112812ebd26f609a73bad90a585c79d1750a31328",
+        "bytes": 349
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/contract-red.json",
+        "sha256": "17ba06fd969258d086f44979335145d607b48a8251caa5f606d8de021f7c66f4",
+        "bytes": 8270
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/patch-completeness.json",
+        "sha256": "b9700c30b5f01caaf8019c0910f389242bc59a3e161792d6270db64283165a33",
+        "bytes": 296
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/summary.json",
+        "sha256": "d58527c1332c0a460c0c1322e925272ae2d2299825e048d28bcb772e23145b05",
+        "bytes": 6896
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/typescript-candidate-all-source.json",
+        "sha256": "41c72b0da215c37e101ec15ecc57ab51a457e384ed7f9875e1437d54de3a9e81",
+        "bytes": 648
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/typescript-candidate-file-list.json",
+        "sha256": "b0b1ed4d827828ed456b57db2c230b0e1b4ec87cc59d13392d3b78995259822f",
+        "bytes": 22465
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/typescript-existing-test-negative-control.json",
+        "sha256": "b4fecc6eabcbb81f7f3b09e476a79a6edd27b60e1be2f66978a5498577559a3f",
+        "bytes": 770
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/typescript-original-red.json",
+        "sha256": "069281e43760391de5c3690029f1c6186ba58864c9a06932c5eb9e09d7d0d130",
+        "bytes": 1123
+      },
+      {
+        "path": "evidence/examples-types-repair-recovered/typescript-production-declarations.json",
+        "sha256": "cf0f8906268f9bbd5fde7fdc2749d448ca18d10397435c2936ca724cab6aa814",
+        "bytes": 437
+      }
+    ],
+    "retainedActualDeclarationFiles": "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-type-boundary-review/declarations",
+    "retainedExactCandidateAndPreimages": [
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-type-boundary-review/candidate-source",
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/examples-type-boundary-review/baseline-source"
+    ]
+  }
+}

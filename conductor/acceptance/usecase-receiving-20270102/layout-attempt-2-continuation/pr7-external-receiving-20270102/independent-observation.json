@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2027-01-02T07:54:15.764467+00:00",
+  "repository": "edithatogo/mermaid",
+  "pullRequest": 7,
+  "state": "closed",
+  "draft": false,
+  "merged": true,
+  "mergedAt": "2027-01-02T07:52:18Z",
+  "headSha": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "previousBaseSha": "33247f05f47633f23fcce7fa0c489fc497085911",
+  "mergeCommit": "fde896cb293b7d3fd41e2427086b580703387d96",
+  "mergeTree": "5e8f456c83e85882de148284f602c0e676b1cc87",
+  "mergeParents": [
+    "33247f05f47633f23fcce7fa0c489fc497085911"
+  ],
+  "targetRef": "refs/heads/conductor/mermaid-plan-20261231",
+  "targetSha": "fde896cb293b7d3fd41e2427086b580703387d96",
+  "leafRef": "refs/heads/conductor/production-completion-usecase-20270102",
+  "leafSha": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "events": [
+    {
+      "id": 41529651173,
+      "event": "ready_for_review",
+      "created_at": "2027-01-02T07:51:56Z",
+      "commit_id": null,
+      "commit_url": null,
+      "actor": "edithatogo"
+    },
+    {
+      "id": 41529670926,
+      "event": "merged",
+      "created_at": "2027-01-02T07:52:18Z",
+      "commit_id": "fde896cb293b7d3fd41e2427086b580703387d96",
+      "commit_url": "https://api.github.com/repos/edithatogo/mermaid/commits/fde896cb293b7d3fd41e2427086b580703387d96",
+      "actor": "edithatogo"
+    },
+    {
+      "id": 41529671020,
+      "event": "closed",
+      "created_at": "2027-01-02T07:52:18Z",
+      "commit_id": null,
+      "commit_url": null,
+      "actor": "edithatogo"
+    }
+  ],
+  "sourceTreeEqualsAwaitingProviderCheckpoint": true,
+  "productionQualificationTransferred": false,
+  "qualificationBasis": "Checkpoint b3805960 remains awaiting_provider for layout request22fe; native exact controller receipt53263191262 never accepted layout or quality.",
+  "authorshipLimitation": "GitHub identifies actor edithatogo. These observations do not identify a particular chat, machine or human action. Parent states this receiving transition was not initiated by root; receiving_audit performed GET operations only.",
+  "rcagentObservedMaster": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+  "rcagentPinAt5f4bc0c": "33247f05f47633f23fcce7fa0c489fc497085911",
+  "rawEvidence": [
+    {
+      "name": "api-leaf-ref.json",
+      "sha256": "f071c9e26127100945d59cea37a9ffd4f43ac5a83a539b874ad92370fb4cddca",
+      "bytes": 1667
+    },
+    {
+      "name": "api-merge-commit.json",
+      "sha256": "1129dd1420fc4d558b3d13c43bfa6037102a98a6eec0049a236c87da23a8fbd2",
+      "bytes": 14737
+    },
+    {
+      "name": "api-pr7.json",
+      "sha256": "c0eda15f7cb2bf9b80bdd4f45abd98428f7c7ee056274d3dc1f10773aa869885",
+      "bytes": 3856
+    },
+    {
+      "name": "api-rcagent-master.json",
+      "sha256": "cb9335805300db87334a8fb476f432f7ef46ed6da0c9a9554af5aff97e7cba2e",
+      "bytes": 1161
+    },
+    {
+      "name": "api-rcagent-pin-5f4.json",
+      "sha256": "0ba8c26db3834ec53f1d871796a55ef13a75b22038af83e7787db8dd83a86745",
+      "bytes": 2668
+    },
+    {
+      "name": "api-target-ref.json",
+      "sha256": "f7c3f3904c010240e99b056490f3f89d7705909b467899b5826bb4aea6c8233f",
+      "bytes": 1453
+    },
+    {
+      "name": "api-timeline.json",
+      "sha256": "9c0afc0558767d5cf1b5ef9a72271028a2734b1a885c658b8870f31a86968a96",
+      "bytes": 137705
+    }
+  ]
+}

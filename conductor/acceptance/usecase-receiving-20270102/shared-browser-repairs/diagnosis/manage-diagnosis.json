@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "completedAt": "2027-01-02T12:39:01.776809+00:00",
+  "sourceCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "sourceRun": 53294044877,
+  "finding": "Original Manage INVALID_COMPOSITE_GEOMETRY remains unreproduced in the bounded diagnostic. No exact invalid contour/root-cause conclusion is justified because the original random SVG and sampled contours were not retained.",
+  "originalEvidence": "original-failure-evidence.json",
+  "replayEvidence": [
+    "native-manage-probe.json",
+    "native-manage-seeded-probe.json",
+    "native-manage-primitive-probe.json"
+  ],
+  "replayScope": {
+    "unseededNewFullRenders": 1,
+    "fixedSeedFullRenders": 5,
+    "primitiveNativeRenders": 32,
+    "primitiveSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "manageRegionErrors": 0,
+    "fixedFullSeed1EndpointUncertainty": {
+      "distancePx": 1.9611322188681095,
+      "approximationErrorPx": 0.04996653737926803
+    }
+  },
+  "primitiveBinding": "Both actual Chromium-generated Rough path strings and native CTMs exactly equal full production seed1 capture. Node-only generator exact-byte attempt differs by floating coordinate rounding and is retained; it was not used as proof.",
+  "limitsUnchanged": true,
+  "samplingThresholdsChanged": false,
+  "productionCodeChanged": false,
+  "rawRepeatStable": false,
+  "physicalGeometryRepeatStable": true,
+  "repeatEvidence": [
+    "seed-repeat-comparison.json",
+    "seed-repeat-difference-analysis.json",
+    "dom-order-scope.json"
+  ],
+  "contrastCascade": "Source geometry-core polygon() marks every queried polygon uncertain+partial when that fill-region model has an error. quality-core checks each painted fill for each label and rejects any partial compound coverage. Therefore one invalid Manage region can explain all8 contrast failures and NO_CONTRAST_SAMPLES. This is a source-supported mechanism; missing original contours prevent proving the exact invalid-model predicate.",
+  "nativeAcceptance": false,
+  "diagnosticOnly": true
+}

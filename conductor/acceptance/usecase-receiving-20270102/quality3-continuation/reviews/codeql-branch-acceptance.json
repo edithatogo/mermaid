@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "role": "Independent acceptance and gate-integrity review",
+  "observedAt": "2027-01-02T11:45:13.194935+00:00",
+  "verdict": "PASS_BOUNDED_EXISTING_CODEQL_BRANCH_QUALIFICATION",
+  "findings": [],
+  "baseCommit": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "path": ".github/workflows/codeql.yml",
+  "previousSha256": "e2fefceb711ab08dc7824a17a500993f05a7c01200f9f9d8da63018a34d0de62",
+  "proposedSha256": "08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91",
+  "diff": "--- 31b7/.github/workflows/codeql.yml\n+++ proposed/.github/workflows/codeql.yml\n@@ -2,10 +2,10 @@\n \n on:\n   push:\n-    branches: [develop]\n+    branches: [develop, 'conductor/production-completion-*', 'conductor/mermaid-plan-*']\n   pull_request:\n     # The branches below must be a subset of the branches above\n-    branches: [develop]\n+    branches: [develop, 'conductor/mermaid-plan-*']\n     types:\n       - opened\n       - synchronize\n",
+  "observations": [
+    "Only two branch-filter lines change. Existing develop coverage is retained.",
+    "Push patterns add conductor/production-completion-* and conductor/mermaid-plan-*; pull_request base patterns add conductor/mermaid-plan-*.",
+    "The existing JavaScript/Actions matrix, SHA-pinned actions, CodeQL configuration reference, permissions, concurrency and all execution steps are byte-preserved.",
+    "No pull_request_target event, manual workflow dispatch, new dependency or paid provider is introduced."
+  ],
+  "limitations": [
+    "Static diff review only; no workflow was executed or dispatched by this reviewer.",
+    "Fresh checks must be bound to the final source after controller application.",
+    "Successful scan execution does not imply zero findings; existing findings must remain separately reported."
+  ]
+}

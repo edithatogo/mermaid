@@ -1,0 +1,15 @@
+{
+  "name": "typescript-candidate-all-source",
+  "startedAt": "2027-01-02T08:56:17.495003+00:00",
+  "elapsedSeconds": 2.201546912001504,
+  "cwd": "/tmp/mermaid-examples-types-recovered-_x6ifzmx/candidate",
+  "argv": [
+    "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/node_modules/.bin/tsc",
+    "-p",
+    "packages/examples/tsconfig.json",
+    "--noEmit"
+  ],
+  "exitCode": 2,
+  "stdout": "packages/examples/src/example.spec.ts(1,21): error TS2307: Cannot find module 'mermaid' or its corresponding type declarations.\npackages/examples/src/example.spec.ts(68,16): error TS7006: Parameter 'd' implicitly has an 'any' type.\n",
+  "stderr": ""
+}

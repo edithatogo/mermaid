@@ -1,0 +1,87 @@
+"""Source-only quality contract checks. This does not execute any native gate."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+REQUEST = HERE.parent / "usecase-hosted/53276335148/selected/runtime/provider-requests/4d70c4feb63e4127a781844992887136/request.json"
+DOC = "packages/mermaid/src/docs/syntax/usecase.md"
+MANIFEST = "packages/mermaid/src/diagrams/usecase/validation/manifest.json"
+INVENTORY = "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json"
+CHANGESET = ".changeset/conductor-usecase.md"
+
+
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def check(root: Path) -> list[dict[str, object]]:
+    request = json.loads(REQUEST.read_text())
+    original = {file["path"]: file for file in request["currentFiles"]}
+    doc = (root / DOC).read_text()
+    manifest = json.loads((root / MANIFEST).read_text())
+    original_manifest = json.loads(original[MANIFEST]["content"])
+    inventory = json.loads(original[INVENTORY]["content"])
+    changeset = (root / CHANGESET).read_text()
+    examples = re.findall(r"^```mermaid-example[^\n]*\r?\n([\s\S]*?)\r?\n```$", doc, re.M)
+    original_examples = re.findall(
+        r"^```mermaid-example[^\n]*\r?\n([\s\S]*?)\r?\n```$", original[DOC]["content"], re.M
+    )
+    warnings = re.findall(r"^```warning\n.+ (?:is|are) in beta\. .+\n```$", doc, re.M)
+    original_warnings = re.findall(
+        r"^```warning\n.+ (?:is|are) in beta\. .+\n```$", original[DOC]["content"], re.M
+    )
+    inputs = manifest["browser"]["securityInputs"]
+    original_inputs = original_manifest["browser"]["securityInputs"]
+    results: list[dict[str, object]] = []
+
+    def record(name: str, passed: bool) -> None:
+        results.append({"check": name, "pass": passed})
+
+    record("original request contains 61 hash-valid source files", len(original) == 61 and all(
+        sha256(file["content"]) == file["sha256"] for file in original.values()
+    ))
+    record("request-required mermaid minor changeset", bool(re.match(
+        r"\A---\n['\"]?mermaid['\"]?: minor\n---\n", changeset
+    )))
+    record("canonical beta warning is retained exactly", len(warnings) == 1 and warnings == original_warnings)
+    record("all 24 canonical example bodies remain byte-identical", len(examples) == 24 and examples == original_examples)
+    record("all 24 independent example hashes remain valid", len(examples) == inventory["expectedCount"] and all(
+        entry["index"] == index and entry["sha256"] == sha256(source)
+        for index, (entry, source) in enumerate(zip(inventory["snippets"], examples, strict=True))
+    ))
+    record("all existing security inputs remain in their original order", inputs[:len(original_inputs)] == original_inputs)
+    record("request-required literal HTML label fixture exists", any(
+        'actor Viewer("<img src=x onerror=alert(1)>")' in source for source in inputs
+    ))
+    record("URL-like and prototype-like fixture coverage remains", all(
+        any(value in source for source in inputs) for value in ("javascript:", "__proto__")
+    ))
+    record("grammar settings and all bundle paths/budgets are unchanged", all(
+        manifest[key] == original_manifest[key] for key in ("schemaVersion", "diagramId", "grammar", "bundle")
+    ))
+    record("all browser settings except appended security data are unchanged", {
+        key: value for key, value in manifest["browser"].items() if key != "securityInputs"
+    } == {
+        key: value for key, value in original_manifest["browser"].items() if key != "securityInputs"
+    })
+    record("frozen numeric budgets are retained", manifest["grammar"] == {
+        "adapter": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+        "cases": 1000, "maxParseMs": 15, "timeoutMs": 120000,
+    } and manifest["bundle"]["maxAddedBytes"] == 500)
+    return results
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    args = parser.parse_args()
+    results = check(args.root)
+    print(json.dumps({"kind": "source-contract-check", "nativeAcceptance": False, "results": results}, indent=2))
+    raise SystemExit(0 if all(result["pass"] for result in results) else 1)

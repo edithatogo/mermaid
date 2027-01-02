@@ -1,3 +1,8 @@
+import type * as UsecaseTokensModule from '../parser/usecase.tokens.js';
+import type * as UsecaseLexerModule from '../parser/usecase.lexer.js';
+import type * as UsecaseGrammarModule from '../parser/usecase.parser.js';
+import type * as UsecaseParserModule from '../parser/usecase.chevrotain.js';
+import type * as UsecaseDbModule from '../usecaseDb.js';
 import { JSDOM } from 'jsdom';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -5,7 +10,7 @@ import jsonSchemaPlugin from '../../../../../../.vite/jsonSchemaPlugin.js';
 
 // The standalone gate runs in Node. Supply a real DOM for Mermaid's real DOMPurify
 // sanitizer, and use the repository's schema plugin instead of replacing config or DB.
-if (typeof globalThis.document === 'undefined') {
+if (globalThis.document === undefined) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>');
   Object.defineProperties(globalThis, {
     window: { value: dom.window, configurable: true },
@@ -33,11 +38,11 @@ const load = async <T>(relative: string): Promise<T> =>
 const modules = await (async () => {
   try {
     return await Promise.all([
-      load<typeof import('../usecaseDb.js')>('../usecaseDb.ts'),
-      load<typeof import('../parser/usecase.chevrotain.js')>('../parser/usecase.chevrotain.ts'),
-      load<typeof import('../parser/usecase.parser.js')>('../parser/usecase.parser.ts'),
-      load<typeof import('../parser/usecase.lexer.js')>('../parser/usecase.lexer.ts'),
-      load<typeof import('../parser/usecase.tokens.js')>('../parser/usecase.tokens.ts'),
+      load<typeof UsecaseDbModule>('../usecaseDb.ts'),
+      load<typeof UsecaseParserModule>('../parser/usecase.chevrotain.ts'),
+      load<typeof UsecaseGrammarModule>('../parser/usecase.parser.ts'),
+      load<typeof UsecaseLexerModule>('../parser/usecase.lexer.ts'),
+      load<typeof UsecaseTokensModule>('../parser/usecase.tokens.ts'),
     ]);
   } finally {
     await server.close();

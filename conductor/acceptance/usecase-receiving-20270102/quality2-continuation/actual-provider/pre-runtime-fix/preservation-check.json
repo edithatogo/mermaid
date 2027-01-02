@@ -1,0 +1,37 @@
+{
+  "kind": "source-preservation-check",
+  "recordedAt": "2027-01-02T10:22:17.497897Z",
+  "nativeAcceptance": false,
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "responseSha256": "609b941c61239f0e062484ab7e9e6712808b073bbbb91feef1b62dbf8d5ab863",
+  "requestCurrentFiles": 61,
+  "allOriginalFileHashesValid": true,
+  "canonicalDocumentationSnippets": 24,
+  "allIndependentSnippetHashesValid": true,
+  "canonicalBetaWarningRetained": true,
+  "securityInputCount": 4,
+  "manifestUnchangedByResponse": true,
+  "grammarSettings": {
+    "adapter": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+    "cases": 1000,
+    "maxParseMs": 15,
+    "timeoutMs": 120000
+  },
+  "bundle": {
+    "baseline": "conductor/.runtime/diagram_usecase_20270102_78011916/baseline/bundle-snapshot.json",
+    "candidate": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/bundle-snapshot.json",
+    "diagramModule": "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+    "detectorModule": "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+    "maxAddedBytes": 500
+  },
+  "browserModule": "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs",
+  "nativePendingAttempt": 2,
+  "allProductionRuntimeFilesUntouched": true,
+  "onlyProposedPath": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+  "pass": true,
+  "consumedAttemptCounters": {
+    "grammar": 1,
+    "layout": 2,
+    "quality": 1
+  }
+}

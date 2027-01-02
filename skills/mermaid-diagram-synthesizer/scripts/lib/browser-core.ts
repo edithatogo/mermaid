@@ -205,8 +205,14 @@ export async function renderFixture(
   source: string,
   look: string,
   theme: string,
-  securityLevel = 'strict'
+  securityLevel = 'strict',
+  handDrawnSeed = 20261118
 ): Promise<void> {
+  // Rough.js uses its unseeded random source for zero. Keep the gate's existing
+  // declared seed inside its nonzero random-generator state range.
+  if (!Number.isSafeInteger(handDrawnSeed) || handDrawnSeed < 1 || handDrawnSeed > 2147483647) {
+    throw new Error('Browser rendering seed must be an integer from 1 to 2147483647.');
+  }
   await page.evaluate(
     async (input) => {
       const runtime = window.__conductorMermaid;
@@ -220,6 +226,7 @@ export async function renderFixture(
         securityLevel: input.securityLevel,
         deterministicIds: true,
         deterministicIDSeed: input.id,
+        handDrawnSeed: input.handDrawnSeed,
       });
       const result = await runtime.render(`conductor_${input.id}`, input.source);
       const container = document.getElementById('fixture');
@@ -233,7 +240,7 @@ export async function renderFixture(
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
       );
     },
-    { id, source, look, theme, securityLevel }
+    { id, source, look, theme, securityLevel, handDrawnSeed }
   );
 }
 

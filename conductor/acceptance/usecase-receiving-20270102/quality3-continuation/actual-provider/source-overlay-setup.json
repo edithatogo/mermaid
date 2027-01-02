@@ -1,0 +1,42 @@
+{
+  "createdAt": "2027-01-02T11:23:34.229132+00:00",
+  "canonicalCommit": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "canonicalTree": "4a060c36c2c893fd85b6b47845b7dd5254e2a5c9",
+  "overlay": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay",
+  "dependencySource": "/tmp/mermaid-local-continuation-26e60",
+  "dependencyRootsAreSeparateDirectoriesWithChildLinks": true,
+  "currentFilesCopiedExactly": 62,
+  "toolchainFilesMatched": [
+    {
+      "path": "package.json",
+      "canonicalSha256": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+      "dependencyDonorSha256": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "canonicalSha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+      "dependencyDonorSha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599"
+    },
+    {
+      "path": "tsconfig.json",
+      "canonicalSha256": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3",
+      "dependencyDonorSha256": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3"
+    },
+    {
+      "path": "packages/mermaid/package.json",
+      "canonicalSha256": "0b63b13fa21e38a065e63902fab81f17613b4eb0b180a7a6c220c48f8ceed8a8",
+      "dependencyDonorSha256": "0b63b13fa21e38a065e63902fab81f17613b4eb0b180a7a6c220c48f8ceed8a8"
+    },
+    {
+      "path": "packages/mermaid/tsconfig.json",
+      "canonicalSha256": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5",
+      "dependencyDonorSha256": "5c8abd425b9a7bd49f5361854d28a47aca529028054c302f572f201cb4e2cdf5"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+      "canonicalSha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766",
+      "dependencyDonorSha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766"
+    }
+  ],
+  "canonicalMutated": false
+}

@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2027-01-02T07:43:52.777857+00:00",
+  "captureSourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+  "sourceCommit": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "buildWorkingDirectory": "packages/mermaid",
+  "specialRootInput": "build-helper:.build/jsonSchema.ts",
+  "physicalInputsChecked": 2567,
+  "virtualInputs": [],
+  "mismatches": [],
+  "initialCheckerCorrection": "Initial ad-hoc read resolved esbuild input keys against repository root and did not handle the explicit build-helper key. Corrected from capture-mermaid-bundle.ts and actual getBuildConfig absWorkingDir, without source changes.",
+  "diagramAccepted": false
+}

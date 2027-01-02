@@ -2,10 +2,10 @@ name: 'CodeQL'
 
 on:
   push:
-    branches: [develop]
+    branches: [develop, 'conductor/production-completion-*', 'conductor/mermaid-plan-*']
   pull_request:
     # The branches below must be a subset of the branches above
-    branches: [develop]
+    branches: [develop, 'conductor/mermaid-plan-*']
     types:
       - opened
       - synchronize

@@ -1,0 +1,10 @@
+{
+  "kind": "New post-recovery catalog regression GREEN; not native acceptance",
+  "result": {
+    "chunk_id": "29e172",
+    "wall_time_seconds": 0.072805706,
+    "exit_code": 0,
+    "original_token_count": 28,
+    "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.025s\n\nOK\n"
+  }
+}

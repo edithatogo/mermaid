@@ -1,0 +1,2 @@
+usage: generate-task-pages.py [-h] [--root ROOT] (--check | --write)
+generate-task-pages.py: error: one of the arguments --check --write is required

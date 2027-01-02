@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2027-01-02T07:37:28.096502+00:00",
+  "runId": 53265357734,
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53265357734",
+  "jobId": 164953465288,
+  "sourceCommit": "733efb8df461ea286e83136c57c8b04cd9862c2c",
+  "sourceTree": "b2faef28ea4b9818f42036bdc6bddbc182784534",
+  "branch": "conductor/usecase-provider2-qualification-20270102",
+  "scope": "Isolated staged candidate diagnostic; no provider invocation or receiving-leaf mutation.",
+  "status": "fail",
+  "taskCount": 36,
+  "verifiedCount": 34,
+  "unverifiedTasks": [
+    "T03-09",
+    "T03-10"
+  ],
+  "productionDiagramAcceptance": false,
+  "providerInvoked": false,
+  "failure": {
+    "task": "T03-09",
+    "command": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "packages/mermaid/src/diagram.spec.ts",
+      "scripts/e2e-diagram-scope.spec.ts",
+      "scripts/triage-labels.spec.ts",
+      "packages/mermaid/src/preprocess.spec.ts",
+      "packages/examples/src/example.spec.ts",
+      "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+      "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+      "--maxWorkers=1"
+    ],
+    "exitCode": 1,
+    "timedOut": false,
+    "diagnostic": "TypeError: owner.getScreenCTM is not a function",
+    "evidence": "Four existing cross-package Vitest regressions; corroborates native Unit run53265357758."
+  },
+  "blocked": {
+    "task": "T03-10",
+    "diagnostics": [
+      "Unverified dependencies: T03-09"
+    ],
+    "testFirstRun": null,
+    "commands": [],
+    "browserMatrixInvoked": false,
+    "productionCaptionVerifierInvoked": false,
+    "performanceQuestionResolved": false
+  },
+  "browserEvidenceMembers": [],
+  "taskReceipts": [
+    {
+      "taskId": "T01-01",
+      "status": "pass",
+      "taskDigest": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-01.json",
+      "sha256": "7a0490f4a3107ed616dc2ba6d06de9583841a6b2659c171c03443e8dc8247073",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-02",
+      "status": "pass",
+      "taskDigest": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-02.json",
+      "sha256": "631ba8ba7861d88539165e62883513cba166c8f8b8c9caddfeaa980c591833bc",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-03",
+      "status": "pass",
+      "taskDigest": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-03.json",
+      "sha256": "12030db5d8b39cc33af5fa46b2100c22f1fa45dcdecca6130aae4350cac810d7",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-04",
+      "status": "pass",
+      "taskDigest": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-04.json",
+      "sha256": "8de11ef313f111a8fa34f9303960203040452630db1e101a271da9d3830d3e37",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-05",
+      "status": "pass",
+      "taskDigest": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-05.json",
+      "sha256": "6a46549057dab2f28e378977e75ad500c02cf5a555e76770357b90bb8329d61f",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-06",
+      "status": "pass",
+      "taskDigest": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-06.json",
+      "sha256": "02e2e790d13c7c6475fda6dd6d23360f5772e82aeaf7f959118943a7423fbd68",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-07",
+      "status": "pass",
+      "taskDigest": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-07.json",
+      "sha256": "cb4752f3fc4cdc4b15d651d141388bcdfe1129a8c58790faa9181f36ad018cb3",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-08",
+      "status": "pass",
+      "taskDigest": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T01-08.json",
+      "sha256": "bb81396137b6878613b13c7fa685cf0a64974f3918832f4b472cbdfe2dfdcc24",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-01",
+      "status": "pass",
+      "taskDigest": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-01.json",
+      "sha256": "0e93aa9a8e4089aad6b27425008b062e90d7d6a4f3df07eca9ff60a1c884acaa",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-02",
+      "status": "pass",
+      "taskDigest": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-02.json",
+      "sha256": "788b40e63287bf9e480ddb7561c017058bcab92c7b7c660c95d3254dcb295ecf",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-03",
+      "status": "pass",
+      "taskDigest": "c8d4d79dd78fccbe6d05a4ccec5dd40380d3d2e65e7d3a97ed240ce33f89572f",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-03.json",
+      "sha256": "cca1b1956440238c10df113861695ad7f3fbd21287c3b511735a0cddf8b5d256",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-04",
+      "status": "pass",
+      "taskDigest": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-04.json",
+      "sha256": "5bebab9437b7e686daf90c3a8e1b2fe7f8b9b1daa3da25e76a396c93c4ac2dde",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-05",
+      "status": "pass",
+      "taskDigest": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-05.json",
+      "sha256": "2b69bb46b0c455f016a39123accd5bba16bf51c04431b28db90fa0b040f2d6bb",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-06",
+      "status": "pass",
+      "taskDigest": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-06.json",
+      "sha256": "295925229c47b70c02fa396f719a520a565fcf6c571a33f471b20ff228e4e470",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-07",
+      "status": "pass",
+      "taskDigest": "046ec25347455794508d1c6b847b08e999266fe743dc310646d54665205b75ba",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-07.json",
+      "sha256": "e002928d6d0106406ac281c92115b3dbc8f0ba9899d2f27baebcef7f77594ad7",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-08",
+      "status": "pass",
+      "taskDigest": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-08.json",
+      "sha256": "a66d8d90a5b85a8bc25fb6ffa212deecd46fc1d4ffd5d758c29c51b0a2582b87",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-09",
+      "status": "pass",
+      "taskDigest": "f796f73b6b0e68831848f8e237a4739ee73bacf717f13257d7061e968099bda6",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-09.json",
+      "sha256": "6d1dbef413c78fc69a3261c9c81d1daca69f697890a55c1043f4cf4ebc5eaeb0",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-10",
+      "status": "pass",
+      "taskDigest": "7c25668cb25a67d31a0da8bc179223b31ec2a0ff52125f627a3dbd02177b7e49",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-10.json",
+      "sha256": "ce746a239aa8fb8378571d627fe140edd1b0b4d2f974b30a3272efa6dba09433",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-11",
+      "status": "pass",
+      "taskDigest": "c803eba951f53eb817958e8f82af72074935cd9151701e84362392a472dd71e6",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-11.json",
+      "sha256": "55551f9bcafc0ba2a43de27ab55cb5fc86b739f5abcf6071882a7fcef8f3fd99",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-12",
+      "status": "pass",
+      "taskDigest": "950799ce6b1182210fb414e07510f92ab9269bb6d248e84eceaa6a0dc3b341c9",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T02-12.json",
+      "sha256": "0b21744f8ccd3c8e52c39086e9d13e0c1384c3cb53fc8ea251c2553f9edf4da1",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-01",
+      "status": "pass",
+      "taskDigest": "a5a6ed3819677e4a42e2805a0c5b7c50c7eb605caaa7da58c1d9605c55644c6f",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-01.json",
+      "sha256": "e343f198712a03b3e940176ab36d183889c1a0b4eabd4e78d8db30296273b618",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-02",
+      "status": "pass",
+      "taskDigest": "edd0695feee54c890c4e25cafefaa6b8888d9319ee2809b51b2b0b6cb36a5604",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-02.json",
+      "sha256": "f2fd7c1205d021284bee98839c8f6732bcb0268d1d0bd3d3734568ccea9aac4f",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-03",
+      "status": "pass",
+      "taskDigest": "3b557967b571c7548d68c64d29437471b5d4870c2c6a98aede3f57014e45f672",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-03.json",
+      "sha256": "fedf7afd6ec97b7af4d4f5e355c00e89d29a090725ef700c5980b3adb7c113ed",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-04",
+      "status": "pass",
+      "taskDigest": "f9d6d089f4a918bb70e72d6bd82aa838744e164a0c57b3d1af15c9533a700d5b",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-04.json",
+      "sha256": "0ad4f7484e70454bc6a7d2dec02a2ddc94842c14b2abbf0a55f5135039ac7e13",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-05",
+      "status": "pass",
+      "taskDigest": "6664170677a5d2801ddea825bfcc6fff3556db3d636f93464a5cf557e33eb3e9",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-05.json",
+      "sha256": "91866f14d82133be022181e1bb2e812bbe17d8ed072ed2de7deb8adf7d1bef93",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-06",
+      "status": "pass",
+      "taskDigest": "f33d295a801b05e263d4121b72125bc3b12de29f56b2c398f927d322679b9f09",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-06.json",
+      "sha256": "e3872a620602ffcc638255f56fbf9ea2670e88b50cee9b541d1c7010b23d003d",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-07",
+      "status": "pass",
+      "taskDigest": "9342722f89da6fc684adab9ec2938031bbe1feb3a305ed8836ba32ada44e834a",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-07.json",
+      "sha256": "e94112ff541353b6d2b78aea3961ae8f52a52a6843f7c69850af0e3ed91b3ca0",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-08",
+      "status": "pass",
+      "taskDigest": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-08.json",
+      "sha256": "e96b6d0cb66dac5e5ac1c1d349b9ec029b9d708e3504aa5696cf267b7eecbe99",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-09",
+      "status": "fail",
+      "taskDigest": "ce621c54bed61092db4766b2238734bfe2fa5de55763a5df2825f039405c6de5",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-09.json",
+      "sha256": "ef65681a4e60417b649e6933ff044ffa77310f14d38ba8eb821b420d52325673",
+      "diagnostics": [
+        "Verification failed: pnpm ['exec', 'vitest', 'run', 'packages/mermaid/src/diagram.spec.ts', 'scripts/e2e-diagram-scope.spec.ts', 'scripts/triage-labels.spec.ts', 'packages/mermaid/src/preprocess.spec.ts', 'packages/examples/src/example.spec.ts', 'packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts', 'packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts', 'packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts', '--maxWorkers=1']"
+      ]
+    },
+    {
+      "taskId": "T03-10",
+      "status": "blocked",
+      "taskDigest": "3766f829e36feef02f3e03947c213a744ad812ed42bb4df1639472edb4d2e090",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T03-10.json",
+      "sha256": "36fc2b006fdfbd1f09cd2e29e9ee5c11d01880f631c37f7cb13e6c15c4742a1c",
+      "diagnostics": [
+        "Unverified dependencies: T03-09"
+      ]
+    },
+    {
+      "taskId": "T04-01",
+      "status": "pass",
+      "taskDigest": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T04-01.json",
+      "sha256": "a416131d800d62f4420cf2a9a7e72baa3b43a14578ebb3c145bd36c9cff80e7f",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-02",
+      "status": "pass",
+      "taskDigest": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T04-02.json",
+      "sha256": "3aca8dc8d9b3abd31ba8262b1340f9e1bb86ccc8045ff3ea57980b7db50bffdd",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-03",
+      "status": "pass",
+      "taskDigest": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T04-03.json",
+      "sha256": "38984f2f38d79270bba2bfaa1dd63dffd82353cd653f34a3df1e7ef2688a315c",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-04",
+      "status": "pass",
+      "taskDigest": "d06535097fd7cf72110153c05126d53c7eb31528b0651ace16d7a5b25b27928f",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T04-04.json",
+      "sha256": "8ae8b077990ec489794c970d7c4af6e2fd445d6ca6acdaf1e8d194edd41f0693",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-05",
+      "status": "pass",
+      "taskDigest": "f75c6cea832982c816d005ba725bb00b1974a92c5b4139ab74d4a9c2dd4ac08f",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T04-05.json",
+      "sha256": "6c00859b59059eceb3ac26777160339013d9f1bffc1a788415dd5c87250f7bc7",
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-06",
+      "status": "pass",
+      "taskDigest": "7322cc17460613efc378604829001570c587b56ba54fb65a45f0b9264409ea9e",
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/mermaid/mermaid/conductor/.runtime/task-receipts/T04-06.json",
+      "sha256": "9d1e3d3dab36de00383e1fb2730be6f7711d039eaa96e0d9edc7886dddf7e56a",
+      "diagnostics": []
+    }
+  ],
+  "bindings": [
+    {
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed.zip",
+      "bytes": 4471079,
+      "sha256": "2a89c9305bc0ecf887fd5f84ee63a6b733aa2d31e7f064745b8df200dfe8fda0"
+    },
+    {
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/job-164953465288.log",
+      "bytes": 248337,
+      "sha256": "9a7182c2654685ca5082a6848b46792712c471c02a07ef840c08b48295877988"
+    },
+    {
+      "path": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed/_temp/mermaid-conductor-acceptance/acceptance.json",
+      "bytes": 6159,
+      "sha256": "8cab226c75bce9510a7e07a1042b559c51bab324a3fb67971b037dee3029f534"
+    }
+  ],
+  "rerunPerformed": false
+}

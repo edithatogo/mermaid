@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T07:48:36.920378+00:00",
+  "baseCheckpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "files": [
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.ts",
+      "previousSha256": null,
+      "sha256": "f0c6226c346f1cbcb01f274c6ad52a5df9d0585ece66cdd0759d5b4e2561013a",
+      "bytes": 2601
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+      "previousSha256": null,
+      "sha256": "3df7603ae7f7ba3898779d28c83c80b229a74325df0b3e89c833d1948213641a",
+      "bytes": 3308
+    },
+    {
+      "path": "packages/examples/src/example.spec.ts",
+      "previousSha256": "e90ce12a73c5d1612e2e8c74860fe868cd1b560c57d3059ae46d1451413ec61b",
+      "sha256": "f46d774997dd6e370bd8dde66195746a80aaca199eaaa214b0693b2f54d7657b",
+      "bytes": 3945
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "previousSha256": "1485e935f76fca41f7d9a8516a4f596ed7b77396be90bbc0de63729f3213d462",
+      "sha256": "0cda5a5321011491ddce0a163bfbac8e10e248380927ac3d1043c3329c193c1a",
+      "bytes": 11649
+    }
+  ],
+  "patchSha256": "ecbf6fecad5263e509d909acbf1e348ace5afa36b5c752360c2929b593482488",
+  "existingAssertionsPreservedExactly": true,
+  "existingFilesOnlyAddedLines": true,
+  "productionSourceChanges": false,
+  "sharedSupportUnitRed": "support-red.json",
+  "sharedSupportUnitGreen": "support-green.json",
+  "sameSupportTestBytesAcrossRedGreen": true,
+  "integrationRed": "focused-red.json",
+  "integrationGreenAttempt": "focused-green.json",
+  "integrationGreenResult": "SIGKILL (-9) before any test verdict; not a pass and not a configured timeout. No retry. Native unchanged tests remain required.",
+  "nativeInitialFailure": {
+    "runId": 53265357758,
+    "jobId": 164953465315,
+    "failures": 4,
+    "reason": "getScreenCTM missing in structural JSDOM suites"
+  },
+  "limitations": [
+    "Shared helper is exclusively for structural DOM/identity tests; it cannot provide geometry/a11y/browser acceptance evidence.",
+    "Actual paint intersection and all browser samplers are unchanged.",
+    "No assertion, skip control, parse/geometry limit, test timeout or command budget is removed or relaxed.",
+    "The original four integration tests need native GREEN on this final shared support source."
+  ],
+  "docsReuseDecision": "The provider proposal retains its already reviewed/native-executed documentation test adapter unchanged. Optional deduplication is deferred to keep this focused repair limited to the demonstrated missing support in the two failed suites under the current resource constraint.",
+  "version": 2,
+  "v1PatchSha256": "ec9e285c7bb5bcef07d2cb396842a2611f1796c257d13bfbc124698df48e55e1",
+  "formatting": "Root applied existing Prettier configuration; only one line wrap changed. TypeScript non-trivia token stream is identical to the support GREEN helper. Test bytes are unchanged.",
+  "formattingProof": "format-token-equivalence.json"
+}

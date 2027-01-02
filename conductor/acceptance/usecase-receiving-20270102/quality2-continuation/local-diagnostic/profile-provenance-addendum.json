@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2027-01-02T10:34:45.386735+00:00",
+  "diagnosticOnly": true,
+  "profileExecution": "hand-drawn-native-profile/execution.json",
+  "driver": {
+    "path": "diagnose-quality-cell-profile-0d8f6fcd117a.mjs",
+    "bytes": 5143,
+    "sha256": "0d8f6fcd117a5c176886fcb5eafdcc504f318be8f427021208717a704c11c493"
+  },
+  "environment": {
+    "PROFILE_NATIVE_GEOMETRY": "1",
+    "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+    "NODE_OPTIONS": "--max-old-space-size=768"
+  },
+  "bindingQualification": "Frozen immediately after measured profile, before any subsequent driver edits. Execution receipt originally recorded argv but no driver digest. Prior classic/handDrawn executions predated the optional native profiling block; this profile version reproduces those non-profile modes with PROFILE_NATIVE_GEOMETRY unset, but is not asserted to be their historical exact driver bytes.",
+  "retainedSource": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823"
+}

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.12 /workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay
+
+ ✓ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts (11 tests) 35ms
+ ✓ packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts (5 tests) 137ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  21:54:31
+   Duration  6.47s (transform 2.08s, setup 0ms, import 4.16s, tests 172ms, environment 1.35s)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-guard-green.vitest.json

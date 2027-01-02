@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2027-01-02T12:18:16.966743+00:00",
+  "source": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "scope": "Forward the already declared gate seed into native rendering and bind it in reports; preserve existing acceptance thresholds, fixtures and matrix coverage.",
+  "cliDefaultSeed": 20261118,
+  "customSeedContract": 42,
+  "predeclaredPrimitiveSeeds": [
+    1,
+    17,
+    12345,
+    20261118
+  ],
+  "nativeRootCausesStillRequireRepair": true,
+  "previousUnseededFailuresRetained": true,
+  "files": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc",
+      "bytes": 8179
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "sha256": "e3e7252b38283aa356bb7e47fb26f99e2043523058118a693a8bf89eb3eb7c1e",
+      "bytes": 13897
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "sha256": "a4eadb0bbaa4ec80d7da549f17b86f0c73aafa458502fe580e85398780ecebd2",
+      "bytes": 2549
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+      "sha256": "23cac4cf7b373af0dd5c8ebc1c321643935a3d64ed95ed541379f8bffb959f07",
+      "bytes": 7551
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts",
+      "sha256": "61ae32f55bf43761bc2e80476ffc993ed900bbd3ebf8764813fb65567b2f6bae",
+      "bytes": 5251
+    },
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "5cf29f77c5d086e6eac8aa66cde2712a1a4f4c4bdcbbb5eefa5277b48966cc75",
+      "bytes": 98814
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+      "bytes": 9581
+    }
+  ],
+  "nativeAcceptance": false
+}

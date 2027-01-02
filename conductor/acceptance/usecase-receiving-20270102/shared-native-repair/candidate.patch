@@ -1,0 +1,75 @@
+diff --git a/skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts b/skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts
+index 45bbd9e08b..c528dfd074 100644
+--- a/skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts
++++ b/skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts
+@@ -296,7 +296,7 @@ describe('actual rendered marker endpoint contract', () => {
+       const paint = document.querySelector<SVGPathElement>('#tip path')!;
+       const values = getComputedStyle(edge)
+         .getPropertyValue('d')
+-        .match(/[-+]?(?:\d*\.?\d+)(?:e[-+]?\d+)?/gi)!
++        .match(/[+-]?\d*\.?\d+(?:e[+-]?\d+)?/gi)!
+         .map(Number);
+       const [x, y] = values.slice(-2);
+       const [cx, cy] = values.slice(-4, -2);
+diff --git a/skills/mermaid-diagram-synthesizer/tests/quality.test.ts b/skills/mermaid-diagram-synthesizer/tests/quality.test.ts
+index 7efe53a7e1..1be83e8821 100644
+--- a/skills/mermaid-diagram-synthesizer/tests/quality.test.ts
++++ b/skills/mermaid-diagram-synthesizer/tests/quality.test.ts
+@@ -19,6 +19,7 @@ import {
+ } from '../scripts/lib/bundle-core.js';
+ import { verifySvgGeometry } from '../scripts/verify-svg-geometry.js';
+ import { verifyQualityMatrix } from '../scripts/verify-quality-matrix.js';
++import type { BrowserCapture } from '../scripts/lib/browser-evidence.js';
+ 
+ const directories: string[] = [];
+ afterEach(async () => {
+@@ -220,7 +221,16 @@ describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fix
+     expect(failures('label-overlap').some((failure) => failure.code === 'LABEL_OVERLAP')).toBe(
+       true
+     );
+-    expect(report.measurements.fixtures).toEqual(
++    const measurements = report.measurements.fixtures as Array<
++      Record<string, unknown> & { capture: BrowserCapture; handDrawnSeed: number }
++    >;
++    expect(
++      measurements.map(({ capture, handDrawnSeed, ...geometry }) => {
++        expect(handDrawnSeed).toBe(42);
++        expect(capture).toBeDefined();
++        return geometry;
++      })
++    ).toEqual(
+       variants.map((fixture) => ({
+         fixture,
+         nodes: 2,
+@@ -230,6 +240,31 @@ describe.runIf(process.env.RUN_BROWSER_TESTS === '1')('live Chromium browser fix
+         approximatedOutlines: 0,
+       }))
+     );
++    expect(report.measurements.handDrawnSeed).toBe(42);
++    for (const [index, measurement] of measurements.entries()) {
++      const fixture = variants[index];
++      const capture = measurement.capture;
++      const prefix = `${report.measurements.browserEvidenceDirectory}/${index}`;
++      expect(capture.input).toEqual({
++        fixture,
++        source: `fixture owners ${fixture === 'ok' ? '' : fixture}`,
++        look: 'classic',
++        theme: 'default',
++        handDrawnSeed: 42,
++      });
++      expect(capture.manifestPath).toBe(`${prefix}.capture.json`);
++      expect(JSON.parse(await readFile(path.join(root, capture.manifestPath), 'utf8'))).toEqual(
++        capture
++      );
++      expect(capture.svg.path).toBe(`${prefix}.svg`);
++      expect(capture.sample).toBeDefined();
++      expect(capture.sample!.path).toBe(`${prefix}.sample.json`);
++      for (const retained of [capture.svg, capture.sample!]) {
++        const content = await readFile(path.join(root, retained.path), 'utf8');
++        expect(retained.bytes).toBe(Buffer.byteLength(content, 'utf8'));
++        expect(retained.sha256).toBe(sha256(content));
++      }
++    }
+   }, 60000);
+ 
+   it('does not admit invalid non-node owner annotations in actual SVG text', async () => {

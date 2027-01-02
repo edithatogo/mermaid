@@ -1,0 +1,67 @@
+
+ RUN  v4.1.12 /workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/diagnostic-workspace
+
+ ❯ packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts (40 tests | 1 failed | 39 skipped) 5054ms
+     × "usecase" — two identical diagrams produce no duplicate element IDs 5026ms
+ ❯ packages/examples/src/example.spec.ts (89 tests | 3 failed | 86 skipped) 8189ms
+     × should parse and render the use-case registry example "Basic Use Cases" 5041ms
+     × should parse and render the use-case registry example "System Boundaries" 1992ms
+     × should parse and render the use-case registry example "Actor Collaboration" 1143ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/examples/src/example.spec.ts > examples > should parse and render the use-case registry example "Basic Use Cases"
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/examples/src/example.spec.ts:77:5
+     75|
+     76|   for (const [index, example] of usecaseExamples.entries()) {
+     77|     it(`should parse and render the use-case registry example "${examp…
+       |     ^
+     78|       mermaid.initialize({ flowchart: { htmlLabels: false } });
+     79|       try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/examples/src/example.spec.ts > examples > should parse and render the use-case registry example "System Boundaries"
+ FAIL  packages/examples/src/example.spec.ts > examples > should parse and render the use-case registry example "Actor Collaboration"
+TypeError: e.getScreenCTM is not a function
+ ❯ intersectUsecasePaint ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs:1:2407
+
+ ❯ Object.e.intersect ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs:1:5944
+ ❯ insideOutline ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:24:5526
+ ❯ outlineAttachPoint ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:24:5908
+ ❯ attachAlongDepartureAxis ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:25:1932
+ ❯ cutter2 ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:25:2288
+ ❯ sanitizeElkEdgePoints ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:24:32967
+ ❯ ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:24:27372
+ ❯ applyElkEdgeLayout ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:24:26273
+ ❯ applyElkLayoutResult ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:24:20092
+ ❯ runElkLayoutCore ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs:24:11727
+ ❯ Module.render ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/chunk-QOYDZKAW.mjs:1:9298
+ ❯ render ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/chunk-CE57FJVQ.mjs:1:3750
+ ❯ Object.draw ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs:12:7602
+ ❯ renderDiagram ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/mermaid.esm.min.mjs:11:1607
+ ❯ Object.render ../../../mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/mermaid.esm.min.mjs:11:2357
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts > Multi-diagram ID uniqueness > "usecase" — two identical diagrams produce no duplicate element IDs
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts:318:5
+    316|
+    317|   for (const [diagramId, code] of Object.entries(DIAGRAMS)) {
+    318|     it(`"${diagramId}" — two identical diagrams produce no duplicate e…
+       |     ^
+    319|       await renderTwoAndCheckIds(code);
+    320|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 125 skipped (129)
+   Start at  18:37:15
+   Duration  32.07s (transform 16.35s, setup 135ms, import 15.71s, tests 13.24s, environment 1.45s)
+

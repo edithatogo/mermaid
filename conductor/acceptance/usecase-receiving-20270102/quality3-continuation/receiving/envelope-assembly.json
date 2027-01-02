@@ -1,0 +1,506 @@
+{
+  "preparedAt": "2027-01-02T11:46:32.165795+00:00",
+  "base": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "requestId": "49cadf125b2c4371bb46d8afc7f57d3b",
+  "requestSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+  "actualProviderResponseSha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+  "actualCompletionUtc": "2027-01-02T11:41:53.272808+00:00",
+  "completionProvenanceSha256": "84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04",
+  "envelopeSha256": "1f138f24640ebb2c2575a20d0bb2c1d7f2bcae6d98be1854f3be2f9acaffa3d1",
+  "envelopeBytes": 28307,
+  "exactNativePureEnvelopeContractPassed": true,
+  "nativeResponseSerializationByteIdentical": false,
+  "normalization": "Original provider UTF-8 pretty JSON, pretty ASCII comparison and actual worker default JSON stdout are distinct byte representations of the same parsed response and proposed source. Expected stdout follows print(json.dumps(response)); controller retains stdout verbatim. These are predictions pending actual native execution.",
+  "providerOrControllerInvokedByThisAssembly": false,
+  "responseConsumed": false,
+  "published": false,
+  "copiedProviderFiles": [
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/02-system-boundaries_classic_default.svg",
+      "sourceRelativePath": "02-system-boundaries_classic_default.svg",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/02-system-boundaries_classic_default.svg.txt",
+      "sha256": "8939bd423d6f67c0458cbc8cf5b200eefae542e61df85b5b3f7869e26da31849",
+      "bytes": 32728,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/02-system-boundaries_handDrawn_default.svg",
+      "sourceRelativePath": "02-system-boundaries_handDrawn_default.svg",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/02-system-boundaries_handDrawn_default.svg.txt",
+      "sha256": "cf58dd51a5a3e64c600c31b9b7891aa212118443edeea2bca8d75405eb5db54d",
+      "bytes": 79708,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/after-native-helper.js",
+      "sourceRelativePath": "after-native-helper.js",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/after-native-helper.js.txt",
+      "sha256": "c94f8dbd93dfd6937f2ccf67a44287e50b29fe0ac22b6d8c222a2fd0a8666d13",
+      "bytes": 96058,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/after-native-helper.ts",
+      "sourceRelativePath": "after-native-helper.ts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/after-native-helper.ts.txt",
+      "sha256": "199526ede0e004c8bf2c8a5c030958435b839deb27f8c4c09fa21b1f60aff59e",
+      "bytes": 9331,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/before-native-helper.js",
+      "sourceRelativePath": "before-native-helper.js",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/before-native-helper.js.txt",
+      "sha256": "1c79cce30baf2218e317ec6def5aae12901d49eb9d0393341edc05d2edf70d75",
+      "bytes": 94596,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/before-native-helper.ts",
+      "sourceRelativePath": "before-native-helper.ts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/before-native-helper.ts.txt",
+      "sha256": "c1685ea843483da99fe606d7a064e39b2e7f2ccf00a1ddb1c084a36375a15d55",
+      "bytes": 7696,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/build-native-helpers.cjs",
+      "sourceRelativePath": "build-native-helpers.cjs",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/build-native-helpers.cjs.txt",
+      "sha256": "6edf1935a682c11701d32a548659da459ff6ce2072357efec75c1123cbf34d55",
+      "bytes": 2375,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/canonical-source-index.json",
+      "sourceRelativePath": "canonical-source-index.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/canonical-source-index.json",
+      "sha256": "182617b2c32af947a177731cabea4e1c1e5d7f22f2af4914dd1b8ef9c48be9af",
+      "bytes": 17305,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/compare-retained-svg.cjs",
+      "sourceRelativePath": "compare-retained-svg.cjs",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/compare-retained-svg.cjs.txt",
+      "sha256": "7924a596f47ab349fb890e55acbb72bcd86bc460dc876af57abc8bb4380e8211",
+      "bytes": 9440,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/completion-provenance.json",
+      "sourceRelativePath": "completion-provenance.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/completion-provenance.json",
+      "sha256": "84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04",
+      "bytes": 7636,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-green.receipt.json",
+      "sourceRelativePath": "css-authority-green.receipt.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-green.receipt.json",
+      "sha256": "f9f376ae618d0821ed9bd3a8a6cc5ed453d2ed39c0e420d076bb035645640f06",
+      "bytes": 1349,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-green.stderr.log",
+      "sourceRelativePath": "css-authority-green.stderr.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-green.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-green.stdout.log",
+      "sourceRelativePath": "css-authority-green.stdout.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-green.stdout.log",
+      "sha256": "e09bfde2bb9b19efe3db155d78b25fa6e8118113289ea88ccdc4ae50a190154c",
+      "bytes": 2727,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.receipt.json",
+      "sourceRelativePath": "css-authority-red.receipt.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-red.receipt.json",
+      "sha256": "7d3cefe570d258a37e8e15369d9cc100ee400d725327a6bb9df595400de35c9e",
+      "bytes": 1350,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.stderr.log",
+      "sourceRelativePath": "css-authority-red.stderr.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-red.stderr.log",
+      "sha256": "228fedd943ddcd3d351f11b0cb56deac844977f6fee05accbb18b49c4244c468",
+      "bytes": 1865,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.stdout.log",
+      "sourceRelativePath": "css-authority-red.stdout.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-red.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.receipt.json",
+      "sourceRelativePath": "css-authority-red2.receipt.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-red2.receipt.json",
+      "sha256": "5669a09786e134a5f24a82073cc8024ee210093aae36c56ca3214a4431155671",
+      "bytes": 1349,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.stderr.log",
+      "sourceRelativePath": "css-authority-red2.stderr.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-red2.stderr.log",
+      "sha256": "6a1d54bf04a710d726fd97b748ff5396eb7e58b7dc26d08aa560c5d5ef9f1243",
+      "bytes": 1167,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.stdout.log",
+      "sourceRelativePath": "css-authority-red2.stdout.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/css-authority-red2.stdout.log",
+      "sha256": "5e2bd42fc9a2007f727b84a99454a6b2c0fc5a13a381ed39a79d756dde61ea5a",
+      "bytes": 2996,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/evidence-index.json",
+      "sourceRelativePath": "evidence-index.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/evidence-index.json",
+      "sha256": "e0b18951e8e4cc263c7c759a2691a6e5511bdc4952376ad1f6f89d177d250058",
+      "bytes": 12877,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.receipt.json",
+      "sourceRelativePath": "final-paint-unit.receipt.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/final-paint-unit.receipt.json",
+      "sha256": "241ec6ac20d5052b204b214f9f9bfc4a93145cf7426b12dc3a7cba1d539b747f",
+      "bytes": 1314,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.stderr.log",
+      "sourceRelativePath": "final-paint-unit.stderr.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/final-paint-unit.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.stdout.log",
+      "sourceRelativePath": "final-paint-unit.stdout.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/final-paint-unit.stdout.log",
+      "sha256": "20aab48431239a2a1893bc53259a7c03cfb6ff25ca92efc61e26a66023eba11c",
+      "bytes": 12383,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-source-index.json",
+      "sourceRelativePath": "final-source-index.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/final-source-index.json",
+      "sha256": "d0e870884f3f48e9b3076b67a19c48a1283c2215fb06c050ce0a7b156917392a",
+      "bytes": 24589,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/format-candidates.cjs",
+      "sourceRelativePath": "format-candidates.cjs",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/format-candidates.cjs.txt",
+      "sha256": "611fbff9bfa320c1925c8131e45ffac713acab8f859bf5a13331eff086e854e1",
+      "bytes": 1318,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/formatting.json",
+      "sourceRelativePath": "formatting.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/formatting.json",
+      "sha256": "63d5c192db68c449b39b1db9494cea40d3cff7312851bb2f796bbbfc4f87b294",
+      "bytes": 936,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/getPathData-observation.json",
+      "sourceRelativePath": "getPathData-observation.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/getPathData-observation.json",
+      "sha256": "252b3a4e165d4eb6dfffbc602e0a5208b441936643a57d8f8e6d8a751a8910a4",
+      "bytes": 105,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/guard-integration.json",
+      "sourceRelativePath": "guard-integration.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/guard-integration.json",
+      "sha256": "f56a92ca8b22a905fcb03548689f6cffb15536701ba2a575eb35827fba840c23",
+      "bytes": 702,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/helper-build-bindings.json",
+      "sourceRelativePath": "helper-build-bindings.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/helper-build-bindings.json",
+      "sha256": "57bb8a5fb9cbcd447346fafa1eaab3fa556660f4fe604d1cb522c2a362eb383f",
+      "bytes": 1391,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/input-request.json",
+      "sourceRelativePath": "input-request.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/input-request.json",
+      "sha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+      "bytes": 801025,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/invocation-start.json",
+      "sourceRelativePath": "invocation-start.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/invocation-start.json",
+      "sha256": "98fafe01b22d60f33b2c55178b4d18252a9235744ad5c5d5cded75e426fa9f28",
+      "bytes": 1528,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/paint-diagnostic.vitest.config.mts",
+      "sourceRelativePath": "paint-diagnostic.vitest.config.mts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/paint-diagnostic.vitest.config.mts.txt",
+      "sha256": "01b12d71b4584334a8eadc35aeb5b864a8eabec3b3285b67bd24adf11c2b4a41",
+      "bytes": 668,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preimages/usecasePaintGeometry.spec.ts",
+      "sourceRelativePath": "preimages/usecasePaintGeometry.spec.ts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/preimages/usecasePaintGeometry.spec.ts.txt",
+      "sha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+      "bytes": 6816,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preimages/usecasePaintGeometry.ts",
+      "sourceRelativePath": "preimages/usecasePaintGeometry.ts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/preimages/usecasePaintGeometry.ts.txt",
+      "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "bytes": 15963,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preservation-check.json",
+      "sourceRelativePath": "preservation-check.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/preservation-check.json",
+      "sha256": "7f22abd239222e16342ee5d1e9c84cbe501e9769d8324903a1e68cc2a32b5704",
+      "bytes": 605,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposal-source-index.json",
+      "sourceRelativePath": "proposal-source-index.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/proposal-source-index.json",
+      "sha256": "65a2403e4e073fcd2d9538cc85b83574f5e887dbb2936a369deee71aed798045",
+      "bytes": 1149,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposal.diff",
+      "sourceRelativePath": "proposal.diff",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/proposal.diff",
+      "sha256": "bb1c016e7b62ea67646f82ee6a9e80f6eab144a5339bf34ad5b4cb73ca9274e7",
+      "bytes": 6082,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "sourceRelativePath": "proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts.txt",
+      "sha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d",
+      "bytes": 8629,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sourceRelativePath": "proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts.txt",
+      "sha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 17598,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/reference-native-helper.js",
+      "sourceRelativePath": "reference-native-helper.js",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/reference-native-helper.js.txt",
+      "sha256": "171e5708039f7e5f58a38011bba2b313dbf158ccdeaf3254c5f1998c4ba471fd",
+      "bytes": 93131,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/reference-native-helper.ts",
+      "sourceRelativePath": "reference-native-helper.ts",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/reference-native-helper.ts.txt",
+      "sha256": "d943ced50a3388e057fdb10a4ce79e10b89615954b553fd59c4a7df5faa01716",
+      "bytes": 5719,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/request-assessment.json",
+      "sourceRelativePath": "request-assessment.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/request-assessment.json",
+      "sha256": "5be0d31029208016a47568a5e0749f97bb94bfcf54a02606e118d2decd6481d0",
+      "bytes": 2783,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/request-preimage-index.json",
+      "sourceRelativePath": "request-preimage-index.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/request-preimage-index.json",
+      "sha256": "dd9c0a83244d60bfb74addf06968254e78fb1e0708150758d5aee55b588c6372",
+      "bytes": 11661,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/response.json",
+      "sourceRelativePath": "response.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/response.json",
+      "sha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+      "bytes": 27875,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.json",
+      "sourceRelativePath": "retained-svg-comparison.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/retained-svg-comparison.json",
+      "sha256": "58580a903f48da5c6aeb1f3251d6f3d5f031bb694183a17eb471ee3146661f41",
+      "bytes": 21030,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.partial.json",
+      "sourceRelativePath": "retained-svg-comparison.partial.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/retained-svg-comparison.partial.json",
+      "sha256": "44ba11deadc3f021a0f402fd31f6449bb5e32c9c357c890cda4c0d08b756384e",
+      "bytes": 15923,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.receipt.json",
+      "sourceRelativePath": "retained-svg-comparison.receipt.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/retained-svg-comparison.receipt.json",
+      "sha256": "33357ad49206b94ef80ee6c467197c7ffae4adc33ae440be74a7db4df60fc4bc",
+      "bytes": 820,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.stderr.log",
+      "sourceRelativePath": "retained-svg-comparison.stderr.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/retained-svg-comparison.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.stdout.log",
+      "sourceRelativePath": "retained-svg-comparison.stdout.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/retained-svg-comparison.stdout.log",
+      "sha256": "067be8cc779415bc2118d1f98deed15b527ba95353796d3ad674a8c09bbc1fc0",
+      "bytes": 2412,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-summary.json",
+      "sourceRelativePath": "retained-svg-summary.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/retained-svg-summary.json",
+      "sha256": "e799fe0d11acfb863d90fca1fc4aa022180bc506bc92ce8aef8bc48ed636c321",
+      "bytes": 7960,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/run-final-paint-tests.py",
+      "sourceRelativePath": "run-final-paint-tests.py",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/run-final-paint-tests.py.txt",
+      "sha256": "277bfde62a78a464eeb9aaffe83b1f394de81186b4823b10ef1bf44376b4bf36",
+      "bytes": 2220,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/run-focused-tests.py",
+      "sourceRelativePath": "run-focused-tests.py",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/run-focused-tests.py.txt",
+      "sha256": "0f4b802a65e4397e4bc7226310d242d9bbcfcbd64fb6e4d9d7876f685e6ad0f8",
+      "bytes": 2239,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/run-retained-svg-comparison.py",
+      "sourceRelativePath": "run-retained-svg-comparison.py",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/run-retained-svg-comparison.py.txt",
+      "sha256": "04c37e7b960bfb84f156dfe96fd6350d0ea95d4807374540bd738f9fed0c526d",
+      "bytes": 1764,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/setup-correction.json",
+      "sourceRelativePath": "setup-correction.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/setup-correction.json",
+      "sha256": "21d3819eeb1769f5c6453e7323fbf7bb90a4addc777ffb01f476239bb0dad722",
+      "bytes": 585,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay-setup.json",
+      "sourceRelativePath": "source-overlay-setup.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/source-overlay-setup.json",
+      "sha256": "df2f7b39f595eaa98656b49747b2348ff7d69671d5934e78e7f34f20b10ec360",
+      "bytes": 1981,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/validate-response.mjs",
+      "sourceRelativePath": "validate-response.mjs",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/validate-response.mjs.txt",
+      "sha256": "d1858921473c3ac95620e7aa6813d4f37063ddcaaf7d803f634f592c5faefb91",
+      "bytes": 2050,
+      "archivalSuffix": ".txt"
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/worker-validation.receipt.json",
+      "sourceRelativePath": "worker-validation.receipt.json",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/worker-validation.receipt.json",
+      "sha256": "3e321e67abdf3bf46ce791e18be12a50434dd4f1f1143b7db4a3dc0312d8cae5",
+      "bytes": 1017,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/worker-validation.stderr.log",
+      "sourceRelativePath": "worker-validation.stderr.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/worker-validation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/worker-validation.stdout.log",
+      "sourceRelativePath": "worker-validation.stdout.log",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/worker-validation.stdout.log",
+      "sha256": "ef98c85918b09024c84eed72d8af10732f8280cb901b454f376b8de5d5605dce",
+      "bytes": 392,
+      "archivalSuffix": ""
+    },
+    {
+      "source": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/checksums.sha256",
+      "sourceRelativePath": "checksums.sha256",
+      "repositoryPath": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/checksums.sha256",
+      "sha256": "e839926032dffaba89cc56e7b2eb28fc49c0bdb48157ac0f827c7bb5b7e6d5fe",
+      "bytes": 5628,
+      "archivalSuffix": ""
+    }
+  ],
+  "prettyAsciiComparisonSha256": "d658b097281a5b15423926f98035b53d1572b8866cfb5ac3d2901998b7ec8891",
+  "prettyAsciiComparisonBytes": 27883,
+  "expectedNativeWorkerStdoutSha256": "a8444da116dbf8de92b3c73a7ef8157f92fc15697502167d38055b05c775df7c",
+  "expectedNativeWorkerStdoutBytes": 27817,
+  "expectedMediatorProposalSha256": "6d0e4d0900bb0b362893894595c749156954f13dafa50546fb4e886477a86906",
+  "correctedAt": "2027-01-02T11:49:02.284067+00:00",
+  "correctionEvidence": "Independent acceptance review found and corrected pretty serialization being mislabeled as expected worker stdout. Superseded assembly is preserved."
+}

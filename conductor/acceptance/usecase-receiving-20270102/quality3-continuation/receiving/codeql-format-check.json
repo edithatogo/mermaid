@@ -1,0 +1,16 @@
+{
+  "startedAt": "2027-01-02T11:43:54.797455+00:00",
+  "finishedAt": "2027-01-02T11:43:55.261801+00:00",
+  "command": [
+    "node",
+    "/tmp/mermaid-local-continuation-26e60/node_modules/prettier/bin/prettier.cjs",
+    "--config",
+    "/workspace/scratch/da2dcf43800f/mermaid-integrator/.prettierrc.json",
+    "--check",
+    "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/.github/workflows/codeql.yml"
+  ],
+  "exitCode": 0,
+  "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+  "stderr": "",
+  "sourceSha256": "08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91"
+}

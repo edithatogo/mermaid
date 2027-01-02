@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T11:00:52.551669+00:00",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "responseSha256": "476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd",
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "bytes": 15963,
+      "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "previousSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "bytes": 6816,
+      "sha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+      "previousSha256": null
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "bytes": 11831,
+      "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6",
+      "previousSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a"
+    }
+  ],
+  "descriptorChangeOnly": true,
+  "earlierGuardSourceChecks": {
+    "path": "final-source-checks.json",
+    "sha256": "443c3b8f3b0e9a235ec07702afe1f739dd291cf287ca25a34bd64366d9271dc7"
+  },
+  "finalGreen": {
+    "receiptSha256": "67b089a187652ff07ba72efd1759b278f96bb7032cecd7dbd31c77f3127a3e00",
+    "resultSha256": "29e427fbd0af57e80f50fc05643465cbedd167ee765838ef34503bc1913cee7a",
+    "logSha256": "d5ae848a5ef24d3fa349c57d6ebb4cca55d2f1bac4722670dba2bc2403c3e0b8",
+    "logHashMatches": true,
+    "helperHashMatches": true,
+    "specHashMatches": true,
+    "exitCode": 0,
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "pending": 0
+  },
+  "scope": "Read-only comparisons and independent evidence copies; no source edit or code/test execution."
+}

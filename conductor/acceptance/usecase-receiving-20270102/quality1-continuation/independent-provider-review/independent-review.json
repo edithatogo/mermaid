@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-02T09:46:44.074864+00:00",
+  "reviewer": "workflow_review",
+  "scope": "Read-only independent review of actual quality_provider1 proposal and root envelope/control assembly; no candidate application, provider/controller invocation, tests/builds or security-payload execution.",
+  "sourceCommit": "d848878efcb2e6687c433eae39f55b9deb895224",
+  "verdict": "Suitable for native quality consumption; no blocking protocol, preservation, standards-scope or static feasibility finding. Native quality acceptance remains pending.",
+  "blockingFindings": [],
+  "nativeAcceptance": false,
+  "identity": {
+    "request": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+    "proposal": "ec2292326c7e73195a4001f8ea091f0015377e08380a2b2f08a36541db89140e",
+    "provenance": "52828bf3ada468c03d78a0af3f73da1ee79dff7edd093f16243d50a18b086512",
+    "envelope": "3435e39a402f3d9dd85ba2c742a749305922ad5d0e2c6020d8c65b639ef15a7b"
+  },
+  "proposedFiles": [
+    {
+      "path": "packages/mermaid/src/docs/syntax/usecase.md",
+      "sha256": "2875c66f8dc907257e189b8e582f1f37ba9976644d7c6302c08d12c5f17956d1",
+      "preconditionMatches": true,
+      "candidateMatches": true
+    },
+    {
+      "path": ".changeset/conductor-usecase.md",
+      "sha256": "d295bb6b7af69ab92f666d0d8a58543c8d1d8998653a321d682480250321cdfc",
+      "preconditionMatches": true,
+      "candidateMatches": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "sha256": "db36525b431f30478ee431874194fc3f2e71c452516aa5f0cc711b087535ff68",
+      "preconditionMatches": true,
+      "candidateMatches": true
+    }
+  ],
+  "findings": [
+    "All61 original request contents, hashes, saved originals and d848/current receiving source bytes match. Exactly3 allowed quality paths carry complete UTF-8 contents with matching previousSha256 preconditions. All16 provider artifact inventory entries and12 context-source bindings verify.",
+    "The envelope embeds the exact ec229232 proposal, original55dd291 request hash, quality_provider1 identity and recorded completion time. Request, receipt, RED/GREEN, completion and envelope times are ordered. Dispatch receipt-writing time is explicitly distinct from an exposed tool-event timestamp; immutable model revision is unknown, not invented.",
+    "Control changes only previousRunId and response, pointing to53276335148 and4d70. Name, specification, track, topology and existing-production mode are unchanged. All61 production preimages remain unapplied and quality attempt1 remains pending.",
+    "Documentation adds one limitations section while preserving every original byte and all24 canonical snippet bodies/hashes. The supported UML2.5.1 notation subset is explicitly scoped; complete UML conformance is disclaimed. Boundary/note restrictions repeat existing documentation. Mermaid-specific extensions are distinguished from UML notation. Existing beta warning and syntax/link targets remain intact.",
+    "The changeset changes only the requested release level to mermaid minor and adds an accurate implementation summary. Manifest changes only append one defensive label fixture: all3 original security sources remain ordered, all7 browser fixtures and selectors are unchanged, and grammar, browser module, release capture paths and budgets are identical.",
+    "The same11 source-contract check names show exactly2 RED mismatches on original sources and11 GREEN checks on candidate sources. Their logs and receipts hash correctly; current check logic discriminates the requested minor level and appended literal fixture. These are support checks, not native parsing/rendering acceptance.",
+    "The provider worker-contract receipt hashes the exact unchanged native parseWorkerResponse/assertAllowedPath source functions. Its limited source extraction/evaluation is accurately disclosed. Root separately records actual Python proposal_from envelope validation; final native full worker application remains the authority.",
+    "No production parser, DB, renderer, shape, tests, harness, original infrastructure, pedigree or clinical implementation is changed by the proposal. Existing documentation validation uses24 independent snippet hashes, so retaining the historical full-document inventory hash is compatible with the unchanged native validator."
+  ],
+  "preservedRequirements": {
+    "grammarCases": 1000,
+    "mutationMinimum": 1000,
+    "maxParseMsExclusive": 15,
+    "grammarTimeoutMs": 120000,
+    "browserFixtures": 7,
+    "lookThemeCells": 8,
+    "expectedQualityFixtureCells": 56,
+    "endpointLimitPx": 2,
+    "samplingEnvelopePx": 0.1,
+    "contourCap": 4096,
+    "strictBundleAddedBytesLimit": 500,
+    "maximumAttemptsPerPhase": 5
+  },
+  "remainingValidation": [
+    "The complete sequential native quality phase,56 real fixture/look/theme cells, contrast, axe/accessibility and measured bundle/lazy-loading gates.",
+    "Existing defensive sanitization checks in strict/loose modes for the preserved corpus plus appended fixture. No payload was executed in this review or the provider source checks.",
+    "All8 native caption/documentation verifier cells, fresh39 installed task receipts, and protected receiving.",
+    "Live checkpoint restoration, native full-worker application and actual gate timing remain execution-dependent; source suitability is not a successful native receipt."
+  ],
+  "evidence": {
+    "source-checks.json": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-provider1-independent-review/source-checks.json",
+      "sha256": "4f9c81b27109e51439eb6058b965aea591884c36bfb25da367d1c8551d7c2c0b"
+    },
+    "protocol-checks.json": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-provider1-independent-review/protocol-checks.json",
+      "sha256": "b618e1b402f572e2ea0df0fa06227a1478be36fd316e843bb1bc11d857a972bd"
+    },
+    "support-checks.json": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-provider1-independent-review/support-checks.json",
+      "sha256": "50a806c4bb62c611da82a172b6c6248baf15eeeb0dca9adf3211df3f87baedd3"
+    }
+  }
+}

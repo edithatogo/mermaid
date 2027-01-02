@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "startedAt": "2027-01-02T12:48:59.127313+00:00",
+  "finishedAt": "2027-01-02T12:49:14.267273+00:00",
+  "exitCode": 0,
+  "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126"
+}

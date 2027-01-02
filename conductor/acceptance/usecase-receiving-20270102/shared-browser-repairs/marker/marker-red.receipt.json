@@ -1,0 +1,28 @@
+{
+  "startedAt": "2027-01-02T12:47:37.861495+00:00",
+  "finishedAt": "2027-01-02T12:47:42.656977+00:00",
+  "elapsedSeconds": 4.795508857998357,
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "tests/marker-geometry.test.ts",
+    "-t",
+    "accounts for native cross-corner",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-red.vitest.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/candidate/skills/mermaid-diagram-synthesizer",
+  "exitCode": 1,
+  "nodeVersion": "v24.24.0",
+  "RUN_BROWSER_TESTS": "1",
+  "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+  "sourceHashes": {
+    "scripts/lib/browser-sampling.ts": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+    "tests/marker-geometry.test.ts": "99136fa9fa348489a1e81e98c03fb8e18aef60e80f7b6ef2db8e4d3f1507d757"
+  },
+  "ownedTmpDirRemoved": true,
+  "logSha256": "ea79b500a0349ac95f2cc09dea87be712c7e36a9eb4a5f080fbef13b80083e3f",
+  "nativeAcceptance": false
+}

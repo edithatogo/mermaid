@@ -259,6 +259,99 @@ describe('actual rendered marker endpoint contract', () => {
     expect(auditGeometry(sample, fixture)).toEqual([]);
   });
   it.each([
+    {
+      seed: 1,
+      width: 547.4095458984375,
+      maxWidth: 547.41,
+      path: 'M109.62129363283249 68.61062576202677 C127.6066083741458 68.6371563765922 145.94756400367322 69.10577504669813 168.18337587537243 68.67584761707113',
+    },
+    {
+      seed: 20261118,
+      width: 556.3924560546875,
+      maxWidth: 556.392,
+      path: 'M109.83489849069821 68.9126842910424 C124.8650730650009 68.64740868476603 139.56484354842223 68.52833292750094 168.01009019371122 68.527936267294',
+    },
+  ])('accounts for native cross-corner witness precision from seed $seed', async (captured) => {
+    // Retain the captured terminal cubic and viewport scale: both exposed a
+    // native stroke hit-test miss at one exact analytic butt-cap corner.
+    const sample = await measure(
+      drawing({
+        marker:
+          'viewBox="0 0 11 11" refX="12" refY="5.2" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"',
+        paint:
+          '<path d="M1 1 l9 9 M10 1 l-9 9" fill="none" stroke="black" stroke-width="2" stroke-dasharray="1,0"/>',
+        path: captured.path,
+      })
+        .replace(
+          'width="260" height="240" viewBox="0 0 260 240"',
+          `width="100%" viewBox="-8 -8 ${captured.width} 161"`
+        )
+        .replace('font:16px Arial', `max-width:${captured.maxWidth}px;font:16px Arial`)
+    );
+    expect(sample.unsupported).toEqual([]);
+    const marker = sample.edges[0].endMarker;
+    expect(marker).toBeDefined();
+    const witness = await page.evaluate((terminal) => {
+      const edge = document.querySelector<SVGPathElement>('#edge')!;
+      const paint = document.querySelector<SVGPathElement>('#tip path')!;
+      const values = getComputedStyle(edge)
+        .getPropertyValue('d')
+        .match(/[+-]?\d*\.?\d+(?:e[+-]?\d+)?/gi)!
+        .map(Number);
+      const [x, y] = values.slice(-2);
+      const [cx, cy] = values.slice(-4, -2);
+      const angle = Math.atan2(y - cy, x - cx);
+      const matrix = edge.getScreenCTM()!;
+      const transform = new DOMMatrix([
+        matrix.a,
+        matrix.b,
+        matrix.c,
+        matrix.d,
+        matrix.e,
+        matrix.f,
+      ]).multiply(
+        new DOMMatrix([
+          Math.cos(angle),
+          Math.sin(angle),
+          -Math.sin(angle),
+          Math.cos(angle),
+          x,
+          y,
+        ]).translate(-12, -5.2)
+      );
+      const point = new DOMPoint(terminal.x, terminal.y).matrixTransform(transform.inverse());
+      const ideal = new DOMPoint(10 + Math.SQRT1_2, 1 + Math.SQRT1_2).matrixTransform(transform);
+      return {
+        nativePainted: paint.isPointInStroke(point),
+        displacement: Math.hypot(terminal.x - ideal.x, terminal.y - ideal.y),
+      };
+    }, marker!.point);
+    expect(witness.nativePainted).toBe(true);
+    expect(witness.displacement).toBeGreaterThan(0);
+    expect(marker!.approximationErrorPx).toBeGreaterThanOrEqual(witness.displacement - 1e-12);
+    expect(marker!.approximationErrorPx).toBeLessThanOrEqual(0.1);
+    expect(marker!.parts).toHaveLength(2);
+    expect(
+      marker!.parts.every((part) => !part.approximate && part.approximationErrorPx === 0)
+    ).toBe(true);
+  });
+  it('rejects native cross-corner witnesses outside the existing screen-space error budget', async () => {
+    const sample = await measure(
+      drawing({
+        marker:
+          'viewBox="0 0 11 11" refX="12" refY="5.2" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"',
+        paint:
+          '<path d="M1 1 l9 9 M10 1 l-9 9" fill="none" stroke="black" stroke-width="2" stroke-dasharray="1,0"/>',
+        path: 'M50 55 L140 55',
+        transform: 'scale(100000)',
+      })
+    );
+    expect(sample.edges[0].endMarker).toBeUndefined();
+    expect(sample.unsupported.some((message) => /terminal.*(?:paint|envelope)/.test(message))).toBe(
+      true
+    );
+  });
+  it.each([
     { gap: 2, fail: false },
     { gap: 2.001, fail: true },
   ])('keeps the actual-tip two-pixel boundary at $gap', async ({ gap, fail }) => {

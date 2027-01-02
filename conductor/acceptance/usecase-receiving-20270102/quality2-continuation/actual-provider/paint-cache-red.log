@@ -1,0 +1,72 @@
+
+ RUN  v4.1.12 /workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay
+
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts (10 tests | 4 failed) 97ms
+     × retains the 32 coarse samples and all refinements 29ms
+     × retains the 160 coarse samples and all refinements 10ms
+     × retains the 4096 coarse samples and all refinements 31ms
+     ✓ invalidates changed attribute path data at the same length 5ms
+     ✓ invalidates changed computed CSS path data at the same length 1ms
+     × uses current node positions, matrices, targets and visibility with cached local points 5ms
+     ✓ does not cache animation geometry 2ms
+     ✓ does not cache SMIL geometry 1ms
+     ✓ does not cache circle geometry 1ms
+     ✓ does not cache unresolved CSS geometry 1ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  21:44:32
+   Duration  7.40s (transform 4.11s, setup 0ms, import 5.46s, tests 97ms, environment 1.21s)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-red.vitest.json
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 32 coarse samples and all refinements
+AssertionError: expected "vi.fn()" to be called 49 times, but got 82 times
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts:72:27
+     70|     pointAtLength.mockClear();
+     71|     expect(intersect()).toEqual(first);
+     72|     expect(pointAtLength).toHaveBeenCalledTimes(49);
+       |                           ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 160 coarse samples and all refinements
+AssertionError: expected "vi.fn()" to be called 49 times, but got 210 times
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts:72:27
+     70|     pointAtLength.mockClear();
+     71|     expect(intersect()).toEqual(first);
+     72|     expect(pointAtLength).toHaveBeenCalledTimes(49);
+       |                           ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 4096 coarse samples and all refinements
+AssertionError: expected "vi.fn()" to be called 49 times, but got 4146 times
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts:72:27
+     70|     pointAtLength.mockClear();
+     71|     expect(intersect()).toEqual(first);
+     72|     expect(pointAtLength).toHaveBeenCalledTimes(49);
+       |                           ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > uses current node positions, matrices, targets and visibility with cached local points
+AssertionError: expected "vi.fn()" to be called 49 times, but got 210 times
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts:102:27
+    100|     expect(next.x).toBeCloseTo(100 + 20 + radius * 3, 5);
+    101|     expect(next.y).toBeCloseTo(60, 3);
+    102|     expect(pointAtLength).toHaveBeenCalledTimes(49);
+       |                           ^
+    103|     state.display = 'none';
+    104|     expect(() => intersect()).toThrow('no measurable visible glyph');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

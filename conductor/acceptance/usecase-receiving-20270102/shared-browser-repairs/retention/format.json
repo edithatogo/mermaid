@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "skills/mermaid-diagram-synthesizer/node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+    "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+    "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+    "skills/mermaid-diagram-synthesizer/SKILL.md",
+    "conductor/task-catalog.json",
+    "conductor/tasks/T03-10.md"
+  ],
+  "startedAt": "2027-01-02T12:48:34.862982+00:00",
+  "finishedAt": "2027-01-02T12:48:36.592034+00:00",
+  "exitCode": 0
+}

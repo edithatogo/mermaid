@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:36:16.951736+00:00",
+  "reviewer": "/root/workflow_review",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "scope": "Static termination analysis and independent reading of retained local diagnostics; no implementation edits, code execution or acceptance claim.",
+  "termination": {
+    "verdict": "No evident non-progressing JavaScript loop in intersectUsecasePaint, assuming ordinary finite DOM and returning native APIs.",
+    "source": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts:58-214",
+    "sourceSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+    "observations": [
+      "Finite positive length is checked; coarse count lies in [32,4096], with at most 4097 inclusive samples. Both refinement loops have 24 iterations. Native point calls per primitive per intersection are at most 4097+48+1.",
+      "The only while starts outside=1 and strictly doubles or clamps to originDistance. It terminates within 1024 doublings even at the maximum finite IEEE-754 distance. Zero returns early; NaN makes the while comparison false. Native-call duration remains unbounded by this proof.",
+      "querySelectorAll returns a finite static list. The ancestor traversal climbs parentElement and exits at owner.parentElement or null; ordinary DOM parent trees have no cycles."
+    ]
+  },
+  "diagnosticReceipts": [
+    {
+      "case": "classic-first-cell",
+      "receiptSha256": "da6ebf15704be9acedec54f747cdae3d3623d01e687b443faed894e3e1c5b11d",
+      "outputHashesMatch": true,
+      "durationSeconds": 13.137967793001735,
+      "timedOut": false,
+      "exitCode": 0,
+      "lastStage": "close-session",
+      "lastNativeStats": null
+    },
+    {
+      "case": "hand-drawn-first-cell",
+      "receiptSha256": "1a2495b63c9d40cf895b1ba8824e458d2d2140749a39f47d6dc5d6a5ea8ed9a7",
+      "outputHashesMatch": true,
+      "durationSeconds": 50.25691059699602,
+      "timedOut": true,
+      "exitCode": -9,
+      "lastStage": "render",
+      "lastNativeStats": null
+    },
+    {
+      "case": "hand-drawn-native-profile",
+      "receiptSha256": "fbfbd0c50b1286761bf90c29713daa85beeeccfb0a6c97c1c8bf40190d48c86f",
+      "outputHashesMatch": true,
+      "durationSeconds": 50.15831116199843,
+      "timedOut": true,
+      "exitCode": -9,
+      "lastStage": "native-geometry",
+      "lastNativeStats": {
+        "getPointAtLength": {
+          "calls": 38400,
+          "totalMs": 35457.89999988675,
+          "maxMs": 103.5
+        },
+        "getTotalLength": {
+          "calls": 106,
+          "totalMs": 54.30000001192093,
+          "maxMs": 6.100000001490116
+        },
+        "isPointInFill": {
+          "calls": 976,
+          "totalMs": 8.099999994039536,
+          "maxMs": 3.2999999970197678
+        },
+        "isPointInStroke": {
+          "calls": 1303,
+          "totalMs": 509.2999999895692,
+          "maxMs": 167.29999999701977
+        },
+        "getScreenCTM": {
+          "calls": 167,
+          "totalMs": 74.50000002980232,
+          "maxMs": 16.400000005960464
+        },
+        "getBBox": {
+          "calls": 10,
+          "totalMs": 11.600000008940697,
+          "maxMs": 4.100000001490116
+        }
+      }
+    }
+  ],
+  "measuredConclusion": "Uninstrumented handDrawn fixture 0 stops in render before sample/geometry/contrast/axe. The separate native-method profile records at least 38,400 completed getPointAtLength calls consuming 35.458 seconds before its 50-second guard. This establishes substantial local native point-sampling cost. Global wrappers alone do not identify a JavaScript call stack or prove the entire native matrix timeout has only this cause.",
+  "profileProvenance": {
+    "addendumSha256": "474cca94cd22eaae96220e605f4f701ba791b560fb58594e9e61324aaeaf8d59",
+    "driverSha256": "0d8f6fcd117a5c176886fcb5eafdcc504f318be8f427021208717a704c11c493",
+    "matchesRecordedHashAndSize": true,
+    "qualification": "Frozen immediately after measured profile, before any subsequent driver edits. Execution receipt originally recorded argv but no driver digest. Prior classic/handDrawn executions predated the optional native profiling block; this profile version reproduces those non-profile modes with PROFILE_NATIVE_GEOMETRY unset, but is not asserted to be their historical exact driver bytes.",
+    "environment": {
+      "PROFILE_NATIVE_GEOMETRY": "1",
+      "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+      "NODE_OPTIONS": "--max-old-space-size=768"
+    }
+  },
+  "cacheReviewCriteria": [
+    "Preserve actual glyph selection, current visibility/styles and native fill/stroke boundary checks.",
+    "Retain every coarse sample position and cap plus both fixed refinement loops; no geometric proxy or under-sampling.",
+    "Apply current element-to-owner matrices to cached local coordinates.",
+    "Invalidate supported geometry changes, including same-length path and computed CSS geometry; no cross-element or render-state leakage.",
+    "Require unchanged native qualification after discriminating TDD and measured candidate diagnostics."
+  ],
+  "acceptanceClaim": false
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2027-01-02T08:58:22.602718+00:00",
+  "event": "Executor recovered with empty temporary filesystem; workspace Git checkout and provider3 candidate files persisted.",
+  "danglingEvidenceLinks": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/pr387-acceptance",
+      "target": "/tmp/mermaid-immutable-evidence-3ba0dbd6c5e0/pr387-acceptance"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/pr383-independent-artifacts",
+      "target": "/tmp/mermaid-immutable-evidence-3ba0dbd6c5e0/pr383-independent-artifacts"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/pr7-external-receiving-20270102",
+      "target": "/tmp/mermaid-conductor-receiving-audit/pr7-external-receiving-20270102"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/pr383-af9-independent-artifacts",
+      "target": "/tmp/mermaid-immutable-evidence-3ba0dbd6c5e0/pr383-af9-independent-artifacts"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/leaf-change-26e60f10-20270102",
+      "target": "/tmp/mermaid-conductor-receiving-audit/leaf-change-26e60f10-20270102"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/ref-watch-20270102",
+      "target": "/tmp/mermaid-conductor-receiving-audit/ref-watch-20270102"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/t01-06",
+      "target": "/tmp/mermaid-immutable-evidence-3ba0dbd6c5e0/t01-06"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53270118872",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53270118872"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357759",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357759"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357758",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357758"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53270118868",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53270118868"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53268641416",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53268641416"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/external-26e60f10-review/workflow",
+      "target": "/tmp/external-26e60f10-workflow-review-3ba0dbd6c5e0"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/completed-worktrees/t03-09-contract-repair.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/completed-worktrees/t03-09-contract-repair.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/completed-worktrees/mermaid-fuzz-baseline.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/completed-worktrees/mermaid-fuzz-baseline.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/completed-worktrees/mermaid-fuzz-candidate5.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/completed-worktrees/mermaid-fuzz-candidate5.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/completed-worktrees/usecase-lint-repair.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/completed-worktrees/usecase-lint-repair.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/completed-worktrees/mermaid-type-repair.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/completed-worktrees/mermaid-type-repair.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/completed-worktrees/rcagent-closeout.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/completed-worktrees/rcagent-closeout.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53263191262/original-runtime.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53263191262/original-runtime.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706398/original-installed.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260706398/original-installed.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/original-installed",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/archive-members.json",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/archive-members.json"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/original-installed.zip",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/original-installed.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/independent-outcome.json",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/independent-outcome.json"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/api-run-completed.json",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/api-run-completed.json"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/api-artifacts-completed.json",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/api-artifacts-completed.json"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/api-jobs-completed.json",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/api-jobs-completed.json"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/job-164953465288.log",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/job-164953465288.log"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/pr7-observation-1798874725538.json",
+      "target": "/tmp/mermaid-conductor-receiving-audit/53265357734/pr7-observation-1798874725538.json"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260706250/original-runtime.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260706250/original-runtime.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-3.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-3.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-6.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-6.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-2.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-2.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-5.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-5.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-8.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-8.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-4.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-4.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-1.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-1.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709955/e2e-coverage-7.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709955/e2e-coverage-7.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53263196156/original-installed.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53263196156/original-installed.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53263191237/original-installed.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53263191237/original-installed.zip"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53260709943/original-installed.zip",
+      "target": "/tmp/mermaid-conductor-retained-evidence-3ba0dbd6c5e0/usecase-hosted/53260709943/original-installed.zip"
+    }
+  ],
+  "handling": "Preserve link identities; recover exact bytes only from published Git, retained tool results, native artifacts or Library. Repeated checks receive fresh identities. No missing historical receipt is inferred to pass.",
+  "historicalLibraryArchives": [
+    "libfile_fde3_f-92c008da3fdc8191994cb6e9be1462bb_605af75a60648191a02355f2b028b722",
+    "libfile_fde3_f-38da697bb4b08191968b5aa01d54af74_605af75a60648191a02355f2b028b722",
+    "libfile_fde3_f-4bf890a523448191adb37a835f86c30b_605af75a60648191a02355f2b028b722"
+  ],
+  "noNativeAcceptanceFromRecovery": true
+}

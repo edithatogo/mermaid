@@ -1,0 +1,29 @@
+{
+  "scope": "Focused native unit regression in isolated source copy; not production acceptance",
+  "command": [
+    "node",
+    "/tmp/mermaid-local-continuation-26e60/node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay/packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+    "--maxWorkers=1",
+    "--reporter=verbose"
+  ],
+  "cwd": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay",
+  "startedAt": "2027-01-02T11:26:56.971340+00:00",
+  "finishedAt": "2027-01-02T11:27:06.383477+00:00",
+  "elapsedSeconds": 9.412268549000146,
+  "timeoutSeconds": 60,
+  "killGraceSeconds": 5,
+  "nodeHeapLimitMiB": 768,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutSha256": "e09bfde2bb9b19efe3db155d78b25fa6e8118113289ea88ccdc4ae50a190154c",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceSha256": {
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d"
+  },
+  "controllerInvoked": false
+}

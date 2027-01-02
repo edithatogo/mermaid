@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-02T07:52:15.596160+00:00",
+  "task": "/root/layout_provider2",
+  "status": "fresh_response_frozen_ready_for_parent_protocol_review",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "response": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/response-proposal.json",
+    "sha256": "ee55c5e1b58b3fbc2317c2fcaabf19d93176d84c937a43e5734372dd566e4d3f",
+    "bytes": 224272
+  },
+  "completionProvenance": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-provenance.json",
+    "sha256": "854330d1bd7b74ba2a6411a9dd4844aecee6ffa384a14839c5657a16b6762f68",
+    "bytes": 29645
+  },
+  "stagedFileCount": 27,
+  "sourceChangesAfterIntake": 0,
+  "responseFrozen": true,
+  "phaseAcceptance": false,
+  "productionAcceptance": false,
+  "receivingComplete": false,
+  "nextAction": "Parent independently validates and wraps this response, integrates the separate shared test support, and runs the existing native ordered layout/quality controller."
+}

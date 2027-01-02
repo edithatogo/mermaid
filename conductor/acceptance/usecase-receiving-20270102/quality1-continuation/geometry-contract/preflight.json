@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T09:41:32.411137+00:00",
+  "reviewer": "/root/geometry_contract",
+  "sourceCommit": "d848878efcb2e6687c433eae39f55b9deb895224",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "ownedFiles": [
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "580a971adadbd7ab45efe5cc645b162c3c8e68f031ac94e299bdfbaae1b019b2",
+      "bytes": 97282
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "sha256": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+      "bytes": 8887
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "876db0331d61a9587c921f2f224de8cdaf4268b53d93bc64ce6c3ac39456b4e3",
+      "bytes": 9912
+    }
+  ],
+  "pendingQualityRequest": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53276335148/selected/runtime/provider-requests/4d70c4feb63e4127a781844992887136/request.json",
+    "sha256": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+    "currentFileCount": 61,
+    "ownedPathOverlap": []
+  },
+  "existingGranularTaskSelections": [],
+  "standaloneWorkflowAlreadyExecutesAllHarnessTests": true,
+  "purpose": "Bind existing composite/winding test execution to T03-10 and the synthesis task loop. Preserve existing standalone coverage.",
+  "nativeAcceptanceClaim": false
+}

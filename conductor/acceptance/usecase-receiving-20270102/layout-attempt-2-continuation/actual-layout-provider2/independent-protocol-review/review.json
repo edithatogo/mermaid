@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/layout_response_review",
+  "checkedAt": "2027-01-02T08:04:39.189476+00:00",
+  "scope": "Independent bounded read-only protocol/source review for hosted controller validation. No native acceptance or merge approval.",
+  "verdict": "Approved as suitable for hosted controller validation. Protocol/source checks pass and the preflight evidence-binding finding is transparently resolved. Native acceptance and merge approval are not established.",
+  "proposalSuitableForHostedValidation": true,
+  "evidencePackageInternallyConsistent": true,
+  "phaseAccepted": false,
+  "productionAccepted": false,
+  "receivingComplete": false,
+  "receivingHeadObserved": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "responseSha256": "ee55c5e1b58b3fbc2317c2fcaabf19d93176d84c937a43e5734372dd566e4d3f",
+  "providerProvenance": {
+    "task": "/root/layout_provider2",
+    "modelIdentity": "GPT-6 Astra Pro",
+    "modelRevision": null,
+    "dispatchedAt": "2027-01-02T07:11:54.594783+00:00",
+    "completedAt": "2027-01-02T07:52:15.596160+00:00",
+    "nativeRequestRunId": 53263191262,
+    "nativeCheckpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+    "recordedAssessment": "Fresh actual existing-session provider assessment of the existing unaccepted source; all 27 files retained after independent assessment. No prior response/proposal JSON read is recorded.",
+    "newPaidProviderCommitment": false,
+    "source": "Parent collaboration dispatch/completion context and consistent preserved dispatch, intake and completion records. No immutable model revision was exposed."
+  },
+  "checks": {
+    "completeOriginalRequestSources": {
+      "count": 49,
+      "requestContentHashesValid": true,
+      "receivingBytesEqual": true,
+      "noSymbolicLinksInResponseTargetsOrAncestors": true
+    },
+    "completeResponse": {
+      "fileCount": 27,
+      "existingPreviousSha256": 18,
+      "genuineNewNullPreconditions": 9,
+      "allFullUtf8ContentsEqualStagedSource": true,
+      "allResponseContentsEqualIntakeProvenanceAndProtocolManifests": true
+    },
+    "workerProtocol": {
+      "parseWorkerResponse": "pass",
+      "assertAllowedPath": "pass for every file, usecase/layout/existing-production=true",
+      "responseKeys": [
+        "summary",
+        "files"
+      ],
+      "fileKeys": [
+        "path",
+        "content",
+        "previousSha256"
+      ],
+      "serializedFilesCharacters": 222596,
+      "maximumCharacters": 2097152,
+      "method": "Exact read-only source declarations extracted with TypeScript AST, transpiled in memory and invoked. No provider, controller, proposal-apply or gate execution."
+    },
+    "pendingRequest": {
+      "reconstructedEntireSerializedRequestIdentical": true,
+      "pendingMetadataRequestIdentical": true,
+      "archivedProviderRequestBytesIdentical": true,
+      "currentStageFiles": 49,
+      "stageInstructionsAndContextAndContractsMatch": true,
+      "canonicalSpecificationHash": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+      "specificationSource": "metadata.description, whose SHA256 equals metadata.specificationHash. Generated track/spec.md includes a presentation wrapper and is not the verbatim invocation specification.",
+      "attempt": 2,
+      "completedLayoutAttempts": 1,
+      "maximumAttempts": 5
+    },
+    "scope": {
+      "sharedSupportFilesExcludedFromRequestAndResponse": [
+        "packages/mermaid/src/tests/structuralSvg.ts",
+        "packages/mermaid/src/tests/structuralSvg.spec.ts",
+        "packages/examples/src/example.spec.ts",
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+      ],
+      "harnessFilesInResponse": 0,
+      "wiringChangesInResponse": 0,
+      "parserDbFactoryDefinitionDetectorAndConfigChangesInResponse": 0
+    },
+    "frozenSources": {
+      "threeOriginalManifestFixtureSourcesByteIdentical": true,
+      "originalFixtureCountsNotReduced": true,
+      "systemBoundaryMinNodes": {
+        "before": 7,
+        "after": 9,
+        "interpretation": "Stronger boundary coverage; do not claim all counts are byte-identical."
+      },
+      "canonicalDocumentationDocumentSha256": "eeef2451a3f07755f166a2ed46a31fad2a37e8457ac004a9b00bc707c126d063",
+      "canonicalDocumentationSnippetCount": 24,
+      "all24ExactSnippetHashesMatch": true,
+      "browserFixtures": 7,
+      "requiredLookThemeCells": 8,
+      "requiredFixtureCells": 56,
+      "requiredCaptionDocumentationReceipts": 8
+    },
+    "budgets": {
+      "grammarManifestByteEquivalentValues": true,
+      "validAndMutatedCasesPerFamily": 1000,
+      "parseBudgetMillisecondsExclusive": 15,
+      "grammarTimeoutMilliseconds": 120000,
+      "eagerBundleGrowthBytesExclusive": 500,
+      "nativeCommandBudgetSeconds": 240,
+      "endpointTolerancePixels": 2,
+      "approximationEnvelopePixels": 0.1,
+      "geometryCaps": 4096,
+      "looks": [
+        "classic",
+        "handDrawn"
+      ],
+      "themes": [
+        "default",
+        "dark",
+        "forest",
+        "neutral"
+      ],
+      "allSevenGrammarFeaturesRequired": true
+    }
+  },
+  "qualifications": [
+    "The obsolete rectangular-outline actor intersection assertion is explicitly replaced by visible-glyph attachment checks in four directions for all four variants. Equal-footprint and other native shape assertions remain; this is not byte-for-byte assertion preservation.",
+    "The supplemental business-and-stereotypes fixture decodes native &lt;&lt;...&gt;&gt; spellings to literal <<...>> in YAML description and statements. It is native-derived, not an exact copy of that supplemental native fixture. The three frozen request examples and 24 canonical documentation snippets are preserved.",
+    "The source-contract review originally requested waiting for the full matrix before freezing. Final completion provenance records the root decision to freeze after isolated native prerequisite failure and interrupted local diagnostics, while keeping native acceptance false."
+  ],
+  "nativeEvidenceAndLimits": {
+    "initialUnit": {
+      "runId": 53265357758,
+      "jobId": 164953465315,
+      "passed": 8992,
+      "failed": 4,
+      "skipped": 17,
+      "todo": 2,
+      "failure": "owner.getScreenCTM is not a function",
+      "rawLogSha256": "ab07fb5f605cb27a3d2593b19c1913ba4426d0f3ebf7fec433b9bc76d02b4dc8",
+      "afterRepair": "Pending"
+    },
+    "fullLocalMatrix": {
+      "exitCode": -9,
+      "diagnosticGuardSeconds": 1800,
+      "reportProduced": false,
+      "verifiedFixtureCells": 0,
+      "expectedFixtureCells": 56
+    },
+    "captionDocs": {
+      "completedSummaryReceipts": 0,
+      "expectedReceipts": 8,
+      "canonicalExamplesPerReceipt": 24,
+      "classicDefaultDarkForest": "External -9, no verdict",
+      "classicNeutral": "Root-requested interruption",
+      "handDrawnCells": "Not started"
+    },
+    "sharedSupport": {
+      "threeSupportTestsRedThenGreen": true,
+      "originalIntegrationGreen": "External -9 before verdict",
+      "scopedLint": "External -9 before verdict"
+    },
+    "interpretation": "No missing or interrupted gate is a pass. Shared-host load/disk issues are retained context; no product-performance or OOM cause is established. Older classic/default and bundle results remain development evidence only.",
+    "requiredNext": "Consume the exact response through the unchanged hosted controller; require original integration/full Unit, ordered phase gates, all eight look/theme cells, canonical-doc/caption receipts, security/accessibility/contrast/geometry, bundle and remaining protected receiving gates."
+  },
+  "evidenceIntegrity": {
+    "completionProvenanceBoundArtifactCount": 38,
+    "missingActiveArtifacts": [],
+    "activeMismatches": [],
+    "resolvedFinding": {
+      "id": "preflight-overwrite",
+      "initialObservation": [
+        {
+          "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/pending-request-preflight.json",
+          "boundSha256": "b127ba68e21b14b7d4b1294c21b17f16b8ef310ad9486377b3042f9fa64ac76a",
+          "currentSha256": "dd5e5005e1bfd04168126cf658173e61fcd48404486e32d2a4cc036c51cb0ddd",
+          "boundBytes": 9398,
+          "currentBytes": 9398
+        }
+      ],
+      "cause": "Root read-only checker rerun at 2027-01-02T07:57:15.037Z overwrote the original preflight file.",
+      "correction": {
+        "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-provenance-correction-20270102.json",
+        "sha256": "abc67ba1ad1dbef2b97f4bcb12130efa587e7a2f20b247b970c97ab74aa297a5"
+      },
+      "originalProvenancePreserved": {
+        "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-provenance.original-20270102T075215Z.json",
+        "sha256": "854330d1bd7b74ba2a6411a9dd4844aecee6ffa384a14839c5657a16b6762f68"
+      },
+      "currentProvenanceSha256": "4de4d4f91f76437082ba49f2e27aeca185af58f66ddc118311bce35ff6130927",
+      "frozenLaterReceipt": {
+        "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/pending-request-preflight.frozen-20270102T075715037Z.json",
+        "sha256": "dd5e5005e1bfd04168126cf658173e61fcd48404486e32d2a4cc036c51cb0ddd"
+      },
+      "earlierReceiptBytesAvailable": false,
+      "earlierReceiptReconstructed": false,
+      "historicalLimitation": "Earlier b127ba68 receipt bytes were overwritten and are unavailable. Its original hash remains in preserved provenance; the current record binds the later read-only reconstruction without backdating it.",
+      "requestResponseAndOriginalCompletionTimestampUnchanged": true,
+      "providerWordingNowAccuratelyQualifiesFrozenSourcesCountsAndSupplementalFixture": true
+    },
+    "method": "Read the correction and independently hash all 38 active provenance references; no missing or mismatched active artifact."
+  },
+  "continuationContext": {
+    "b380Tree": "5e8f456c83e85882de148284f602c0e676b1cc87",
+    "externalSquashCommit": "fde896cb293b7d3fd41e2427086b580703387d96",
+    "externalSquashTree": "5e8f456c83e85882de148284f602c0e676b1cc87",
+    "externalSquashParent": "33247f05f47633f23fcce7fa0c489fc497085911",
+    "treeEqualityIndependentlyVerified": true,
+    "meaning": "Equal trees permit source-preserving continuation planning, but do not establish phase/production acceptance. Parent owns continuation commit, original branch binding, draft follow-up and all external mutations."
+  },
+  "reviewActions": {
+    "sourceEdits": 0,
+    "gitOrGitHubMutations": 0,
+    "browserOrFullSuiteOrRebuildRuns": 0,
+    "dependencyChanges": 0,
+    "newProviderCalls": 0,
+    "writes": "This concise review and hash manifest only."
+  },
+  "hashManifest": "hashes.json",
+  "initialCheckedAt": "2027-01-02T08:02:14.633612+00:00",
+  "openFindings": []
+}

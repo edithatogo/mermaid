@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "20270102-preflight-binding-and-fixture-wording",
+  "recordedAt": "2027-01-02T08:03:47.618690+00:00",
+  "requestedBy": "/root",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "scope": "Evidence binding and descriptive wording only; no new synthesis or qualification run.",
+  "reason": "After the original completion, the parent read-only pending-request checker reran and overwrote pending-request-preflight.json at 2027-01-02T07:57:15.037Z. The current provenance now binds a frozen named copy of that later receipt.",
+  "oldPreflightBinding": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/pending-request-preflight.json",
+    "sha256": "b127ba68e21b14b7d4b1294c21b17f16b8ef310ad9486377b3042f9fa64ac76a",
+    "bytes": 9398
+  },
+  "earlierPreflightReceiptStatus": "Overwritten. The earlier receipt bytes were not archived and are not available as a retained artifact. Its recorded hash is preserved in the original completion provenance; no earlier receipt was reconstructed.",
+  "earlierPreflightArchived": false,
+  "earlierPreflightReconstructed": false,
+  "replacementPreflight": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/pending-request-preflight.frozen-20270102T075715037Z.json",
+    "sha256": "dd5e5005e1bfd04168126cf658173e61fcd48404486e32d2a4cc036c51cb0ddd",
+    "bytes": 9398
+  },
+  "replacementCheckedAt": "2027-01-02T07:57:15.037Z",
+  "replacementMeaning": "Later read-only request reconstruction evidence; it does not change the original completion timestamp or establish a native phase pass.",
+  "preservedOriginalArtifacts": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-provenance.original-20270102T075215Z.json",
+      "sha256": "854330d1bd7b74ba2a6411a9dd4844aecee6ffa384a14839c5657a16b6762f68",
+      "bytes": 29645
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-artifact-index.original-20270102T075215Z.json",
+      "sha256": "e21f6f04db2ab853252169af06c80d8100d1db3382a854d06c182a4fb4984099",
+      "bytes": 1557
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/provider-state.original-20270102T075215Z.json",
+      "sha256": "4ab6851a3565917699deb1ad22798c4048eb7ad1af0ed266ad4ee6404cb926b7",
+      "bytes": 1146
+    }
+  ],
+  "wordingCorrection": {
+    "field": "changesRelativeToRequest[3]",
+    "before": "Expand real regression coverage and browser fixtures, retain original native example text, and bind all 24 unchanged canonical documentation examples for browser checks.",
+    "after": "Expand real regression coverage and browser fixtures; preserve the three frozen native fixture sources (01-basic-use-cases, 02-system-boundaries, and 06-uml-relationships); strengthen the system-boundary minNodes from 7 to 9; retain the supplemental business-and-stereotypes native-derived fixture with decoded entity delimiters; and bind all 24 unchanged canonical documentation examples for browser checks.",
+    "frozenNativeFixtureSourcesPreserved": [
+      "01-basic-use-cases",
+      "02-system-boundaries",
+      "06-uml-relationships"
+    ],
+    "systemBoundaryMinNodes": {
+      "before": 7,
+      "after": 9,
+      "meaning": "Strengthened minimum."
+    },
+    "supplementalFixture": "The business-and-stereotypes native-derived fixture decodes entity delimiters; its bytes are not claimed unchanged.",
+    "canonicalDocumentationExamplesPreserved": 24,
+    "blanketAllSixNativeSourceBytesUnchangedClaim": false
+  },
+  "unchanged": {
+    "response": {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/response-proposal.json",
+      "sha256": "ee55c5e1b58b3fbc2317c2fcaabf19d93176d84c937a43e5734372dd566e4d3f",
+      "bytes": 224272
+    },
+    "completedAt": "2027-01-02T07:52:15.596160+00:00",
+    "provider": "Existing authorised ChatGPT collaboration session",
+    "modelIdentity": "GPT-6 Astra Pro",
+    "modelRevision": null,
+    "modelSelection": "Inherited parent model; no model or provider override.",
+    "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+    "nativeCheckpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8"
+  },
+  "providerStateBookkeeping": "The original provider-state bytes are preserved. Its current completionProvenance pointer is updated to the corrected provenance, with an explicit correction reference.",
+  "productFilesChanged": false,
+  "gitOrGitHubEdits": false,
+  "broadChecksRerun": false,
+  "phaseAccepted": false
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "authorRole": "root integrator shared harness correction; distinct from actual production provider response",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "frozenAt": "2027-01-02T10:51:46.821187+00:00",
+  "status": "diagnostic_regressions_passed_pending_independent_review_and_native_production_gates",
+  "owningTask": "T03-10; existing reusable skill/reference",
+  "files": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "preimageSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "proposedSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+      "bytes": 86452
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "preimageSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+      "proposedSha256": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+      "bytes": 46222
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+      "preimageSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+      "proposedSha256": "6eb2853df1f51fe16f1de556b83d172bca34b26faa04e683be9d9cfa306d4dfa",
+      "bytes": 10817
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+      "preimageSha256": "a0f0029b8b89879645df0cf81d31863d6ef0641730d2c678877c3dfb8fba43a0",
+      "proposedSha256": "6382d7c7af7515996d22a81bd05fc619c1dd787dc3d5e2b8e8b10ef3435dddba",
+      "bytes": 15430
+    }
+  ],
+  "existingWindingRegressionsUnchanged": true,
+  "testFirst": {
+    "failed": 2,
+    "passed": 5,
+    "filteredOut": 92,
+    "purpose": "Focused RED; not acceptance"
+  },
+  "fullRegression": {
+    "passed": 132,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "productionSvgDiagnostic": "evidence/retained-svg-sampling.json",
+  "limits": [
+    "No source paint altered or omitted",
+    "No fixture, timeout, tolerance, capacity or threshold relaxed",
+    "No native controller or provider response consumed",
+    "No production acceptance claimed"
+  ],
+  "reviewRevision": "Documentation-only clarification of SVG moveto-only exclusion; tested implementation and suites unchanged"
+}

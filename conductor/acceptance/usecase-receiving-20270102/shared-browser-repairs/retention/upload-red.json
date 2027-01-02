@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_synthesis_workflow.py",
+    "-k",
+    "test_installed_upload_retains_caption_documentation_evidence_on_failure"
+  ],
+  "startedAt": "2027-01-02T12:54:27.772400+00:00",
+  "finishedAt": "2027-01-02T12:54:28.103065+00:00",
+  "exitCode": 1,
+  "workflowSha256": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+  "catalogSha256": "5932220cc39adf2ad05522fa5af11e99847128328bc8de9a42edc4f2d5e74965",
+  "testSha256": "5bc7dd068a5b3495e30166e6fe5dfed5ddededcf5a76d52283c374824bc17c18"
+}

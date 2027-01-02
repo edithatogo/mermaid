@@ -1,0 +1,74 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/marker-geometry.test.ts --reporter=default --reporter=json --outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-red-corrected.vitest.json
+
+
+ RUN  v4.1.11 /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/candidate/skills/mermaid-diagram-synthesizer
+
+ ❯ tests/marker-geometry.test.ts (33 tests | 2 failed) 4202ms
+     ✓ locates a rotated circular terminal analytically without mistaking chord sag for point error  899ms
+     ✓ measures the native point tip instead of its correctly shortened centerline 89ms
+     ✓ measures the actual native point stroke with a continuous zero-gap dash pattern 43ms
+     ✓ rejects marker samples whose claimed painted parts have nonfinite opacity 35ms
+     ✓ adds marker approximation uncertainty at the unchanged two-pixel boundary 42ms
+     ✓ uses the live CSS d geometry instead of a displaced presentation attribute 27ms
+     ✓ derives changed marker size and reference from actual DOM geometry, without a trim table 66ms
+     ✓ measures the actual native start triangle 66ms
+     ✓ honors auto-start-reverse for one marker shared at both ends 99ms
+     ✓ applies markerUnits strokeWidth using the actual edge style 49ms
+     ✓ applies a nonzero viewBox, ref and xMaxYMin meet alignment 42ms
+     ✓ applies a nonzero viewBox, ref and xMinYMax slice alignment 34ms
+     ✓ applies a nonzero viewBox, ref and none alignment 34ms
+     ✓ transforms the measured tip through the actual edge CTM 29ms
+     ✓ uses the exact final cubic tangent for auto orientation 50ms
+     ✓ honors a fixed numeric marker orientation 53ms
+     ✓ clips marker paint to the actual default marker viewport 51ms
+     ✓ uses unclipped paint when marker overflow is explicitly visible 87ms
+     ✓ measures a native extension including its actual miter stroke and viewport clipping 162ms
+     ✓ measures native circle marker paint including viewport-clipped stroke 183ms
+     ✓ measures a native cross with relative line commands 150ms
+     × accounts for native cross-corner witness precision from seed 1 161ms
+     × accounts for native cross-corner witness precision from seed 20261118 103ms
+     ✓ rejects native cross-corner witnesses outside the existing screen-space error budget 83ms
+     ✓ keeps the actual-tip two-pixel boundary at 2 92ms
+     ✓ keeps the actual-tip two-pixel boundary at 2.001 50ms
+     ✓ rejects unsupported marker paint, clipping or references 0 54ms
+     ✓ rejects unsupported marker paint, clipping or references 1 43ms
+     ✓ rejects unsupported marker paint, clipping or references 2 56ms
+     ✓ rejects unsupported marker paint, clipping or references 3 40ms
+     ✓ rejects unsupported marker paint, clipping or references 4 23ms
+     ✓ rejects unsupported marker paint, clipping or references 5 27ms
+     ✓ rejects unsupported marker paint, clipping or references 6 75ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > accounts for native cross-corner witness precision from seed 1
+ FAIL  tests/marker-geometry.test.ts > actual rendered marker endpoint contract > accounts for native cross-corner witness precision from seed 20261118
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Marker end: terminal candidate is not in the actual browser-painted fill/stroke.",
++ ]
+
+ ❯ tests/marker-geometry.test.ts:291:32
+    289|         .replace('font:16px Arial', `max-width:${captured.maxWidth}px;…
+    290|     );
+    291|     expect(sample.unsupported).toEqual([]);
+       |                                ^
+    292|     const marker = sample.edges[0].endMarker;
+    293|     expect(marker).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 31 passed (33)
+   Start at  23:53:38
+   Duration  6.46s (transform 404ms, setup 0ms, import 1.75s, tests 4.20s, environment 0ms)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-red-corrected.vitest.json

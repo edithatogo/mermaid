@@ -1,0 +1,300 @@
+--- a/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts
++++ b/skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts
+@@ -485,6 +485,131 @@
+       error,
+     };
+   };
++  // A computed path can round a real curve to a point. Only static attribute
++  // geometry with an independently exact point subpath may use the round-cap
++  // disk representation. Ambiguous CSS/animation provenance remains unsupported.
++  const attributeGeometryIsAuthoritative = (element: SVGPathElement) => {
++    if (
++      element.getRootNode() !== document ||
++      element.style.getPropertyValue('d') ||
++      element.style.getPropertyValue('all') ||
++      document.getAnimations().length !== 0 ||
++      document.querySelector('animate,animateMotion,animateTransform,set,discard')
++    ) {
++      return false;
++    }
++    const visited = new Set<CSSStyleSheet>();
++    const inspectRules = (rules: CSSRuleList): boolean => {
++      for (const rule of rules) {
++        if (rule instanceof CSSImportRule) {
++          if (!rule.styleSheet || !inspectSheet(rule.styleSheet)) {
++            return false;
++          }
++          continue;
++        }
++        const nested = rule as CSSRule & {
++          style?: CSSStyleDeclaration;
++          cssRules?: CSSRuleList;
++        };
++        if (
++          nested.style &&
++          (!(nested.style instanceof CSSStyleDeclaration) ||
++            nested.style.getPropertyValue('d') ||
++            nested.style.getPropertyValue('all'))
++        ) {
++          return false;
++        }
++        if (nested.cssRules) {
++          if (!inspectRules(nested.cssRules)) {
++            return false;
++          }
++        } else if (
++          !nested.style &&
++          rule.type !== CSSRule.CHARSET_RULE &&
++          rule.type !== CSSRule.NAMESPACE_RULE
++        ) {
++          return false;
++        }
++      }
++      return true;
++    };
++    const inspectSheet = (sheet: CSSStyleSheet): boolean => {
++      if (visited.has(sheet)) {
++        return true;
++      }
++      visited.add(sheet);
++      return inspectRules(sheet.cssRules);
++    };
++    try {
++      // A pending or unreadable sheet cannot provide a negative CSS certificate.
++      for (const source of document.querySelectorAll('style,link[rel~="stylesheet"]')) {
++        const sheet = (source as HTMLStyleElement | HTMLLinkElement).sheet;
++        if (!sheet || !inspectSheet(sheet)) {
++          return false;
++        }
++      }
++      return [...document.styleSheets, ...document.adoptedStyleSheets].every(inspectSheet);
++    } catch {
++      return false;
++    }
++  };
++  const nativePointStroke = (
++    element: SVGPathElement,
++    subpathIndex: number,
++    computedCount: number,
++    computedPath: string,
++    computedPoint: { x: number; y: number },
++    error: number
++  ) => {
++    if (!attributeGeometryIsAuthoritative(element)) {
++      return undefined;
++    }
++    const authored = element.getAttribute('d') ?? '';
++    if (!/^\s*M/.test(authored) || authored.includes('m')) {
++      return undefined;
++    }
++    const subpaths = authored.match(/M[^M]*/g) ?? [];
++    const source = subpaths[subpathIndex];
++    if (subpaths.length !== computedCount || !source) {
++      return undefined;
++    }
++    // This bounded form is the actual open Rough.js point stroke. Do not infer
++    // other command families, fills or merely rounded coincident control points.
++    const tokens = source.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
++    const computedTokens =
++      computedPath.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
++    if (
++      tokens.length !== 10 ||
++      tokens[0] !== 'M' ||
++      tokens[3] !== 'C' ||
++      computedTokens.length !== 10 ||
++      computedTokens[0] !== 'M' ||
++      computedTokens[3] !== 'C'
++    ) {
++      return undefined;
++    }
++    const coordinates = [tokens[1], tokens[2], ...tokens.slice(4)].map(Number);
++    if (
++      !coordinates.every(Number.isFinite) ||
++      !coordinates.every((coordinate, index) => coordinate === coordinates[index % 2])
++    ) {
++      return undefined;
++    }
++    const native = document.createElementNS('http://www.w3.org/2000/svg', 'path');
++    native.setAttribute('d', source);
++    if (native.getTotalLength() !== 0) {
++      return undefined;
++    }
++    const center = transform(element, [native.getPointAtLength(0)])[0];
++    if (
++      !Number.isFinite(center.x) ||
++      !Number.isFinite(center.y) ||
++      Math.hypot(center.x - computedPoint.x, center.y - computedPoint.y) > error
++    ) {
++      return undefined;
++    }
++    return center;
++  };
+   const sampleOutline = (node: Element, id: string, containerSelector: string) => {
+     const selected = node.matches(selectors.shapeSelector)
+       ? node
+@@ -738,10 +863,19 @@
+             points = points.slice(0, -1);
+           }
+           if (points.length < 2) {
+-            unsupported.push(
+-              `Composite ${id} computed path collapsed to a point; native paint cannot be certified.`
+-            );
+-            continue;
++            const center =
++              !filled && stroked && points.length === 1 && path && element instanceof SVGPathElement
++                ? nativePointStroke(element, subpath, geometries.length, path, points[0], error)
++                : undefined;
++            if (!center) {
++              unsupported.push(
++                `Composite ${id} computed path collapsed to a point; native paint cannot be certified.`
++              );
++              continue;
++            }
++            // The existing solid round-stroke capsule with coincident endpoints
++            // is the real disk (SVG 2 painting#LineCaps), not empty geometry.
++            points = [center, center];
+           }
+         } else if (sharpRectangle) {
+           // getBBox resolves actual CSS geometry. For an unrounded rect only,
+--- a/skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts
++++ b/skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts
+@@ -414,6 +414,111 @@
+       };
+     });
+   }
++  it.each(['', ' M 200 100 C 205 100 205 110 210 110'])(
++    'retains a proven native round point stroke beside compound paint: %s',
++    async (suffix) => {
++      const measured = await sample(
++        rectangleSvg(
++          '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
++            `<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100${suffix}" fill="none" stroke="black" stroke-width="2"/>`
++        )
++      );
++      const native = await page.locator('#point-paint').evaluate((element) => {
++        const geometry = element as SVGGeometryElement;
++        return {
++          length: geometry.getTotalLength(),
++          inside: geometry.isPointInStroke(new DOMPoint(100.8, 100)),
++          outside: geometry.isPointInStroke(new DOMPoint(101.2, 100)),
++        };
++      });
++      expect(native.inside).toBe(true);
++      expect(native.outside).toBe(false);
++      if (!suffix.includes('M')) {
++        expect(native.length).toBe(0);
++      }
++      const pointPaint = measured.nodes[0].parts!.find(
++        (part) =>
++          part.kind === 'stroke' &&
++          part.points.length === 2 &&
++          part.points[0].x === part.points[1].x &&
++          part.points[0].y === part.points[1].y
++      );
++      expect(pointPaint).toBeDefined();
++      expect(pointPaint!.strokeWidthPx).toBe(2);
++      expect(pointPaint!.bounds).toEqual({ minX: 107, minY: 107, maxX: 109, maxY: 109 });
++      expect(measured.unsupported).toEqual([]);
++      expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
++    }
++  );
++  it.each([
++    {
++      name: 'inline',
++      style: 'style="d:path(\'M100 100 C100.0002 100 100.0002 100.0002 100 100.0002\')"',
++      rules: '',
++    },
++    {
++      name: 'stylesheet',
++      style: '',
++      rules:
++        '<style>#point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") }</style>',
++    },
++    {
++      name: 'nested rule',
++      style: '',
++      rules:
++        '<style>@media (min-width:0px) { #point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") } }</style>',
++    },
++  ])('does not certify point attribute paint over a real $name CSS curve', async (entry) => {
++    const measured = await sample(
++      rectangleSvg(
++        entry.rules +
++          '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
++          `<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2" ${entry.style}/>`
++      )
++    );
++    expect(
++      await page
++        .locator('#point-paint')
++        .evaluate((element) => (element as SVGGeometryElement).getTotalLength())
++    ).toBeGreaterThan(0);
++    expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
++  });
++  it('does not certify a point while an SVG animation can change its attribute geometry', async () => {
++    const measured = await sample(
++      rectangleSvg(
++        '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
++          '<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2"><set attributeName="d" to="M 100 100 C 100 100 100 100 100 100" begin="100s"/></path>'
++      )
++    );
++    expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
++  });
++  it('does not certify a point from an adopted CSS geometry declaration', async () => {
++    await sample(
++      rectangleSvg(
++        '<rect x="20" y="20" width="40" height="40" fill="black"/><path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2"/>'
++      )
++    );
++    await page.evaluate(() => {
++      const sheet = new CSSStyleSheet();
++      sheet.replaceSync(
++        '#point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") }'
++      );
++      document.adoptedStyleSheets = [sheet];
++    });
++    try {
++      const measured = await sampleGeometry(page);
++      expect(
++        await page
++          .locator('#point-paint')
++          .evaluate((element) => (element as SVGGeometryElement).getTotalLength())
++      ).toBeGreaterThan(0);
++      expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
++    } finally {
++      await page.evaluate(() => {
++        document.adoptedStyleSheets = [];
++      });
++    }
++  });
+   it.each(ellipseCases)(
+     'bounds $name with actual browser geometry and an independent chord oracle',
+     async (entry) => {
+--- a/skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md
++++ b/skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md
+@@ -44,7 +44,11 @@
+ 
+ A zero-area sampled contour is routed through region validation rather than accepted as a polygon from its nonzero bounds. The same rule applies when computed-number rounding hides a real thin fill. All source contours and their error envelope remain present, and the case fails closed. It is not silently dropped. The regression controls include an actual unpainted diagonal cubic and a thin cubic that native `isPointInFill` confirms is painted despite serialized collinearity.
+ 
+-Computed serialization may also collapse an entire contour to one point or a reconstructed native path to zero length. Neither result proves absence of native fill or round-stroke paint. These cases produce explicit unsupported diagnostics even when another primitive remains measurable. The browser regressions retain independent native fill and off-center round-stroke witnesses for both sampling routes.
++Computed serialization may also collapse an entire contour to one point or a reconstructed native path to zero length. Neither result proves absence of native fill or round-stroke paint. Uncertified cases produce explicit unsupported diagnostics even when another primitive remains measurable. The browser regressions retain independent native fill and off-center round-stroke witnesses for both sampling routes, including real curves that Chromium serializes to coincident coordinates.
++
++The verified Chromium profile can additionally certify the exact open `M+C` point subpath emitted by Rough.js. This admission is stroke-only, under the existing solid, round-cap, round-join, positive-width and similarity-transform restrictions. It requires all authored cubic coordinates to coincide, native zero length, a finite native center, matching authored/computed subpath structure and index, and center agreement within the unchanged computed-coordinate error allocation. It preserves the full circle painted by a zero-length round stroke, using the existing stroke capsule with two coincident endpoints. See [SVG 2 stroke caps](https://www.w3.org/TR/SVG/painting.html#LineCaps).
++
++The authored path is authoritative only in the controlled document after conservative provenance checks: no inline `d` or `all`; no Web animations or SVG animation/set elements; and no `d` or `all` declaration in any inspected document, adopted, imported or nested stylesheet rule. Pending, unreadable or uninspectable stylesheets/rules reject this certificate. The implementation does not infer the winning selector or silently substitute presentation attributes for CSS. Other command forms, fill paint and serialization-collapsed real curves retain their prior failures. The 0.025 px internal allocation, 0.1 px outer bound, point limits and all acceptance thresholds remain unchanged.
+ 
+ Unsupported clipping, masks, filters, gradients, group compositing, transforms and stroke semantics retain their existing rejection paths. No visible label or node is removed to obtain a pass.
+ 
+--- a/skills/mermaid-diagram-synthesizer/SKILL.md
++++ b/skills/mermaid-diagram-synthesizer/SKILL.md
+@@ -124,6 +124,10 @@
+ 
+ Every gate emits JSON with `schemaVersion`, `gate`, `status`, timestamps, diagnostics and measurements. A command exit of zero is necessary but insufficient: the required reports must exist, match the gate, contain no failure diagnostics and cover the complete phase. Missing dependencies, missing selectors, missing baselines and browser launch failures are blockers.
+ 
++When a browser gate times out without a final report, retain the failed native receipt and profile a bounded existing production cell before changing code. Separate rendering, sampling, font/frame waits and audit costs. A measured production bottleneck does not justify relaxing the gate or optimizing an unmeasured helper. Geometry caches belong to one render/attachment pass; preserve sampling density, fresh transforms and native paint tests, and invalidate changed geometry. Compare original and candidate contact outputs against unchanged retained SVGs, then execute the complete native gates.
++
++Do not discard zero-length round-cap subpaths that contain a drawing command: a visible positive-width stroke paints a real disk. A computed point can also hide a real tiny curve through serialization loss. Use only the bounded static-attribute certificate in `references/winding-fill-geometry.md`, retaining the native witnesses, CSS/animation exclusions, existing tiny-curve failures and numerical limits. Synthetic regression SVGs qualify that adapter; they do not establish production diagram acceptance.
++
+ Update `[ ]` to `[~]` before work. Update to `[x]` only after the fixed verification sequence passes and the phase is committed. Keep failures `[!]` and record the latest diagnostics and retry count. Commit only scoped phase changes. Do not push, publish or merge as a side effect of a generation request.
+ 
+ Conductor's status, implementation, review and revert skills can read the standard index/spec/plan/metadata records. The bootstrap creates a local Gemini command bridge for current plugin packaging. Use the project workflow instead of older interactive phase-checkpoint defaults; this changes local workflow prompts, not tool permissions or platform controls.

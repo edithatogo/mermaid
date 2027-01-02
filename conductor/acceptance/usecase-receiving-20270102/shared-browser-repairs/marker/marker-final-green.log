@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run tests/marker-geometry.test.ts --reporter=default --reporter=json --outputFile=/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-final-green.vitest.json
+
+
+ RUN  v4.1.11 /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/candidate/skills/mermaid-diagram-synthesizer
+
+ ✓ tests/marker-geometry.test.ts (33 tests) 7423ms
+     ✓ locates a rotated circular terminal analytically without mistaking chord sag for point error  1413ms
+     ✓ measures the native point tip instead of its correctly shortened centerline  309ms
+     ✓ rejects unsupported marker paint, clipping or references 5  457ms
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  23:54:28
+   Duration  9.60s (transform 551ms, setup 0ms, import 1.67s, tests 7.42s, environment 0ms)
+
+JSON report written to /workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/marker-final-green.vitest.json

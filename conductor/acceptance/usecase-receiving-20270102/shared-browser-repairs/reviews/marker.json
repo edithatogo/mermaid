@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "at": "2027-01-02T13:04:04.932049+00:00",
+  "verdict": "READY_FOR_NATIVE_VALIDATION: no bounded source blocker found. This is not production/task/phase acceptance.",
+  "scope": "Read-only independent review of two-file shared marker-witness sampler patch, separate from the actual provider production marker measurement repair. Reviewer executed no source tests, builds, browser checks, security payloads or GitHub writes.",
+  "baseCommit": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "samplerPreimageSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+  "candidateFiles": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts": {
+      "sha256": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+      "bytes": 87705
+    },
+    "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts": {
+      "sha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a",
+      "bytes": 16872
+    }
+  },
+  "candidatePatchSha256": "d0c731d4493cf84c6b540461867ced21a949c4672a1f2be129fa0c9dff20296a",
+  "authorReportSha256": "03c2611a2a930750a3ea4cbe36159d28d0052eafc6ba53b0f0046ec3f6ddaffb",
+  "artifactIndex": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/native-quality4-marker-diagnosis-20270102/artifact-sha256-index.json",
+    "sha256": "3e38d081350e1d84998eb79f6757f43f0b79d0b8e810aa21724ca6de41ffd8a4",
+    "entriesVerified": 136,
+    "totalBytes": 6989682,
+    "mismatches": []
+  },
+  "independentChecks": {
+    "path": "source-and-replay-checks.json",
+    "sha256": "fa7119bc414dbe56567a88fde40adfe05c397be8ae8d1eeeae99c735f4f5c06e"
+  },
+  "findings": [],
+  "assessment": [
+    "Analytic support candidate generation and ordering remain unchanged. The returned marker.point deliberately becomes the actual native painted witness; describing the returned point itself as unchanged would be inaccurate.",
+    "For analytic support p and returned witness q, the marker envelope is prior paint error plus Euclidean screen displacement |q-p|. The downstream endpoint check still adds marker and node errors before applying the 2px bound. Charging the full displacement is conservative by the triangle inequality; it cannot hide drift by moving the reported point.",
+    "At most five inward fractions are tried. Every admitted witness must satisfy live native fill/stroke membership and current marker viewport clipping. No witness, nonfinite total error or total error above 0.1px remains unsupported.",
+    "Circle/curve polygon capacity 4096, the 0.1px marker envelope, 2px endpoint bound, clipping, paint visibility/CSS/effect guards and all non-marker samplers remain unchanged. No sampling density is reduced.",
+    "Painted parts and their union bounds are not altered. Existing curve candidate proofs now retain the actual witness coordinate rather than a boolean so its displacement is included too.",
+    "The test change is one 93-line insertion. All original test bytes and 30 cases remain, including 2px and 2.001px boundary checks. Two native cross-corner regressions exercise retained cubic/viewport observations; a third case checks rejection at the existing screen-space budget."
+  ],
+  "testFirst": {
+    "red": {
+      "numTotalTests": 33,
+      "numPassedTests": 31,
+      "numFailedTests": 2,
+      "numPendingTests": 0,
+      "numTodoTests": 0
+    },
+    "green": {
+      "numTotalTests": 33,
+      "numPassedTests": 33,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0
+    },
+    "sameFinalTestSha256": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a",
+    "actualBrowser": "Chromium 159.0.8154.6; RUN_BROWSER_TESTS=1",
+    "typecheckExitCode": 0,
+    "prettierExitCode": 0,
+    "limitation": "Native marker harness cases and frozen SVG replays are bounded support evidence; full native programme acceptance remains pending."
+  },
+  "nativeReplay": {
+    "retainedCapturesVerified": 8,
+    "newRendererRuns": 0,
+    "previouslyMeasuredMarkers": 52,
+    "existingMarkerPartsAndBoundsIdentical": true,
+    "newlyMeasuredCrossMarkers": 4,
+    "existingPointWitnessesMoved": 6,
+    "maximumNewCrossDisplacementPx": 6.441424189981881e-06,
+    "allMovementFullyCharged": true,
+    "allCrossWitnessesNativePaintedAndWithinViewport": true,
+    "nonMarkerSamplesIdentical": true,
+    "unsupportedCount": 0,
+    "remainingProductionEndpointDriftDiagnostics": 19,
+    "statement": "All eight frozen captures retain production endpoint drift failures. Zero unsupported sampler diagnostics is not a passing production geometry result."
+  },
+  "receiptVersioning": {
+    "finalSourcePrefix": "marker-corrected-* and native-marker-candidate-replay",
+    "retainedIntermediate": "marker-final-* binds e73d75f intermediate source with 33 runtime passes but typecheck failure; first-* contains earlier test-helper failures. None is substituted for the final cf935ea3 evidence."
+  },
+  "receipts": {
+    "marker-red-corrected.receipt.json": {
+      "sha256": "0a9b0a4fdbb78d471026cf162c059cf0ceacaf908c96f1a76a9f738b503de6fc",
+      "exitCode": 1,
+      "sourceHashes": {
+        "scripts/lib/browser-sampling.ts": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+        "tests/marker-geometry.test.ts": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+      },
+      "logSha256": "afa15460402457c82407f5f010af2742cadc9f90362497fb26de607cc5584544",
+      "sourceUnchangedDuringCheck": true
+    },
+    "marker-corrected-green.receipt.json": {
+      "sha256": "c5be43b7c1e080b287bb06b538768ca57f09239f3a29a2c757afa344d0c860e2",
+      "exitCode": 0,
+      "sourceHashes": {
+        "scripts/lib/browser-sampling.ts": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+        "tests/marker-geometry.test.ts": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+      },
+      "logSha256": "a425d30b5d52c2f084ecdb6776a0dff648d8713f911ddd3a2380bb75331bfbab",
+      "sourceUnchangedDuringCheck": true
+    },
+    "marker-corrected-typecheck.receipt.json": {
+      "sha256": "413b16491f6a4591e320c2e92bdc8d4fe2925b4d15dfb173f953dab3c4043d09",
+      "exitCode": 0,
+      "sourceHashes": {
+        "scripts/lib/browser-sampling.ts": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+        "tests/marker-geometry.test.ts": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+      },
+      "logSha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618",
+      "sourceUnchangedDuringCheck": true
+    },
+    "marker-corrected-format.receipt.json": {
+      "sha256": "70762cda8e7e21ba4dcfdf18b3271285b5bac4936319bb35908947ed004ca80e",
+      "exitCode": 0,
+      "sourceHashes": {
+        "scripts/lib/browser-sampling.ts": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+        "tests/marker-geometry.test.ts": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+      },
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "sourceUnchangedDuringCheck": true
+    },
+    "native-marker-candidate-replay.receipt.json": {
+      "sha256": "2af617dd294b0ee0231af7ef3ab5e876489c56018b559d8c52d5b746f62cd9e4",
+      "exitCode": 0,
+      "sourceHashes": {
+        "scripts/lib/browser-sampling.ts": "cf935ea3efd290017046d83ffab6992b63d48b5c59d676d3bb87640b2903a49c",
+        "tests/marker-geometry.test.ts": "492cf11cf7c316d15c32552d00522e0be6882c300345179118868635e05ff52a"
+      },
+      "logSha256": "79c135d5525e92e4979adb5633f0b9c147dd8844d3a04596a69001afc1cddd51",
+      "sourceUnchangedDuringCheck": true
+    }
+  },
+  "integrationLimits": [
+    "The candidate native harness used the pre-seed browser-core renderFixture; the only current browser-core difference is the separately approved seed wiring. Marker tests call createBrowserServer, launchBrowser and sampleGeometry, whose source is unchanged. Combined-source native qualification is still required.",
+    "T03-10 marker test ownership/input/final-command binding was approved separately. This two-file patch changes no Conductor records or original 30 infrastructure definitions.",
+    "Production marker attachment repairs, whole 56-cell quality, final 39 tasks, scoped/native lint and protected receiving remain outside this review."
+  ]
+}

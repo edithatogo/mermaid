@@ -1,0 +1,65 @@
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+root = Path(__file__).resolve().parent
+harness = root / 'skills/mermaid-diagram-synthesizer'
+evidence = root / 'evidence'
+label = sys.argv[1]
+assert label in {'red', 'green', 'full-regressions', 'typecheck', 'format'}
+receipt = evidence / f'{label}.json'
+assert not receipt.exists(), 'Do not overwrite an executed receipt'
+if label in {'red', 'green'}:
+    command = ['node', 'node_modules/vitest/vitest.mjs', 'run', 'tests/composite-geometry.test.ts',
+               '-t', 'retains a proven native round point|does not certify', '--maxWorkers=1',
+               '--reporter=json', f'--outputFile={evidence / (label + ".results.json")}']
+elif label == 'full-regressions':
+    command = ['node', 'node_modules/vitest/vitest.mjs', 'run', 'tests/composite-geometry.test.ts',
+               'tests/winding-geometry.test.ts', '--maxWorkers=1', '--reporter=json',
+               f'--outputFile={evidence / (label + ".results.json")}']
+elif label == 'typecheck':
+    command = ['node', 'node_modules/typescript/bin/tsc', '--noEmit']
+else:
+    command = ['node', 'node_modules/prettier/bin/prettier.cjs', '--check',
+               'scripts/lib/browser-sampling.ts', 'tests/composite-geometry.test.ts']
+environment = os.environ.copy()
+environment['PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH'] = '/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell'
+environment['RUN_BROWSER_TESTS'] = '1'
+paths = ['scripts/lib/browser-sampling.ts', 'tests/composite-geometry.test.ts',
+         'tests/winding-geometry.test.ts', 'package.json', 'package-lock.json', 'vitest.config.ts']
+def hashes():
+    return {p: hashlib.sha256((harness / p).read_bytes()).hexdigest() for p in paths}
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+record = {'schemaVersion': 1, 'sourceCommit': '7e7281deb54c42befae81e3c0e4cdb0dd42f7823',
+          'role': 'isolated shared-harness regression; not production acceptance',
+          'startedAt': now(), 'cwd': str(harness), 'command': command,
+          'environment': {k: environment.get(k) for k in ['RUN_BROWSER_TESTS', 'PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH', 'NODE_OPTIONS']},
+          'sourceBefore': hashes(), 'supervisorLimitSeconds': 180}
+receipt.write_text(json.dumps(record, indent=2) + '\n')
+start = time.monotonic()
+with (evidence / f'{label}.stdout.log').open('w') as stdout, (evidence / f'{label}.stderr.log').open('w') as stderr:
+    process = subprocess.Popen(command, cwd=harness, env=environment, stdout=stdout, stderr=stderr, start_new_session=True)
+    timed_out = False
+    try:
+        exit_code = process.wait(timeout=180)
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        os.killpg(process.pid, signal.SIGTERM)
+        try:
+            exit_code = process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            exit_code = process.wait()
+record.update(completedAt=now(), elapsedSeconds=time.monotonic()-start,
+              exitCode=exit_code, timedOut=timed_out, sourceAfter=hashes())
+record['sourceUnchangedDuringRun'] = record['sourceBefore'] == record['sourceAfter']
+receipt.write_text(json.dumps(record, indent=2) + '\n')
+print(json.dumps({k: record[k] for k in ['startedAt','completedAt','elapsedSeconds','exitCode','timedOut','sourceUnchangedDuringRun']}, indent=2))
+sys.exit(exit_code if exit_code >= 0 else 1)

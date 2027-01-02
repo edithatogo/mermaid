@@ -1,0 +1,210 @@
+{
+  "diagnosticOnly": true,
+  "nativeAcceptance": false,
+  "observedAt": "2027-01-02T10:33:48.921625+00:00",
+  "source": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "nativeRuntimeArtifact": {
+    "runId": 53280807623,
+    "artifactId": 18459941253,
+    "sha256": "bbcae67595d2ed1f3a5c5ecc53d15ca5abca4a4949329ea701a26ab63aa5534f"
+  },
+  "fixture": "01-basic-use-cases",
+  "browser": "Chromium159.0.8154.6",
+  "classic": {
+    "diagnosticOnly": true,
+    "source": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/diagnose-quality-cell.mjs",
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/classic-first-cell",
+      "classic",
+      "0"
+    ],
+    "startedAt": "2027-01-02T10:29:20.855445+00:00",
+    "durationSeconds": 13.137967793001735,
+    "timeoutSeconds": 50,
+    "timedOut": false,
+    "exitCode": 0,
+    "stdoutSha256": "c2383646f1cc09557f1925b07e2f87145b26c1c213f79150b803975c9d9821e6",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "handDrawn": {
+    "diagnosticOnly": true,
+    "source": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/diagnose-quality-cell.mjs",
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-first-cell",
+      "handDrawn",
+      "0"
+    ],
+    "startedAt": "2027-01-02T10:30:02.840746+00:00",
+    "durationSeconds": 50.25691059699602,
+    "timeoutSeconds": 50,
+    "timedOut": true,
+    "exitCode": -9,
+    "stdoutSha256": "0b5fe3fceacd947532e1a0daa27fc59dc68b48a7744cbd9a8e9f16056c8b0697",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "profiledHandDrawn": {
+    "diagnosticOnly": true,
+    "profiledNativeSvgMethods": true,
+    "source": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+    "command": [
+      "node",
+      "--import",
+      "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/diagnose-quality-cell.mjs",
+      "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-native-profile",
+      "handDrawn",
+      "0"
+    ],
+    "startedAt": "2027-01-02T10:31:29.793851+00:00",
+    "durationSeconds": 50.15831116199843,
+    "timeoutSeconds": 50,
+    "timedOut": true,
+    "exitCode": -9,
+    "stdoutSha256": "c9ed35cd88ff393cf3a812f1a12614d558f5c058499b551cc83a70fc1026bb9b",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "lastObservedNativeMetrics": {
+    "diagnosticOnly": true,
+    "stage": "native-geometry",
+    "state": "observed",
+    "elapsedMs": 49365.914042000004,
+    "method": "getPointAtLength",
+    "element": "path",
+    "className": null,
+    "durationMs": 0.5,
+    "stats": {
+      "getPointAtLength": {
+        "calls": 38400,
+        "totalMs": 35457.89999988675,
+        "maxMs": 103.5
+      },
+      "getTotalLength": {
+        "calls": 106,
+        "totalMs": 54.30000001192093,
+        "maxMs": 6.100000001490116
+      },
+      "isPointInFill": {
+        "calls": 976,
+        "totalMs": 8.099999994039536,
+        "maxMs": 3.2999999970197678
+      },
+      "isPointInStroke": {
+        "calls": 1303,
+        "totalMs": 509.2999999895692,
+        "maxMs": 167.29999999701977
+      },
+      "getScreenCTM": {
+        "calls": 167,
+        "totalMs": 74.50000002980232,
+        "maxMs": 16.400000005960464
+      },
+      "getBBox": {
+        "calls": 10,
+        "totalMs": 11.600000008940697,
+        "maxMs": 4.100000001490116
+      }
+    }
+  },
+  "findings": [
+    "Classic/default first fixture completes every measured stage with no geometry, contrast or axe finding.",
+    "Same first fixture handDrawn/default does not return from render before external50s diagnostic timeout; sampling and subsequent audits are not reached.",
+    "Result-preserving SVG method profiling records at least38400 getPointAtLength calls consuming35457.89999988675ms before timeout.",
+    "This is a local rendering cost diagnosis, not a claim that all native matrix cells or security/bundle gates pass."
+  ],
+  "unchangedTrackedSource": [],
+  "files": [
+    {
+      "path": "classic-first-cell/axe.json",
+      "bytes": 104826,
+      "sha256": "3d9e471ad3a5210a9f307fc3c45cc9126a5ea08acad4d5bcc967531c08db5898"
+    },
+    {
+      "path": "classic-first-cell/contrast.json",
+      "bytes": 77,
+      "sha256": "b80aac44f5f2a8879217594b552c69d67fa2872ddfdef817c6bf3bca05f86b01"
+    },
+    {
+      "path": "classic-first-cell/execution.json",
+      "bytes": 818,
+      "sha256": "da6ebf15704be9acedec54f747cdae3d3623d01e687b443faed894e3e1c5b11d"
+    },
+    {
+      "path": "classic-first-cell/fixture.json",
+      "bytes": 771,
+      "sha256": "8e800a087321bd545a027dcba1c0d1460b57d89277ef2fe16dff5e22595546f6"
+    },
+    {
+      "path": "classic-first-cell/geometry.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "classic-first-cell/sample.json",
+      "bytes": 78599,
+      "sha256": "a56cc337d412b31019572a012491c8a69a910ad2d489676c1f2bf4990114ab8a"
+    },
+    {
+      "path": "classic-first-cell/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "classic-first-cell/stdout.jsonl",
+      "bytes": 3278,
+      "sha256": "c2383646f1cc09557f1925b07e2f87145b26c1c213f79150b803975c9d9821e6"
+    },
+    {
+      "path": "classic-first-cell/timings.json",
+      "bytes": 4343,
+      "sha256": "b5a8fd65abb821c6d001d79516eca5402777f2275ae5bc9b33ae5f4aef33bb46"
+    },
+    {
+      "path": "hand-drawn-first-cell/execution.json",
+      "bytes": 822,
+      "sha256": "1a2495b63c9d40cf895b1ba8824e458d2d2140749a39f47d6dc5d6a5ea8ed9a7"
+    },
+    {
+      "path": "hand-drawn-first-cell/fixture.json",
+      "bytes": 771,
+      "sha256": "8e800a087321bd545a027dcba1c0d1460b57d89277ef2fe16dff5e22595546f6"
+    },
+    {
+      "path": "hand-drawn-first-cell/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hand-drawn-first-cell/stdout.jsonl",
+      "bytes": 1620,
+      "sha256": "0b5fe3fceacd947532e1a0daa27fc59dc68b48a7744cbd9a8e9f16056c8b0697"
+    },
+    {
+      "path": "hand-drawn-native-profile/execution.json",
+      "bytes": 862,
+      "sha256": "fbfbd0c50b1286761bf90c29713daa85beeeccfb0a6c97c1c8bf40190d48c86f"
+    },
+    {
+      "path": "hand-drawn-native-profile/fixture.json",
+      "bytes": 771,
+      "sha256": "8e800a087321bd545a027dcba1c0d1460b57d89277ef2fe16dff5e22595546f6"
+    },
+    {
+      "path": "hand-drawn-native-profile/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "hand-drawn-native-profile/stdout.jsonl",
+      "bytes": 113914,
+      "sha256": "c9ed35cd88ff393cf3a812f1a12614d558f5c058499b551cc83a70fc1026bb9b"
+    }
+  ]
+}

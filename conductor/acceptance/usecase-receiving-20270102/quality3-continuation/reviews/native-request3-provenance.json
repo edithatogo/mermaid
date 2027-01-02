@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/provider2_review_provenance",
+  "observedAt": "2027-01-02T11:26:28.603847+00:00",
+  "status": "PASS_WITH_LIMITS",
+  "scope": "Read-only provenance of original native53288564193, externally consumed request2 and exact pending request3; no runtime execution or acceptance",
+  "nativeRunId": 53288564193,
+  "originalArchive": {
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/original-runtime.zip",
+    "sha256": "9cb2752997232bfc3f3e2cdd6ed4b45b7f18382f73032cb4363b92f3da229960",
+    "bytes": 6522907
+  },
+  "artifactId": 18461938932,
+  "memberCount": 307,
+  "materializationReceipt": {
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/materialization-receipt.json",
+    "sha256": "67cc962ee2519d81231993094b04d2e6db6667b412a525cc010f231801243d08",
+    "bytes": 71736
+  },
+  "bundle": {
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/extracted/source-checkpoint.bundle",
+    "sha256": "e974fdab47b24366021f832c7e5673a321a24a4c6b4281812e4e5ff789e19c0f",
+    "bytes": 204438
+  },
+  "importReceipt": {
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/import-receipt.json",
+    "sha256": "5c77e86e52c426157a7d06c099948aabcc0be8e4cde2af752420431ea41a580e",
+    "bytes": 728
+  },
+  "checkoutAdoption": {
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/checkout-adoption.json",
+    "sha256": "a6fa882ddbd9d6a0c88ff3b401ce904355dba0c31ab4e183757bcadf24b44ec7",
+    "bytes": 384
+  },
+  "ancestry": [
+    {
+      "commit": "fb6f75195bfced90d402dfc6bb8260d7cb960c42",
+      "parent": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+      "tree": "37b2674841ce32eb5075cce8cb8a75f491e9b1d8",
+      "rawCommitSha256": "64587c7954da50455a1e468ebbbf13103f5f659d8d1d857bc57414276f1f8fdb"
+    },
+    {
+      "commit": "f5c7e33080e3727e118f59834f5fbef61e1a8560",
+      "parent": "fb6f75195bfced90d402dfc6bb8260d7cb960c42",
+      "tree": "3aa7f971fd49921de83c6c61cef64fe7828a8bfc",
+      "rawCommitSha256": "4eed4daf8c2b61fbfb508cbf21d5a46383b68d44cc22baa5ee4a5be3139d42ec"
+    },
+    {
+      "commit": "31b7a215509199064f49803b55b1a4914423dfb8",
+      "parent": "f5c7e33080e3727e118f59834f5fbef61e1a8560",
+      "tree": "4a060c36c2c893fd85b6b47845b7dd5254e2a5c9",
+      "rawCommitSha256": "68a1d22464097e378227399ff8f93a51b772ba2a2905f5f56bdee0943a1a28d2"
+    }
+  ],
+  "currentHead": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "currentTree": "4a060c36c2c893fd85b6b47845b7dd5254e2a5c9",
+  "controlDelta": {
+    "response": {
+      "before": "conductor/provider-responses/4d70c4feb63e4127a781844992887136.json",
+      "after": "conductor/provider-responses/1f44857473ec4fbd8b5b02bedf5c4101.json"
+    },
+    "previousRunId": {
+      "before": 53276335148,
+      "after": 53280807623
+    }
+  },
+  "externalProvider": {
+    "taskName": "/root/quality_provider1",
+    "attribution": "Saved records of a separate session; not direct observation by this reviewer or execution by our /root/quality_provider2.",
+    "completedAt": "2027-01-02T11:00:48.580132Z",
+    "envelopeSha256": "74bc60dbd5a94154f7402e4c1d872ba2685f631c8066caed9c7ac7fb8ceef7c1",
+    "proposalRawSha256": "476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd",
+    "workerCanonicalProposalSha256": "c61af87291c4d38ce2995bb1823df953fb4cd1da6db269e1b885ca2d3891fa48",
+    "receipt": {
+      "path": "/workspace/scratch/da2dcf43800f/native-53288564193/extracted/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/receipt.json",
+      "sha256": "e87a095e7ea0708c3b65e064439d0167f383890f0940252ec6671f51141566a8",
+      "bytes": 1023
+    },
+    "files": [
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "previousSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+        "contentSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+        "bytes": 15963
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+        "previousSha256": null,
+        "contentSha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+        "bytes": 6816
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+        "previousSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+        "contentSha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6",
+        "bytes": 11831
+      }
+    ]
+  },
+  "request3": {
+    "requestId": "49cadf125b2c4371bb46d8afc7f57d3b",
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/extracted/runtime/provider-requests/49cadf125b2c4371bb46d8afc7f57d3b/request.json",
+    "sha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+    "sourcePreconditions": 62,
+    "pendingAttempt": 3,
+    "deltaFromRequest2": {
+      "added": [
+        "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts"
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+          "beforeSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+          "afterSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56"
+        },
+        {
+          "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+          "beforeSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+          "afterSha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6"
+        }
+      ]
+    }
+  },
+  "nativeGateSummary": [
+    {
+      "gate": "ast",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:07:25.561Z",
+      "finishedAt": "2027-01-02T11:07:29.356Z"
+    },
+    {
+      "gate": "grammar",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:07:29.609Z",
+      "finishedAt": "2027-01-02T11:07:31.784Z"
+    },
+    {
+      "gate": "fuzz",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:07:31.930Z",
+      "finishedAt": "2027-01-02T11:08:16.190Z"
+    },
+    {
+      "gate": "isolation",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:08:16.334Z",
+      "finishedAt": "2027-01-02T11:08:18.886Z"
+    },
+    {
+      "gate": "config-types",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:08:20.286Z",
+      "finishedAt": "2027-01-02T11:08:20.286Z"
+    },
+    {
+      "gate": "diagram-tests",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:09:30.363Z",
+      "finishedAt": "2027-01-02T11:09:30.363Z"
+    },
+    {
+      "gate": "native-build",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:10:10.860Z",
+      "finishedAt": "2027-01-02T11:10:10.860Z"
+    },
+    {
+      "gate": "repository-types",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:10:29.888Z",
+      "finishedAt": "2027-01-02T11:10:29.888Z"
+    },
+    {
+      "gate": "candidate-build",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:10:30.657Z",
+      "finishedAt": "2027-01-02T11:10:33.414Z"
+    },
+    {
+      "gate": "geometry",
+      "status": "pass",
+      "diagnosticCount": 0,
+      "startedAt": "2027-01-02T11:10:34.507Z",
+      "finishedAt": "2027-01-02T11:10:47.612Z"
+    },
+    {
+      "gate": "quality",
+      "status": "fail",
+      "diagnosticCount": 48,
+      "startedAt": "2027-01-02T11:10:48.755Z",
+      "finishedAt": "2027-01-02T11:14:27.290Z"
+    }
+  ],
+  "nativeObservedResults": {
+    "testSummary": [
+      "Test Files  22 passed (22)",
+      "Tests  458 passed (458)"
+    ],
+    "validCases": 1000,
+    "mutationCases": 1000,
+    "maxParseMs": 9.015804000000117,
+    "strictParseMsExclusive": 15,
+    "geometryFixtures": 7,
+    "qualityStatus": "fail",
+    "qualityElapsedSeconds": 218.535,
+    "qualityCells": 56,
+    "qualityExpectedCells": 56,
+    "qualityDiagnosticCodes": {
+      "UNSUPPORTED_SVG_GEOMETRY": 48
+    },
+    "cellsWithViolations": 28,
+    "cellsWithAxeIncomplete": 56,
+    "bundle": {
+      "baseline": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "candidate": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "fb6f75195bfced90d402dfc6bb8260d7cb960c42:inputs-sha256:835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "previousBytes": 755325,
+      "currentBytes": 754448,
+      "addedBytes": -877,
+      "strictBudgetBytes": 500,
+      "diagramChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-LCQKWGWV.mjs"
+      ],
+      "detectorChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+      ],
+      "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+    }
+  },
+  "attempts": {
+    "grammar": 1,
+    "layout": 2,
+    "quality": 2
+  },
+  "phases": {
+    "context": "completed",
+    "grammar": "completed",
+    "layout": "completed",
+    "quality": "awaiting_provider"
+  },
+  "baselineSource": "1dae2e49f92d1349abedcad78015e37cc3da3430",
+  "checks": [
+    {
+      "check": "original_archive_crc",
+      "pass": true
+    },
+    {
+      "check": "archive_sha_and_size",
+      "pass": true
+    },
+    {
+      "check": "307_members_extraction_and_receipt",
+      "pass": true
+    },
+    {
+      "check": "original_bundle_hash",
+      "pass": true
+    },
+    {
+      "check": "ancestry:fb6f75195bfced90d402dfc6bb8260d7cb960c42",
+      "pass": true
+    },
+    {
+      "check": "ancestry:f5c7e33080e3727e118f59834f5fbef61e1a8560",
+      "pass": true
+    },
+    {
+      "check": "ancestry:31b7a215509199064f49803b55b1a4914423dfb8",
+      "pass": true
+    },
+    {
+      "check": "fresh_request_hash",
+      "pass": true
+    },
+    {
+      "check": "all62_preimages",
+      "pass": true
+    },
+    {
+      "check": "exact_request_scope_progression",
+      "pass": true
+    },
+    {
+      "check": "unchanged_request_contracts",
+      "pass": true
+    },
+    {
+      "check": "unchanged_harness_catalog_worker_workflows",
+      "pass": true,
+      "details": []
+    },
+    {
+      "check": "control_only_previous_run_and_response",
+      "pass": true
+    },
+    {
+      "check": "accepted_received_response_exact_identity",
+      "pass": true
+    },
+    {
+      "check": "worker_canonical_proposal_hash",
+      "pass": true
+    },
+    {
+      "check": "response_request_and_no_acceptance",
+      "pass": true
+    },
+    {
+      "check": "external_proposal_composition_exact",
+      "pass": true
+    },
+    {
+      "check": "external_saved_dispatch_completion_binding",
+      "pass": true
+    },
+    {
+      "check": "external_preimage_and_applied_bytes:packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "pass": true
+    },
+    {
+      "check": "external_preimage_and_applied_bytes:packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "pass": true
+    },
+    {
+      "check": "external_preimage_and_applied_bytes:packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "pass": true
+    },
+    {
+      "check": "external_original61_preconditions",
+      "pass": true
+    },
+    {
+      "check": "request_diagnostic_is_actual_gate_report",
+      "pass": true
+    },
+    {
+      "check": "attempts_preserved_no_reset",
+      "pass": true
+    },
+    {
+      "check": "prior_phases_and_baseline_preserved",
+      "pass": true
+    },
+    {
+      "check": "native_quality_failed_all56_observed",
+      "pass": true
+    },
+    {
+      "check": "strict_eager_budget_preserved",
+      "pass": true
+    },
+    {
+      "check": "current_source_stable_tracked_clean",
+      "pass": true
+    }
+  ],
+  "frozenEvidence": [
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/materialization-receipt.json",
+      "sha256": "67cc962ee2519d81231993094b04d2e6db6667b412a525cc010f231801243d08",
+      "bytes": 71736
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/import-receipt.json",
+      "sha256": "5c77e86e52c426157a7d06c099948aabcc0be8e4cde2af752420431ea41a580e",
+      "bytes": 728
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/checkout-adoption.json",
+      "sha256": "a6fa882ddbd9d6a0c88ff3b401ce904355dba0c31ab4e183757bcadf24b44ec7",
+      "bytes": 384
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/checkpoint.json",
+      "sha256": "2a17245abf320b7f28ec14202c7ef3a41172ce3bc7424062456ab759596a2eea",
+      "bytes": 460
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/outcome.json",
+      "sha256": "d14b30c7e4351472af5f55c3112c2f8a2d4f1a8431ff8c858b570c4d2fbf4723",
+      "bytes": 492
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/preflight.json",
+      "sha256": "f21b931cd343cc3c74331c7acbde27ffd64ee24a046a5cf7b6efaeb4cc3b7f7d",
+      "bytes": 269
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/accepted-response.json",
+      "sha256": "74bc60dbd5a94154f7402e4c1d872ba2685f631c8066caed9c7ac7fb8ceef7c1",
+      "bytes": 37211
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/receipt.json",
+      "sha256": "e87a095e7ea0708c3b65e064439d0167f383890f0940252ec6671f51141566a8",
+      "bytes": 1023
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/runtime/provider-requests/49cadf125b2c4371bb46d8afc7f57d3b/request.json",
+      "sha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+      "bytes": 801025
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/runtime/provider-requests/49cadf125b2c4371bb46d8afc7f57d3b/request-metadata.json",
+      "sha256": "6e06675b3e920369515af987c713e2ce61708d6872c1e91d614a67ec753539a9",
+      "bytes": 304
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/extracted/runtime/provider-requests/49cadf125b2c4371bb46d8afc7f57d3b/pending.json",
+      "sha256": "5212dbff3da1e6487aad9e7c5e6b23a71d45fe3b7e00e776b42bb62640794beb",
+      "bytes": 248
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/external-actual-provider/live-dispatch.json",
+      "sha256": "76bec3cd06bf4834cf6633f87b4a13797fc139b254c9f55df70eb62d5c5af02f",
+      "bytes": 584
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/external-actual-provider/completion-provenance.json",
+      "sha256": "d54950e7becca926136a0166abc203ff9aa0bd2edf9af1ff00e58c0303109e03",
+      "bytes": 37660
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/external-actual-provider/envelope-assembly.json",
+      "sha256": "c1ee3e8ba421aff23a383e54b6856b9d98153aed812ca6be603db4df31f0d598",
+      "bytes": 11600
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/external-actual-provider/response-proposal.json",
+      "sha256": "476a7570143286d73d7ffa368863eeb03dc24d14a1b7a1e2dab95349d015c2fd",
+      "bytes": 36782
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/attempt-quality-2.json",
+      "sha256": "c607e0ecd9ffdc02d7229da1e0e98ff03d41e04c270ec14795efacf420b5cb03",
+      "bytes": 121115
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/native-quality2-request3-provenance-31b7a215-sources/metadata.json",
+      "sha256": "c5b8ef376180e41d2462b9a7851bc161ff07b5ddb27046935f9dbaeffff5d1db",
+      "bytes": 845817
+    }
+  ],
+  "limitations": [
+    "Native outcome is awaiting_provider, not completed production qualification. Quality failed with48 unsupported geometry diagnostics; all 56 matrix cells executing does not mean all 56passed.",
+    "Bounded security/geometry reports do not establish absence of all findings; all 56 cells retain axe incomplete entries. No security payload or other test was executed during this review.",
+    "The existing context/grammar/layout phases remain completed; no completed source needs reopening merely to reset counters.",
+    "Our independent historical request2 response 2c7a25d3 was not consumed and must not be replayed.",
+    "The shared-harness c67290cb proposal remains separate/unpublished; its source preconditions remain exact because the harness/catalog have no 7e→31b7 change.",
+    "Request3 provider must preserve the externally added geometry regression and bind all 62 fresh source preconditions.",
+    "No all 39 acceptance, ordinary protected receiving, merge or rcagent pin update is established.",
+    "No source, Git, remote, workflow, provider, controller or Library mutation occurred during this audit."
+  ]
+}

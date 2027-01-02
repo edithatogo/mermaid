@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "recordedAt": "2027-01-02T12:37:58.503792+00:00",
+  "verdict": "ready_for_native_integration_of_shared_seed_wiring_and_T03_10_refinement",
+  "scope": "Bounded independent read-only review of final nine files and retained source-bound development receipts. No code edits, tests, builds, native browser/gate execution or GitHub writes by reviewer.",
+  "baseSource": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+  "finalSourceIndexSha256": "145624673768a122374912ea78ac2414b484423d09136c278711833adcb5c930",
+  "nativeAcceptance": false,
+  "phaseAcceptance": false,
+  "receivingAcceptance": false,
+  "openFindings": [],
+  "resolvedFindings": [
+    {
+      "id": "BROWSER_SEED_RANGE",
+      "resolution": "The final guard accepts integers 1 through 2147483647 inclusively. Installed Rough.js 4.6.6 randomSeed can generate MAX; Random.next uses Math.imul and a 31-bit mask and selects Math.random for zero. The old too-narrow MAX rejection and its receipts remain historical. New MAX regression is RED against the v1 guard and GREEN against the corrected guard."
+    },
+    {
+      "id": "BROWSER_SEED_SETUP_RECEIPT",
+      "resolution": "Both gate callbacks now assign the declared seed before manifest checks and browser launch. Two launch-failure tests are RED against the late assignment and pass with the first-line assignment; they also require blocked status and no render invocation."
+    },
+    {
+      "id": "BROWSER_SEED_TASK_BINDING",
+      "resolution": "Only T03-10 is refined. New source/test ownership and inputs are explicit; the existing last composite/winding command adds browser-seed and quality-core tests, with the exact positive-test/no-skip guard retained. First eleven native commands and all other 41 tasks are unchanged."
+    }
+  ],
+  "assessment": [
+    "The pre-existing CLI default 20261118 is preserved and forwarded to Mermaid.initialize as handDrawnSeed. Custom seed 42 and the inclusive valid maximum are checked; invalid values fail before initialization/rendering.",
+    "securityLevel remains the sixth argument and the optional seed is seventh. Existing five-argument caption/documentation callers continue to use strict security and receive the fixed default seed. Existing six-argument callers preserve their security setting.",
+    "Quality cells and their failure diagnostics include the declared seed; quality security outcomes and geometry fixture counts do too. Setup errors retain the seed at report level. Existing diagnostics and failure/blocked decisions are not replaced.",
+    "The contract was frozen before the new seed outcomes, using an already-declared default and predeclared primitive seeds. No fixture, production example, geometric threshold, contrast/accessibility/security requirement, bundle budget or retry limit is changed.",
+    "The SKILL paragraph accurately limits evidence to the finite seeded profile. It separates physical geometry comparison from SVG byte ordering and requires retaining failures/raw captures. It is already an input through unchanged T04-08 reads; fresh downstream task receipts remain necessary.",
+    "The tests use explicitly labelled DOM/runtime stand-ins for initializer and forwarding contracts. Their successful counts are unit/contract evidence, not the 56-cell native production matrix. No concrete static lint/type issue remains in these changes; full native Actions remain required."
+  ],
+  "verification": {
+    "initialTdd": "10 new failures and 43 existing passes, then 53/53; identical test bytes within the original RED/GREEN pair.",
+    "rangeTdd": "One MAX case fails with the v1 guard (53 pass); unchanged revised tests pass 54/54 with inclusive MAX.",
+    "setupTdd": "Two declared-seed setup cases fail with 54 pass; the same test bytes pass in the final 56/56 run.",
+    "finalProtocolTests": {
+      "total": 56,
+      "passed": 56,
+      "failed": 0,
+      "skippedPendingTodo": 0
+    },
+    "catalogueTdd": "The final Python test bytes fail against the old contract (14 tests, seven subtest failures); current contract passes 14/14.",
+    "typecheck": "Retained final tsc --noEmit exits 0 and binds the final source index. The existing strict harness project includes scripts and tests; no compiler configuration changed.",
+    "taskPages": "Existing generator --check exits 0 and reports all 42 pages current; only T03-10.md changed.",
+    "independentlyChecked": "All nine current file hashes/byte counts, source-index bindings, exact result counts, available raw-log hash bindings, original 43 passing case names and catalogue preservation checks."
+  },
+  "preservation": {
+    "changedTasks": [
+      "T03-10"
+    ],
+    "catalogueCount": 42,
+    "originalThirtyUnchanged": true,
+    "otherFortyOneUnchanged": true,
+    "firstElevenNativeCommandsUnchanged": true,
+    "verifyCommandCountUnchanged": true,
+    "lastCommandIsOldCommandPlusOnlyTwoSeedSuites": true,
+    "positiveTestsGuardMatchesNewExactCommand": true,
+    "testFirstDependenciesEnvironmentUnchanged": true,
+    "skillAlreadyBoundByExistingT04_08Reads": true,
+    "generatedChangedPages": [
+      "conductor/tasks/T03-10.md"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-independent-review-20270102/final-source-and-evidence-checks.json",
+      "sha256": "fcda99725a52a9de5e8da8fb3f13614c8be030a434293168623f12cdf89a5922"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-independent-review-20270102/baseline-v1-checks.json",
+      "sha256": "aeffa60c6c65b8bdd32c192d36240dfe50b61c19bf0ce4de2e0f268cb81e76cf"
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-independent-review-20270102/roughjs-math.js.txt",
+      "sha256": "edc4fa1aeddfe0bbc8841853373727722d290a7e5f09cfbcd8d2b81e9949c0ec"
+    }
+  ],
+  "remainingBoundary": "This approves source suitability for integration only. Native fixed-seed geometry/quality evidence, actual provider quality4 acceptance, all 39 fresh installed task receipts and protected receiving are separate. The separate geometry lane owns its native-repeat findings; they are not certified by these protocol-test receipts."
+}

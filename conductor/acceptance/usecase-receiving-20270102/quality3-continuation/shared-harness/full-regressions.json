@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "role": "isolated shared-harness regression; not production acceptance",
+  "startedAt": "2027-01-02T10:46:39.209026+00:00",
+  "cwd": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/skills/mermaid-diagram-synthesizer",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "tests/composite-geometry.test.ts",
+    "tests/winding-geometry.test.ts",
+    "--maxWorkers=1",
+    "--reporter=json",
+    "--outputFile=/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/full-regressions.results.json"
+  ],
+  "environment": {
+    "RUN_BROWSER_TESTS": "1",
+    "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+    "NODE_OPTIONS": null
+  },
+  "sourceBefore": {
+    "scripts/lib/browser-sampling.ts": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+    "tests/composite-geometry.test.ts": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+    "tests/winding-geometry.test.ts": "4d583fbfc91f19578e13c84ebe7fc970cf8526a1ad14d8060d04307c228a71b4",
+    "package.json": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415",
+    "package-lock.json": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c",
+    "vitest.config.ts": "5833e039cc484b33458c9c4f2d8a18fbbd175cf549a50a30925cb0c9b37b9e0b"
+  },
+  "supervisorLimitSeconds": 180,
+  "completedAt": "2027-01-02T10:47:06.036086+00:00",
+  "elapsedSeconds": 26.819965830996807,
+  "exitCode": 0,
+  "timedOut": false,
+  "sourceAfter": {
+    "scripts/lib/browser-sampling.ts": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+    "tests/composite-geometry.test.ts": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+    "tests/winding-geometry.test.ts": "4d583fbfc91f19578e13c84ebe7fc970cf8526a1ad14d8060d04307c228a71b4",
+    "package.json": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415",
+    "package-lock.json": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c",
+    "vitest.config.ts": "5833e039cc484b33458c9c4f2d8a18fbbd175cf549a50a30925cb0c9b37b9e0b"
+  },
+  "sourceUnchangedDuringRun": true
+}

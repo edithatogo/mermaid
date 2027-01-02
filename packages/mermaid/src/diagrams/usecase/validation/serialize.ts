@@ -94,7 +94,7 @@ export const serializeUsecase = (value: JsonValue): string => {
   }
   if (description) {
     lines.push(
-      /[\r\n]/.test(description) ? `accDescr {\n${description}\n}` : `accDescr: ${description}`
+      /[\n\r]/.test(description) ? `accDescr {\n${description}\n}` : `accDescr: ${description}`
     );
   }
   for (const definition of snapshot.classDefs) {

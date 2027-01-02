@@ -1,0 +1,22 @@
+[
+  {
+    "path": "packages/mermaid/src/tests/structuralSvg.ts",
+    "sha256": "7f11c638b377d22fe3b2b278f5ba46cc6281820b46bfde023900dd4f6627977c",
+    "bytes": 196
+  },
+  {
+    "path": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+    "sha256": "3df7603ae7f7ba3898779d28c83c80b229a74325df0b3e89c833d1948213641a",
+    "bytes": 3308
+  },
+  {
+    "path": "packages/examples/src/example.spec.ts",
+    "sha256": "e90ce12a73c5d1612e2e8c74860fe868cd1b560c57d3059ae46d1451413ec61b",
+    "bytes": 3715
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+    "sha256": "1485e935f76fca41f7d9a8516a4f596ed7b77396be90bbc0de63729f3213d462",
+    "bytes": 11428
+  }
+]

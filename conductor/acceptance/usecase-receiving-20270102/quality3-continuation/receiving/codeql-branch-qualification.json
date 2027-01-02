@@ -1,0 +1,9 @@
+{
+  "preparedAt": "2027-01-02T11:42:17.756952+00:00",
+  "path": ".github/workflows/codeql.yml",
+  "previousSha256": "e2fefceb711ab08dc7824a17a500993f05a7c01200f9f9d8da63018a34d0de62",
+  "sha256": "08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91",
+  "scope": "Extend existing CodeQL push/PR branch filters for exact-source Conductor qualification. Analyzer versions, matrix, permissions, steps and concurrency unchanged.",
+  "noNewDependency": true,
+  "nativeExecutionPending": true
+}

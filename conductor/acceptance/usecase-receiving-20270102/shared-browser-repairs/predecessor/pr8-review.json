@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "reviewedAt": "2027-01-02T12:52:25.384945+00:00",
+  "scope": "Read-only audit of PR8 Actions at head3bb; no rerun, source edit, workflow mutation, production execution or acceptance certification.",
+  "verdict": "NOT_QUALIFIED: native lint/autofix errors and T03-10 quality diagnostics remain on this exact predecessor.",
+  "source": {
+    "repository": "edithatogo/mermaid",
+    "pullRequest": 8,
+    "draft": true,
+    "head": "3bb0aed401635ac7e41e722aee96143624e52cb2",
+    "checkedOutSyntheticMerge": "0c3f1979fc6a6e47347de4cfc7b3559629cf3bd5",
+    "tree": "d3f331581b724365e24ffbc1edeefbabf2b0c022",
+    "parents": [
+      "fde896cb293b7d3fd41e2427086b580703387d96",
+      "3bb0aed401635ac7e41e722aee96143624e52cb2"
+    ],
+    "headTreeEqualsMergeTree": true,
+    "evidence": [
+      "synthetic-merge-git-object.json",
+      "pr8-info.json",
+      "execution-proof.json"
+    ]
+  },
+  "checks": {
+    "autofix": {
+      "runId": 53296619109,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296619109",
+      "jobs": [
+        {
+          "id": 165052788940,
+          "name": "autofix",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    },
+    "lint": {
+      "runId": 53296618970,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296618970",
+      "jobs": [
+        {
+          "id": 165052788360,
+          "name": "lint",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165052788508,
+          "name": "docker-lint",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    },
+    "installed": {
+      "runId": 53296618973,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296618973",
+      "jobs": [
+        {
+          "id": 165052788247,
+          "name": "Installed plan, live Chromium and source-bound task receipts",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    },
+    "unit": {
+      "runId": 53296619050,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296619050",
+      "jobs": [
+        {
+          "id": 165052788583,
+          "name": "unit-test",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    },
+    "e2e": {
+      "runId": 53296618936,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296618936",
+      "jobs": [
+        {
+          "id": 165052788795,
+          "name": "cache",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165052789197,
+          "name": "detect-scope",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123100,
+          "name": "e2e (5)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123126,
+          "name": "e2e (4)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123148,
+          "name": "e2e (7)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123152,
+          "name": "e2e (3)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123154,
+          "name": "e2e (6)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123172,
+          "name": "e2e (1)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123185,
+          "name": "e2e (2)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165053123321,
+          "name": "e2e (8)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165056704728,
+          "name": "codecov-upload",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165056704790,
+          "name": "e2e-required",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165056706262,
+          "name": "argos-batch",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    },
+    "codeql": {
+      "runId": 53296619015,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296619015",
+      "jobs": [
+        {
+          "id": 165052788763,
+          "name": "Analyze (javascript)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        },
+        {
+          "id": 165052789095,
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    },
+    "docs": {
+      "runId": 53296619057,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296619057",
+      "jobs": [
+        {
+          "id": 165052788628,
+          "name": "build-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    },
+    "dependency": {
+      "runId": 53296619010,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53296619010",
+      "jobs": [
+        {
+          "id": 165052788704,
+          "name": "dependency-review",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null,
+          "head_sha": null
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "PR8_CI_001",
+      "severity": "blocking",
+      "tasks": [
+        "T03-10",
+        "T04-08",
+        "T04-09"
+      ],
+      "title": "The four Smil spelling errors stop both lint workflows",
+      "file": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "locations": [
+        "158:6",
+        "167:9",
+        "216:12",
+        "258:10"
+      ],
+      "rule": "@cspell/spellchecker",
+      "autofixSummary": {
+        "errors": 4,
+        "warnings": 3098
+      },
+      "normalLintSummary": {
+        "errors": 4,
+        "warnings": 0
+      },
+      "explanation": "autofix.ci fails in Fix Linting before config sync, documentation build and autofix-ci/action. lint:fix executes ESLint first and only then Prettier/fixCSpell; no permissions, token or autofix service failure was observed. Warnings are visible because lint:fix does not use the normal lint command's --quiet.",
+      "boundedCorrection": "Rename the private Smil identifier consistently as already proposed in quality4; preserve lint rules and acceptance thresholds. New native lint remains required."
+    },
+    {
+      "id": "PR8_CI_002",
+      "severity": "blocking",
+      "tasks": [
+        "T03-10",
+        "T04-08",
+        "T04-09"
+      ],
+      "title": "Installed T03-10 fails the full quality matrix in two handDrawn cells",
+      "receiptSha256": "a05d9338fa14c3ea9a432ff7332eb0895bdcb9c69df8dd9f3d0ed5bec6d1ee8c",
+      "qualityReportSha256": "f9e6e597b77dcde4296f1166f5d3900bc690ae98d9e61291f8920a4744d5f40d",
+      "diagnosticCount": 13,
+      "diagnosticCodes": {
+        "INVALID_COMPOSITE_GEOMETRY": 1,
+        "LABEL_OVERFLOW": 1,
+        "UNSUPPORTED_CONTRAST": 9,
+        "NO_CONTRAST_SAMPLES": 1,
+        "EDGE_ENDPOINT_UNCERTAIN": 1
+      },
+      "affectedCells": [
+        [
+          "02-system-boundaries",
+          "handDrawn",
+          "default"
+        ],
+        [
+          "09-business-and-stereotypes",
+          "handDrawn",
+          "dark"
+        ]
+      ],
+      "elapsedSeconds": 160.783,
+      "browserVersion": "159.0.8154.6",
+      "expectedCells": 56,
+      "reportedCells": 56,
+      "details": "02-system-boundaries/default reports invalid composite Browse geometry, label overflow and unsupported contrast. 09-business-and-stereotypes/dark reports Quote target endpoint uncertainty at distance1.988220140949454px with0.024980630684422807px approximation error. This is distinct from quality3's reported14diagnostics/4cells, and this predecessor records no declared render seed.",
+      "boundedCorrection": "Production/sampling root causes and final declared-seed source need actual native verification with all original limits; no transfer of other source's receipts."
+    }
+  ],
+  "executionScope": {
+    "installed": {
+      "passedTasks": 35,
+      "requiredProviderIndependentTasks": 36,
+      "failedTask": "T03-10",
+      "testFirstGeometryExitCode": 0,
+      "verificationCommandsReached": [
+        {
+          "argv": [
+            "python3",
+            "scripts/verify-native-examples.py",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--examples",
+            "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
+            "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
+            "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
+            "--report",
+            "conductor/usecase-native-examples.json"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-geometry.json"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-quality.json"
+          ],
+          "exitCode": 1
+        }
+      ],
+      "subsequentCaptionAndOtherT03Commands": "Not reached after quality command exit1.",
+      "harnessTests": 423,
+      "productionGrammarTests": 360,
+      "artifact": {
+        "id": 18465138717,
+        "bytes": 4482465,
+        "sha256": "8a832e0a22a8d69f04504e7c96593f67e6f3d9692ce824289cc040759c01dd19",
+        "members": 348,
+        "retainedSvgMembers": 0,
+        "captionDirectoryMembers": 0
+      },
+      "bundleMeasurement": {
+        "baseline": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "candidate": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "0c3f1979fc6a6e47347de4cfc7b3559629cf3bd5:inputs-sha256:7335bb0a5b30742dc24a43c69b18841107d30903b17b9bc82b08b214c7bba74d",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "previousBytes": 755325,
+        "currentBytes": 754448,
+        "addedBytes": -877,
+        "strictBudgetBytes": 500,
+        "diagramChunks": [
+          "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-AJP65U4R.mjs"
+        ],
+        "detectorChunks": [
+          "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+        ],
+        "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+      },
+      "limits": "Matrix failure is not overcome by the passing -877byte eager-bundle measurement or 35 other tasks."
+    },
+    "e2e": {
+      "actualExecuted": true,
+      "scope": "Full suite selected by detect-scope; all eight Playwright shard test steps ran.",
+      "passedByShard": [
+        433,
+        436,
+        436,
+        435,
+        435,
+        435,
+        435,
+        435
+      ],
+      "skippedByShard": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passedTotal": 3480,
+      "skippedTotal": 3,
+      "e2eRequired": "success",
+      "argosBatch": "skipped",
+      "argosSkipReason": "Existing workflow requires github.repository == 'mermaid-js/mermaid'; this is edithatogo/mermaid. This is not a draft exclusion.",
+      "priorCommentaryCorrection": "Earlier draft-related Argos inference was corrected after reading the exact workflow."
+    },
+    "unit": {
+      "job": "success",
+      "mainSuite": {
+        "passed": 9024,
+        "skipped": 17,
+        "todo": 2,
+        "passedFiles": 430,
+        "skippedFiles": 1
+      },
+      "additionalSuite": {
+        "passed": 53,
+        "files": 1
+      },
+      "limitation": "These repository-wide success counts include existing skips/todos; they do not satisfy a separate zero-skip granular task by inference."
+    },
+    "codeql": {
+      "javascript": "Executed and successfully uploaded results",
+      "actions": "Executed and successfully uploaded results",
+      "limitation": "Successful execution/upload is not a universal security guarantee."
+    },
+    "docs": {
+      "build": "success",
+      "elapsedSeconds": 93.03,
+      "releaseVersion": "skipped"
+    },
+    "dependency": {
+      "job": "success",
+      "observed": "No vulnerable dependencies of low severity or higher and no denied packages reported by this review action."
+    }
+  },
+  "evidence": {
+    "logFormat": "Exact UTF-8 serialization of connector-decoded job logs; original native artifact ZIP retained byte-for-byte and verified against GitHub's recorded digest.",
+    "sourceIndex": {
+      "path": "source-index.json",
+      "sha256": "0fe647bce751b7aa84573e644ead0cf68011af8a887a1e2267300e42cc138c94"
+    },
+    "executionProof": {
+      "path": "execution-proof.json",
+      "sha256": "8fcaa9416d764acb69cd078a50a8d39504bcc58476d7c41c568ae209c92aa009"
+    },
+    "truncatedStdout": "T03-10 receipt's failing command stdout is a16000character tail and is not complete JSON; full uploaded usecase-quality.json is authoritative.",
+    "allLogsRetained": true,
+    "securityPayloadsExecutedByReviewer": false
+  },
+  "remainingQualification": "Final quality4/seed/retention source is uncommitted or pending elsewhere. This audit certifies none of its tests or acceptance. Root must obtain new native receipts and required successful checks before protected receiving."
+}

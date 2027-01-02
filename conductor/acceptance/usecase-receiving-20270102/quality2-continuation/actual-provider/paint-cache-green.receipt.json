@@ -1,0 +1,22 @@
+{
+  "kind": "focused-production-helper-vitest-green",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay/node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay/vitest.focused.config.mts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/paint-cache-green.vitest.json"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider2/focused-overlay",
+  "startedAt": "2027-01-02T10:45:54.855854Z",
+  "completedAt": "2027-01-02T10:46:04.405585Z",
+  "exitCode": 0,
+  "nativeAcceptance": false,
+  "helperSha256": "d48114d248f34d41e6099a5bad86010fd6e7c1259094b5d49cb7804c949ede99",
+  "specSha256": "fd555d1f2586967f5d69cb842792da7df59cb8aa2fe5d34bcb9154c23ebd5015",
+  "logSha256": "29fdebc31caecc322020e4c333cb1d64f29d1ed0869c605dfaf3100534d4cab4"
+}

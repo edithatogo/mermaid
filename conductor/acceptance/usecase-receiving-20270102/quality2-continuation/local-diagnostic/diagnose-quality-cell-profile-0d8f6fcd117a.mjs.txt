@@ -1,0 +1,88 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+const root = '/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving';
+const base = path.join(root, 'skills/mermaid-diagram-synthesizer');
+const out = process.argv[2];
+const look = process.argv[3] ?? 'classic';
+const ordinal = Number(process.argv[4] ?? 0);
+await mkdir(out, { recursive: true });
+const started = performance.now();
+const timings = [];
+function log(stage, state, extra = {}) {
+  const entry = { diagnosticOnly: true, stage, state, elapsedMs: performance.now() - started, ...extra };
+  timings.push(entry);
+  process.stdout.write(JSON.stringify(entry) + '\n');
+}
+async function stage(name, action) {
+  log(name, 'start');
+  const t = performance.now();
+  const result = await action();
+  log(name, 'end', { durationMs: performance.now() - t });
+  return result;
+}
+let session;
+let rendered;
+try {
+  const { launchSession, newRenderPage, renderFixture, sampleGeometry } = await stage('import-browser', () => import(pathToFileURL(path.join(base, 'scripts/lib/browser-core.ts'))));
+  const { auditGeometry } = await stage('import-geometry', () => import(pathToFileURL(path.join(base, 'scripts/lib/geometry-core.ts'))));
+  const { auditContrast } = await stage('import-contrast', () => import(pathToFileURL(path.join(base, 'scripts/lib/quality-core.ts'))));
+  const { default: axe } = await stage('import-axe', () => import(pathToFileURL(path.join(base, 'node_modules/axe-core/axe.js'))));
+  const manifest = JSON.parse(await readFile(path.join(root, 'packages/mermaid/src/diagrams/usecase/validation/manifest.json'), 'utf8'));
+  const fixture = manifest.browser.fixtures[ordinal];
+  await writeFile(path.join(out, 'fixture.json'), JSON.stringify(fixture, null, 2) + '\n');
+  log('fixture', 'selected', { id: fixture.id, look, theme: 'default' });
+  session = await stage('launch', () => launchSession(root, manifest));
+  log('browser', 'version', { version: session.browser.version() });
+  rendered = await stage('fresh-context-runtime', () => newRenderPage(session));
+  if (process.env.PROFILE_NATIVE_GEOMETRY === '1') {
+    rendered.page.on('console', (message) => {
+      if (message.text().startsWith('CONDUCTOR_DIAGNOSTIC ')) {
+        log('native-geometry', 'observed', JSON.parse(message.text().slice(21)));
+      }
+    });
+    await rendered.page.evaluate(() => {
+      const stats = {};
+      for (const [prototype, names] of [
+        [SVGGeometryElement.prototype, ['getPointAtLength', 'getTotalLength', 'isPointInFill', 'isPointInStroke']],
+        [SVGGraphicsElement.prototype, ['getScreenCTM', 'getBBox']],
+      ]) {
+        for (const name of names) {
+          const original = prototype[name];
+          const metric = stats[name] = { calls: 0, totalMs: 0, maxMs: 0 };
+          prototype[name] = function (...args) {
+            const start = performance.now();
+            try { return Reflect.apply(original, this, args); }
+            finally {
+              const duration = performance.now() - start;
+              metric.calls++;
+              metric.totalMs += duration;
+              metric.maxMs = Math.max(metric.maxMs, duration);
+              if (metric.calls === 1 || metric.calls % 256 === 0 || duration > 1000) {
+                console.log('CONDUCTOR_DIAGNOSTIC ' + JSON.stringify({ method: name, element: this.localName, className: this.getAttribute('class'), durationMs: duration, stats }));
+              }
+            }
+          };
+        }
+      }
+    });
+  }
+  await stage('render', () => renderFixture(rendered.page, `${fixture.id}_${look}_default`, fixture.source, look, 'default'));
+  const sample = await stage('sample', () => sampleGeometry(rendered.page, manifest.browser.geometry));
+  await writeFile(path.join(out, 'sample.json'), JSON.stringify(sample) + '\n');
+  const geometry = await stage('geometry', () => auditGeometry(sample, fixture));
+  await writeFile(path.join(out, 'geometry.json'), JSON.stringify(geometry, null, 2) + '\n');
+  const contrast = await stage('contrast', () => auditContrast(sample));
+  await writeFile(path.join(out, 'contrast.json'), JSON.stringify(contrast, null, 2) + '\n');
+  await stage('axe-inject', () => rendered.page.addScriptTag({ content: axe.source }));
+  const accessibility = await stage('axe', () => rendered.page.evaluate(() => window.axe.run(document.getElementById('fixture'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })));
+  await writeFile(path.join(out, 'axe.json'), JSON.stringify(accessibility) + '\n');
+  log('cell', 'complete', { geometryDiagnostics: geometry.length, contrastDiagnostics: contrast.diagnostics.length, axeViolations: accessibility.violations.length, errors: rendered.errors });
+} catch (error) {
+  log('diagnostic', 'error', { error: String(error), stack: error?.stack });
+  process.exitCode = 1;
+} finally {
+  if (rendered) await stage('close-context', () => rendered.close());
+  if (session) await stage('close-session', () => session.close());
+  await writeFile(path.join(out, 'timings.json'), JSON.stringify(timings, null, 2) + '\n');
+}

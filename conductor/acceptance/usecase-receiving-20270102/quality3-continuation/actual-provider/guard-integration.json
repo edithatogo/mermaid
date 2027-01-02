@@ -1,0 +1,8 @@
+{
+  "guardOrigin": "/tmp/mermaid-quality-provider2-1f448574/revision2/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+  "guardOriginSha256": "3f9a52bd387109c0942a59b3f875d56afa0952cdbdc370ea8e6af415520b79e5",
+  "guardFragmentSha256": "4d4f2894fd36861181c3b7c22eed4114146d64cff6b52c46639208d08dcb08e4",
+  "newRequestPreimage": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+  "scope": "Copy only reviewed authority predicates into the current external cache; preserve all existing key fields, invalidation, length reads, sample copying and callers",
+  "candidateUnformattedSha256": "35b65ec25f78885b1c52d0fb56eb66cd8eb0c30ec23994ddcdf4a487f317ba83"
+}

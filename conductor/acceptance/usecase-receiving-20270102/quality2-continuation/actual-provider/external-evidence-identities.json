@@ -1,0 +1,87 @@
+[
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/caption-failure-lint-repair-20270102/independent-review.json",
+    "sha256": "38497a193dbab3e0002cef1abcc5c9c4d30be9a2c607120a5bc45737d3f1c2cc",
+    "bytes": 4776
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/caption-failure-lint-repair-20270102/independent-source-checks.json",
+    "sha256": "c34bb1654b5c50a73b420cf91f73d703f4ac622d26cad2c3c245f444375e05c2",
+    "bytes": 3203
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/caption-failure-lint-repair-20270102/proposal.json",
+    "sha256": "043b4e6c7ad6de909ab5731ba11bb4af6cbb9459e179683844a04f257980b251",
+    "bytes": 1484
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53280807670/independent-outcome.json",
+    "sha256": "5a64d38aa9b74d766c9081da83cb7b543d8666e20293c6672183f413073086b3",
+    "bytes": 1705
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53280807670/job-165002860907.log",
+    "sha256": "4714321695f4b8c8ce006330465da73bc053ad21c967cbd248dfa34d58ca2efc",
+    "bytes": 72450
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-independent-review/independent-review.json",
+    "sha256": "bd00060e6d7d971373bb70d2b217b8c2ec05ca0fe0bb64ee99c1866228fd4a73",
+    "bytes": 6356,
+    "attribution": "Independent source-only timeout review; not timing execution by this provider."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-independent-review/source-and-native-receipt-checks.json",
+    "sha256": "8b1f12bcc7b653866f7353fc687c9679e5763932de4124f6b20794a6b8a5f175",
+    "bytes": 4909,
+    "attribution": "Independent source-only timeout review; not timing execution by this provider."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-native-profile/execution.json",
+    "sha256": "fbfbd0c50b1286761bf90c29713daa85beeeccfb0a6c97c1c8bf40190d48c86f",
+    "bytes": 862,
+    "attribution": "Root exact-native diagnostic execution, not provider browser work or acceptance."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-native-profile/stdout.jsonl",
+    "sha256": "c9ed35cd88ff393cf3a812f1a12614d558f5c058499b551cc83a70fc1026bb9b",
+    "bytes": 113914,
+    "attribution": "Root result-preserving native geometry profile of original captured candidate."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-first-cell/execution.json",
+    "sha256": "1a2495b63c9d40cf895b1ba8824e458d2d2140749a39f47d6dc5d6a5ea8ed9a7",
+    "bytes": 822,
+    "attribution": "Root bounded rendering diagnostic of original captured candidate."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/classic-first-cell/timings.json",
+    "sha256": "b5a8fd65abb821c6d001d79516eca5402777f2275ae5bc9b33ae5f4aef33bb46",
+    "bytes": 4343,
+    "attribution": "Root bounded classic cell diagnostic of original captured candidate."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/native-path-cache-prerequisites/stdout.json",
+    "sha256": "1fe2718888354141917d11e1825a381623b16abc2b3a3215612388ef21d349fc",
+    "bytes": 229,
+    "attribution": "Root native Chromium prerequisite probe, not revised candidate acceptance."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/native-path-cache-prerequisites/execution.json",
+    "sha256": "2b9ee95cc8d55571a459842921745e745ee1cbe4706c34f9ffbf7092014c9a7c",
+    "bytes": 817,
+    "attribution": "Root native Chromium prerequisite execution receipt."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/captured-bundle-diagnostic/report.json",
+    "sha256": "6521dff64041cb86db7278c3d84e3a6c20a6365bab220b1d0cc2a62cf04c62d9",
+    "bytes": 1480,
+    "attribution": "Root bundle diagnostic on existing captured runtime, not final provider candidate."
+  },
+  {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-provider2-cache-review/v1-review-status.json",
+    "sha256": "b5b1438fc9c62ca8c1358f9905d659c6a1971d6c7881913d051e022e05b5d776",
+    "bytes": 836,
+    "attribution": "Independent cache v1 retention and finding; final guard fixes the unavailable-API behavior."
+  }
+]

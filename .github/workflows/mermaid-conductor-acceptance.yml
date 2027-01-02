@@ -251,6 +251,9 @@ jobs:
             --root . --out "${runtime_path}/candidate" \
             --report "${runtime_path}/candidate-report.json" \
             2>&1 | tee "$EVIDENCE/usecase-candidate-build.log"
+          node --import tsx skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts \
+            --root . --name usecase --runtime "$runtime_path" \
+            2>&1 | tee "$EVIDENCE/usecase-bundle-bindings.log"
 
       - name: Generate current source context before immutable receipt checks
         run: |
@@ -354,6 +357,7 @@ jobs:
             ${{ runner.temp }}/mermaid-conductor-acceptance/
             conductor/.runtime/task-receipts/
             conductor/.runtime/usecase-caption-clearance/
+            conductor/.runtime/browser-evidence/
             conductor/context-contracts-report.json
             conductor/context-route-report.json
             conductor/tracks/context_smoke/context-slice.json

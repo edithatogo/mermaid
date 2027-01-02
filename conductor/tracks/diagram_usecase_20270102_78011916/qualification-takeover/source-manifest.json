@@ -1,0 +1,70 @@
+{
+  "base": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "files": [
+    {
+      "path": ".github/workflows/mermaid-conductor-acceptance.yml",
+      "bytes": 19307,
+      "sha256": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd"
+    },
+    {
+      "path": "conductor/task-catalog.json",
+      "bytes": 95959,
+      "sha256": "b26e5d69a5a06234a81407a0a543d36ceb365fb5142f3de59be7c26c6af51e53"
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "bytes": 8887,
+      "sha256": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
+      "bytes": 11700,
+      "sha256": "4a2d8ad954b2b1257de1267b03d7a910ee82cecdf1313c52f54d792c2ed5934d"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+      "bytes": 9357,
+      "sha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "bytes": 81648,
+      "sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
+      "bytes": 55150,
+      "sha256": "1c8a5ef738af8d2cccbb702a93b079bfc701bf42cef39466eb220311e89e3b75"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts",
+      "bytes": 2038,
+      "sha256": "ae8021b8ca3147b1528c154cf0765f89a062a8c7eaf996039ed614450fd6881a"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "bytes": 41920,
+      "sha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts",
+      "bytes": 68971,
+      "sha256": "51ccae2905c85aa9a31b82a89adcbaea508a118af1d3093a745243538f95297c"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+      "bytes": 20453,
+      "sha256": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e"
+    },
+    {
+      "path": "tests/test_captured_manifest.py",
+      "bytes": 6366,
+      "sha256": "3ddb4add1644cf0afe67f93c931ba361dae2be44e37a46e7f4ccd66fea94552c"
+    },
+    {
+      "path": "tests/test_synthesis_workflow.py",
+      "bytes": 35403,
+      "sha256": "83e100647553d5a8dccceae00e554df0098ddd442b3a56efe7813117a8b48cac"
+    }
+  ]
+}

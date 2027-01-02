@@ -1,0 +1,18 @@
+test_browser_acceptance_binds_all_owning_diagram_source (test_production_target.ProductionTargetTests.test_browser_acceptance_binds_all_owning_diagram_source) ... ok
+test_browser_acceptance_checks_native_source_before_rendering (test_production_target.ProductionTargetTests.test_browser_acceptance_checks_native_source_before_rendering) ... ok
+test_browser_acceptance_requires_all_caption_and_documentation_cells (test_production_target.ProductionTargetTests.test_browser_acceptance_requires_all_caption_and_documentation_cells) ... ok
+test_browser_acceptance_requires_executed_geometry_regressions_without_skips (test_production_target.ProductionTargetTests.test_browser_acceptance_requires_executed_geometry_regressions_without_skips) ... ok
+test_caption_receipts_bind_the_verifier_and_canonical_documentation (test_production_target.ProductionTargetTests.test_caption_receipts_bind_the_verifier_and_canonical_documentation) ... ok
+test_existing_independent_production_examples_are_receipt_inputs (test_production_target.ProductionTargetTests.test_existing_independent_production_examples_are_receipt_inputs) ... ok
+test_geometry_receipts_bind_the_sampler_and_its_regression_sources (test_production_target.ProductionTargetTests.test_geometry_receipts_bind_the_sampler_and_its_regression_sources) ... ok
+test_nine_active_tasks_bind_the_existing_production_target (test_production_target.ProductionTargetTests.test_nine_active_tasks_bind_the_existing_production_target) ... ok
+test_renderer_contract_runs_native_factory_integration (test_production_target.ProductionTargetTests.test_renderer_contract_runs_native_factory_integration) ... ok
+test_renderer_receipts_bind_and_exercise_structural_svg_test_support (test_production_target.ProductionTargetTests.test_renderer_receipts_bind_and_exercise_structural_svg_test_support) ... ok
+test_renderer_receipts_bind_examples_type_checking_and_declarations (test_production_target.ProductionTargetTests.test_renderer_receipts_bind_examples_type_checking_and_declarations) ... ok
+test_task_runner_admits_only_the_exact_caption_documentation_invocations (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_exact_caption_documentation_invocations) ... ok
+test_task_runner_admits_only_the_named_native_source_gate (test_production_target.ProductionTargetTests.test_task_runner_admits_only_the_named_native_source_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.029s
+
+OK

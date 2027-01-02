@@ -414,6 +414,111 @@ describe('native browser composite sampling', () => {
       };
     });
   }
+  it.each(['', ' M 200 100 C 205 100 205 110 210 110'])(
+    'retains a proven native round point stroke beside compound paint: %s',
+    async (suffix) => {
+      const measured = await sample(
+        rectangleSvg(
+          '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
+            `<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100${suffix}" fill="none" stroke="black" stroke-width="2"/>`
+        )
+      );
+      const native = await page.locator('#point-paint').evaluate((element) => {
+        const geometry = element as SVGGeometryElement;
+        return {
+          length: geometry.getTotalLength(),
+          inside: geometry.isPointInStroke(new DOMPoint(100.8, 100)),
+          outside: geometry.isPointInStroke(new DOMPoint(101.2, 100)),
+        };
+      });
+      expect(native.inside).toBe(true);
+      expect(native.outside).toBe(false);
+      if (!suffix.includes('M')) {
+        expect(native.length).toBe(0);
+      }
+      const pointPaint = measured.nodes[0].parts!.find(
+        (part) =>
+          part.kind === 'stroke' &&
+          part.points.length === 2 &&
+          part.points[0].x === part.points[1].x &&
+          part.points[0].y === part.points[1].y
+      );
+      expect(pointPaint).toBeDefined();
+      expect(pointPaint!.strokeWidthPx).toBe(2);
+      expect(pointPaint!.bounds).toEqual({ minX: 107, minY: 107, maxX: 109, maxY: 109 });
+      expect(measured.unsupported).toEqual([]);
+      expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+    }
+  );
+  it.each([
+    {
+      name: 'inline',
+      style: 'style="d:path(\'M100 100 C100.0002 100 100.0002 100.0002 100 100.0002\')"',
+      rules: '',
+    },
+    {
+      name: 'stylesheet',
+      style: '',
+      rules:
+        '<style>#point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") }</style>',
+    },
+    {
+      name: 'nested rule',
+      style: '',
+      rules:
+        '<style>@media (min-width:0px) { #point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") } }</style>',
+    },
+  ])('does not certify point attribute paint over a real $name CSS curve', async (entry) => {
+    const measured = await sample(
+      rectangleSvg(
+        entry.rules +
+          '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
+          `<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2" ${entry.style}/>`
+      )
+    );
+    expect(
+      await page
+        .locator('#point-paint')
+        .evaluate((element) => (element as SVGGeometryElement).getTotalLength())
+    ).toBeGreaterThan(0);
+    expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+  });
+  it('does not certify a point while an SVG animation can change its attribute geometry', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
+          '<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2"><set attributeName="d" to="M 100 100 C 100 100 100 100 100 100" begin="100s"/></path>'
+      )
+    );
+    expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+  });
+  it('does not certify a point from an adopted CSS geometry declaration', async () => {
+    await sample(
+      rectangleSvg(
+        '<rect x="20" y="20" width="40" height="40" fill="black"/><path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2"/>'
+      )
+    );
+    await page.evaluate(() => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(
+        '#point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") }'
+      );
+      document.adoptedStyleSheets = [sheet];
+    });
+    try {
+      const measured = await sampleGeometry(page);
+      expect(
+        await page
+          .locator('#point-paint')
+          .evaluate((element) => (element as SVGGeometryElement).getTotalLength())
+      ).toBeGreaterThan(0);
+      expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+    } finally {
+      await page.evaluate(() => {
+        document.adoptedStyleSheets = [];
+      });
+    }
+  });
   it.each(ellipseCases)(
     'bounds $name with actual browser geometry and an independent chord oracle',
     async (entry) => {
@@ -635,6 +740,111 @@ describe('native browser composite sampling', () => {
     );
     expect(measured.nodes[0].parts![0].points).toHaveLength(4);
     expect(measured.unsupported.some((message) => message.includes('similarity transform'))).toBe(
+      true
+    );
+  });
+  it.each(
+    [
+      { name: 'presentation attribute', width: 'stroke-width="0"', inherited: '' },
+      {
+        name: 'computed CSS override',
+        width: 'stroke-width="4" style="stroke-width:0px"',
+        inherited: '',
+      },
+      { name: 'inherited width', width: '', inherited: 'stroke-width="0"' },
+    ].flatMap((entry) =>
+      ['translate(0 0)', 'scale(2 1)'].map((transform) => ({ ...entry, transform }))
+    )
+  )('ignores zero-width stroke paint from $name under $transform', async (entry) => {
+    const measured = await sample(
+      rectangleSvg(
+        `<g ${entry.inherited} transform="${entry.transform}"><rect x="40" y="50" width="208" height="167" fill="white" stroke="black" ${entry.width}/></g>`
+      )
+    );
+    const actual = await page.locator('.node rect').evaluate((element) => ({
+      stroke: getComputedStyle(element).stroke,
+      strokeWidth: getComputedStyle(element).strokeWidth,
+      paintsOutsideBoundary: (element as SVGRectElement).isPointInStroke(new DOMPoint(39.99, 100)),
+    }));
+    expect(actual).toEqual({
+      stroke: 'rgb(0, 0, 0)',
+      strokeWidth: '0px',
+      paintsOutsideBoundary: false,
+    });
+    expect(measured.unsupported).toEqual([]);
+    expect(measured.nodes[0].parts).toHaveLength(1);
+    expect(measured.nodes[0].parts![0].kind).toBe('fill');
+    expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+  });
+  it('does not manufacture paint for a stroke-only primitive with zero width', async () => {
+    await expect(
+      sample(
+        rectangleSvg(
+          '<rect x="40" y="50" width="208" height="167" fill="none" stroke="black" stroke-width="0"/>'
+        )
+      )
+    ).rejects.toThrow(/actual visible painted geometry/);
+  });
+  it.each([0.125, 0.5])('retains actual positive subpixel stroke width %s', async (width) => {
+    const measured = await sample(
+      rectangleSvg(
+        `<rect x="40" y="50" width="208" height="167" fill="white" stroke="black" stroke-width="${width}"/>`
+      )
+    );
+    expect(measured.unsupported).toEqual([]);
+    expect(measured.nodes[0].parts).toHaveLength(2);
+    expect(measured.nodes[0].parts![1]).toMatchObject({ kind: 'stroke', strokeWidthPx: width });
+  });
+  it('rejects unresolved computed stroke width without manufacturing a positive-width part', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="40" y="50" width="208" height="167" fill="white" stroke="black" style="stroke-width:calc(1px + 1%)"/>'
+      )
+    );
+    const actual = await page.locator('.node rect').evaluate((element) => ({
+      width: getComputedStyle(element).strokeWidth,
+      painted: (element as SVGRectElement).isPointInStroke(new DOMPoint(39.99, 100)),
+    }));
+    expect(actual.width).toContain('calc(');
+    expect(actual.painted).toBe(true);
+    expect(measured.unsupported.some((message) => message.includes('stroke requires'))).toBe(true);
+    expect(measured.nodes[0].parts).toHaveLength(1);
+    expect(measured.nodes[0].parts![0].kind).toBe('fill');
+  });
+  it('retains real fill beside an unfilled zero-length line with zero stroke width', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="40" y="50" width="208" height="167" fill="white"/><line id="empty-line" x1="100" y1="100" x2="100" y2="100" stroke="black" stroke-width="0"/>'
+      )
+    );
+    const native = await page.locator('#empty-line').evaluate((element) => ({
+      filled: (element as SVGLineElement).isPointInFill(new DOMPoint(100, 100)),
+      stroked: (element as SVGLineElement).isPointInStroke(new DOMPoint(100.01, 100)),
+    }));
+    expect(native).toEqual({ filled: false, stroked: false });
+    expect(measured.unsupported).toEqual([]);
+    expect(measured.nodes[0].parts).toHaveLength(1);
+    expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+  });
+  it('retains the unsupported marker gate when zero-width stroke still has native marker paint', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="40" y="50" width="208" height="167" fill="white"/><path id="zero-stroke-marker" d="M 300 300 L 340 300" fill="none" stroke="black" stroke-width="0" marker-end="url(#marker-paint)"/>',
+        '<defs><marker id="marker-paint" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="0" refY="6" orient="auto"><rect width="12" height="12" fill="black"/></marker></defs>'
+      )
+    );
+    const scroll = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
+    try {
+      const withMarker = await page.locator('#fixture > svg').screenshot();
+      await page.locator('#zero-stroke-marker').evaluate((element) => {
+        element.removeAttribute('marker-end');
+      });
+      const withoutMarker = await page.locator('#fixture > svg').screenshot();
+      expect(withMarker.equals(withoutMarker)).toBe(false);
+    } finally {
+      await page.evaluate(({ x, y }) => window.scrollTo(x, y), scroll);
+    }
+    expect(measured.unsupported.some((message) => message.includes('Composite marker paint'))).toBe(
       true
     );
   });

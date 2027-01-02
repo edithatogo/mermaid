@@ -1,0 +1,275 @@
+{
+  "scope": "Retained production SVG native-helper differential check; not full render or acceptance",
+  "resultSha256": "58580a903f48da5c6aeb1f3251d6f3d5f031bb694183a17eb471ee3146661f41",
+  "startedAt": "2027-01-02T11:32:36.090Z",
+  "completedAt": "2027-01-02T11:32:50.461Z",
+  "browserVersion": "159.0.8154.6",
+  "passed": true,
+  "bindings": {
+    "scope": "Extracted exact native intersection/helper declarations bundled only for isolated retained-SVG differential checks; not a Mermaid release build",
+    "esbuildVersion": "0.28.2",
+    "records": [
+      {
+        "name": "reference",
+        "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "sourceSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+        "fragmentSha256": "b9d130d28584fc22176063dca8bd58fda636e6d473a8265a5e777219b390d79b",
+        "helperSha256": "171e5708039f7e5f58a38011bba2b313dbf158ccdeaf3254c5f1998c4ba471fd"
+      },
+      {
+        "name": "before",
+        "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "sourceSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+        "fragmentSha256": "c056dce7592c1bb154d2c492155d88d9323748c9599f2d4564b308b613c246d8",
+        "helperSha256": "1c79cce30baf2218e317ec6def5aae12901d49eb9d0393341edc05d2edf70d75"
+      },
+      {
+        "name": "after",
+        "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "sourceSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+        "fragmentSha256": "d0c5842bba3619c575fc48aaad2275a92746a7cd82c7be9c65752ffd4d213e6d",
+        "helperSha256": "c94f8dbd93dfd6937f2ccf67a44287e50b29fe0ac22b6d8c222a2fd0a8666d13"
+      }
+    ]
+  },
+  "cells": [
+    {
+      "look": "classic",
+      "sourceSvgSha256": "8939bd423d6f67c0458cbc8cf5b200eefae542e61df85b5b3f7869e26da31849",
+      "nodes": 2,
+      "contacts": 8,
+      "maximumDifference": 0,
+      "unchangedPaintSvg": true,
+      "phases": {
+        "before": {
+          "nativePointCalls": 874,
+          "elapsedMs": 433.1000000014901
+        },
+        "after": {
+          "nativePointCalls": 874,
+          "elapsedMs": 659.2999999970198
+        }
+      }
+    },
+    {
+      "look": "handDrawn",
+      "sourceSvgSha256": "cf58dd51a5a3e64c600c31b9b7891aa212118443edeea2bca8d75405eb5db54d",
+      "nodes": 7,
+      "contacts": 28,
+      "maximumDifference": 0,
+      "unchangedPaintSvg": true,
+      "phases": {
+        "before": {
+          "nativePointCalls": 16353,
+          "elapsedMs": 6008.899999991059
+        },
+        "after": {
+          "nativePointCalls": 16353,
+          "elapsedMs": 5924.000000014901
+        }
+      }
+    }
+  ],
+  "cssPrecision": {
+    "observations": [
+      {
+        "y": 300,
+        "computedD": "path(\"M 0 300 H 300\")",
+        "length": 300,
+        "midpoint": {
+          "x": 150,
+          "y": 300
+        }
+      },
+      {
+        "y": 300.00003,
+        "computedD": "path(\"M 0 300 H 300\")",
+        "length": 300,
+        "midpoint": {
+          "x": 150,
+          "y": 300.0000305175781
+        }
+      },
+      {
+        "y": 300.00006,
+        "computedD": "path(\"M 0 300 H 300\")",
+        "length": 300,
+        "midpoint": {
+          "x": 150,
+          "y": 300.00006103515625
+        }
+      },
+      {
+        "y": 300.0001,
+        "computedD": "path(\"M 0 300 H 300\")",
+        "length": 300,
+        "midpoint": {
+          "x": 150,
+          "y": 300.0000915527344
+        }
+      }
+    ],
+    "modes": [
+      {
+        "mode": "inline",
+        "samples": [
+          {
+            "rawD": "M0 300H300",
+            "computedD": "path(\"M 0 300 H 300\")",
+            "pathLength": null,
+            "length": 300,
+            "midpoint": {
+              "x": 150,
+              "y": 300
+            },
+            "phases": [
+              {
+                "name": "reference",
+                "point": {
+                  "x": 280,
+                  "y": 301.00001525878906
+                },
+                "nativePointCalls": 450
+              },
+              {
+                "name": "before",
+                "point": {
+                  "x": 280,
+                  "y": 301.00001525878906
+                },
+                "nativePointCalls": 49
+              },
+              {
+                "name": "after",
+                "point": {
+                  "x": 280,
+                  "y": 301.00001525878906
+                },
+                "nativePointCalls": 450
+              }
+            ],
+            "maximumDifference": 0
+          },
+          {
+            "rawD": "M0 300H300",
+            "computedD": "path(\"M 0 300 H 300\")",
+            "pathLength": null,
+            "length": 300,
+            "midpoint": {
+              "x": 150,
+              "y": 300.0000305175781
+            },
+            "phases": [
+              {
+                "name": "reference",
+                "point": {
+                  "x": 280,
+                  "y": 301.00004571676254
+                },
+                "nativePointCalls": 450
+              },
+              {
+                "name": "before",
+                "point": {
+                  "x": 280,
+                  "y": 301.00004571676254
+                },
+                "nativePointCalls": 49
+              },
+              {
+                "name": "after",
+                "point": {
+                  "x": 280,
+                  "y": 301.00004571676254
+                },
+                "nativePointCalls": 450
+              }
+            ],
+            "maximumDifference": 0
+          }
+        ]
+      },
+      {
+        "mode": "stylesheet",
+        "samples": [
+          {
+            "rawD": "M0 300H300",
+            "computedD": "path(\"M 0 300 H 300\")",
+            "pathLength": null,
+            "length": 300,
+            "midpoint": {
+              "x": 150,
+              "y": 300
+            },
+            "phases": [
+              {
+                "name": "reference",
+                "point": {
+                  "x": 280,
+                  "y": 301.00001525878906
+                },
+                "nativePointCalls": 450
+              },
+              {
+                "name": "before",
+                "point": {
+                  "x": 280,
+                  "y": 301.00001525878906
+                },
+                "nativePointCalls": 49
+              },
+              {
+                "name": "after",
+                "point": {
+                  "x": 280,
+                  "y": 301.00001525878906
+                },
+                "nativePointCalls": 450
+              }
+            ],
+            "maximumDifference": 0
+          },
+          {
+            "rawD": "M0 300H300",
+            "computedD": "path(\"M 0 300 H 300\")",
+            "pathLength": null,
+            "length": 300,
+            "midpoint": {
+              "x": 150,
+              "y": 300.0000305175781
+            },
+            "phases": [
+              {
+                "name": "reference",
+                "point": {
+                  "x": 280,
+                  "y": 301.00004571676254
+                },
+                "nativePointCalls": 450
+              },
+              {
+                "name": "before",
+                "point": {
+                  "x": 280,
+                  "y": 301.00004571676254
+                },
+                "nativePointCalls": 49
+              },
+              {
+                "name": "after",
+                "point": {
+                  "x": 280,
+                  "y": 301.00004571676254
+                },
+                "nativePointCalls": 450
+              }
+            ],
+            "maximumDifference": 0
+          }
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "referenceScope": "Historical uncached helper 3952d3ed is a separate diagnostic oracle; it is not part of the proposal or the received cache implementation"
+}

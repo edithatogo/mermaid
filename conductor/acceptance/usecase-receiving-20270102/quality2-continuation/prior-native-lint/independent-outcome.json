@@ -1,0 +1,52 @@
+{
+  "schema": "conductor.native-independent-outcome.v1",
+  "observedAt": "2027-01-02T10:05:54.892452+00:00",
+  "repository": "edithatogo/mermaid",
+  "sourceCommit": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+  "sourceTree": "84d9166c0a6183c9053dc40a9522e6da0d554b46",
+  "sourceScope": "accepted provider3 layout/runtime; quality provider response pending native application",
+  "runId": 53280807670,
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53280807670",
+  "runConclusion": "failure",
+  "jobs": [
+    {
+      "id": 165002860630,
+      "name": "docker-lint",
+      "conclusion": "success",
+      "completedAt": "2027-01-02T10:01:28Z"
+    },
+    {
+      "id": 165002860907,
+      "name": "lint",
+      "conclusion": "failure",
+      "completedAt": "2027-01-02T10:04:09Z"
+    }
+  ],
+  "failedJobId": 165002860907,
+  "failedStep": "Run Linting",
+  "firstFailingCommand": "eslint --quiet --stats --cache --cache-strategy content .",
+  "exitCode": 1,
+  "diagnostics": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "line": 207,
+      "column": 64,
+      "rule": "@typescript-eslint/require-await",
+      "message": "Async arrow function has no 'await' expression"
+    }
+  ],
+  "eslintErrorCount": 1,
+  "eslintWarningCount": 0,
+  "notReached": [
+    "pnpm lint:jison",
+    "prettier --cache --check ."
+  ],
+  "artifacts": [],
+  "log": {
+    "path": "job-165002860907.log",
+    "bytes": 72450,
+    "sha256": "4714321695f4b8c8ce006330465da73bc053ad21c967cbd248dfa34d58ca2efc"
+  },
+  "acceptanceTransferred": false,
+  "reviewScope": "Read-only native evidence; no source edits, reruns, cancellations or GitHub mutations."
+}

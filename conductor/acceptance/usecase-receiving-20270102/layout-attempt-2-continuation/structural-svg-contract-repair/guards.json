@@ -1,0 +1,11 @@
+{
+  "changedTasks": [
+    "T03-09"
+  ],
+  "otherTasksByteEquivalentAsObjects": 41,
+  "original30InfrastructureTaskObjectsPreserved": true,
+  "originalCommandsRetainedInOrder": true,
+  "testFirstAndDependenciesUnchanged": true,
+  "addedStructuralRegression": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+  "productionAcceptance": false
+}

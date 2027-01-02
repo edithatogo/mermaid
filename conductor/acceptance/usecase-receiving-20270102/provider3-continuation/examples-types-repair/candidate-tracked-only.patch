@@ -1,0 +1,114 @@
+diff --git a/.build/types.ts b/.build/types.ts
+index 1d439d87c3..7a760cf2bf 100644
+--- a/.build/types.ts
++++ b/.build/types.ts
+@@ -5,7 +5,13 @@ import { execSync } from 'child_process';
+ const buildType = (packageName: string) => {
+   console.log(`Building types for ${packageName}`);
+   try {
+-    const out = execSync(`tsc -p ./packages/${packageName}/tsconfig.json --emitDeclarationOnly`);
++    // Examples import shared test support outside their published source root.
++    // Check every source and test before emitting only the public declarations.
++    const config = packageName === 'examples' ? 'tsconfig.build.json' : 'tsconfig.json';
++    if (packageName === 'examples') {
++      execSync(`tsc -p ./packages/${packageName}/tsconfig.json --noEmit`);
++    }
++    const out = execSync(`tsc -p ./packages/${packageName}/${config} --emitDeclarationOnly`);
+     if (out.length > 0) {
+       console.log(out.toString());
+     }
+diff --git a/conductor/task-catalog.json b/conductor/task-catalog.json
+index 53a22caa76..87de6d90ef 100644
+--- a/conductor/task-catalog.json
++++ b/conductor/task-catalog.json
+@@ -1358,7 +1358,10 @@
+         "packages/mermaid/src/tests/structuralSvg.ts",
+         "packages/mermaid/src/tests/structuralSvg.spec.ts",
+         "packages/examples/src/example.spec.ts",
+-        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
++        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
++        ".build/types.ts",
++        "packages/examples/tsconfig.json",
++        "packages/examples/tsconfig.build.json"
+       ],
+       "inputs": [
+         "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+@@ -1395,7 +1398,10 @@
+         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+         "packages/mermaid/src/tests/structuralSvg.ts",
+         "packages/mermaid/src/tests/structuralSvg.spec.ts",
+-        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
++        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
++        ".build/types.ts",
++        "packages/examples/tsconfig.json",
++        "packages/examples/tsconfig.build.json"
+       ],
+       "testFirst": [
+         "pnpm",
+diff --git a/conductor/tasks/T03-09.md b/conductor/tasks/T03-09.md
+index b2e1542576..274fc177cb 100644
+--- a/conductor/tasks/T03-09.md
++++ b/conductor/tasks/T03-09.md
+@@ -3,7 +3,7 @@
+ **Owner track:** `track_03_geometry_visual_quality`
+ **Dependencies:** `T02-12`, `T03-02`
+ **Execution scope:** `both` (`overlay` = portable source package; `installed` = Mermaid checkout; `both` = either).
+-**Contract SHA-256:** `79b0ee9ebe0d5cbbf2106dbf412c7e78b8ebd0d8be74a515abec5eef1b846323`
++**Contract SHA-256:** `6b1d0b02fe9b0c702b192cd381862ac0b7641f0df2a7e0bdff11ac92f0d9c432`
+ **State:** Pending independent verification in this target checkout; historical fixture evidence is not a completion receipt.
+ 
+ ## Single bounded change
+@@ -54,6 +54,9 @@ Qualify the real existing usecase renderer and its per-instance definition facto
+ - `packages/mermaid/src/tests/structuralSvg.spec.ts`
+ - `packages/examples/src/example.spec.ts`
+ - `packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts`
++- `.build/types.ts`
++- `packages/examples/tsconfig.json`
++- `packages/examples/tsconfig.build.json`
+ 
+ No other source or shared-core files may be modified. Source outside the declared paths requires a separately owned task/track update.
+ 
+@@ -94,6 +97,9 @@ No other source or shared-core files may be modified. Source outside the declare
+ - `packages/mermaid/src/tests/structuralSvg.ts`
+ - `packages/mermaid/src/tests/structuralSvg.spec.ts`
+ - `packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts`
++- `.build/types.ts`
++- `packages/examples/tsconfig.json`
++- `packages/examples/tsconfig.build.json`
+ 
+ ## Test-first command
+ 
+diff --git a/packages/examples/tsconfig.json b/packages/examples/tsconfig.json
+index 320d730e12..e5b4e98323 100644
+--- a/packages/examples/tsconfig.json
++++ b/packages/examples/tsconfig.json
+@@ -2,7 +2,8 @@
+   "extends": "../../tsconfig.json",
+   "compilerOptions": {
+     "outDir": "./dist",
+-    "rootDir": "./src",
++    "rootDir": "../..",
++    "noEmit": true,
+     "module": "Node16",
+     "moduleResolution": "Node16"
+   },
+diff --git a/tests/test_production_target.py b/tests/test_production_target.py
+index d6ddcbd54e..1dac467d29 100644
+--- a/tests/test_production_target.py
++++ b/tests/test_production_target.py
+@@ -65,6 +65,15 @@ class ProductionTargetTests(unittest.TestCase):
+         for name in ('01-basic-use-cases', '02-system-boundaries', '06-uml-relationships'):
+             self.assertIn(f'e2e/diagrams/usecase/nightly-check/{name}.mmd', task['inputs'])
+ 
++    def test_renderer_receipts_bind_examples_type_checking_and_declarations(self):
++        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
++        task = next(task for task in tasks if task['id'] == 'T03-09')
++        for source in ('.build/types.ts', 'packages/examples/tsconfig.json',
++                       'packages/examples/tsconfig.build.json'):
++            with self.subTest(source=source):
++                self.assertIn(source, task['inputs'])
++                self.assertIn(source, task['writes'])
++
+     def test_browser_acceptance_checks_native_source_before_rendering(self):
+         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+         task = next(task for task in tasks if task['id'] == 'T03-10')

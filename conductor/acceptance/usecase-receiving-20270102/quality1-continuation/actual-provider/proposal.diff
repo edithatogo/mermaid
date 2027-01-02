@@ -1,0 +1,44 @@
+--- a/packages/mermaid/src/docs/syntax/usecase.md
++++ b/packages/mermaid/src/docs/syntax/usecase.md
+@@ -570,6 +570,14 @@
+ style pays stroke:#6b46c1,stroke-width:2px
+ ```
+ 
++## Scope and limitations
++
++This diagram supports the subset of UML 2.5.1 use case notation described on this page: actors, use cases, system boundaries, associations, include, extend, and generalization. It does not claim complete UML conformance. Mermaid-specific features such as notes, JSON tables, classes, and styles use the syntax documented here.
++
++System boundaries are one level deep, and notes attach to one actor or use case. JSON tables have the relationship restrictions described under [JSON tables](#json-tables) and [Associations](#associations). Use [Migrating from PlantUML](#migrating-from-plantuml) when translating another tool's syntax.
++
++A rendered diagram communicates the declared actors and relationships. It does not execute use cases or verify the behavior of the system being described.
++
+ ## Migrating from PlantUML
+ 
+ A PlantUML use case diagram needs these changes before it renders as Mermaid:
+--- a/.changeset/conductor-usecase.md
++++ b/.changeset/conductor-usecase.md
+@@ -1,7 +1,11 @@
+ ---
+-'mermaid': patch
++'mermaid': minor
+ ---
+ 
+ Isolate parser, database and accessibility state for each `usecase-beta` diagram.
+ Preserve diagram titles through the native Mermaid API, reset instance state
+ after failed parses, and report lexical and syntax errors with source locations.
++
++Preserve native actor glyphs and relationship markers while keeping captions and
++labels measurable and accessible. Clarify the supported UML subset and retain
++the existing syntax, documentation examples, and beta warning.
+--- a/packages/mermaid/src/diagrams/usecase/validation/manifest.json
++++ b/packages/mermaid/src/diagrams/usecase/validation/manifest.json
+@@ -137,7 +137,8 @@
+     "securityInputs": [
+       "usecase-beta\nactor Viewer(\"<img src=missing onerror=''>\")\nInspect(\"Inspect safe text\")\nViewer --> Inspect\naccTitle: HTML label safety\naccDescr: Markup is displayed as safe text\n",
+       "usecase-beta\nactor Viewer(\"javascript:void(0)\")\nInspect(\"Inspect URL-like text\")\nViewer --> Inspect\naccTitle: URL label safety\naccDescr: A URL-like label remains inert text\n",
+-      "usecase-beta\nactor __proto__(\"External actor\")\nconstructor(\"Create account\")\n__proto__ --> constructor\njson Payload@{\"__proto__\":{\"owned\":true},\"constructor\":\"literal\",\"toString\":1}\naccTitle: Prototype-like identifier safety\naccDescr: Prototype-like identifiers and JSON keys remain data\n"
++      "usecase-beta\nactor __proto__(\"External actor\")\nconstructor(\"Create account\")\n__proto__ --> constructor\njson Payload@{\"__proto__\":{\"owned\":true},\"constructor\":\"literal\",\"toString\":1}\naccTitle: Prototype-like identifier safety\naccDescr: Prototype-like identifiers and JSON keys remain data\n",
++      "usecase-beta\nactor Viewer(\"<img src=x onerror=alert(1)>\")\nInspect(\"Inspect literal label text\")\nViewer --> Inspect\naccTitle: Literal HTML label safety\naccDescr: The literal label remains inert and cannot create executable markup\n"
+     ]
+   },
+   "bundle": {

@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "reviewRole": "Independent acceptance, completion claims and gate integrity; no source authorship",
+  "observedAt": "2027-01-02T11:30:19.927575+00:00",
+  "verdict": "NATIVE_QUALITY2_FAILED_AND_REQUEST3_PENDING",
+  "findings": [],
+  "nextProposalReadiness": "not assessed: provider3 and combined publication must freeze first",
+  "native": {
+    "repository": "edithatogo/mermaid",
+    "runId": 53288564193,
+    "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53288564193",
+    "jobId": 165027500469,
+    "jobUrl": "https://github.com/edithatogo/mermaid/actions/runs/53288564193/job/165027500469",
+    "triggerCommit": "fb6f75195bfced90d402dfc6bb8260d7cb960c42",
+    "checkpointCommit": "31b7a215509199064f49803b55b1a4914423dfb8",
+    "workflowConclusion": "success",
+    "controllerOutcome": "awaiting_provider",
+    "artifactId": 18461938932,
+    "artifactBytes": 6522907,
+    "artifactSha256": "9cb2752997232bfc3f3e2cdd6ed4b45b7f18382f73032cb4363b92f3da229960",
+    "artifactUrl": "https://github.com/edithatogo/mermaid/actions/runs/53288564193/artifacts/18461938932"
+  },
+  "executedGates": [
+    {
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:07:25.561Z",
+      "finishedAt": "2027-01-02T11:07:29.356Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:07:29.609Z",
+      "finishedAt": "2027-01-02T11:07:31.784Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:07:31.930Z",
+      "finishedAt": "2027-01-02T11:08:16.190Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:08:16.334Z",
+      "finishedAt": "2027-01-02T11:08:18.886Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "config-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:08:20.286Z",
+      "finishedAt": "2027-01-02T11:08:20.286Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:09:30.363Z",
+      "finishedAt": "2027-01-02T11:09:30.363Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "native-build",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:10:10.860Z",
+      "finishedAt": "2027-01-02T11:10:10.860Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "repository-types",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:10:29.888Z",
+      "finishedAt": "2027-01-02T11:10:29.888Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "candidate-build",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:10:30.657Z",
+      "finishedAt": "2027-01-02T11:10:33.414Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-02T11:10:34.507Z",
+      "finishedAt": "2027-01-02T11:10:47.612Z",
+      "diagnosticsCount": 0
+    },
+    {
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-02T11:10:48.755Z",
+      "finishedAt": "2027-01-02T11:14:27.290Z",
+      "diagnosticsCount": 48
+    }
+  ],
+  "quality": {
+    "status": "fail",
+    "finishedReport": true,
+    "durationSeconds": 218.535,
+    "controllerGateTimeoutMs": 300000,
+    "separateInstalledTaskTimeoutMs": 240000,
+    "timedOutOrExitReportMismatchDiagnostics": false,
+    "diagnostics": {
+      "UNSUPPORTED_SVG_GEOMETRY": 48
+    },
+    "expectedCells": 56,
+    "actualCells": 56,
+    "matrixBijection": true,
+    "positiveViolationCells": 28,
+    "violationCount": 48,
+    "fixtureCount": 7,
+    "themeLookCellCounts": {
+      "classic/default": 7,
+      "classic/dark": 7,
+      "classic/forest": 7,
+      "classic/neutral": 7,
+      "handDrawn/default": 7,
+      "handDrawn/dark": 7,
+      "handDrawn/forest": 7,
+      "handDrawn/neutral": 7
+    },
+    "visibleLabelMultisetMismatches": [],
+    "minimumRecordedContrast": 5.349398888896999,
+    "axeIncomplete": {
+      "['color-contrast']": 56
+    },
+    "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+    "bundle": {
+      "baseline": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "candidate": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "fb6f75195bfced90d402dfc6bb8260d7cb960c42:inputs-sha256:835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "previousBytes": 755325,
+      "currentBytes": 754448,
+      "addedBytes": -877,
+      "strictBudgetBytes": 500,
+      "diagramChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-LCQKWGWV.mjs"
+      ],
+      "detectorChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+      ],
+      "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+    },
+    "securityMeasurementKeys": [
+      "categories",
+      "outcomes",
+      "policy"
+    ],
+    "failureSummary": "48 UNSUPPORTED_SVG_GEOMETRY diagnostics: collapsed computed actor point paths in all 28 handDrawn cells; 12 actor diagnostics per theme. No fixtures or labels were omitted to avoid failure."
+  },
+  "nativeDiagramTests": {
+    "passed": 458,
+    "filesPassed": 22,
+    "externalPaintRegressionCasesPassed": 11,
+    "notASubstituteForQualityOrTaskAcceptance": true
+  },
+  "notExecuted": {
+    "productionAcceptance": true,
+    "all39InstalledTasks": true,
+    "logEvidence": "2027-01-02T11:14:33.0102953Z Task qualification awaits the completed sequential controller.",
+    "freshAcceptanceFilePresent": false,
+    "freshTaskAcceptanceFilePresent": false,
+    "explanation": "The step wrapper returned success after its explicit awaiting-provider early return. It did not run the printed task-verification loop."
+  },
+  "statePreservation": {
+    "phases": {
+      "context": "completed",
+      "grammar": "completed",
+      "layout": "completed",
+      "quality": "awaiting_provider"
+    },
+    "completedAttemptCounts": {
+      "grammar": 1,
+      "layout": 2,
+      "quality": 2
+    },
+    "pendingAttempt": 3,
+    "maxAttemptsPerPhase": 5,
+    "qualityCommitPresent": false,
+    "pendingRequestId": "49cadf125b2c4371bb46d8afc7f57d3b",
+    "pendingRequestSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+    "requestPath": "/workspace/scratch/da2dcf43800f/native-53288564193/extracted/runtime/provider-requests/49cadf125b2c4371bb46d8afc7f57d3b/request.json",
+    "requestSourceFiles": 62,
+    "requestSourceMismatches": [],
+    "diagnosticExactlyMatchesNativeAttempt": true,
+    "pendingChanges": [
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+        "sha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+        "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6"
+      }
+    ],
+    "baselineSource": "1dae2e49f92d1349abedcad78015e37cc3da3430"
+  },
+  "sharedProposalRebase": {
+    "proposalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/shared-harness-proposal.json",
+    "proposalSha256": "c67290cb24c379768b6444759357e4445d423f29e467e7634af75b3e2ee43a22",
+    "files": [
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "preimageAtCheckpointSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+        "expectedPreimageSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+        "preimageMatches": true,
+        "stagedSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+        "expectedProposedSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+        "stagedMatches": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+        "preimageAtCheckpointSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+        "expectedPreimageSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+        "preimageMatches": true,
+        "stagedSha256": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+        "expectedProposedSha256": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+        "stagedMatches": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+        "preimageAtCheckpointSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+        "expectedPreimageSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+        "preimageMatches": true,
+        "stagedSha256": "6eb2853df1f51fe16f1de556b83d172bca34b26faa04e683be9d9cfa306d4dfa",
+        "expectedProposedSha256": "6eb2853df1f51fe16f1de556b83d172bca34b26faa04e683be9d9cfa306d4dfa",
+        "stagedMatches": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+        "preimageAtCheckpointSha256": "a0f0029b8b89879645df0cf81d31863d6ef0641730d2c678877c3dfb8fba43a0",
+        "expectedPreimageSha256": "a0f0029b8b89879645df0cf81d31863d6ef0641730d2c678877c3dfb8fba43a0",
+        "preimageMatches": true,
+        "stagedSha256": "6382d7c7af7515996d22a81bd05fc619c1dd787dc3d5e2b8e8b10ef3435dddba",
+        "expectedProposedSha256": "6382d7c7af7515996d22a81bd05fc619c1dd787dc3d5e2b8e8b10ef3435dddba",
+        "stagedMatches": true
+      }
+    ],
+    "independentPriorReview": "/tmp/mermaid-receiving-deliverables/shared-harness-acceptance-review-c67290cb.json",
+    "productionAcceptancePending": true
+  },
+  "limitations": [
+    "Read-only review; no test, browser, provider, workflow, or remote mutation was performed.",
+    "The finite security, WCAG, axe, geometry and bundle measurements are retained as reported observations; quality remains failed. Every cell retains axe color-contrast as incomplete.",
+    "Candidate build identity is fb6f75195bfced90d402dfc6bb8260d7cb960c42 plus source-input hash835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9; applied source bytes are checkpointed at31b7. Plain trigger HEAD alone is not the complete build source identity.",
+    "Request3 proposal, new control, combined publication, fresh native gates and all39 acceptance remain unreviewed or pending. Prior filtered diagnostics and shared132-test evidence do not replace those gates."
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/attempt-quality-2.json",
+      "sha256": "c607e0ecd9ffdc02d7229da1e0e98ff03d41e04c270ec14795efacf420b5cb03",
+      "bytes": 121115
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/checkpoint.json",
+      "sha256": "2a17245abf320b7f28ec14202c7ef3a41172ce3bc7424062456ab759596a2eea",
+      "bytes": 460
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/native-job-165027500469.log",
+      "sha256": "988214e21492c1c52ab72542455ced1a4375181735518049639fa229e81d0a62",
+      "bytes": 147897
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/outcome.json",
+      "sha256": "d14b30c7e4351472af5f55c3112c2f8a2d4f1a8431ff8c858b570c4d2fbf4723",
+      "bytes": 492
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/plan.md",
+      "sha256": "21e9be683c60498b2815d3c1fd9a8c7970d763b9623c13a500ca951f1bc3cf26",
+      "bytes": 710
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/preflight.json",
+      "sha256": "f21b931cd343cc3c74331c7acbde27ffd64ee24a046a5cf7b6efaeb4cc3b7f7d",
+      "bytes": 269
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/provider-quality-2-receipt.json",
+      "sha256": "fcb48934a8d4003a6190412dcb6339fd98bd893b0f05ede9b89d4c9015da9a65",
+      "bytes": 557
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/workflow-jobs.json",
+      "sha256": "f6a8ea15cad259bd9459e738f66cff12cb0f078233e34b7b3173fab8270a947f",
+      "bytes": 3796
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-failure-53288564193/workflow-run.json",
+      "sha256": "04657a981bdfec0cceb43ddd4b627d655178904ed76cf64d266c3c909ba4d22e",
+      "bytes": 14138
+    }
+  ]
+}

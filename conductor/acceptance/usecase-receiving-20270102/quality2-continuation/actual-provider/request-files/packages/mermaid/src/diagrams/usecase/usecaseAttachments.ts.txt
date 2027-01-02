@@ -1,0 +1,303 @@
+import { select } from 'd3';
+import type { SVG } from '../../diagram-api/types.js';
+import type { Point } from '../../types.js';
+import { insertEdge } from '../../rendering-util/rendering-elements/edges.js';
+import { markerTrim } from '../../rendering-util/rendering-elements/routePath.js';
+import { intersectUsecasePaint } from './usecasePaintGeometry.js';
+import type { UsecaseLayoutData, UsecaseLayoutEdge, UsecaseLayoutNode } from './usecaseTypes.js';
+
+interface Box {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+}
+
+type RoutePoint = Point & { axis?: 'h' | 'v' };
+
+// The JavaScript builder consumes a layout name, but its undefined default narrows
+// inference for that optional argument. Preserve every other native parameter type.
+type WithLayoutArgument<Arguments extends unknown[]> = {
+  [Index in keyof Arguments]: Index extends '8'
+    ? UsecaseLayoutData['layoutAlgorithm'] | undefined
+    : Arguments[Index];
+};
+const insertRoutedEdge = insertEdge as (
+  ...args: WithLayoutArgument<Parameters<typeof insertEdge>>
+) => ReturnType<typeof insertEdge>;
+
+const transform = (matrix: DOMMatrix, point: Point): Point => ({
+  x: matrix.a * point.x + matrix.c * point.y + matrix.e,
+  y: matrix.b * point.x + matrix.d * point.y + matrix.f,
+});
+
+const bounds = (points: Point[]): Box => ({
+  minX: Math.min(...points.map((point) => point.x)),
+  minY: Math.min(...points.map((point) => point.y)),
+  maxX: Math.max(...points.map((point) => point.x)),
+  maxY: Math.max(...points.map((point) => point.y)),
+});
+
+const corners = (box: Box): Point[] => [
+  { x: box.minX, y: box.minY },
+  { x: box.maxX, y: box.minY },
+  { x: box.maxX, y: box.maxY },
+  { x: box.minX, y: box.maxY },
+];
+
+const crosses = (start: Point, end: Point, box: Box): boolean => {
+  let near = 0;
+  let far = 1;
+  for (const [axis, lower, upper] of [
+    ['x', box.minX, box.maxX],
+    ['y', box.minY, box.maxY],
+  ] as const) {
+    const delta = end[axis] - start[axis];
+    if (Math.abs(delta) < 1e-12) {
+      if (start[axis] < lower || start[axis] > upper) {
+        return false;
+      }
+      continue;
+    }
+    const first = (lower - start[axis]) / delta;
+    const last = (upper - start[axis]) / delta;
+    near = Math.max(near, Math.min(first, last));
+    far = Math.min(far, Math.max(first, last));
+    if (near > far) {
+      return false;
+    }
+  }
+  return true;
+};
+
+/**
+ * Native routers reserve the complete actor footprint, including its external caption.
+ * Their centre-ray outline clipping assumes a filled, star-shaped node. Verify the
+ * resulting terminal against the actual glyph and only repair a demonstrable miss.
+ * The original port and all interior route points remain; a short lead uses the
+ * already reserved caption margin when a direct lead would cross visible text.
+ */
+const actorLead = (
+  node: UsecaseLayoutNode,
+  owner: SVGGElement,
+  path: SVGPathElement,
+  port: RoutePoint,
+  adjacent: RoutePoint
+): RoutePoint[] | undefined => {
+  if (!node.intersect || !Number.isFinite(node.x) || !Number.isFinite(node.y)) {
+    return undefined;
+  }
+  const screen = path.getScreenCTM();
+  const ownerScreen = owner.getScreenCTM();
+  if (!screen || !ownerScreen) {
+    throw new Error('Usecase attachment requires rendered SVG transforms.');
+  }
+  const toPath = screen.inverse().multiply(ownerScreen);
+  const toOwner = toPath.inverse();
+  const intersect = (point: Point): Point => {
+    const local = transform(toOwner, point);
+    const hit = node.intersect!({ x: local.x + node.x!, y: local.y + node.y! });
+    return transform(toPath, { x: hit.x - node.x!, y: hit.y - node.y! });
+  };
+  const nearest = intersect(port);
+  const painted = transform(screen, nearest);
+  const original = transform(screen, port);
+  const attached = Math.hypot(original.x - painted.x, original.y - painted.y) <= 2;
+
+  const labels = [...owner.querySelectorAll('[data-label-placement="external"]')].map((label) => {
+    const box = label.getBoundingClientRect();
+    return bounds(
+      corners({ minX: box.left, minY: box.top, maxX: box.right, maxY: box.bottom }).map((point) =>
+        transform(screen.inverse(), point)
+      )
+    );
+  });
+  const crossesCaption = labels.some((label) => crosses(port, adjacent, label));
+  if (attached && !crossesCaption) {
+    return undefined;
+  }
+  const anchor = crossesCaption ? adjacent : port;
+  let lead: Point[] = [nearest, anchor];
+  if (crossesCaption || labels.some((label) => crosses(nearest, anchor, label))) {
+    const glyph = owner.querySelector<SVGGElement>('.usecase-actor-glyph');
+    const glyphScreen = glyph?.getScreenCTM();
+    if (!glyph || !glyphScreen) {
+      throw new Error('Usecase actor has no actual glyph for its caption-safe attachment.');
+    }
+    const box = glyph.getBBox();
+    const centre = transform(screen.inverse().multiply(glyphScreen), {
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2,
+    });
+    const footprint = bounds(
+      corners({
+        minX: -(node.width ?? 0) / 2,
+        minY: -(node.height ?? 0) / 2,
+        maxX: (node.width ?? 0) / 2,
+        maxY: (node.height ?? 0) / 2,
+      }).map((point) => transform(toPath, point))
+    );
+    const right = port.x > centre.x || (port.x === centre.x && adjacent.x >= centre.x);
+    const side = right ? footprint.maxX : footprint.minX;
+    const attachment = intersect({ x: side, y: centre.y });
+    lead = [attachment, { x: side, y: attachment.y }, { x: side, y: anchor.y }, anchor];
+  }
+  return lead.map((point, index) => ({
+    ...point,
+    ...(port.axis
+      ? {
+          axis:
+            Math.abs((lead[index + 1] ?? adjacent).x - point.x) >=
+            Math.abs((lead[index + 1] ?? adjacent).y - point.y)
+              ? ('h' as const)
+              : ('v' as const),
+        }
+      : {}),
+  }));
+};
+
+const renderedTerminal = (path: SVGPathElement, edge: UsecaseLayoutEdge, start: boolean): Point => {
+  const length = path.getTotalLength();
+  if (!Number.isFinite(length) || length <= 0) {
+    throw new Error('Usecase attachment requires a measurable painted edge.');
+  }
+  const endpoint = path.getPointAtLength(start ? 0 : length);
+  const step = Math.min(0.01, length / 2);
+  const inward = path.getPointAtLength(start ? step : length - step);
+  const dx = endpoint.x - inward.x;
+  const dy = endpoint.y - inward.y;
+  const distance = Math.hypot(dx, dy);
+  const trim = markerTrim(start ? edge.arrowTypeStart : edge.arrowTypeEnd);
+  if (distance === 0 || trim === 0) {
+    return endpoint;
+  }
+  return { x: endpoint.x + (dx / distance) * trim, y: endpoint.y + (dy / distance) * trim };
+};
+
+/**
+ * Rough outline paint can differ from the ideal ellipse used during layout. Its
+ * rendered edge may also differ from data-points. Measure that terminal with the
+ * native marker pullback and change only a real miss, retaining all interior ports.
+ */
+const ellipseLead = (
+  node: UsecaseLayoutNode,
+  owner: SVGGElement,
+  path: SVGPathElement,
+  edge: UsecaseLayoutEdge,
+  start: boolean,
+  port: RoutePoint
+): RoutePoint[] | undefined => {
+  if (
+    node.look !== 'handDrawn' ||
+    (node.shape !== 'usecaseEllipse' && node.shape !== 'usecaseBusiness') ||
+    !Number.isFinite(node.x) ||
+    !Number.isFinite(node.y)
+  ) {
+    return undefined;
+  }
+  const paint = owner.querySelector<SVGGElement>('.label-container');
+  const screen = path.getScreenCTM();
+  const ownerScreen = owner.getScreenCTM();
+  if (!paint || !screen || !ownerScreen) {
+    throw new Error('Usecase ellipse attachment requires its rendered paint and transforms.');
+  }
+  const toPath = screen.inverse().multiply(ownerScreen);
+  const terminal = renderedTerminal(path, edge, start);
+  const local = transform(toPath.inverse(), terminal);
+  const hit = intersectUsecasePaint(node, owner, paint, {
+    x: local.x + node.x!,
+    y: local.y + node.y!,
+  });
+  const nearest = transform(toPath, { x: hit.x - node.x!, y: hit.y - node.y! });
+  const actual = transform(screen, terminal);
+  const boundary = transform(screen, nearest);
+  if (Math.hypot(actual.x - boundary.x, actual.y - boundary.y) <= 2) {
+    return undefined;
+  }
+  return [{ ...port, ...nearest }];
+};
+
+export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData): void => {
+  const nodes = new Map(data.nodes.map((node) => [node.id, node]));
+  const edges = new Map(data.edges.map((edge) => [edge.id, edge]));
+  svg.selectAll<SVGPathElement, unknown>('path[data-et="edge"]').each((_datum, index, paths) => {
+    let path = paths[index];
+    const edge = edges.get(path.getAttribute('data-id') ?? '');
+    if (!edge) {
+      return;
+    }
+    const encoded = path.getAttribute('data-points');
+    let points = (encoded ? JSON.parse(atob(encoded)) : edge.points) as RoutePoint[] | undefined;
+    if (!points || points.length < 2) {
+      return;
+    }
+    const source = nodes.get(edge.source);
+    const target = nodes.get(edge.target);
+    // At most two reconstructions: a repaired Rough route is measured again, not
+    // accepted merely because its requested ports now lie on the shape.
+    for (let reconstruction = 0; reconstruction <= 2; reconstruction++) {
+      const currentPoints: RoutePoint[] = points;
+      const lead = (
+        node: typeof source,
+        at: number,
+        adjacent: number,
+        start: boolean
+      ): RoutePoint[] | undefined => {
+        if (!node || node.isGroup) {
+          return undefined;
+        }
+        const owner = svg.select<SVGGElement>(`#${node.domId}`).node();
+        if (!owner) {
+          return undefined;
+        }
+        return node.shape.startsWith('usecaseActor')
+          ? actorLead(node, owner, path, currentPoints[at], currentPoints[adjacent])
+          : ellipseLead(node, owner, path, edge, start, currentPoints[at]);
+      };
+      const start = lead(source, 0, 1, true);
+      const end = lead(target, currentPoints.length - 1, currentPoints.length - 2, false);
+      if (!start && !end) {
+        return;
+      }
+      if (reconstruction === 2) {
+        throw new Error('Usecase painted terminal remains detached after bounded native repair.');
+      }
+      const route = [
+        ...(start ?? [currentPoints[0]]),
+        ...currentPoints.slice(1, -1),
+        ...(end?.reverse() ?? [currentPoints.at(-1)!]),
+      ].filter(
+        (point, index, all) =>
+          index === 0 || Math.hypot(point.x - all[index - 1].x, point.y - all[index - 1].y) > 1e-6
+      );
+      const parent = path.parentElement;
+      if (!parent || !source || !target) {
+        throw new Error('Usecase attachment lost its native edge or node owner.');
+      }
+      // Reuse the production edge builder for curves, Rough paint and marker pullback.
+      // skipIntersect avoids applying the router's incompatible centre-ray clip again.
+      insertRoutedEdge(
+        select(parent),
+        { ...edge, points: route },
+        new Map(),
+        'usecase',
+        source,
+        target,
+        data.diagramId,
+        true,
+        data.layoutAlgorithm
+      );
+      const replacement = parent.lastElementChild;
+      if (
+        replacement?.localName !== 'path' ||
+        replacement.namespaceURI !== 'http://www.w3.org/2000/svg'
+      ) {
+        throw new Error('Native usecase edge builder did not return its painted path.');
+      }
+      path.replaceWith(replacement);
+      path = replacement as SVGPathElement;
+      points = route;
+      edge.points = route;
+    }
+  });
+};

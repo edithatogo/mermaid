@@ -1,0 +1,686 @@
+{
+  "schema": "conductor.native-independent-outcome.v1",
+  "observedAt": "2027-01-02T10:25:00.965257+00:00",
+  "repository": "edithatogo/mermaid",
+  "sourceCommit": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+  "sourceTree": "84d9166c0a6183c9053dc40a9522e6da0d554b46",
+  "scope": "Native provider-independent source c5 after accepted layout; quality proposal still pending native application on this source. No current-leaf or final all39 acceptance transfer.",
+  "runId": 53280807675,
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53280807675",
+  "runConclusion": "failure",
+  "jobId": 165002860551,
+  "jobCompletedAt": "2027-01-02T10:21:24Z",
+  "taskCount": 36,
+  "verifiedCount": 35,
+  "outcomes": [
+    {
+      "taskId": "T01-01",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-02",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-03",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-04",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-05",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-06",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-07",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T01-08",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-01",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-02",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-03",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-04",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-05",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-06",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-07",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-08",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-09",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-10",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-11",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T02-12",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-01",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-02",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-03",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-04",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-05",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-06",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-07",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-08",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-09",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T03-10",
+      "exitCode": 1,
+      "status": "fail",
+      "passed": false,
+      "diagnostics": [
+        "Verification failed: node ['--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts', '--root', '.', '--manifest', 'packages/mermaid/src/diagrams/usecase/validation/manifest.json', '--report', 'conductor/usecase-quality.json']"
+      ]
+    },
+    {
+      "taskId": "T04-01",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-02",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-03",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-04",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-05",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "taskId": "T04-06",
+      "exitCode": 0,
+      "status": "pass",
+      "passed": true,
+      "diagnostics": []
+    }
+  ],
+  "verifiedTaskIds": [
+    "T01-01",
+    "T01-02",
+    "T01-03",
+    "T01-04",
+    "T01-05",
+    "T01-06",
+    "T01-07",
+    "T01-08",
+    "T02-01",
+    "T02-02",
+    "T02-03",
+    "T02-04",
+    "T02-05",
+    "T02-06",
+    "T02-07",
+    "T02-08",
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T02-12",
+    "T03-01",
+    "T03-02",
+    "T03-03",
+    "T03-04",
+    "T03-05",
+    "T03-06",
+    "T03-07",
+    "T03-08",
+    "T03-09",
+    "T04-01",
+    "T04-02",
+    "T04-03",
+    "T04-04",
+    "T04-05",
+    "T04-06"
+  ],
+  "unverifiedTaskIds": [
+    "T03-10"
+  ],
+  "preservedInfrastructureTasksPassed": 30,
+  "requestedCurrentTasksPassed": [
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T02-12",
+    "T03-09"
+  ],
+  "notInWorkflowScope": [
+    "T04-07",
+    "T04-08",
+    "T04-09"
+  ],
+  "testReports": {
+    "harness-tests.json": {
+      "success": true,
+      "numTotalTests": 416,
+      "numPassedTests": 416,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0
+    },
+    "usecase-tests.json": {
+      "success": true,
+      "numTotalTests": 347,
+      "numPassedTests": 347,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0
+    }
+  },
+  "taskEvidence": [
+    {
+      "taskId": "T03-09",
+      "taskDigest": "6b1d0b02fe9b0c702b192cd381862ac0b7641f0df2a7e0bdff11ac92f0d9c432",
+      "status": "pass",
+      "executedCommandCount": 10,
+      "commands": [
+        {
+          "argv": [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "--config",
+            "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+            "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+            "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+            "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+            "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "build"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/parser/tsconfig.json",
+            "--emitDeclarationOnly"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "--config",
+            "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+            "packages/mermaid/src/diagrams/usecase/"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+            "--maxWorkers=1"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "packages/parser/tests/prepack.test.ts",
+            "--maxWorkers=1"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "test:check:tsc"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts",
+            "--root",
+            ".",
+            "--name",
+            "usecase"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "packages/mermaid/src/diagram.spec.ts",
+            "scripts/e2e-diagram-scope.spec.ts",
+            "scripts/triage-labels.spec.ts",
+            "packages/mermaid/src/preprocess.spec.ts",
+            "packages/examples/src/example.spec.ts",
+            "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+            "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+            "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+            "packages/mermaid/src/tests/structuralSvg.spec.ts",
+            "--maxWorkers=1"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/mermaid/tsconfig.json",
+            "--noEmit"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "receiptSha256": "a5ecf08c8478cab4e7300e75abcec2cefd2910460d1657aae91858c7fad7896e"
+    },
+    {
+      "taskId": "T03-10",
+      "taskDigest": "e095e4165040f80e81ce9c4869aca8593628356933530cc85bad1a6f3157f2ce",
+      "status": "fail",
+      "executedCommandCount": 4,
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-geometry.json"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "python3",
+            "scripts/verify-native-examples.py",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--examples",
+            "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
+            "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
+            "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
+            "--report",
+            "conductor/usecase-native-examples.json"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-geometry.json"
+          ],
+          "exitCode": 0
+        },
+        {
+          "argv": [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-quality.json"
+          ],
+          "exitCode": null
+        }
+      ],
+      "receiptSha256": "bc9b75b292ec32ca9fa2602b543be87afa2c7c26651ef3c3bb432df1c082e365"
+    }
+  ],
+  "T03_10": {
+    "status": "fail",
+    "testFirstGeometryExitCode": 0,
+    "nativeExamplesExitCode": 0,
+    "geometryExitCode": 0,
+    "geometryFixtureCount": 7,
+    "geometryStartedAt": "2027-01-02T10:16:13.235Z",
+    "geometryFinishedAt": "2027-01-02T10:16:35.134Z",
+    "geometryDiagnostics": [],
+    "firstFailingCommand": [
+      "node",
+      "--import",
+      "tsx",
+      "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "--root",
+      ".",
+      "--manifest",
+      "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "--report",
+      "conductor/usecase-quality.json"
+    ],
+    "exitCode": null,
+    "timedOut": true,
+    "timeoutSeconds": 240,
+    "diagnostic": "Command '['node', '--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts', '--root', '.', '--manifest', 'packages/mermaid/src/diagrams/usecase/validation/manifest.json', '--report', 'conductor/usecase-quality.json']' timed out after 240 seconds",
+    "stdoutBytes": 0,
+    "qualityMatrixReportRetained": false,
+    "notReached": "Eight actor-caption cell commands and the final composite/winding geometry regression command; no full matrix acceptance established.",
+    "notReachedCommands": [
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-default",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "default"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-dark",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "dark"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-forest",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "forest"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/classic-neutral",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "classic",
+        "neutral"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-default",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "default"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-dark",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "dark"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-forest",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "forest"
+      ],
+      [
+        "node",
+        "--import",
+        "tsx",
+        "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+        "conductor/.runtime/usecase-caption-clearance/handDrawn-neutral",
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "handDrawn",
+        "neutral"
+      ],
+      [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/composite-geometry.test.ts",
+        "tests/winding-geometry.test.ts"
+      ]
+    ]
+  },
+  "acceptanceFlags": {
+    "productionGrammarAcceptance": true,
+    "productionRenderingAcceptance": false,
+    "productionDiagramAcceptance": false,
+    "providerInvoked": false
+  },
+  "browserPreflightScope": "Actual browser-only preflight probe; not full T04-07 readiness",
+  "artifact": {
+    "id": 18460655583,
+    "path": "original-installed.zip",
+    "bytes": 4475425,
+    "sha256": "2a0576586c822d92de016862e7221c786ded57a1a96abeb8ff935b2b9285f7f2",
+    "safeMembers": 347,
+    "selectedJsonMemberCount": 59
+  },
+  "originalLog": {
+    "path": "job-165002860551.log",
+    "bytes": 254285,
+    "sha256": "dda70bd38dcf8f654aab7c5c263126c1a1c132d343e45549438981eb32b572e7"
+  },
+  "acceptanceReport": {
+    "path": "original-json/_temp/mermaid-conductor-acceptance/acceptance.json",
+    "sha256": "2352ec369596ce780108b165f84c4abc2cf469e6530366b132929b063269c7b1"
+  },
+  "reviewScope": "Read-only native receipt verification; no reexecution, source edits, cancellations or GitHub mutations."
+}

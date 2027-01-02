@@ -1,0 +1,38 @@
+"""Run only the owned path-cache regression and, optionally, its five perimeter controls."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+root = Path(__file__).resolve().parent
+overlay = root / 'focused-overlay'
+name = sys.argv[1]
+config = 'vitest.perimeter.config.mts' if len(sys.argv) > 2 else 'vitest.focused.config.mts'
+command = ['node', str(overlay / 'node_modules/vitest/vitest.mjs'), 'run', '--config',
+           str(overlay / config), '--reporter=default', '--reporter=json', '--outputFile',
+           str(root / f'{name}.vitest.json')]
+environment = dict(os.environ)
+environment['TMPDIR'] = str(overlay / 'runtime-tmp')
+started = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+result = subprocess.run(command, cwd=overlay, env=environment, text=True, capture_output=True, timeout=60)
+log = result.stdout + result.stderr
+(root / f'{name}.log').write_text(log)
+sha256 = lambda data: hashlib.sha256(data).hexdigest()
+report = json.loads((root / f'{name}.vitest.json').read_text())
+receipt = {
+    'kind': 'focused-production-helper-vitest', 'command': command, 'cwd': str(overlay),
+    'startedAt': started, 'completedAt': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
+    'exitCode': result.returncode, 'nativeAcceptance': False,
+    'helperSha256': sha256((overlay / 'packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts').read_bytes()),
+    'specSha256': sha256((overlay / 'packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts').read_bytes()),
+    'totalTests': report['numTotalTests'], 'passedTests': report['numPassedTests'],
+    'failedTests': report['numFailedTests'], 'pendingTests': report['numPendingTests'],
+    'logSha256': sha256(log.encode()),
+}
+(root / f'{name}.receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+print(json.dumps(receipt, indent=2))
+print(log[-9000:])
+raise SystemExit(result.returncode)

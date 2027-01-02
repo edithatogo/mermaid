@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "requestStartedAt": "2027-01-02T07:08:21.489574Z",
+  "taskFirstObservedAt": "2027-01-02T07:21:13Z",
+  "generationCompletedAt": "2027-01-02T07:49:01Z",
+  "actualTaskName": "/root/provider_layout2",
+  "provider": {
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/provider_layout2",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null
+  },
+  "dispatchEvidence": "Actual NEW_TASK from /root to /root/provider_layout2 in this collaboration thread; root mediates receipt and records dispatch independently.",
+  "originalRequestPreserved": true,
+  "priorResponseRebound": false,
+  "reusedPriorFilesUnchanged": 27,
+  "addedActualHelperRegressionCases": 5,
+  "proposalFiles": 28,
+  "files": {
+    "response-proposal.json": {
+      "sha256": "3d05132d62587cadef6a7489f8b67f126a6036436296764df0f491c1a66549db",
+      "bytes": 231105
+    },
+    "response-envelope.json": {
+      "sha256": "94be3c9fd20aeb894cfb6f1f3ed592acd7833e34ac9b0bb9aacd026ed99d6cb5",
+      "bytes": 231776
+    }
+  },
+  "schemaValidation": {
+    "accepted": true,
+    "validatorSha256": "6a8e5affdcb60d7a4418f9aa072ff81afe705998df1917663a66c3920b6ae612",
+    "meaning": "Envelope schema validation only; worker/controller consumption and acceptance remain pending."
+  },
+  "completedDevelopmentChecks": {
+    "focusedNativeTests": 340,
+    "sharedNativeShapeTests": 28,
+    "skips": 0,
+    "formattedFiles": 28,
+    "classicDefaultGeometryFixtures": 7,
+    "visibleLabelEntries": 56,
+    "capturedOutputs": 115,
+    "capturedSourceInputs": 2567,
+    "captureSourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5"
+  },
+  "unpassedRequirements": [
+    "Full hosted native monorepo checks and type/build gates",
+    "Complete 56-cell look/theme quality matrix with security/accessibility/bundle result",
+    "Eight caption/documentation cells",
+    "All sequential and installed production acceptance requirements"
+  ],
+  "localFailedAttempts": [
+    "native-initial-storage-blocker.json",
+    "native-after-storage.json",
+    "quality-matrix-initial.json",
+    "quality-matrix-bounded-heap.json",
+    "prettier-proposal.json"
+  ],
+  "productionAcceptance": false
+}

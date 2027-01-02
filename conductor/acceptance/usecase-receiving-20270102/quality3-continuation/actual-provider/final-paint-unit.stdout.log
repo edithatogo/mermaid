@@ -1,0 +1,67 @@
+
+ RUN  v4.1.12 /workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay
+
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case shared shape registration > registers every custom use-case shape without changing shared aliases 26ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > marks the real actor paint and every external SVG label without using its layout rectangle 161ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > marks the actual HTML actor labels for measurement, retaining their node owner 102ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > preserves one measured footprint while attaching every actor variant to its visible glyph 513ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > renders the hollow actor with wide shoulders, body, and split legs 26ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > ignores glyph paths hidden by an ancestor (opacity) 62ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > ignores glyph paths hidden by an ancestor (display) 24ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > ignores glyph paths hidden by an ancestor (defs) 54ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > respects effective fill color alpha (rgba(0, 0, 0, 0)) 43ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > respects effective stroke color alpha (rgba(0, 0, 0, 0)) 49ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > respects effective fill color alpha (#0000) 38ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > respects effective fill color alpha (rgb(0 0 0 / 0)) 51ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > respects effective fill color alpha (rgba(0, 0, 0, 0.25)) 34ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > respects effective stroke color alpha (rgba(0, 0, 0, 0.25)) 21ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > measures stereotypes, exposes accessible names, and inherits computed business stroke 27ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > renders the normal business marker as a right-side, edge-to-edge head chord 27ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > renders the hollow business marker as a right-side, edge-to-edge head chord 13ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > renders the awesome business marker as a right-side, edge-to-edge head chord 10ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > renders actors from the shared icon pack registry 15ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > keeps the shared unknown-icon fallback and bundles awesome without an icon pack 25ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > use-case actor shapes > keeps HTML actor labels in local actor coordinates when the SVG has a viewport offset 25ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > business use case and JSON table > contains every corner of a tall wrapped label inside its ellipse 13ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > business use case and JSON table > contains every corner of a tall wrapped label inside its ellipse 11ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > business use case and JSON table > preserves ellipse intersection and applies compiled stroke to the business slash 20ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > business use case and JSON table > keeps an HTML stereotype in local coordinates when the SVG has a viewport offset 31ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > business use case and JSON table > renders ordered sanitized JSON cells with stable hooks, bounds, and aria label 70ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > business use case and JSON table > renders JSON table borders and cells with rough paths in hand-drawn mode 17ms
+ ✓ |usecase-grammar| packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts > business use case and JSON table > keeps HTML table labels in local table coordinates when the SVG has a viewport offset 23ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual hand-drawn usecase terminals after native layout > repairs an actual usecaseEllipse terminal miss while retaining every interior point and native marker/curve 60ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual hand-drawn usecase terminals after native layout > repairs an actual usecaseBusiness terminal miss while retaining every interior point and native marker/curve 19ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual hand-drawn usecase terminals after native layout > preserves a valid actual usecaseEllipse terminal even when the nominal route endpoint differs 22ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual hand-drawn usecase terminals after native layout > preserves a valid actual usecaseBusiness terminal even when the nominal route endpoint differs 13ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual hand-drawn usecase terminals after native layout > measures a start marker in the outward direction and preserves its valid opposite end 27ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual hand-drawn usecase terminals after native layout > remeasures the rebuilt path and bounds reconstruction when native paint still misses 16ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual actor terminals after native layout > preserves an already qualified native path at x=10 byte for byte 6ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual actor terminals after native layout > preserves an already qualified native path at x=11.5 byte for byte 12ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual actor terminals after native layout > rebuilds only an invalid actor lead through the native marker and curve constructor 29ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual actor terminals after native layout > retains the complete existing route when correcting a target actor 24ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual actor terminals after native layout > routes a downward lead around the actual external label within the reserved actor footprint 23ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts > actual actor terminals after native layout > repairs a caption-crossing route even when its original terminal already touches glyph paint 21ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable inline CSS geometry with unchanged path and length keys 25ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable stylesheet CSS geometry with unchanged path and length keys 32ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable contour changes when the animation API is unavailable 8ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 32 coarse samples and all refinements 5ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 160 coarse samples and all refinements 4ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 4096 coarse samples and all refinements 44ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > invalidates changed attribute path data at the same length 3ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > invalidates changed computed CSS path data at the same length 1ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > uses current node positions, matrices, targets and visibility with cached local points 7ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache animation geometry 2ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache SMIL geometry 1ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache circle geometry 1ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache unresolved CSS geometry 1ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts > filled perimeter attachment through the actual native paint helper > 'outside detached' 412ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts > filled perimeter attachment through the actual native paint helper > 'inside detached' 76ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts > filled perimeter attachment through the actual native paint helper > 'outside within two pixels' 13ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts > filled perimeter attachment through the actual native paint helper > 'inside within two pixels' 16ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts > filled perimeter attachment through the actual native paint helper > 'on the contour' 19ms
+
+ Test Files  4 passed (4)
+      Tests  58 passed (58)
+   Start at  22:29:58
+   Duration  19.03s (transform 6.13s, setup 213ms, import 11.93s, tests 2.51s, environment 2.57s)
+

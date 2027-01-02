@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "scripts/generate-task-pages.py",
+    "--root",
+    ".",
+    "--write"
+  ],
+  "exitCode": 0,
+  "result": {
+    "schemaVersion": 1,
+    "status": "written",
+    "tasks": 42,
+    "changed": [
+      "conductor/tasks/T03-10.md"
+    ]
+  }
+}

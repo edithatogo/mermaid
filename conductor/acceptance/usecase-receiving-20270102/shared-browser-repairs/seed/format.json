@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "scripts/lib/browser-core.ts",
+    "scripts/verify-quality-matrix.ts",
+    "scripts/verify-svg-geometry.ts",
+    "tests/browser-seed.test.ts",
+    "tests/quality-core.test.ts"
+  ],
+  "startedAt": "2027-01-02T12:20:08.268998+00:00",
+  "finishedAt": "2027-01-02T12:20:09.687019+00:00",
+  "exitCode": 0,
+  "stdoutSha256": "76331e56a56bd6930e8c66a07c2ecc5ed4f7cd7cc4d0baad5a165e797d301a07",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

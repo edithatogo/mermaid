@@ -1,0 +1,30 @@
+--- a/packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts
++++ b/packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts
+@@ -204,11 +204,9 @@
+ 
+   it('still closes the session and records failure when the caption page close rejects', async () => {
+     const failure = new Error('Caption page close failed');
+-    state.closePage.mockImplementation(async (ordinal: number) => {
+-      if (ordinal === 0) {
+-        throw failure;
+-      }
+-    });
++    state.closePage.mockImplementation((ordinal: number) =>
++      ordinal === 0 ? Promise.reject(failure) : Promise.resolve()
++    );
+     const result = await run();
+     expect.soft(result.accepted).toBe(false);
+     expect.soft(result.exit).toBe(1);
+@@ -286,9 +284,9 @@
+     expect.soft(result.accepted).toBe(false);
+     expect.soft(result.exit).toBe(1);
+     expect.soft(result.report).toBeNull();
+-    expect.soft(causes(result.error)).toEqual(
+-      expect.arrayContaining([expect.objectContaining({ code: 'EISDIR' })])
+-    );
++    expect
++      .soft(causes(result.error))
++      .toEqual(expect.arrayContaining([expect.objectContaining({ code: 'EISDIR' })]));
+     expect.soft(state.closePage).toHaveBeenCalledTimes(25);
+     expect.soft(state.closeSession).toHaveBeenCalledTimes(1);
+   });

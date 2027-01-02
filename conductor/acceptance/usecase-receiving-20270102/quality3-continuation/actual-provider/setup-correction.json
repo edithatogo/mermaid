@@ -1,0 +1,8 @@
+{
+  "observedAt": "2027-01-02T11:24:47.375566+00:00",
+  "initialTestReceipt": "css-authority-red.receipt.json",
+  "cause": "Initial .build copy stopped because request-owned jsonSchema.ts had already created the directory; native config could not resolve jisonTransformer.js",
+  "correction": "Copied exact canonical .build with dirs_exist_ok; no candidate production/test bytes changed",
+  "copiedJsonSchemaSha256": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+  "canonicalJsonSchemaSha256": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc"
+}

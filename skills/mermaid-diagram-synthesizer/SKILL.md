@@ -124,6 +124,28 @@ Wrap both lexer and parser failures with structured positive, source-bounded `li
 
 Every gate emits JSON with `schemaVersion`, `gate`, `status`, timestamps, diagnostics and measurements. A command exit of zero is necessary but insufficient: the required reports must exist, match the gate, contain no failure diagnostics and cover the complete phase. Missing dependencies, missing selectors, missing baselines and browser launch failures are blockers.
 
+The browser gates forward their existing declared `--seed` to Mermaid's
+`handDrawnSeed`, including security renders, and retain it in reports even when
+setup fails. The default remains `20261118`; browser seeds must be integers from
+1 through 2147483647 because zero selects Rough.js randomness. Freeze seeds
+before observing results and retain failures. A fixed seed qualifies its finite
+rendering profile, not every possible hand-drawn contour. Verify physical
+geometry on repeated renders; asynchronous node insertion can change SVG byte
+order without changing that geometry. Retain both raw captures when comparing
+them, and do not claim byte-identical SVG from a geometry comparison.
+
+Geometry and quality-matrix gates save each observed SVG before sampling and
+save the returned geometry sample before evaluating acceptance. Each invocation
+uses a new directory under `conductor/.runtime/browser-evidence/`; reports bind
+the input, SVG and sample with paths, byte counts and SHA-256 hashes. Sampling
+failures retain the preceding SVG without inventing a sample. Keep these runtime
+files in the existing acceptance artifact, including failed cells. A retained
+synthetic page used by a unit test remains synthetic evidence.
+
+When a browser gate times out without a final report, retain the failed native receipt and profile a bounded existing production cell before changing code. Separate rendering, sampling, font/frame waits and audit costs. A measured production bottleneck does not justify relaxing the gate or optimizing an unmeasured helper. Geometry caches belong to one render/attachment pass; preserve sampling density, fresh transforms and native paint tests, and invalidate changed geometry. Compare original and candidate contact outputs against unchanged retained SVGs, then execute the complete native gates.
+
+Do not discard zero-length round-cap subpaths that contain a drawing command: a visible positive-width stroke paints a real disk. A computed point can also hide a real tiny curve through serialization loss. Use only the bounded static-attribute certificate in `references/winding-fill-geometry.md`, retaining the native witnesses, CSS/animation exclusions, existing tiny-curve failures and numerical limits. Synthetic regression SVGs qualify that adapter; they do not establish production diagram acceptance.
+
 Update `[ ]` to `[~]` before work. Update to `[x]` only after the fixed verification sequence passes and the phase is committed. Keep failures `[!]` and record the latest diagnostics and retry count. Commit only scoped phase changes. Do not push, publish or merge as a side effect of a generation request.
 
 Conductor's status, implementation, review and revert skills can read the standard index/spec/plan/metadata records. The bootstrap creates a local Gemini command bridge for current plugin packaging. Use the project workflow instead of older interactive phase-checkpoint defaults; this changes local workflow prompts, not tool permissions or platform controls.

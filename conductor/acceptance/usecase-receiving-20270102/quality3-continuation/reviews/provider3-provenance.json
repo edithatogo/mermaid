@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/provider2_review_provenance",
+  "observedAt": "2027-01-02T11:53:29.769910+00:00",
+  "status": "PASS_WITH_LIMITS",
+  "scope": "Independent provenance and prepared publication; no production acceptance",
+  "base": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "request": {
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/extracted/runtime/provider-requests/49cadf125b2c4371bb46d8afc7f57d3b/request.json",
+    "sha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+    "bytes": 801025
+  },
+  "response": {
+    "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/response.json",
+    "sha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+    "bytes": 27875
+  },
+  "completion": {
+    "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/completion-provenance.json",
+    "sha256": "84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04",
+    "bytes": 7636
+  },
+  "envelope": {
+    "path": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/conductor/provider-responses/49cadf125b2c4371bb46d8afc7f57d3b.json",
+    "sha256": "1f138f24640ebb2c2575a20d0bb2c1d7f2bcae6d98be1854f3be2f9acaffa3d1",
+    "bytes": 28307
+  },
+  "correctedAssembly": {
+    "path": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/envelope-assembly.json",
+    "sha256": "239507c474a5c81849d960111ec46e9e82ea48d7fa16a9e59e43d54100202cb9",
+    "bytes": 29260
+  },
+  "readme": {
+    "path": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/conductor/acceptance/usecase-receiving-20270102/quality3-continuation/README.md",
+    "sha256": "662bd3c44cfa1801c809208188591cf14e9c58d28d8efc22f72be91b40715547",
+    "bytes": 6334
+  },
+  "sourceIndex": {
+    "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-source-index.json",
+    "sha256": "d0e870884f3f48e9b3076b67a19c48a1283c2215fb06c050ce0a7b156917392a",
+    "bytes": 24589
+  },
+  "rootDispatch": {
+    "path": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/conductor/acceptance/usecase-receiving-20270102/quality3-continuation/actual-provider/root-dispatch-observation.json",
+    "sha256": "675a21dbdc2a09d200e31d02f3316c7ac02ee12ee863d6961f6f439a15cbf88f",
+    "bytes": 562
+  },
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "previousSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "contentSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1"
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "previousSha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+      "contentSha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d"
+    }
+  ],
+  "sharedProposal": {
+    "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/shared-harness-proposal.json",
+    "sha256": "c67290cb24c379768b6444759357e4445d423f29e467e7634af75b3e2ee43a22",
+    "bytes": 2307
+  },
+  "codeql": {
+    "path": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/.github/workflows/codeql.yml",
+    "sha256": "08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91",
+    "bytes": 2731
+  },
+  "control": {
+    "path": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/conductor/synthesis-control.json",
+    "sha256": "49a3ac83f3d3cd2a0f405c4dc27a2d8167a46fdd259002445ca8cbc99cb5d7dd",
+    "bytes": 2611
+  },
+  "activePaths": [
+    ".github/workflows/codeql.yml",
+    "conductor/provider-responses/49cadf125b2c4371bb46d8afc7f57d3b.json",
+    "conductor/synthesis-control.json",
+    "skills/mermaid-diagram-synthesizer/SKILL.md",
+    "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+    "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts"
+  ],
+  "serializationPredictions": {
+    "workerStdoutSha256": "a8444da116dbf8de92b3c73a7ef8157f92fc15697502167d38055b05c775df7c",
+    "workerStdoutBytes": 27817,
+    "prettyComparisonSha256": "d658b097281a5b15423926f98035b53d1572b8866cfb5ac3d2901998b7ec8891",
+    "prettyComparisonBytes": 27883,
+    "mediatorProposalSha256": "6d0e4d0900bb0b362893894595c749156954f13dafa50546fb4e886477a86906",
+    "observedNativeExecution": false
+  },
+  "checks": [
+    {
+      "check": "exact_request",
+      "pass": true
+    },
+    {
+      "check": "frozen_response",
+      "pass": true
+    },
+    {
+      "check": "frozen_completion",
+      "pass": true
+    },
+    {
+      "check": "all62_preimages_and_overlay",
+      "pass": true
+    },
+    {
+      "check": "only_two_files_and_frozen_contents",
+      "pass": true
+    },
+    {
+      "check": "eleven_existing_test_bodies_preserved",
+      "pass": true
+    },
+    {
+      "check": "all59_package_hashes",
+      "pass": true
+    },
+    {
+      "check": "all57_evidence_hashes",
+      "pass": true
+    },
+    {
+      "check": "all60_archived_provider_copies",
+      "pass": true
+    },
+    {
+      "check": "actual_fresh_followup_identity",
+      "pass": true
+    },
+    {
+      "check": "all_receipt_logs_match",
+      "pass": true
+    },
+    {
+      "check": "test_first_and_final_source_bindings",
+      "pass": true
+    },
+    {
+      "check": "setup_failure_lint_limits_retained",
+      "pass": true
+    },
+    {
+      "check": "native_source_fragment_bundle_reference",
+      "pass": true
+    },
+    {
+      "check": "native_source_fragment_bundle_before",
+      "pass": true
+    },
+    {
+      "check": "native_source_fragment_bundle_after",
+      "pass": true
+    },
+    {
+      "check": "native_result_bound",
+      "pass": true
+    },
+    {
+      "check": "36_native_contacts_identical",
+      "pass": true
+    },
+    {
+      "check": "two_native_equal_length_controls",
+      "pass": true
+    },
+    {
+      "check": "exact_six_field_envelope",
+      "pass": true
+    },
+    {
+      "check": "corrected_serialization_predictions",
+      "pass": true
+    },
+    {
+      "check": "assembly_errors_retained",
+      "pass": true
+    },
+    {
+      "check": "four_shared_files_exact",
+      "pass": true
+    },
+    {
+      "check": "control_exact_two_fields",
+      "pass": true
+    },
+    {
+      "check": "codeql_exact_two_filter_lines",
+      "pass": true
+    },
+    {
+      "check": "final_readme_binding",
+      "pass": true
+    },
+    {
+      "check": "seven_active_paths_only",
+      "pass": true
+    },
+    {
+      "check": "attempts_and_completed_phases_preserved",
+      "pass": true
+    },
+    {
+      "check": "source_stable_tracked_clean",
+      "pass": true
+    }
+  ],
+  "findings": [
+    "All 62 preimages match exact 31b7 and current clean source; the two proposed files are helper 5c95a591 and spec f9054b41. Other 60 files and all eleven external test bodies are preserved.",
+    "All 59 frozen package checksum entries, 57 indexed evidence files and60 staged provider copies verify.",
+    "Actual first observation 11:19:01 UTC and actual completion 11:41:53.272808 UTC bind the existing /root/quality_provider2 follow-up. Root dispatch is a later observation; immutable model revision and new API/spawn id are unexposed/null.",
+    "Initial setup error remains separate from actual RED: eleven old cases passed and two new cases failed. GREEN passed 13; final focused unit run passed 58 in 4 files, zero skipped/todo. These use analytic SVG/CSS primitives.",
+    "Native source/fragment/entry/bundle/script/result hashes verify. All 36 retained-SVG contacts and point-call counts match. Native inline/stylesheet controls have equal raw/computed data and length but distinct midpoints; old cache 49 calls versus explicit uncached reference/final 450 calls, with equal contacts. Analytic cases separately prove wrong-nearest-region behavior.",
+    "Native timing observations include classic 433.1→659.3 ms and handDrawn 6008.9→5924.0 ms. No final renderer speedup or budget pass is inferred.",
+    "Current-source lint was not run locally. Historical lint variants, OOM/SIGKILL and earlier native receipts do not qualify this final source.",
+    "Corrected assembly 239507c4 labels pretty ASCII d658 comparison separately from predicted worker stdout a844 and sorted mediator digest 6d0e. All three are predictions until native execution; original 928e response and actual 1f envelope bytes are preserved. Initial assertion failure and superseded labels remain archived.",
+    "Seven active publication paths are the four exact shared c672 files, CodeQL, control and envelope. Provider source remains inside the envelope for authoritative application. CodeQL changes only two branch filters; analyzer/actions/matrix/permissions/steps/concurrency remain unchanged.",
+    "Counters remain grammar 1/layout 2/quality 2 with quality attempt 3 pending; context/grammar/layout remain completed. No gate or source-history reset is present.",
+    "Our historical request2 response 2c7a25d3 must not replay. Final native quality, all 39, hosted lint, ordinary receiving, merge and pin updates remain separate and unqualified.",
+    "This reviewer ran no tests/browser/provider/controller and made no source/Git/remote/workflow/Library changes or extra archive."
+  ]
+}

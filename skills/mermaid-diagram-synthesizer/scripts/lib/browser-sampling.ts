@@ -485,6 +485,131 @@ export function sampleGeometry(
       error,
     };
   };
+  // A computed path can round a real curve to a point. Only static attribute
+  // geometry with an independently exact point subpath may use the round-cap
+  // disk representation. Ambiguous CSS/animation provenance remains unsupported.
+  const attributeGeometryIsAuthoritative = (element: SVGPathElement) => {
+    if (
+      element.getRootNode() !== document ||
+      element.style.getPropertyValue('d') ||
+      element.style.getPropertyValue('all') ||
+      document.getAnimations().length !== 0 ||
+      document.querySelector('animate,animateMotion,animateTransform,set,discard')
+    ) {
+      return false;
+    }
+    const visited = new Set<CSSStyleSheet>();
+    const inspectRules = (rules: CSSRuleList): boolean => {
+      for (const rule of rules) {
+        if (rule instanceof CSSImportRule) {
+          if (!rule.styleSheet || !inspectSheet(rule.styleSheet)) {
+            return false;
+          }
+          continue;
+        }
+        const nested = rule as CSSRule & {
+          style?: CSSStyleDeclaration;
+          cssRules?: CSSRuleList;
+        };
+        if (
+          nested.style &&
+          (!(nested.style instanceof CSSStyleDeclaration) ||
+            nested.style.getPropertyValue('d') ||
+            nested.style.getPropertyValue('all'))
+        ) {
+          return false;
+        }
+        if (nested.cssRules) {
+          if (!inspectRules(nested.cssRules)) {
+            return false;
+          }
+        } else if (
+          !nested.style &&
+          rule.type !== CSSRule.CHARSET_RULE &&
+          rule.type !== CSSRule.NAMESPACE_RULE
+        ) {
+          return false;
+        }
+      }
+      return true;
+    };
+    const inspectSheet = (sheet: CSSStyleSheet): boolean => {
+      if (visited.has(sheet)) {
+        return true;
+      }
+      visited.add(sheet);
+      return inspectRules(sheet.cssRules);
+    };
+    try {
+      // A pending or unreadable sheet cannot provide a negative CSS certificate.
+      for (const source of document.querySelectorAll('style,link[rel~="stylesheet"]')) {
+        const sheet = (source as HTMLStyleElement | HTMLLinkElement).sheet;
+        if (!sheet || !inspectSheet(sheet)) {
+          return false;
+        }
+      }
+      return [...document.styleSheets, ...document.adoptedStyleSheets].every(inspectSheet);
+    } catch {
+      return false;
+    }
+  };
+  const nativePointStroke = (
+    element: SVGPathElement,
+    subpathIndex: number,
+    computedCount: number,
+    computedPath: string,
+    computedPoint: { x: number; y: number },
+    error: number
+  ) => {
+    if (!attributeGeometryIsAuthoritative(element)) {
+      return undefined;
+    }
+    const authored = element.getAttribute('d') ?? '';
+    if (!/^\s*M/.test(authored) || authored.includes('m')) {
+      return undefined;
+    }
+    const subpaths = authored.match(/M[^M]*/g) ?? [];
+    const source = subpaths[subpathIndex];
+    if (subpaths.length !== computedCount || !source) {
+      return undefined;
+    }
+    // This bounded form is the actual open Rough.js point stroke. Do not infer
+    // other command families, fills or merely rounded coincident control points.
+    const tokens = source.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
+    const computedTokens =
+      computedPath.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
+    if (
+      tokens.length !== 10 ||
+      tokens[0] !== 'M' ||
+      tokens[3] !== 'C' ||
+      computedTokens.length !== 10 ||
+      computedTokens[0] !== 'M' ||
+      computedTokens[3] !== 'C'
+    ) {
+      return undefined;
+    }
+    const coordinates = [tokens[1], tokens[2], ...tokens.slice(4)].map(Number);
+    if (
+      !coordinates.every(Number.isFinite) ||
+      !coordinates.every((coordinate, index) => coordinate === coordinates[index % 2])
+    ) {
+      return undefined;
+    }
+    const native = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    native.setAttribute('d', source);
+    if (native.getTotalLength() !== 0) {
+      return undefined;
+    }
+    const center = transform(element, [native.getPointAtLength(0)])[0];
+    if (
+      !Number.isFinite(center.x) ||
+      !Number.isFinite(center.y) ||
+      Math.hypot(center.x - computedPoint.x, center.y - computedPoint.y) > error
+    ) {
+      return undefined;
+    }
+    return center;
+  };
   const sampleOutline = (node: Element, id: string, containerSelector: string) => {
     const selected = node.matches(selectors.shapeSelector)
       ? node
@@ -596,8 +721,16 @@ export function sampleGeometry(
         throw new Error(`Composite ${id} contains non-geometric paint.`);
       }
       const style = getComputedStyle(element);
+      if (
+        [style.markerStart, style.markerMid, style.markerEnd].some((marker) => marker !== 'none')
+      ) {
+        unsupported.push('Composite marker paint needs an explicit measured geometry adapter.');
+      }
       const filled = visiblePaint(style.fill, opacity(element, 'fillOpacity'));
-      const stroked = visiblePaint(style.stroke, opacity(element, 'strokeOpacity'));
+      // A computed zero width paints no stroke, even with an inherited stroke color.
+      let stroked =
+        Number.parseFloat(style.strokeWidth) !== 0 &&
+        visiblePaint(style.stroke, opacity(element, 'strokeOpacity'));
       if (!filled && !stroked) {
         continue;
       }
@@ -618,7 +751,7 @@ export function sampleGeometry(
       const similarity =
         Math.abs(scaleX - scaleY) <= 1e-6 * Math.max(scaleX, scaleY) &&
         Math.abs(matrix.a * matrix.c + matrix.b * matrix.d) <= 1e-6 * scaleX * scaleY;
-      let strokeWidthPx = Number.parseFloat(style.strokeWidth) * scaleX;
+      const strokeWidthPx = Number.parseFloat(style.strokeWidth) * scaleX;
       if (
         stroked &&
         (!similarity ||
@@ -633,12 +766,8 @@ export function sampleGeometry(
         unsupported.push(
           `Composite ${id} stroke requires a similarity transform, solid dash-free paint, round caps/joins and positive width.`
         );
-        strokeWidthPx = Number.isFinite(strokeWidthPx) && strokeWidthPx > 0 ? strokeWidthPx : 1;
-      }
-      if (
-        [style.markerStart, style.markerMid, style.markerEnd].some((marker) => marker !== 'none')
-      ) {
-        unsupported.push('Composite marker paint needs an explicit measured geometry adapter.');
+        // Retain actual fill, but do not manufacture a measured stroke for unsupported paint.
+        stroked = false;
       }
       const geometries: {
         geometry: SVGGeometryElement;
@@ -693,6 +822,9 @@ export function sampleGeometry(
       }
       const elementParts: PaintedGeometryPart[] = [];
       for (const [subpath, { geometry, closed, canFill, path }] of geometries.entries()) {
+        if (!stroked && !(filled && canFill)) {
+          continue;
+        }
         const rect = geometry instanceof SVGRectElement ? geometry.getBBox() : undefined;
         if (
           rect &&
@@ -731,7 +863,19 @@ export function sampleGeometry(
             points = points.slice(0, -1);
           }
           if (points.length < 2) {
-            continue;
+            const center =
+              !filled && stroked && points.length === 1 && path && element instanceof SVGPathElement
+                ? nativePointStroke(element, subpath, geometries.length, path, points[0], error)
+                : undefined;
+            if (!center) {
+              unsupported.push(
+                `Composite ${id} computed path collapsed to a point; native paint cannot be certified.`
+              );
+              continue;
+            }
+            // The existing solid round-stroke capsule with coincident endpoints
+            // is the real disk (SVG 2 painting#LineCaps), not empty geometry.
+            points = [center, center];
           }
         } else if (sharpRectangle) {
           // getBBox resolves actual CSS geometry. For an unrounded rect only,
@@ -756,6 +900,9 @@ export function sampleGeometry(
             throw new Error(`Composite ${id} has invalid path length.`);
           }
           if (length === 0) {
+            unsupported.push(
+              `Composite ${id} reconstructed path collapsed to zero length; native paint cannot be certified.`
+            );
             continue;
           }
           const scaleBound = Math.hypot(matrix.a, matrix.b, matrix.c, matrix.d);
@@ -1485,7 +1632,7 @@ export function sampleGeometry(
       }
     }
     const parts: PaintedGeometryPart[] = [];
-    const candidates: { point: V; local: V; region: Region; verified?: boolean }[] = [];
+    const candidates: { point: V; local: V; region: Region; witness?: V }[] = [];
     for (const region of regions) {
       const local = clipPolygon(region.points);
       if (local.length < 3) {
@@ -1607,12 +1754,13 @@ export function sampleGeometry(
           x: local.x + (curve.center.x + (local.x - curve.center.x) * factor - local.x) * 1e-7,
           y: local.y + (curve.center.y + (local.y - curve.center.y) * factor - local.y) * 1e-7,
         };
-        if (hit(local) || hit(inward)) {
+        const witness = hit(local) ? local : hit(inward) ? inward : undefined;
+        if (witness) {
           candidates.push({
             local,
             point: screenPoint(local),
             region: curve.region,
-            verified: true,
+            witness,
           });
         }
       }
@@ -1633,23 +1781,53 @@ export function sampleGeometry(
       selected.region.kind === 'fill'
         ? selected.region.element.isPointInFill(new DOMPoint(point.x, point.y))
         : selected.region.element.isPointInStroke(new DOMPoint(point.x, point.y));
-    const center = selected.region.points.reduce(
-      (sum, point) => ({
-        x: sum.x + point.x / selected.region.points.length,
-        y: sum.y + point.y / selected.region.points.length,
-      }),
-      { x: 0, y: 0 }
-    );
-    const inward = {
-      x: selected.local.x + (center.x - selected.local.x) * 1e-7,
-      y: selected.local.y + (center.y - selected.local.y) * 1e-7,
-    };
-    if (!selected.verified && !hit(selected.local) && !hit(inward)) {
+    const nativeWitness = (point: V) =>
+      (markerStyle.overflow !== 'hidden' ||
+        (point.x >= clip.minX &&
+          point.x <= clip.maxX &&
+          point.y >= clip.minY &&
+          point.y <= clip.maxY)) &&
+      hit(point);
+    const paintError = Math.max(...parts.map((part) => part.approximationErrorPx));
+    let witness = selected.witness ?? selected.local;
+    if (!nativeWitness(witness)) {
+      const visible = clipPolygon(selected.region.points);
+      const center = visible.reduce(
+        (sum, point) => ({
+          x: sum.x + point.x / visible.length,
+          y: sum.y + point.y / visible.length,
+        }),
+        { x: 0, y: 0 }
+      );
+      // Native hit tests quantize boundary coordinates. Keep the selected support
+      // and account for the full screen displacement of a real interior witness.
+      for (const fraction of [1e-7, 1e-6, 1e-5, 1e-4, 1e-3]) {
+        const inward = {
+          x: selected.local.x + (center.x - selected.local.x) * fraction,
+          y: selected.local.y + (center.y - selected.local.y) * fraction,
+        };
+        const point = screenPoint(inward);
+        if (paintError + Math.hypot(point.x - selected.point.x, point.y - selected.point.y) > 0.1) {
+          break;
+        }
+        if (visible.length && nativeWitness(inward)) {
+          witness = inward;
+          break;
+        }
+      }
+    }
+    if (!nativeWitness(witness)) {
       return fail('terminal candidate is not in the actual browser-painted fill/stroke.');
+    }
+    const point = screenPoint(witness);
+    const approximationErrorPx =
+      paintError + Math.hypot(point.x - selected.point.x, point.y - selected.point.y);
+    if (!Number.isFinite(approximationErrorPx) || approximationErrorPx > 0.1) {
+      return fail('terminal native witness exceeds the 0.1 pixel marker envelope.');
     }
     return {
       markerId,
-      point: selected.point,
+      point,
       parts,
       bounds: {
         minX: Math.min(...parts.map((part) => part.bounds.minX)),
@@ -1657,7 +1835,7 @@ export function sampleGeometry(
         maxX: Math.max(...parts.map((part) => part.bounds.maxX)),
         maxY: Math.max(...parts.map((part) => part.bounds.maxY)),
       },
-      approximationErrorPx: Math.max(...parts.map((part) => part.approximationErrorPx)),
+      approximationErrorPx,
       orientationDegrees: (angle * 180) / Math.PI,
       markerUnits,
     };

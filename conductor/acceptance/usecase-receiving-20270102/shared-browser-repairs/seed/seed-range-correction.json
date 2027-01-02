@@ -1,0 +1,8 @@
+{
+  "recordedAt": "2027-01-02T12:24:12.820390+00:00",
+  "dependency": "/tmp/mermaid-recreatable-dependencies-3ba0dbd6c5e0/node_modules/.pnpm/roughjs@4.6.6_patch_hash=3543d47108cb41b68ec6a671c0e1f9d0cfe2ce524fea5b0992511ae84c3c6b64/node_modules/roughjs/bin/math.js",
+  "sha256": "edc4fa1aeddfe0bbc8841853373727722d290a7e5f09cfbcd8d2b81e9949c0ec",
+  "finding": "Rough randomSeed creates integers below 2**31, including 2147483647. The nonzero valid upper boundary is inclusive; correct prototype validation and add its discriminating test.",
+  "priorEvidencePreserved": "/workspace/scratch/3ba0dbd6c5e0/evidence/browser-seed-contract-20270102/checkpoints/range-v1",
+  "defaultAndPredeclaredSeedsUnchanged": true
+}

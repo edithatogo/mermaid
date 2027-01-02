@@ -1,0 +1,18 @@
+{
+  "source": "seed-1-manage-native-paint.json",
+  "paths": [
+    {
+      "index": 0,
+      "exactPathMatch": true,
+      "exactMatrixMatch": true,
+      "sha256": "34331a089fc9ee87ed1a6bc0e31283825799be19d643b87cb51c04bc26cb151e"
+    },
+    {
+      "index": 1,
+      "exactPathMatch": true,
+      "exactMatrixMatch": true,
+      "sha256": "2a6090b82d26e5a94323df924d600903dfc4b9ae209875f15425677b2030efa9"
+    }
+  ],
+  "styleMethod": "Captured actual production path attributes retained; only d replaced using exact patched Rough SVG ellipse output."
+}

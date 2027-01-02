@@ -1,0 +1,22 @@
+import datetime,hashlib,json,os,signal,subprocess,sys,time
+from pathlib import Path
+base=Path('/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12')
+overlay=base/'source-overlay'
+name=sys.argv[1]
+command=['node','/tmp/mermaid-local-continuation-26e60/node_modules/vitest/vitest.mjs','run','--config',str(base/'paint-diagnostic.vitest.config.mts'),'--maxWorkers=1','--reporter=verbose']
+env=os.environ.copy();env['NODE_OPTIONS']='--max-old-space-size=768';env['TSX_DISABLE_CACHE']='1';env['TMPDIR']=str(base/'tmp')
+(base/'tmp').mkdir(exist_ok=True)
+started=datetime.datetime.now(datetime.timezone.utc).isoformat();begin=time.monotonic()
+stdout_path=base/(name+'.stdout.log'); stderr_path=base/(name+'.stderr.log')
+with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
+ process=subprocess.Popen(command,cwd=overlay,env=env,stdout=stdout,stderr=stderr,start_new_session=True)
+ timed_out=False
+ try: exit_code=process.wait(timeout=60)
+ except subprocess.TimeoutExpired:
+  timed_out=True;os.killpg(process.pid,signal.SIGTERM)
+  try:exit_code=process.wait(timeout=5)
+  except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);exit_code=process.wait()
+finished=datetime.datetime.now(datetime.timezone.utc).isoformat()
+receipt={'scope':'Existing attachment and actor-shape unit regressions plus new cache regression, in isolated canonical source copy; diagnostic include only, not production acceptance','command':command,'cwd':str(overlay),'startedAt':started,'finishedAt':finished,'elapsedSeconds':time.monotonic()-begin,'timeoutSeconds':60,'killGraceSeconds':5,'nodeHeapLimitMiB':768,'exitCode':exit_code,'timedOut':timed_out,'stdoutSha256':hashlib.sha256(stdout_path.read_bytes()).hexdigest(),'stderrSha256':hashlib.sha256(stderr_path.read_bytes()).hexdigest(),'sourceSha256':{rel:hashlib.sha256((overlay/rel).read_bytes()).hexdigest() for rel in ['packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts','packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts']},'controllerInvoked':False}
+(base/(name+'.receipt.json')).write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps(receipt,indent=2));print(stdout_path.read_text());print(stderr_path.read_text())

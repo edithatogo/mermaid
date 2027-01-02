@@ -1,0 +1,21 @@
+{
+  "diagnosticOnly": true,
+  "profiledNativeSvgMethods": true,
+  "source": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "command": [
+    "node",
+    "--import",
+    "/workspace/scratch/3ba0dbd6c5e0/mermaid-usecase/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/diagnose-quality-cell.mjs",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/quality-timeout-diagnostic-20270102/hand-drawn-native-profile",
+    "handDrawn",
+    "0"
+  ],
+  "startedAt": "2027-01-02T10:31:29.793851+00:00",
+  "durationSeconds": 50.15831116199843,
+  "timeoutSeconds": 50,
+  "timedOut": true,
+  "exitCode": -9,
+  "stdoutSha256": "c9ed35cd88ff393cf3a812f1a12614d558f5c058499b551cc83a70fc1026bb9b",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

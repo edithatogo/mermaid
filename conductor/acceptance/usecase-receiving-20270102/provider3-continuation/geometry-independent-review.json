@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/layout_response_review",
+  "recordedAt": "2027-01-02T08:32:15.932660+00:00",
+  "reviewKind": "Independent bounded read-only review of external browser sampling changes and supporting retained geometry evidence",
+  "commit": "26e60f10c7b397aa5f18f2154ef376097834ef4c",
+  "parentCommit": "9827fe24fe7c2d710c63667ea1fc26445fabe1cc",
+  "verdict": "No blocking defect identified in the reviewed geometry delta. Source and focused regression evidence support proceeding to exact-commit native validation; no native or production acceptance is granted.",
+  "scope": {
+    "changedSourceFiles": 3,
+    "documentation": "references/winding-fill-geometry.md reviewed for consistency with unchanged implementation and limits",
+    "excluded": "Workflow, catalogue, controller, capture binding and competing-provider response reconciliation are assigned separately. USECASE-STATIC-001 remains queued for its later exact request.",
+    "reviewerActions": "Read git blobs, source snapshots, receipts and reports; compared bytes and hashes. No test/browser/build/dependency execution, checkout, product edits or Git/GitHub writes."
+  },
+  "sources": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "bytes": 81648,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "5ae127e53eada32169f8917516ef864d3870a6706ca7fb90431a9dd24abbc03e",
+      "unchangedFromParent": false
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "sha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+      "bytes": 41920,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "02e4ba670e532bdeea8fa5f97e1be69deda8454aa1a57dc320b9717e2ab6b0b4",
+      "unchangedFromParent": false,
+      "onlyInsertions": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+      "sha256": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e",
+      "bytes": 20453,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "28faf989d0c1a40cb19f0eda397832124bfb680ab8e6afefd3aae424990f10e7",
+      "unchangedFromParent": false,
+      "onlyInsertions": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+      "bytes": 6799,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+      "unchangedFromParent": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc",
+      "bytes": 8179,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc",
+      "unchangedFromParent": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+      "bytes": 52952,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+      "unchangedFromParent": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "sha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05",
+      "bytes": 5912,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05",
+      "unchangedFromParent": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "sha256": "a4eadb0bbaa4ec80d7da549f17b86f0c73aafa458502fe580e85398780ecebd2",
+      "bytes": 2549,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "a4eadb0bbaa4ec80d7da549f17b86f0c73aafa458502fe580e85398780ecebd2",
+      "unchangedFromParent": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/package.json",
+      "sha256": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415",
+      "bytes": 802,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415",
+      "unchangedFromParent": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/package-lock.json",
+      "sha256": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c",
+      "bytes": 61204,
+      "matchesFrozenGreenSource": true,
+      "previousSha256": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c",
+      "unchangedFromParent": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+      "sha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+      "bytes": 9357,
+      "matchesFrozenGreenSource": true
+    }
+  ],
+  "staticChecks": [
+    {
+      "area": "Point and zero-length collapse",
+      "source": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "lines": [
+        740,
+        741,
+        742,
+        744,
+        764,
+        768,
+        769,
+        770,
+        772
+      ],
+      "conclusion": "Both adaptive points below two and reconstructed native zero length append unsupported diagnostics before skipping the unmeasurable part. Retained unrelated paint cannot hide this failure. geometry-core lines 863-865 converts every sampler unsupported entry into UNSUPPORTED_SVG_GEOMETRY."
+    },
+    {
+      "area": "Zero-width and unsupported stroke",
+      "source": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "lines": [
+        604,
+        606,
+        607,
+        608,
+        629,
+        630,
+        637,
+        638,
+        639,
+        641,
+        645,
+        700
+      ],
+      "conclusion": "Computed zero width suppresses a stroke part while retaining actual fill. Positive subpixel width remains unchanged. Unsupported/unresolved widths and transform/stroke semantics retain a diagnostic and no longer fabricate a fallback positive stroke. The downstream skip is limited to a primitive with neither supported stroke nor fill-capable paint."
+    },
+    {
+      "area": "Marker fail-closed order",
+      "source": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "lines": [
+        598,
+        599,
+        600,
+        602,
+        609,
+        610
+      ],
+      "conclusion": "The existing composite-marker diagnostic now precedes the no-fill/no-stroke early return. Zero-width carrier paint cannot suppress marker rejection."
+    },
+    {
+      "area": "Compound fills and zero-area contours",
+      "source": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "lines": [
+        405,
+        425,
+        429,
+        437,
+        831,
+        832,
+        833,
+        834,
+        841,
+        849,
+        850,
+        853
+      ],
+      "conclusion": "The pre-existing zero-area classifier and region assembly remain unchanged. Zero signed area goes through region validation; all compound source contours and error bounds remain, with one fill part per paint operation. No hull, bounds or fabricated polygon replaces unresolved paint."
+    },
+    {
+      "area": "Holes and visible boundaries",
+      "source": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "lines": [
+        247,
+        273,
+        276,
+        285,
+        370,
+        408,
+        410,
+        411,
+        459,
+        462,
+        471,
+        472,
+        474,
+        493,
+        494,
+        495
+      ],
+      "conclusion": "The unchanged signed nonzero winding model retains cancellation holes and both winding signs. Only faces changing zero/nonzero state define visible boundaries. Whole-label containment checks all source-contour separation and enclosed contours, and endpoint witnesses must clear the uncertainty envelope. Existing coincident/contact/degenerate/unsupported-rule failures remain."
+    },
+    {
+      "area": "Budgets",
+      "source": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "lines": [
+        276,
+        285,
+        370,
+        971,
+        1442,
+        1459
+      ],
+      "conclusion": "Endpoint checks remain 2 CSS px, including uncertainty; region approximation remains <=0.1 px; region points <=4096, contours <=256 and proper intersections <=4096. The sampler retains the adaptive 0.025 px internal allocation, depth 32 and 4096 capacity checks; native sampler capacity failures remain. No tolerance or count increase is in this delta."
+    }
+  ],
+  "preservation": {
+    "samplerPrefixIncludingZeroAreaClassifierByteIdentical": true,
+    "samplerPrefixBytes": 22224,
+    "samplerPrefixSha256": "3c403db87b46d82314e6f0613a47650b60b56bc5a738df2b8c099a08dfee0e01",
+    "browserContractsUnchanged": true,
+    "browserCoreUnchanged": true,
+    "geometryCoreUnchanged": true,
+    "qualityCoreUnchanged": true,
+    "nativeVerifierUnchanged": true,
+    "dependencyManifestsUnchanged": true,
+    "original109CasesAndAssertionsPreserved": true,
+    "newCases": 16,
+    "testChangesOnlyInsertions": true
+  },
+  "focusedRegressionEvidence": {
+    "sourceManifest": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/final-source-manifest.json",
+      "sha256": "6c535319225516720de04cd0ecc1e338123fefc5e3832ce479544549afd27a9c",
+      "bytes": 9258
+    },
+    "sourceFilesRehashed": 69,
+    "sourceHashFailures": [],
+    "execution": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/green-execution.json",
+      "sha256": "31e1a11284f419950589f7816d425b1277506e9155d1494ecdf12c8fcf93a442",
+      "bytes": 1515
+    },
+    "report": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/green-tests.json",
+      "sha256": "75807d151141f3a7c3895535aea042f9bc51f17dfe6154011a3eecdcfe8ab29d",
+      "bytes": 45487
+    },
+    "log": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/green.log",
+      "sha256": "27699b89540dc2425bacac2f6c4d732f9f5e7402c30390b651a8a8e1ffe9d3b8",
+      "bytes": 20003
+    },
+    "recordedBrowser": "chromium/159.0.8154.6",
+    "recordedNode": "v24.24.0",
+    "RUN_BROWSER_TESTS": "1",
+    "exitCode": 0,
+    "sourceUnchangedReported": true,
+    "counts": {
+      "total": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "assertionCountsByFile": {
+      "composite-geometry.test.ts": 92,
+      "winding-geometry.test.ts": 33
+    },
+    "scope": "Two focused suites include synthetic contract samples and actual-browser SVG regression cases. Synthetic SVGs qualify measurement behavior, not production diagram acceptance.",
+    "coverage": [
+      "Compound nonzero overlapping contours and translucent one-operation paint",
+      "Cancellation holes, label inside a hole and a hole wholly inside a label",
+      "Both self-crossing lobes, true outer/hole boundaries and internal seam rejection",
+      "1.9/2.1 px endpoints and retained capacity failures",
+      "Existing zero-area cubic and thin native fill witnesses",
+      "Four new native fill/round-stroke point-collapse cases across adaptive and generic routes",
+      "Computed attribute/CSS/inherited zero-width stroke, positive subpixel stroke, unresolved calc width",
+      "No-paint zero-length line beside real fill and screenshot witness for zero-stroke marker"
+    ],
+    "typecheckReceipt": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/typecheck-execution.json",
+      "sha256": "c015ffddc89c5ebb061d0ae873bd37e60dbb7826c469a0a3e0341a014be40643",
+      "bytes": 557
+    },
+    "formatReceipt": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/format-execution.json",
+      "sha256": "98fc01dfbb41df6735900c81bd9cea2cac66a2af6bb4bfec8368f23478dbcd6f",
+      "bytes": 783
+    },
+    "typecheckAndFormat": "Recorded exit 0; final source manifest and retained log hashes verified. No new execution by this reviewer."
+  },
+  "retainedProbe": {
+    "report": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/retained-probe-green/collapse-replay.json",
+      "sha256": "78640ba25d815044f18578748c3c6f922637f0288dc598811080b617e9560002",
+      "bytes": 31387
+    },
+    "execution": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/retained-probe-green/probe-green-execution.json",
+      "sha256": "2c11b3b4bf8081b7b0b1719715cd8c9936c615282c8907ef48c4316ac7d3564f",
+      "bytes": 1406
+    },
+    "sourceFreeze": {
+      "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/retained-probe-green/source-freeze.json",
+      "sha256": "ea8b694a3dad2820b185032b39919c30bbbdbaf21ca9210e137ef92a0bf9ead7",
+      "bytes": 6950
+    },
+    "rows": 8,
+    "uniqueCases": 4,
+    "repeatCount": 2,
+    "sameCombinedImplementation": true,
+    "sourceModulesMatchCommit": true,
+    "results": [
+      {
+        "case": "ordinary-fill-positive-control",
+        "snapshot": "combined-repeat-1",
+        "rejected": false,
+        "silentOmission": false,
+        "svgSha256": "3ed0e4cce05229c8e644c27df10cf0a975b6c271cdd8819bdf5018b05a1a8ab2",
+        "svgMatches": true
+      },
+      {
+        "case": "serialized-point-collapse-real-fill",
+        "snapshot": "combined-repeat-1",
+        "rejected": true,
+        "silentOmission": false,
+        "svgSha256": "8ccfb2913882ce874faf744abd4dfa3a5b117c54c1381d26732758a5a761cfe0",
+        "svgMatches": true
+      },
+      {
+        "case": "serialized-point-collapse-real-round-stroke",
+        "snapshot": "combined-repeat-1",
+        "rejected": true,
+        "silentOmission": false,
+        "svgSha256": "a63dea135d1f2f9220668e42bdd69b7e30476d8c9d7089166721b2073e5c42f7",
+        "svgMatches": true
+      },
+      {
+        "case": "zero-width-stroke-retains-fill",
+        "snapshot": "combined-repeat-1",
+        "rejected": false,
+        "silentOmission": false,
+        "svgSha256": "08a268001674049daa08ca53f3265ecd5a5351d41e0b4fdf5cb3c35c8226b15a",
+        "svgMatches": true
+      },
+      {
+        "case": "ordinary-fill-positive-control",
+        "snapshot": "combined-repeat-2",
+        "rejected": false,
+        "silentOmission": false,
+        "svgSha256": "3ed0e4cce05229c8e644c27df10cf0a975b6c271cdd8819bdf5018b05a1a8ab2",
+        "svgMatches": true
+      },
+      {
+        "case": "serialized-point-collapse-real-fill",
+        "snapshot": "combined-repeat-2",
+        "rejected": true,
+        "silentOmission": false,
+        "svgSha256": "8ccfb2913882ce874faf744abd4dfa3a5b117c54c1381d26732758a5a761cfe0",
+        "svgMatches": true
+      },
+      {
+        "case": "serialized-point-collapse-real-round-stroke",
+        "snapshot": "combined-repeat-2",
+        "rejected": true,
+        "silentOmission": false,
+        "svgSha256": "a63dea135d1f2f9220668e42bdd69b7e30476d8c9d7089166721b2073e5c42f7",
+        "svgMatches": true
+      },
+      {
+        "case": "zero-width-stroke-retains-fill",
+        "snapshot": "combined-repeat-2",
+        "rejected": false,
+        "silentOmission": false,
+        "svgSha256": "08a268001674049daa08ca53f3265ecd5a5351d41e0b4fdf5cb3c35c8226b15a",
+        "svgMatches": true
+      }
+    ],
+    "findings": [],
+    "browserErrors": [],
+    "scope": "Retained author replay with the original role string preserved; not a new independent execution or eight distinct controls."
+  },
+  "retainedFailedAttempts": [
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/red-execution.json",
+        "sha256": "0044ada3bc7d249a3f1a076cd1fc5c0519d3ed02d73b9c7009c8be60355172f9",
+        "bytes": 1619
+      },
+      "exitCode": 1,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": 122,
+        "numPassedTests": 2,
+        "numFailedTests": 11,
+        "numPendingTests": 109
+      }
+    },
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/red-width-execution.json",
+        "sha256": "5b0c8e90b97c013722a1e8c028fd861ac3fa99be483ea86eae0d27580dfb4379",
+        "bytes": 1565
+      },
+      "exitCode": 1,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": 90,
+        "numPassedTests": 0,
+        "numFailedTests": 1,
+        "numPendingTests": 89
+      }
+    },
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/red-control-execution.json",
+        "sha256": "05e6e49cad610ee5c7ea8ad9ea14a1c48eb4168eee2409784d964fda3a175a0d",
+        "bytes": 1563
+      },
+      "exitCode": 1,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": 91,
+        "numPassedTests": 0,
+        "numFailedTests": 1,
+        "numPendingTests": 90
+      }
+    },
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/red-marker-execution.json",
+        "sha256": "ad54ea4a2e26d9fc035c1a2e1299ffad262cf95b8bb96aaf398a299a4260b0f8",
+        "bytes": 1582
+      },
+      "exitCode": 1,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": 92,
+        "numPassedTests": 0,
+        "numFailedTests": 1,
+        "numPendingTests": 91
+      }
+    },
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/red-control-lock-timeout-execution.json",
+        "sha256": "7ab42b476d79258200e8b95b49fb79a380963872878a2791c737e922143175a2",
+        "bytes": 1564
+      },
+      "exitCode": 75,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": null,
+        "numPassedTests": null,
+        "numFailedTests": null,
+        "numPendingTests": null
+      }
+    },
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/green-lock-timeout-execution.json",
+        "sha256": "60973acdcda713b18abedd76f16899a4c8e5ce11519da0ffc0b8bc05cffca410",
+        "bytes": 1515
+      },
+      "exitCode": 75,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": null,
+        "numPassedTests": null,
+        "numFailedTests": null,
+        "numPendingTests": null
+      }
+    },
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/green-attempt-1-execution.json",
+        "sha256": "8c6986eb44bccb7e487dfa1c28493e60f669200da9d88f361789705eace93ae7",
+        "bytes": 1515
+      },
+      "exitCode": 1,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": 125,
+        "numPassedTests": 124,
+        "numFailedTests": 1,
+        "numPendingTests": 0
+      }
+    },
+    {
+      "receipt": {
+        "path": "/workspace/scratch/da2dcf43800f/evidence/geometry-repair/format-pre-format-execution.json",
+        "sha256": "88b26577971b73eb07b4b24da9e93a67356e232f0e290d26618b873b87e69d21",
+        "bytes": 822
+      },
+      "exitCode": 1,
+      "sourceUnchanged": true,
+      "logHashMatches": true,
+      "counts": {
+        "numTotalTests": null,
+        "numPassedTests": null,
+        "numFailedTests": null,
+        "numPendingTests": null
+      }
+    }
+  ],
+  "failedAttemptInterpretation": "Initial selected RED had 11 failures, two passes and 109 intentionally unselected cases. Width/control/marker failures are retained separately. Two exit-75 lock waits did not execute tests. First complete run had 124 passes/one failure; its added screenshot witness changed scrolling. Final added test restores scrolling in finally; original assertions remain unchanged. No failed or unexecuted attempt is counted as acceptance.",
+  "productionDevelopmentEvidence": {
+    "receipt": {
+      "commit": "26e60f10c7b397aa5f18f2154ef376097834ef4c",
+      "path": "conductor/tracks/diagram_usecase_20270102_78011916/qualification-takeover/provider-geometry.json",
+      "sha256": "a96a0353028f2f36cd1e076a00527f382a01d3cdbbad6051b5a09da964e9354a",
+      "bytes": 20031
+    },
+    "report": {
+      "path": "/workspace/scratch/da2dcf43800f/provider-layout2/worktree/conductor/.runtime/provider-layout2/geometry-classic-default.json",
+      "sha256": "2e91f64707ed310d976189c95c848417306164a6a89c6c2496c1bbe0d40a547b",
+      "bytes": 3526
+    },
+    "status": "pass",
+    "diagnostics": [],
+    "look": "classic",
+    "theme": "default",
+    "fixtures": 7,
+    "visibleLabelEntries": 56,
+    "fixtureMeasurements": [
+      {
+        "fixture": "01-basic-use-cases",
+        "nodes": 5,
+        "labels": 5,
+        "labelTexts": [
+          "Manage catalog",
+          "Place order",
+          "Administrator",
+          "Customer",
+          "Browse catalog"
+        ],
+        "edges": 3,
+        "approximatedOutlines": 4
+      },
+      {
+        "fixture": "02-system-boundaries",
+        "nodes": 9,
+        "labels": 9,
+        "labelTexts": [
+          "Storefront",
+          "Browse products",
+          "Place order",
+          "Track order",
+          "Admin Panel",
+          "Process orders",
+          "Handle returns",
+          "Customer",
+          "Support agent"
+        ],
+        "edges": 6,
+        "approximatedOutlines": 5
+      },
+      {
+        "fixture": "06-uml-relationships",
+        "nodes": 5,
+        "labels": 7,
+        "labelTexts": [
+          "\u00abinclude\u00bb",
+          "\u00abextend\u00bb",
+          "Admin",
+          "Apply coupon",
+          "Process payment",
+          "Person",
+          "Checkout"
+        ],
+        "edges": 4,
+        "approximatedOutlines": 5
+      },
+      {
+        "fixture": "03-actor-variants",
+        "nodes": 6,
+        "labels": 8,
+        "labelTexts": [
+          "Missing icon fallback",
+          "?",
+          "Normal actor",
+          "Hollow actor",
+          "Awesome actor",
+          "Manage catalog",
+          "Icon actor",
+          "?"
+        ],
+        "edges": 5,
+        "approximatedOutlines": 6
+      },
+      {
+        "fixture": "08-json-table",
+        "nodes": 3,
+        "labels": 16,
+        "labelTexts": [
+          "Inspect payload",
+          "Analyst",
+          "Payload",
+          "2",
+          "second in source",
+          "1",
+          "first after 2",
+          "colors",
+          "Red",
+          "Green",
+          "address.city",
+          "Oslo",
+          "items[0].name",
+          "Book",
+          "empty",
+          "{}"
+        ],
+        "edges": 2,
+        "approximatedOutlines": 2
+      },
+      {
+        "fixture": "09-business-and-stereotypes",
+        "nodes": 4,
+        "labels": 6,
+        "labelTexts": [
+          "\u00abRecord\u00bbArchive quote",
+          "Broker",
+          "Prepare quote",
+          "\u00abCore\u00bb",
+          "Sales agent",
+          "\u00abEmployee\u00bb"
+        ],
+        "edges": 3,
+        "approximatedOutlines": 3
+      },
+      {
+        "fixture": "long-and-unicode-labels",
+        "nodes": 4,
+        "labels": 5,
+        "labelTexts": [
+          "Customer account administrator responsible for international catalogue access and scheduled order management",
+          "Zo\u00eb \u2014 \u0391\u03b8\u03ae\u03bd\u03b1 \u2014 \u6771\u4eac",
+          "Review the complete catalogue availability and delivery preferences before approving a recurring international order",
+          "R\u00e9viser le catalogue \u2014 \u0394\u03bf\u03ba\u03b9\u03bc\u03ae \u2014 \u6ce8\u6587",
+          "International account review"
+        ],
+        "edges": 2,
+        "approximatedOutlines": 4
+      }
+    ],
+    "reportHashMatchesReceiptLogSha256Field": true,
+    "sourceBindings": [
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "commitSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+        "receiptBefore": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+        "receiptAfter": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+        "retainedWorkspaceMatchesNow": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+        "commitSha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+        "receiptBefore": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+        "receiptAfter": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+        "retainedWorkspaceMatchesNow": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "commitSha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc",
+        "receiptBefore": null,
+        "receiptAfter": null,
+        "retainedWorkspaceMatchesNow": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+        "commitSha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+        "receiptBefore": null,
+        "receiptAfter": null,
+        "retainedWorkspaceMatchesNow": true
+      },
+      {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+        "commitSha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05",
+        "receiptBefore": null,
+        "receiptAfter": null,
+        "retainedWorkspaceMatchesNow": true
+      }
+    ],
+    "scope": "External provider development proposal, one look/theme across seven fixtures. It does not validate the separately frozen 27-file proposal, the 56-cell quality matrix, native source gates, caption/docs/security/accessibility/performance or controller acceptance."
+  },
+  "observations": [
+    {
+      "id": "EXTERNAL-26E60-GEO-EVIDENCE-001",
+      "severity": "low",
+      "kind": "Evidence scope limitation, not a source defect",
+      "status": "Open for native evidence",
+      "detail": "The seven-fixture production development receipt binds browser-sampling.ts and browser-contracts.ts before/after but omits browser-core.ts, geometry-core.ts and quality-core.ts. Their retained current bytes match this commit, but current equality does not reconstruct contemporaneous execution binding. The separate frozen 125-test regression evidence does bind these helpers.",
+      "effect": "Use the seven-fixture report only as scoped development evidence. Required native exact-source qualification remains the acceptance gate; do not relabel it as complete committed-source or production acceptance.",
+      "blockingGeometryDevelopmentReview": false
+    }
+  ],
+  "blockingSourceFindings": [],
+  "limits": [
+    "No universal geometry proof is claimed. Existing pinned-browser serialization/adaptive proof assumptions were not independently re-proved against Chromium source in this bounded delta review.",
+    "The reviewed regression freeze is complete and its relevant source bytes equal this commit. That does not mean every infrastructure file in the older freeze equals the later combined external commit.",
+    "No full production matrix, exact-commit native gate, security, accessibility, performance, controller phase or merge acceptance is inferred.",
+    "Review does not authorize reconciliation of a competing provider response; that remains with the root integrator and the separate reviewers."
+  ],
+  "developmentGeometryReviewApproved": true,
+  "nativeAcceptance": false,
+  "productionAcceptance": false,
+  "phaseAccepted": false,
+  "mergeApproval": false
+}

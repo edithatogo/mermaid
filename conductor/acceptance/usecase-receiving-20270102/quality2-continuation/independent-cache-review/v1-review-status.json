@@ -1,0 +1,21 @@
+{
+  "scope": "Independent retention of reviewed v1 candidate bytes before any revision; no source checkout modification.",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "files": [
+    {
+      "path": "v1-source/usecasePaintGeometry.ts",
+      "sha256": "d48114d248f34d41e6099a5bad86010fd6e7c1259094b5d49cb7804c949ede99",
+      "bytes": 15760
+    },
+    {
+      "path": "v1-source/usecasePaintGeometry.spec.ts",
+      "sha256": "fd555d1f2586967f5d69cb842792da7df59cb8aa2fe5d34bcb9154c23ebd5015",
+      "bytes": 5812
+    }
+  ],
+  "openFinding": {
+    "id": "CACHE_ANIMATION_API_001",
+    "status": "awaiting_repair",
+    "finding": "Optional getAnimations call treats unavailable API as empty animation state. Require a callable method and empty result to permit reuse; missing API must preserve native sampling."
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "at": "2027-01-02T12:54:39.256669+00:00",
+  "verdict": "CHANGES_REQUESTED: core retention implementation suitable for native validation; Installed upload omits its output directory.",
+  "scope": "Read-only source/receipt review of final10-file combined seed+retention snapshot; no reviewer test/build/browser/security execution or receiving edit.",
+  "sourceIndex": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/browser-render-retention-20270102/source-index.json",
+    "sha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126"
+  },
+  "files": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-evidence.ts",
+      "sha256": "24b6f673e1ec2aa114bc83e09ddd4a0eca0cfc475c1192273851d7bc577c93ec",
+      "bytes": 2629,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "sha256": "3842af31b5754d9463fb1dd18abd27b1f4bf9715134b65ade785ad25f87c8d0b",
+      "bytes": 8604,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "sha256": "ae7077ab65260fd4819519b8f3393d89700052fdb7b2c8984a4333685b67a33a",
+      "bytes": 15316,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+      "sha256": "9214d0e8b174b18bcd7e26e8add79c03b030dcb4545ce8ef00c64aff4c91f174",
+      "bytes": 3753,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+      "sha256": "ee52e55f351fd91605c4fe6c72e661746faa92346f7c61ee41b3a0f316b7c0e1",
+      "bytes": 12575,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-seed.test.ts",
+      "sha256": "aefdae917f53da19879a23ef59e2aab37c9687daec1cdccc2c5e955cd4b06e8c",
+      "bytes": 2702,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+      "sha256": "dc7c65b0b1fce13be18d98a86c591a127b295c99fd6fd828bcb1abc0e7262d48",
+      "bytes": 16659,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "5932220cc39adf2ad05522fa5af11e99847128328bc8de9a42edc4f2d5e74965",
+      "bytes": 99808,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "sha256": "c54f72556cd37d8ea32bff20e4c3523ecaddb479444aaba31ccb64f5ae5730a9",
+      "bytes": 11256,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": true
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "e908aef142352de21c10c0ff5a1dd910ab581aeb44b9d1dab4dd1edea8f017c6",
+      "bytes": 12842,
+      "frozenBytesMatch": true,
+      "liveBytesMatchAtReview": false
+    }
+  ],
+  "preservation": {
+    "changedTaskObjects": [
+      "T03-10"
+    ],
+    "other41Unchanged": true,
+    "original30Unchanged": true,
+    "topLevelExceptTasksUnchanged": true,
+    "first11VerifyCommandsUnchanged": true,
+    "testFirstUnchanged": true,
+    "dependsOnUnchanged": true,
+    "environmentUnchanged": true,
+    "finalCommandStillRequiresExecution": true,
+    "noNewVerifyCommand": true,
+    "captureHelperOwnedAndBound": true
+  },
+  "findings": [
+    {
+      "id": "BROWSER_RETENTION_001",
+      "severity": "blocking",
+      "file": ".github/workflows/mermaid-conductor-acceptance.yml",
+      "issue": "Installed acceptance artifact explicitly selects task-receipts, usecase-caption-clearance and diagram_usecase directories; it omits conductor/.runtime/browser-evidence/. Current new SVG/sample files would be dropped despite successful local creation.",
+      "requestedFix": "Add exact new runtime directory to existing always-upload step through a discriminating existing workflow regression; preserve hidden-file support, retention and errors. Correct packet's already-uploaded wording until this is included.",
+      "status": "Root notified; amendment pending."
+    }
+  ],
+  "positiveAssessment": [
+    "SVG DOM outerHTML is saved before sampleGeometry; JSON sample is saved before geometry/contrast/a11y acceptance predicates.",
+    "Fresh UUID invocation paths and fixed matrix/index cell names preserve prior captures; fixture IDs do not form filesystem paths.",
+    "SVG/sample files use exclusive create and existing safeOutputWithinRoot; capture sidecars are atomically refreshed using existing writeJson.",
+    "Capture input contains exact fixture source, look, theme and declared seed. File metadata binds actual UTF-8 byte length and SHA256; reports retain capture references.",
+    "Geometry attaches partial fixture records before sampling; quality retains failed-cell captures. Capture exceptions remain blocked/failed gates.",
+    "No acceptance predicate, security policy, fixture count, bounds, timeout or budget altered relative to the already-reviewed seed predecessor.",
+    "Synthesis workflow already copytrees the complete runtime before always-upload; only Installed's explicit include list has the gap.",
+    "T03-10 binds/owns the new helper; the existing final command executes retention cases through quality-core.test.ts. No duplicate infrastructure or command introduced."
+  ],
+  "testEvidence": {
+    "red": "Three new retention assertions fail against preceding gates;56 existing cases pass.",
+    "green": "59/59 pass; zero skipped/pending/todo.",
+    "redGreenTestChange": "Prettier line wrapping only; exact diff preserved. No assertion/control-flow change.",
+    "typecheck": "Actual strict harness tsc --noEmit exit0 bound to ce9be798 source-index.",
+    "catalogue": "New helper ownership/input guard RED1 of14 then GREEN14/14.",
+    "pages": "Initial omitted --check/--write usage error remains recorded; corrected --check exits0 and42 pages current.",
+    "scopeLimit": "Synthetic page/sample inputs test actual gates/filesystem; they are not native browser, acceptance or security proof."
+  },
+  "receipts": {
+    "red.json": {
+      "sha256": "497e56801fa12c3fd7ab8c5a93eb3e721b664d2d202c5aa287bb3270254f4f85",
+      "bytes": 927,
+      "exitCode": 1,
+      "sourceIndexSha256": "8f0dff569a4d02237a465fcdd5eea6ce8fa48d07ae9539fe42c741b1171f0c0c",
+      "counts": {
+        "numTotalTestSuites": 4,
+        "numPassedTestSuites": 2,
+        "numFailedTestSuites": 2,
+        "numPendingTestSuites": 0,
+        "numTotalTests": 59,
+        "numPassedTests": 56,
+        "numFailedTests": 3,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "success": false
+      }
+    },
+    "green.json": {
+      "sha256": "a902af32f13ec7c4d8c97c37be0b6ae9dc002da61c2bff3f69e6e092d7ae87cd",
+      "bytes": 812,
+      "exitCode": 0,
+      "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126",
+      "counts": {
+        "numTotalTestSuites": 4,
+        "numPassedTestSuites": 4,
+        "numFailedTestSuites": 0,
+        "numPendingTestSuites": 0,
+        "numTotalTests": 59,
+        "numPassedTests": 59,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "success": true
+      }
+    },
+    "typecheck.json": {
+      "sha256": "9617c85716695235ea9fad7a6bc9233bc2fc9292e143d108078d222373bfb603",
+      "bytes": 300,
+      "exitCode": 0,
+      "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126",
+      "counts": null
+    },
+    "catalog-red.json": {
+      "sha256": "4a06b9308ed8ff3543092da34a18d0c35ba6bc646207abe75b890685292fed9b",
+      "bytes": 302,
+      "exitCode": 1,
+      "sourceIndexSha256": null,
+      "counts": null
+    },
+    "catalog-green.json": {
+      "sha256": "27074914b24aa50f688331d80209398858ae4e057f38869fb1e8471bd26406d2",
+      "bytes": 393,
+      "exitCode": 0,
+      "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126",
+      "counts": null
+    },
+    "format.json": {
+      "sha256": "7e25f82bcf1c8ee1ec253869a8a9877490844b22be80f1f7a6d939fcc9d5377b",
+      "bytes": 660,
+      "exitCode": 0,
+      "sourceIndexSha256": null,
+      "counts": null
+    },
+    "pages-check.json": {
+      "sha256": "c109d7a229317324ffc417e4fc00ff311741f5f2d2096f6cb84fd474feab10bf",
+      "bytes": 309,
+      "exitCode": 2,
+      "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126",
+      "counts": null
+    },
+    "pages-corrected.json": {
+      "sha256": "7a649888edb34f6c6a802904c104cf12688d439a2fca1e45e04a113b12823d85",
+      "bytes": 407,
+      "exitCode": 0,
+      "sourceIndexSha256": "ce9be79856e5e3ff763bfb13bf232374ec77367580c4c711f2f7472cd1426126",
+      "counts": null
+    },
+    "red.results.json": {
+      "sha256": "1d0b042a7dda408b9de5011f7e833b09866beaa67902676ff239301fc87a5777",
+      "bytes": 25509,
+      "exitCode": null,
+      "sourceIndexSha256": null,
+      "counts": null
+    },
+    "green.results.json": {
+      "sha256": "c8e3dc7c59870a6251bf4293d54f54da5963a913eb2a4c450769f4ee1fb47985",
+      "bytes": 24029,
+      "exitCode": null,
+      "sourceIndexSha256": null,
+      "counts": null
+    }
+  },
+  "remainingNativeRisk": "Native source integration and all required exact-source gates still pending; capture I/O must fit unchanged native timeout. No task/phase receiving completion claimed."
+}

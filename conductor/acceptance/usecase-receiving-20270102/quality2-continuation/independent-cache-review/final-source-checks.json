@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:56:33.149142+00:00",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "requestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "bytes": 15963,
+      "previousSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+      "preimageMatchesCurrent": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "sha256": "4d807182be1f21072e103f03bae3bcde08164117b916cda5d8e4d8eb057ff201",
+      "bytes": 6669,
+      "previousSha256": null,
+      "preimageMatchesCurrent": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "sha256": "436f0db707a90b4c117532477aa4ac773434021268dc79e9c95b9ff1797966b6",
+      "bytes": 11831,
+      "previousSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+      "preimageMatchesCurrent": true
+    }
+  ],
+  "onlyCacheLayerChangesToOriginalHelper": true,
+  "initialRedGreenSpecOnlyWhitespace": true,
+  "receipts": [
+    {
+      "name": "paint-cache-setup-failure",
+      "receiptSha256": "ac08a079769d1702316342207f3cdfdf394a84a17913e5f6ece2b59e9bc02707",
+      "logHashMatches": true,
+      "resultSha256": "4b0304f7d886e1760ea7c27d29f34fd5d684b51ff0ccd89d2b39c733d2c2f7e5",
+      "helperSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+      "specSha256": "eef3e2f0df2b7c16d581d3426a7cc4c262ddb023a35d8d878afa433d1c3eeb9b",
+      "exitCode": 1,
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "paint-cache-red",
+      "receiptSha256": "913315807f025a232972f5995985d26b1fad0e78e890f9c8482eb3761ab5e949",
+      "logHashMatches": true,
+      "resultSha256": "b60aaea70613d74dffe41ed5571dedd2983bbaa04a193679ad37487623284de6",
+      "helperSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+      "specSha256": "eef3e2f0df2b7c16d581d3426a7cc4c262ddb023a35d8d878afa433d1c3eeb9b",
+      "exitCode": 1,
+      "total": 10,
+      "passed": 6,
+      "failed": 4,
+      "pending": 0
+    },
+    {
+      "name": "paint-cache-green",
+      "receiptSha256": "b53451996db9c00d5ce106d48cb85f40d6288a84638485f40f7621ef9bcb7533",
+      "logHashMatches": true,
+      "resultSha256": "9fc8bb2c9fe22fe54ee635b9ff6e8655a87b82910691ed811d9765b800e4708a",
+      "helperSha256": "d48114d248f34d41e6099a5bad86010fd6e7c1259094b5d49cb7804c949ede99",
+      "specSha256": "fd555d1f2586967f5d69cb842792da7df59cb8aa2fe5d34bcb9154c23ebd5015",
+      "exitCode": 0,
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "paint-cache-guard-red",
+      "receiptSha256": "2b8bca6f92df4990cac0674e0a473689fa8d342e7a79631461527ee9f8bc78c1",
+      "logHashMatches": true,
+      "resultSha256": "9bce7b1dd38214ebb4bbab0ea053965ff9b1cfc8d31f650e6d33fd7583080ad0",
+      "helperSha256": "d48114d248f34d41e6099a5bad86010fd6e7c1259094b5d49cb7804c949ede99",
+      "specSha256": "4d807182be1f21072e103f03bae3bcde08164117b916cda5d8e4d8eb057ff201",
+      "exitCode": 1,
+      "total": 11,
+      "passed": 10,
+      "failed": 1,
+      "pending": 0
+    },
+    {
+      "name": "paint-cache-guard-green",
+      "receiptSha256": "2ceed12fbb3231595adf33923334e0ba6e0fc4d6e54e1556defc7f33b5082b26",
+      "logHashMatches": true,
+      "resultSha256": "82e0536ce04c1c011871ef32d0baec10c7e3aba0a0813fd390fafa8118a141fd",
+      "helperSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "specSha256": "4d807182be1f21072e103f03bae3bcde08164117b916cda5d8e4d8eb057ff201",
+      "exitCode": 0,
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "originalPerimeterSource": {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+    "sha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4",
+    "overlayBytesMatchCommit": true
+  },
+  "executionScope": "Read-only source/Git/receipt comparisons; exact candidate bytes copied into independent evidence only. No tests, browser, provider, controller or repository edits."
+}

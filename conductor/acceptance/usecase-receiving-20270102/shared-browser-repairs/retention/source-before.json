@@ -1,0 +1,27 @@
+[
+  {
+    "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+    "sha256": "3842af31b5754d9463fb1dd18abd27b1f4bf9715134b65ade785ad25f87c8d0b",
+    "bytes": 8604
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+    "sha256": "a905f3169d73b6e0cc9e7d6dbd144ebf456a35a0c98231707bcfe7a74ab0a5bb",
+    "bytes": 14361
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
+    "sha256": "f93e9b24769d81101bb495d97783f4c0e0171c45b76cb3fa76a70ea1fef2098c",
+    "bytes": 2764
+  },
+  {
+    "path": "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts",
+    "sha256": "d20125a1513a752dc5dab6a70f2f6fa10e882379ae19ddaa534f5e09f21a8115",
+    "bytes": 12568
+  },
+  {
+    "path": "conductor/task-catalog.json",
+    "sha256": "a0d4f4cb72404d355170dc49541f505d52dd667654d66021e045e5addfdff368",
+    "bytes": 99652
+  }
+]

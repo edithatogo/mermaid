@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "restoredAtUtc": "2027-01-02T09:01:52.016389+00:00",
+  "source": "Original currently available GitHub Actions artifact downloads; API metadata includes matching SHA256 and size.",
+  "storage": "Direct workspace paths; original dangling symlinks were not changed.",
+  "artifacts": [
+    {
+      "runId": 53265357734,
+      "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53265357734",
+      "artifactId": 18453580450,
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/original-artifacts/run-53265357734-artifact-18453580450.zip",
+      "bytes": 4471079,
+      "sha256": "2a89c9305bc0ecf887fd5f84ee63a6b733aa2d31e7f064745b8df200dfe8fda0",
+      "matchesExpectedSizeAndSha256": true,
+      "members": 345,
+      "memberMap": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/original-artifacts/18453580450-members.json",
+      "priorEvidencePath": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/original-installed.zip",
+      "priorPathReplaced": false,
+      "extracted": false
+    },
+    {
+      "runId": 53268641416,
+      "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53268641416",
+      "artifactId": 18454916751,
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/original-artifacts/run-53268641416-artifact-18454916751.zip",
+      "bytes": 84718,
+      "sha256": "91bbf132e76130b8a015bfcb46f07e5ab5e0c2851e0a01321abc2d394e819bec",
+      "matchesExpectedSizeAndSha256": true,
+      "members": 25,
+      "memberMap": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-audit-recovery-20270102/original-artifacts/18454916751-members.json",
+      "priorEvidencePath": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53268641416/original-installed.zip",
+      "priorPathReplaced": false,
+      "extracted": false
+    }
+  ],
+  "sourceEdits": false,
+  "githubMutations": false,
+  "newQualificationClaim": false
+}

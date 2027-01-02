@@ -1,0 +1,140 @@
+diff --git a/conductor/task-catalog.json b/conductor/task-catalog.json
+index 7886f3b218..9f1ab2a77b 100644
+--- a/conductor/task-catalog.json
++++ b/conductor/task-catalog.json
+@@ -1315,7 +1315,7 @@
+       "id": "T03-09",
+       "track": "track_03_geometry_visual_quality",
+       "title": "Real usecase renderer and registration",
+-      "description": "Qualify the real existing usecase renderer and its per-instance definition factory, preserving current detector/configuration identity, lazy registration and documented actors, boundaries and UML relationships. Retain all native public API and integration tests. Its eight existing Usecase-specific shared shape files are part of this bounded ownership. Preserve all shape variants and run the unchanged native shared-shape tests; attach edges to visible glyphs, with complete measured label ownership.",
++      "description": "Qualify the real existing usecase renderer and its per-instance definition factory, preserving current detector/configuration identity, lazy registration and documented actors, boundaries and UML relationships. Retain all native public API and integration tests. Its eight existing Usecase-specific shared shape files are part of this bounded ownership. Preserve all native shared-shape variant and footprint coverage. Replace the legacy intersection expectation based on an unpainted layout rectangle with assertions against actual visible glyph paint, retaining footprint/dimension checks and adding directional painted-attachment coverage. Run the complete native shared-shape suite with complete measured label ownership. The shared structural SVG test adapter is owned here solely to support existing JSDOM syntax, SVG structure and identifier assertions. Its restoration regression must execute with the unchanged cross-package checks; actual painted geometry remains a required Chromium qualification in T03-10.",
+       "dependsOn": ["T02-12", "T03-02"],
+       "reads": [
+         "conductor/code_styleguides/d3-rough-renderer.md",
+@@ -1354,7 +1354,11 @@
+         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+-        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
++        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
++        "packages/mermaid/src/tests/structuralSvg.ts",
++        "packages/mermaid/src/tests/structuralSvg.spec.ts",
++        "packages/examples/src/example.spec.ts",
++        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+       ],
+       "inputs": [
+         "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+@@ -1388,7 +1392,10 @@
+         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+         "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+-        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
++        "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
++        "packages/mermaid/src/tests/structuralSvg.ts",
++        "packages/mermaid/src/tests/structuralSvg.spec.ts",
++        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+       ],
+       "testFirst": [
+         "pnpm",
+@@ -1454,6 +1461,7 @@
+           "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+           "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+           "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
++          "packages/mermaid/src/tests/structuralSvg.spec.ts",
+           "--maxWorkers=1"
+         ],
+         ["pnpm", "exec", "tsc", "-p", "packages/mermaid/tsconfig.json", "--noEmit"]
+@@ -1503,6 +1511,7 @@
+           "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+           "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+           "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
++          "packages/mermaid/src/tests/structuralSvg.spec.ts",
+           "--maxWorkers=1"
+         ],
+         [
+diff --git a/conductor/tasks/T03-09.md b/conductor/tasks/T03-09.md
+index ab6ab8a298..b2e1542576 100644
+--- a/conductor/tasks/T03-09.md
++++ b/conductor/tasks/T03-09.md
+@@ -3,12 +3,12 @@
+ **Owner track:** `track_03_geometry_visual_quality`
+ **Dependencies:** `T02-12`, `T03-02`
+ **Execution scope:** `both` (`overlay` = portable source package; `installed` = Mermaid checkout; `both` = either).
+-**Contract SHA-256:** `ce621c54bed61092db4766b2238734bfe2fa5de55763a5df2825f039405c6de5`
++**Contract SHA-256:** `79b0ee9ebe0d5cbbf2106dbf412c7e78b8ebd0d8be74a515abec5eef1b846323`
+ **State:** Pending independent verification in this target checkout; historical fixture evidence is not a completion receipt.
+ 
+ ## Single bounded change
+ 
+-Qualify the real existing usecase renderer and its per-instance definition factory, preserving current detector/configuration identity, lazy registration and documented actors, boundaries and UML relationships. Retain all native public API and integration tests. Its eight existing Usecase-specific shared shape files are part of this bounded ownership. Preserve all shape variants and run the unchanged native shared-shape tests; attach edges to visible glyphs, with complete measured label ownership.
++Qualify the real existing usecase renderer and its per-instance definition factory, preserving current detector/configuration identity, lazy registration and documented actors, boundaries and UML relationships. Retain all native public API and integration tests. Its eight existing Usecase-specific shared shape files are part of this bounded ownership. Preserve all native shared-shape variant and footprint coverage. Replace the legacy intersection expectation based on an unpainted layout rectangle with assertions against actual visible glyph paint, retaining footprint/dimension checks and adding directional painted-attachment coverage. Run the complete native shared-shape suite with complete measured label ownership. The shared structural SVG test adapter is owned here solely to support existing JSDOM syntax, SVG structure and identifier assertions. Its restoration regression must execute with the unchanged cross-package checks; actual painted geometry remains a required Chromium qualification in T03-10.
+ 
+ ## Read only the relevant context
+ 
+@@ -50,6 +50,10 @@ Qualify the real existing usecase renderer and its per-instance definition facto
+ - `packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts`
+ - `packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts`
+ - `packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts`
++- `packages/mermaid/src/tests/structuralSvg.ts`
++- `packages/mermaid/src/tests/structuralSvg.spec.ts`
++- `packages/examples/src/example.spec.ts`
++- `packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts`
+ 
+ No other source or shared-core files may be modified. Source outside the declared paths requires a separately owned task/track update.
+ 
+@@ -87,6 +91,9 @@ No other source or shared-core files may be modified. Source outside the declare
+ - `packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts`
+ - `packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts`
+ - `packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts`
++- `packages/mermaid/src/tests/structuralSvg.ts`
++- `packages/mermaid/src/tests/structuralSvg.spec.ts`
++- `packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts`
+ 
+ ## Test-first command
+ 
+@@ -127,7 +134,7 @@ node --import tsx skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts
+ ```
+ 
+ ```bash
+-pnpm exec vitest run packages/mermaid/src/diagram.spec.ts scripts/e2e-diagram-scope.spec.ts scripts/triage-labels.spec.ts packages/mermaid/src/preprocess.spec.ts packages/examples/src/example.spec.ts packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts --maxWorkers=1
++pnpm exec vitest run packages/mermaid/src/diagram.spec.ts scripts/e2e-diagram-scope.spec.ts scripts/triage-labels.spec.ts packages/mermaid/src/preprocess.spec.ts packages/examples/src/example.spec.ts packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts packages/mermaid/src/tests/structuralSvg.spec.ts --maxWorkers=1
+ ```
+ 
+ ```bash
+@@ -153,7 +160,7 @@ The following exact commands additionally require positive executed tests and ze
+ - `pnpm exec vitest run --config packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts`
+ - `pnpm exec vitest run --config packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts packages/mermaid/src/diagrams/usecase/`
+ - `pnpm exec vitest run packages/parser/tests/prepack.test.ts --maxWorkers=1`
+-- `pnpm exec vitest run packages/mermaid/src/diagram.spec.ts scripts/e2e-diagram-scope.spec.ts scripts/triage-labels.spec.ts packages/mermaid/src/preprocess.spec.ts packages/examples/src/example.spec.ts packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts --maxWorkers=1`
++- `pnpm exec vitest run packages/mermaid/src/diagram.spec.ts scripts/e2e-diagram-scope.spec.ts scripts/triage-labels.spec.ts packages/mermaid/src/preprocess.spec.ts packages/examples/src/example.spec.ts packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts packages/mermaid/src/tests/structuralSvg.spec.ts --maxWorkers=1`
+ - `pnpm exec vitest run packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts --maxWorkers=1`
+ 
+ **Blocked or failed:** Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task.
+diff --git a/tests/test_production_target.py b/tests/test_production_target.py
+index 623d2feda1..d6ddcbd54e 100644
+--- a/tests/test_production_target.py
++++ b/tests/test_production_target.py
+@@ -42,6 +42,23 @@ class ProductionTargetTests(unittest.TestCase):
+         self.assertIn(factory_suite, task['testFirst'])
+         self.assertIn(task['testFirst'], task['requireTestsRunFor'])
+ 
++    def test_renderer_receipts_bind_and_exercise_structural_svg_test_support(self):
++        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
++        task = next(task for task in tasks if task['id'] == 'T03-09')
++        support = 'packages/mermaid/src/tests/structuralSvg.ts'
++        support_test = 'packages/mermaid/src/tests/structuralSvg.spec.ts'
++        examples = 'packages/examples/src/example.spec.ts'
++        unique_ids = 'packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts'
++        for source in (support, support_test, examples, unique_ids):
++            with self.subTest(source=source):
++                self.assertIn(source, task['inputs'])
++                self.assertIn(source, task['writes'])
++        integration = next(command for command in task['verify'] if examples in command)
++        for source in (support_test, examples, unique_ids):
++            self.assertIn(source, integration)
++        self.assertIn(integration, task['requireTestsRunFor'])
++        self.assertIn('--maxWorkers=1', integration)
++
+     def test_existing_independent_production_examples_are_receipt_inputs(self):
+         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+         task = next(task for task in tasks if task['id'] == 'T03-10')

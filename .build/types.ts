@@ -5,7 +5,13 @@ import { execSync } from 'child_process';
 const buildType = (packageName: string) => {
   console.log(`Building types for ${packageName}`);
   try {
-    const out = execSync(`tsc -p ./packages/${packageName}/tsconfig.json --emitDeclarationOnly`);
+    // Examples import shared test support outside their published source root.
+    // Check every source and test before emitting only the public declarations.
+    const config = packageName === 'examples' ? 'tsconfig.build.json' : 'tsconfig.json';
+    if (packageName === 'examples') {
+      execSync(`tsc -p ./packages/${packageName}/tsconfig.json --noEmit`);
+    }
+    const out = execSync(`tsc -p ./packages/${packageName}/${config} --emitDeclarationOnly`);
     if (out.length > 0) {
       console.log(out.toString());
     }

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "scripts/generate-task-pages.py",
+    "--root",
+    ".",
+    "--check"
+  ],
+  "startedAt": "2027-01-02T12:31:20.642933+00:00",
+  "finishedAt": "2027-01-02T12:31:20.698505+00:00",
+  "exitCode": 0,
+  "sourceIndexSha256": "145624673768a122374912ea78ac2414b484423d09136c278711833adcb5c930",
+  "pythonVersion": "Python 3.12.16"
+}

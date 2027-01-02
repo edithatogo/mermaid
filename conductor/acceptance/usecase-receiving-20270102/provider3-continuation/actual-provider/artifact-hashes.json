@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T09:00:13.357148+00:00",
+  "task": "/root/layout_provider3",
+  "files": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/request.json",
+      "sha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+      "bytes": 651727
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/response-proposal.json",
+      "sha256": "e4d91007e5ac212fbde34a385dbb01681f6d5ecbf2e5ab2cd72799a15a7b86bd",
+      "bytes": 237869
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/completion-provenance.json",
+      "sha256": "65cd8c5272337625d56ebc23b0149ef01d4dd990833f85a41584eef676dfbc56",
+      "bytes": 16509
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/protocol-validation.json",
+      "sha256": "584411e2f3d4fcc36c700318524efb9f96a60e63c0e7542aaaa55f12fc32f848",
+      "bytes": 28287
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/source-assessment.json",
+      "sha256": "a23d90d4d0f189b59588bfcbfa264704f61618536673300f6f830e3d34d29b3d",
+      "bytes": 10057
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider3/assess-response.mjs",
+      "sha256": "bc07108ca0d242c8d5913dc0efee12275168cdb1e28a048147f456da51f781a2",
+      "bytes": 15804
+    }
+  ]
+}
