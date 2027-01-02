@@ -364,4 +364,203 @@ describe('rendered Usecase contact precision', () => {
       }
     }
   );
+
+  it.each([
+    { start: false, angle: 0, markerScale: 1, scaleY: 1 },
+    { start: true, angle: 0, markerScale: 1, scaleY: 1 },
+    { start: false, angle: Math.PI / 3, markerScale: 1, scaleY: 1 },
+    { start: true, angle: Math.PI / 3, markerScale: 1, scaleY: 1 },
+    { start: false, angle: 0, markerScale: 0.2, scaleY: 3 },
+  ])(
+    'fits the complete cross face to an open actor stroke for start=$start, angle=$angle, markerScale=$markerScale, scaleY=$scaleY',
+    ({ start, angle, markerScale, scaleY }) => {
+      // The seed-1 complete native fixture exposes this finite-arm counterexample.
+      // Analytic SVG primitive methods isolate the geometry. Production marker,
+      // paint and attachment functions all run; no terminal helper is replaced.
+      const rotate = ({ x, y }: Point): Point => ({
+        x: x * Math.cos(angle) - y * Math.sin(angle),
+        y: x * Math.sin(angle) + y * Math.cos(angle),
+      });
+      const diagonal = (a: number, d: number): DOMMatrix =>
+        ({
+          a, b: 0, c: 0, d, e: 0, f: 0,
+          inverse: () => diagonal(1 / a, 1 / d),
+          multiply: (other: DOMMatrix) => diagonal(a * other.a, d * other.d),
+        }) as DOMMatrix;
+      Object.defineProperty(SVGElement.prototype, 'getScreenCTM', {
+        configurable: true,
+        value: () => diagonal(1, scaleY),
+      });
+      const edgeStyle = `fill:none;stroke:black;stroke-width:2;marker-${start ? 'start' : 'end'}:url(#cross);marker-${start ? 'end' : 'start'}:none`;
+      document.body.innerHTML = `<svg id="open-arm"><defs><marker id="cross" viewBox="0 0 11 11" markerWidth="${11 * markerScale}" markerHeight="${11 * markerScale}" refX="${start ? -1 : 12}" refY="5.2" orient="auto" markerUnits="userSpaceOnUse" style="overflow:hidden;opacity:1"><path d="M1,1 L10,10 M10,1 L1,10" style="fill:none;fill-opacity:1;stroke:black;stroke-width:2;stroke-opacity:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;opacity:1"/></marker></defs><g id="paint"><g class="usecase-actor-glyph"><line style="fill:none;fill-opacity:1;stroke:black;stroke-width:1.3;stroke-opacity:1;stroke-linecap:round;opacity:1"/></g></g><g id="other"/><g id="edges"><path id="original" data-et="edge" data-id="relationship" style="${edgeStyle}"/></g></svg>`;
+      const marker = document.getElementById('cross')!;
+      Object.assign(marker, {
+        markerWidth: { baseVal: { value: 11 * markerScale } },
+        markerHeight: { baseVal: { value: 11 * markerScale } },
+        markerUnits: { baseVal: 1 },
+        refX: { baseVal: { value: start ? -1 : 12 } },
+        refY: { baseVal: { value: 5.2 } },
+        viewBox: { baseVal: { x: 0, y: 0, width: 11, height: 11 } },
+        preserveAspectRatio: { baseVal: { align: 6, meetOrSlice: 1 } },
+      });
+      const segmentContains = (point: Point, from: Point, to: Point) => {
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        const projection =
+          ((point.x - from.x) * dx + (point.y - from.y) * dy) / (dx * dx + dy * dy);
+        return (
+          projection >= 0 &&
+          projection <= 1 &&
+          Math.hypot(point.x - from.x - projection * dx, point.y - from.y - projection * dy) <= 1
+        );
+      };
+      const half = 9 * Math.SQRT2;
+      Object.assign(marker.firstElementChild!, {
+        getTotalLength: () => half * 2,
+        getPointAtLength: (offset: number) =>
+          offset <= half
+            ? { x: 1 + (9 * offset) / half, y: 1 + (9 * offset) / half }
+            : { x: 10 - (9 * (offset - half)) / half, y: 1 + (9 * (offset - half)) / half },
+        isPointInFill: () => false,
+        isPointInStroke: (point: Point) =>
+          segmentContains(point, { x: 1, y: 1 }, { x: 10, y: 10 }) ||
+          segmentContains(point, { x: 10, y: 1 }, { x: 1, y: 10 }),
+      });
+      const owner = document.getElementById('paint') as unknown as SVGGElement;
+      const glyph = owner.querySelector('g')!;
+      const arm = glyph.querySelector('line')!;
+      const from = rotate({ x: 0, y: 0 });
+      const to = rotate({ x: 32, y: 0 });
+      for (const [name, value] of [
+        ['x1', from.x],
+        ['y1', from.y],
+        ['x2', to.x],
+        ['y2', to.y],
+      ] as const) {
+        arm.setAttribute(name, String(value));
+      }
+      const armDistance = (point: Point) => {
+        const local = {
+          x: point.x * Math.cos(angle) + point.y * Math.sin(angle),
+          y: -point.x * Math.sin(angle) + point.y * Math.cos(angle),
+        };
+        return Math.hypot(local.x - Math.max(0, Math.min(32, local.x)), local.y);
+      };
+      Object.assign(arm, {
+        getTotalLength: () => 32,
+        getPointAtLength: (offset: number) =>
+          rotate({ x: Math.max(0, Math.min(32, offset)), y: 0 }),
+        isPointInFill: () => false,
+        isPointInStroke: (point: Point) => armDistance(point) <= 0.65,
+      });
+      const node = {
+        id: 'paint',
+        domId: 'paint',
+        shape: 'usecaseActor',
+        look: 'handDrawn',
+        isGroup: false,
+        labelType: 'text',
+        x: 0,
+        y: 0,
+        width: 80,
+        height: 80,
+      } as UsecaseLayoutNode;
+      node.intersect = (point) => intersectUsecasePaint(node, owner, glyph, point);
+      const other = { id: 'other', domId: 'other', shape: 'rect' } as UsecaseLayoutNode;
+      const port = rotate({ x: -2, y: 0 });
+      const spine = rotate({ x: -20, y: 0 });
+      const remote = rotate({ x: -50, y: 0 });
+      const points = start ? [port, spine, remote] : [remote, spine, port];
+      const originalPoints = points.map((point) => ({ ...point }));
+      const edge = {
+        id: 'relationship',
+        source: start ? 'paint' : 'other',
+        target: start ? 'other' : 'paint',
+        start: start ? 'paint' : 'other',
+        end: start ? 'other' : 'paint',
+        arrowTypeStart: start ? 'arrow_cross' : 'none',
+        arrowTypeEnd: start ? 'none' : 'arrow_cross',
+        points,
+        curve: 'linear',
+      } as UsecaseLayoutEdge;
+      const measureRoute = (path: SVGPathElement, route: Point[]) => {
+        const segments = route.slice(1).map((end, index) => ({
+          from: route[index],
+          end,
+          length: Math.hypot(end.x - route[index].x, end.y - route[index].y),
+        }));
+        const length = segments.reduce((total, segment) => total + segment.length, 0);
+        path.setAttribute('data-points', btoa(JSON.stringify(route)));
+        path.setAttribute(
+          'd',
+          route.map((point, index) => `${index ? 'L' : 'M'}${point.x},${point.y}`).join(' ')
+        );
+        Object.assign(path, {
+          getTotalLength: () => length,
+          getPointAtLength: (offset: number) => {
+            let remaining = Math.max(0, Math.min(length, offset));
+            for (const segment of segments) {
+              if (segment.length > 0 && remaining <= segment.length) {
+                const fraction = remaining / segment.length;
+                return {
+                  x: segment.from.x + fraction * (segment.end.x - segment.from.x),
+                  y: segment.from.y + fraction * (segment.end.y - segment.from.y),
+                };
+              }
+              remaining -= segment.length;
+            }
+            return { ...route.at(-1)! };
+          },
+        });
+      };
+      const original = document.getElementById('original') as unknown as SVGPathElement;
+      measureRoute(original, points);
+      const before = markerGeometry.renderedUsecaseTerminals(original, edge, start);
+      expect(before.length).toBeGreaterThanOrEqual(2);
+      expect(Math.max(...before.map(armDistance))).toBeGreaterThan(2);
+      nativeEdge.mockImplementation((parent, rebuilt) => {
+        const path = parent
+          .append('path')
+          .attr('data-et', 'edge')
+          .attr('data-id', rebuilt.id)
+          .attr('style', edgeStyle);
+        measureRoute(path.node(), rebuilt.points);
+      });
+      const data: UsecaseLayoutData = {
+        ...createUsecaseDb().getData(),
+        nodes: [node, other],
+        edges: [edge],
+        diagramId: 'open-arm',
+        layoutAlgorithm: 'elk',
+      };
+
+      expect(() =>
+        repairUsecaseActorAttachments(select('#open-arm') as unknown as SVG, data)
+      ).not.toThrow();
+
+      expect(nativeEdge).toHaveBeenCalledTimes(2);
+      const route = nativeEdge.mock.calls.at(-1)![1].points as Point[];
+      expect(route).toContainEqual(spine);
+      expect(route).toContainEqual(remote);
+      expect(points).toEqual(originalPoints);
+      const replacement = document.querySelector<SVGPathElement>('#edges path')!;
+      const contacts = markerGeometry.renderedUsecaseTerminals(replacement, edge, start);
+      expect(contacts.length).toBeGreaterThanOrEqual(2);
+      expect(
+        Math.max(
+          ...contacts.flatMap((a) => contacts.map((b) => Math.hypot(a.x - b.x, a.y - b.y)))
+        )
+      ).toBeGreaterThan(7.5 * markerScale);
+      for (const contact of contacts) {
+        expect(arm.isPointInStroke(contact)).toBe(true);
+        expect(armDistance(contact)).toBeLessThan(0.001);
+        const nearest = intersectUsecasePaint(node, owner, glyph, contact, 'outline');
+        expect(
+          Math.hypot(contact.x - nearest.x, (contact.y - nearest.y) * scaleY)
+        ).toBeLessThanOrEqual(1.75);
+      }
+      repairUsecaseActorAttachments(select('#open-arm') as unknown as SVG, data);
+      expect(nativeEdge).toHaveBeenCalledTimes(2);
+    }
+  );
 });
