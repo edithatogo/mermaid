@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-03",
+  "sourceCommit": "c50f1b3fd4d8b24c5087dc30a994d522502e9ac2",
+  "workflowRunId": 53314322027,
+  "jobId": 165108332345,
+  "url": "https://github.com/edithatogo/mermaid/actions/runs/53314322027",
+  "purpose": "Test-first regression before bounded quality matrix scheduling and browser setup cleanup implementation",
+  "status": "expected_failure",
+  "harnessTypes": "pass",
+  "harnessFormatting": "pass",
+  "tests": {
+    "executed": 452,
+    "passed": 442,
+    "failed": 10,
+    "skipped": 0,
+    "todo": 0,
+    "newRegressionFailures": 10
+  },
+  "failureEvidence": [
+    "Sequential matrix maximum active contexts remained 1 instead of 2.",
+    "Fatal setup or close stopped before the required sibling was attempted.",
+    "Allocated contexts were not closed on page setup failures.",
+    "Setup and cleanup failures were not both retained."
+  ],
+  "decodedJobLog": {
+    "path": "native-test-first.original.log",
+    "sha256": "aba251784b165dc03b0a4c366cf110b581b2095f4d7210eae4fce74499330d4c",
+    "bytes": 130830
+  },
+  "artifact": {
+    "id": 18471909544,
+    "bytes": 70188,
+    "sha256": "c8fa672ffa4b6e27651d0995b0158b2b27e77247bf70f39b6a3b21ef034ae6c3"
+  },
+  "productionAcceptance": false,
+  "priorFullReplay": {
+    "runId": 53306564930,
+    "verifiedCount": 37,
+    "taskCount": 39,
+    "unverifiedTasks": [
+      "T04-08",
+      "T04-09"
+    ],
+    "diagnostic": "T04-08 unchanged 240-second command deadline; T04-09 unverified dependency. Original full native artifact is retained in Library."
+  }
+}

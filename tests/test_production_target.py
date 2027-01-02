@@ -17,6 +17,7 @@ GEOMETRY_REGRESSION_COMMAND = [
     'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts',
     'tests/browser-seed.test.ts', 'tests/quality-core.test.ts',
     'tests/marker-geometry.test.ts',
+    'tests/quality-scheduling.test.ts',
 ]
 
 
@@ -167,7 +168,8 @@ class ProductionTargetTests(unittest.TestCase):
         harness = 'skills/mermaid-diagram-synthesizer/'
         for source in ('scripts/lib/browser-core.ts', 'scripts/lib/browser-evidence.ts',
                        'scripts/verify-svg-geometry.ts', 'scripts/verify-quality-matrix.ts',
-                       'tests/browser-seed.test.ts', 'tests/quality-core.test.ts'):
+                       'tests/browser-seed.test.ts', 'tests/quality-core.test.ts',
+                       'tests/quality-scheduling.test.ts'):
             with self.subTest(source=source):
                 self.assertIn(harness + source, task['inputs'])
                 self.assertIn(harness + source, task['writes'])

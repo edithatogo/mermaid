@@ -1545,6 +1545,7 @@
         "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
         "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/quality-scheduling.test.ts",
         "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
         "skills/mermaid-diagram-synthesizer/scripts/verify-svg-geometry.ts",
@@ -1584,6 +1585,7 @@
         "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
         "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
         "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/quality-scheduling.test.ts",
         "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
         "skills/mermaid-diagram-synthesizer/package.json",
         "skills/mermaid-diagram-synthesizer/package-lock.json",
@@ -1737,7 +1739,8 @@
           "tests/winding-geometry.test.ts",
           "tests/browser-seed.test.ts",
           "tests/quality-core.test.ts",
-          "tests/marker-geometry.test.ts"
+          "tests/marker-geometry.test.ts",
+          "tests/quality-scheduling.test.ts"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
@@ -1756,7 +1759,8 @@
           "tests/winding-geometry.test.ts",
           "tests/browser-seed.test.ts",
           "tests/quality-core.test.ts",
-          "tests/marker-geometry.test.ts"
+          "tests/marker-geometry.test.ts",
+          "tests/quality-scheduling.test.ts"
         ]
       ]
     },

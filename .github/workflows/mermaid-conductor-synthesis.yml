@@ -436,7 +436,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import os, shutil, subprocess
+          import hashlib, json, os, shutil, subprocess
           from pathlib import Path
 
           evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
@@ -456,6 +456,86 @@ jobs:
           if head != os.environ['GITHUB_SHA']:
               subprocess.run(['git', 'bundle', 'create', str(evidence / 'source-checkpoint.bundle'),
                               'HEAD', '^'+os.environ['GITHUB_SHA']], check=True)
+
+          # Read-only log copies keep native evidence reviewable without the local executor.
+          def emit(kind, **record):
+              print('CONDUCTOR_NATIVE_EVIDENCE ' + json.dumps({
+                  'schemaVersion': 1, 'kind': kind,
+                  'runId': int(os.environ['GITHUB_RUN_ID']),
+                  'checkoutCommit': os.environ['GITHUB_SHA'], 'observedHead': head,
+                  **record,
+              }, separators=(',', ':')), flush=True)
+
+          def regular_bytes(filename):
+              if (not filename.is_file()
+                  or any(parent.is_symlink() for parent in [filename, *filename.parents])):
+                  raise ValueError('Missing, nonregular or linked evidence file')
+              return filename.read_bytes()
+
+          def emit_json(label, filename):
+              try:
+                  raw = regular_bytes(filename)
+                  emit('original-json', path=label, bytes=len(raw),
+                       sha256=hashlib.sha256(raw).hexdigest(), data=json.loads(raw))
+              except (OSError, ValueError) as error:
+                  emit('unavailable-json', path=label, error=str(error))
+
+          for name in ('checkpoint.json', 'outcome.json', 'task-acceptance.json',
+                       'task-status.json', 'acceptance.json', 'acceptance-exit.json'):
+              emit_json(name, evidence / name)
+          archive_metadata = Path('conductor/tracks/archive/diagram_usecase_20270102_78011916/metadata.json')
+          emit_json(str(archive_metadata), archive_metadata)
+
+          receipts = []
+          for track, count in ((1, 8), (2, 12), (3, 10), (4, 9)):
+              for number in range(1, count + 1):
+                  task_id = f'T{track:02d}-{number:02d}'
+                  name = f'runtime/task-receipts/{task_id}.json'
+                  entry = {'taskId': task_id, 'path': name}
+                  try:
+                      raw = regular_bytes(evidence / name)
+                      data = json.loads(raw)
+                      if not isinstance(data, dict):
+                          raise ValueError('Task receipt must be an object')
+                      entry.update({'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                                    'receiptTaskId': data.get('taskId'), 'status': data.get('status'),
+                                    'taskDigest': data.get('taskDigest'), 'at': data.get('at')})
+                      if data.get('status') != 'pass':
+                          commands = [data.get('testFirstRun'), *data.get('commands', [])]
+                          emit('task-failure', taskId=task_id,
+                               receiptSha256=entry['sha256'], diagnostics=data.get('diagnostics'),
+                               failedCommands=[item for item in commands
+                                               if isinstance(item, dict) and item.get('exitCode') != 0])
+                  except (OSError, ValueError, TypeError) as error:
+                      entry.update({'status': 'unavailable', 'error': str(error)})
+                  receipts.append(entry)
+          emit('task-receipt-index', expectedCount=39, receipts=receipts,
+               scope='Available artifact receipt bytes only; current task-acceptance and fresh task-status decide qualification.')
+
+          markdown_files = (
+              'conductor/acceptance/usecase-receiving-20270102/quality3-continuation/diagnosis/render-cpu-profile.md',
+              'conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/native-quality2-acceptance.md',
+              'conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/native-request3-provenance.md',
+              'conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/provider3-acceptance.md',
+              'conductor/acceptance/usecase-receiving-20270102/quality3-continuation/reviews/provider3-performance-geometry.md',
+              'conductor/acceptance/usecase-receiving-20270102/quality4-submission/reviews/geometry/independent-review.md',
+          )
+          for name in markdown_files:
+              try:
+                  original = regular_bytes(Path(name))
+                  formatted = subprocess.run(['pnpm', 'exec', 'prettier', name],
+                                             capture_output=True, timeout=30, check=False)
+                  proposal = {'path': name, 'originalBytes': len(original),
+                              'originalSha256': hashlib.sha256(original).hexdigest(),
+                              'exitCode': formatted.returncode,
+                              'stderr': formatted.stderr.decode('utf8', errors='replace')}
+                  if formatted.returncode == 0:
+                      proposal.update({'formattedBytes': len(formatted.stdout),
+                                       'formattedSha256': hashlib.sha256(formatted.stdout).hexdigest(),
+                                       'content': formatted.stdout.decode('utf8')})
+                  emit('prettier-proposal', **proposal)
+              except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+                  emit('unavailable-prettier-proposal', path=name, error=str(error))
           PY
 
       - name: Retain the original runtime and outcomes, including failures

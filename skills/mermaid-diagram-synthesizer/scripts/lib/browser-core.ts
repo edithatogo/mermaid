@@ -162,41 +162,52 @@ export async function newRenderPage(session: BrowserSession): Promise<RenderPage
     reducedMotion: 'reduce',
     serviceWorkers: 'block',
   });
-  const dialogs: string[] = [];
-  const errors: string[] = [];
-  const blockedRequests: string[] = [];
-  await context.routeWebSocket('**/*', async (socket) => {
-    blockedRequests.push(socket.url());
-    await socket.close();
-  });
-  await context.route('**/*', async (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin === session.origin || url.protocol === 'data:' || url.protocol === 'blob:') {
-      await route.continue();
-    } else {
-      blockedRequests.push(url.origin + url.pathname);
-      await route.abort('blockedbyclient');
-    }
-  });
-  const page = await context.newPage();
-  page.setDefaultTimeout(session.timeoutMs);
-  page.on('dialog', async (dialog) => {
-    dialogs.push(dialog.message());
-    await dialog.dismiss();
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`${session.origin}/__conductor__/index.html`);
-  await loadBrowserRuntime(page, session.moduleUrl);
-  return {
-    context,
-    page,
-    dialogs,
-    errors,
-    blockedRequests,
-    async close() {
+  try {
+    const dialogs: string[] = [];
+    const errors: string[] = [];
+    const blockedRequests: string[] = [];
+    await context.routeWebSocket('**/*', async (socket) => {
+      blockedRequests.push(socket.url());
+      await socket.close();
+    });
+    await context.route('**/*', async (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin === session.origin || url.protocol === 'data:' || url.protocol === 'blob:') {
+        await route.continue();
+      } else {
+        blockedRequests.push(url.origin + url.pathname);
+        await route.abort('blockedbyclient');
+      }
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(session.timeoutMs);
+    page.on('dialog', async (dialog) => {
+      dialogs.push(dialog.message());
+      await dialog.dismiss();
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(`${session.origin}/__conductor__/index.html`);
+    await loadBrowserRuntime(page, session.moduleUrl);
+    return {
+      context,
+      page,
+      dialogs,
+      errors,
+      blockedRequests,
+      async close() {
+        await context.close();
+      },
+    };
+  } catch (error) {
+    try {
       await context.close();
-    },
-  };
+    } catch (cleanupError) {
+      throw new AggregateError([error, cleanupError], 'Browser context setup and cleanup failed.', {
+        cause: error,
+      });
+    }
+    throw error;
+  }
 }
 
 export async function renderFixture(
