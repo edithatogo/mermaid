@@ -1,0 +1,1156 @@
+# Owned-fork, push-only qualification of the already reviewed source payload.
+# Native commands come from ci.yml, codeql.yml, dependency-review.yml and actionlint.yml.
+# The runtime pins resolve the existing Node 26 and Node 20 compatibility lines exactly.
+# No paid runner, model/reviewer, external visual upload or PR is invoked.
+# CPU/worker limits change scheduling only; every native test and threshold is retained.
+# Native speed remains report-only on shared runners, exactly as in ci.yml.
+# Existing local 329-test and 11+11 BPMN visual receipts are preserved, not duplicated here.
+# The source guard permits only the reviewed payload plus this branch-local workflow.
+name: BPMN successor qualification
+'on':
+  push:
+    branches:
+    - qualification/bpmn-successor-20270102
+concurrency:
+  group: bpmn-successor-qualification-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  QUALIFICATION_SOURCE: 5c21c4a1a0582fde7055ff37f48e46b2978d6bbf
+  QUALIFICATION_TREE: b4a1c3b8fb135df8c8c61112acac6609f718a50e
+  BPMN_BASE_SHA: 68735c78030b67558df8571f0ee45d884a07be7c
+  MERMAID_TYPECHECK_LANES: '2'
+  MERMAID_BUILD_LANES: '2'
+  NODE_OPTIONS: --max-old-space-size=6144
+  USE_APPLI: ''
+jobs:
+  source:
+    name: Exact source and public runner eligibility
+    if: ${{ github.repository == 'edithatogo/mermaid' && github.event_name == 'push' && github.ref == 'refs/heads/qualification/bpmn-successor-20270102' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Bind the complete reviewed source payload
+      run: |
+        set -euo pipefail
+        {
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {join} from 'node:path';
+        const file='.github/workflows/bpmn-successor-qualification.yml';
+        const env={...process.env,GIT_INDEX_FILE:join(process.env.RUNNER_TEMP,'qualification-source.index')};
+        const git=(...a)=>execFileSync('git',a,{env,encoding:'utf8'}).trim();
+        git('cat-file','-e',`HEAD:${file}`);git('read-tree','HEAD');git('update-index','--force-remove','--',file);
+        const r={workflowCommit:process.env.GITHUB_SHA,originalSource:process.env.QUALIFICATION_SOURCE,
+          payloadTree:git('write-tree'),expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          onlyAdditionalFile:file,workflowSha256:createHash('sha256').update(readFileSync(file)).digest('hex')};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','payload.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.payloadTree!==r.expectedPayloadTree)throw new Error('Source differs from the reviewed BPMN and portability tree');
+        if(readFileSync('.node-version','utf8').trim()!=='26')throw new Error('Unexpected repository Node line');
+        JS
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/payload.log"
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: source-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+  native:
+    name: Native ${{ matrix.check }}
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Frozen native install
+      run: |
+        set -euo pipefail
+        {
+        pnpm install --frozen-lockfile
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/install.log"
+    - name: Fetch the actual successor base
+      run: |
+        set -euo pipefail
+        {
+        git fetch --no-tags --depth=1 origin "$BPMN_BASE_SHA"
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/fetch-base.log"
+      if: ${{ matrix.check == 'structure' }}
+    - name: Run the complete native check
+      run: |
+        set -euo pipefail
+        {
+        printf '%s\n' "$NATIVE_COMMAND"
+        taskset --cpu-list 0,1 bash -euo pipefail -c "$NATIVE_COMMAND"
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/native.log"
+      env:
+        NATIVE_COMMAND: ${{ matrix.command }}
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: native-${{ matrix.check }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - check: generated
+          command: pnpm exec tsx tools/workspace/check-generated-cli.ts
+        - check: lint
+          command: pnpm lint
+        - check: knip
+          command: pnpm lint:knip
+        - check: dependencies
+          command: pnpm check:deps
+        - check: licenses
+          command: pnpm check:licenses
+        - check: types
+          command: pnpm typecheck
+        - check: build
+          command: pnpm build
+        - check: structure
+          command: pnpm exec tsx tools/ci/fallow-pr-cli.ts --base "$BPMN_BASE_SHA" --summary-file "$RUNNER_TEMP/evidence/fallow-pr-summary.md"
+  unit:
+    name: Unit tests (${{ matrix.shard }}/6)
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Frozen native install
+      run: |
+        set -euo pipefail
+        {
+        pnpm install --frozen-lockfile
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/install.log"
+    - name: Run every native unit project in its duration shard
+      run: |
+        set -euo pipefail
+        {
+        pnpm test --shard="$SHARD" --maxWorkers=2 --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/evidence/unit-durations.json"
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/unit.log"
+      env:
+        SHARD: ${{ matrix.shard }}/6
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: unit-${{ matrix.shard }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+  browser:
+    name: Browser ${{ matrix.check }}
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MERMAID_PORT: '9000'
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Frozen native install
+      run: |
+        set -euo pipefail
+        {
+        pnpm install --frozen-lockfile
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/install.log"
+    - name: Run the native browser suite
+      run: |
+        set -euo pipefail
+        {
+        bash -euo pipefail -c "$NATIVE_COMMAND"
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/browser.log"
+      env:
+        NATIVE_COMMAND: ${{ matrix.command }}
+        E2E_PART: ${{ matrix.part }}
+    - name: Preserve native browser artifacts
+      run: |
+        set -euo pipefail
+        {
+        if [ -d test-results ]; then cp -a test-results "$RUNNER_TEMP/evidence/"; fi
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/collect.log"
+      if: ${{ always() }}
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: browser-${{ matrix.check }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - check: platform
+          part: platform
+          command: pnpm e2e --grep-invert "mmd snapshots" --workers=2
+        - check: rest
+          part: rest
+          command: pnpm e2e --grep-invert "mmd snapshots" --workers=2
+        - check: dom-adapter
+          part: ''
+          command: pnpm e2e:dom --project=chromium --workers=2
+        - check: smoke-chromium
+          part: ''
+          command: |-
+            pnpm --filter "mermaid..." run build
+            pnpm --filter @mermaid-js/dev smoke:build
+            pnpm exec playwright test --project smoke-chromium -g "main thread" --workers=1
+  smoke-node20:
+    name: Smoke render (Node 20.20.2)
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 20.20.2
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 20.20.2
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Frozen native install
+      run: |
+        set -euo pipefail
+        {
+        pnpm install --frozen-lockfile
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/install.log"
+    - name: Native Node 20 compatibility smoke
+      run: |
+        set -euo pipefail
+        {
+        pnpm --filter @mermaid-js/conformance smoke
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/node20.log"
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: smoke-node20-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+  visual:
+    name: Full native visual capture and gallery
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MERMAID_PORT: '9000'
+      RUN_VISUAL_TEST: 'true'
+      MERMAID_E2E_FIXTURE_TIER: pr-check,baseline
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Frozen native install
+      run: |
+        set -euo pipefail
+        {
+        pnpm install --frozen-lockfile
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/install.log"
+    - name: Capture the complete native PR and baseline fixture tiers
+      run: |
+        set -euo pipefail
+        {
+        pnpm exec playwright test rendering/mmd-snapshots.spec.ts --project chromium --workers=2
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/visual.log"
+      env:
+        SCREENSHOT_DIR: ${{ runner.temp }}/evidence/screenshots
+    - name: Build the native theme gallery
+      run: |
+        set -euo pipefail
+        {
+        pnpm --filter @mermaid-js/dev gallery
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/gallery.log"
+      if: ${{ !cancelled() }}
+    - name: Preserve the native gallery and failure artifacts
+      run: |
+        set -euo pipefail
+        {
+        if [ -d packages/dev/dist/gallery ]; then cp -a packages/dev/dist/gallery "$RUNNER_TEMP/evidence/"; fi
+        if [ -d test-results ]; then cp -a test-results "$RUNNER_TEMP/evidence/"; fi
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/collect.log"
+      if: ${{ always() }}
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: visual-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+  performance:
+    name: Native bench gates
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BENCH_RUNNER: github-ubuntu-24.04
+      BENCH_COMMIT: ${{ github.sha }}
+      BENCH_REPORT_ONLY: speed
+      BENCH_GATES: enforce
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Frozen native install
+      run: |
+        set -euo pipefail
+        {
+        pnpm install --frozen-lockfile
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/install.log"
+    - name: Fetch the actual successor base
+      run: |
+        set -euo pipefail
+        {
+        git fetch --no-tags --depth=1 origin "$BPMN_BASE_SHA"
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/fetch-base.log"
+    - name: Chromium
+      run: |
+        set -euo pipefail
+        {
+        pnpm exec playwright install chromium
+        if ! node -e "require('@playwright/test').chromium.launch().then((b) => b.close())"; then
+          echo "Chromium cannot start; installing its system packages"
+          pnpm exec playwright install-deps chromium
+        fi
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/chromium.log"
+      working-directory: packages/bench
+    - name: perf and user-space counters
+      run: |
+        set -euo pipefail
+        {
+        if ls /usr/lib/linux-tools/*/perf > /dev/null 2>&1; then
+          echo "perf already installed: $(ls -d /usr/lib/linux-tools/*/)"
+        else
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq linux-tools-common linux-tools-generic > /dev/null || true
+        fi
+        sudo sysctl -w kernel.perf_event_paranoid=1 || true
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/perf.log"
+    - name: DynamoRIO software instruction counter fallback
+      run: |
+        set -euo pipefail
+        {
+        if [ "$(uname -m)" != "x86_64" ]; then
+          echo "Skipping DynamoRIO fallback: unsupported arch $(uname -m)"
+          exit 0
+        fi
+        DR_CACHE="$HOME/.cache/mermaid-dynamorio"
+        DR_VER="11.92.20784"
+        DR_DIR="$DR_CACHE/DynamoRIO-Linux-$DR_VER"
+        DR_CLIENT="$DR_CACHE/libbench_inscount.so"
+        if [ ! -x "$DR_DIR/bin64/drrun" ]; then
+          mkdir -p "$DR_CACHE"
+          if ! curl -fsSL "https://github.com/DynamoRIO/dynamorio/releases/download/cronbuild-$DR_VER/DynamoRIO-Linux-$DR_VER.tar.gz" | tar -xz -C "$DR_CACHE"; then
+            echo "warning: DynamoRIO download failed; continuing without software counter fallback"
+            rm -rf "$DR_DIR"
+          fi
+        fi
+        if [ -x "$DR_DIR/bin64/drrun" ] && [ ! -f "$DR_CLIENT" ]; then
+          if ! gcc -O2 -shared -fPIC -DLINUX -DX86_64 \
+            -I"$DR_DIR/include" -I"$DR_DIR/ext/include" \
+            -L"$DR_DIR/lib64/release" -L"$DR_DIR/ext/lib64/release" \
+            -Wl,-rpath,"$DR_DIR/lib64/release:$DR_DIR/ext/lib64/release" \
+            packages/bench/src/dr/inscount.c -o "$DR_CLIENT" \
+            -ldynamorio -ldrmgr -ldrreg -ldrx; then
+            echo "warning: DynamoRIO client compile failed; continuing without software counter fallback"
+            rm -f "$DR_CLIENT"
+          fi
+        fi
+        if [ -x "$DR_DIR/bin64/drrun" ] && [ -f "$DR_CLIENT" ]; then
+          echo "BENCH_DRRUN=$DR_DIR/bin64/drrun" >> "$GITHUB_ENV"
+          echo "BENCH_DR_CLIENT=$DR_CLIENT" >> "$GITHUB_ENV"
+        fi
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/dynamorio.log"
+    - name: Run the native benchmark gates against the actual successor base
+      run: |
+        set -euo pipefail
+        {
+        pnpm --filter @mermaid-js/bench pr --base "$BPMN_BASE_SHA"
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/bench.log"
+    - name: Preserve all native benchmark reports
+      run: |
+        set -euo pipefail
+        {
+        if [ -d packages/bench/dist/reports ]; then cp -a packages/bench/dist/reports "$RUNNER_TEMP/evidence/"; fi
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/collect.log"
+      if: ${{ always() }}
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: performance-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+  security:
+    name: Native CodeQL (${{ matrix.language }})
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@5378192d256ef1302a6980fffe5ca04426d43091
+      with:
+        config-file: ./.github/codeql/codeql-config.yml
+        languages: ${{ matrix.language }}
+    - name: Autobuild
+      uses: github/codeql-action/autobuild@5378192d256ef1302a6980fffe5ca04426d43091
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@5378192d256ef1302a6980fffe5ca04426d43091
+      with:
+        output: ${{ runner.temp }}/evidence/codeql
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: security-${{ matrix.language }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        language:
+        - javascript
+        - actions
+  dependency-review:
+    name: Native dependency review
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Native dependency review at the exact source
+      id: dependency
+      uses: actions/dependency-review-action@3b139cfc5fae8b618d3eae3675e383bb1769c019
+      with:
+        base-ref: 68735c78030b67558df8571f0ee45d884a07be7c
+        head-ref: ${{ github.sha }}
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: dependency-review-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+  workflow-lint:
+    name: Native actionlint
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+      with:
+        args: -color
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: workflow-lint-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+  qualification:
+    name: BPMN qualification complete
+    needs:
+    - source
+    - native
+    - unit
+    - browser
+    - smoke-node20
+    - visual
+    - performance
+    - security
+    - dependency-review
+    - workflow-lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - name: Prepare evidence
+      run: |
+        mkdir -p "$RUNNER_TEMP/evidence"
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      with:
+        version: 12.26.0
+    - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+      with:
+        node-version: 26.15.1
+        cache: pnpm
+    - name: Record exact source and runtime
+      env:
+        EXPECTED_NODE: 26.15.1
+      run: |
+        node --input-type=module - <<'JS'
+        import {execFileSync} from 'node:child_process';
+        import {createHash} from 'node:crypto';
+        import {readFileSync,writeFileSync} from 'node:fs';
+        import {availableParallelism,totalmem} from 'node:os';
+        import {join} from 'node:path';
+        const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+        const r={commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),workflowCommit:process.env.GITHUB_SHA,
+          originalSource:process.env.QUALIFICATION_SOURCE,expectedPayloadTree:process.env.QUALIFICATION_TREE,
+          baseline:process.env.BPMN_BASE_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+          job:process.env.GITHUB_JOB,node:process.version,pnpm:execFileSync('pnpm',['--version'],{encoding:'utf8'}).trim(),
+          lockSha256:createHash('sha256').update(readFileSync('pnpm-lock.yaml')).digest('hex'),
+          runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,image:process.env.ImageOS,imageVersion:process.env.ImageVersion,
+            cpus:availableParallelism(),memoryBytes:totalmem()},recordedUtc:new Date().toISOString()};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','source.json'),JSON.stringify(r,null,2)+'\n');
+        console.log(JSON.stringify(r,null,2));
+        if(r.commit!==process.env.GITHUB_SHA||r.node!=='v'+process.env.EXPECTED_NODE||r.pnpm!=='12.26.0')
+          throw new Error('Exact checkout or runtime pin mismatch');
+        JS
+    - name: Require every native qualification job to succeed
+      run: |
+        set -euo pipefail
+        {
+        node --input-type=module - <<'JS'
+        import {appendFileSync,writeFileSync} from 'node:fs';
+        import {join} from 'node:path';
+        const needs=JSON.parse(process.env.JOB_RESULTS);
+        const expected=['source','native','unit','browser','smoke-node20','visual','performance','security','dependency-review','workflow-lint'];
+        const failed=expected.map(name=>({name,result:needs[name]?.result??'missing'})).filter(v=>v.result!=='success');
+        const report={workflowCommit:process.env.GITHUB_SHA,sourcePayloadTree:process.env.QUALIFICATION_TREE,
+          results:Object.fromEntries(Object.entries(needs).map(([k,v])=>[k,v.result])),passed:failed.length===0,
+          scope:'Native owned-fork qualification; upstream human vetting and Argos approval remain separate.'};
+        writeFileSync(join(process.env.RUNNER_TEMP,'evidence','qualification.json'),JSON.stringify(report,null,2)+'\n');
+        console.log(JSON.stringify(report,null,2));
+        appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## BPMN successor qualification\n\n```json\n'+JSON.stringify(report,null,2)+'\n```\n');
+        if(failed.length)throw new Error('Incomplete qualification: '+JSON.stringify(failed));
+        JS
+        } 2>&1 | tee "$RUNNER_TEMP/evidence/qualification.log"
+      env:
+        JOB_RESULTS: ${{ toJSON(needs) }}
+    - name: Record outcome and artifact hashes
+      if: ${{ always() }}
+      env:
+        CHECK_OUTCOME: ${{ job.status }}
+      run: |
+        python3 - <<'PY'
+        import datetime,hashlib,json,os,subprocess
+        from pathlib import Path
+        p=Path(os.environ['RUNNER_TEMP'])/'evidence';p.mkdir(exist_ok=True)
+        git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+        r={'commit':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'workflowCommit':os.environ['GITHUB_SHA'],
+          'outcomeBeforeArchiving':os.environ['CHECK_OUTCOME'],'trackedChanges':git('diff','--name-status','HEAD'),
+          'recordedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        (p/'outcome.json').write_text(json.dumps(r,indent=2)+'\n')
+        files=[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+        (p/'manifest.json').write_text(json.dumps({**r,'files':files},indent=2)+'\n')
+        print(json.dumps(r,indent=2))
+        if r['trackedChanges']:raise SystemExit('Native check changed tracked source')
+        PY
+    - name: Preserve evidence
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: qualification-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/evidence
+        retention-days: 3
+        if-no-files-found: error
+        compression-level: 9
+    if: ${{ always() && github.repository == 'edithatogo/mermaid' && github.event_name == 'push' && github.ref == 'refs/heads/qualification/bpmn-successor-20270102' && github.event.repository.private == false }}

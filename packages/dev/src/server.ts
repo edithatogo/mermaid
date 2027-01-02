@@ -23,7 +23,6 @@
 import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { networkInterfaces } from 'node:os';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { context, type BuildContext, type BuildOptions } from 'esbuild';
 import { REPO_ROOT } from './fixtures.ts';
@@ -328,7 +327,7 @@ export async function startServer(port: number, options: ServerOptions = {}): Pr
     url: `http://localhost:${address.port}`,
     port: address.port,
     address,
-    urls: listenUrls(address, networkInterfaces()),
+    urls: listenUrls(address),
     rebuild,
     async close() {
       await watcher?.close();
