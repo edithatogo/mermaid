@@ -73,9 +73,16 @@ def reject_constant(_value):
     raise AuditError('Non-finite JSON value')
 
 
+def finite_float(value):
+    number = float(value)
+    require(math.isfinite(number), 'Non-finite JSON numeric value')
+    return number
+
+
 def parse_json(raw):
     return json.loads(raw.decode('utf8') if isinstance(raw, bytes) else raw,
-                      object_pairs_hook=unique_object, parse_constant=reject_constant)
+                      object_pairs_hook=unique_object, parse_constant=reject_constant,
+                      parse_float=finite_float)
 
 
 def safe_member(name):
@@ -654,6 +661,7 @@ def admit_checkpoint(checkpoint, outcome, head, origin):
     origin = validate_origin(origin)
     require(isinstance(checkpoint, dict) and isinstance(outcome, dict)
             and type(checkpoint.get('schemaVersion')) is int and checkpoint['schemaVersion'] == 1
+            and all(type(checkpoint.get(key)) is int for key in ('runId', 'runAttempt'))
             and all(checkpoint.get(key) == origin[key] for key in
                     ('runId', 'runAttempt', 'branch', 'sourceCommit', 'headCommit'))
             and checkpoint.get('headCommit') == head
