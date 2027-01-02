@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "helper_native_green_and_workflow_native_red_verified_wiring_pending_green",
+  "helper": {
+    "sourceCommit": "674e739e514c4f5ed7439419043a67156dc413f9",
+    "runId": 53345767544,
+    "jobId": 165208540287,
+    "conclusion": "success",
+    "pythonTests": 195,
+    "pythonSkips": 0,
+    "harnessTests": 452,
+    "productionTests": 383,
+    "orderedInstalledTasks": 36,
+    "scope": "Auditor staging source uses the earlier geometry source; this is not current production or provider acceptance.",
+    "log": {
+      "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/helper-green-53345767544-job-165208540287.log",
+      "bytes": 257210,
+      "sha256": "5058770f9e0472155529c7dcec3e777c77a1f41cfae9b94a5c098f255b6b5b85"
+    },
+    "artifact": {
+      "id": 18485847903,
+      "bytes": 10264379,
+      "apiSha256": "2d8000796cd0f1cb3af1b1a7c081aeee995b7298f7569b80e01b08baece36591",
+      "zipInteriorVerified": false
+    }
+  },
+  "workflowRed": {
+    "sourceCommit": "9e533e04ace9a4c783bf7701cf0fc24103886a4a",
+    "runId": 53347124806,
+    "jobId": 165216128695,
+    "conclusion": "failure",
+    "tests": 202,
+    "priorPassingTests": 195,
+    "newAffectedMethods": 7,
+    "assertionFailures": 6,
+    "errors": 1,
+    "errorScope": "Missing post-upload workflow step causes IndexError; six other new boundary assertions fail.",
+    "log": {
+      "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/workflow-red-53347124806-job-165216128695.log",
+      "bytes": 117927,
+      "sha256": "b05a36695e25dbb6e93b0903679f2508d9ba536722328d5afa3674e42a30cace"
+    },
+    "artifact": {
+      "id": 18485419574,
+      "bytes": 47089,
+      "apiSha256": "c73b896fa934c031f1415e601e5bb972d37ee7216dedf9faa2e2ff1d5956df78",
+      "zipInteriorVerified": false
+    }
+  },
+  "workflowProposal": {
+    "reviewer": "/root/quality4_receiving_audit",
+    "workflowBlob": "c163c7571d437203f13ed1e5f1044daf9f3959e1",
+    "workflowBytes": 43570,
+    "workflowSha256": "cffa54a0bbfd28f141195081884be6467dcac48718aa66e015d5a0d939d98664",
+    "testBlob": "87be05b61d2c88a776ebe11c3e53a706d94fbc4b",
+    "testBytes": 49572,
+    "testSha256": "81c75064ab96110231ad34c1ef8c51466e0bee9dacaad0dd5b9a626f9fde2327",
+    "reviewSha256": "ee99177aa0117c0d6220ea447142f3e43c4c7831381540aba98c49ed633fd528",
+    "status": "approved_for_native_tests_first_red_then_green",
+    "priorTestBytesPreserved": true,
+    "originalEmitterAll39PathEnforcerPreserved": true,
+    "nativeHistoricalZipPreflightStillRequired": true,
+    "qualityAttempt5Consumed": false
+  },
+  "historicalZipPreflightVerified": false,
+  "qualityAttempt5Consumed": false,
+  "providerInvoked": false,
+  "programmeAcceptance": false
+}

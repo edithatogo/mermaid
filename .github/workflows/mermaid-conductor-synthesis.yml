@@ -43,6 +43,7 @@ jobs:
         run: |
           printf '%s\n' "SYNTHESIS_EVIDENCE=$RUNNER_TEMP/mermaid-synthesis-evidence" >> "$GITHUB_ENV"
           printf '%s\n' "SYNTHESIS_RESTORE=$RUNNER_TEMP/mermaid-synthesis-restore" >> "$GITHUB_ENV"
+          printf '%s\n' "SYNTHESIS_ARTIFACT_AUDITS=$RUNNER_TEMP/mermaid-synthesis-artifact-audits" >> "$GITHUB_ENV"
 
       - name: Admit the exact control record and writable leaf branch
         id: control
@@ -87,6 +88,7 @@ jobs:
               raise SystemExit('Quality reopening requires a bounded reason, exact resume, and no provider response')
           Path(os.environ['SYNTHESIS_EVIDENCE']).mkdir(parents=True, exist_ok=True)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'diagram_name={control["name"]}\n')
               output.write(f'previous_run={previous or ""}\n')
           PY
 
@@ -171,11 +173,65 @@ jobs:
 
       - name: Execute the actual provider/controller sequence and fixed gates
         id: controller
+        env:
+          CONDUCTOR_AUDIT_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           python3 - <<'PY'
           import hashlib, importlib.util, json, os, re, shutil, subprocess, tempfile
           from pathlib import Path
+
+          # Only the byte auditor receives this credential; provider/controller children never inherit it.
+          audit_token = os.environ.pop('CONDUCTOR_AUDIT_TOKEN', None)
+
+          def audit_usecase_original_zip(control, checkpoint, historical, restore, output, token):
+              """Inspect the immutable completed Usecase ZIP before quality can reopen."""
+              if control['name'] != 'usecase':
+                  return
+              origin = {
+                  'schemaVersion': 1, 'mode': 'completed-history',
+                  'repository': 'edithatogo/mermaid',
+                  'runId': 53329430360, 'runAttempt': 1,
+                  'branch': 'refs/heads/conductor/production-completion-usecase-20270102',
+                  'sourceCommit': '5404c772607982ca48688153594ad3b8f6263e80',
+                  'headCommit': '5404c772607982ca48688153594ad3b8f6263e80',
+                  'artifactId': 18480010282, 'artifactBytes': 40515869,
+                  'artifactSha256': '07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c',
+              }
+              if (type(control.get('previousRunId')) is not int
+                      or control['previousRunId'] != origin['runId']
+                      or control.get('track') != 'diagram_usecase_20270102_78011916'
+                      or checkpoint.get('status') != 'completed'
+                      or checkpoint.get('name') != 'usecase'
+                      or type(checkpoint.get('runId')) is not int
+                      or checkpoint['runId'] != origin['runId']
+                      or checkpoint.get('headCommit') != origin['headCommit']
+                      or checkpoint.get('branch') != origin['branch']):
+                  raise SystemExit('Usecase quality reopening requires the exact reviewed completed ZIP origin')
+              if not isinstance(token, str) or not token:
+                  raise SystemExit('Historical ZIP audit credential is unavailable')
+              output.mkdir(mode=0o700, parents=True, exist_ok=True)
+              origin_file = output / 'historical-origin.json'
+              with origin_file.open('x', encoding='utf-8') as stream:
+                  stream.write(json.dumps(origin, indent=2) + '\n')
+              environment = dict(os.environ)
+              environment['GH_TOKEN'] = token
+              try:
+                  process = subprocess.run(
+                      ['python3', str(Path('scripts/audit-conductor-runtime-artifact.py').absolute()),
+                       '--root', str(historical), '--evidence', str(restore),
+                       '--output', str(output / 'historical'),
+                       '--historical-origin', str(origin_file)],
+                      text=True, capture_output=True, check=False, env=environment)
+              finally:
+                  environment.pop('GH_TOKEN', None)
+              (output / 'historical-audit.stdout.log').write_text(process.stdout, encoding='utf-8')
+              (output / 'historical-audit.stderr.log').write_text(process.stderr, encoding='utf-8')
+              (output / 'historical-audit-exit.json').write_text(
+                  json.dumps({'exitCode': process.returncode}) + '\n', encoding='utf-8')
+              print(process.stdout, end='')
+              print(process.stderr, end='')
+              process.check_returncode()
 
           evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
           control = json.loads(Path('conductor/synthesis-control.json').read_text())
@@ -272,6 +328,12 @@ jobs:
                       json.dumps({'exitCode': audit.returncode})+'\n')
                   if audit.returncode != 0 or json.loads(report.read_text()).get('status') != 'pass':
                       raise SystemExit('Original archived production acceptance failed; quality reopening is blocked')
+                  if control['name'] == 'usecase':
+                      try:
+                          audit_usecase_original_zip(control, checkpoint, historical, restore,
+                                                     Path(os.environ['SYNTHESIS_ARTIFACT_AUDITS']), audit_token)
+                      finally:
+                          audit_token = None
               else:
                   # Preserve the archived phases; repeat only independent admission/task qualification.
                   (evidence / 'qualification-replay.json').write_text(json.dumps({
@@ -279,6 +341,7 @@ jobs:
                       'originalHeadCommit': checkpoint['headCommit'], 'track': archived,
                       'controllerInvoked': False, 'providerInvoked': False,
                   }, indent=2)+'\n')
+          audit_token = None
           if checkpoint.get('status') != 'completed' or 'reopenQuality' in control:
               command = ['node', '--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts',
                          '--root', '.', '--name', control['name'], '--spec', control['spec']]
@@ -555,11 +618,42 @@ jobs:
           PY
 
       - name: Retain the original runtime and outcomes, including failures
+        id: runtime_artifact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mermaid-conductor-synthesis-runtime-${{ github.run_id }}
           path: ${{ env.SYNTHESIS_EVIDENCE }}/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Audit the exact uploaded Usecase runtime ZIP
+        if: always() && steps.runtime_artifact.outcome == 'success' && steps.control.outputs.diagram_name == 'usecase'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONDUCTOR_ARTIFACT_ID: ${{ steps.runtime_artifact.outputs.artifact-id }}
+          CONDUCTOR_ARTIFACT_DIGEST: ${{ steps.runtime_artifact.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+
+          output = Path(os.environ['SYNTHESIS_ARTIFACT_AUDITS'])
+          output.mkdir(mode=0o700, parents=True, exist_ok=True)
+          subprocess.run(
+              ['python3', 'scripts/audit-conductor-runtime-artifact.py',
+               '--root', str(Path.cwd()), '--evidence', os.environ['SYNTHESIS_EVIDENCE'],
+               '--output', str(output / 'current')], check=True)
+          PY
+
+      - name: Retain original ZIP byte audits, including failures
+        if: always() && steps.control.outputs.diagram_name == 'usecase'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mermaid-conductor-runtime-byte-audits-${{ github.run_id }}
+          path: ${{ env.SYNTHESIS_ARTIFACT_AUDITS }}/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

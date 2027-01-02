@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "approved-source-for-native-red-green-and-historical-preflight",
+  "source": {
+    "path": "scripts/audit-conductor-runtime-artifact.py",
+    "gitBlob": "4359dcb0a323ada1bb40fcaebaf86aaf4dc44860",
+    "bytes": 61637,
+    "sha256": "f6546b1d35979e2086c9690adaf3e53764c1b3aeade319c8e97a7917122265df"
+  },
+  "tests": {
+    "gitBlob": "8ce7ecd8d9a1367c871bfdd989d2d78efc53aafb",
+    "bytes": 19336,
+    "sha256": "5e69916a4092d656d14000298c6be375d5a061171e5eb692331f54a4af6a1526",
+    "testMethods": 18
+  },
+  "addressedFindings": [
+    "Finite parse_float rejects ±1e400",
+    "Strict checkpoint integer types reject boolean and float aliases",
+    "Invocation flags explicitly describe auditor operations"
+  ],
+  "historicalOriginReview": [
+    "Independent current audit execution versus historical artifact identity",
+    "Exact API run/attempt/branch/head/artifact hash and byte size",
+    "Successful completed historical checkpoint required",
+    "Historical worktree HEAD and current auditor source separately bound",
+    "Current receiving source explicitly remains unaccepted",
+    "Existing source/bundle/capture/task checks retained without environment override"
+  ],
+  "preservedBoundaries": [
+    "No new provider/scanner/browser/gate execution",
+    "No original native JSON stream changes",
+    "No new workflow or job in reviewed pair",
+    "No source or evidence extraction from the ZIP",
+    "Exact API credential separation at storage redirect",
+    "Original thresholds and task acceptance authority retained"
+  ],
+  "nativeRedRequirement": "Retain the five actual failing subcases under c6c source plus8ce tests before promoting final source",
+  "nativeRedVerified": false,
+  "nativeFinalGreenVerified": false,
+  "historicalZipPreflightVerified": false,
+  "workflowWiringReviewed": false,
+  "programmeAcceptance": false
+}
