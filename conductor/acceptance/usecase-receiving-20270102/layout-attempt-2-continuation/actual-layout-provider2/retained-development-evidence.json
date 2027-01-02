@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T07:16:42.625160+00:00",
+  "kind": "Reviewed existing development evidence; not fresh test execution or native acceptance",
+  "phaseAcceptance": false,
+  "sameTestRedGreen": {
+    "identifier": true,
+    "fallback": true
+  },
+  "entries": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-regression-red.json",
+      "sha256": "1feace2c155f131687bd19cc087226c523935b9432d2db7537727e9e4fa51274",
+      "bytes": 842,
+      "pairedLogVerified": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-regression-green.json",
+      "sha256": "d929a1d7f847c65d34a695d1011e33cbe24f416b0cc8ccbc40c4494f35e49256",
+      "bytes": 842,
+      "pairedLogVerified": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-regression-red.log",
+      "sha256": "45351910129346a69cdb23dc8fee1c8266902e0512cfe2de793c44223717dd41",
+      "bytes": 15236
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-regression-green.log",
+      "sha256": "0f97f99ad915ae23c54b78777024394a5ee1215b450d8a9b74bb2ae59b8c7299",
+      "bytes": 13957
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-browser-red-final.json",
+      "sha256": "1f05f505cd12801ec7147ba36e9d50ab454fdf9cdfcf71451f566dc1a9785278",
+      "bytes": 1727
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-browser-green-final.json",
+      "sha256": "885f15ba9af7326accddde03c7f8d040cee50fdcee7f25b80ced4e485fc5e3de",
+      "bytes": 1618
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-fix.patch",
+      "sha256": "5baf0f83f690015573a49756bddfa8fd1bc8c240faedc7c6dddfd915fcaddac2",
+      "bytes": 3423
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-root-review.json",
+      "sha256": "9e89b02e08e5380a837728823fc184849e287d1e2991ea224ca8cd184aa680bf",
+      "bytes": 827
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/identifier-root-regression.json",
+      "sha256": "15c7f8850b786820d3ef68c8d69397e3873defa625560215454e8b57845feb83",
+      "bytes": 393,
+      "pairedLogVerified": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/fallback-regression-red.json",
+      "sha256": "3b3fe500b57766aff4ecac25c32650b03f867b2f4f419875b70e04aed4b51ddd",
+      "bytes": 967,
+      "pairedLogVerified": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/fallback-regression-red.log",
+      "sha256": "8574d9f08855532ea4f4fe1a77ebc128cc073d3ff7f1850fb340fa14d196f537",
+      "bytes": 15013
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/fallback-root-review.json",
+      "sha256": "699d61e9bb000ef8ac92665269a79953d5e29f2fea0502195a7dcd37a0b83b28",
+      "bytes": 900
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/provider-fixes.patch",
+      "sha256": "b7b6738ed34e0c0105758e30757d447a147e5165f33f3a310045655292e79087",
+      "bytes": 1195
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/final-native-layout-regressions.json",
+      "sha256": "785fb6100f1500f289a78fad717ae67e8c7538adf038cd4b6c0b411c5e79b013",
+      "bytes": 1647,
+      "pairedLogVerified": true,
+      "sourceHashesMatchFreshStaging": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/final-native-layout-regressions.log",
+      "sha256": "2978fb990d291b6a06f9bae668186637f43118f89693dc8f9a7aa4618fe109e2",
+      "bytes": 13958
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/final2-bundle-diagnostic.json",
+      "sha256": "957012004a0665639d5d5eeb23a3414935bb57179b7b95bf44dc6f07a07309b2",
+      "bytes": 1358
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/final-source-capture-report.json",
+      "sha256": "170bf08558d7d72832e3bbdfaaf28801983eb3c2207474f3a33a91a816c1fbea",
+      "bytes": 916
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/final-bundle-snapshot.json",
+      "sha256": "8f88916471b7b61f75d9fa3f065d01f96981f884e216fca2b4abbce4c2a3f8c9",
+      "bytes": 311551
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/final-source-inputs.json",
+      "sha256": "8a7015b0217bcb6ccc837485d7d7a8caa72cb8abfbc8a465eee52c59e28e27e7",
+      "bytes": 505221
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/native-geometry-final2-diagnostic.json",
+      "sha256": "85965dad9e6d6385b05e6aab162f92874e94a686ec128d4d5bf5dea88b62c7fc",
+      "bytes": 903,
+      "pairedLogVerified": true
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/native-geometry-final2-diagnostic.log",
+      "sha256": "7e70110f7aebfbddc14227fa5849d26a5445704c8a0bf19aec0feb1cbef81cb0",
+      "bytes": 3526
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/geometry-final2-report.json",
+      "sha256": "7e70110f7aebfbddc14227fa5849d26a5445704c8a0bf19aec0feb1cbef81cb0",
+      "bytes": 3526
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider/independent-layout-review/review.json",
+      "sha256": "82671542fc207816a782b66ba223115e8072c30accd9827a4d17afc1c876503f",
+      "bytes": 10281
+    }
+  ],
+  "scope": "Existing evidence retained in place. Fresh request and staged product source are independently verified in source-contract-review.json. Current full matrix and caption/docs receipts are pending."
+}

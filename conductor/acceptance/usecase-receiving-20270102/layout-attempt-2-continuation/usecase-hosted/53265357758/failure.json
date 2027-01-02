@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "runId": 53265357758,
+  "runUrl": "https://github.com/edithatogo/mermaid/actions/runs/53265357758",
+  "sourceCommit": "733efb8df461ea286e83136c57c8b04cd9862c2c",
+  "sourceTree": "b2faef28ea4b9818f42036bdc6bddbc182784534",
+  "branch": "conductor/usecase-provider2-qualification-20270102",
+  "scope": "Isolated candidate diagnostic; no provider phase accepted and no receiving leaf changed.",
+  "jobId": 164953465315,
+  "failedStep": "Run Unit Tests",
+  "commandLines": [
+    "2027-01-02T07:23:56.4811297Z ##[group]Run pnpm test:coverage"
+  ],
+  "failedTests": [
+    "2027-01-02T07:27:08.1807163Z  FAIL  packages/examples/src/example.spec.ts > examples > should parse and render the use-case registry example \"Basic Use Cases\"",
+    "2027-01-02T07:27:08.1808570Z  FAIL  packages/examples/src/example.spec.ts > examples > should parse and render the use-case registry example \"System Boundaries\"",
+    "2027-01-02T07:27:08.1810007Z  FAIL  packages/examples/src/example.spec.ts > examples > should parse and render the use-case registry example \"Actor Collaboration\"",
+    "2027-01-02T07:27:08.1812686Z  FAIL  packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts > Multi-diagram ID uniqueness > \"usecase\" \u2014 two identical diagrams produce no duplicate element IDs"
+  ],
+  "summary": [
+    "2027-01-02T07:27:08.1891818Z  Test Files  2 failed | 425 passed | 1 skipped (428)",
+    "2027-01-02T07:27:08.1950080Z       Tests  4 failed | 8992 passed | 17 skipped | 2 todo (9015)"
+  ],
+  "exception": "TypeError: owner.getScreenCTM is not a function",
+  "sourceLocation": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts:106:29",
+  "log": {
+    "path": "/tmp/mermaid-conductor-receiving-audit/53265357758/job-164953465315.log",
+    "bytes": 692395,
+    "sha256": "ab07fb5f605cb27a3d2593b19c1913ba4426d0f3ebf7fec433b9bc76d02b4dc8"
+  },
+  "rerunPerformed": false
+}

@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2027-01-02T08:05:29.079908+00:00",
+  "writer": "/root",
+  "authorization": "Take over all remaining implementation and receiving",
+  "leaf": "conductor/production-completion-usecase-20270102",
+  "target": "conductor/mermaid-plan-20261231",
+  "parents": [
+    "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+    "fde896cb293b7d3fd41e2427086b580703387d96"
+  ],
+  "parentTreesEqual": "5e8f456c83e85882de148284f602c0e676b1cc87",
+  "reason": "Preserve original native phase ancestry and externally squash-received identical tree; no force, attempt reset, request rebinding or protection change.",
+  "openReceivingPullRequestAfterNativeQualification": true,
+  "futureMermaidReceivingMergeMethod": "merge",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "envelopeSha256": "a0df1e0415e18004f910f127cd7be8a0bc1cbb676457ce2109985a1522fabf1c",
+  "providerFilesDirectlyApplied": false,
+  "nativeResumeRunId": 53263191262,
+  "pendingAttempt": 2,
+  "maximumAttempts": 5,
+  "originalInfrastructureTasks": 30,
+  "installedRequestedTasks": 39,
+  "productionAccepted": false,
+  "rcagentMasterObserved": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+  "rcagentSubmodulePinUnchanged": "33247f05f47633f23fcce7fa0c489fc497085911",
+  "preserveConcurrentProgramme": "PR386 pedigree maturity work remains independently planned; Usecase cannot qualify those studies.",
+  "preservedEvidence": [
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/compiled-source-binding.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/compiled-source-binding.json",
+      "sha256": "c6150cb05a2c60b6a0af5ec1fec4f69bc87e2cadaf273521d3ad45bd4e6ad850",
+      "bytes": 4824
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-artifact-index.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/completion-artifact-index.json",
+      "sha256": "eeb6c79fda459a24ed2b7caa989997d549d70529b434210e77062b52348c58bb",
+      "bytes": 2977
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-artifact-index.original-20270102T075215Z.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/completion-artifact-index.original-20270102T075215Z.json",
+      "sha256": "e21f6f04db2ab853252169af06c80d8100d1db3382a854d06c182a4fb4984099",
+      "bytes": 1557
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-provenance-correction-20270102.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/completion-provenance-correction-20270102.json",
+      "sha256": "abc67ba1ad1dbef2b97f4bcb12130efa587e7a2f20b247b970c97ab74aa297a5",
+      "bytes": 4610
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-provenance.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/completion-provenance.json",
+      "sha256": "4de4d4f91f76437082ba49f2e27aeca185af58f66ddc118311bce35ff6130927",
+      "bytes": 36192
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/completion-provenance.original-20270102T075215Z.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/completion-provenance.original-20270102T075215Z.json",
+      "sha256": "854330d1bd7b74ba2a6411a9dd4844aecee6ffa384a14839c5657a16b6762f68",
+      "bytes": 29645
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/disk-recovery-integrity.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/disk-recovery-integrity.json",
+      "sha256": "bb72fd0c5efbd4fb0b8c62c09845e2cf67a3601f6a1b61538cb694e1b1398544",
+      "bytes": 1846
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/dispatch.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/dispatch.json",
+      "sha256": "a1745b5760389571f70dc8be063865d1af2fd69a6e4580b48a532ac83937f946",
+      "bytes": 1041
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/envelope-assembly.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/envelope-assembly.json",
+      "sha256": "f6cf5b3b889ad4e3be335561d9fb7f3fb96356aafe19289124cf94700f089144",
+      "bytes": 1014
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/native-request-binding.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/native-request-binding.json",
+      "sha256": "a3971b860e3b319cf86437e6007bda4ca4b439a5f60a07da1df1433c55805c11",
+      "bytes": 581
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/pending-request-preflight.frozen-20270102T075715037Z.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/pending-request-preflight.frozen-20270102T075715037Z.json",
+      "sha256": "dd5e5005e1bfd04168126cf658173e61fcd48404486e32d2a4cc036c51cb0ddd",
+      "bytes": 9398
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/provider-state.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/provider-state.json",
+      "sha256": "2c6b173f3c5cfb73a2d54daabddaa78b1ce13c4fac3173af96310db526b37f40",
+      "bytes": 1404
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/provider-state.original-20270102T075215Z.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/provider-state.original-20270102T075215Z.json",
+      "sha256": "4ab6851a3565917699deb1ad22798c4048eb7ad1af0ed266ad4ee6404cb926b7",
+      "bytes": 1146
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/response-protocol-validation.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/response-protocol-validation.json",
+      "sha256": "7bcbe98b21258a83e4345273bed2bfdb7bd62e0ac6b17c805f4bc07a97349575",
+      "bytes": 19754
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/retained-development-evidence.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/retained-development-evidence.json",
+      "sha256": "0483cfe5931242ecf858bf36a121d1a4a94aa3ce8238c1682df1931010cf23d2",
+      "bytes": 6016
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/source-contract-review.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/source-contract-review.json",
+      "sha256": "ad82bd661177810f931e70637595e4f812e58139e2baef1e3f05edfb5cdf336c",
+      "bytes": 16492
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/source-intake.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/source-intake.json",
+      "sha256": "2fb77c86a9b79cb9d608eaee11e52dd4a83ace4115d9841fca63e874330160af",
+      "bytes": 7995
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim-workspace.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim-workspace.json",
+      "sha256": "df76ab0e86b301b156cda9901d2472d5ea1194593d1d27e952b139a90d913536",
+      "bytes": 1050
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/focused-green.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/focused-green.json",
+      "sha256": "1750680cdf7172cc58ef47fb5c1ca1dc5936b48b30b5076905f3fffff7ef8d8e",
+      "bytes": 802
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/focused-green.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/focused-green.log",
+      "sha256": "8099fef08e1d49fe0eacfd1b002e7022c7f26c553c4194218690d54ae075940a",
+      "bytes": 102
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/focused-red.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/focused-red.json",
+      "sha256": "ffeea5922d442bb92ec9837c591af324cabd08422456eedd35af3d887b8ac29a",
+      "bytes": 1058
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/focused-red.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/focused-red.log",
+      "sha256": "3f54258e15c0a11adb25cd25e97b63e7940b72019938bfbe5bdce484524e65c3",
+      "bytes": 5234
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/format-token-equivalence.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/format-token-equivalence.json",
+      "sha256": "360e1825b6c39280d3be7b3e180db622fa9bedcb3b9335d79f5d6994319988d0",
+      "bytes": 513
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/formatting-check.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/formatting-check.json",
+      "sha256": "9bb1db48c34c9721a1fa9b8de23762c3e15b66aa018eac559b71dc0476a8e825",
+      "bytes": 869
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/formatting-check.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/formatting-check.log",
+      "sha256": "88edd8fe0bce9667b4846ee9b6656f4aeb72e4dc35e572520026c0b8c4e95a15",
+      "bytes": 158
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/independent-review.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/independent-review.json",
+      "sha256": "68bff4408e64f7864e87dc64f9a17ccc6404e6d29af68607a2446a5fcf13cc7c",
+      "bytes": 6260
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/red-source-manifest.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/red-source-manifest.json",
+      "sha256": "4f999e43498fc9b8933125e09b1c35705acced12539744c19957d67605e486e2",
+      "bytes": 702
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/root-format.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/root-format.json",
+      "sha256": "298ce3c090275b50615a3d2b726efddd3d88b78d9dd9d9ad1657e496f2d9f463",
+      "bytes": 1906
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/root-format.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/root-format.log",
+      "sha256": "a289f5494e0be0174cd115d1927878d5a4b6404e4d5f6c047449761d27eb7333",
+      "bytes": 261
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/root-lint.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/root-lint.json",
+      "sha256": "ed067b0625b9d42ff3c7730d5692cf58a8930bcb711c32cd16cd0419a7f67c8d",
+      "bytes": 1248
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/root-lint.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/root-lint.log",
+      "sha256": "69bd0ae21d30365485491e3739308647130560ee005d80ea6758774e648d8d58",
+      "bytes": 359
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/shared-test-support-files-v1.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/shared-test-support-files-v1.json",
+      "sha256": "cb9ecb3d8faa5fc4edf5ee314de12ea710932032c3636f3f6ffde261a6bc9ee1",
+      "bytes": 23505
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/shared-test-support-files.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/shared-test-support-files.json",
+      "sha256": "ea72fa5624e8ae41c843e17a7af32f3d90e18c4755ec205d23f26341aba07822",
+      "bytes": 23498
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/shared-test-support-manifest-v1.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/shared-test-support-manifest-v1.json",
+      "sha256": "10aadabea00ec9432cc17c7785158ea06f4edcaf4403a70240f9a020261c2cf7",
+      "bytes": 2649
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/shared-test-support-manifest.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/shared-test-support-manifest.json",
+      "sha256": "1d19e6852607c85b99666d8e20d33b8a8829d8bec7ff3f19edd8dad4ff067e6e",
+      "bytes": 3002
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/shared-test-support-v1.patch",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/shared-test-support-v1.patch",
+      "sha256": "ec9e285c7bb5bcef07d2cb396842a2611f1796c257d13bfbc124698df48e55e1",
+      "bytes": 9367
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/shared-test-support.patch",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/shared-test-support.patch",
+      "sha256": "ecbf6fecad5263e509d909acbf1e348ace5afa36b5c752360c2929b593482488",
+      "bytes": 9360
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/support-green.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/support-green.json",
+      "sha256": "fc0050a038f56a48292d90abef70a306a1e8a84caa3bb9c9962d09d06f76bc64",
+      "bytes": 678
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/support-green.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/support-green.log",
+      "sha256": "94a5ea7d8f7724764b86e5121940fa90b4814cf0065d19030ed7c6eccc0ed92f",
+      "bytes": 274
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/support-red.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/support-red.json",
+      "sha256": "e1405135ad38e1a123604dec29de39ccee9e8da27b5ab769b4fc39634d2a3c3d",
+      "bytes": 679
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/unit-shim/support-red.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/unit-shim/support-red.log",
+      "sha256": "2f879240bba95c42cc02a5d8cf1621a905a6e23c9952ee8c378dd017c38d571d",
+      "bytes": 3159
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/independent-protocol-review/hashes.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/independent-protocol-review/hashes.json",
+      "sha256": "cd9010c61b358c24120050c72e151730ed3b008fbd9c0aeebb41564b3a1f4563",
+      "bytes": 23266
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/independent-protocol-review/review.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/actual-layout-provider2/independent-protocol-review/review.json",
+      "sha256": "b29150cf0ce9d884fe7851dba4f59fb2819bba3c156823170fe85f0b7f0231b9",
+      "bytes": 10931
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/catalog.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/catalog.json",
+      "sha256": "4c76ae9482a2842c517ac2848c9ff1f024ad5a12f3c7e9fffe2bbf4b149539bf",
+      "bytes": 526
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/catalog.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/catalog.log",
+      "sha256": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+      "bytes": 53
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/check-pages.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/check-pages.json",
+      "sha256": "0bf34ff51692e5364f6543b2c06958aedc0f8e7f2de1f7c9b309b0c2daf2074a",
+      "bytes": 552
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/check-pages.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/check-pages.log",
+      "sha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "bytes": 80
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/contract.patch",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/contract.patch",
+      "sha256": "97fd19317490f29c6e7263ec1a64a0865c4fa62b1e489871e3d6a9de1cc43c04",
+      "bytes": 12129
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-contract-green.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-contract-green.json",
+      "sha256": "7eae184372ceb8fcab7dbf5700033d487c7e81da837d3fb023c9e0708fec5a10",
+      "bytes": 635
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-contract-green.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-contract-green.log",
+      "sha256": "165953f6c22dafdec00c0f7911d1e5571a49eab4ea6bcea335736b3469f1c73e",
+      "bytes": 1907
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-contract.patch",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-contract.patch",
+      "sha256": "75a1cee46c60036e765ee44b9e8e0c098f83b4a8323c14e1b3837ba95deb754f",
+      "bytes": 12575
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-format-check.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-format-check.json",
+      "sha256": "6d9d239e00c413b81d3744f2f6c1aa223e450aa65afd9891263ab53a79cee923",
+      "bytes": 660
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-format-check.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-format-check.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-pages-check.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-pages-check.json",
+      "sha256": "d5d1c33757c7acecad142ad59b146af6870615e7a80b9058e94ad74534569ecb",
+      "bytes": 593
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-pages-check.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-pages-check.log",
+      "sha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "bytes": 80
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/final-source-binding.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/final-source-binding.json",
+      "sha256": "5f383a0f5a65b37dd96d6d2b47e93e49ae596062c9f2d1c5c7418e36e89ee82f",
+      "bytes": 736
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/generate-pages-corrected.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/generate-pages-corrected.json",
+      "sha256": "0a9dfd7d45b0008d2769468c7349e37a0f3929245d31fd3372d8c304ba6a15c9",
+      "bytes": 553
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/generate-pages-corrected.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/generate-pages-corrected.log",
+      "sha256": "ca41c0edb01f5b09cc120b38bca51ccd55a58fd1d9febaf49d0fc72bffa12510",
+      "bytes": 115
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/generate-pages.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/generate-pages.json",
+      "sha256": "a4077d8048fe861a09fdaa5bdb83da444955383b3bead56675cc9e4b65dbddc5",
+      "bytes": 539
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/generate-pages.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/generate-pages.log",
+      "sha256": "92f54dab56d334c881c1bf6e47f4a2dae1f78a175fe84f625c3e5d661fdd399e",
+      "bytes": 149
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/green.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/green.json",
+      "sha256": "5a7fb5b7bd5ce17730b40b1cd044b2bfd11fb581a4714599b457894533d738eb",
+      "bytes": 596
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/green.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/green.log",
+      "sha256": "514dbec327d23dedcaf9ada06e3fb3b7e6b4cf1d866c316eeeff70cc6c27986c",
+      "bytes": 1907
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/guards.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/guards.json",
+      "sha256": "87ca0290c838fa8805c46949e7a73bb0a4188172704392a99dfe113f9c5468c8",
+      "bytes": 344
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-contract-review.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/independent-contract-review.json",
+      "sha256": "4351612ea12f311dad9a3427f2e2d039cc2920570ce639a1ecca5f6b495f5908",
+      "bytes": 6157
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-final-review.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/independent-final-review.json",
+      "sha256": "c68e5716f4eabbe95cb1489c3cae758a0d825e0de0d50b1e3329f514d13cfc53",
+      "bytes": 2744
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/pending-request.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/pending-request.json",
+      "sha256": "12e4c1a63397c0fc9dcb3ee61309f3494f0e854de5579d21230dd1d5a6a1df20",
+      "bytes": 611
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/pending-request.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/pending-request.log",
+      "sha256": "3f13e3d9d88a545a75c4c1d0022dc1bb245f0832e3dce2d867937e3770363a4e",
+      "bytes": 183
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/red.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/red.json",
+      "sha256": "ee9e9683e8493ac3495c4b696834011d71e5020ebd06b6f6e1837b331538ec7c",
+      "bytes": 596
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/red.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/red.log",
+      "sha256": "57eb6e95cd0493dcecf561290af7eda46f8727fc20dcc63d2533f81020682260",
+      "bytes": 13918
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/wording-pages.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/wording-pages.json",
+      "sha256": "f65ba3bea3c4416e3059cdff74ce49b27a15cd254e277bd1ce6051135d38c491",
+      "bytes": 592
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/wording-pages.log",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/wording-pages.log",
+      "sha256": "ca41c0edb01f5b09cc120b38bca51ccd55a58fd1d9febaf49d0fc72bffa12510",
+      "bytes": 115
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/wording-review-addendum.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/structural-svg-contract-repair/wording-review-addendum.json",
+      "sha256": "4dbda1423f70eb447637983bef29d9e84e9c184872309c0ba86a3a18f7941453",
+      "bytes": 4057
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/pr7-external-receiving-20270102/independent-observation.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/pr7-external-receiving-20270102/independent-observation.json",
+      "sha256": "17399857099ecc14d0cd69b396886914828ee6e93d42194930cbd3a2980ae382",
+      "bytes": 3295
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/pr7-external-receiving-20270102/deletion-transition.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/pr7-external-receiving-20270102/deletion-transition.json",
+      "sha256": "f0a3b36d3f086fc9344d0955b3b4dd072f56b037e7e7e783a5dc1c38256907b4",
+      "bytes": 2598
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357734/independent-outcome.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/usecase-hosted/53265357734/independent-outcome.json",
+      "sha256": "652cb553be268c34e18988a375a8090dc219abfc5b5d6774f206b8f3828f6595",
+      "bytes": 17730
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53265357758/failure.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/usecase-hosted/53265357758/failure.json",
+      "sha256": "9f60eb0d964371848ee5dccb4b5bfab79c001d7e31e9abc6bc1b73cd159742c7",
+      "bytes": 1923
+    },
+    {
+      "source": "/workspace/scratch/3ba0dbd6c5e0/evidence/receiving-event-register.json",
+      "retainedPath": "conductor/acceptance/usecase-receiving-20270102/layout-attempt-2-continuation/receiving-event-register.json",
+      "sha256": "9fb27e10b7204fb40581a096129e9bb5092c2eed35869dd0087d33d274e27595",
+      "bytes": 7144
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "purpose": "Focused structural SVG support development regression; not native acceptance",
+  "argv": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--config",
+    "/workspace/scratch/3ba0dbd6c5e0/mermaid-receiving/.prettierrc.json",
+    "--check",
+    "packages/mermaid/src/tests/structuralSvg.ts",
+    "packages/mermaid/src/tests/structuralSvg.spec.ts",
+    "packages/examples/src/example.spec.ts",
+    "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+  ],
+  "cwd": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/diagnostic-workspace",
+  "startedAt": "2027-01-02T07:45:45.142526+00:00",
+  "completedAt": "2027-01-02T07:45:46.629594+00:00",
+  "elapsedSeconds": 1.4870687530055875,
+  "exitCode": 1,
+  "timedOut": false,
+  "logSha256": "88edd8fe0bce9667b4846ee9b6656f4aeb72e4dc35e572520026c0b8c4e95a15"
+}

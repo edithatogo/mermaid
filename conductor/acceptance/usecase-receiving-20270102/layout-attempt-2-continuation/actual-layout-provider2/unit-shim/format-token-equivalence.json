@@ -1,0 +1,10 @@
+{
+  "recordedAt": "2027-01-02T07:48:20.611Z",
+  "originalSha256": "c3480b265e218d6e8e5da65217d23bd08fd0c636a07070c89485f918a32a5dc3",
+  "formattedSha256": "f0c6226c346f1cbcb01f274c6ad52a5df9d0585ece66cdd0759d5b4e2561013a",
+  "lexicalTokensIdentical": true,
+  "tokenSha256": "575d2a611029f2e14e020d96943564dd3d91f8fa5de6c3d81d425fdcfaa3e75b",
+  "method": "TypeScript scanner with trivia skipped; token kinds and exact token text compared.",
+  "rootFormatReceipt": "root-format.json",
+  "nativeAcceptance": false
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "scripts/generate-task-pages.py",
+    "--root",
+    ".",
+    "--check"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.196499629993923,
+  "recordedAt": "2027-01-02T07:40:12.120414+00:00",
+  "logSha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+  "catalogSha256": "551b1633773a8c64d7fa0d2c4510e7bb9ee554e7dc9da289207461987da81ea8",
+  "testSha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+  "scope": "Task-contract wiring regression only; no production acceptance"
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "reviewedAt": "2027-01-02T07:49:35.740293+00:00",
+  "baseCommit": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "verdict": "approve-contract-source-for-hosted-validation",
+  "productionAcceptanceClaimed": false,
+  "files": [
+    {
+      "path": "conductor/task-catalog.json",
+      "baseSha256": "d64c9c55eac35f66644ac485dbbdd254972678a63b075f756056801ef3da5d48",
+      "reviewedSha256": "6b76bccc8fa9e55782481443bbaa52fe2fbe097e4bd5bc5b8259f9f05334bae1"
+    },
+    {
+      "path": "conductor/tasks/T03-09.md",
+      "baseSha256": "fa65dee2a6cd64510e2385eccc8944110661dc99dc7c1c60081f5415907ce5b4",
+      "reviewedSha256": "2e4d9829f48d8cdec64e9eea521a3478c01588882eb7838e4c3fe3e174e1c00e"
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "baseSha256": "2fa75690ff196ec0aa9706f2478dcacce2364e4b15589fbcdadfe0fc29670842",
+      "reviewedSha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5"
+    }
+  ],
+  "taskContractSha256": "e99e8123ffb304d387a9b40301ef3c91a401eb47737f3e32fb6f79b1be27b329",
+  "changedTaskIds": [
+    "T03-09"
+  ],
+  "otherTaskObjectsPreserved": 41,
+  "original30InfrastructureTaskObjectsPreserved": true,
+  "allNineVerifyCommandsRetainedInOrder": true,
+  "onlyVerifyArgumentAdded": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+  "testFirstAndDependenciesUnchanged": true,
+  "positiveExecutedTestsAndNoSkipGuardPreserved": true,
+  "all42GeneratedPagesMatch": true,
+  "sourceReceiptCompleteness": {
+    "allFourNewOwnershipPathsAlsoInputs": true,
+    "historicalRedAndGreenSameTestBytes": true,
+    "historicalRedUsesExactBaseCatalog": true,
+    "historicalGreenCatalogRecoveredExactlyByRecordedHash": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/catalog-before-format.json",
+    "normalizedCurrentChecks": [
+      "10 production-target contract tests pass",
+      "catalogue validation passes for42 tasks",
+      "generated-page check passes for42 tasks"
+    ],
+    "currentSourceHashesStableAcrossAllThreeChecks": true
+  },
+  "retainedFailures": [
+    "Original RED: five failures in new wiring regression",
+    "Original page-generation command exit2 for missing --check/--write",
+    "Independent first source-binding check rejected pre-format GREEN hash as current bytes; corrected by preserved exact historical catalogue plus fresh current-byte receipts"
+  ],
+  "receipts": [
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/red.json",
+      "sha256": "ee9e9683e8493ac3495c4b696834011d71e5020ebd06b6f6e1837b331538ec7c",
+      "logSha256": "57eb6e95cd0493dcecf561290af7eda46f8727fc20dcc63d2533f81020682260",
+      "exitCode": 1
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/green.json",
+      "sha256": "5a7fb5b7bd5ce17730b40b1cd044b2bfd11fb581a4714599b457894533d738eb",
+      "logSha256": "514dbec327d23dedcaf9ada06e3fb3b7e6b4cf1d866c316eeeff70cc6c27986c",
+      "exitCode": 0
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/catalog.json",
+      "sha256": "4c76ae9482a2842c517ac2848c9ff1f024ad5a12f3c7e9fffe2bbf4b149539bf",
+      "logSha256": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+      "exitCode": 0
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/generate-pages.json",
+      "sha256": "a4077d8048fe861a09fdaa5bdb83da444955383b3bead56675cc9e4b65dbddc5",
+      "logSha256": "92f54dab56d334c881c1bf6e47f4a2dae1f78a175fe84f625c3e5d661fdd399e",
+      "exitCode": 2
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/generate-pages-corrected.json",
+      "sha256": "0a9dfd7d45b0008d2769468c7349e37a0f3929245d31fd3372d8c304ba6a15c9",
+      "logSha256": "ca41c0edb01f5b09cc120b38bca51ccd55a58fd1d9febaf49d0fc72bffa12510",
+      "exitCode": 0
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/check-pages.json",
+      "sha256": "0bf34ff51692e5364f6543b2c06958aedc0f8e7f2de1f7c9b309b0c2daf2074a",
+      "logSha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "exitCode": 0
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/current-green.json",
+      "sha256": "98e20a8fc70f9d8e642d728bfe2af75a4231c7b557e5353daaf83d68f8701a01",
+      "logSha256": "b6233819058d89548ed5d70880ebd3bc8b32d5f464b3217ce9f2335c36221098",
+      "exitCode": 0
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/current-catalog.json",
+      "sha256": "ea9feb92c064ebcc6d31a640438085764e3b7a69a985219a458e5501e803430d",
+      "logSha256": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+      "exitCode": 0
+    },
+    {
+      "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/current-pages.json",
+      "sha256": "21db737e1fa0521bc31ed9d1fc5805e7ab60c6e252ec72fce2c625c1790ecf0b",
+      "logSha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "exitCode": 0
+    }
+  ],
+  "resolvedFinding": {
+    "id": "STRUCTURAL_SVG_CONTRACT_REVIEW_001",
+    "description": "Initial GREEN bound pre-format catalogue bytes, while current bytes were normalized.",
+    "resolution": "Preserved original receipt; recovered exact pre-format bytes matching551b1633; independent current-byte checks all passed against6b76bccc."
+  },
+  "openFindings": [],
+  "remainingAcceptance": [
+    "Shared shim source review is separate. Its three helper tests cannot establish original integration-test or browser acceptance.",
+    "Fresh T03-09 task receipts must bind this revised task digest and every newly declared input/output.",
+    "T03-10 real Chromium, caption/docs, geometry, accessibility, security and bundle requirements remain unchanged."
+  ],
+  "sourceEdits": false,
+  "gitWrites": false,
+  "browserOrBroadTestReruns": false
+}

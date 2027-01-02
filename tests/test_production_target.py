@@ -42,6 +42,23 @@ class ProductionTargetTests(unittest.TestCase):
         self.assertIn(factory_suite, task['testFirst'])
         self.assertIn(task['testFirst'], task['requireTestsRunFor'])
 
+    def test_renderer_receipts_bind_and_exercise_structural_svg_test_support(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-09')
+        support = 'packages/mermaid/src/tests/structuralSvg.ts'
+        support_test = 'packages/mermaid/src/tests/structuralSvg.spec.ts'
+        examples = 'packages/examples/src/example.spec.ts'
+        unique_ids = 'packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts'
+        for source in (support, support_test, examples, unique_ids):
+            with self.subTest(source=source):
+                self.assertIn(source, task['inputs'])
+                self.assertIn(source, task['writes'])
+        integration = next(command for command in task['verify'] if examples in command)
+        for source in (support_test, examples, unique_ids):
+            self.assertIn(source, integration)
+        self.assertIn(integration, task['requireTestsRunFor'])
+        self.assertIn('--maxWorkers=1', integration)
+
     def test_existing_independent_production_examples_are_receipt_inputs(self):
         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
         task = next(task for task in tasks if task['id'] == 'T03-10')

@@ -1,10 +1,12 @@
 import mermaid from 'mermaid';
 import { diagramData } from './index.js';
+import { installStructuralSvgMocks } from '../../mermaid/src/tests/structuralSvg.js';
 const originalGetBBox = Object.getOwnPropertyDescriptor(SVGElement.prototype, 'getBBox');
 const originalGetComputedTextLength = Object.getOwnPropertyDescriptor(
   SVGElement.prototype,
   'getComputedTextLength'
 );
+let restoreStructuralSvg: (() => void) | undefined;
 
 describe('examples', () => {
   it('registers each example diagram exactly once', () => {
@@ -15,6 +17,7 @@ describe('examples', () => {
   beforeAll(async () => {
     // To trigger the diagram registration
     await mermaid.registerExternalDiagrams([]);
+    restoreStructuralSvg = installStructuralSvgMocks(window);
     Object.defineProperty(SVGElement.prototype, 'getBBox', {
       configurable: true,
       value: () => ({ x: 0, y: 0, width: 200, height: 100 }),
@@ -26,6 +29,7 @@ describe('examples', () => {
   });
 
   afterAll(() => {
+    restoreStructuralSvg?.();
     if (originalGetBBox) {
       Object.defineProperty(SVGElement.prototype, 'getBBox', originalGetBBox);
     } else {

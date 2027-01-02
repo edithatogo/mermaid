@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-02T07:35:15.089860+00:00",
+  "base": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "workspace": "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-layout-provider2/diagnostic-workspace",
+  "productOverlayFiles": 27,
+  "dependencies": "Existing mermaid-usecase dependency and parser artifact links; no dependency installation or build.",
+  "examplePackageEntry": "/workspace/scratch/3ba0dbd6c5e0/mermaid-layout-provider/conductor/.runtime/actual-layout-provider/final2/chunks/mermaid.esm.min.mjs",
+  "examplePackageEntrySha256": "08df8f0902dea9ed84c81d5235c4cc179aed424d6a70db6db0a4e1355669698a",
+  "limitations": "Isolated development config retains real schema/Jison plugins and unchanged targeted test sources. It omits the full-workspace TypeScript Rollup plugin; native build/typechecks and full Unit remain required. Examples import the exact retained final2 release runtime via a package-entry symlink; multi-diagram imports physical staged product source. No production functions are replaced."
+}

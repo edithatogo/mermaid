@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "reviewedAt": "2027-01-02T07:55:04.634133+00:00",
+  "verdict": "approve-shared-shim-source-for-hosted-validation",
+  "productionAcceptanceClaimed": false,
+  "baseCommit": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "patchSha256": "ecbf6fecad5263e509d909acbf1e348ace5afa36b5c752360c2929b593482488",
+  "manifestSha256": "1d19e6852607c85b99666d8e20d33b8a8829d8bec7ff3f19edd8dad4ff067e6e",
+  "files": [
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.ts",
+      "previousSha256": null,
+      "sha256": "f0c6226c346f1cbcb01f274c6ad52a5df9d0585ece66cdd0759d5b4e2561013a",
+      "bytes": 2601,
+      "receivingBytesMatch": true
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+      "previousSha256": null,
+      "sha256": "3df7603ae7f7ba3898779d28c83c80b229a74325df0b3e89c833d1948213641a",
+      "bytes": 3308,
+      "receivingBytesMatch": true
+    },
+    {
+      "path": "packages/examples/src/example.spec.ts",
+      "previousSha256": "e90ce12a73c5d1612e2e8c74860fe868cd1b560c57d3059ae46d1451413ec61b",
+      "sha256": "f46d774997dd6e370bd8dde66195746a80aaca199eaaa214b0693b2f54d7657b",
+      "bytes": 3945,
+      "receivingBytesMatch": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "previousSha256": "1485e935f76fca41f7d9a8516a4f596ed7b77396be90bbc0de63729f3213d462",
+      "sha256": "0cda5a5321011491ddce0a163bfbac8e10e248380927ac3d1043c3329c193c1a",
+      "bytes": 11649,
+      "receivingBytesMatch": true
+    }
+  ],
+  "existingIntegrationSources": [
+    {
+      "path": "packages/examples/src/example.spec.ts",
+      "allOriginalLinesPreservedInOrder": true,
+      "oldLines": 105,
+      "newLines": 109,
+      "deletedOrReplacedOriginalLines": 0
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "allOriginalLinesPreservedInOrder": true,
+      "oldLines": 392,
+      "newLines": 396,
+      "deletedOrReplacedOriginalLines": 0
+    }
+  ],
+  "findings": [],
+  "assessment": [
+    "Only the test helper/spec and two existing integration setup/cleanup sites change. All original integration-source lines and assertions remain in order.",
+    "Missing SVG methods are installed only in the selected prototype; existing functions are preserved. Cleanup restores exact captured descriptors or deletes newly introduced properties and is idempotent.",
+    "The computed-style wrapper retains explicit values including none and zero opacity, binds declaration methods correctly, and restores the original getter.",
+    "The two call sites are serial and use afterAll/finally cleanup. No catches suppress native rendering failures.",
+    "Identity transforms and unit-circle methods are explicit structural JSDOM stand-ins. Imports are confined to test files; no production geometry fallback or browser threshold change is introduced."
+  ],
+  "supportTdd": {
+    "redTests": 3,
+    "greenTests": 3,
+    "sameTestBytes": true,
+    "redSourceBytesRetainedAndVerified": true,
+    "coverage": [
+      "Realm-limited missing SVG methods and descriptor restoration",
+      "Existing implementation preserved",
+      "Computed defaults, explicit paint and global getter restoration"
+    ]
+  },
+  "formatting": {
+    "preformatHelperSha256": "c3480b265e218d6e8e5da65217d23bd08fd0c636a07070c89485f918a32a5dc3",
+    "finalHelperSha256": "f0c6226c346f1cbcb01f274c6ad52a5df9d0585ece66cdd0759d5b4e2561013a",
+    "independentExactLineWrapOnlyCheck": true,
+    "authorNonTriviaTokenSha256": "575d2a611029f2e14e020d96943564dd3d91f8fa5de6c3d81d425fdcfaa3e75b",
+    "originalBytesRetained": true
+  },
+  "receipts": [
+    {
+      "name": "support-red",
+      "sha256": "e1405135ad38e1a123604dec29de39ccee9e8da27b5ab769b4fc39634d2a3c3d",
+      "logSha256": "2f879240bba95c42cc02a5d8cf1621a905a6e23c9952ee8c378dd017c38d571d",
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 5.3748008539987495
+    },
+    {
+      "name": "support-green",
+      "sha256": "fc0050a038f56a48292d90abef70a306a1e8a84caa3bb9c9962d09d06f76bc64",
+      "logSha256": "94a5ea7d8f7724764b86e5121940fa90b4814cf0065d19030ed7c6eccc0ed92f",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 4.055390836998413
+    },
+    {
+      "name": "focused-red",
+      "sha256": "ffeea5922d442bb92ec9837c591af324cabd08422456eedd35af3d887b8ac29a",
+      "logSha256": "3f54258e15c0a11adb25cd25e97b63e7940b72019938bfbe5bdce484524e65c3",
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 34.046641710003314
+    },
+    {
+      "name": "focused-green",
+      "sha256": "1750680cdf7172cc58ef47fb5c1ca1dc5936b48b30b5076905f3fffff7ef8d8e",
+      "logSha256": "8099fef08e1d49fe0eacfd1b002e7022c7f26c553c4194218690d54ae075940a",
+      "exitCode": -9,
+      "timedOut": false,
+      "elapsedSeconds": 33.34834355599742
+    },
+    {
+      "name": "formatting-check",
+      "sha256": "9bb1db48c34c9721a1fa9b8de23762c3e15b66aa018eac559b71dc0476a8e825",
+      "logSha256": "88edd8fe0bce9667b4846ee9b6656f4aeb72e4dc35e572520026c0b8c4e95a15",
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 1.4870687530055875
+    },
+    {
+      "name": "root-format",
+      "sha256": "298ce3c090275b50615a3d2b726efddd3d88b78d9dd9d9ad1657e496f2d9f463",
+      "logSha256": "a289f5494e0be0174cd115d1927878d5a4b6404e4d5f6c047449761d27eb7333",
+      "exitCode": 0,
+      "timedOut": null,
+      "elapsedSeconds": 1.756916074999026
+    },
+    {
+      "name": "root-lint",
+      "sha256": "ed067b0625b9d42ff3c7730d5692cf58a8930bcb711c32cd16cd0419a7f67c8d",
+      "logSha256": "69bd0ae21d30365485491e3739308647130560ee005d80ea6758774e648d8d58",
+      "exitCode": -9,
+      "timedOut": null,
+      "elapsedSeconds": 49.509768329997314
+    }
+  ],
+  "unresolvedAcceptance": [
+    "Original native four integration tests need GREEN on final source; focused local attempt was externally SIGKILLed before verdict.",
+    "Native lint remains required; scoped local ESLint exited -9 without a verdict.",
+    "Full task/provider/Chromium/receiving acceptance remains separate."
+  ],
+  "sourceEdits": false,
+  "gitWrites": false,
+  "nativeOrBrowserTestsRerun": false
+}

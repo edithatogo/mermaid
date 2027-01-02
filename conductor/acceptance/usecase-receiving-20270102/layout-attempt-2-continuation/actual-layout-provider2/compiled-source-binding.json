@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T07:18:00.370370+00:00",
+  "kind": "Read-only compiled source identity check against retained actual release capture",
+  "capturedInputManifestSha256": "8a7015b0217bcb6ccc837485d7d7a8caa72cb8abfbc8a465eee52c59e28e27e7",
+  "sourceManifestSha256": "8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+  "compiledProposalFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "capturedKey": "src/diagrams/usecase/usecaseAttachments.ts",
+      "sha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "bytes": 11393
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "capturedKey": "src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+      "bytes": 13986
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+      "capturedKey": "src/diagrams/usecase/usecaseRenderer.ts",
+      "sha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+      "bytes": 19155
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+      "capturedKey": "src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+      "sha256": "515f8a4d9dc2fccca26af591ef0b24969de88d1a2f4ab308616319ba4517bc9c",
+      "bytes": 3096
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+      "capturedKey": "src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+      "sha256": "a1b17fb2dade291768ab41fdf314e692bae1acf71e68db9e4b8a831e89f0ed7d",
+      "bytes": 1098
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+      "capturedKey": "src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+      "sha256": "32d661fea144c7560600037013610a6d44ebc71bc5f909ad40ebee3c95b63721",
+      "bytes": 2437
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+      "capturedKey": "src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+      "sha256": "56db545fc12b6f4ec282aae13b9a6c3ff029727b13b8a76fcab694a48a0929f9",
+      "bytes": 5222
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+      "capturedKey": "src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+      "sha256": "93add3941ddb3b7d99f01fab6092e2b4a3804c7e5f02f45c584961520111eec6",
+      "bytes": 2759
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+      "capturedKey": "src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+      "sha256": "766742905b9c66f888a5d23ccd590799d971cde22baa5a51689142b04c325b29",
+      "bytes": 6394
+    }
+  ],
+  "outsideReleaseBuild": [
+    "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+    "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+    "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+    "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+    "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+    "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts"
+  ],
+  "phaseAcceptance": false,
+  "limitation": "The retained build belongs to the earlier development source capture. Fresh ordered native acceptance builds the newly applied proposal at the current request checkpoint.",
+  "setupFailurePreserved": {
+    "type": "SyntaxError",
+    "description": "Initial inline read-only verifier had one unmatched parenthesis before execution; corrected verifier succeeded. No source was written by the failed call."
+  }
+}

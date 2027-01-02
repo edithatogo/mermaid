@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/workflow_review",
+  "reviewedAt": "2027-01-02T07:56:39.335374+00:00",
+  "taskId": "T03-09",
+  "findingId": "STRUCTURAL_SVG_CONTRACT_REVIEW_002",
+  "status": "resolved",
+  "verdict": "approve-final-contract-wording-for-hosted-validation",
+  "originalFinding": "The blanket unchanged shared-shape-test wording was inaccurate for the bounded replacement of an unpainted rectangle intersection expectation.",
+  "resolution": "Current text explicitly preserves native variant/footprint coverage, retains footprint/dimension checks, authorizes the bounded painted-glyph intersection correction, and requires the full shared-shape suite plus actual Chromium in T03-10.",
+  "onlyTaskFieldChangedSincePriorReview": "description",
+  "allOther41TaskObjectsPreserved": true,
+  "allCommandsDependenciesOwnershipAndThresholdsUnchangedSincePriorReview": true,
+  "shapeSourceBeforeSha256": "d1d666f1c825923c5fe639af9eb482e7aa90b5b4223278f26adaad9afdea49f9",
+  "shapeSourceAfterSha256": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8",
+  "oldShapeCounts": {
+    "expectCalls": 71,
+    "itCalls": 12,
+    "itEachCalls": 1
+  },
+  "newShapeCounts": {
+    "expectCalls": 96,
+    "itCalls": 14,
+    "itEachCalls": 4
+  },
+  "semanticEvidence": "The four actor variants and equal measured footprints remain tested. The prior rectangle equality is replaced with four-direction glyph paint checks, expected-coordinate tolerances and painted/unpainted checks adjacent to the intersection. Counts inventory the change; real Chromium remains required.",
+  "finalFiles": [
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "7aa9d71effa5a4f6a9740f23b662d79256a73841bd580203c25d69737ad65bc5",
+      "retainedAt": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/final-source/conductor/task-catalog.json"
+    },
+    {
+      "path": "conductor/tasks/T03-09.md",
+      "sha256": "e306b15ff64ce61b869c572b6ed6a5684d8933dc7ded0919a06265ebcd87f76d",
+      "retainedAt": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/final-source/conductor/tasks/T03-09.md"
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+      "retainedAt": "/workspace/scratch/3ba0dbd6c5e0/evidence/structural-svg-contract-repair/independent-review/final-source/tests/test_production_target.py"
+    }
+  ],
+  "taskContractSha256": "79b0ee9ebe0d5cbbf2106dbf412c7e78b8ebd0d8be74a515abec5eef1b846323",
+  "finalSourceReceipts": [
+    {
+      "name": "wording-pages",
+      "sha256": "f65ba3bea3c4416e3059cdff74ce49b27a15cd254e277bd1ce6051135d38c491",
+      "logSha256": "ca41c0edb01f5b09cc120b38bca51ccd55a58fd1d9febaf49d0fc72bffa12510",
+      "exitCode": 0
+    },
+    {
+      "name": "final-contract-green",
+      "sha256": "7eae184372ceb8fcab7dbf5700033d487c7e81da837d3fb023c9e0708fec5a10",
+      "logSha256": "165953f6c22dafdec00c0f7911d1e5571a49eab4ea6bcea335736b3469f1c73e",
+      "exitCode": 0
+    },
+    {
+      "name": "final-pages-check",
+      "sha256": "d5d1c33757c7acecad142ad59b146af6870615e7a80b9058e94ad74534569ecb",
+      "logSha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "exitCode": 0
+    },
+    {
+      "name": "final-format-check",
+      "sha256": "6d9d239e00c413b81d3744f2f6c1aa223e450aa65afd9891263ab53a79cee923",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "exitCode": 0
+    },
+    {
+      "name": "pending-request",
+      "sha256": "12e4c1a63397c0fc9dcb3ee61309f3494f0e854de5579d21230dd1d5a6a1df20",
+      "logSha256": "3f13e3d9d88a545a75c4c1d0022dc1bb245f0832e3dce2d867937e3770363a4e",
+      "exitCode": 0
+    }
+  ],
+  "historicalVersionsPreserved": [
+    "independent-review/catalog-before-format.json",
+    "independent-review/catalog-before-wording.json",
+    "independent-review/T03-09-before-wording.md"
+  ],
+  "productionAcceptanceClaimed": false
+}

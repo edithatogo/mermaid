@@ -1,0 +1,235 @@
+diff --git a/packages/mermaid/src/tests/structuralSvg.ts b/packages/mermaid/src/tests/structuralSvg.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/mermaid/src/tests/structuralSvg.ts
+@@ -0,0 +1,76 @@
++interface StructuralSvgWindow {
++  SVGElement: { prototype: SVGElement };
++}
++
++/**
++ * Fill JSDOM's missing SVG APIs for tests of DOM structure and identity only.
++ * The unit-circle path and identity matrix are structural stand-ins, like the
++ * existing getBBox stubs. They are not geometry evidence; browser qualification
++ * must continue to use native SVG measurements without this helper.
++ */
++export const installStructuralSvgMocks = (window: StructuralSvgWindow): (() => void) => {
++  const prototype = window.SVGElement.prototype;
++  const matrix = {
++    a: 1,
++    b: 0,
++    c: 0,
++    d: 1,
++    e: 0,
++    f: 0,
++    inverse: () => matrix,
++    multiply: () => matrix,
++  };
++  const methods = {
++    getScreenCTM: () => matrix,
++    getTotalLength: () => Math.PI * 2,
++    getPointAtLength: (offset: number) => ({ x: Math.cos(offset), y: Math.sin(offset) }),
++    isPointInFill: ({ x, y }: { x: number; y: number }) => Math.hypot(x, y) <= 1,
++    isPointInStroke: ({ x, y }: { x: number; y: number }) => Math.abs(Math.hypot(x, y) - 1) <= 0.1,
++  };
++  const previous = new Map<string, PropertyDescriptor | undefined>();
++  for (const [name, method] of Object.entries(methods)) {
++    if (typeof Reflect.get(prototype, name) !== 'function') {
++      previous.set(name, Object.getOwnPropertyDescriptor(prototype, name));
++      Object.defineProperty(prototype, name, { configurable: true, value: method });
++    }
++  }
++
++  // JSDOM also omits SVG initial computed values. Retain every explicit value,
++  // including transparent paint, and restore the host getter when the test ends.
++  const computed = globalThis.getComputedStyle;
++  const defaults: Record<string, string> = {
++    fill: 'black',
++    stroke: 'none',
++    fillOpacity: '1',
++    strokeOpacity: '1',
++    opacity: '1',
++  };
++  globalThis.getComputedStyle = (element, pseudoElement) => {
++    const style = computed(element, pseudoElement);
++    return new Proxy(style, {
++      get(target, property) {
++        const value = Reflect.get(target, property, target) as unknown;
++        if (value === '' && typeof property === 'string' && property in defaults) {
++          return defaults[property];
++        }
++        return typeof value === 'function' ? value.bind(target) : value;
++      },
++    });
++  };
++
++  let restored = false;
++  return () => {
++    if (restored) {
++      return;
++    }
++    restored = true;
++    for (const [name, descriptor] of previous) {
++      if (descriptor) {
++        Object.defineProperty(prototype, name, descriptor);
++      } else {
++        Reflect.deleteProperty(prototype, name);
++      }
++    }
++    globalThis.getComputedStyle = computed;
++  };
++};
+diff --git a/packages/mermaid/src/tests/structuralSvg.spec.ts b/packages/mermaid/src/tests/structuralSvg.spec.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/mermaid/src/tests/structuralSvg.spec.ts
+@@ -0,0 +1,82 @@
++import { JSDOM } from 'jsdom';
++import { afterEach, beforeEach, describe, expect, it } from 'vitest';
++import { installStructuralSvgMocks } from './structuralSvg.js';
++
++const methods = [
++  'getScreenCTM',
++  'getTotalLength',
++  'getPointAtLength',
++  'isPointInFill',
++  'isPointInStroke',
++] as const;
++
++describe('structural JSDOM SVG support', () => {
++  let dom: JSDOM;
++  let restore: (() => void) | undefined;
++
++  beforeEach(() => {
++    dom = new JSDOM('<svg xmlns="http://www.w3.org/2000/svg"><path/></svg>');
++    restore = undefined;
++  });
++
++  afterEach(() => {
++    restore?.();
++    dom.window.close();
++  });
++
++  it('supplies missing transform and path APIs only in the selected realm and restores them', () => {
++    const prototype = dom.window.SVGElement.prototype;
++    const before = methods.map((name) => Object.getOwnPropertyDescriptor(prototype, name));
++    const other = new JSDOM('<svg xmlns="http://www.w3.org/2000/svg"/>');
++    try {
++      restore = installStructuralSvgMocks(dom.window);
++      const path = dom.window.document.querySelector('path')!;
++      for (const name of methods) {
++        expect(typeof Reflect.get(path, name), name).toBe('function');
++        expect(Reflect.get(other.window.SVGElement.prototype, name), name).toBeUndefined();
++      }
++      const matrix = path.getScreenCTM();
++      expect(matrix?.inverse().multiply(matrix)).toMatchObject({ a: 1, b: 0, c: 0, d: 1 });
++      expect(Number.isFinite(path.getTotalLength())).toBe(true);
++      expect(Number.isFinite(path.getPointAtLength(0).x)).toBe(true);
++      restore();
++      for (const [index, name] of methods.entries()) {
++        expect(Object.getOwnPropertyDescriptor(prototype, name)).toEqual(before[index]);
++      }
++    } finally {
++      other.window.close();
++    }
++  });
++
++  it('preserves an existing geometry implementation and restores its exact descriptor', () => {
++    const prototype = dom.window.SVGElement.prototype;
++    const existing = () => ({ a: 4 });
++    Object.defineProperty(prototype, 'getScreenCTM', { configurable: true, value: existing });
++    const before = Object.getOwnPropertyDescriptor(prototype, 'getScreenCTM');
++    restore = installStructuralSvgMocks(dom.window);
++    expect(Reflect.get(prototype, 'getScreenCTM')).toBe(existing);
++    expect(typeof Reflect.get(prototype, 'getTotalLength')).toBe('function');
++    restore();
++    expect(Object.getOwnPropertyDescriptor(prototype, 'getScreenCTM')).toEqual(before);
++  });
++
++  it('supplies missing SVG computed defaults, retains explicit paint and removes its wrapper', () => {
++    const before = globalThis.getComputedStyle;
++    restore = installStructuralSvgMocks(dom.window);
++    const path = dom.window.document.querySelector('path')!;
++    expect(globalThis.getComputedStyle(path).fillOpacity).toBe('1');
++    expect(globalThis.getComputedStyle(path).strokeOpacity).toBe('1');
++    path.style.fill = 'none';
++    path.style.stroke = 'red';
++    path.style.opacity = '0';
++    path.style.fillOpacity = '0.25';
++    const style = globalThis.getComputedStyle(path);
++    expect(style.fill).toBe('none');
++    expect(style.stroke).toBe('red');
++    expect(style.opacity).toBe('0');
++    expect(style.fillOpacity).toBe('0.25');
++    expect(style.getPropertyValue('fill')).toBe('none');
++    restore();
++    expect(globalThis.getComputedStyle).toBe(before);
++  });
++});
+diff --git a/packages/examples/src/example.spec.ts b/packages/examples/src/example.spec.ts
+--- a/packages/examples/src/example.spec.ts
++++ b/packages/examples/src/example.spec.ts
+@@ -1,10 +1,12 @@
+ import mermaid from 'mermaid';
+ import { diagramData } from './index.js';
++import { installStructuralSvgMocks } from '../../mermaid/src/tests/structuralSvg.js';
+ const originalGetBBox = Object.getOwnPropertyDescriptor(SVGElement.prototype, 'getBBox');
+ const originalGetComputedTextLength = Object.getOwnPropertyDescriptor(
+   SVGElement.prototype,
+   'getComputedTextLength'
+ );
++let restoreStructuralSvg: (() => void) | undefined;
+ 
+ describe('examples', () => {
+   it('registers each example diagram exactly once', () => {
+@@ -15,6 +17,7 @@
+   beforeAll(async () => {
+     // To trigger the diagram registration
+     await mermaid.registerExternalDiagrams([]);
++    restoreStructuralSvg = installStructuralSvgMocks(window);
+     Object.defineProperty(SVGElement.prototype, 'getBBox', {
+       configurable: true,
+       value: () => ({ x: 0, y: 0, width: 200, height: 100 }),
+@@ -26,6 +29,7 @@
+   });
+ 
+   afterAll(() => {
++    restoreStructuralSvg?.();
+     if (originalGetBBox) {
+       Object.defineProperty(SVGElement.prototype, 'getBBox', originalGetBBox);
+     } else {
+diff --git a/packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts b/packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts
+--- a/packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts
++++ b/packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts
+@@ -12,6 +12,7 @@
+ import mermaid from '../mermaid.js';
+ import { mermaidAPI } from '../mermaidAPI.js';
+ import { assertNoDuplicateIds } from '../tests/util.js';
++import { installStructuralSvgMocks } from '../tests/structuralSvg.js';
+ import { detectors } from '../diagram-api/detectType.js';
+ 
+ const DIAGRAMS: Record<string, string> = {
+@@ -250,6 +251,7 @@
+ ): Promise<Element> {
+   const oldWindow = global.window;
+   const oldDocument = global.document;
++  let restoreStructuralSvg: (() => void) | undefined;
+ 
+   try {
+     const dom = new JSDOM(`<html lang="en"><body><div id="container"></div></body></html>`, {
+@@ -260,6 +262,7 @@
+         _window.Element.prototype.getComputedTextLength = () => 50;
+       },
+     });
++    restoreStructuralSvg = installStructuralSvgMocks(dom.window);
+     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     (global as any).window = dom.window;
+     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+@@ -279,6 +282,7 @@
+     assertNoDuplicateIds(container);
+     return container;
+   } finally {
++    restoreStructuralSvg?.();
+     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     (global as any).window = oldWindow;
+     // eslint-disable-next-line @typescript-eslint/no-explicit-any

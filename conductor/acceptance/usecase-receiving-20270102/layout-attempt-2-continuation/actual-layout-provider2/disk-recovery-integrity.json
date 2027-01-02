@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T07:26:21.612723+00:00",
+  "kind": "Post-disk-full integrity check of provider-owned files",
+  "freeBytesAtCheck": 440070144,
+  "validJsonFiles": [
+    {
+      "name": "compiled-source-binding.json",
+      "bytes": 4824,
+      "sha256": "c6150cb05a2c60b6a0af5ec1fec4f69bc87e2cadaf273521d3ad45bd4e6ad850"
+    },
+    {
+      "name": "dispatch.json",
+      "bytes": 1041,
+      "sha256": "a1745b5760389571f70dc8be063865d1af2fd69a6e4580b48a532ac83937f946"
+    },
+    {
+      "name": "native-request-binding.json",
+      "bytes": 581,
+      "sha256": "a3971b860e3b319cf86437e6007bda4ca4b439a5f60a07da1df1433c55805c11"
+    },
+    {
+      "name": "request.json",
+      "bytes": 651727,
+      "sha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7"
+    },
+    {
+      "name": "retained-development-evidence.json",
+      "bytes": 6016,
+      "sha256": "0483cfe5931242ecf858bf36a121d1a4a94aa3ce8238c1682df1931010cf23d2"
+    },
+    {
+      "name": "source-contract-review.json",
+      "bytes": 16492,
+      "sha256": "ad82bd661177810f931e70637595e4f812e58139e2baef1e3f05edfb5cdf336c"
+    },
+    {
+      "name": "source-intake.json",
+      "bytes": 7995,
+      "sha256": "2fb77c86a9b79cb9d608eaee11e52dd4a83ace4115d9841fca63e874330160af"
+    }
+  ],
+  "stagedFilesVerified": 27,
+  "sourceUnchanged": true,
+  "environmentEvents": [
+    {
+      "source": "workflow_review message",
+      "observedAt": "2027-01-02T07:25:15Z",
+      "detail": "Local workspace reached 0 free bytes while full matrix had no completed report."
+    },
+    {
+      "source": "root message",
+      "detail": "About 306 MB restored by moving byte-verified retained evidence ZIPs to separate /tmp with original-path symlinks; no source or captured active bundle discarded."
+    }
+  ],
+  "phaseAcceptance": false
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T07:10:59.992993+00:00",
+  "nativeRunId": 53263191262,
+  "sourceCommit": "d356947f638d79f3aff28328df32d291184fd651",
+  "checkpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+  "track": "diagram_usecase_20270102_78011916",
+  "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+  "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+  "attempt": 2,
+  "requestSource": "Exact native runtime request bytes independently equal the provider-layout-2/request.json Git blob.",
+  "phaseAcceptance": false
+}

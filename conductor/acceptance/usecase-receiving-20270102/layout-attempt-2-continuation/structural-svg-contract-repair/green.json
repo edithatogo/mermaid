@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_production_target.py",
+    "-v"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.31312809199880576,
+  "recordedAt": "2027-01-02T07:39:55.281262+00:00",
+  "logSha256": "514dbec327d23dedcaf9ada06e3fb3b7e6b4cf1d866c316eeeff70cc6c27986c",
+  "catalogSha256": "551b1633773a8c64d7fa0d2c4510e7bb9ee554e7dc9da289207461987da81ea8",
+  "testSha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+  "scope": "Task-contract wiring regression only; no production acceptance"
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "scripts/conductor-task.py",
+    "--check"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.27419875399937155,
+  "recordedAt": "2027-01-02T07:39:55.557461+00:00",
+  "logSha256": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+  "catalogSha256": "551b1633773a8c64d7fa0d2c4510e7bb9ee554e7dc9da289207461987da81ea8",
+  "testSha256": "b6ee5e44f0499cb50ded212623fc57498b15f5fd9a501ca81d0e601efee6bbc5",
+  "scope": "Task-contract wiring regression only; no production acceptance"
+}

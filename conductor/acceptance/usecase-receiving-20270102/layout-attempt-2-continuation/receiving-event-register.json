@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T08:03:35.549125+00:00",
+  "userTimezone": "Australia/Brisbane",
+  "ownerDirective": "Take over all remaining implementation and receiving",
+  "integrationWriter": "/root",
+  "events": [
+    {
+      "event": "Historical source and submodule receiving",
+      "repository": "edithatogo/rcagent",
+      "pr": 383,
+      "qualifiedHead": "af9f5a596a7eb2241ae95be00aba543762f11d0e",
+      "merge": "fba5fb4e60b7c90e3e8930f888af702acb4606a8",
+      "mergedAt": "2027-01-02T05:47:05Z",
+      "nativeQualityRun": 53253662516,
+      "pin": "33247f05f47633f23fcce7fa0c489fc497085911",
+      "branchPruned": true,
+      "scope": "Historical Carepath source and unchanged pedigree/clinical implementation receiving; no Usecase production acceptance."
+    },
+    {
+      "event": "Receiving closeout",
+      "repository": "edithatogo/rcagent",
+      "pr": 387,
+      "qualifiedHead": "3e59cc8ae8696b9e0ecd8e17d04545fb8f7be949",
+      "merge": "207062da57d4df0cab83016afb815945d62142d7",
+      "mergedAt": "2027-01-02T06:25:54Z",
+      "nativeQualityRun": 53257326994,
+      "pin": "33247f05f47633f23fcce7fa0c489fc497085911",
+      "branchPruned": true,
+      "scope": "Six evidence and Conductor-record files; no product changes or new Usecase acceptance."
+    },
+    {
+      "event": "Actual Usecase provider continuation",
+      "repository": "edithatogo/mermaid",
+      "pr": 7,
+      "head": "87bed2012a33df6d880714c8e8eaedc57ee87847",
+      "parents": [
+        "cd257fdd7440ca86484ccd8a1bacdfb578d943fd",
+        "33247f05f47633f23fcce7fa0c489fc497085911"
+      ],
+      "tree": "3d69f455d974ce7823f3c612792b0ab311533738",
+      "providerRequest": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+      "providerResponseSha256": "d404460005cf813a79068b8cf003f9b5acb34b08836d9d664ae71a2aa9577320",
+      "nativeSynthesisRun": 53260706250,
+      "state": "blocked_stale_browser_contract_before_provider_consumption",
+      "productionAcceptance": false,
+      "nativeConclusion": "failure",
+      "checkpoint": "d8846de4859e55897156dcaea3ede9e389fb9ee7",
+      "newLayoutOrQualityPhaseAccepted": false,
+      "fresh39TaskAcceptanceExecuted": false,
+      "nativeArtifactId": 18450497736,
+      "nativeArtifactSha256": "5846b7f09c41e82198308737f9cb1a8a6971184819cef83259db66471fd5961a"
+    },
+    {
+      "event": "Bounded stale request reconciliation prepared",
+      "sourceCheckpoint": "d8846de4859e55897156dcaea3ede9e389fb9ee7",
+      "reason": "Only contracts.browser changed for compound-fill geometry; all49 source preconditions, context, instructions, specification and grammar contract match.",
+      "request": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+      "responseConsumed": false,
+      "oldRequestAndResponseRetained": true,
+      "nextLayoutAttempt": 2,
+      "maximumAttemptsUnchanged": 5,
+      "freshProviderResponseRequired": true,
+      "remotePublished": true,
+      "commit": "d356947f638d79f3aff28328df32d291184fd651",
+      "tree": "541c026ddd6441a3cf0bd8e7ced7399448c89f45",
+      "nativeRunId": 53263191262,
+      "state": "fresh_native_request_pending"
+    },
+    {
+      "event": "Fresh native layout provider checkpoint",
+      "repository": "edithatogo/mermaid",
+      "pr": 7,
+      "nativeRunId": 53263191262,
+      "checkpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+      "tree": "5e8f456c83e85882de148284f602c0e676b1cc87",
+      "requestId": "22fe1e36cb5e47778eb21e5f4598b17c",
+      "requestSha256": "5e42a027a1197dc353ce327ad2b03019b128af797af80b80398b7fe634d1c9f7",
+      "state": "awaiting_provider",
+      "layoutAttempt": 2,
+      "productionAcceptance": false
+    },
+    {
+      "event": "Isolated exact-candidate native diagnostic",
+      "repository": "edithatogo/mermaid",
+      "branch": "conductor/usecase-provider2-qualification-20270102",
+      "head": "733efb8df461ea286e83136c57c8b04cd9862c2c",
+      "tree": "b2faef28ea4b9818f42036bdc6bddbc182784534",
+      "nativeInstalledRun": 53265357734,
+      "nativeUnitRun": 53265357758,
+      "nativeLintRun": 53265357759,
+      "verifiedCount": 34,
+      "taskCount": 36,
+      "originalInfrastructurePassCount": 30,
+      "additionalVerifiedTasks": [
+        "T02-09",
+        "T02-10",
+        "T02-11",
+        "T02-12"
+      ],
+      "failedTasks": [
+        "T03-09"
+      ],
+      "blockedTasks": [
+        "T03-10"
+      ],
+      "failure": "Four unchanged cross-package structural SVG tests require SVG geometry APIs absent in JSDOM. Native command exits1 without timeout.",
+      "browserMatrixExecuted": false,
+      "unitFailed": 4,
+      "unitPassed": 8992,
+      "unitSkipped": 17,
+      "unitTodo": 2,
+      "lintConclusion": "success",
+      "providerInvoked": false,
+      "productionAcceptance": false,
+      "artifactId": 18453580450,
+      "artifactSha256": "2a89c9305bc0ecf887fd5f84ee63a6b733aa2d31e7f064745b8df200dfe8fda0",
+      "independentReceipt": "usecase-hosted/53265357734/independent-outcome.json",
+      "independentReceiptSha256": "652cb553be268c34e18988a375a8090dc219abfc5b5d6774f206b8f3828f6595"
+    },
+    {
+      "kind": "external-awaiting-provider-squash-and-leaf-deletion",
+      "repository": "edithatogo/mermaid",
+      "pullRequest": 7,
+      "receivedCommit": "fde896cb293b7d3fd41e2427086b580703387d96",
+      "originalCheckpoint": "b3805960b3fd2f26939a76a436a5f9f331cc1dd8",
+      "sourceTreesIdentical": true,
+      "productionAcceptance": false,
+      "initiatedByRoot": false,
+      "actorIdentifiedByGitHub": "edithatogo",
+      "actorSessionUnknown": true,
+      "mergedAt": "2027-01-02T07:52:18Z",
+      "deletedAt": "2027-01-02T07:52:48Z",
+      "continuation": "Preserve original checkpoint ancestry and received squash base with a two-parent continuation commit; recreate the deleted original leaf directly at that commit, then execute the unchanged native provider gates before opening another receiving PR.",
+      "evidence": [
+        {
+          "path": "pr7-external-receiving-20270102/independent-observation.json",
+          "sha256": "17399857099ecc14d0cd69b396886914828ee6e93d42194930cbd3a2980ae382"
+        },
+        {
+          "path": "pr7-external-receiving-20270102/deletion-transition.json",
+          "sha256": "f0a3b36d3f086fc9344d0955b3b4dd072f56b037e7e7e783a5dc1c38256907b4"
+        }
+      ]
+    }
+  ],
+  "activeTaskIds": [
+    "T02-09",
+    "T02-10",
+    "T02-11",
+    "T02-12",
+    "T03-09",
+    "T03-10",
+    "T04-07",
+    "T04-08",
+    "T04-09"
+  ],
+  "currentProductionAcceptance": false,
+  "originalInfrastructureTasksPreserved": 30,
+  "overlayOnlyTasksOutsideInstalledScope": [
+    "T04-10",
+    "T04-11",
+    "T04-12"
+  ],
+  "knownRetainedFailures": [
+    {
+      "path": "usecase-candidate4/bundle-audit.json",
+      "finding": "Original candidate exceeded unchanged strict eager growth limit; later lazy extraction passed at\u2212900 then actual provider source at\u2212877."
+    },
+    {
+      "path": "usecase-candidate5/all-gates.json",
+      "finding": "Original valid-fuzz timing observation569.619ms exceeded exclusive15ms; not reproduced in bounded diagnosis, retained failed, no threshold or retry budget changed."
+    }
+  ]
+}

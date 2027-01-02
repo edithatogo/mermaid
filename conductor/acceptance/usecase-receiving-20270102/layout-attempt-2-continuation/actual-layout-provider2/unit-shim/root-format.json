@@ -1,0 +1,52 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "packages/mermaid/src/tests/structuralSvg.ts",
+    "packages/mermaid/src/tests/structuralSvg.spec.ts",
+    "packages/examples/src/example.spec.ts",
+    "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 1.756916074999026,
+  "logSha256": "a289f5494e0be0174cd115d1927878d5a4b6404e4d5f6c047449761d27eb7333",
+  "beforeFiles": [
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.ts",
+      "sha256": "c3480b265e218d6e8e5da65217d23bd08fd0c636a07070c89485f918a32a5dc3"
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+      "sha256": "3df7603ae7f7ba3898779d28c83c80b229a74325df0b3e89c833d1948213641a"
+    },
+    {
+      "path": "packages/examples/src/example.spec.ts",
+      "sha256": "f46d774997dd6e370bd8dde66195746a80aaca199eaaa214b0693b2f54d7657b"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "sha256": "0cda5a5321011491ddce0a163bfbac8e10e248380927ac3d1043c3329c193c1a"
+    }
+  ],
+  "finalFiles": [
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.ts",
+      "sha256": "f0c6226c346f1cbcb01f274c6ad52a5df9d0585ece66cdd0759d5b4e2561013a"
+    },
+    {
+      "path": "packages/mermaid/src/tests/structuralSvg.spec.ts",
+      "sha256": "3df7603ae7f7ba3898779d28c83c80b229a74325df0b3e89c833d1948213641a"
+    },
+    {
+      "path": "packages/examples/src/example.spec.ts",
+      "sha256": "f46d774997dd6e370bd8dde66195746a80aaca199eaaa214b0693b2f54d7657b"
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "sha256": "0cda5a5321011491ddce0a163bfbac8e10e248380927ac3d1043c3329c193c1a"
+    }
+  ],
+  "allReceivingBytesMatch": true,
+  "recordedAt": "2027-01-02T07:45:46.827956+00:00"
+}
