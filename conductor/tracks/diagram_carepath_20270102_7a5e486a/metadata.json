@@ -3,7 +3,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2027-01-01T14:52:53.158Z",
-  "updated_at": "2027-01-02T02:14:21.184Z",
+  "updated_at": "2027-01-02T02:14:21.232Z",
   "description": "Complete the adopted carepath v0 production diagram through the existing grammar, layout and quality stages. Preserve the independently qualified grammar/database and its contract in conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md, including exact labels, metadata, isolated parser/database instances and rejection behavior. Use synthetic directed workflows: labelled steps, labelled transitions, title and accessibility metadata, cycles, self-loops, parallel transitions and disconnected components. The notation is project-defined and must not claim clinical validation, BPMN compliance or pedigree nomenclature compliance. Produce standards-based SVG with Graphics ARIA 1.0 roles and accessible names, using the existing Mermaid API and the unchanged accessibility and contrast rules. Reuse installed Dagre, D3, theme variables and Rough.js; measure actual SVG text and retain visible filled containers for every audited node, edge label and title. Preserve text through the new per-diagram factory, prep and literalText lifecycle hooks. Register only a minimal eager detector and lazy implementation. Preserve all existing diagram registrations and dependencies. Qualify at least three independently specified browser fixtures, including normal, long/multiline/Unicode and cyclic/parallel/self-loop/disconnected examples, across both looks and four themes. Keep geometry endpoint tolerance at 2 px, 1000 valid and 1000 mutation grammar trials, the 15 ms parse ceiling, existing strict/loose defensive security corpus, and strictly less than 500 bytes of eager bundle growth. Include complete production tests, syntax documentation and a changeset. Use current source precondition hashes for every proposed file. The controller owns actual build snapshots, sequential gate execution, phase commits and archive evidence; no worker may manufacture acceptance reports or substitute fixtures for the production runtime. Declare exact expectedLabels for every browser fixture, preserving duplicates and the concatenated textContent of multiline SVG tspans. Include a fourth literal-roundtrip fixture with directive-shaped text and the literal Unicode sequences ¶ß and ﬂ°°65¶ß, so final Chromium SVG text is verified as well as the parser model.",
   "diagramId": "carepath",
   "specificationHash": "7a5e486ae1e38cd4ad554e277fad8645ebaa8d96973fb11dd351e08e6b2f9df8",
@@ -25,6 +25,10 @@
     {
       "phase": "layout",
       "commit": "1b678760b14d7b0c0ab8046b6d74a06184274a4f"
+    },
+    {
+      "phase": "quality",
+      "commit": "621c4275641a3177084d771ea631fbcc79842cbe"
     }
   ],
   "attempts": {
@@ -37,6 +41,5 @@
     "reason": "Native lint 53230328949 rejected the controller-produced validation manifest. Preserve autofix commit ad79893b2ba271d7b1d99e0eacf46ea7a3395724 and requalify canonical production JSON after the manifestFor writer was corrected with the existing pinned Prettier and a failing-then-passing regression. T04-08 now binds the repository formatter configuration. Retain the original specification, all four prior quality attempts, archive bytes, provider responses, strict gates and original five-attempt phase budget.",
     "attempt": 5,
     "history": "quality-reopen-history/attempt-5"
-  },
-  "pendingChanges": []
+  }
 }
