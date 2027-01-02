@@ -35,6 +35,9 @@ export async function usecaseBusiness<T extends SVGGraphicsElement>(
   parent: D3Selection<T>,
   node: Node
 ): Promise<D3Selection<SVGGElement>> {
+  const { prepareUsecasePaint, fitUsecaseEllipse } = await import(
+    '../../../diagrams/usecase/usecasePaintGeometry.js'
+  );
   const businessNode = node as BusinessUsecaseNode;
   const { labelStyles, nodeStyles } = styles2String(node);
   node.labelStyle = labelStyles;
@@ -70,8 +73,7 @@ export async function usecaseBusiness<T extends SVGGraphicsElement>(
   const labelWidth = Math.max(labelBox.width, stereotypeBox?.width ?? 0);
   const padding = halfPadding ?? 10;
   // Same vertical air as `usecaseEllipse`, so both ovals share one silhouette.
-  const radiusX = labelWidth / 2 + padding * 2;
-  const radiusY = labelHeight / 2 + padding * 2;
+  const { radiusX, radiusY } = fitUsecaseEllipse(labelWidth, labelHeight, padding);
   const markerInset = Math.min(Math.max(padding / 5, 1), padding / 2);
   const markerStartX = labelWidth / 2 + markerInset;
   const markerEndX = radiusX - markerInset;
@@ -89,7 +91,13 @@ export async function usecaseBusiness<T extends SVGGraphicsElement>(
   if (node.look === 'handDrawn') {
     // @ts-expect-error roughjs accepts the underlying SVG group through a D3 selection at runtime.
     const rc = rough.svg(shapeSvg);
-    const roughEllipse = rc.ellipse(0, 0, radiusX * 2, radiusY * 2, userNodeOverrides(node, {}));
+    const roughEllipse = rc.ellipse(
+      0,
+      0,
+      radiusX * 2,
+      radiusY * 2,
+      userNodeOverrides(node, { fillStyle: 'solid' })
+    );
     ellipseElement = shapeSvg
       .insert(() => roughEllipse, ':first-child')
       .attr('class', 'basic label-container usecase-business-ellipse');
@@ -119,6 +127,7 @@ export async function usecaseBusiness<T extends SVGGraphicsElement>(
   }
 
   updateNodeBounds(node, ellipseElement);
+  prepareUsecasePaint(shapeSvg);
   node.calcIntersect = (bounds: Bounds, point: Point) =>
     intersect.ellipse(bounds, bounds.width / 2, bounds.height / 2, point);
   node.intersect = (point) => intersect.ellipse(node, radiusX, radiusY, point);

@@ -58,6 +58,7 @@ export async function usecaseJsonTable<T extends SVGGraphicsElement>(
   parent: D3Selection<T>,
   node: Node
 ): Promise<D3Selection<SVGGElement>> {
+  const { prepareUsecasePaint } = await import('../../../diagrams/usecase/usecasePaintGeometry.js');
   const tableNode = node as UsecaseJsonTableNode;
   const { labelStyles, nodeStyles } = styles2String(node);
   const { stylesMap } = compileStyles(node);
@@ -89,6 +90,9 @@ export async function usecaseJsonTable<T extends SVGGraphicsElement>(
       padding: 0,
       centerLabel: true,
     });
+    if (row.key === '') {
+      key.label.selectAll('text,foreignObject').remove();
+    }
     measuredRows.push({
       key: {
         label: key.label.attr('class', 'label usecase-json-key'),
@@ -121,7 +125,7 @@ export async function usecaseJsonTable<T extends SVGGraphicsElement>(
 
   // @ts-expect-error roughjs accepts the underlying SVG group through a D3 selection at runtime.
   const roughSvg = node.look === 'handDrawn' ? rough.svg(shapeSvg) : undefined;
-  const roughOptions = roughSvg ? userNodeOverrides(node, {}) : undefined;
+  const roughOptions = roughSvg ? userNodeOverrides(node, { fillStyle: 'solid' }) : undefined;
   const insertCell = (
     container: D3Selection<SVGGElement>,
     className: string,
@@ -190,6 +194,7 @@ export async function usecaseJsonTable<T extends SVGGraphicsElement>(
   });
 
   updateNodeBounds(node, outerBorder);
+  prepareUsecasePaint(shapeSvg);
   node.intersect = (point) => intersect.rect(node, point);
   return shapeSvg;
 }

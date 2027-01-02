@@ -10,14 +10,32 @@ export const nativeExamples = [
     minNodes: 5,
     minEdges: 3,
     minLabels: 5,
+    expectedLabels: [
+      'Customer',
+      'Administrator',
+      'Browse catalog',
+      'Place order',
+      'Manage catalog',
+    ],
   },
   {
     id: '02-system-boundaries',
     source:
       '---\ndescription: >-\n  Two system boundaries (a default-type "Storefront" and a "package"-type\n  "Admin Panel" with an aliased id) each containing their own use cases,\n  with actors and use cases connecting both within and across boundaries.\n---\nusecase-beta\n  direction LR\n  actor Customer("Customer")\n  actor Support("Support agent")\n  systemBoundary Storefront\n    Browse("Browse products")\n    Order("Place order")\n    Track("Track order")\n  end\n  systemBoundary admin["Admin Panel"]@{ type: package }\n    Process[Process orders]\n    Returns[Handle returns]\n  end\n  Customer --> Browse\n  Customer --> Order\n  Customer --> Track\n  Order --> Process\n  Support --> Process\n  Support --> Returns\naccTitle: System boundaries\naccDescr: Storefront and Admin Panel use cases\n',
-    minNodes: 7,
+    minNodes: 9,
     minEdges: 6,
     minLabels: 9,
+    expectedLabels: [
+      'Storefront',
+      'Browse products',
+      'Place order',
+      'Track order',
+      'Admin Panel',
+      'Process orders',
+      'Handle returns',
+      'Customer',
+      'Support agent',
+    ],
   },
   {
     id: '06-uml-relationships',
@@ -26,6 +44,15 @@ export const nativeExamples = [
     minNodes: 5,
     minEdges: 4,
     minLabels: 7,
+    expectedLabels: [
+      'Admin',
+      'Person',
+      'Checkout',
+      'Process payment',
+      'Apply coupon',
+      '«include»',
+      '«extend»',
+    ],
   },
 ] as const;
 
