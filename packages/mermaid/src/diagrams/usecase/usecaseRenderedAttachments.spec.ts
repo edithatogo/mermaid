@@ -383,7 +383,12 @@ describe('rendered Usecase contact precision', () => {
       });
       const diagonal = (a: number, d: number): DOMMatrix =>
         ({
-          a, b: 0, c: 0, d, e: 0, f: 0,
+          a,
+          b: 0,
+          c: 0,
+          d,
+          e: 0,
+          f: 0,
           inverse: () => diagonal(1 / a, 1 / d),
           multiply: (other: DOMMatrix) => diagonal(a * other.a, d * other.d),
         }) as DOMMatrix;
@@ -547,9 +552,7 @@ describe('rendered Usecase contact precision', () => {
       const contacts = markerGeometry.renderedUsecaseTerminals(replacement, edge, start);
       expect(contacts.length).toBeGreaterThanOrEqual(2);
       expect(
-        Math.max(
-          ...contacts.flatMap((a) => contacts.map((b) => Math.hypot(a.x - b.x, a.y - b.y)))
-        )
+        Math.max(...contacts.flatMap((a) => contacts.map((b) => Math.hypot(a.x - b.x, a.y - b.y))))
       ).toBeGreaterThan(7.5 * markerScale);
       for (const contact of contacts) {
         expect(arm.isPointInStroke(contact)).toBe(true);
