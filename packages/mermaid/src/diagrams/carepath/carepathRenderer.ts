@@ -1,40 +1,22 @@
-import { line } from 'd3';
-import { layout as dagreLayout } from 'dagre-d3-es/src/dagre/index.js';
-import { Graph } from 'dagre-d3-es/src/graphlib/index.js';
+import type { Selection } from 'd3';
 import rough from 'roughjs';
-import { getConfig } from '../../config.js';
-import type { DiagramRenderer, DrawDefinition, SVGGroup } from '../../diagram-api/types.js';
-import { selectSvgElement } from '../../rendering-util/selectSvgElement.js';
+import { getConfig } from '../../diagram-api/diagramAPI.js';
+import type { DrawDefinition, SVG } from '../../diagram-api/types.js';
+import { getDiagramElement } from '../../rendering-util/insertElementsForSize.js';
 import { setupViewPortForSVG } from '../../rendering-util/setupViewPortForSVG.js';
-import { parseFontSize } from '../../utils.js';
-import type { CarepathDb } from './carepathDb.js';
-import { getCarepathTheme } from './styles.js';
+import { CarepathDb } from './carepathDb.js';
+import { layoutCarepath } from './carepathLayout.js';
+import type { CarepathSize } from './carepathLayout.js';
 
-interface Point {
-  x: number;
-  y: number;
+type Group = Selection<SVGGElement, unknown, Element | null, unknown>;
+interface MeasuredLabel extends CarepathSize {
+  group: Group;
+  text: Selection<SVGTextElement, unknown, Element | null, unknown>;
 }
 
-interface LayoutNode extends Point {
-  width: number;
-  height: number;
-}
+const normalizeLineEndings = (value: string): string => value.replace(/\r\n?/g, '\n');
 
-interface LayoutEdge extends LayoutNode {
-  labelpos: 'r';
-  labeloffset: number;
-  points: Point[];
-}
-
-interface LayoutGraph {
-  rankdir: 'TB';
-  nodesep: number;
-  edgesep: number;
-  ranksep: number;
-  marginx: number;
-  marginy: number;
-}
-
+/** Validate JSON string data before mutating the target XML document. */
 const validateXmlText = (value: string, field: string): void => {
   for (const character of value) {
     const codePoint = character.codePointAt(0)!;
@@ -53,47 +35,11 @@ const validateXmlText = (value: string, field: string): void => {
   }
 };
 
-const normalizeLineEndings = (value: string): string => value.replace(/\r\n?/g, '\n');
-
-/**
- * All text is SVG text data, including markup-looking input. Normalize XML line
- * endings to LF, while explicit tspan positions provide the displayed line layout.
- * Measurements happen in the same inherited font as the final rendered label.
- */
-const drawLabel = (parent: SVGGroup, label: string, className: string, fontSize: number) => {
-  const text = parent
-    .append('text')
-    .attr('class', className)
-    .attr('xml:space', 'preserve')
-    .style('white-space', 'pre');
-  const parts = normalizeLineEndings(label).split(/(\n)/);
-  const lineHeight = fontSize * 1.4;
-  for (let index = 0; index < parts.length; index += 2) {
-    text
-      .append('tspan')
-      .attr('x', 0)
-      .attr('y', (index / 2) * lineHeight)
-      .text(parts[index] + (parts[index + 1] ?? ''));
-  }
-  const bounds = text.node()!.getBBox();
-  if (![bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isFinite)) {
-    throw new Error('Carepath label measurement produced nonfinite bounds.');
-  }
-  text.attr(
-    'transform',
-    `translate(${-bounds.x - bounds.width / 2},${-bounds.y - bounds.height / 2})`
-  );
-  return {
-    text,
-    width: bounds.width,
-    height: Math.max(bounds.height, Math.ceil(parts.length / 2) * lineHeight),
-  };
-};
-
 const draw: DrawDefinition = (_text, id, _version, diagram) => {
-  const model = (diagram.db as CarepathDb).snapshot();
-  // JSON permits characters that XML cannot represent. Check the complete
-  // snapshot before touching the target SVG, without changing parser/DB data.
+  if (!(diagram.db instanceof CarepathDb)) {
+    throw new TypeError('Carepath rendering requires its matching production database.');
+  }
+  const model = diagram.db.snapshot();
   model.nodes.forEach((node) => validateXmlText(node.label, `node ${node.id} label`));
   model.edges.forEach((edge, index) =>
     validateXmlText(edge.label, `edge ${index + 1} (${edge.source} → ${edge.target}) label`)
@@ -102,213 +48,206 @@ const draw: DrawDefinition = (_text, id, _version, diagram) => {
   validateXmlText(model.accTitle, 'accTitle');
   validateXmlText(model.accDescr, 'accDescr');
   const config = getConfig();
-  const theme = getCarepathTheme();
-  const configuredFontSize = parseFontSize(config.fontSize ?? theme.fontSize)[0];
-  const fontSize =
-    configuredFontSize && Number.isFinite(configuredFontSize) && configuredFontSize > 0
-      ? configuredFontSize
-      : 16;
-  const svg = selectSvgElement(id);
-  if (svg.empty()) {
-    throw new Error(`Carepath SVG ${id} was not found in the rendering context.`);
+  const theme = config.themeVariables as Record<string, unknown>;
+  const colour = (name: string): string => {
+    const value = theme?.[name];
+    if (typeof value !== 'string' || !value) {
+      throw new Error(`Carepath requires theme variable ${name}.`);
+    }
+    return value;
+  };
+  const svg: SVG = getDiagramElement(id, config.securityLevel);
+  const svgNode = svg.node();
+  if (!svgNode) {
+    throw new Error('Carepath SVG container is unavailable.');
   }
-  svg.selectAll('g.carepath-root').remove();
+  // Remove only this renderer's prior content when the same host is reused.
+  svg.selectChildren('.carepath-root').remove();
+  const root = svg.append('g').attr('class', 'carepath-root');
+  const edgesLayer = root.append('g').attr('class', 'carepath-edges');
+  const labelsLayer = root.append('g').attr('class', 'carepath-labels');
+  const configuredSize: unknown = config.fontSize ?? theme?.fontSize;
+  const size =
+    typeof configuredSize === 'number'
+      ? configuredSize
+      : typeof configuredSize === 'string'
+        ? Number.parseFloat(configuredSize)
+        : 16;
+  const fontSize = Number.isFinite(size) && size > 0 ? size : 16;
+  const lineHeight = fontSize * 1.35;
+  const padding = 12;
   const handDrawn = config.look === 'handDrawn';
-  const root = svg
-    .append('g')
-    .attr('class', 'carepath-root')
-    .attr('data-look', handDrawn ? 'handDrawn' : 'classic')
-    .style('font-family', config.fontFamily ?? theme.fontFamily)
-    .style('font-size', `${fontSize}px`);
-  const edgeLayer = root.append('g').attr('class', 'carepath-edges');
-  const nodeLayer = root.append('g').attr('class', 'carepath-nodes');
-  const labelLayer = root.append('g').attr('class', 'carepath-edge-labels');
-  const roughSvg = handDrawn ? rough.svg(svg.node()!) : undefined;
-  const seed = config.handDrawnSeed ?? 0;
-  const graph = new Graph<LayoutGraph, LayoutNode, LayoutEdge>({ multigraph: true });
-  graph.setGraph({
-    rankdir: 'TB',
-    nodesep: 48,
-    edgesep: 32,
-    ranksep: 64,
-    marginx: 0,
-    marginy: 0,
-  });
+  const roughSvg = handDrawn ? rough.svg(svgNode) : undefined;
+  const seed = config.handDrawnSeed && config.handDrawnSeed > 0 ? config.handDrawnSeed : 1;
+  const fill = colour('primaryColor');
+  const foreground = colour('primaryTextColor');
+  const border = colour('primaryBorderColor');
+  const line = colour('lineColor');
 
-  // Graphlib uses string-keyed objects internally. Ordinal layout keys keep all
-  // user identifiers, including __proto__ and constructor, ordinary model data.
-  const layoutKeys = new Map(model.nodes.map((node, index) => [node.id, `n${index}`]));
-  const nodeGroups = model.nodes.map((node, index) => {
-    const group = nodeLayer
-      .append('g')
-      .attr('class', 'node')
-      .attr('id', `${id}-carepath-node-${index}`)
-      .attr('data-node-id', node.id)
-      .attr('role', 'graphics-symbol')
-      .attr('aria-roledescription', 'step')
-      .attr('aria-labelledby', `${id}-carepath-node-title-${index}`);
-    // Mermaid serializes through HTML innerHTML. Title text escapes markup-like
-    // labels safely in the resulting SVG XML, including its accessible names.
-    group
-      .append('title')
-      .attr('id', `${id}-carepath-node-title-${index}`)
-      .text(normalizeLineEndings(node.label || node.id));
-    const label = drawLabel(group, node.label, 'carepath-node-label', fontSize);
-    const dimensions = {
-      width: Math.max(48, label.width + 32),
-      height: Math.max(36, label.height + 24),
-      x: 0,
-      y: 0,
-    };
-    graph.setNode(layoutKeys.get(node.id)!, dimensions);
+  const measure = (
+    label: string,
+    identity: string,
+    kind: 'node' | 'edge' | 'title'
+  ): MeasuredLabel => {
+    const group: Group = labelsLayer.append('g').attr('id', `${identity}-label-group`);
+    if (kind === 'node') {
+      group.attr('class', 'node carepath-step');
+    } else {
+      group.attr('class', `carepath-${kind}-label-group`).attr('data-label-container', identity);
+    }
+    const text = group
+      .append('text')
+      .attr('class', `carepath-label carepath-${kind === 'title' ? 'title' : `${kind}-label`}`)
+      .attr('id', `${identity}-label-text`)
+      .attr('font-size', fontSize)
+      .attr('fill', foreground)
+      .attr('xml:space', 'preserve')
+      .style('white-space', 'pre');
+    if (typeof config.fontFamily === 'string') {
+      text.attr('font-family', config.fontFamily);
+    }
+    const lines = normalizeLineEndings(label).split('\n');
+    lines.forEach((part, index) => {
+      text
+        .append('tspan')
+        .attr('x', 0)
+        .attr('y', index * lineHeight)
+        .text(part + (index < lines.length - 1 ? '\n' : ''));
+    });
+    const bounds = text.node()!.getBBox();
+    if (![bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isFinite)) {
+      throw new Error('Carepath text measurement returned nonfinite bounds.');
+    }
+    const width = Math.max(24, bounds.width + padding * 2);
+    const height = Math.max(fontSize, bounds.height) + padding * 2;
+    text.attr(
+      'transform',
+      `translate(${-bounds.x - bounds.width / 2},${-bounds.y - bounds.height / 2})`
+    );
     group
       .insert('rect', ':first-child')
-      .attr('class', 'carepath-node-shape')
-      .attr('x', -dimensions.width / 2)
-      .attr('y', -dimensions.height / 2)
-      .attr('width', dimensions.width)
-      .attr('height', dimensions.height)
-      .attr('fill', theme.primaryColor)
-      .attr('stroke', handDrawn ? 'none' : theme.primaryBorderColor)
+      .attr('class', `carepath-box${kind === 'node' ? ' carepath-node-shape' : ''}`)
+      .attr('x', -width / 2)
+      .attr('y', -height / 2)
+      .attr('width', width)
+      .attr('height', height)
+      .attr('fill', fill)
+      .attr('stroke', handDrawn ? 'none' : border)
       .attr('stroke-width', 1.5);
     if (roughSvg) {
-      // The visible fill retains the semantic rectangular footprint. Rough.js
-      // draws its outline without moving the label, layout, or edge anchors.
-      const outline = roughSvg.rectangle(
-        -dimensions.width / 2,
-        -dimensions.height / 2,
-        dimensions.width,
-        dimensions.height,
-        {
-          seed,
-          roughness: 0.7,
-          preserveVertices: true,
-          stroke: theme.primaryBorderColor,
-          strokeWidth: 1.5,
-        }
-      );
-      group.insert(() => outline, 'text').attr('class', 'carepath-node-outline');
+      const outline = roughSvg.rectangle(-width / 2, -height / 2, width, height, {
+        seed,
+        stroke: border,
+        strokeWidth: 1.5,
+        roughness: 0.6,
+      });
+      outline.setAttribute('class', 'carepath-rough');
+      outline.setAttribute('aria-hidden', 'true');
+      group.insert(() => outline, 'text');
     }
-    return group;
-  });
+    return { group, text, width, height };
+  };
 
-  const edgeLabels = model.edges.map((edge, index) => {
-    const group = labelLayer.append('g').attr('id', `${id}-carepath-edge-label-${index}`);
-    const label = drawLabel(group, edge.label, 'carepath-edge-label', fontSize);
-    label.text
-      .attr('id', `${id}-carepath-edge-label-text-${index}`)
-      .attr('data-label-owner', 'edge')
-      .attr('data-label-owner-id', `${id}-carepath-edge-${index}`);
-    graph.setEdge(
-      layoutKeys.get(edge.source)!,
-      layoutKeys.get(edge.target)!,
-      {
-        width: label.width,
-        height: label.height,
-        x: 0,
-        y: 0,
-        labelpos: 'r',
-        labeloffset: 12,
-        points: [],
-      },
-      String(index)
+  const nodes = model.nodes.map((node, index) => {
+    const label = measure(node.label, `${id}-carepath-node-${index}`, 'node');
+    const titleId = `${id}-carepath-node-title-${index}`;
+    label.group
+      .attr('data-node-id', node.id)
+      .attr('data-carepath-id', node.id)
+      .attr('role', 'graphics-symbol')
+      .attr('aria-roledescription', 'step')
+      .attr('aria-labelledby', titleId);
+    label.group
+      .append('title')
+      .attr('id', titleId)
+      .text(normalizeLineEndings(node.label || node.id));
+    return label;
+  });
+  const labels = model.edges.map((edge, index) =>
+    edge.label ? measure(edge.label, `${id}-carepath-edge-${index}`, 'edge') : undefined
+  );
+  const title = model.title ? measure(model.title, `${id}-title`, 'title') : undefined;
+  if (title) {
+    title.text.attr('data-label-owner', 'title').attr('data-label-owner-id', id);
+  }
+  const geometry = layoutCarepath(
+    model.nodes.map((node, index) => ({
+      ...node,
+      width: nodes[index].width,
+      height: nodes[index].height,
+    })),
+    model.edges.map((edge, index) => ({
+      ...edge,
+      width: labels[index]?.width ?? 0,
+      height: labels[index]?.height ?? 0,
+    }))
+  );
+  geometry.nodes.forEach((node, index) => {
+    nodes[index].group.attr('transform', `translate(${node.x},${node.y})`);
+  });
+  if (title) {
+    const top = Math.min(
+      0,
+      ...geometry.nodes.map((node) => node.y - node.height / 2),
+      ...geometry.edges.flatMap((edge) => [
+        ...edge.points.map((point) => point.y),
+        ...(edge.labelBox ? [edge.labelBox.y - edge.labelBox.height / 2] : []),
+      ])
     );
-    return group;
-  });
-
-  if (model.nodes.length > 0) {
-    dagreLayout(graph, {});
+    title.group.attr('transform', `translate(${title.width / 2},${top - title.height / 2 - 24})`);
   }
-  model.nodes.forEach((node, index) => {
-    const position = graph.node(layoutKeys.get(node.id)!)!;
-    nodeGroups[index].attr('transform', `translate(${position.x},${position.y})`);
-  });
-
   const markerId = `${id}-carepath-arrow`;
-  if (model.edges.length > 0) {
-    root
-      .append('defs')
-      .append('marker')
-      .attr('id', markerId)
-      .attr('viewBox', '0 0 10 6')
-      .attr('refX', 10)
-      .attr('refY', 3)
-      .attr('markerWidth', 10)
-      .attr('markerHeight', 6)
-      .attr('markerUnits', 'userSpaceOnUse')
-      .attr('orient', 'auto')
+  root
+    .append('defs')
+    .append('marker')
+    .attr('id', markerId)
+    .attr('viewBox', '0 0 10 10')
+    .attr('refX', 10)
+    .attr('refY', 5)
+    .attr('markerUnits', 'userSpaceOnUse')
+    .attr('markerWidth', 8)
+    .attr('markerHeight', 8)
+    .attr('orient', 'auto')
+    .append('path')
+    .attr('class', 'carepath-arrow')
+    .attr('d', 'M 0 0 L 10 5 L 0 10 Z')
+    .attr('fill', line);
+  geometry.edges.forEach((edge, index) => {
+    edgesLayer
       .append('path')
-      .attr('class', 'carepath-arrow')
-      .attr('d', 'M 0 0 L 10 3 L 0 6 Z')
-      .attr('fill', theme.lineColor);
-  }
-
-  const edgeLine = line<Point>()
-    .x((point) => point.x)
-    .y((point) => point.y);
-  model.edges.forEach((edge, index) => {
-    const position = graph.edge(
-      layoutKeys.get(edge.source)!,
-      layoutKeys.get(edge.target)!,
-      String(index)
-    )!;
-    const path = edgeLine(position.points);
-    if (!path || position.points.some((point) => !Number.isFinite(point.x + point.y))) {
-      throw new Error(`Carepath edge ${index} has invalid layout coordinates.`);
-    }
-    const edgePath = roughSvg
-      ? edgeLayer
-          .append(() =>
-            roughSvg.path(path, {
-              seed,
-              roughness: 0.6,
-              preserveVertices: true,
-              disableMultiStroke: true,
-              stroke: theme.lineColor,
-              strokeWidth: 1.5,
-            })
-          )
-          .select<SVGPathElement>('path')
-      : edgeLayer.append('path').attr('d', path);
-    edgePath
       .attr('class', 'edge carepath-edge')
       .attr('id', `${id}-carepath-edge-${index}`)
       .attr('data-source', edge.source)
       .attr('data-target', edge.target)
+      .attr('data-carepath-edge', index)
+      .attr('fill', 'none')
+      .attr('stroke', line)
+      .attr('stroke-width', 1.5)
+      .attr(
+        'd',
+        edge.points
+          .map((point, pointIndex) => `${pointIndex ? 'L' : 'M'} ${point.x} ${point.y}`)
+          .join(' ')
+      )
+      .attr('marker-end', `url(#${markerId})`)
       .attr('role', 'graphics-symbol')
       .attr('aria-roledescription', 'transition')
       .attr('aria-labelledby', `${id}-carepath-edge-title-${index}`)
-      .attr('fill', 'none')
-      .attr('stroke', theme.lineColor)
-      .attr('stroke-width', 1.5)
-      .attr('marker-end', `url(#${markerId})`);
-    edgePath
       .append('title')
       .attr('id', `${id}-carepath-edge-title-${index}`)
       .text(normalizeLineEndings(edge.label || `${edge.source} → ${edge.target}`));
-    edgeLabels[index].attr('transform', `translate(${position.x},${position.y})`);
+    const label = labels[index];
+    if (label && edge.labelBox) {
+      label.group.attr('transform', `translate(${edge.labelBox.x},${edge.labelBox.y})`);
+      label.text
+        .attr('data-label-owner', 'edge')
+        .attr('data-label-owner-id', `${id}-carepath-edge-${index}`);
+    }
   });
-
-  if (model.title) {
-    // Measure after positioning all graph content. Inserting the title before
-    // the viewport helper includes even a title wider than the graph itself.
-    const graphBounds = root.node()!.getBBox();
-    const title = root.append('g').attr('class', 'carepath-title-group');
-    const titleBounds = drawLabel(title, model.title, 'carepath-title', fontSize);
-    titleBounds.text
-      .attr('id', `${id}-carepath-title-text`)
-      .attr('data-label-owner', 'title')
-      .attr('data-label-owner-id', svg.attr('id'));
-    title.attr(
-      'transform',
-      `translate(${graphBounds.x + graphBounds.width / 2},${graphBounds.y - 24 - titleBounds.height / 2})`
-    );
-  }
-
-  setupViewPortForSVG(svg, 20, 'carepath', true);
-  // configureSvgSize replaces the SVG style attribute. Set the real background
-  // afterwards so text outside filled nodes has the current theme's backdrop.
-  svg.style('background-color', theme.background);
+  setupViewPortForSVG(svg, 16, 'carepathDiagram', true);
+  // The viewport utility replaces the style attribute, so set the actual
+  // backdrop afterwards. All audited labels still have their own visible fill.
+  svg.style('background-color', colour('background'));
   const viewBox = svg.attr('viewBox').trim().split(/\s+/).map(Number);
   if (
     viewBox.length !== 4 ||
@@ -320,4 +259,4 @@ const draw: DrawDefinition = (_text, id, _version, diagram) => {
   }
 };
 
-export const renderer: DiagramRenderer = { draw };
+export const renderer = { draw };

@@ -5,7 +5,8 @@ This directory is the versioned source of project intent, interface evidence, ac
 ## Project records
 
 - [Installed rcagent engineering workspace](./installation.md)
-- [Current installed acceptance](./acceptance/20261231/README.md)
+- [Current reconciled provider acceptance](./acceptance/reconciliation-20270101/README.md)
+- [Original installed infrastructure acceptance](./acceptance/20261231/README.md)
 - [Qualified manual Carepath production checkpoint](./acceptance/carepath-20270101/README.md)
 - [Product vision and goals](./product.md)
 - [Functional and verification requirements](./requirements.md)
@@ -24,6 +25,12 @@ This directory is the versioned source of project intent, interface evidence, ac
 - [Primary sources and pinned files](./sources.md)
 
 ## Operating position
+
+The reconciled Carepath source passed all 39 installed tasks in native run `53185496284` at `031ca2280acb34db2d10986f07a89b50ec4dd523`. The [current acceptance record](./acceptance/reconciliation-20270101/README.md) binds the actual provider response, all ten ordered gates, eight production browser fixtures, 64 matrix cells and fresh task receipts. Tracks 02 and 03 are complete against that checkpoint. Track 04 has accepted installed tasks T04-01–09 and remains in progress overall for the separate portable-overlay tasks T04-10–12.
+
+The original 30 infrastructure tasks and both incoming implementation histories are preserved and requalified. The later documentation commit, source merge and rcagent receiving require their own exact-source evidence.
+
+### Historical qualification
 
 The installed infrastructure and manually implemented Carepath grammar, database, renderer and native registration passed the 36-task hosted profile at source `842108e89f36bc0fdc6cc97d4660fff9fae9fd21`. Track 02's twelve tasks and Track 03's ten tasks are complete against that source. The [Carepath checkpoint](./acceptance/carepath-20270101/README.md) retains all 36 receipts, actual Chromium geometry and quality results, and the release-bundle comparison.
 

@@ -77,7 +77,9 @@ jobs:
           for root in (Path('validation'), Path('conductor/acceptance/20261231'),
                        Path('conductor/acceptance/20270101'),
                        Path('conductor/acceptance/t02-20270101'),
-                       Path('conductor/acceptance/carepath-20270101')):
+                       Path('conductor/acceptance/production-20270101'),
+                       Path('conductor/acceptance/carepath-20270101'),
+                       Path('conductor/acceptance/reconciliation-20270101')):
               inventory = root / 'sha256.json'
               expected = json.loads(inventory.read_text())
               actual_paths = {str(path.relative_to(root)) for path in root.rglob('*')
@@ -96,7 +98,8 @@ jobs:
         run: |
           pnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee "$EVIDENCE/mermaid-install.log"
           # The native registry suite also renders existing canvas-backed diagrams.
-          pnpm rebuild canvas 2>&1 | tee "$EVIDENCE/canvas-build.log"
+          pnpm --filter mermaid rebuild canvas 2>&1 | tee "$EVIDENCE/canvas-build.log"
+          pnpm --filter mermaid exec node -e "const { createCanvas } = require('canvas'); if (!createCanvas(2, 2).getContext('2d')) throw new Error('Canvas 2D initialization failed'); console.log('Canvas 2D initialized');"
           npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts \
             2>&1 | tee "$EVIDENCE/harness-install.log"
 
@@ -210,18 +213,18 @@ jobs:
             npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
             pnpm build:esbuild
             node --import tsx skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts \
-              --root . --out conductor/.runtime/carepath-production-20270101/baseline \
-              --report conductor/.runtime/carepath-production-20270101/baseline-report.json
+              --root . --out conductor/.runtime/diagram_carepath_20270102_7a5e486a/baseline \
+              --report conductor/.runtime/diagram_carepath_20270102_7a5e486a/baseline-report.json
           ) 2>&1 | tee "$EVIDENCE/carepath-baseline-build.log"
-          mkdir -p conductor/.runtime/carepath-production-20270101
-          cp -a "$baseline_dir/conductor/.runtime/carepath-production-20270101/baseline" \
-            conductor/.runtime/carepath-production-20270101/
-          cp "$baseline_dir/conductor/.runtime/carepath-production-20270101/baseline-report.json" \
+          mkdir -p conductor/.runtime/diagram_carepath_20270102_7a5e486a
+          cp -a "$baseline_dir/conductor/.runtime/diagram_carepath_20270102_7a5e486a/baseline" \
+            conductor/.runtime/diagram_carepath_20270102_7a5e486a/
+          cp "$baseline_dir/conductor/.runtime/diagram_carepath_20270102_7a5e486a/baseline-report.json" \
             "$EVIDENCE/carepath-baseline-report.json"
           git worktree remove --force "$baseline_dir"
           node --import tsx skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts \
-            --root . --out conductor/.runtime/carepath-production-20270101/candidate \
-            --report conductor/.runtime/carepath-production-20270101/candidate-report.json \
+            --root . --out conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate \
+            --report conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate-report.json \
             2>&1 | tee "$EVIDENCE/carepath-candidate-build.log"
 
       - name: Generate current source context before immutable receipt checks
@@ -329,8 +332,8 @@ jobs:
             conductor/carepath-isolation-report.json
             conductor/carepath-geometry.json
             conductor/carepath-quality.json
-            conductor/.runtime/carepath-production-20270101/
-            ${{ runner.temp }}/carepath-production-baseline/conductor/.runtime/carepath-production-20270101/
+            conductor/.runtime/diagram_carepath_20270102_7a5e486a/
+            ${{ runner.temp }}/carepath-production-baseline/conductor/.runtime/diagram_carepath_20270102_7a5e486a/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

@@ -263,12 +263,6 @@ step a "bad\q"`,
   { name: 'empty-source', kind: 'syntactic', source: '', location: { line: 1, column: 1 } },
   { name: 'wrong-header', kind: 'syntactic', source: 'otherpath\nstep a "A"' },
   {
-    name: 'bare-prototype-header',
-    kind: 'syntactic',
-    source: 'carepath\nstep a "A"',
-    location: { line: 1, column: 1 },
-  },
-  {
     name: 'beta-header-as-step-identifier',
     kind: 'syntactic',
     source: 'carepath-beta\nstep carepath-beta "Invalid identifier"',

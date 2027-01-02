@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "summary": "Carry each document default title through its isolated parser, visitor and model builder. Preserve explicit inline title overrides, including empty titles, and add independent regressions for reuse, rejection, sanitization, isolation and literal text.",
+  "provider": {
+    "directory": "provider-grammar-1",
+    "requestSha256": "bab167058458ca91b1806edcdcf40c9a859a42c26b87f15537086fd9dbe532a9",
+    "responseSha256": "ba3cf12c4d649b3d2d4e402758872880c131816490ebf0b2412150ebbfdb4ce3",
+    "receiptSha256": "284f0bbd7d2ccc08c7e8929ba3983d71167b0bfe3fbaeb9204e1a31efd783d44"
+  },
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:03:02.797Z",
+      "finishedAt": "2027-01-01T15:03:03.959Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "checkedFiles": 11,
+        "scope": "structural anti-patterns; not a whole-program soundness proof",
+        "reportedGate": "diagram-ast"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:03:04.223Z",
+      "finishedAt": "2027-01-01T15:03:06.320Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "tokenCount": 11,
+        "ruleCount": 5,
+        "coveredFeatures": [
+          "unicode",
+          "emoji",
+          "escaped-quotes",
+          "crlf",
+          "comments",
+          "accTitle",
+          "accDescr"
+        ],
+        "lexicalErrors": 3,
+        "syntacticErrors": 13,
+        "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "grammar"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:03:06.471Z",
+      "finishedAt": "2027-01-01T15:03:22.416Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "seed": 20261118,
+        "requiredCasesPerFamily": 1000,
+        "validCases": 1000,
+        "mutations": {
+          "accepted": 195,
+          "rejected": 805
+        },
+        "maxParseMsExclusive": 15,
+        "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+        "latencyMs": {
+          "count": 3209,
+          "maximum": 7.848559000000023,
+          "p50": 0.1785729999992327,
+          "p95": 0.8343669999994745,
+          "p99": 1.0939809999999852
+        },
+        "runtime": {
+          "node": "v24.24.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "fuzz"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:03:22.569Z",
+      "finishedAt": "2027-01-01T15:03:24.668Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "sequentialParses": 100,
+        "concurrentParses": 50,
+        "scope": "One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.",
+        "clearedState": {
+          "accDescr": "",
+          "accTitle": "",
+          "edges": [],
+          "nodes": [],
+          "title": ""
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "isolation"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:03:50.362Z",
+      "finishedAt": "2027-01-01T15:03:50.362Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 20\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m42 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 342\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 16\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 174\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m84 passed\u001b[39m\u001b[22m\u001b[90m (84)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:03:48\n\u001b[2m   Duration \u001b[22m 1.91s\u001b[2m (transform 1.04s, setup 94ms, import 1.40s, tests 552ms, environment 1.95s)\u001b[22m\n\n",
+        "stderr": "m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-CM6JP7SO.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/c4/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/class/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/eventmodeling/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/git/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/requirement/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sankey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/shapes.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/stateRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/timelineDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/journeyDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/insertElementsForSize.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters/swimlane.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/createLabel.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-circle.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-ellipse.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-node.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-polygon.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-rect.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersection-query.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/markers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/orthogonalEdgeClipping.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/setupGraphViewbox.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-base.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-default.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-forest.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-helpers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neutral.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-diagram-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-tier-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:03:48 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/triage-labels.mjs' because it would overwrite input file.\u001b[39m\n",
+        "timedOut": false
+      }
+    }
+  ]
+}

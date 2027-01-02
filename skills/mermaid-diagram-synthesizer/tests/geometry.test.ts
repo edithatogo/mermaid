@@ -8,6 +8,7 @@ import {
   polygonContains,
 } from '../scripts/lib/geometry-core.js';
 import type { GeometrySample, Point } from '../scripts/lib/browser-contracts.js';
+import { validateBrowserManifest } from '../scripts/lib/browser-contracts.js';
 import { auditContrast } from '../scripts/lib/quality-core.js';
 
 const rectangle = (x: number, y: number, width: number, height: number): Point[] => [
@@ -71,7 +72,6 @@ function sample(): GeometrySample {
     unsupported: [],
   };
 }
-
 function ownedLabelSample(): GeometrySample {
   const data = sample();
   const viewport = rectangle(-10, -40, 230, 120);
@@ -101,7 +101,180 @@ function ownedLabelSample(): GeometrySample {
   return data;
 }
 
+function boxedLabelSample(): GeometrySample {
+  const data = ownedLabelSample();
+  data.labels[1].containerId = 'edge';
+  data.labels[2].containerId = 'diagram-title';
+  data.labelContainers = [
+    { containerId: 'edge', polygon: rectangle(85, 42, 30, 22) },
+    { containerId: 'diagram-title', polygon: rectangle(-5, -35, 210, 25) },
+  ].map(({ containerId, polygon }) => ({
+    id: `container-${containerId}`,
+    containerId,
+    polygon,
+    bounds: bounds(polygon),
+    fill: 'rgb(255,255,255)',
+    opacity: 1,
+    approximate: false,
+  }));
+  return data;
+}
+
+function labelledSample(texts: string[]): GeometrySample {
+  const data = sample();
+  const template = data.labels[0];
+  data.labels = texts.map((text, index) => {
+    const polygon = rectangle(index < 2 ? 5 : 125, index % 2 === 0 ? 5 : 25, 30, 10);
+    return {
+      ...template,
+      id: `label-${index}`,
+      nodeId: index < 2 ? 'a' : 'b',
+      text,
+      polygon,
+      bounds: bounds(polygon),
+    };
+  });
+  return data;
+}
+
+describe('browser fixture label contracts', () => {
+  const manifest = (fixture: unknown) => ({
+    schemaVersion: 1,
+    diagramId: 'sample',
+    browser: { module: 'runtime.mjs', fixtures: [fixture] },
+  });
+  it('rejects a declared label expectation that is not an array of exact strings', () => {
+    for (const expectedLabels of [null, 'Label', {}, [7], ['Label', null]]) {
+      expect(() =>
+        validateBrowserManifest(manifest({ id: 'labels', source: 'sample', expectedLabels }))
+      ).toThrow(/expectedLabels/);
+    }
+  });
+  it('keeps legacy fixtures optional and preserves duplicate, whitespace and concatenated text expectations', () => {
+    expect(
+      validateBrowserManifest(manifest({ id: 'legacy', source: 'sample' })).browser.fixtures[0]
+        .expectedLabels
+    ).toBeUndefined();
+    const expectedLabels = ['Literal ¶ß marker', ' First lineSecond line ', 'Literal ¶ß marker'];
+    expect(
+      validateBrowserManifest(manifest({ id: 'labels', source: 'sample', expectedLabels })).browser
+        .fixtures[0].expectedLabels
+    ).toEqual(expectedLabels);
+  });
+});
+
 describe('geometry audit', () => {
+  describe('filled edge/title label containers', () => {
+    const fixture = {
+      id: 'boxed-labels',
+      source: 'synthetic',
+      minNodes: 2,
+      minLabels: 3,
+      minEdges: 1,
+      expectedLabels: ['Label', 'Edge', 'Title'],
+    };
+
+    it('audits explicit filled containers without counting them as graph nodes', () => {
+      const data = boxedLabelSample();
+      expect(data.nodes).toHaveLength(2);
+      expect(data.labelContainers).toHaveLength(2);
+      expect(data.labels).toHaveLength(3);
+      expect(auditGeometry(data, fixture)).toEqual([]);
+      expect(auditContrast(data).minimumRatio).toBe(21);
+      expect(
+        auditGeometry(data, { ...fixture, minNodes: 3 }).find(
+          (failure) => failure.code === 'MISSING_NODES'
+        )?.details?.found
+      ).toBe(2);
+    });
+
+    it.each([0, 1])('rejects subpixel label overflow from filled container %i', (index) => {
+      const data = boxedLabelSample();
+      const label = data.labels[index + 1];
+      const container = data.labelContainers![index];
+      container.polygon = rectangle(
+        label.bounds.minX + 0.01,
+        label.bounds.minY,
+        label.bounds.maxX - label.bounds.minX,
+        label.bounds.maxY - label.bounds.minY
+      );
+      container.bounds = bounds(container.polygon);
+      expect(
+        auditGeometry(data, fixture).some(
+          (failure) =>
+            failure.code === 'LABEL_OVERFLOW' &&
+            failure.details?.labelContainer === container.containerId
+        )
+      ).toBe(true);
+    });
+
+    it('checks filled label container overlap even when its text clears the graph node', () => {
+      const data = boxedLabelSample();
+      const container = data.labelContainers![0];
+      container.polygon = rectangle(75, 35, 40, 30);
+      container.bounds = bounds(container.polygon);
+      expect(
+        auditGeometry(data, fixture).some((failure) => failure.code === 'LABEL_CONTAINER_OVERLAP')
+      ).toBe(true);
+    });
+
+    it.each(['orphan', 'duplicate', 'unknown', 'node-owned'])(
+      'rejects %s label-container associations',
+      (variant) => {
+        const data = boxedLabelSample();
+        if (variant === 'orphan') {
+          delete data.labels[1].containerId;
+        }
+        if (variant === 'duplicate') {
+          data.labelContainers!.push({ ...data.labelContainers![0] });
+        }
+        if (variant === 'unknown') {
+          data.labels[1].containerId = 'absent';
+        }
+        if (variant === 'node-owned') {
+          data.labels[0].containerId = 'edge';
+        }
+        expect(
+          auditGeometry(data, fixture).some((failure) => failure.code === 'INVALID_LABEL_CONTAINER')
+        ).toBe(true);
+      }
+    );
+
+    it('requires a finite approximation envelope and certain label clearance', () => {
+      const data = boxedLabelSample();
+      const container = data.labelContainers![0];
+      container.approximate = true;
+      container.approximationErrorPx = 0.1;
+      container.polygon = rectangle(89.95, 44.95, 20.1, 15.1);
+      container.bounds = bounds(container.polygon);
+      expect(
+        auditGeometry(data, fixture).some(
+          (failure) =>
+            failure.code === 'LABEL_CURVE_CLEARANCE_UNCERTAIN' &&
+            failure.details?.labelContainer === 'edge'
+        )
+      ).toBe(true);
+      container.approximationErrorPx = NaN;
+      expect(
+        auditGeometry(data, fixture).some((failure) => failure.code === 'UNBOUNDED_APPROXIMATION')
+      ).toBe(true);
+    });
+
+    it('measures contrast against the actual filled label containers', () => {
+      const data = boxedLabelSample();
+      for (const container of data.labelContainers!) {
+        container.fill = 'rgb(0,0,0)';
+      }
+      const report = auditContrast(data);
+      expect(report.minimumRatio).toBe(1);
+      expect(
+        report.diagnostics
+          .filter((failure) => failure.code === 'TEXT_CONTRAST')
+          .map((failure) => failure.details?.label)
+          .sort()
+      ).toEqual(['edge-label', 'title-label']);
+    });
+  });
   describe('explicit label ownership', () => {
     const fixture = {
       id: 'owned-labels',
@@ -285,6 +458,57 @@ describe('geometry audit', () => {
           .sort()
       ).toEqual(['edge-label', 'title-label']);
     });
+  });
+  it('rejects literal label corruption even when node and label counts still pass', () => {
+    const failures = auditGeometry(labelledSample(['Literal ; marker']), {
+      id: 'literal',
+      source: 'sample',
+      minNodes: 2,
+      minLabels: 1,
+      expectedLabels: ['Literal ¶ß marker'],
+    });
+    expect(failures.map((failure) => failure.code)).toContain('LABEL_TEXT_MISMATCH');
+    expect(
+      failures.some((failure) => ['MISSING_NODES', 'MISSING_LABELS'].includes(failure.code))
+    ).toBe(false);
+  });
+  it.each([
+    { expected: ['Repeated', 'Repeated'], actual: ['Repeated'] },
+    { expected: ['Repeated'], actual: ['Repeated', 'Repeated'] },
+    { expected: ['Repeated', 'Repeated', 'Tail'], actual: ['Repeated', 'Tail', 'Tail'] },
+  ])('rejects changed label multiplicity: $actual versus $expected', ({ expected, actual }) => {
+    expect(
+      auditGeometry(labelledSample(actual), {
+        id: 'multiplicity',
+        source: 'sample',
+        expectedLabels: expected,
+      }).some((failure) => failure.code === 'LABEL_TEXT_MISMATCH')
+    ).toBe(true);
+  });
+  it('matches label values and duplicate counts without normalizing or mutating them', () => {
+    const expectedLabels = ['Literal ¶ß marker', 'Literal ¶ß marker', ' First lineSecond line '];
+    expect(
+      auditGeometry(labelledSample([...expectedLabels].reverse()), {
+        id: 'exact',
+        source: 'sample',
+        expectedLabels,
+      })
+    ).toEqual([]);
+    expect(expectedLabels).toEqual([
+      'Literal ¶ß marker',
+      'Literal ¶ß marker',
+      ' First lineSecond line ',
+    ]);
+    expect(
+      auditGeometry(
+        labelledSample(['Literal ¶ß marker', 'First lineSecond line', 'Literal ¶ß marker']),
+        {
+          id: 'whitespace',
+          source: 'sample',
+          expectedLabels,
+        }
+      ).some((failure) => failure.code === 'LABEL_TEXT_MISMATCH')
+    ).toBe(true);
   });
   it('rejects self-intersecting outlines rather than assuming a fill rule', () => {
     const data = sample();

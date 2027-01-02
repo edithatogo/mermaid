@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "status": "response_received",
+  "diagramAccepted": false,
+  "diagramId": "carepath",
+  "stage": "layout",
+  "requestSha256": "86eeca14710da4db2cf958eda21772bf466ea95e989a8458d69de16bf6709284",
+  "responseSha256": "86632ec7a1f60e55efef96142f8e77bf5bca7e41124c6e81316acd12253a7644",
+  "startedAt": "2027-01-01T15:28:48.048Z",
+  "finishedAt": "2027-01-01T15:28:48.100Z",
+  "provider": {
+    "kind": "command",
+    "executable": "python3",
+    "commandSha256": "bf903b8a8769506ec8cba50132c095c748087b624bbc5c6ddd6b74ebdc347d3a"
+  }
+}

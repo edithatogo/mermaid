@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/panel_evidence",
+  "reviewedAtUtc": "2027-01-01T17:02:31.042686+00:00",
+  "status": "verified_preparation_evidence_qualification_pending",
+  "pinnedLocalSourceCommit": "e286b6c41f6e23747270ab85bc68f05759af17a5",
+  "pinnedLocalSourceTree": "e7e3db7abce3dc569ccfe9604d019291a2d4d1ff",
+  "publishedSourceReference": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "sourcePublicationClaim": false,
+  "scope": "Read-only pinned inventory, original artifact/Library retention and contract/gate preservation. No source edits, tests, builds, browser/provider/controller actions or remote mutations.",
+  "inventory": [
+    {
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "7ef2e79e045fb28f62806a01cd21245583d5e2bb",
+      "bytes": 24797,
+      "sha256": "18f2f5088c84d73540f5f94d75a717bd4b8c081adae2d152530dec8dfb191f05"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/carepath-v0-original-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "c2e312904c3dc2025eb243ffaeccc6c7342edd93",
+      "bytes": 8691,
+      "sha256": "d5651f9dfc4f60b6b6a13563726bb2bbfa45f5442c1ae7046a1605e3c8eba12e"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/docs-beta-policy-repair/docs-beta-registration-finding.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5c892e3b1aebf588b49a663be05aa2c8fa781807",
+      "bytes": 4805,
+      "sha256": "5007dc069a94a2d79e0cd5674e0199adc7501cca10bb2aa6095c5b043ee33b13"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/docs-beta-policy-repair/registration-only-red.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "c40bc47f83d40da951bbbe6e7c90a9f594adfe3b",
+      "bytes": 649,
+      "sha256": "936ffccbf41a3b5cef020e11b7a2df99cc2c5aef73eedc8781545bd42c882589"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/docs-beta-policy-repair/registration-only-red.log",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "25e7f1c1601a22be4c4db9a2dca0e1c46f3520c7",
+      "bytes": 24977,
+      "sha256": "dd6a819ecadb82aae3a287f4153cb684600f0b574b2a3dd364a805d048ac9a36"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/acceptance-exit.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "f5b9ab3bda88ebfc487956e02ede7560c5d07ca9",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/acceptance.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "8488dfa7598096dbb99af857551850a9704a2b21",
+      "bytes": 309,
+      "sha256": "60ee2892d95d4eb804b3929ac32c147b1b7988bc85d2122cfe55eef63f88d2d6"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/checkpoint.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "f8f4d3757d606692c815d93af3862be5353617e9",
+      "bytes": 446,
+      "sha256": "74d53594392ca68f68c3a0dc60bb7522a3c54adb8d874157405fb4449aaf6d24"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/library-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "f6fd3eaed1aab4ae16a64e8255b75b2f0883276a",
+      "bytes": 704,
+      "sha256": "22f597d7531bf52438d42beedc2b8a03f6ece9e57eeb3dc6dea947b270a503e0"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/native-e5182677-task-boundary-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4fa14a68712f12b857142f23399b91aa5d169eb8",
+      "bytes": 13141,
+      "sha256": "831843f22a2014f90f4cc61fc26364764b831df859b75d548173669ecbc40ae1"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/outcome.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b2eea9aaf5ffc33ddeac77fdb5e257d961a98be2",
+      "bytes": 610,
+      "sha256": "2813d0e8a1379d999b1797ec0910d8c5fc5ce0b479a1b34b0515dce60ae99c5d"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/source-and-run.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "65d25937fade8ac4d50b4017fff476aebe4af14c",
+      "bytes": 3213,
+      "sha256": "50495d1f080b6c2c3cbd13d958ee51ddab273333de830adc0f3cb19d93ab5f71"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/task-acceptance.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "64df9e3b866b48dd1af290b5659d29e45d8d030f",
+      "bytes": 6417,
+      "sha256": "b1b38d94287c96af8aa43c5a5b3d575f4747b6c52834986bd306673b59cb3542"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/upstream-beta-contract-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b4950e9afe9c16af2070ee93cb8c516aadea254d",
+      "bytes": 2935,
+      "sha256": "12830a604ded7071aa084393099f7e4422e24f35342910e644c73a690047eb3b"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/native-53166521808/workflow-status.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "9397dd015f2abf9d25f5a687afdeb74130049f2f",
+      "bytes": 5442,
+      "sha256": "1b88faed3a0fbe5cd8ca0fd87e928e6b433fe49a9d660b8fcb31c34abe72d5ce"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/quality-reopen-workflow/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e70b56e8e530ec6c0d58df7fd5f96114494303c8",
+      "bytes": 3888,
+      "sha256": "9e41ab571bcc1144a5a7364c0b5bb70ba0fed783ba6f704f605e4cba0b256f6e"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/quality-reopen-workflow/library-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "582c0d28769edc4a473ca3238bd88bf294d7b8b7",
+      "bytes": 673,
+      "sha256": "bfdc7d303aa3ae40d8e38dcb0511219c3828e5626670f151d51f7b4108607941"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/quality-reopen-workflow/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "985befc4c68e864df725b49c7f7cd268bd5bbfa1",
+      "bytes": 7138,
+      "sha256": "febb12d932ad853e99bf6ff43a2e58412b40c560fc03719bd2ed26633ac8a2da"
+    },
+    {
+      "path": "conductor/acceptance/production-20270101/sha256.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "7fefff3e1436f5ac7b5425b00740e2bc42c4f3ff",
+      "bytes": 8667,
+      "sha256": "71a07936278bbf21c935ba509ffc28836ae935f4c56f828e34eec9f95a4f5882"
+    },
+    {
+      "path": "conductor/installation.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a15a0f94a7ccf43b867cb2619646ec8d2d10f917",
+      "bytes": 4677,
+      "sha256": "86d4014350ff292960c172573391b411d9a7fb5ba03f5428696ab58ba8ff8e6f"
+    },
+    {
+      "path": "conductor/synthesis-control.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "d2cd4e0660ca3361e8515a85e63d3bece70d472b",
+      "bytes": 2945,
+      "sha256": "8f30cbbd1f1b8bb61312751853e56e8af1a78f656c5782ac35c5e2ca50695b6a"
+    },
+    {
+      "path": "conductor/task-catalog.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b4f13a159440acf90c130477a5c5c6fffbb53ccf",
+      "bytes": 84082,
+      "sha256": "9dfe51edcec582071f15a9eff05a9be1e1ec3f156c11b7174285d9f0f930164d"
+    },
+    {
+      "path": "conductor/tasks/T02-11.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "56beabe56be538a0b4bb463e4c4ccf8eb9e6a922",
+      "bytes": 5050,
+      "sha256": "7e6f78e79e58deb877c9dda46815f4789a436230f93110cfecf0b25a8c6abceb"
+    },
+    {
+      "path": "conductor/tasks/T03-09.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e05bceb83b90990d242282fbb6a00d74e27ce577",
+      "bytes": 6221,
+      "sha256": "3def3b6954af9be8ffd75f86eea1402c07ffec6c3a4272d375c8e72bfc525316"
+    },
+    {
+      "path": "conductor/tasks/T04-08.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "bb568a024dfa9eafced266ce110e87451b1eff98",
+      "bytes": 4575,
+      "sha256": "37386d3db7e74b162489073c4a814d601f1c00a0efa3c09a9e07a999ca0e0d9b"
+    },
+    {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "301c35d06b6d5f88382b44568943d982a8bce8a3",
+      "bytes": 8969,
+      "sha256": "8cfa968db86f996dc10050d58f6cd11f1dc8ca5d94b0fa234773516a48dc2391"
+    },
+    {
+      "path": "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "cbd0239c639738cf5f58c024f23c373e4ea30177",
+      "bytes": 537,
+      "sha256": "7bb56e2a44e0e1d9756d28e45973617149d7cf7d482f42a699d1e44587e0fb5b"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "3bb67ec7cb0c6ca2d970a46a2d6b5323075e591a",
+      "bytes": 10902,
+      "sha256": "782c675102df03b966573a91899009a941afb22223645737ccf8627866190bd2"
+    },
+    {
+      "path": "tests/test_synthesis_workflow.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "3d3127eedb4447ac80d473c99090638d3feb3ee9",
+      "bytes": 14447,
+      "sha256": "2a9e3dfca51836699b4317863459eeea2f2a6c71ec7b7eb19ced90ae21bbac90"
+    }
+  ],
+  "libraryOriginals": [
+    {
+      "fileName": "mermaid-conductor-synthesis-runtime-53166521808.zip",
+      "libraryFileId": "libfile_fde3_f-549c175071bc8191b14dc3c442075694_605af75a60648191a02355f2b028b722",
+      "bytes": 4576527,
+      "sha256": "8224c57e8b94638a0e621120c0dd7b20f63e371493e2c8570196e6f0bfa09d8b",
+      "members": 363,
+      "actualRemoteBytesVerified": true
+    },
+    {
+      "fileName": "reopen-quality-workflow-evidence.zip",
+      "libraryFileId": "libfile_fde3_f-0b754f7e71008191b71e5021e66c5aa8_605af75a60648191a02355f2b028b722",
+      "bytes": 371543,
+      "sha256": "45e1675186aef113030aefa69b3fda55f465cf54747c8a25d7242a16b1249201",
+      "members": 90,
+      "actualRemoteBytesVerified": true
+    }
+  ],
+  "nativeResult": {
+    "runId": 53166521808,
+    "sourceCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+    "artifactId": 18413405324,
+    "archiveAdmission": "pass",
+    "installedTaskStatus": "fail",
+    "tasksVerified": 35,
+    "taskCount": 39,
+    "unverifiedTasks": [
+      "T03-09",
+      "T03-10",
+      "T04-08",
+      "T04-09"
+    ],
+    "T03_09CommandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "packagingRegressionPassed": true,
+    "strictConsumerPassed": true,
+    "laterFailure": "Single architecture case cannot create Canvas 2d",
+    "controllerInvoked": false,
+    "providerInvoked": false,
+    "retainedOriginalRuntimeMembers": 228
+  },
+  "workflowEvidence": {
+    "authorCommit": "048ac710a1389ccf477d62f0089525fb4495a2a6",
+    "integratedCommit": "aee855e096566a16e2b2dbde19c3bea34f8b323e",
+    "independentReviewStatus": "approved_workflow_component_pending_controller_integration",
+    "localRed": {
+      "tests": 11,
+      "failedAssertions": 8,
+      "exitCode": 1
+    },
+    "localGreen": {
+      "tests": 11,
+      "exitCode": 0
+    },
+    "existingCanvasProbeExitCode": 1,
+    "nativeCanvasSetupAcceptance": "pending",
+    "protectedTailSha256": "3d01b5ac6c4998eac619646071cc79226b95b088f7f3540bf94bbc12b4aa6687",
+    "protectedTailDefinition": "Exact raw YAML bytes after the checkpoint-step name line through EOF. This is a reviewer-defined binding; no inference about the author per-step hash serialization.",
+    "fixtures": "Actual local workflow heredocs/Git/archive auditor; preflight and Node controller are explicitly labeled process fixtures."
+  },
+  "preservation": {
+    "original30Tasks": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06"
+    ],
+    "catalogueTaskCount": 42,
+    "changedTaskContracts": [
+      "T02-11",
+      "T03-09",
+      "T04-08"
+    ],
+    "decodedSpecificationSha256": "7a5e486ae1e38cd4ad554e277fad8645ebaa8d96973fb11dd351e08e6b2f9df8",
+    "originalGrammarContractSha256": "b7640587cf6b7e41a6eb8b79b69ab0ecc12655eaf35ede58acf8bd78fc710624",
+    "controllerImplementationUnchangedAtPinnedCommit": true
+  },
+  "checks": [
+    {
+      "check": "Exact pinned preparation inventory contains 29 changed paths",
+      "passed": true
+    },
+    {
+      "check": "Published e518 is an actual ancestor of pinned preparation",
+      "passed": true
+    },
+    {
+      "check": "Actual Library original: mermaid-conductor-synthesis-runtime-53166521808.zip",
+      "passed": true
+    },
+    {
+      "check": "ZIP inventory and CRC: mermaid-conductor-synthesis-runtime-53166521808.zip",
+      "passed": true
+    },
+    {
+      "check": "Every ZIP member matches original local extraction: mermaid-conductor-synthesis-runtime-53166521808.zip",
+      "passed": true
+    },
+    {
+      "check": "Actual Library original: reopen-quality-workflow-evidence.zip",
+      "passed": true
+    },
+    {
+      "check": "ZIP inventory and CRC: reopen-quality-workflow-evidence.zip",
+      "passed": true
+    },
+    {
+      "check": "Every ZIP member matches original local extraction: reopen-quality-workflow-evidence.zip",
+      "passed": true
+    },
+    {
+      "check": "Native replay is exact e518 completed source, with no controller/provider invocation",
+      "passed": true
+    },
+    {
+      "check": "Original native result is archive admission pass and 35/39 installed task failure",
+      "passed": true
+    },
+    {
+      "check": "All 44 T03-09 binding entries (43 unique paths) match e518 and its original log equals its receipt",
+      "passed": true
+    },
+    {
+      "check": "Native two-pack and actual strict consumer pass before later failure",
+      "passed": true
+    },
+    {
+      "check": "Final command retains one architecture Canvas 2d failure",
+      "passed": true
+    },
+    {
+      "check": "Dependent tasks remain blocked",
+      "passed": true
+    },
+    {
+      "check": "Actual replay retained all original track runtime/provider/build bytes",
+      "passed": true,
+      "retainedMembers": 228
+    },
+    {
+      "check": "Evidence registry is append-only and all current entries hash correctly",
+      "passed": true,
+      "previousEntries": 57,
+      "currentEntries": 74
+    },
+    {
+      "check": "Committed native result copies retain original bytes",
+      "passed": true
+    },
+    {
+      "check": "Committed native source/run/workflow/Library metadata are unchanged local originals",
+      "passed": true
+    },
+    {
+      "check": "Native source/run metadata agrees with original artifact and outcomes",
+      "passed": true
+    },
+    {
+      "check": "Independent review retained unchanged: native-e5182677-task-boundary-review.json",
+      "passed": true
+    },
+    {
+      "check": "Independent review retained unchanged: upstream-beta-contract-failure-review.json",
+      "passed": true
+    },
+    {
+      "check": "Independent review retained unchanged: quality-reopen-workflow-review.json",
+      "passed": true
+    },
+    {
+      "check": "Workflow receipt and approval bind actual author and integrated source",
+      "passed": true
+    },
+    {
+      "check": "Author workflow repair is the exact retained two-file patch",
+      "passed": true
+    },
+    {
+      "check": "All declared unchanged workflow inputs match both pinned source and e518",
+      "passed": true
+    },
+    {
+      "check": "Workflow manifest covers all other 89 original ZIP members",
+      "passed": true
+    },
+    {
+      "check": "All recursive workflow receipt byte bindings match",
+      "passed": true,
+      "count": 12
+    },
+    {
+      "check": "Actual workflow source/receipt/log: red",
+      "passed": true
+    },
+    {
+      "check": "Actual workflow source/receipt/log: green",
+      "passed": true
+    },
+    {
+      "check": "Actual missing native Canvas probe failure remains explicit",
+      "passed": true
+    },
+    {
+      "check": "Workflow evidence retains actual native failure originals",
+      "passed": true
+    },
+    {
+      "check": "Protected checkpoint/all39/retention/enforcement tail is byte-identical",
+      "passed": true
+    },
+    {
+      "check": "Canvas uses existing approved locked dependency and actual 2D probe",
+      "passed": true
+    },
+    {
+      "check": "All original 30 task definitions and task pages are exact",
+      "passed": true
+    },
+    {
+      "check": "All 42 identities, dependencies and original verification commands remain",
+      "passed": true
+    },
+    {
+      "check": "Only T02-11/T03-09/T04-08 receive bounded refinements",
+      "passed": true
+    },
+    {
+      "check": "T02-12 seed 20270101 and contract remain exact",
+      "passed": true
+    },
+    {
+      "check": "Exact existing source/evidence subtree: skills/mermaid-diagram-synthesizer/scripts/",
+      "passed": true,
+      "trackedEntries": 26
+    },
+    {
+      "check": "Exact existing source/evidence subtree: skills/mermaid-diagram-synthesizer/tests/",
+      "passed": true,
+      "trackedEntries": 21
+    },
+    {
+      "check": "Exact existing source/evidence subtree: packages/mermaid/src/diagrams/",
+      "passed": true,
+      "trackedEntries": 515
+    },
+    {
+      "check": "Exact existing source/evidence subtree: packages/parser/",
+      "passed": true,
+      "trackedEntries": 101
+    },
+    {
+      "check": "Exact existing source/evidence subtree: conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/",
+      "passed": true,
+      "trackedEntries": 39
+    },
+    {
+      "check": "Exact existing source/evidence subtree: conductor/provider-responses/",
+      "passed": true,
+      "trackedEntries": 5
+    },
+    {
+      "check": "Admission/task runner/policy assertions/production guide remain unchanged",
+      "passed": true,
+      "paths": [
+        "scripts/verify-production-acceptance.py",
+        "scripts/conductor-task.py",
+        "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+        "packages/mermaid/src/docs/syntax/carepath.md",
+        "conductor/capabilities.json",
+        "conductor/ast-contracts.json",
+        ".github/workflows/test.yml"
+      ]
+    },
+    {
+      "check": "Decoded specification remains exact and checkpoint-bound",
+      "passed": true
+    },
+    {
+      "check": "Control explicitly requests next quality reopening without a response",
+      "passed": true
+    },
+    {
+      "check": "Original grammar contract snapshot retains exact e518 bytes",
+      "passed": true
+    },
+    {
+      "check": "Grammar clarification inserts provenance/public-header explanation only",
+      "passed": true
+    },
+    {
+      "check": "Beta registry adds only carepath",
+      "passed": true
+    },
+    {
+      "check": "Registration-only docs evidence remains 71-pass/one-warning failure",
+      "passed": true
+    },
+    {
+      "check": "Original independent docs finding is retained byte-for-byte",
+      "passed": true
+    },
+    {
+      "check": "Original upstream docs source and raw-log bindings are intact",
+      "passed": true
+    },
+    {
+      "check": "Independently reviewed workflow integration remains an ancestor with its recorded exact tree",
+      "passed": true
+    }
+  ],
+  "findings": [],
+  "acceptanceBoundaries": [
+    "The pinned e286 preparation is local; this review does not claim publication or qualification.",
+    "Native e518 replay remains 35/39: packaging success does not close T03-09 or its blocked dependents.",
+    "The docs registration-only run remains red: 71 passed and one canonical-warning failure.",
+    "The local Canvas probe failed; the repaired native rebuild/2D probe still awaits execution.",
+    "Controller reopening implementation is outside this audit; no unfinished patch was inspected.",
+    "No new provider response, browser/quality acceptance, all39, final source CI or receiving protected checks are claimed."
+  ]
+}

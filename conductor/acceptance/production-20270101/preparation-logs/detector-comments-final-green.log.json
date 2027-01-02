@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sourceFilename": "detector-comments-final-green.log",
+  "sourceSha256": "01349592b99e83c01c1ef1798c033b50f62c96bfe345b1548b7d56609515ac5d",
+  "encoding": "utf-8",
+  "content": "\n RUN  v4.1.12 /workspace/scratch/14bbcaed3bb8/mermaid-qualification\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  00:55:22\n   Duration  3.05s (transform 1.17s, setup 66ms, import 2.15s, tests 22ms, environment 398ms)\n\n"
+}

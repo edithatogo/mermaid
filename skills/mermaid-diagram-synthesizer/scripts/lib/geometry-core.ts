@@ -4,8 +4,11 @@ import type {
   Bounds,
   BrowserFixture,
   GeometrySample,
+  LabelContainerSample,
+  LabelSample,
   NonNodeLabelOwner,
   Point,
+  ShapeSample,
   ViewportSample,
 } from './browser-contracts.js';
 
@@ -313,6 +316,24 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       required: fixture.minLabels ?? 1,
     });
   }
+  if (fixture.expectedLabels !== undefined) {
+    const expected = [...fixture.expectedLabels].sort();
+    const labelTexts = sample.labels.map((label) => label.text);
+    const actual = [...labelTexts].sort();
+    if (
+      expected.length !== actual.length ||
+      expected.some((text, index) => text !== actual[index])
+    ) {
+      record(
+        'LABEL_TEXT_MISMATCH',
+        'Rendered label text must exactly match the declared values and duplicate counts.',
+        {
+          expectedLabels: fixture.expectedLabels,
+          labelTexts,
+        }
+      );
+    }
+  }
   if (sample.edges.length < (fixture.minEdges ?? 0)) {
     record('MISSING_EDGES', 'Edge count is below the declared fixture minimum.', {
       found: sample.edges.length,
@@ -323,6 +344,37 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
   if (byId.size !== sample.nodes.length) {
     record('DUPLICATE_NODE_ID', 'Node identifiers must be unique.');
   }
+  const labelContainers = sample.labelContainers ?? [];
+  const labelContainersById = new Map(
+    labelContainers.map((container) => [container.containerId, container])
+  );
+  if (labelContainersById.size !== labelContainers.length) {
+    record('INVALID_LABEL_CONTAINER', 'Label container identifiers must be unique.');
+  }
+  for (const container of labelContainers) {
+    const ownedLabels = sample.labels.filter(
+      (label) => label.containerId === container.containerId
+    );
+    if (
+      typeof container.containerId !== 'string' ||
+      !container.containerId ||
+      container.containerId.trim() !== container.containerId ||
+      ownedLabels.length !== 1 ||
+      ownedLabels[0]?.nodeId !== null ||
+      !validOwner(ownedLabels[0]?.owner)
+    ) {
+      record(
+        'INVALID_LABEL_CONTAINER',
+        'Each filled label container must correspond to exactly one explicitly owned edge/title label.',
+        {
+          labelContainer: container.containerId,
+        }
+      );
+    }
+  }
+  const auditedShapes = [...sample.nodes, ...labelContainers];
+  const shapeDetails = (shape: ShapeSample | LabelContainerSample) =>
+    'nodeId' in shape ? { node: shape.nodeId } : { labelContainer: shape.containerId };
   const edgeIds = new Map<string, number>();
   for (const edge of sample.edges) {
     edgeIds.set(edge.id, (edgeIds.get(edge.id) ?? 0) + 1);
@@ -334,31 +386,87 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       'The sampled SVG viewport must be a finite quadrilateral with nonzero area and matching bounds.'
     );
   }
-  for (const node of sample.nodes) {
-    if (selfIntersects(node.polygon)) {
+  for (const shape of auditedShapes) {
+    if (selfIntersects(shape.polygon)) {
       record(
         'SELF_INTERSECTING_OUTLINE',
         'Self-intersecting outlines need a fill-rule-aware geometry adapter.',
-        { node: node.nodeId }
+        shapeDetails(shape)
       );
     }
     if (
-      node.approximate &&
-      (!Number.isFinite(node.approximationErrorPx) || node.approximationErrorPx! < 0)
+      shape.approximate &&
+      (!Number.isFinite(shape.approximationErrorPx) || shape.approximationErrorPx! < 0)
     ) {
       record(
         'UNBOUNDED_APPROXIMATION',
         'Sampled geometry must carry a finite screen-space error envelope.',
-        { node: node.nodeId }
+        shapeDetails(shape)
       );
     }
-    if (node.bounds.maxX <= node.bounds.minX || node.bounds.maxY <= node.bounds.minY) {
-      record('DEGENERATE_NODE', 'Node container has no positive area.', {
-        node: node.nodeId,
-      });
+    if (shape.bounds.maxX <= shape.bounds.minX || shape.bounds.maxY <= shape.bounds.minY) {
+      record(
+        'nodeId' in shape ? 'DEGENERATE_NODE' : 'DEGENERATE_LABEL_CONTAINER',
+        'Audited container has no positive area.',
+        shapeDetails(shape)
+      );
     }
   }
+  const auditLabelContainment = (label: LabelSample, shape: ShapeSample | LabelContainerSample) => {
+    const outside = label.polygon.filter((point) => !contains(point, shape.polygon));
+    if (!polygonContains(shape.polygon, label.polygon)) {
+      record('LABEL_OVERFLOW', 'Label bounds extend beyond their containing shape.', {
+        label: label.id,
+        ...shapeDetails(shape),
+        outside,
+        vertexCorrections: outside.map((point) => {
+          const nearest = nearestPerimeterPoint(point, shape.polygon);
+          return {
+            point,
+            nearestPerimeter: nearest,
+            deltaPx: { x: nearest.x - point.x, y: nearest.y - point.y },
+          };
+        }),
+        overflowPx: {
+          left: Math.max(0, shape.bounds.minX - label.bounds.minX),
+          right: Math.max(0, label.bounds.maxX - shape.bounds.maxX),
+          top: Math.max(0, shape.bounds.minY - label.bounds.minY),
+          bottom: Math.max(0, label.bounds.maxY - shape.bounds.maxY),
+        },
+      });
+    }
+    if (shape.approximate) {
+      const clearance = polygonBoundarySeparation(label.polygon, shape.polygon);
+      if (clearance <= (shape.approximationErrorPx ?? Number.POSITIVE_INFINITY)) {
+        record(
+          'LABEL_CURVE_CLEARANCE_UNCERTAIN',
+          'Label clearance is within the sampled outline error envelope.',
+          {
+            label: label.id,
+            ...shapeDetails(shape),
+            clearancePx: clearance,
+            approximationErrorPx: shape.approximationErrorPx,
+          }
+        );
+      }
+    }
+  };
   for (const label of sample.labels) {
+    if (label.containerId !== undefined) {
+      const container = labelContainersById.get(label.containerId);
+      if (!container || label.nodeId !== null || !validOwner(label.owner)) {
+        record(
+          'INVALID_LABEL_CONTAINER',
+          'A label container reference must resolve to an actual filled container for an edge/title label.',
+          {
+            label: label.id,
+            labelContainer: label.containerId,
+          }
+        );
+      } else {
+        auditLabelContainment(label, container);
+      }
+    }
     if (label.owner !== undefined) {
       if (!validOwner(label.owner) || label.nodeId !== null) {
         record(
@@ -448,50 +556,11 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       });
       continue;
     }
-    const outside = label.polygon.filter((point) => !contains(point, node.polygon));
-    if (!polygonContains(node.polygon, label.polygon)) {
-      record('LABEL_OVERFLOW', 'Label bounds extend beyond their containing shape.', {
-        label: label.id,
-        node: node.nodeId,
-        outside,
-        vertexCorrections: outside.map((point) => {
-          const nearest = nearestPerimeterPoint(point, node.polygon);
-          return {
-            point,
-            nearestPerimeter: nearest,
-            deltaPx: { x: nearest.x - point.x, y: nearest.y - point.y },
-          };
-        }),
-        overflowPx: {
-          left: Math.max(0, node.bounds.minX - label.bounds.minX),
-          right: Math.max(0, label.bounds.maxX - node.bounds.maxX),
-          top: Math.max(0, node.bounds.minY - label.bounds.minY),
-          bottom: Math.max(0, label.bounds.maxY - node.bounds.maxY),
-        },
-      });
-    }
+    auditLabelContainment(label, node);
   }
-  for (const label of sample.labels) {
-    const node = label.nodeId ? byId.get(label.nodeId) : undefined;
-    if (node?.approximate) {
-      const clearance = polygonBoundarySeparation(label.polygon, node.polygon);
-      if (clearance <= (node.approximationErrorPx ?? Number.POSITIVE_INFINITY)) {
-        record(
-          'LABEL_CURVE_CLEARANCE_UNCERTAIN',
-          'Label clearance is within the sampled outline error envelope.',
-          {
-            label: label.id,
-            node: node.nodeId,
-            clearancePx: clearance,
-            approximationErrorPx: node.approximationErrorPx,
-          }
-        );
-      }
-    }
-  }
-  const nodeIndex = new RBush<Bounds & { index: number }>();
-  nodeIndex.load(
-    sample.nodes.map((node, index) => ({
+  const shapeIndex = new RBush<Bounds & { index: number }>();
+  shapeIndex.load(
+    auditedShapes.map((node, index) => ({
       ...expandedBounds(node.bounds, node.approximationErrorPx ?? 0),
       index,
     }))
@@ -500,25 +569,34 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
     if (label.nodeId !== null || label.owner === undefined) {
       continue;
     }
-    for (const candidate of nodeIndex.search(label.bounds)) {
-      const node = sample.nodes[candidate.index];
+    for (const candidate of shapeIndex.search(label.bounds)) {
+      const node = auditedShapes[candidate.index];
+      if ('containerId' in node && node.containerId === label.containerId) {
+        continue;
+      }
       if (polygonsOverlap(label.polygon, node.polygon)) {
-        record('LABEL_NODE_OVERLAP', 'Edge or title text overlaps an actual node container.', {
-          label: label.id,
-          owner: label.owner,
-          node: node.nodeId,
-          separatingTranslationPx: separatingDelta(label.bounds, node.bounds),
-        });
+        record(
+          'nodeId' in node ? 'LABEL_NODE_OVERLAP' : 'LABEL_CONTAINER_OVERLAP',
+          'Edge or title text overlaps another audited container.',
+          {
+            label: label.id,
+            owner: label.owner,
+            ...shapeDetails(node),
+            separatingTranslationPx: separatingDelta(label.bounds, node.bounds),
+          }
+        );
       } else if (node.approximate) {
         const clearance = polygonBoundarySeparation(label.polygon, node.polygon);
         if (clearance <= (node.approximationErrorPx ?? Number.POSITIVE_INFINITY)) {
           record(
-            'LABEL_NODE_CURVE_CLEARANCE_UNCERTAIN',
+            'nodeId' in node
+              ? 'LABEL_NODE_CURVE_CLEARANCE_UNCERTAIN'
+              : 'LABEL_CONTAINER_CURVE_CLEARANCE_UNCERTAIN',
             'Edge/title text clearance lies within the sampled node outline error envelope.',
             {
               label: label.id,
               owner: label.owner,
-              node: node.nodeId,
+              ...shapeDetails(node),
               clearancePx: clearance,
               approximationErrorPx: node.approximationErrorPx,
             }
@@ -527,23 +605,31 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
       }
     }
   }
-  sample.nodes.forEach((node, index) => {
-    for (const candidate of nodeIndex.search(
+  auditedShapes.forEach((node, index) => {
+    for (const candidate of shapeIndex.search(
       expandedBounds(node.bounds, node.approximationErrorPx ?? 0)
     )) {
       if (candidate.index <= index) {
         continue;
       }
-      const other = sample.nodes[candidate.index];
-      if (node.ancestors.includes(other.nodeId) || other.ancestors.includes(node.nodeId)) {
+      const other = auditedShapes[candidate.index];
+      if (
+        'nodeId' in node &&
+        'nodeId' in other &&
+        (node.ancestors.includes(other.nodeId) || other.ancestors.includes(node.nodeId))
+      ) {
         continue;
       }
       if (polygonsOverlap(node.polygon, other.polygon)) {
-        record('NODE_OVERLAP', 'Unrelated node containers overlap.', {
-          node: node.nodeId,
-          other: other.nodeId,
-          separatingTranslationPx: separatingDelta(node.bounds, other.bounds),
-        });
+        record(
+          'nodeId' in node && 'nodeId' in other ? 'NODE_OVERLAP' : 'LABEL_CONTAINER_OVERLAP',
+          'Unrelated audited containers overlap.',
+          {
+            ...shapeDetails(node),
+            other: 'nodeId' in other ? other.nodeId : other.containerId,
+            separatingTranslationPx: separatingDelta(node.bounds, other.bounds),
+          }
+        );
       } else {
         const uncertainty = (node.approximationErrorPx ?? 0) + (other.approximationErrorPx ?? 0);
         if (
@@ -551,11 +637,13 @@ export function auditGeometry(sample: GeometrySample, fixture: BrowserFixture): 
           polygonBoundarySeparation(node.polygon, other.polygon) <= uncertainty
         ) {
           record(
-            'NODE_CURVE_CLEARANCE_UNCERTAIN',
+            'nodeId' in node && 'nodeId' in other
+              ? 'NODE_CURVE_CLEARANCE_UNCERTAIN'
+              : 'LABEL_CONTAINER_CURVE_CLEARANCE_UNCERTAIN',
             'Node separation lies within the combined outline error envelopes.',
             {
-              node: node.nodeId,
-              other: other.nodeId,
+              ...shapeDetails(node),
+              other: 'nodeId' in other ? other.nodeId : other.containerId,
               approximationErrorPx: uncertainty,
             }
           );

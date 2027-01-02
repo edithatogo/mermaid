@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 1,
+  "summary": "Add the canonical fenced beta warning to the Carepath syntax guide while preserving its existing syntax, examples, accessibility scope and limitations. The unchanged beta documentation test reproduced the missing warning (71 passed, 1 failed) and passed all 72 checks with this guide-only proposal; Prettier also passed. These local checks do not replace the controller-owned native quality gates.",
+  "provider": {
+    "directory": "provider-quality-3",
+    "requestSha256": "37fc8a07a58d39e0e24b0cf740267ea1011447d92f634455702bf2f93e567114",
+    "responseSha256": "e8d07ff967f653ccc5595ed17f2e62c6bfe3a1b228375b5c181778facd6a348e",
+    "receiptSha256": "c680b58eb27859aeb10bd719b06f0b46c54c876737646f20d28a40ad0ed82abf"
+  },
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:25:17.010Z",
+      "finishedAt": "2027-01-01T17:25:17.736Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "checkedFiles": 17,
+        "scope": "structural anti-patterns; not a whole-program soundness proof",
+        "reportedGate": "diagram-ast"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:25:17.916Z",
+      "finishedAt": "2027-01-01T17:25:19.283Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "tokenCount": 12,
+        "ruleCount": 5,
+        "coveredFeatures": [
+          "unicode",
+          "emoji",
+          "escaped-quotes",
+          "crlf",
+          "comments",
+          "accTitle",
+          "accDescr"
+        ],
+        "lexicalErrors": 3,
+        "syntacticErrors": 13,
+        "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "grammar"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:25:19.373Z",
+      "finishedAt": "2027-01-01T17:25:29.493Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "seed": 20261118,
+        "requiredCasesPerFamily": 1000,
+        "validCases": 1000,
+        "mutations": {
+          "accepted": 195,
+          "rejected": 805
+        },
+        "maxParseMsExclusive": 15,
+        "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+        "latencyMs": {
+          "count": 3209,
+          "maximum": 5.294492999999875,
+          "p50": 0.11406200000055833,
+          "p95": 0.5186510000003182,
+          "p99": 0.7086370000006355
+        },
+        "runtime": {
+          "node": "v24.24.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "fuzz"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:25:29.591Z",
+      "finishedAt": "2027-01-01T17:25:30.829Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "sequentialParses": 100,
+        "concurrentParses": 50,
+        "scope": "One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.",
+        "clearedState": {
+          "accDescr": "",
+          "accTitle": "",
+          "edges": [],
+          "nodes": [],
+          "title": ""
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "isolation"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "config-types",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:25:31.698Z",
+      "finishedAt": "2027-01-01T17:25:31.698Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n> mermaid@12.3.0 types:build-config /home/runner/work/mermaid/mermaid/packages/mermaid\n> node --import tsx scripts/create-types-from-json-schema.mts\n\nWriting typescript file to ./src/config.type.ts\n",
+        "stderr": "",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:25:48.256Z",
+      "finishedAt": "2027-01-01T17:25:48.256Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m42 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 178\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 153\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 97\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 93\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 571\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts \u001b[2m(\u001b[22m\u001b[2m72 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 8\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m10 passed\u001b[39m\u001b[22m\u001b[90m (10)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m197 passed\u001b[39m\u001b[22m\u001b[90m (197)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:25:44\n\u001b[2m   Duration \u001b[22m 3.10s\u001b[2m (transform 1.86s, setup 99ms, import 3.46s, tests 1.17s, environment 2.81s)\u001b[22m\n\n",
+        "stderr": "m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-CM6JP7SO.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/c4/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/class/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/eventmodeling/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/git/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/requirement/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sankey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/shapes.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/stateRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/timelineDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/journeyDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/insertElementsForSize.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters/swimlane.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/createLabel.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-circle.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-ellipse.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-node.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-polygon.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-rect.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersection-query.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/markers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/orthogonalEdgeClipping.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/setupGraphViewbox.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-base.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-default.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-forest.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-helpers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neutral.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux.js' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-diagram-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-tier-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m5:25:44 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/triage-labels.mjs' because it would overwrite input file.\u001b[39m\n",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "repository-types",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:26:00.982Z",
+      "finishedAt": "2027-01-01T17:26:00.982Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> node --import tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-Ti7Hl0/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-Ti7Hl0/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-Ti7Hl0/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 5s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n05:26:00 PM - Projects in this build: \r\n    * tsconfig.json\n\n05:26:00 PM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n05:26:00 PM - Building project 'tsconfig.json'...\n\n",
+        "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-Ti7Hl0\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-Ti7Hl0/dist/pack-XHi5VT\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-Ti7Hl0/dist/pack-fLffgg\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-Ti7Hl0/dist/pack-OE5E4j\n... creating /tmp/mermaid-tsc-check-Ti7Hl0/package.json\n... creating /tmp/mermaid-tsc-check-Ti7Hl0/tsconfig.json\n... creating /tmp/mermaid-tsc-check-Ti7Hl0/src/index.ts\n... in /tmp/mermaid-tsc-check-Ti7Hl0\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-Ti7Hl0\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-Ti7Hl0/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-Ti7Hl0/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-Ti7Hl0/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-Ti7Hl0/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-Ti7Hl0\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "candidate-build",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:26:01.453Z",
+      "finishedAt": "2027-01-01T17:26:03.181Z",
+      "diagnostics": [],
+      "measurements": {
+        "entry": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs",
+        "snapshot": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/bundle-snapshot.json",
+        "sourceManifest": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/source-inputs.json",
+        "sourceManifestSha256": "7d94d6ced9bb2a8decfe28e5fd8f24139e4db4df7d81f5a7cb64239db6a8968a",
+        "outputCount": 112,
+        "build": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "caa6a478154cd7aff36cd887148cbe916fdcb709:inputs-sha256:7d94d6ced9bb2a8decfe28e5fd8f24139e4db4df7d81f5a7cb64239db6a8968a",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "reportedGate": "capture-mermaid-bundle"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:26:03.836Z",
+      "finishedAt": "2027-01-01T17:26:05.367Z",
+      "diagnostics": [],
+      "measurements": {
+        "fixtures": [
+          {
+            "fixture": "ordinary",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
+        "reportedGate": "svg-geometry"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "pass",
+      "startedAt": "2027-01-01T17:26:06.069Z",
+      "finishedAt": "2027-01-01T17:26:20.364Z",
+      "diagnostics": [],
+      "measurements": {
+        "browserVersion": "159.0.8154.6",
+        "security": {
+          "categories": {
+            "html": true,
+            "javascriptUrl": true,
+            "prototype": true
+          },
+          "outcomes": [
+            {
+              "securityLevel": "strict",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            },
+            {
+              "securityLevel": "loose",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            }
+          ],
+          "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+        },
+        "cells": [
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 0,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          }
+        ],
+        "expectedCells": 32,
+        "bundle": {
+          "baseline": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302:inputs-sha256:b8824a98d86f8736adfb43556a54f2097978147cc411c29e2b2a852391dde2d3",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "candidate": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "caa6a478154cd7aff36cd887148cbe916fdcb709:inputs-sha256:7d94d6ced9bb2a8decfe28e5fd8f24139e4db4df7d81f5a7cb64239db6a8968a",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "previousBytes": 755074,
+          "currentBytes": 755325,
+          "addedBytes": 251,
+          "strictBudgetBytes": 500,
+          "diagramChunks": [
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-PESDDEE5.mjs"
+          ],
+          "detectorChunks": [
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs"
+          ],
+          "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+        },
+        "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+        "reportedGate": "quality-matrix"
+      }
+    }
+  ]
+}

@@ -12,13 +12,27 @@
 
 ## End-to-end acceptance
 
-- [ ] Configure an actual authorized synthesis provider and record the chosen model/worker identity.
-- [ ] Produce a new complete Mermaid diagram using the production helper and same-instance parser/DB binding.
-- [ ] Pass grammar, fuzz, isolation, diagram tests, configuration generation, repository type checks, and actual build gates.
-- [ ] Pass actual Chromium geometry, all eight matrix cells, security, accessibility, and bundle checks.
-- [ ] Verify the phase commit chain, completed registry record, and archived evidence.
+- [x] Configure an actual authorized synthesis provider and record the chosen model/worker identity.
+- [x] Produce a new complete Mermaid diagram using the production helper and same-instance parser/DB binding.
+- [x] Pass grammar, fuzz, isolation, diagram tests, configuration generation, repository type checks, and actual build gates.
+- [x] Pass actual Chromium geometry, all eight matrix cells, security, accessibility, and bundle checks.
+- [x] Verify the phase commit chain, completed registry record, and archived evidence.
 
-Current limits: no synthesis credentials or provider-backed end-to-end run are supplied with the infrastructure. The runtime's live browser limitation also prevents final diagram acceptance here. Both conditions remain visible instead of being recorded as successful phases.
+Historical infrastructure limits: no synthesis credentials or provider-backed end-to-end run are supplied with the infrastructure. The runtime's live browser limitation also prevents final diagram acceptance here. Both conditions remain visible instead of being recorded as successful phases.
+
+## Reconciled installed acceptance
+
+Native run `53185496284` accepted installed tasks T04-01–09 at
+`031ca2280acb34db2d10986f07a89b50ec4dd523` with all 39 installed tasks passing.
+The actual `/root/quality4_provider` response adopted 17 reviewed reconciled
+files unchanged. All ten ordered gates, the original specification and
+five-attempt phase budget, phase ancestry and archive were verified. The
+[acceptance record](../../acceptance/reconciliation-20270101/README.md) binds the genuine provider envelope,
+original runtime artifact and current source.
+
+This track remains `in_progress` overall: T04-10–12 are pending portable-overlay
+contracts outside the installed profile. Completion of the later documentation
+replay and protected source/rcagent receiving has separate evidence.
 
 ## Exact commands
 
@@ -53,9 +67,9 @@ and verify it via `--verify TASK_ID` before proceeding.
 - [x] [T04-04 — Bound worker response and file mutation](../../tasks/T04-04.md) — `python3 scripts/conductor-task.py --verify T04-04`
 - [x] [T04-05 — Resume exact failed stage](../../tasks/T04-05.md) — `python3 scripts/conductor-task.py --verify T04-05`
 - [x] [T04-06 — Reject incomplete gate sequences](../../tasks/T04-06.md) — `python3 scripts/conductor-task.py --verify T04-06`
-- [ ] [T04-07 — Verify provider and browser preflight](../../tasks/T04-07.md) — `python3 scripts/conductor-task.py --verify T04-07`
-- [ ] [T04-08 — Run provider-backed sequential synthesis](../../tasks/T04-08.md) — `python3 scripts/conductor-task.py --verify T04-08`
-- [ ] [T04-09 — Archive and publish acceptance evidence](../../tasks/T04-09.md) — `python3 scripts/conductor-task.py --verify T04-09`
+- [x] [T04-07 — Verify provider and browser preflight](../../tasks/T04-07.md) — `python3 scripts/conductor-task.py --verify T04-07`
+- [x] [T04-08 — Run provider-backed sequential synthesis](../../tasks/T04-08.md) — `python3 scripts/conductor-task.py --verify T04-08`
+- [x] [T04-09 — Archive and publish acceptance evidence](../../tasks/T04-09.md) — `python3 scripts/conductor-task.py --verify T04-09`
 - [ ] [T04-10 — Enforce pinned CI integration without skipped browser tests](../../tasks/T04-10.md) — `python3 scripts/conductor-task.py --verify T04-10`
 - [ ] [T04-11 — Install regression tests and isolate overlay-only tasks](../../tasks/T04-11.md) — `python3 scripts/conductor-task.py --verify T04-11`
 - [ ] [T04-12 — Reconcile complete SHA-256 overlay source manifest](../../tasks/T04-12.md) — `python3 scripts/conductor-task.py --verify T04-12`

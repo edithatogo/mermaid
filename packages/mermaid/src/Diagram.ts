@@ -42,7 +42,8 @@ export class Diagram {
       const { id, diagram } = await loader();
       registerDiagram(id, diagram);
     }
-    const { db, parser, renderer, init } = getDiagram(type);
+    const registered = getDiagram(type);
+    const { db, parser, renderer, init } = registered.factory?.(metadata) ?? registered;
     if (parser.parser) {
       // The parser.parser.yy is only present in JISON parsers. So, we'll only set if required.
       parser.parser.yy = db;

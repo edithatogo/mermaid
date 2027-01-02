@@ -31,6 +31,20 @@ if (typeof window === 'undefined' || typeof document === 'undefined') {
   });
 }
 
+async function loadModule<T>(
+  server: Awaited<ReturnType<typeof createServer>>,
+  relativePath: string
+): Promise<T> {
+  try {
+    return (await server.ssrLoadModule(fileURLToPath(new URL(relativePath, import.meta.url)))) as T;
+  } catch (error) {
+    throw new Error(
+      `Failed to load carepath production module ${relativePath}: ${error instanceof Error ? error.message : String(error)}`,
+      { cause: error }
+    );
+  }
+}
+
 async function loadProduction() {
   const server = await createServer({
     configFile: false,
@@ -53,24 +67,24 @@ async function loadProduction() {
   try {
     // The actual schema plugin is required by defaultConfig.ts. Load every
     // production export in this one module graph so error/token classes agree.
-    const db = (await server.ssrLoadModule(
-      fileURLToPath(new URL('../carepathDb.ts', import.meta.url))
-    )) as typeof carepathDbModule;
-    const binding = (await server.ssrLoadModule(
-      fileURLToPath(new URL('../parser/carepath.chevrotain.ts', import.meta.url))
-    )) as typeof carepathBindingModule;
-    const lexer = (await server.ssrLoadModule(
-      fileURLToPath(new URL('../parser/carepath.lexer.ts', import.meta.url))
-    )) as typeof carepathLexerModule;
-    const parser = (await server.ssrLoadModule(
-      fileURLToPath(new URL('../parser/carepath.parser.ts', import.meta.url))
-    )) as typeof carepathParserModule;
-    const tokens = (await server.ssrLoadModule(
-      fileURLToPath(new URL('../parser/carepath.tokens.ts', import.meta.url))
-    )) as typeof carepathTokensModule;
-    const types = (await server.ssrLoadModule(
-      fileURLToPath(new URL('../carepathTypes.ts', import.meta.url))
-    )) as typeof carepathTypesModule;
+    const db = await loadModule<typeof carepathDbModule>(server, '../carepathDb.ts');
+    const binding = await loadModule<typeof carepathBindingModule>(
+      server,
+      '../parser/carepath.chevrotain.ts'
+    );
+    const lexer = await loadModule<typeof carepathLexerModule>(
+      server,
+      '../parser/carepath.lexer.ts'
+    );
+    const parser = await loadModule<typeof carepathParserModule>(
+      server,
+      '../parser/carepath.parser.ts'
+    );
+    const tokens = await loadModule<typeof carepathTokensModule>(
+      server,
+      '../parser/carepath.tokens.ts'
+    );
+    const types = await loadModule<typeof carepathTypesModule>(server, '../carepathTypes.ts');
     return { ...db, ...binding, ...lexer, ...parser, ...tokens, ...types };
   } finally {
     await server.close();

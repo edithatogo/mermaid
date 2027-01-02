@@ -34,17 +34,57 @@ class ConductorSetupTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('conductor_doctor', DOCTOR)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        entries = module.parse_registry((ROOT / 'conductor/tracks.md').read_text())
-        self.assertEqual(set(entries), {
+        registry = (ROOT / 'conductor/tracks.md').read_text()
+        entries = module.parse_registry(registry)
+        required = {
             'track_01_context_engine_ast', 'track_02_formal_grammar_harness',
             'track_03_geometry_visual_quality', 'track_04_autonomous_mermaid_skill'
-        })
+        }
+        self.assertTrue(required.issubset(entries), required - set(entries))
+        tracks = ROOT / 'conductor/tracks'
+        metadata_files = [*tracks.glob('track_*/metadata.json'),
+                          *tracks.glob('diagram_*/metadata.json'),
+                          *(tracks / 'archive').glob('diagram_*/metadata.json')]
+        names = [file.parent.name for file in metadata_files]
+        self.assertEqual(len(names), len(set(names)), 'A track cannot be active and archived')
+        self.assertEqual(set(entries), set(names))
+        metadata_by_name = {file.parent.name: file for file in metadata_files}
         for track, status in entries.items():
-            metadata = json.loads((ROOT / 'conductor/tracks' / track / 'metadata.json').read_text())
-            # Native Conductor exposes blocked tracks as pending; metadata
-            # retains the blocked state and its diagnostic details.
-            expected = 'pending' if metadata['status'] == 'blocked' else metadata['status']
+            file = metadata_by_name[track]
+            metadata = json.loads(file.read_text())
+            self.assertEqual(metadata['track_id'], track)
+            index = file.with_name('index.md')
+            self.assertTrue(index.is_file())
+            self.assertIn(f'](./{index.relative_to(ROOT / "conductor").as_posix()})', registry)
+            # Native Conductor exposes blocked and awaiting-provider tracks as
+            # pending; metadata retains the exact state and diagnostics.
+            expected = ('pending' if metadata['status'] in ('blocked', 'awaiting_provider')
+                        else metadata['status'])
             self.assertEqual(status, expected)
+
+    def test_registry_parser_preserves_dynamic_track_statuses(self):
+        spec = importlib.util.spec_from_file_location('conductor_doctor', DOCTOR)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        entries = module.parse_registry(
+            '- [ ] **Track: diagram_pending_20270101_12345678** — Pending\n'
+            '- [~] **Track: diagram_active_20270101_12345678** — Active\n'
+            '- [x] **Track: diagram_archived_20270101_12345678** — '
+            '[Track](./tracks/archive/diagram_archived_20270101_12345678/index.md)\n')
+        self.assertEqual(entries, {
+            'diagram_pending_20270101_12345678': 'pending',
+            'diagram_active_20270101_12345678': 'in_progress',
+            'diagram_archived_20270101_12345678': 'completed',
+        })
+
+    def test_registry_parser_rejects_duplicate_dynamic_tracks(self):
+        spec = importlib.util.spec_from_file_location('conductor_doctor', DOCTOR)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with self.assertRaisesRegex(ValueError, 'Duplicate canonical registry entry'):
+            module.parse_registry(
+                '- [~] **Track: diagram_example_20270101_12345678** — Active\n'
+                '- [x] **Track: diagram_example_20270101_12345678** — Archived\n')
 
     def test_blocked_atomic_task_prevents_track_completion(self):
         spec = importlib.util.spec_from_file_location('conductor_doctor', DOCTOR)

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T03-09",
+  "status": "local-repair-verified; independent review and native requalification pending",
+  "preparedAt": "2027-01-01T16:30:41.003411+00:00",
+  "baseCommit": "b734e356da6b1afd4ebe88f29253ba7f397f5c9f",
+  "repairCommit": "0277690b5c64b72bda45541db0b44991fb9f985d",
+  "repairTree": "98bccc2bd3e1b89caa431ddd732926c4ab88109f",
+  "patch": {
+    "path": "repair.patch",
+    "bytes": 5258,
+    "sha256": "4490b6985bec877786e523c8c96d2dc5792cc4fdab7e8ea858f7790e918fecba"
+  },
+  "changedFiles": {
+    "packages/parser/package.json": "6ff662b18dd1642e86493ee7b4f77aef2ca20600aff770bb5ac63eb748f207d9",
+    "packages/parser/tests/prepack.test.ts": "e2d56e4129db5cf6df3337d4c07663f1e812bb1e4190c14a9cea6fd6d4ee92bd"
+  },
+  "unchangedPackagingInputs": {
+    "packages/parser/scripts/prepack.ts": "9755fa9d0972042c400c99350bec82b714fc0a709c99915926f9110750e32434",
+    "packages/parser/api-extractor.json": "1be27396423cf07c727261e8ddc881f71d3116079b2db74c1e49f8c15cf9e5dc",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9",
+    "tsconfig.json": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3",
+    "package.json": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+    "pnpm-lock.yaml": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+    "scripts/tsc-check.ts": "14178e6cfcbed898a65369a1dbd691807386ef8bcbc6c43b90e564d96680bbf1"
+  },
+  "toolVersions": {
+    "typescript": "5.8.3",
+    "@microsoft/api-extractor": "7.57.8",
+    "langium": "4.4.0"
+  },
+  "rootCause": "API Extractor reads and writes dist/src/index.d.ts, then prepack removes the other declaration files. The next package operation rolls the already-bundled declarations without rebuilding the original declaration graph, leaving unresolved Langium exports. T02-12 generated declarations before the first pack; T03-09 repacked without regeneration. No intervening T03-01 through T03-08 command regenerated parser declarations.",
+  "fix": "The existing package prepack lifecycle now executes tsc --project tsconfig.json --emitDeclarationOnly before the unchanged prepack.ts rollup.",
+  "regression": "An isolated copied parser project uses installed dependencies, real pnpm pack twice, extracts the actual tarball declarations, compiles each with strict=true and skipLibCheck=false, and requires equal declaration SHA-256 digests. It never installs dependencies or writes shared dist.",
+  "red": {
+    "receipt": {
+      "path": "red-repeat-pack.execution.json",
+      "bytes": 1164,
+      "sha256": "aa94121f452c7763751448187f37b86a44a4448f313c784fb392dff72681cf35"
+    },
+    "exitCode": 1,
+    "log": {
+      "path": "red-repeat-pack.log",
+      "bytes": 14805,
+      "sha256": "ff580f0da3295d1805311bb5fb9799af359a506ea3b68e93aaff1b5b83b86635"
+    },
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "firstDeclaration": {
+      "path": "red-repeat-pack/mermaid-parser-prepack-FjFMKe/first-index.d.ts",
+      "bytes": 445103,
+      "sha256": "1cd6c85fc312e224de3261620b6d130189c1c0fafee547e3385559ec0720c401"
+    },
+    "secondDeclaration": {
+      "path": "red-repeat-pack/mermaid-parser-prepack-FjFMKe/second-index.d.ts",
+      "bytes": 300506,
+      "sha256": "877468cb090cbcaa211f706352361c4d39f8c6f09efef9c37dc0ef58f0033655"
+    },
+    "strictSecondDiagnosticCount": 238,
+    "commands": {
+      "path": "red-repeat-pack/mermaid-parser-prepack-FjFMKe/commands.json",
+      "bytes": 795613,
+      "sha256": "096bba7979e68c34978f1b66ff53e10d980f9d86d3b1d96ade287299c9f29509"
+    }
+  },
+  "green": {
+    "receipt": {
+      "path": "green-final.execution.json",
+      "bytes": 1164,
+      "sha256": "a546b165d827fedfc652d8a234db0fb5c62542e360bb0296ca4827c64590a4da"
+    },
+    "exitCode": 0,
+    "log": {
+      "path": "green-final.log",
+      "bytes": 14070,
+      "sha256": "79dc25f2e1d066b7f533a27b758e5cf5ceb5ae0b9058195eba3a4dc186a9035b"
+    },
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "firstDeclaration": {
+      "path": "green-final/mermaid-parser-prepack-3WCej7/first-index.d.ts",
+      "bytes": 445103,
+      "sha256": "1cd6c85fc312e224de3261620b6d130189c1c0fafee547e3385559ec0720c401"
+    },
+    "secondDeclaration": {
+      "path": "green-final/mermaid-parser-prepack-3WCej7/second-index.d.ts",
+      "bytes": 445103,
+      "sha256": "1cd6c85fc312e224de3261620b6d130189c1c0fafee547e3385559ec0720c401"
+    },
+    "commands": {
+      "path": "green-final/mermaid-parser-prepack-3WCej7/commands.json",
+      "bytes": 923235,
+      "sha256": "28d8429ee09268cd04dd00f89c98a3aa5d02960815cc6d46003abd3e3b02d35b"
+    }
+  },
+  "otherRetainedAttempts": [
+    {
+      "classification": "test-loader setup failure, not target RED",
+      "receipt": {
+        "path": "red.execution.json",
+        "bytes": 1164,
+        "sha256": "d9e1bf31010dce7cc4d062374cc291e3321ca5a992a2599348d3146ea05ec0d4"
+      },
+      "exitCode": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 14756,
+        "sha256": "c4fbe16170c0d918b0386cca835dbb2b694b428fdc3aeb93fc3601d9f3d02c66"
+      }
+    },
+    {
+      "classification": "initial target GREEN before formatting and removing redundant child environment override",
+      "receipt": {
+        "path": "green-repeat-pack.execution.json",
+        "bytes": 1164,
+        "sha256": "dcf9cb04c0be6935b9523c98d803062c3fc6c5b9626023f56b765b00871da527"
+      },
+      "exitCode": 0,
+      "log": {
+        "path": "green-repeat-pack.log",
+        "bytes": 14070,
+        "sha256": "cbee59ff514460e583736eb3cab6d8070768fd4abec97c30b6259b6b4a82fa96"
+      }
+    },
+    {
+      "classification": "formatting failure, repaired by Prettier",
+      "receipt": {
+        "path": "prettier-check.execution.json",
+        "bytes": 431,
+        "sha256": "9cdabd896959141c468e30f078d6af4ecfbd572976abdb899d1073e4f3006742"
+      },
+      "exitCode": 1,
+      "log": {
+        "path": "prettier-check.log",
+        "bytes": 152,
+        "sha256": "26003aa474cae4be0bbd720db2128743eb7f1446f711e884eacea939fda7b770"
+      }
+    },
+    {
+      "classification": "CSpell failure on redundant environment variable; removed assignment, inherited identical caller environment",
+      "receipt": {
+        "path": "eslint.execution.json",
+        "bytes": 378,
+        "sha256": "3793a737e8f86a9362b2fbb56a1e28ce7a90e1bcf9418f40611ea6bfd293abe7"
+      },
+      "exitCode": 1,
+      "log": {
+        "path": "eslint.log",
+        "bytes": 368,
+        "sha256": "0cd8c2d6f4e38f0e8753ed43d9cb42e0cbb2acce6550d5e65f27d549ef6f55cf"
+      }
+    }
+  ],
+  "finalChecks": [
+    {
+      "receipt": {
+        "path": "prettier-final.execution.json",
+        "bytes": 1086,
+        "sha256": "bab89eca03a3ed65c39808a3f76883db34ba8d0e3a12c5de25e1527304b287e1"
+      },
+      "exitCode": 0,
+      "log": {
+        "path": "prettier-final.log",
+        "bytes": 66,
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "receipt": {
+        "path": "eslint-final.execution.json",
+        "bytes": 1033,
+        "sha256": "33a957fb050600eb224e53586df5e14f071bc7369160a0e26f6117cce63fe3ba"
+      },
+      "exitCode": 0,
+      "log": {
+        "path": "eslint-final.log",
+        "bytes": 168,
+        "sha256": "4b26e86573abb5abbed064058ad9ba1b377a4eadbd38d84469a6bcecf2160deb"
+      }
+    },
+    {
+      "receipt": {
+        "path": "whitespace-final.execution.json",
+        "bytes": 988,
+        "sha256": "009c5514fbd950ebf7ba0ffbeec4f545b1fe9ff86bd6a27c36f4fafcfdfe5137"
+      },
+      "exitCode": 0,
+      "log": {
+        "path": "whitespace-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "nativeFailure": {
+    "runId": 53163244384,
+    "receipts": [
+      {
+        "path": "native-original/T02-12.log",
+        "bytes": 20003,
+        "sha256": "91679297f388e84c798f43f5cbb34979f85a22c882ddbb6efd6b8ded667c040a"
+      },
+      {
+        "path": "native-original/T03-09.log",
+        "bytes": 28700,
+        "sha256": "f72b5c44fcdd3af9fcfd6ab272df682b53e7773f6c137c2599aa70a9355d9b94"
+      }
+    ],
+    "taskOrder": {
+      "path": "task-order.json",
+      "bytes": 8283,
+      "sha256": "1f1c225d5bfea403acdfc52aacd6113f80083470f73d0d22c22243c48a0d688f"
+    }
+  },
+  "limits": [
+    "Author-run local parser packaging verification only; this record is not independent review or programme acceptance.",
+    "Original whole-repository pnpm test:check:tsc, GitHub Actions and all39 acceptance must pass on the integrated source.",
+    "No browser, grammar, geometry, accessibility, security or bundle threshold was changed.",
+    "Source snapshots for the original RED are byte-matched against the pre-recorded source hash; the final test differs only by Prettier layout and removal of a redundant environment assignment."
+  ]
+}

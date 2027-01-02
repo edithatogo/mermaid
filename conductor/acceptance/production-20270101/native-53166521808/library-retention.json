@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/mermaid-conductor-synthesis-runtime-53166521808.zip",
+  "file_id": "file_00000000972c92a7b8edb0cd5ad7fc66",
+  "library_file_id": "libfile_fde3_f-549c175071bc8191b14dc3c442075694_605af75a60648191a02355f2b028b722",
+  "file_name": "mermaid-conductor-synthesis-runtime-53166521808.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 4576527,
+  "external_connectors_accessed": false
+}

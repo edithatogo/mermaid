@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sourceFilename": "qualification-carepath-all.log",
+  "sourceSha256": "918f5c757d647fc9f3ecb99ae82568e4ea04c1d9ec6db6cdba01e7151b369058",
+  "encoding": "utf-8",
+  "content": "\n RUN  v4.1.12 /workspace/scratch/14bbcaed3bb8/mermaid-qualification\n\n\n Test Files  9 passed (9)\n      Tests  129 passed (129)\n   Start at  01:00:00\n   Duration  20.16s (transform 2.39s, setup 185ms, import 8.36s, tests 3.11s, environment 5.30s)\n\n"
+}

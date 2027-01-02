@@ -30,18 +30,18 @@ Defined in: [packages/mermaid/src/diagram-api/types.ts:151](https://github.com/m
 
 ---
 
-### literalText?
-
-> `optional` **literalText**: `boolean`
-
-Defined in: [packages/mermaid/src/diagram-api/types.ts:155](https://github.com/mermaid-js/mermaid/blob/master/packages/mermaid/src/diagram-api/types.ts#L155)
-
-Preserve quoted text before lazy loading; pair with DiagramDB.literalText.
-
----
-
 ### loader
 
 > **loader**: `DiagramLoader`
 
 Defined in: [packages/mermaid/src/diagram-api/types.ts:153](https://github.com/mermaid-js/mermaid/blob/master/packages/mermaid/src/diagram-api/types.ts#L153)
+
+---
+
+### prep?
+
+> `optional` **prep**: `DiagramPreprocessor`
+
+Defined in: [packages/mermaid/src/diagram-api/types.ts:155](https://github.com/mermaid-js/mermaid/blob/master/packages/mermaid/src/diagram-api/types.ts#L155)
+
+Load and run preprocessing only for this language, before legacy text cleanup.

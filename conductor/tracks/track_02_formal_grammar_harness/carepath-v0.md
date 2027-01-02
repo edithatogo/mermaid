@@ -35,6 +35,24 @@ is introduced by this unreleased integration refinement.
 
 ## Language
 
+### Public beta header and internal grammar
+
+The public Mermaid integration requires `carepath-beta`, following the existing
+repository beta-diagram policy. The production parser also retains the original
+bare `carepath` header for the frozen internal v0 grammar and its independent
+qualification fixtures. Public detection does not accept that bare header.
+`parser/carepath.beta.spec.ts` verifies this boundary explicitly. The original
+contract is retained in
+[`carepath-v0-original-contract.json`](../../acceptance/production-20270101/carepath-v0-original-contract.json).
+
+The examples and grammar below describe that original internal contract.
+Public user-facing examples use `carepath-beta`; neither header spelling changes
+the graph model, metadata precedence or validation rules. The beta header token
+is never a step identifier. Existing keyword identifiers such as `carepath` and
+`step` remain valid where an identifier is expected.
+
+### Original internal v0 language
+
 One statement occupies one physical line. Spaces and tabs separate tokens.
 Blank lines and `%%` comments, including trailing comments, are allowed.
 Newlines may be LF, CRLF or CR. Leading blank/comment lines are permitted.

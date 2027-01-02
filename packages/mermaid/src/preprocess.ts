@@ -1,10 +1,20 @@
-import { getConfig } from './config.js';
 import { cleanupComments } from './diagram-api/comments.js';
-import { detectors, detectType } from './diagram-api/detectType.js';
 import { extractFrontMatter } from './diagram-api/frontmatter.js';
-import { directiveRegex } from './diagram-api/regexes.js';
 import type { DiagramCode, DiagramMetadata } from './diagram-api/types.js';
 import utils, { cleanAndMerge, removeDirectives } from './utils.js';
+
+const cleanupText = (code: string) => {
+  return (
+    code
+      // parser problems on CRLF ignore all CR and leave LF;;
+      .replace(/\r\n?/g, '\n')
+      // clean up html tags so that all attributes use single quotes, parser throws error on double quotes
+      .replace(
+        /<(\w+)([^>]*)>/g,
+        (match, tag, attributes) => '<' + tag + attributes.replace(/="([^"]*)"/g, "='$1'") + '>'
+      )
+  );
+};
 
 const processFrontmatter = (code: string) => {
   const { text, metadata } = extractFrontMatter(code);
@@ -20,14 +30,19 @@ const processFrontmatter = (code: string) => {
   return { title, config, text };
 };
 
-// The earliest match wins: JSON strings protect their contents, while a real
-// directive consumes its own quoted arguments. Raw line breaks cannot be part of
-// a JSON string, so an unmatched quote in a comment cannot hide the next line.
-const literalDirectiveRegex = new RegExp(
-  // eslint-disable-next-line no-control-regex -- JSON excludes unescaped U+0000 through U+001F.
-  /"(?:\\.|[^\x00-\x1F"\\])*"/.source + '|' + directiveRegex.source,
-  'gi'
-);
+const processDirectives = (code: string) => {
+  const initDirective = utils.detectInit(code) ?? {};
+  const wrapDirectives = utils.detectDirective(code, 'wrap');
+  if (Array.isArray(wrapDirectives)) {
+    initDirective.wrap = wrapDirectives.some(({ type }) => type === 'wrap');
+  } else if (wrapDirectives?.type === 'wrap') {
+    initDirective.wrap = true;
+  }
+  return {
+    text: removeDirectives(code),
+    directive: initDirective,
+  };
+};
 
 /**
  * Preprocess the given code by cleaning it up, extracting front matter and directives,
@@ -38,44 +53,23 @@ const literalDirectiveRegex = new RegExp(
  * capture continue to use `cleaned` and see no behavioural change.
  *
  * @param code - The code to preprocess.
+ * @param normalize - Language-specific normalization; legacy cleanup is the default.
+ * @param directives - Language-specific directive boundaries; extraction/merging stays shared.
  * @returns The object containing the preprocessed code, title, and configuration.
  */
-export function preprocessDiagram(code: string) {
-  const rawCode = code;
-  code = code.replace(/\r\n?/g, '\n');
-  let literalText: boolean | undefined;
-  // Probe only after normalizing line endings: native comment detection uses LF.
-  // Unknown types retain the legacy path and raise their usual error at parse.
-  try {
-    literalText = detectors[detectType(code, getConfig())].literalText;
-  } catch {
-    // Preprocessing also accepts text before its diagram is registered.
-  }
-  // Legacy parsers require single-quoted HTML attributes. Literal grammars keep
-  // their own JSON quoting intact instead.
-  const normalizedCode = literalText
-    ? code
-    : code.replace(
-        /<(\w+)([^>]*)>/g,
-        (match, tag, attributes) => '<' + tag + attributes.replace(/="([^"]*)"/g, "='$1'") + '>'
-      );
+export function preprocessDiagram(
+  code: string,
+  normalize = cleanupText,
+  directives: (
+    code: string,
+    extract: typeof processDirectives
+  ) => ReturnType<typeof processDirectives> = processDirectives
+) {
+  const normalizedCode = normalize(code);
   const frontMatterResult = processFrontmatter(normalizedCode);
-  code = frontMatterResult.text;
-  const directiveCode = literalText
-    ? code.replace(literalDirectiveRegex, (match) => (match.startsWith('"') ? '""' : match))
-    : code;
-  const initDirective = utils.detectInit(directiveCode) ?? {};
-  const wrapDirectives = utils.detectDirective(directiveCode, 'wrap');
-  if (Array.isArray(wrapDirectives)) {
-    initDirective.wrap = wrapDirectives.some(({ type }) => type === 'wrap');
-  } else if (wrapDirectives?.type === 'wrap') {
-    initDirective.wrap = true;
-  }
-  const config = cleanAndMerge(frontMatterResult.config, initDirective);
-  const withComments = literalText
-    ? code.replace(literalDirectiveRegex, (match) => (match.startsWith('"') ? match : ''))
-    : removeDirectives(code);
-  const cleanedCode = cleanupComments(withComments);
+  const directiveResult = directives(frontMatterResult.text, processDirectives);
+  const config = cleanAndMerge(frontMatterResult.config, directiveResult.directive);
+  const withComments = directiveResult.text;
 
   // Compute the number of lines occupied by frontmatter so that Jison @$ positions
   // (which are relative to the post-frontmatter text) can be mapped back to the
@@ -93,8 +87,8 @@ export function preprocessDiagram(code: string) {
 
   return {
     code: {
-      raw: rawCode,
-      cleaned: cleanedCode,
+      raw: code,
+      cleaned: cleanupComments(withComments),
       withComments,
       frontmatterLineOffset,
     },

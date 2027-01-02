@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "production_archive_accepted_task_profile_incomplete",
+  "sourceCommit": "b734e356da6b1afd4ebe88f29253ba7f397f5c9f",
+  "runId": 53163244384,
+  "controllerCompleted": true,
+  "archiveAcceptance": "pass",
+  "installedTaskProfile": {
+    "total": 39,
+    "verified": 35,
+    "unverified": [
+      "T03-09",
+      "T03-10",
+      "T04-08",
+      "T04-09"
+    ]
+  },
+  "rootFailure": "T03-09 packaged parser declarations fail the strict out-of-tree TypeScript consumer check; dependent tasks did not execute.",
+  "browserCells": 32,
+  "browserDiagnostics": 0,
+  "nativeEagerBundleGrowthBytes": 251,
+  "originalBaselineEagerBundleGrowthBytes": 498,
+  "fuzz": {
+    "taskId": "T02-12",
+    "seed": 20270101,
+    "validCases": 1000,
+    "mutations": 1000,
+    "maxParseMilliseconds": 5.549173,
+    "limitMilliseconds": 15
+  },
+  "thresholdsChanged": false,
+  "fullRawArtifact": "library-retention.json",
+  "supersedesHistoricalFailures": false
+}

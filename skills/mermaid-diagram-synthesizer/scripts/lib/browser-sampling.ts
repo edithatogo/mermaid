@@ -198,6 +198,26 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     );
   }
   const allNodes = [...svg.querySelectorAll(selectors.nodeSelector)].filter(visible);
+  const labelContainerSelector = 'g[data-label-container]';
+  const labelContainerElements = [...svg.querySelectorAll(labelContainerSelector)].filter(visible);
+  const labelContainerIds = new Map<Element, string>();
+  const usedContainerIds = new Set<string>();
+  for (const container of labelContainerElements) {
+    const id = container.getAttribute('data-label-container');
+    if (
+      !id ||
+      id.trim() !== id ||
+      usedContainerIds.has(id) ||
+      container.closest(selectors.nodeSelector) ||
+      container.parentElement?.closest(labelContainerSelector)
+    ) {
+      throw new Error(
+        'INVALID_LABEL_CONTAINER: Label containers need unique IDs and cannot nest in graph nodes or each other.'
+      );
+    }
+    usedContainerIds.add(id);
+    labelContainerIds.set(container, id);
+  }
   for (const shape of svg.querySelectorAll('rect, circle, ellipse, polygon, path')) {
     if (
       shape.closest('defs, marker, clipPath, mask, pattern, symbol') ||
@@ -208,17 +228,21 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     }
     const style = getComputedStyle(shape);
     if (style.fill !== 'none' && Number(style.fillOpacity) > 0) {
+      const container = shape.closest(labelContainerSelector);
+      if (
+        container &&
+        labelContainerIds.has(container) &&
+        container.querySelector(selectors.shapeSelector) === shape
+      ) {
+        continue;
+      }
       unsupported.push(
         `Filled shape outside audited nodes can alter label backgrounds: ${shape.tagName}#${shape.id}`
       );
     }
   }
   const nodeId = (element: Element) => element.getAttribute(selectors.idAttribute) ?? element.id;
-  const nodes = allNodes.map((node, index) => {
-    const id = nodeId(node);
-    if (!id) {
-      throw new Error(`Node ${index} has no ${selectors.idAttribute} or id.`);
-    }
+  const sampleOutline = (node: Element, id: string, containerSelector: string) => {
     const selected = node.matches(selectors.shapeSelector)
       ? node
       : node.querySelector(selectors.shapeSelector);
@@ -227,10 +251,8 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     }
     const shape = selected;
     const shapeStyle = getComputedStyle(shape);
-    if (shape.closest(selectors.nodeSelector) !== node) {
-      throw new Error(
-        `Node ${id} selected a descendant node's shape instead of its own container.`
-      );
+    if (shape.closest(containerSelector) !== node) {
+      throw new Error(`Node ${id} selected another container's shape instead of its own outline.`);
     }
     if (
       !visible(shape) ||
@@ -323,6 +345,21 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     if (polygon.length < 3 || polygon.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y))) {
       throw new Error(`Node ${id} has invalid outline coordinates.`);
     }
+    const style = getComputedStyle(shape);
+    return {
+      polygon,
+      bounds: polygonBounds(polygon),
+      fill: style.fill,
+      opacity: opacity(shape, 'fillOpacity'),
+      approximate,
+      approximationErrorPx,
+    };
+  };
+  const nodes = allNodes.map((node, index) => {
+    const id = nodeId(node);
+    if (!id) {
+      throw new Error(`Node ${index} has no ${selectors.idAttribute} or id.`);
+    }
     const ancestors: string[] = [];
     for (
       let parent = node.parentElement?.closest(selectors.nodeSelector);
@@ -331,17 +368,11 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     ) {
       ancestors.push(nodeId(parent));
     }
-    const style = getComputedStyle(shape);
     return {
       id: `node-${index}`,
       nodeId: id,
       ancestors,
-      polygon,
-      bounds: polygonBounds(polygon),
-      fill: style.fill,
-      opacity: opacity(shape, 'fillOpacity'),
-      approximate,
-      approximationErrorPx,
+      ...sampleOutline(node, id, selectors.nodeSelector),
     };
   });
   const edgeElements = [...svg.querySelectorAll(selectors.edgeSelector)].filter(visible);
@@ -407,10 +438,20 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         }
         owner = { kind, id: ownerId };
       }
+      const enclosingLabelContainer = element.closest(labelContainerSelector);
+      const containerId = enclosingLabelContainer
+        ? labelContainerIds.get(enclosingLabelContainer)
+        : undefined;
+      if (enclosingLabelContainer && (!containerId || !owner || enclosingNode)) {
+        throw new Error(
+          `INVALID_LABEL_CONTAINER: Label ${labelId} must have one explicit edge/title owner in its filled container.`
+        );
+      }
       return {
         id: labelId,
         nodeId: enclosingNode ? nodeId(enclosingNode) : null,
         ...(owner ? { owner } : {}),
+        ...(containerId ? { containerId } : {}),
         text: element.textContent ?? '',
         polygon,
         bounds: polygonBounds(polygon),
@@ -421,6 +462,20 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
           Number.parseFloat(style.fontWeight) || (style.fontWeight === 'bold' ? 700 : 400),
       };
     });
+  const labelContainers = labelContainerElements.map((container, index) => {
+    const containerId = labelContainerIds.get(container)!;
+    const ownedLabels = labels.filter((label) => label.containerId === containerId);
+    if (ownedLabels.length !== 1) {
+      throw new Error(
+        `INVALID_LABEL_CONTAINER: Container ${containerId} must enclose exactly one audited owned text label.`
+      );
+    }
+    return {
+      id: `label-container-${index}`,
+      containerId,
+      ...sampleOutline(container, containerId, labelContainerSelector),
+    };
+  });
   return {
     viewBox: {
       x: viewBox.x,
@@ -430,6 +485,7 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     },
     ...(viewport ? { viewport } : {}),
     nodes,
+    ...(labelContainers.length ? { labelContainers } : {}),
     labels,
     edges,
     pageBackground: getComputedStyle(document.body).backgroundColor,

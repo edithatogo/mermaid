@@ -23,6 +23,8 @@ export interface BrowserFixture {
   minNodes?: number;
   minLabels?: number;
   minEdges?: number;
+  /** Exact visible label textContent values, including duplicates; child tspan elements concatenate. */
+  expectedLabels?: string[];
 }
 export interface BrowserConfiguration {
   module: string;
@@ -56,11 +58,16 @@ export interface ShapeSample {
   approximationErrorPx?: number;
 }
 export type NonNodeLabelOwner = { kind: 'edge'; id: string } | { kind: 'title'; id: string };
+export type LabelContainerSample = Omit<ShapeSample, 'nodeId' | 'ancestors'> & {
+  containerId: string;
+};
 export interface LabelSample {
   id: string;
   // The actual enclosing node remains authoritative, including for legacy samples.
   nodeId: string | null;
   owner?: NonNodeLabelOwner;
+  /** A separate visible filled container for an explicitly owned edge/title label. */
+  containerId?: string;
   text: string;
   polygon: Point[];
   bounds: Bounds;
@@ -86,6 +93,7 @@ export interface GeometrySample {
   // Required to audit edge/title labels; optional for legacy node-only samples.
   viewport?: ViewportSample;
   nodes: ShapeSample[];
+  labelContainers?: LabelContainerSample[];
   labels: LabelSample[];
   edges: EdgeSample[];
   pageBackground: string;
@@ -138,6 +146,13 @@ export function validateBrowserManifest(input: unknown): BrowserManifest {
       if (count !== undefined && (!Number.isSafeInteger(count) || count < 0)) {
         throw new Error(`${key} must be a nonnegative integer.`);
       }
+    }
+    if (
+      fixture.expectedLabels !== undefined &&
+      (!Array.isArray(fixture.expectedLabels) ||
+        fixture.expectedLabels.some((label) => typeof label !== 'string'))
+    ) {
+      throw new Error('expectedLabels must be an array of exact label text strings.');
     }
   }
   if (

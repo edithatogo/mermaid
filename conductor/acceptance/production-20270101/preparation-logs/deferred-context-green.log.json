@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sourceFilename": "deferred-context-green.log",
+  "sourceSha256": "250999c317f9ccecc7fd10f50c22c8000c3f3ae1d333f5fc97bd0b2ce31bdfa7",
+  "encoding": "utf-8",
+  "content": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/orchestration.test.ts\n\n\n RUN  v4.1.11 /workspace/scratch/14bbcaed3bb8/deferred-worker/skills/mermaid-diagram-synthesizer\n\n\n Test Files  1 passed (1)\n      Tests  30 passed (30)\n   Start at  01:04:48\n   Duration  9.77s (transform 574ms, setup 0ms, import 1.12s, tests 8.45s, environment 0ms)\n\n"
+}

@@ -7,6 +7,11 @@ const originalGetComputedTextLength = Object.getOwnPropertyDescriptor(
 );
 
 describe('examples', () => {
+  it('registers each example diagram exactly once', () => {
+    const identifiers = diagramData.map(({ id }) => id);
+    expect(new Set(identifiers).size).toBe(identifiers.length);
+  });
+
   beforeAll(async () => {
     // To trigger the diagram registration
     await mermaid.registerExternalDiagrams([]);

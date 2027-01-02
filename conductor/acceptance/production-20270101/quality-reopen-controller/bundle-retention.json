@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "b788e8c130777326b69a996d955e8512729b8cad",
+  "prerequisite": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "file": "source.bundle",
+  "bytes": 9034,
+  "sha256": "93398370370e0c37597b9f07ac32c9984c1fae64759ba2fc6d095637e4b9f45a",
+  "scope": "Exact author commit preserved with the published prerequisite; this is source retention, not native acceptance."
+}

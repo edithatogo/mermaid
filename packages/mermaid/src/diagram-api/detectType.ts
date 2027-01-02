@@ -4,6 +4,7 @@ import type {
   DetectorRecord,
   DiagramDetector,
   DiagramLoader,
+  DiagramPreprocessor,
   ExternalDiagramDefinition,
 } from './types.js';
 import { directiveRegex, matchFrontMatter, stripAnyComments } from './regexes.js';
@@ -64,8 +65,8 @@ export const detectType = function (text: string, config?: MermaidConfig): strin
  * @param diagrams - Diagrams to lazy load, and their detectors, in order of importance.
  */
 export const registerLazyLoadedDiagrams = (...diagrams: ExternalDiagramDefinition[]) => {
-  for (const { id, detector, loader, literalText } of diagrams) {
-    addDetector(id, detector, loader, literalText);
+  for (const { id, detector, loader, prep } of diagrams) {
+    addDetector(id, detector, loader, prep);
   }
 };
 
@@ -73,12 +74,12 @@ export const addDetector = (
   key: string,
   detector: DiagramDetector,
   loader?: DiagramLoader,
-  literalText?: boolean
+  prep?: DiagramPreprocessor
 ) => {
   if (detectors[key]) {
     log.warn(`Detector with key ${key} already exists. Overwriting.`);
   }
-  detectors[key] = { detector, loader, literalText };
+  detectors[key] = { detector, loader, prep };
   log.debug(`Detector with key ${key} added${loader ? ' with loader' : ''}`);
 };
 

@@ -1,0 +1,443 @@
+name: Hosted Mermaid Conductor synthesis
+
+on:
+  push:
+    branches: ['conductor/production-completion-*']
+    paths:
+      - 'conductor/synthesis-control.json'
+      - 'conductor/provider-responses/**'
+      - '.github/workflows/mermaid-conductor-synthesis.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mermaid-synthesis-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  synthesize:
+    if: github.repository == 'edithatogo/mermaid' && startsWith(github.ref, 'refs/heads/conductor/production-completion-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    env:
+      RUN_BROWSER_TESTS: '1'
+      GOMAXPROCS: '2'
+      CONDUCTOR_WORKER_COMMAND: '["python3","scripts/conductor-agent-worker.py"]'
+      CONDUCTOR_AGENT_WORKER_MODE: deferred
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Initialize native runtime evidence paths
+        shell: bash
+        run: |
+          printf '%s\n' "SYNTHESIS_EVIDENCE=$RUNNER_TEMP/mermaid-synthesis-evidence" >> "$GITHUB_ENV"
+          printf '%s\n' "SYNTHESIS_RESTORE=$RUNNER_TEMP/mermaid-synthesis-restore" >> "$GITHUB_ENV"
+
+      - name: Admit the exact control record and writable leaf branch
+        id: control
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+
+          ref = os.environ['GITHUB_REF']
+          if not re.fullmatch(r'refs/heads/conductor/production-completion-[a-zA-Z0-9_-]+', ref):
+              raise SystemExit('Synthesis may only checkpoint its dedicated leaf branch')
+          remote = subprocess.check_output(['git', 'ls-remote', 'origin', ref], text=True).split()
+          if not remote or remote[0] != os.environ['GITHUB_SHA']:
+              raise SystemExit('The leaf branch advanced; this stale run cannot write')
+          file = Path('conductor/synthesis-control.json')
+          if file.is_symlink():
+              raise SystemExit('Control must be a regular tracked file')
+          control = json.loads(file.read_text())
+          permitted = {'schemaVersion', 'name', 'spec', 'topology', 'track', 'previousRunId', 'response', 'reopenQuality'}
+          if (not isinstance(control, dict) or set(control) - permitted
+              or control.get('schemaVersion') != 1
+              or not isinstance(control.get('name'), str)
+              or not re.fullmatch(r'[a-z][a-z0-9_-]{1,39}', control['name'])
+              or not isinstance(control.get('spec'), str) or not 1 <= len(control['spec'].strip()) <= 32000):
+              raise SystemExit('Invalid synthesis control')
+          track = control.get('track')
+          previous = control.get('previousRunId')
+          if track is not None and (not isinstance(track, str) or not re.fullmatch(r'diagram_[a-z0-9_-]+', track)):
+              raise SystemExit('Invalid resume track')
+          if (previous is not None and (type(previous) is not int or previous <= 0)) or bool(track) != bool(previous):
+              raise SystemExit('Resume requires its exact track and previous native run')
+          response = control.get('response')
+          if response is not None and (not track or not isinstance(response, str)
+              or not re.fullmatch(r'conductor/provider-responses/[a-f0-9]{32}\.json', response)):
+              raise SystemExit('Invalid provider response path')
+          reason = control.get('reopenQuality')
+          if 'reopenQuality' in control and (not isinstance(reason, str) or not reason.strip()
+              or len(reason) > 2000 or not track or not previous or 'response' in control):
+              raise SystemExit('Quality reopening requires a bounded reason, exact resume, and no provider response')
+          Path(os.environ['SYNTHESIS_EVIDENCE']).mkdir(parents=True, exist_ok=True)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'previous_run={previous or ""}\n')
+          PY
+
+      - name: Restore the original native runtime artifacts
+        if: steps.control.outputs.previous_run != ''
+        uses: actions/download-artifact@cc203385981b70ca67e1cc392babf9cc229d5806 # v4.1.9
+        with:
+          name: mermaid-conductor-synthesis-runtime-${{ steps.control.outputs.previous_run }}
+          run-id: ${{ steps.control.outputs.previous_run }}
+          github-token: ${{ github.token }}
+          path: ${{ env.SYNTHESIS_RESTORE }}
+
+      - name: Validate the checkpoint and deliver only its matching live response
+        if: steps.control.outputs.previous_run != ''
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+
+          root = Path.cwd()
+          control = json.loads(Path('conductor/synthesis-control.json').read_text())
+          source = Path(os.environ['SYNTHESIS_RESTORE'])
+          if any(file.is_symlink() for file in source.rglob('*')):
+              raise SystemExit('Checkpoint artifacts must not contain symlinks')
+          checkpoint = json.loads((source / 'checkpoint.json').read_text())
+          if (checkpoint.get('schemaVersion') != 1 or checkpoint.get('runId') != control['previousRunId']
+              or checkpoint.get('branch') != os.environ['GITHUB_REF']
+              or checkpoint.get('name') != control['name'] or checkpoint.get('track') != control['track']
+              or checkpoint.get('specificationSha256') != hashlib.sha256(control['spec'].encode()).hexdigest()):
+              raise SystemExit('Checkpoint identity does not match this requested resume')
+          subprocess.run(['git', 'merge-base', '--is-ancestor', checkpoint['headCommit'], 'HEAD'], check=True)
+          if checkpoint.get('status') == 'completed' and 'response' in control:
+              raise SystemExit('A completed checkpoint cannot accept another provider response')
+          if 'reopenQuality' in control and checkpoint.get('status') != 'completed':
+              raise SystemExit('Only a completed checkpoint can explicitly reopen quality')
+          target = root / 'conductor/.runtime'
+          if target.exists():
+              raise SystemExit('Restore requires a fresh runtime directory')
+          shutil.copytree(source / 'runtime', target)
+          if 'response' in control:
+              meta = json.loads((root / f"conductor/tracks/{control['track']}/metadata.json").read_text())
+              pending = meta['pendingProvider']
+              request = root / pending['requestPath']
+              if not request.resolve().is_relative_to(target.resolve()) or request.name != 'request.json':
+                  raise SystemExit('Outstanding provider request escaped its runtime')
+              reply = root / control['response']
+              if reply.is_symlink() or reply.stem != request.parent.name:
+                  raise SystemExit('Reply does not belong to the outstanding request')
+              envelope = json.loads(reply.read_text())
+              if (envelope.get('requestId') != request.parent.name
+                  or envelope.get('requestSha256') != pending['requestSha256']
+                  or hashlib.sha256(request.read_bytes()).hexdigest() != pending['requestSha256']):
+                  raise SystemExit('Provider response identity differs from the original request')
+              with (request.parent / 'response.json').open('xb') as destination:
+                  destination.write(reply.read_bytes())
+          PY
+
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: '24.24.0'
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          run_install: false
+
+      - name: Install the locked environment and real Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(pnpm --version)" = '10.30.3'
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --filter mermaid rebuild canvas
+          pnpm --filter mermaid exec node -e "const { createCanvas } = require('canvas'); if (!createCanvas(2, 2).getContext('2d')) throw new Error('Canvas 2D initialization failed'); console.log('Canvas 2D initialized');"
+          npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
+          npm exec --prefix skills/mermaid-diagram-synthesizer -- playwright install --with-deps chromium
+          bash scripts/bootstrap-conductor.sh
+          pnpm build
+          git config user.name 'Conductor Automation'
+          git config user.email 'conductor@users.noreply.github.com'
+
+      - name: Execute the actual provider/controller sequence and fixed gates
+        id: controller
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, shutil, subprocess, tempfile
+          from pathlib import Path
+
+          evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
+          control = json.loads(Path('conductor/synthesis-control.json').read_text())
+          subprocess.run(['python3', 'scripts/acceptance-preflight.py', '--diagram', control['name'],
+                          '--report', str(evidence / 'preflight.json')], check=True)
+          restore = Path(os.environ['SYNTHESIS_RESTORE'])
+          checkpoint = json.loads((restore / 'checkpoint.json').read_text()) if control.get('previousRunId') else {}
+          if checkpoint.get('status') == 'completed':
+              outcome = json.loads((restore / 'outcome.json').read_text())
+              archived = f"conductor/tracks/archive/{control['track']}"
+              if outcome.get('status') != 'completed' or outcome.get('track') != archived:
+                  raise SystemExit('Completed checkpoint does not identify its original archived outcome')
+              metadata = Path(archived) / 'metadata.json'
+              if metadata.is_symlink() or not metadata.is_file():
+                  raise SystemExit('The original archived track is missing')
+              if 'reopenQuality' in control:
+                  # Audit the exact original source; receiving changes still require fresh quality gates.
+                  original = checkpoint.get('headCommit')
+                  if not isinstance(original, str) or not re.fullmatch(r'[a-f0-9]{40}', original):
+                      raise SystemExit('Original checkpoint must name an exact commit')
+                  kind = subprocess.run(['git', 'cat-file', '-t', original], text=True,
+                                        capture_output=True, check=False)
+                  if kind.returncode != 0 or kind.stdout.strip() != 'commit':
+                      raise SystemExit('Original checkpoint commit is unavailable')
+                  if subprocess.run(['git', 'merge-base', '--is-ancestor', original, 'HEAD']).returncode != 0:
+                      raise SystemExit('Original checkpoint commit is not an ancestor of receiving source')
+                  receiving = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+                  proof = [archived, 'conductor/capabilities.json']
+                  changed = subprocess.run(['git', 'diff', '--quiet', original, '--', *proof]).returncode
+                  untracked = subprocess.check_output(['git', 'ls-files', '--others', '--', *proof], text=True)
+                  if changed != 0 or untracked.strip():
+                      raise SystemExit('Original archive or capability bytes changed; quality reopening is blocked')
+                  # Git's text normalization can hide byte drift; compare every original proof blob directly.
+                  original_files = subprocess.check_output(
+                      ['git', 'ls-tree', '-r', '-z', '--name-only', original, '--', *proof], text=True)
+                  for name in filter(None, original_files.split('\0')):
+                      file = Path(name)
+                      blob = subprocess.check_output(['git', 'cat-file', 'blob', f'{original}:{name}'])
+                      if file.is_symlink() or not file.is_file() or file.read_bytes() != blob:
+                          raise SystemExit('Original archive or capability bytes changed; quality reopening is blocked')
+                  # This exclusively owned checkout remains under runner temp; no user work is cleaned.
+                  historical = Path(tempfile.mkdtemp(prefix='mermaid-original-archive-', dir=restore.parent))
+                  subprocess.run(['git', 'worktree', 'add', '--detach', str(historical), original], check=True)
+                  historical_runtime = historical / 'conductor/.runtime'
+                  if ((historical / 'conductor').is_symlink() or not (historical / 'conductor').is_dir()
+                          or historical_runtime.exists() or historical_runtime.is_symlink()):
+                      raise SystemExit('Original source must leave runtime restoration separate from tracked files')
+                  shutil.copytree(restore / 'runtime', historical_runtime)
+                  (evidence / 'reopen-original-source.json').write_text(json.dumps({
+                      'schemaVersion': 1, 'originalRunId': control['previousRunId'], 'track': archived,
+                      'auditedSourceCommit': original, 'receivingSourceCommit': receiving,
+                      'receivingSourceAccepted': False, 'auditRoot': str(historical),
+                      'scope': 'Historical archive only; receiving source requires fresh quality and task acceptance.',
+                  }, indent=2)+'\n')
+                  report = evidence / 'reopen-original-acceptance.json'
+                  audit = subprocess.run(['python3', 'scripts/verify-production-acceptance.py',
+                                          '--root', str(historical), '--diagram', control['name'], '--track', archived,
+                                          '--report', str(report)], text=True, capture_output=True, check=False)
+                  (evidence / 'reopen-original-acceptance.log').write_text(audit.stdout + audit.stderr)
+                  (evidence / 'reopen-original-acceptance-exit.json').write_text(
+                      json.dumps({'exitCode': audit.returncode})+'\n')
+                  if audit.returncode != 0 or json.loads(report.read_text()).get('status') != 'pass':
+                      raise SystemExit('Original archived production acceptance failed; quality reopening is blocked')
+              else:
+                  # Preserve the archived phases; repeat only independent admission/task qualification.
+                  (evidence / 'qualification-replay.json').write_text(json.dumps({
+                      'schemaVersion': 1, 'originalRunId': control['previousRunId'],
+                      'originalHeadCommit': checkpoint['headCommit'], 'track': archived,
+                      'controllerInvoked': False, 'providerInvoked': False,
+                  }, indent=2)+'\n')
+          if checkpoint.get('status') != 'completed' or 'reopenQuality' in control:
+              command = ['node', '--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts',
+                         '--root', '.', '--name', control['name'], '--spec', control['spec']]
+              if control.get('topology'):
+                  command += ['--topology', control['topology']]
+              command += ['--resume', control['track']] if control.get('track') else ['--adopt-existing']
+              if 'reopenQuality' in control:
+                  command += ['--reopen-quality', control['reopenQuality']]
+              process = subprocess.run(command, text=True, capture_output=True, check=False)
+              (evidence / 'controller.stdout.log').write_text(process.stdout)
+              (evidence / 'controller.stderr.log').write_text(process.stderr)
+              outcome = json.loads(process.stdout)
+              expected = {'completed': 0, 'awaiting_provider': 75, 'blocked': 2}
+              if outcome.get('status') not in expected or process.returncode != expected[outcome['status']]:
+                  raise SystemExit('Controller outcome/exit mismatch; no checkpoint is accepted')
+          (evidence / 'outcome.json').write_text(json.dumps(outcome, indent=2)+'\n')
+          if outcome['status'] == 'completed':
+              audit = subprocess.run(['python3', 'scripts/verify-production-acceptance.py', '--diagram', control['name'],
+                                      '--track', outcome['track'], '--report', str(evidence / 'acceptance.json')],
+                                     text=True, capture_output=True, check=False)
+              (evidence / 'acceptance.log').write_text(audit.stdout + audit.stderr)
+              (evidence / 'acceptance-exit.json').write_text(json.dumps({'exitCode': audit.returncode})+'\n')
+          print(f"Controller state: {outcome['status']}; this is not an installed task-acceptance claim.")
+          PY
+
+      - name: Preserve the exact checkpoint and unaccepted source, then push only this leaf
+        id: checkpoint
+        if: always() && steps.controller.outcome == 'success'
+        env:
+          SYNTHESIS_PUSH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, re, subprocess
+          from pathlib import Path
+
+          root = Path.cwd()
+          evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
+          control = json.loads(Path('conductor/synthesis-control.json').read_text())
+          outcome = json.loads((evidence / 'outcome.json').read_text())
+          meta = json.loads((root / outcome['track'] / 'metadata.json').read_text())
+          validator = """
+          import { readFile } from 'node:fs/promises';
+          import { validateResumeChanges } from './skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts';
+          const metadata = JSON.parse(await readFile(`${process.argv[1]}/metadata.json`, 'utf8'));
+          await validateResumeChanges(process.cwd(), metadata.diagramId, metadata.pendingChanges);
+          """
+          subprocess.run(['node', '--import', 'tsx', '--input-type=module', '--eval', validator,
+                          outcome['track']], check=True)
+          # A blocked source checkpoint is explicitly unaccepted; phase commits remain controller-owned.
+          pending = meta.get('pendingChanges', [])
+          if pending:
+              subprocess.run(['git', 'add', '--', *[item['path'] for item in pending]], check=True)
+              changed = subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode
+              if changed == 1:
+                  subprocess.run(['git', 'commit', '-m', 'conductor: retain unaccepted source for exact resume'], check=True)
+              elif changed:
+                  raise SystemExit('Cannot inspect the checkpoint index')
+          if subprocess.check_output(['git', 'status', '--porcelain=v1'], text=True).strip():
+              raise SystemExit('Unrecorded worktree changes prevent checkpoint publication')
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          ref = os.environ['GITHUB_REF']
+          if not re.fullmatch(r'refs/heads/conductor/production-completion-[a-zA-Z0-9_-]+', ref):
+              raise SystemExit('Refusing to push a base or unrelated branch')
+          checkpoint = {
+              'schemaVersion': 1, 'runId': int(os.environ['GITHUB_RUN_ID']),
+              'runAttempt': int(os.environ['GITHUB_RUN_ATTEMPT']), 'branch': ref,
+              'sourceCommit': os.environ['GITHUB_SHA'], 'headCommit': head,
+              'name': control['name'], 'track': meta['track_id'], 'status': outcome['status'],
+              'specificationSha256': hashlib.sha256(control['spec'].encode()).hexdigest(),
+          }
+          (evidence / 'checkpoint.json').write_text(json.dumps(checkpoint, indent=2)+'\n')
+          # The credential is available only to this push process; no persisted checkout credential or provider input.
+          environment = dict(os.environ)
+          credential = base64.b64encode(('x-access-token:'+environment.pop('SYNTHESIS_PUSH_TOKEN')).encode()).decode()
+          environment.update({'GIT_CONFIG_COUNT':'1', 'GIT_CONFIG_KEY_0':'http.https://github.com/.extraheader',
+                              'GIT_CONFIG_VALUE_0':'AUTHORIZATION: basic '+credential})
+          remote = subprocess.check_output(['git', 'ls-remote', 'origin', ref], text=True, env=environment).split()
+          if not remote or remote[0] != os.environ['GITHUB_SHA']:
+              raise SystemExit('Concurrent branch advance prevents publication; retained checkpoint needs reconciliation')
+          subprocess.run(['git', 'push', 'origin', f'HEAD:{ref}'], check=True, env=environment)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write(f"## Synthesis checkpoint\n\nState: **{outcome['status']}**.\n\n")
+              summary.write('Provider pauses and blocked gates do not constitute acceptance. Original evidence is retained.\n')
+          PY
+
+      - name: Verify all 39 installed tasks with fresh source-bound receipts after archive
+        if: steps.checkpoint.outcome == 'success'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
+          outcome = json.loads((evidence / 'outcome.json').read_text())
+          if outcome['status'] != 'completed':
+              print('Task qualification awaits the completed sequential controller.')
+              raise SystemExit(0)
+          # Generate context reports before any immutable task receipt binds their bytes.
+          for command in (
+              ['node', '--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts',
+               '--root', '.', '--report', 'conductor/context-contracts-report.json'],
+              ['node', '--import', 'tsx', 'skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts',
+               '--root', '.', '--name', 'carepath', '--spec', 'A directed graph of labelled steps',
+               '--topology', 'DirectedGraph', '--track', 'conductor/tracks/context_smoke',
+               '--report', 'conductor/context-route-report.json'],
+          ):
+              subprocess.run(command, check=True)
+          expected = [f'T{track:02d}-{number:02d}'
+                      for track, count in ((1, 8), (2, 12), (3, 10), (4, 9))
+                      for number in range(1, count + 1)]
+          tasks = {task['id']: task for task in json.loads(Path('conductor/task-catalog.json').read_text())['tasks']}
+          visited, results = set(), []
+          for task_id in expected:
+              if not set(tasks[task_id]['dependsOn']).issubset(visited):
+                  raise SystemExit(f'{task_id}: dependency order changed; review the workflow')
+              process = subprocess.run(['python3', 'scripts/conductor-task.py', '--verify', task_id],
+                                       text=True, capture_output=True, check=False)
+              (evidence / f'{task_id}.log').write_text(process.stdout + process.stderr)
+              file = Path('conductor/.runtime/task-receipts') / f'{task_id}.json'
+              receipt = json.loads(file.read_text()) if file.is_file() else {}
+              results.append({'taskId': task_id, 'exitCode': process.returncode,
+                              'status': receipt.get('status', 'missing_receipt'),
+                              'passed': process.returncode == 0 and receipt.get('status') == 'pass'
+                                        and receipt.get('taskId') == task_id,
+                              'diagnostics': receipt.get('diagnostics', [])})
+              visited.add(task_id)
+              print(f"{task_id}: {results[-1]['status']}", flush=True)
+          fresh = subprocess.run(['python3', 'scripts/conductor-task.py', '--list'],
+                                 text=True, capture_output=True, check=True)
+          (evidence / 'task-status.json').write_text(fresh.stdout)
+          current = {task['id']: task for task in json.loads(fresh.stdout)['tasks']}
+          verified = [item['taskId'] for item in results
+                      if item['passed'] and current[item['taskId']]['verified']]
+          summary = {'schemaVersion': 1, 'status': 'pass' if verified == expected else 'fail',
+                     'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                     'taskCount': len(expected), 'verifiedCount': len(verified), 'tasksVerified': verified,
+                     'unverifiedTasks': [task for task in expected if task not in verified], 'outcomes': results}
+          (evidence / 'task-acceptance.json').write_text(json.dumps(summary, indent=2)+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
+              output.write(f"\n{len(verified)} of {len(expected)} installed tasks have fresh acceptance receipts.\n")
+          if summary['status'] != 'pass':
+              raise SystemExit('Installed task acceptance is incomplete; exact failed receipts are retained')
+          PY
+
+      - name: Preserve runtime bytes and any unpublished native commits
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, shutil, subprocess
+          from pathlib import Path
+
+          evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
+          evidence.mkdir(parents=True, exist_ok=True)
+          runtime = Path('conductor/.runtime')
+          if runtime.is_dir():
+              shutil.copytree(runtime, evidence / 'runtime', dirs_exist_ok=True)
+          # Preserve derived task inputs and native gate reports alongside their hashed receipts.
+          for source in [*Path('conductor').glob('*.json'),
+                         Path('conductor/tracks/context_smoke/context-slice.json'),
+                         Path('skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json')]:
+              if source.is_file() and not source.is_symlink():
+                  target = evidence / 'source-evidence' / source
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(source, target)
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if head != os.environ['GITHUB_SHA']:
+              subprocess.run(['git', 'bundle', 'create', str(evidence / 'source-checkpoint.bundle'),
+                              'HEAD', '^'+os.environ['GITHUB_SHA']], check=True)
+          PY
+
+      - name: Retain the original runtime and outcomes, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mermaid-conductor-synthesis-runtime-${{ github.run_id }}
+          path: ${{ env.SYNTHESIS_EVIDENCE }}/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Enforce the observed controller outcome
+        if: always() && steps.controller.outcome == 'success'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          evidence = Path(os.environ['SYNTHESIS_EVIDENCE'])
+          outcome = json.loads((evidence / 'outcome.json').read_text())
+          if outcome['status'] not in ('completed', 'awaiting_provider'):
+              raise SystemExit('The controller recorded a genuine blocked or failed gate')
+          if outcome['status'] == 'completed':
+              audit = json.loads((evidence / 'acceptance.json').read_text())
+              audit_exit = json.loads((evidence / 'acceptance-exit.json').read_text())
+              tasks = json.loads((evidence / 'task-acceptance.json').read_text())
+              if audit.get('status') != 'pass' or audit_exit.get('exitCode') != 0 or tasks.get('status') != 'pass':
+                  raise SystemExit('Independent production/task acceptance failed')
+          PY

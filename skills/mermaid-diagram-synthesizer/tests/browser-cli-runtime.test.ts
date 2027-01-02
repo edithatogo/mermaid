@@ -14,6 +14,8 @@ const browserFixture = String.raw`
   let invalidTransform = false;
   let ctmOverride;
   let screenOverride;
+  let labelContainersEnabled = false;
+  let orphanFilledShape = false;
   // SVGMatrix exposes a-f without is2D. DOMMatrix exposes an inherited boolean.
   function fixtureMatrix(overrides = {}) {
     const coefficients = {
@@ -39,11 +41,16 @@ const browserFixture = String.raw`
       };
     }
     getAttribute(name) { return this.attributes[name] ?? null; }
-    matches(selector) { return this === rect && selector === shapeSelector; }
+    matches(selector) { return this instanceof SVGRectElement && selector === shapeSelector; }
     closest(selector) {
       if (selector === '.cli-node') {
         for (let current = this; current; current = current.parentElement) {
           if (current === node) return node;
+        }
+      }
+      if (selector === 'g[data-label-container]') {
+        for (let current = this; current; current = current.parentElement) {
+          if (current.attributes['data-label-container'] !== undefined) return current;
         }
       }
       return null;
@@ -94,14 +101,30 @@ const browserFixture = String.raw`
   titleLabel.box = { x: 20, y: 90, width: 100, height: 15 };
   titleLabel.textContent = 'Diagram title';
   titleLabel.style.fill = 'rgb(0, 0, 0)';
+  const edgeContainer = new SVGGraphicsElement('g', 'edge-container', svg);
+  edgeContainer.attributes['data-label-container'] = 'edge';
+  const edgeBox = new SVGRectElement('rect', 'edge-box', edgeContainer);
+  edgeBox.box = { x: 105, y: 55, width: 70, height: 25 };
+  edgeBox.rx = edgeBox.ry = { baseVal: { value: 0 } };
+  const titleContainer = new SVGGraphicsElement('g', 'title-container', svg);
+  titleContainer.attributes['data-label-container'] = 'svg-title';
+  const titleBox = new SVGRectElement('rect', 'title-box', titleContainer);
+  titleBox.box = { x: 15, y: 85, width: 110, height: 25 };
+  titleBox.rx = titleBox.ry = { baseVal: { value: 0 } };
+  const orphanBox = new SVGRectElement('rect', 'orphan-box', svg);
+  orphanBox.box = { x: 180, y: 85, width: 10, height: 10 };
+  orphanBox.rx = orphanBox.ry = { baseVal: { value: 0 } };
+  edgeContainer.querySelector = (selector) => selector === shapeSelector ? edgeBox : null;
+  titleContainer.querySelector = (selector) => selector === shapeSelector ? titleBox : null;
   node.querySelector = (selector) => selector === shapeSelector ? rect : null;
   svg.querySelector = () => null;
   svg.querySelectorAll = (selector) => {
     if (selector === '.cli-node') return [node];
+    if (selector === 'g[data-label-container]') return labelContainersEnabled ? [edgeContainer, titleContainer] : [];
     if (selector === 'text') return [label, edgeLabel, titleLabel];
     if (selector === '.cli-edge') return [edge];
-    if (selector === '[id]') return [node, rect, label, edge, edgeLabel, titleLabel];
-    if (selector === shapeSelector) return [rect, edge];
+    if (selector === '[id]') return [node, rect, label, edge, edgeLabel, titleLabel, ...(labelContainersEnabled ? [edgeContainer, edgeBox, titleContainer, titleBox] : [])];
+    if (selector === shapeSelector) return [rect, edge, ...(labelContainersEnabled ? [edgeBox, titleBox] : []), ...(orphanFilledShape ? [orphanBox] : [])];
     throw new Error('Unexpected selector: ' + selector);
   };
   const document = {
@@ -231,6 +254,27 @@ it.each(['DOMMatrix', 'SVGMatrix'])(
           });
           assert.deepEqual(affineSample.unsupported, []);
           runInContext('screenOverride = undefined', context);
+          runInContext('labelContainersEnabled = true; edgeLabel.parentElement = edgeContainer; titleLabel.parentElement = titleContainer', context);
+          const boxed = JSON.parse(JSON.stringify(await core.sampleGeometry(page, selectors)));
+          assert.equal(boxed.nodes.length, 1, 'Label containers must not inflate graph-node counts.');
+          assert.equal(boxed.labels.length, 3);
+          assert.deepEqual(boxed.labelContainers.map((container) => container.containerId), ['edge', 'svg-title']);
+          assert.deepEqual(boxed.labelContainers[0].bounds, { minX: 115, minY: 75, maxX: 185, maxY: 100 });
+          assert.equal(boxed.labels[1].containerId, 'edge');
+          assert.equal(boxed.labels[2].containerId, 'svg-title');
+          assert.deepEqual(boxed.unsupported, []);
+          runInContext('edgeLabel.parentElement = svg', context);
+          await assert.rejects(core.sampleGeometry(page, selectors), /INVALID_LABEL_CONTAINER/);
+          runInContext('edgeLabel.parentElement = edgeContainer; titleContainer.attributes["data-label-container"] = "edge"', context);
+          await assert.rejects(core.sampleGeometry(page, selectors), /INVALID_LABEL_CONTAINER/);
+          runInContext('titleContainer.attributes["data-label-container"] = "svg-title"; edgeContainer.parentElement = node', context);
+          await assert.rejects(core.sampleGeometry(page, selectors), /INVALID_LABEL_CONTAINER/);
+          runInContext('edgeContainer.parentElement = svg; edgeBox.style.fill = "none"', context);
+          await assert.rejects(core.sampleGeometry(page, selectors), /unfilled audit shape/);
+          runInContext('edgeBox.style.fill = "rgb(255, 255, 255)"; orphanFilledShape = true', context);
+          const orphan = await core.sampleGeometry(page, selectors);
+          assert.ok(orphan.unsupported.some((message) => message.includes('Filled shape outside audited')));
+          runInContext('orphanFilledShape = false', context);
           assert.equal(runInContext('typeof __name', context), 'undefined');
           assert.equal(modules.size, 1);
           const outsideFile = fileURLToPath(${JSON.stringify(coreUrl)}).split(path.sep).join('/');
@@ -239,6 +283,7 @@ it.each(['DOMMatrix', 'SVGMatrix'])(
           process.stdout.write(JSON.stringify({
             sampled: true, rejectionChecks: 3, browserModules: modules.size, outsideRootStatus: denied.status,
             matrixApi: ${JSON.stringify(matrixApi)}, matrixRejectionChecks, affineMappingChecks: 1,
+            labelContainerChecks: 6,
           }));
         } finally {
           await server?.close();
@@ -263,6 +308,7 @@ it.each(['DOMMatrix', 'SVGMatrix'])(
         matrixApi,
         matrixRejectionChecks: 20,
         affineMappingChecks: 1,
+        labelContainerChecks: 6,
         browserModules: 1,
         outsideRootStatus: 403,
       });

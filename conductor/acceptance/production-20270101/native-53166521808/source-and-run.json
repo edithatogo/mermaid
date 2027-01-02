@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "runId": 53166521808,
+  "jobId": 164638699129,
+  "artifactId": 18413405324,
+  "artifactBytes": 4576527,
+  "artifactSha256": "8224c57e8b94638a0e621120c0dd7b20f63e371493e2c8570196e6f0bfa09d8b",
+  "libraryFileId": "libfile_fde3_f-549c175071bc8191b14dc3c442075694_605af75a60648191a02355f2b028b722",
+  "productionArchiveStatus": "pass",
+  "installedTasksVerified": 35,
+  "installedTaskCount": 39,
+  "failedTask": "T03-09",
+  "blockedDependencies": [
+    "T03-10",
+    "T04-08",
+    "T04-09"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
+        "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "packages/parser/tests/prepack.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "pnpm",
+        "test:check:tsc"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts",
+        "--root",
+        ".",
+        "--name",
+        "carepath"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "packages/mermaid/src/diagram.spec.ts",
+        "scripts/e2e-diagram-scope.spec.ts",
+        "scripts/triage-labels.spec.ts",
+        "packages/mermaid/src/preprocess.spec.ts",
+        "packages/examples/src/example.spec.ts",
+        "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+        "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+        "--maxWorkers=1"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "finding": "The two real parser packages and strict TypeScript consumer passed. The final cross-diagram integration command failed one architecture rendering case because jsdom could not load a Canvas 2d implementation after installation with --ignore-scripts. Preserve all assertions and qualify the existing locked native Canvas setup.",
+  "originalReceiptSha256": "366ae860acd148d55f53527e452adc8e4a31049124a591cc5b4ecebf0ba3f984",
+  "evidence": {
+    "checkpoint.json": "74d53594392ca68f68c3a0dc60bb7522a3c54adb8d874157405fb4449aaf6d24",
+    "outcome.json": "2813d0e8a1379d999b1797ec0910d8c5fc5ce0b479a1b34b0515dce60ae99c5d",
+    "acceptance.json": "60ee2892d95d4eb804b3929ac32c147b1b7988bc85d2122cfe55eef63f88d2d6",
+    "acceptance-exit.json": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e",
+    "task-acceptance.json": "b1b38d94287c96af8aa43c5a5b3d575f4747b6c52834986bd306673b59cb3542",
+    "task-status.json": "a664948540227ad36a36d18318eab9293e8026537736fdd69eaf315010a4ad2d"
+  }
+}

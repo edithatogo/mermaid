@@ -20,15 +20,6 @@ const DIAGRAMS: Record<string, string> = {
     B -->|Yes| C[OK]
     B -->|No| D[Cancel]`,
 
-  carepath: `carepath-beta
-    accTitle: "Synthetic graph features"
-    step alpha "Alpha"
-    step beta "Beta"
-    alpha --> beta "First transition"
-    alpha --> beta "Parallel transition"
-    beta --> alpha "Return"
-    beta --> beta "Repeat"`,
-
   classDiagram: `classDiagram
     class Animal {
       +String name
@@ -223,6 +214,20 @@ union A, B`,
     Login("Sign in")
     User --> Login`,
 
+  carepath: `carepath-beta
+title: "Synthetic review feedback"
+accTitle: "Review graph with feedback and an independent record"
+accDescr: "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions."
+step draft "Draft"
+step check "Check"
+step archive "Archive"
+step detached "Independent record"
+draft --> check "First review"
+draft --> check "Second review"
+check --> draft "Revise"
+check --> check "Recheck"
+check --> archive "Accept"`,
+
   swimlane: `swimlane-beta LR
     subgraph sales[Sales]
       a[Draft quote]
@@ -281,6 +286,15 @@ async function renderTwoAndCheckIds(
   }
 }
 
+const RECEIVED_CAREPATH_FIXTURE = `carepath-beta
+    accTitle: "Synthetic graph features"
+    step alpha "Alpha"
+    step beta "Beta"
+    alpha --> beta "First transition"
+    alpha --> beta "Parallel transition"
+    beta --> alpha "Return"
+    beta --> beta "Repeat"`;
+
 describe('Multi-diagram ID uniqueness', () => {
   beforeAll(async () => {
     await mermaid.registerExternalDiagrams([]);
@@ -291,6 +305,13 @@ describe('Multi-diagram ID uniqueness', () => {
       sequence: { useMaxWidth: false },
       logLevel: 5,
     });
+  });
+
+  it('carepath received graph features keep element IDs independent', async () => {
+    await renderTwoAndCheckIds(RECEIVED_CAREPATH_FIXTURE, [
+      'carepath-received-a',
+      'carepath-received-b',
+    ]);
   });
 
   for (const [diagramId, code] of Object.entries(DIAGRAMS)) {

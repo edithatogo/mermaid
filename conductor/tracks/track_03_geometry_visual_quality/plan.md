@@ -19,7 +19,7 @@
 
 Historical infrastructure checkpoint: this execution environment does not permit the process/socket operations needed for the live browser run. Browser tests are opt-in for local infrastructure runs; a skipped test is not acceptance. Preserve the failed launch evidence in the aggregate validation report.
 
-## Production integration — 1 January 2027
+## Historical manual production integration — 1 January 2027
 
 The [production context](./carepath-production-20270101.md) retains the continuation
 from source `1bf6d9851eb8b90faeec0e7c42e0c756839551c4` and every later failed
@@ -34,6 +34,24 @@ was 7.867507:1. Eager bundle bytes increased from 754,827 to 755,316: 489 added
 bytes against the unchanged strict 500-byte limit. T03-09 and T03-10 are complete
 for that source. The later checkpoint commit and downstream rcagent receiving
 require their own exact-source checks; provider tasks T04-07–09 remain separate.
+
+## Reconciled provider qualification
+
+Native run `53185496284` accepted all ten Track 03 tasks at
+`031ca2280acb34db2d10986f07a89b50ec4dd523`. Chromium 159.0.8154.6 passed eight
+production geometry fixtures and all 64 look/theme/fixture cells, with zero
+axe violations and minimum computed contrast 10.177451:1. Twelve finite
+strict/loose rendering cases and two configuration checks passed. Exact
+visible label expectations and the unchanged geometry/contrast limits remain.
+
+The current controller baseline comparison is 755,074 → 755,325 eager bytes
+(251 added). The separately retained original-programme comparison is
+754,827 → 755,325 (498 added); both satisfy the unchanged exclusive 500-byte
+limit. These baselines remain distinct. Axe colour-contrast incompleteness is
+recorded alongside the passing independent computed-contrast check.
+
+See the [current acceptance record](../../acceptance/reconciliation-20270101/README.md) for source bindings,
+original artifacts and the remaining later-documentation/receiving boundaries.
 
 ## Exact commands
 

@@ -1,0 +1,1495 @@
+{
+  "schemaVersion": 1,
+  "summary": "Complete Carepath quality-stage documentation and release notes: add the syntax guide with three production-parser-validated examples, accessibility guidance, limitations and existing title-default precedence; add a Mermaid minor changeset; append a published-example regression while preserving the five existing manifest tests. The regression first failed because the documentation was absent, with the existing five tests passing. After adding the guide, all 153 Carepath tests passed across 10 files. Scoped Prettier and ESLint passed. All 31 request preconditions were verified; the other 30 current files, including accepted grammar, renderer and controller-generated manifest paths, remain byte-identical. No runtime, fixture, threshold, core, harness or gate changes are proposed. Native quality, security and bundle acceptance remains pending with the controller.",
+  "provider": {
+    "directory": "provider-quality-1",
+    "requestSha256": "e890a8ee5d6bc843a116ae36418cc051492e77de20cecadbe5cd6cad21cc5ddb",
+    "responseSha256": "095d71470292a9f72b327b4b598ba24a9d107240a6747fb262ca9969fe471369",
+    "receiptSha256": "c212ddff2c5afefb8334c2e5f17019fda0733eb8e579cce152256b9a3ab98e21"
+  },
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "gate": "ast",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:40:34.008Z",
+      "finishedAt": "2027-01-01T15:40:34.943Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "checkedFiles": 17,
+        "scope": "structural anti-patterns; not a whole-program soundness proof",
+        "reportedGate": "diagram-ast"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "grammar",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:40:35.175Z",
+      "finishedAt": "2027-01-01T15:40:36.874Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "tokenCount": 11,
+        "ruleCount": 5,
+        "coveredFeatures": [
+          "unicode",
+          "emoji",
+          "escaped-quotes",
+          "crlf",
+          "comments",
+          "accTitle",
+          "accDescr"
+        ],
+        "lexicalErrors": 3,
+        "syntacticErrors": 13,
+        "scope": "Chevrotain definition validation and concrete fixtures; no proof for unbounded input languages.",
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "grammar"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "fuzz",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:40:37.000Z",
+      "finishedAt": "2027-01-01T15:40:50.424Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "seed": 20261118,
+        "requiredCasesPerFamily": 1000,
+        "validCases": 1000,
+        "mutations": {
+          "accepted": 195,
+          "rejected": 805
+        },
+        "maxParseMsExclusive": 15,
+        "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+        "latencyMs": {
+          "count": 3209,
+          "maximum": 7.848403999999846,
+          "p50": 0.16744199999993725,
+          "p95": 0.7448520000000372,
+          "p99": 0.9007959999999002
+        },
+        "runtime": {
+          "node": "v24.24.0",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "fuzz"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "isolation",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:40:50.618Z",
+      "finishedAt": "2027-01-01T15:40:52.279Z",
+      "diagnostics": [],
+      "measurements": {
+        "diagramId": "carepath",
+        "sequentialParses": 100,
+        "concurrentParses": 50,
+        "scope": "One V8 isolate with Promise.all scheduling; synchronous JavaScript calls remain serial, not parallel CPU execution.",
+        "clearedState": {
+          "accDescr": "",
+          "accTitle": "",
+          "edges": [],
+          "nodes": [],
+          "title": ""
+        },
+        "processTimeoutMs": 60000,
+        "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "adapterSha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9",
+        "reportedGate": "isolation"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "config-types",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:40:53.405Z",
+      "finishedAt": "2027-01-01T15:40:53.405Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n> mermaid@12.3.0 types:build-config /home/runner/work/mermaid/mermaid/packages/mermaid\n> node --import tsx scripts/create-types-from-json-schema.mts\n\nWriting typescript file to ./src/config.type.ts\n",
+        "stderr": "",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "diagram-tests",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:41:15.859Z",
+      "finishedAt": "2027-01-01T15:41:15.859Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts \u001b[2m(\u001b[22m\u001b[2m42 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 233\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 186\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m19 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 121\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 34\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 573\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m8 passed\u001b[39m\u001b[22m\u001b[90m (8)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m105 passed\u001b[39m\u001b[22m\u001b[90m (105)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:41:11\n\u001b[2m   Duration \u001b[22m 3.78s\u001b[2m (transform 2.50s, setup 87ms, import 4.64s, tests 1.19s, environment 2.98s)\u001b[22m\n\n",
+        "stderr": "m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/chunk-OFGECZ6G.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/elk-CM6JP7SO.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/chunks/mermaid-layout-elk.core/sizeCapture-QS7YHDES.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid-layout-elk/dist/mermaid-layout-elk.core.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/c4/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/class/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/eventmodeling/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/ganttRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/gantt/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/git/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/requirement/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sankey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/sequence/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/shapes.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/stateRenderer.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/state/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/timeline/timelineDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/journeyDb.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/styles.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/diagrams/user-journey/svgDraw.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/insertElementsForSize.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/layout-algorithms/dagre/mermaid-graphlib.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/clusters/swimlane.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/createLabel.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/edges.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-circle.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-ellipse.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-line.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-node.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-polygon.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersect-rect.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/intersect/intersection-query.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/markers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/rendering-util/rendering-elements/orthogonalEdgeClipping.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/setupGraphViewbox.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/index.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-base.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-default.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-forest.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-helpers.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neo.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-neutral.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark-color.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux-dark.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/packages/mermaid/src/themes/theme-redux.js' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-diagram-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/e2e-tier-scope.mjs' because it would overwrite input file.\u001b[39m\n\u001b[2m3:41:11 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[33mwarning: @rollup/plugin-typescript TS5055: Cannot write file '/home/runner/work/mermaid/mermaid/scripts/triage-labels.mjs' because it would overwrite input file.\u001b[39m\n",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "repository-types",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:41:30.248Z",
+      "finishedAt": "2027-01-01T15:41:30.248Z",
+      "diagnostics": [],
+      "measurements": {
+        "exitCode": 0,
+        "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> node --import tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-KLPZX8/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-KLPZX8/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-KLPZX8/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 6s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n03:41:29 PM - Projects in this build: \r\n    * tsconfig.json\n\n03:41:29 PM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n03:41:29 PM - Building project 'tsconfig.json'...\n\n",
+        "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-KLPZX8\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-KLPZX8/dist/pack-s8Fs9b\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-KLPZX8/dist/pack-UxHRBH\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-KLPZX8/dist/pack-AWkln4\n... creating /tmp/mermaid-tsc-check-KLPZX8/package.json\n... creating /tmp/mermaid-tsc-check-KLPZX8/tsconfig.json\n... creating /tmp/mermaid-tsc-check-KLPZX8/src/index.ts\n... in /tmp/mermaid-tsc-check-KLPZX8\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-KLPZX8\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-KLPZX8/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-KLPZX8/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-KLPZX8/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-KLPZX8/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-KLPZX8\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n",
+        "timedOut": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "candidate-build",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:41:30.886Z",
+      "finishedAt": "2027-01-01T15:41:33.243Z",
+      "diagnostics": [],
+      "measurements": {
+        "entry": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs",
+        "snapshot": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/bundle-snapshot.json",
+        "sourceManifest": "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/source-inputs.json",
+        "sourceManifestSha256": "a0b4d13721f730f9c24275101a2607288b821b323d88c5fd6fa4f85b532833f9",
+        "outputCount": 112,
+        "build": {
+          "tool": "esbuild",
+          "version": "0.28.2",
+          "sourceRevision": "eef5c523e753c58b720e520b8dc1e46f97ce04de:inputs-sha256:a0b4d13721f730f9c24275101a2607288b821b323d88c5fd6fa4f85b532833f9",
+          "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+        },
+        "reportedGate": "capture-mermaid-bundle"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "geometry",
+      "status": "pass",
+      "startedAt": "2027-01-01T15:41:34.079Z",
+      "finishedAt": "2027-01-01T15:41:35.986Z",
+      "diagnostics": [],
+      "measurements": {
+        "fixtures": [
+          {
+            "fixture": "ordinary",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "edges": 2,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "edges": 5,
+            "approximatedOutlines": 0
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "edges": 1,
+            "approximatedOutlines": 0
+          }
+        ],
+        "coordinateSpace": "CSS viewport pixels, with getBBox/getCTM validation and getScreenCTM transformation",
+        "scope": "Finite fixture geometry audit with adaptive contour sampling, a 0.1 CSS-pixel target error envelope, and conservative rejection of ambiguous boundaries. Path bounds rely on browser-reported arc length. No universal geometry proof.",
+        "reportedGate": "svg-geometry"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "gate": "quality",
+      "status": "fail",
+      "startedAt": "2027-01-01T15:41:36.873Z",
+      "finishedAt": "2027-01-01T15:41:54.500Z",
+      "diagnostics": [
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "default"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "dark"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "forest"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Report review graph",
+            "description": "Draft connects to reference checking; reference checking connects to archiving.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Multilingual engineering handover",
+            "description": "Preparation connects to independent review, with long multilingual labels on the steps and transition.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Review graph with feedback and an independent record",
+            "description": "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        },
+        {
+          "code": "SVG_ACCESSIBILITY_METADATA",
+          "message": "SVG requires graphics-document role, nonempty title/desc, and valid aria-labelledby/aria-describedby associations.",
+          "details": {
+            "role": "graphics-document document",
+            "title": "Literal text round trip",
+            "description": "Two synthetic steps retain supplied percent directives and entity-like Unicode.",
+            "titleAssociated": true,
+            "descriptionAssociated": true,
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "neutral"
+          }
+        }
+      ],
+      "measurements": {
+        "browserVersion": "159.0.8154.6",
+        "security": {
+          "categories": {
+            "html": true,
+            "javascriptUrl": true,
+            "prototype": true
+          },
+          "outcomes": [
+            {
+              "securityLevel": "strict",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "strict",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            },
+            {
+              "securityLevel": "loose",
+              "index": 0,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 1,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "index": 2,
+              "outcome": "rendered"
+            },
+            {
+              "securityLevel": "loose",
+              "configurationInjection": {
+                "rejected": true,
+                "polluted": false,
+                "before": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ],
+                "after": [
+                  "__defineGetter__",
+                  "__defineSetter__",
+                  "__lookupGetter__",
+                  "__lookupSetter__",
+                  "__proto__",
+                  "constructor",
+                  "hasOwnProperty",
+                  "isPrototypeOf",
+                  "propertyIsEnumerable",
+                  "toLocaleString",
+                  "toString",
+                  "valueOf"
+                ]
+              }
+            }
+          ],
+          "policy": "Strict active-content prohibition in both Mermaid security modes; loose mode may intentionally violate this project policy."
+        },
+        "cells": [
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "classic",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "default",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.067218215231033,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "dark",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 12.281084627016352,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "forest",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 10.177451026216767,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "ordinary",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 6,
+            "labels": 6,
+            "labelTexts": [
+              "Draft report",
+              "Check references",
+              "Archive report",
+              "Ready",
+              "Complete",
+              "Synthetic report review"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "long-multiline-unicode",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Prepare the complete résumé for the regional engineering teamÉquipe de Lyon — 東京 🧭",
+              "Review the multilingual appendix and the supplied measurements確認 — Καλημέρα",
+              "Share the complete supporting material for independent reviewÉléments joints — 資料",
+              "Synthetic multilingual handoverRésumé — 東京"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "cycles-parallel-disconnected",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 10,
+            "labels": 10,
+            "labelTexts": [
+              "Draft",
+              "Check",
+              "Archive",
+              "Independent record",
+              "First review",
+              "Second review",
+              "Revise",
+              "Recheck",
+              "Accept",
+              "Synthetic review feedback"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          },
+          {
+            "fixture": "literal-roundtrip",
+            "look": "handDrawn",
+            "theme": "neutral",
+            "nodes": 4,
+            "labels": 4,
+            "labelTexts": [
+              "Literal %%{wrap}%% #65;",
+              "Literal ¶ß ﬂ°°65¶ß #name;",
+              "Label %%{note}%%",
+              "Literal ¶ß and ﬂ°°65¶ß"
+            ],
+            "minimumContrast": 16.275267230207366,
+            "violations": 1,
+            "axeIncomplete": [
+              "color-contrast"
+            ]
+          }
+        ],
+        "expectedCells": 32,
+        "bundle": {
+          "baseline": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "30ba6c0857a87c13f521d0dd42025e07eca1a302:inputs-sha256:b8824a98d86f8736adfb43556a54f2097978147cc411c29e2b2a852391dde2d3",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "candidate": {
+            "tool": "esbuild",
+            "version": "0.28.2",
+            "sourceRevision": "eef5c523e753c58b720e520b8dc1e46f97ce04de:inputs-sha256:a0b4d13721f730f9c24275101a2607288b821b323d88c5fd6fa4f85b532833f9",
+            "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+          },
+          "previousBytes": 755074,
+          "currentBytes": 755325,
+          "addedBytes": 251,
+          "strictBudgetBytes": 500,
+          "diagramChunks": [
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/chunks/mermaid.esm.min/carepathDiagram-MPPHNTVS.mjs"
+          ],
+          "detectorChunks": [
+            "conductor/.runtime/diagram_carepath_20270102_7a5e486a/candidate/chunks/mermaid.esm.min.mjs"
+          ],
+          "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+        },
+        "scope": "Computed WCAG contrast, SVG metadata, axe, finite geometry and adversarial fixtures; no aesthetic or universal security proof.",
+        "reportedGate": "quality-matrix"
+      }
+    }
+  ]
+}

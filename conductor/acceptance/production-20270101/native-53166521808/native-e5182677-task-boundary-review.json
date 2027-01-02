@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/acceptance_panel",
+  "status": "verified_packaging_closure_new_environment_failure",
+  "sourceCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "nativeRunId": 53166521808,
+  "artifact": {
+    "path": "/workspace/scratch/14bbcaed3bb8/native-synthesis-evidence/packaging-requalification/mermaid-conductor-synthesis-runtime-53166521808.zip",
+    "bytes": 4576527,
+    "sha256": "8224c57e8b94638a0e621120c0dd7b20f63e371493e2c8570196e6f0bfa09d8b",
+    "members": 363
+  },
+  "taskAcceptance": {
+    "verified": 35,
+    "total": 39,
+    "status": "fail",
+    "unverified": [
+      "T03-09",
+      "T03-10",
+      "T04-08",
+      "T04-09"
+    ]
+  },
+  "T03_09": {
+    "receiptSha256": "366ae860acd148d55f53527e452adc8e4a31049124a591cc5b4ecebf0ba3f984",
+    "sourceBindingCount": 44,
+    "taskDigest": "67051b8a5cb0649f9032e571182f37e57d28609d86742eee0671aed922a2fc10",
+    "commands": [
+      {
+        "argv": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
+          "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts"
+        ],
+        "exitCode": 0,
+        "stdoutSha256": "ba093a12adffe017d8100449b2e203833821fc6428b46a00254eeafc5ec892ae",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "packages/parser/tests/prepack.test.ts",
+          "--maxWorkers=1"
+        ],
+        "exitCode": 0,
+        "stdoutSha256": "148a9fe227f1f5d78ffa0cd2d323299bdc54f84422e17eda89fba1e48ea2b5c5",
+        "stderrSha256": "0c21893d6c755879dab61fbac5feff8c4a73001c73db2d2cb1919f3607655034"
+      },
+      {
+        "argv": [
+          "pnpm",
+          "test:check:tsc"
+        ],
+        "exitCode": 0,
+        "stdoutSha256": "d5fb83e67f43957af2495ab5021db2bd73d37dc600492ece5273020979bd57b4",
+        "stderrSha256": "ed7536d3d42d8685ff7edc5b7c778c8e082efb6c53f0cfe307f23f786c2b3810"
+      },
+      {
+        "argv": [
+          "node",
+          "--import",
+          "tsx",
+          "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts",
+          "--root",
+          ".",
+          "--name",
+          "carepath"
+        ],
+        "exitCode": 0,
+        "stdoutSha256": "b0ec606d07c80f45b6c58555974c4bc2d8b4241dd25b0ecdf3e8537cfd1de64a",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "packages/mermaid/src/diagram.spec.ts",
+          "scripts/e2e-diagram-scope.spec.ts",
+          "scripts/triage-labels.spec.ts",
+          "packages/mermaid/src/preprocess.spec.ts",
+          "packages/examples/src/example.spec.ts",
+          "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+          "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+          "--maxWorkers=1"
+        ],
+        "exitCode": 1,
+        "stdoutSha256": "0a5027a364db78e23a47122f7ed4a081c95955e71a53b52cc8f6c77a7c690005",
+        "stderrSha256": "fc61cc3488dc19341a0d093c2900667868f1041bf8d8eefd068f56c1fcffe624"
+      }
+    ],
+    "packagingRegression": "pass: actual isolated two-pack strict-consumer regression",
+    "publishedConsumer": "pass: actual packaged parser/layout/mermaid consumer typecheck",
+    "newFailure": "Unchanged architecture duplicate-SVG-ID regression cannot create canvas2d; jsdom reports native canvas unavailable. Other184 tests in that command pass.",
+    "dependencyBlocked": [
+      "T03-10",
+      "T04-08",
+      "T04-09"
+    ]
+  },
+  "replay": {
+    "schemaVersion": 1,
+    "originalRunId": 53163244384,
+    "originalHeadCommit": "b734e356da6b1afd4ebe88f29253ba7f397f5c9f",
+    "track": "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a",
+    "controllerInvoked": false,
+    "providerInvoked": false
+  },
+  "existingAllowedBuildDependencies": [
+    "canvas",
+    "esbuild",
+    "unrs-resolver"
+  ],
+  "environmentDifference": "Synthesis froze dependencies with --ignore-scripts; existing upstream Unit Tests install the same frozen lockfile without this flag. Native canvas setup should be restored without changing the regression or thresholds.",
+  "sourceBindings": [
+    {
+      "group": "inputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
+      "sha256": "c94987767e3c63ac03f671e510a3e5b84116cee112354643e005528c1aa424d4"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/mermaid/src/schemas/config.schema.yaml",
+      "sha256": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
+      "sha256": "0db9e0200bcf8794aca79ddb2919de1e4aee151f6f7a25884b5b01e028dd7996"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
+      "sha256": "0227cefaef963a32d47f244115de68b9c0488f05ac9a5d500480fc1b3f27e34f"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
+      "sha256": "6ddc186974a5bd0053d11618e379f2d0e025a3c5e1e7c215d0ce6b1669027c2c"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/examples/src/example.spec.ts",
+      "sha256": "2ce67f8f40618fd2d4f28083404d715c8b397a156ee352d124cb1b9e01d3a15a"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/mermaid/src/diagram-api/diagram-beta-policy.spec.ts",
+      "sha256": "c1a8e0b4df2b2d398753408c874f75438da1198a3d50f89c52e475ece46cf5c5"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/parser/scripts/prepack.ts",
+      "sha256": "9755fa9d0972042c400c99350bec82b714fc0a709c99915926f9110750e32434"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/parser/api-extractor.json",
+      "sha256": "1be27396423cf07c727261e8ddc881f71d3116079b2db74c1e49f8c15cf9e5dc"
+    },
+    {
+      "group": "inputs",
+      "path": "packages/parser/tsconfig.json",
+      "sha256": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9"
+    },
+    {
+      "group": "inputs",
+      "path": "scripts/tsc-check.ts",
+      "sha256": "14178e6cfcbed898a65369a1dbd691807386ef8bcbc6c43b90e564d96680bbf1"
+    },
+    {
+      "group": "inputs",
+      "path": "tsconfig.json",
+      "sha256": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3"
+    },
+    {
+      "group": "reads",
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "8eb765e6f6f6ea18cbaa2e9209ffdf33a88b72d0dacdd8d6a6c8decd1e454c3b"
+    },
+    {
+      "group": "reads",
+      "path": "conductor/tracks/track_03_geometry_visual_quality/carepath-rendering.md",
+      "sha256": "95a76ddc91443b1d8c0757ec99eeffd47600de51dfe08e2870cbb86bdc78a02b"
+    },
+    {
+      "group": "reads",
+      "path": "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md",
+      "sha256": "b7640587cf6b7e41a6eb8b79b69ab0ecc12655eaf35ede58acf8bd78fc710624"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
+      "sha256": "e83245945987dd1a0e626c6ae88d635267de8603a019596b6f590dd1d9c54937"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/styles.ts",
+      "sha256": "dc5c5048e4842983156834e617bc7d06b81df8c22d505e2c58c42e9cfe704688"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
+      "sha256": "7b71eae210ee79ba27fc8eef8e663668e378e3b90d6de5cb7beb88348b40e821"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
+      "sha256": "97ee6810259ab55dfaa4bda97439ab01a6234aa30e5539abe0d7f28abf98d739"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+      "sha256": "05fd89ada3b4b1afbdf6913e0c253c057e20d104d8d667e01014fa48ea52f081"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathLayout.ts",
+      "sha256": "86349e6b003e9c58363c302b6427b4a3c15186f3a7d7e6834fcd9248ca1a756c"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
+      "sha256": "7e34bf55ae78a40d54aeaf28f8043792f23bec5cc5daf56dc2dcc330613f3399"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
+      "sha256": "d2f1c4178e3ff54614cd69b37e01b7863ca545c5959964187992f4ee578b6516"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+      "sha256": "effc8abe54ba0a5824ac8663be3d69fdc67bf26880fa6cac31b2402b370586f0"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/Diagram.ts",
+      "sha256": "14b74585c8ff24834b28b4684730e6ad8fed0a1699155d23af685aefc35cd766"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagram.spec.ts",
+      "sha256": "7270571ac2ec929b45d54a191132e94a433afe2477d1d087d1ad61fa4a82fe07"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagram-api/types.ts",
+      "sha256": "c8f4c980357419b5a308df24c09788ffc7b4bfc9bf9ec4d1ebf4bb00e5a0a03e"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
+      "sha256": "c94987767e3c63ac03f671e510a3e5b84116cee112354643e005528c1aa424d4"
+    },
+    {
+      "group": "outputs",
+      "path": "e2e/diagrams/carepath/basic.mmd",
+      "sha256": "690a447590ff643569d628465a5e8778605677d921a42423895363242e433b7d"
+    },
+    {
+      "group": "outputs",
+      "path": ".github/triage-labels.json",
+      "sha256": "3d2056fd6d4e6892efa3ceb2348c2fb4cc7c3190508c1983b823bd6e5336a6ed"
+    },
+    {
+      "group": "outputs",
+      "path": "vite.config.ts",
+      "sha256": "75e1ad05cc94e40db2c65fe74071b3427ed360a34abd7d83549dd55d9797cdbc"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathPreprocess.ts",
+      "sha256": "d288e81d8d9c628ac73cab962b84ac7341c41d3a6faf1d9cf346fc2014db0bd4"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts",
+      "sha256": "2179beb40ae218049ad87d6336586297dfe1e42950bb7f24561f23b791be1c98"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagram-api/detectType.ts",
+      "sha256": "43bc13d8b41a44a069b4a4b90888a22f7602775b4e94b833fa3ef8eff77c3458"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/diagram-api/diagramAPI.ts",
+      "sha256": "35cabdb1740e5a74cee8ef98f5685ef496936d52f44ff5ffcc8baf52d4c69454"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/preprocess.ts",
+      "sha256": "98221675a0fa53a004969b7fb507969ea1620cc3174d98b8f395ecb4e992e026"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/preprocess.spec.ts",
+      "sha256": "eb8f7e01eab9531f5d3d662c7538cd4b7cc943a1453cd557e9cbc81b0536bdf5"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/mermaidAPI.ts",
+      "sha256": "2fa4d1f7f0fe114c45c23aed5adee4d8038536d5abceb098f4e1ef7ebf3de9ae"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/mermaidAPI.spec.ts",
+      "sha256": "c77568c2658c1b65c5af2c65825e7b2a6e0dc6eb5c35a360cfab3b96bb54b163"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/examples/src/examples/carepath.ts",
+      "sha256": "e86829d02ace97f10411a3453f7dde2db78763f84763f0af291dd4ca0565d1b7"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/examples/src/index.ts",
+      "sha256": "5c0b8cbc1d91b322e2db63e77c069f1d80c747494089bce14342d79727d5bd83"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/mermaid/src/rendering-util/multi-diagram-id-uniqueness.spec.ts",
+      "sha256": "0a4dcfc7518037c7c826972087f13cf8d76b200c14d221425ed693071d16195c"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/parser/package.json",
+      "sha256": "6ff662b18dd1642e86493ee7b4f77aef2ca20600aff770bb5ac63eb748f207d9"
+    },
+    {
+      "group": "outputs",
+      "path": "packages/parser/tests/prepack.test.ts",
+      "sha256": "e2d56e4129db5cf6df3337d4c07663f1e812bb1e4190c14a9cea6fd6d4ee92bd"
+    }
+  ],
+  "limitations": [
+    "No new tests, builds or browser sessions executed by this reviewer.",
+    "Known upstream beta documentation failures remain separately recorded.",
+    "This original failed all39 archive remains35/39; packaging success does not close T03-09/T03-10/T04-08/T04-09."
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "status": "local workflow regression verified; independent review and native qualification pending",
+  "preparedAt": "2027-01-01T16:55:09.226117+00:00",
+  "baseCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "repairCommit": "048ac710a1389ccf477d62f0089525fb4495a2a6",
+  "repairTree": "c4ada576185e3f67d92bda812226b4beb49d086a",
+  "ownedSourceSha256": {
+    ".github/workflows/mermaid-conductor-synthesis.yml": "18f2f5088c84d73540f5f94d75a717bd4b8c081adae2d152530dec8dfb191f05",
+    "tests/test_synthesis_workflow.py": "2a9e3dfca51836699b4317863459eeea2f2a6c71ec7b7eb19ced90ae21bbac90"
+  },
+  "patch": {
+    "path": "repair.patch",
+    "bytes": 21558,
+    "sha256": "dc1565ef755e0434a1aaef0bddd5b43716988e8ecc042536343629b7b4281db5"
+  },
+  "unchangedInputsSha256": {
+    "tests/test_final_admission.py": "add9cdfe43a40cbe3333a7c0633929ac9be06cd1de22e2a302f34dba07577cc8",
+    "scripts/verify-production-acceptance.py": "5c559c16fadd63fc0703a1821b70c2405e47d08dfe7bd4e6725e3905deccf9ad",
+    ".github/workflows/test.yml": "0328d9b89c576a820f2a9033eab44232558ce6c2f1c21587c9092859e7ce68cf",
+    "package.json": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+    "packages/mermaid/package.json": "0b63b13fa21e38a065e63902fab81f17613b4eb0b180a7a6c220c48f8ceed8a8",
+    "pnpm-lock.yaml": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599"
+  },
+  "change": "Add explicit quality reopening to existing synthesis control: nonblank reason of at most 2000 Unicode code points, exact track/run and no response. Only restored completed checkpoints qualify. Run the unchanged independent production auditor against the original archive and retain its report/log/exit before invoking --resume <track> --reopen-quality <exact reason>. No-reason completed replay remains unchanged.",
+  "canvasChange": {
+    "nativeRunId": 53166521808,
+    "sourceCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+    "failure": "T03-09 repeat-pack and strict consumer checks passed, then the architecture case in multi-diagram-id-uniqueness.spec.ts failed because jsdom lacked the canvas native binding. Ordinary Unit CI runs the locked install with allowed dependency scripts; synthesis skipped every script.",
+    "repair": "Keep the restricted frozen install, run pnpm --filter mermaid rebuild canvas for the existing allowed locked canvas dependency, and fail closed on an actual createCanvas(2,2).getContext(2d) probe.",
+    "nativeReceipt": {
+      "path": "native-original/T03-09.log",
+      "bytes": 66592,
+      "sha256": "366ae860acd148d55f53527e452adc8e4a31049124a591cc5b4ecebf0ba3f984"
+    },
+    "existingLocalProbe": {
+      "exitCode": 1,
+      "execution": {
+        "path": "canvas-probe-existing-install.execution.json",
+        "bytes": 889,
+        "sha256": "fae7087a201c0c2a45ff31d6f825097cbd2652b202f31b4cb658601aa2366d00"
+      },
+      "log": {
+        "path": "canvas-probe-existing-install.log",
+        "bytes": 2440,
+        "sha256": "85273663eb7c9fbd370949fae25696d65b2217151641c2b03a0bdc44e2233dbb"
+      }
+    },
+    "probeLimit": "The existing local installation also lacked canvas.node. This retained probe failure confirms the missing native binding; the new rebuild/probe sequence must pass in the fresh native Actions run."
+  },
+  "tests": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_synthesis_workflow.py",
+      "-v"
+    ],
+    "red": {
+      "exitCode": 1,
+      "execution": {
+        "path": "red-workflow.execution.json",
+        "bytes": 1031,
+        "sha256": "86b3b3454de721a481efd0c51226c3bc8d06622487e1ae7ef01e63f5f11384e7"
+      },
+      "log": {
+        "path": "red-workflow.log",
+        "bytes": 8609,
+        "sha256": "949b7d17743257585f85533d7d1ebc18a5a06dbfb56fc60363aa64ff680d3a15"
+      }
+    },
+    "green": {
+      "exitCode": 0,
+      "execution": {
+        "path": "green-workflow.execution.json",
+        "bytes": 1031,
+        "sha256": "e82b90ab865d26f0bc49e167e9a176cb0f9766cae98ea42621a3f2b4c417ff39"
+      },
+      "log": {
+        "path": "green-workflow.log",
+        "bytes": 2041,
+        "sha256": "761e35dc205a1d578a16d1034f832ea0edc9ba315f916f046c8a47dc7ad1c2ce"
+      }
+    },
+    "redResult": "11 tests executed; 8 intended failing assertions before implementation. Existing replay/identity/response/task-enforcement tests already passed.",
+    "greenResult": "11 tests passed, including actual independent archive auditor execution on a local committed structural fixture and retained failed archive audit.",
+    "scope": "Actual Python heredocs are extracted from the existing workflow and executed in temporary repositories with real Git ancestry/local bare remotes. Reuses the existing structural archive fixture. External preflight and Node controller are process fixtures; this does not claim real provider, browser or installed task acceptance.",
+    "testInputsAddedAfterRed": "The final test also checks the 2000/2001 astral-Unicode code-point boundary agreed with the controller implementation."
+  },
+  "checks": [
+    {
+      "exitCode": 0,
+      "execution": {
+        "path": "prettier-check.execution.json",
+        "bytes": 441,
+        "sha256": "4424de1aee5aede1115214540246055b34efc0fb0537f20d51bed559f25078db"
+      },
+      "log": {
+        "path": "prettier-check.log",
+        "bytes": 66,
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "exitCode": 0,
+      "execution": {
+        "path": "whitespace.execution.json",
+        "bytes": 331,
+        "sha256": "3737d2e2db559cebdb7b39b326ba8b219b71885e1f2dfc68fb0067fcaf7a8924"
+      },
+      "log": {
+        "path": "whitespace.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "unchangedProtectedStepSha256": {
+    "Preserve the exact checkpoint and unaccepted source, then push only this leaf": "883027720d551339523527bb4ced9287e3c85e7aadfc5afb19a7c1722db5b0b5",
+    "Verify all 39 installed tasks with fresh source-bound receipts after archive": "73a1a3992c5a6440f153d999f6570b13ae352bba581d6665ad3953de3faa4e76",
+    "Preserve runtime bytes and any unpublished native commits": "2f8065cd25b568aebdb6e8794cc3c30ab1b963e752da3b6927c3a71b8225d881",
+    "Retain the original runtime and outcomes, including failures": "2368ea3bc538c3efe662288a6d40edb2535c08e92be2be3777c2f4fad903aeda",
+    "Enforce the observed controller outcome": "cc530d399e666ad1a85f1bed084a6682444896d90de84051f83109a858ff20fb"
+  },
+  "limits": [
+    "The separate controller implementation, its immutable history retention and original five-attempt budget require independent review together with this workflow.",
+    "The repaired canvas setup has not yet run on a fresh native runner.",
+    "No new workflow, dependency, permission, provider, threshold, exclusion or acceptance bypass was added.",
+    "Final actual provider execution, full Unit suite, all39 and production acceptance remain native qualification requirements."
+  ]
+}

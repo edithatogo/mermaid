@@ -24,15 +24,21 @@ export const Identifier = createToken({
   pattern: /[A-Z_a-z]\w*/,
 });
 
-// The hyphenated beta header is not an identifier. Bare carepath remains an
-// ordinary Identifier, independent of the registered diagram's canonical ID.
-export const CarepathHeader = createToken({
-  name: 'CarepathHeader',
+// The public beta header contains a hyphen, so it is never an identifier.
+export const BetaHeader = createToken({
+  name: 'BetaHeader',
   pattern: /carepath-beta/,
 });
 
-// The step keyword also matches Identifier in declaration and edge positions.
-// longer_alt prevents its prefix from splitting identifiers such as stepper.
+// Keywords also match the Identifier category in declaration and edge positions.
+// longer_alt prevents a keyword prefix from splitting identifiers such as stepper.
+export const CarepathHeader = createToken({
+  name: 'CarepathHeader',
+  pattern: /carepath/,
+  longer_alt: Identifier,
+  categories: [Identifier],
+});
+
 export const StepKeyword = createToken({
   name: 'StepKeyword',
   pattern: /step/,
@@ -56,6 +62,7 @@ export const carepathTokens: TokenType[] = [
   WhiteSpace,
   Comment,
   Newline,
+  BetaHeader,
   CarepathHeader,
   StepKeyword,
   TitleKeyword,

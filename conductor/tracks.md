@@ -8,12 +8,18 @@ These canonical `- [ ] **Track: ...**` entries are discoverable by Conductor's
 `conductor-status` skill. The registry uses the native pending marker for
 blocked work and records the reason in each track's `metadata.json` and plan.
 
-- [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight atomic infrastructure tasks passed in the authentic pinned checkout; see the dated installed acceptance record.
-- [x] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). All twelve tasks passed at `842108e89f36bc0fdc6cc97d4660fff9fae9fd21`, including the production Carepath lexer, parser, DB and unchanged grammar/fuzz/isolation gates. See the [manual production checkpoint](./acceptance/carepath-20270101/README.md).
-- [x] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). All ten tasks passed at the same qualified source, including native registration, four actual Chromium geometry fixtures, 32 look/theme/fixture cells and the real release-bundle comparison.
-- [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). Harness verified; real provider-driven execution pending.
+- [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight original tasks preserved and freshly requalified within the 39-task installed profile.
+- [x] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). All twelve tasks accepted at `031ca2280acb34db2d10986f07a89b50ec4dd523` in native run `53185496284`; see the [current provider acceptance](./acceptance/reconciliation-20270101/README.md).
+- [x] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). All ten tasks accepted at the same checkpoint, with eight Chromium geometry fixtures, 64 matrix cells, finite security cases and actual source-bound bundle measurements.
+- [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). Installed tasks T04-01–09 accepted through the actual provider/controller sequence; portable-overlay tasks T04-10–12 remain pending outside installed scope.
+
+Current qualification state: all 39 installed tasks passed on the reconciled checkpoint. The later documentation replay, protected source merge and rcagent gitlink receiving remain separate steps. The earlier manual and provider-qualified `3eb2d12f` sources remain historical checkpoints.
 
 ## User-triggered diagram tracks
+
+The reconciled Carepath provider track is complete and archived. Its current installed acceptance includes all requested T02-09–12, T03-09–10 and T04-07–09 tasks.
+
+### Historical manual checkpoint
 
 The manual Carepath checkpoint completes the requested implementation tasks T02-09,
 T02-10, T02-11 and T03-09 and the provider-independent qualification profile. It
@@ -29,3 +35,5 @@ A new track begins with four pending phases: context, grammar, layout, and quali
 ## Archive
 
 Completed diagram tracks are retained under `conductor/tracks/archive/`. Archiving preserves specifications, plans, metadata, source fingerprints, attempt diagnostics, and verification reports. It does not erase failed attempts or imply that a change was published upstream.
+
+- [x] **Track: diagram_carepath_20270102_7a5e486a** — carepath. [Track](./tracks/archive/diagram_carepath_20270102_7a5e486a/index.md) · [Accepted capability](./capabilities.json)

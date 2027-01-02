@@ -3,7 +3,7 @@ import { addDiagrams } from '../../diagram-api/diagram-orchestration.js';
 import { detectors, detectType, getDiagramLoader } from '../../diagram-api/detectType.js';
 import { getDiagram, registerDiagram } from '../../diagram-api/diagramAPI.js';
 import mermaid from '../../mermaid.js';
-import carepath from './carepathDetector.js';
+import { carepath } from './carepathDetector.js';
 import { CarepathDb } from './carepathDb.js';
 
 describe('Carepath detector and lazy registration', () => {
@@ -49,8 +49,8 @@ describe('Carepath detector and lazy registration', () => {
     expect(carepath.id).toBe('carepath');
     expect(detectType('%% comment\ncarepath-beta\nstep a "A"')).toBe('carepath');
     expect(getDiagramLoader('carepath')).toBe(carepath.loader);
-    expect(detectors.carepath.literalText).toBe(true);
-    expect(detectors['flowchart-v2'].literalText).toBeUndefined();
+    expect(detectors.carepath.prep).toBeTypeOf('function');
+    expect(detectors['flowchart-v2'].prep).toBeUndefined();
     expect(detectType('flowchart TD\na --> b')).toBe('flowchart-v2');
   });
 
@@ -78,18 +78,18 @@ describe('Carepath detector and lazy registration', () => {
     try {
       const loaded = await carepath.loader();
       registerDiagram('carepath', loaded.diagram, carepath.detector);
-      const literalText = detectors.carepath.literalText;
+      const prep = detectors.carepath.prep;
       const label = 'Literal %%{wrap}%% label';
       const source = `carepath-beta\nstep alpha ${JSON.stringify(label)}`;
       const diagram = await mermaid.mermaidAPI.getDiagramFromText(source);
       const parsed = await mermaid.parse(source);
       expect({
-        literalText,
+        prep,
         nodes: (diagram.db as CarepathDb).getNodes(),
         diagramType: parsed.diagramType,
         wrap: mermaid.mermaidAPI.getConfig().wrap,
       }).toEqual({
-        literalText: true,
+        prep: loaded.diagram.prep,
         nodes: [{ id: 'alpha', label }],
         diagramType: 'carepath',
         wrap: false,

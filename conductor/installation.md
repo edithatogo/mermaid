@@ -45,15 +45,26 @@ Use the package manager pinned by Mermaid's manifest:
 corepack enable
 corepack prepare pnpm@10.30.3 --activate
 pnpm install --frozen-lockfile --ignore-scripts
+pnpm --filter mermaid rebuild canvas
+pnpm --filter mermaid exec node -e "const { createCanvas } = require('canvas'); if (!createCanvas(2, 2).getContext('2d')) throw new Error('Canvas 2D initialization failed');"
 npm ci --prefix skills/mermaid-diagram-synthesizer --ignore-scripts
 npm exec --prefix skills/mermaid-diagram-synthesizer -- playwright install --with-deps chromium
 ```
 
 The installed acceptance workflow uses Node 24.24.0, pnpm 10.30.3, actual
 Chromium, the complete harness suite, Mermaid type checking and the full build.
-It verifies 30 infrastructure tasks: T01-01–08, T02-01–08, T03-01–08 and
-T04-01–06. A workflow definition alone is not a passing result; retain the
-executed reports and source-bound receipts.
+The original 30 infrastructure contracts are T01-01–08, T02-01–08,
+T03-01–08 and T04-01–06. The current provider-independent workflow additionally
+verifies T02-09–12 and T03-09–10, for 36 tasks. The hosted synthesis workflow
+runs the actual provider/controller sequence and then verifies all 39 installed
+tasks, including T04-07–09, in dependency order. A workflow definition or a provider
+pause is not a passing result; retain the executed reports and source-bound
+receipts.
+
+Canvas is an existing locked dependency explicitly allowed by the repository's
+build policy. Its targeted rebuild and real 2D probe are necessary for the
+cross-diagram integration suite after installation with scripts disabled. A
+missing native Canvas module must not be handled by excluding a diagram test.
 
 ## Evidence and update procedure
 
@@ -72,3 +83,12 @@ maintain the original portable overlay and are not installed-checkout tasks.
 Update this dependency by reviewing a new workspace commit, rerunning its checks,
 then committing the new `rcagent` gitlink with its Track 18 evidence. Rollback is
 a normal revert of that receiving gitlink and navigation change.
+
+## Current qualified checkpoint
+
+[Native run 53185496284](https://github.com/edithatogo/mermaid/actions/runs/53185496284) accepted all 39 installed tasks at
+`031ca2280acb34db2d10986f07a89b50ec4dd523`. The [reconciled acceptance record](acceptance/reconciliation-20270101/README.md)
+retains the original artifact, provider provenance and distinct bundle baselines.
+The later documentation commit requires completed-checkpoint replay and current
+CI before source merge and rcagent receiving. The workspace and nested Conductor
+baseline pins above remain unchanged.

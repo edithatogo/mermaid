@@ -1,5 +1,5 @@
 import c4 from '../diagrams/c4/c4Detector.js';
-import carepath from '../diagrams/carepath/carepathDetector.js';
+import { carepath } from '../diagrams/carepath/carepathDetector.js';
 import flowchartV2 from '../diagrams/flowchart/flowDetector-v2.js';
 import agentflow from '../diagrams/agentflow/afDetector.js';
 import swimlanes from '../diagrams/swimlanes/detector.js';
@@ -90,8 +90,8 @@ export const addDiagrams = () => {
   // Ordering of detectors is important. The first one to return true will be used.
   registerLazyLoadedDiagrams(
     agentflow,
-    c4,
     carepath,
+    c4,
     kanban,
     classDiagramV2,
     er,

@@ -20,7 +20,7 @@
     "clean": "rimraf dist src/language/generated",
     "langium:generate": "langium generate",
     "langium:watch": "langium generate --watch",
-    "prepack": "./scripts/prepack.ts"
+    "prepack": "tsc --project tsconfig.json --emitDeclarationOnly && ./scripts/prepack.ts"
   },
   "repository": {
     "type": "git",

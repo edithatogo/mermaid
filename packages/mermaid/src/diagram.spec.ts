@@ -2,7 +2,8 @@ import { describe, test, expect } from 'vitest';
 import { Diagram } from './Diagram.js';
 import { addDetector } from './diagram-api/detectType.js';
 import { addDiagrams } from './diagram-api/diagram-orchestration.js';
-import type { DiagramLoader } from './diagram-api/types.js';
+import type { DiagramDefinition, DiagramLoader } from './diagram-api/types.js';
+import { registerDiagram } from './diagram-api/diagramAPI.js';
 
 addDiagrams();
 
@@ -29,6 +30,39 @@ const getDummyDiagram = (id: string, title?: string): Awaited<ReturnType<Diagram
 };
 
 describe('diagram detection', () => {
+  test('allocates isolated definitions for factory diagrams and preserves opted-in literal text', async () => {
+    const createDiagram = (): DiagramDefinition => {
+      let title = '';
+      const db = {
+        literalText: true,
+        getDiagramTitle: () => title,
+        setDiagramTitle: (value: string) => {
+          title = value;
+        },
+        clear: () => {
+          title = '';
+        },
+      };
+      return {
+        db,
+        parser: {
+          parse: (value: string) => {
+            title = value.trimEnd();
+          },
+        },
+        renderer: { draw: () => undefined },
+      };
+    };
+    registerDiagram('isolated-test', { ...createDiagram(), factory: createDiagram }, (text) =>
+      text.startsWith('isolated-test')
+    );
+    const first = await Diagram.fromText('isolated-test #65;');
+    const second = await Diagram.fromText('isolated-test #name;');
+    expect(first.db).not.toBe(second.db);
+    expect(first.db.getDiagramTitle?.()).toBe('isolated-test #65;');
+    expect(second.db.getDiagramTitle?.()).toBe('isolated-test #name;');
+  });
+
   test('should detect inbuilt diagrams', async () => {
     const graph = await Diagram.fromText('graph TD; A-->B');
     expect(graph).toBeInstanceOf(Diagram);

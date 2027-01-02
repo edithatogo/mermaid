@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "role": "actual live synthesis provider; not acceptance reviewer",
+  "provider": {
+    "kind": "chatgpt-collaboration-agent",
+    "taskName": "/root/quality3_provider",
+    "model": "GPT-6 Astra Pro",
+    "modelRevision": null
+  },
+  "dispatch": {
+    "kind": "parent collaboration.spawn_agent task",
+    "parentTask": "/root",
+    "taskName": "/root/quality3_provider",
+    "schedulerTimestamp": null,
+    "timestampLimitation": "The collaboration dispatch did not expose its scheduler timestamp; the task invocation is retained in the conversation."
+  },
+  "recordedAt": "2027-01-01T17:21:49.074464Z",
+  "request": {
+    "runId": 53171596183,
+    "requestId": "2c626d760d074e5eb6185aeed6f8fcfa",
+    "sha256": "37fc8a07a58d39e0e24b0cf740267ea1011447d92f634455702bf2f93e567114",
+    "path": "/workspace/scratch/14bbcaed3bb8/native-synthesis-evidence/quality-reopen/extracted/runtime/provider-requests/2c626d760d074e5eb6185aeed6f8fcfa/request.json",
+    "metadataSha256": "b4e9c94abbdbd980fe579e1a611f4643360c5949740ebe0d0d56bd758e7c6944",
+    "startedAt": "2027-01-01T17:16:17.259883Z",
+    "stage": "quality",
+    "qualityAttempt": 3
+  },
+  "source": {
+    "checkpointCommit": "9910ebfddf039bbeb91d1739d19c997be0adef02",
+    "isolatedWorktree": "/workspace/scratch/14bbcaed3bb8/native-synthesis-evidence/provider-quality3-response-2c626d760d074e5eb6185aeed6f8fcfa/worktree",
+    "changedPaths": [
+      "packages/mermaid/src/docs/syntax/carepath.md"
+    ],
+    "sourceFile": {
+      "path": "packages/mermaid/src/docs/syntax/carepath.md",
+      "previousSha256": "e2915069c9435cfe43eceeee71be45c91054f574f9fc42ed3f9d3e2a90260ade",
+      "proposedSha256": "4c051830e6c7d60082b97666e5b144e0da75d9441a315e9a968b2164009b4419",
+      "proposedBytes": 7375,
+      "change": "Insert one canonical fenced warning below the page heading; all prior guide bytes preserved in order."
+    },
+    "unchangedRequestFiles": [
+      {
+        "path": ".build/jsonSchema.ts",
+        "sha256": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc"
+      },
+      {
+        "path": ".changeset/conductor-carepath.md",
+        "sha256": "39b4d9b20bc16d70234f54841aa4d98f976aa73712af8104d117d0b3c9f5fe2e"
+      },
+      {
+        "path": "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+        "sha256": "05fd89ada3b4b1afbdf6913e0c253c057e20d104d8d667e01014fa48ea52f081"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathDb.spec.ts",
+        "sha256": "df828e9895687d75d7de832664846a3645657a13652ed7644794911569308c3d"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathDb.ts",
+        "sha256": "c94987767e3c63ac03f671e510a3e5b84116cee112354643e005528c1aa424d4"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathDetector.ts",
+        "sha256": "97ee6810259ab55dfaa4bda97439ab01a6234aa30e5539abe0d7f28abf98d739"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathDiagram.spec.ts",
+        "sha256": "effc8abe54ba0a5824ac8663be3d69fdc67bf26880fa6cac31b2402b370586f0"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathDiagram.ts",
+        "sha256": "7b71eae210ee79ba27fc8eef8e663668e378e3b90d6de5cb7beb88348b40e821"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathLayout.spec.ts",
+        "sha256": "7e34bf55ae78a40d54aeaf28f8043792f23bec5cc5daf56dc2dcc330613f3399"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathLayout.ts",
+        "sha256": "86349e6b003e9c58363c302b6427b4a3c15186f3a7d7e6834fcd9248ca1a756c"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathPreprocess.ts",
+        "sha256": "d288e81d8d9c628ac73cab962b84ac7341c41d3a6faf1d9cf346fc2014db0bd4"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathPublicApi.spec.ts",
+        "sha256": "2179beb40ae218049ad87d6336586297dfe1e42950bb7f24561f23b791be1c98"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathRenderer.spec.ts",
+        "sha256": "d2f1c4178e3ff54614cd69b37e01b7863ca545c5959964187992f4ee578b6516"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathRenderer.ts",
+        "sha256": "e83245945987dd1a0e626c6ae88d635267de8603a019596b6f590dd1d9c54937"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/carepathTypes.ts",
+        "sha256": "d39d304b58495a4c6dd797006eb85114ffc3008dbdc7371e4d5736b4a1c54f7d"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.beta.spec.ts",
+        "sha256": "d721ae48d104430a7f145f04ebce737a2d49492d2a39db5270d06be0ab20beab"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.spec.ts",
+        "sha256": "8cff809629afa7bebf0f80fa8c2fe29aab77662b73509df28f9124b3e4f20b73"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.chevrotain.ts",
+        "sha256": "0db9e0200bcf8794aca79ddb2919de1e4aee151f6f7a25884b5b01e028dd7996"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts",
+        "sha256": "81ceead7971f62425cb19da4cc93d77514dc8859c53aaeaec33a329e35a19bb4"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts",
+        "sha256": "2b17c060b1c26115b82b597ae1e1aace09e4c53b794ba882ccccd97ecc2f19a3"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.spec.ts",
+        "sha256": "704926c6570d5958b7d831cbbb5bd10dc131362e0ca9e163a3d4f30c68cbd653"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.parser.ts",
+        "sha256": "44e64edb869eba1f34fd1276734a305415a007f9b3ada616706e2c1d01eae8ca"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts",
+        "sha256": "26f1c07ee7a45f69ff678273bca85784aa9ebf277d7b5bd17372ea87a716514b"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepath.visitor.ts",
+        "sha256": "0227cefaef963a32d47f244115de68b9c0488f05ac9a5d500480fc1b3f27e34f"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/parser/carepathModelBuilder.ts",
+        "sha256": "6ddc186974a5bd0053d11618e379f2d0e025a3c5e1e7c215d0ce6b1669027c2c"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/styles.ts",
+        "sha256": "dc5c5048e4842983156834e617bc7d06b81df8c22d505e2c58c42e9cfe704688"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+        "sha256": "cdda9209eaae426a92652bf41934c684a1353f47409ea8f108d6f4d7bd0875b9"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/validation/carepath.manifest.spec.ts",
+        "sha256": "23d525fe6d69da0519dd4a126c33b1a0f42d9cd01d9e4e5d75d5af9ee5ba317b"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/validation/carepath.validation.spec.ts",
+        "sha256": "0f103775b78465f55ccab93b00741f7875b7c88dfbabdd013099b541a8b62161"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/validation/cases.ts",
+        "sha256": "38b2a53b6d55562294f09e619b487856e66171bfb4c8ecb00536f165ede00d02"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/validation/manifest.json",
+        "sha256": "281d8f2a04329cacc8e5463b4f9c475bde8d767c48f39eff7a9fa3a25a48916a"
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "sha256": "b1b1b6d4768cffa05a8b5b6151ce3b9d82f5a9524703a0f9f4846bac9e08e5e7"
+      },
+      {
+        "path": "packages/mermaid/src/schemas/config.schema.yaml",
+        "sha256": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977"
+      }
+    ],
+    "betaRegistrySha256": "7bb56e2a44e0e1d9756d28e45973617149d7cf7d482f42a699d1e44587e0fb5b",
+    "betaPolicyTestSha256": "e478e78f8d098ee125b6fe33a3a58cad7e33bc9c430614b43331c98d224024d9"
+  },
+  "checks": {
+    "beta-docs-red.json": {
+      "sha256": "6dd84e3863685e8053eac7089d22845b6404d3d1b9c8688866d244e75dfb2400",
+      "exitCode": 1
+    },
+    "beta-docs-green.json": {
+      "sha256": "05626ee6fc2c513c9c504c3464802ad7dcc35717b880205a383610da756e4e96",
+      "exitCode": 0
+    },
+    "prettier-check.json": {
+      "sha256": "4fdd2b05c26af25e55fdef989bb6b5a2470e42c16bbb9c94ef2df2a5f696148f",
+      "exitCode": 0
+    }
+  },
+  "localValidationWarnings": "Both Vitest logs retain existing TypeScript emit warnings (including TS5055) from repository configuration. The unchanged beta documentation test itself executes 72 cases; local RED/GREEN is not a full typecheck or native quality qualification.",
+  "response": {
+    "file": "provider-response.json",
+    "bytes": 8587,
+    "sha256": "f6153c7695831ca422b7460d004717a65c70fe9b6c86a3b1240f9cc4eac6e1fd"
+  },
+  "authority": "Existing user-authorised ChatGPT collaboration-agent provider. No external paid model, dependency installation, repository publication or controller acceptance action performed.",
+  "acceptance": "Not claimed. The parent must deliver this actual envelope to the native worker and retain the controller-owned sequential gate receipts."
+}

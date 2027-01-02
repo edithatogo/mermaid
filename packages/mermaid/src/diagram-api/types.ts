@@ -3,6 +3,7 @@ import type * as d3 from 'd3';
 import type { SetOptional, SetRequired } from 'type-fest';
 import type { Diagram } from '../Diagram.js';
 import type { BaseDiagramConfig, MermaidConfig } from '../config.type.js';
+import type { preprocessDiagram } from '../preprocess.js';
 import type { DiagramOrientation } from '../diagrams/git/gitGraphTypes.js';
 
 export interface DiagramMetadata {
@@ -73,12 +74,7 @@ export interface DiagramDB {
    */
   readonly preserveCommentsWhenParsing?: boolean;
 
-  /**
-   * Preserve literal text for grammars with their own string escaping.
-   * Bypass legacy #entity; source encoding and SVG sentinel decoding together.
-   * The renderer must emit text safely; SVG sanitisation remains unchanged.
-   * Unset by existing diagrams to retain their legacy entity behaviour.
-   */
+  /** Plain-text grammars opt out of both legacy source encoding and SVG entity decoding. */
   readonly literalText?: boolean;
 
   /**
@@ -130,6 +126,10 @@ export interface DiagramRenderer {
 }
 
 export interface DiagramDefinition {
+  /** Create one isolated parser/database/renderer binding for each parsed diagram. */
+  factory?: (metadata?: Pick<DiagramMetadata, 'title'>) => DiagramDefinition;
+  /** Optional language-specific preprocessing for directly registered diagrams. */
+  prep?: DiagramPreprocessor;
   db: DiagramDB;
   renderer: DiagramRenderer;
   parser: ParserDefinition;
@@ -151,13 +151,17 @@ export interface ExternalDiagramDefinition {
   id: string;
   detector: DiagramDetector;
   loader: DiagramLoader;
-  /** Preserve quoted text before lazy loading; pair with DiagramDB.literalText. */
-  literalText?: boolean;
+  /** Load and run preprocessing only for this language, before legacy text cleanup. */
+  prep?: DiagramPreprocessor;
 }
 
 export type DetectorRecord = SetOptional<Omit<ExternalDiagramDefinition, 'id'>, 'loader'>;
 export type DiagramDetector = (text: string, config?: MermaidConfig) => boolean;
 export type DiagramLoader = () => Promise<{ id: string; diagram: DiagramDefinition }>;
+export type DiagramPreprocessor = (
+  text: string,
+  preprocess: typeof preprocessDiagram
+) => ReturnType<typeof preprocessDiagram> | Promise<ReturnType<typeof preprocessDiagram>>;
 
 /**
  * Type for function draws diagram in the tag with id: id based on the graph definition in text.

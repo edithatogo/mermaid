@@ -1,7 +1,6 @@
 import type { DiagramMetadata } from './types.js';
 import flowChart from './examples/flowchart.js';
 import c4 from './examples/c4.js';
-import carepathDiagram from './examples/carepath.js';
 import ishikawaDiagram from './examples/ishikawa.js';
 import kanban from './examples/kanban.js';
 import classDiagram from './examples/class.js';
@@ -24,6 +23,7 @@ import packetDiagram from './examples/packet.js';
 import blockDiagram from './examples/block.js';
 import treemapDiagram from './examples/treemap.js';
 import usecaseDiagram from './examples/usecase.js';
+import carepathDiagram from './examples/carepath.js';
 import eventmodelingDiagram from './examples/eventmodeling.js';
 import vennDiagram from './examples/venn.js';
 import treeViewDiagram from './examples/tree-view.js';
@@ -37,7 +37,6 @@ import railroadPegDiagram from './examples/railroad-peg.js';
 export const diagramData: DiagramMetadata[] = [
   flowChart,
   c4,
-  carepathDiagram,
   ishikawaDiagram,
   kanban,
   classDiagram,
@@ -60,6 +59,7 @@ export const diagramData: DiagramMetadata[] = [
   blockDiagram,
   treemapDiagram,
   usecaseDiagram,
+  carepathDiagram,
   eventmodelingDiagram,
   vennDiagram,
   treeViewDiagram,

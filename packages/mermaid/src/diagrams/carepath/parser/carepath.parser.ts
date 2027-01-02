@@ -3,6 +3,7 @@ import {
   AccDescrKeyword,
   AccTitleKeyword,
   Arrow,
+  BetaHeader,
   CarepathHeader,
   carepathTokens,
   Identifier,
@@ -15,7 +16,7 @@ import {
 export class CarepathParser extends CstParser {
   public document = this.RULE('document', () => {
     this.MANY(() => this.CONSUME(Newline));
-    this.CONSUME(CarepathHeader);
+    this.OR([{ ALT: () => this.CONSUME(BetaHeader) }, { ALT: () => this.CONSUME(CarepathHeader) }]);
     this.MANY2(() => {
       this.CONSUME2(Newline);
       this.OPTION(() => this.SUBRULE(this.statement));

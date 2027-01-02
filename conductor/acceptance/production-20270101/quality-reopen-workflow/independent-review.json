@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/acceptance_panel",
+  "status": "approved_workflow_component_pending_controller_integration",
+  "sourceCommit": "aee855e096566a16e2b2dbde19c3bea34f8b323e",
+  "sourceTree": "ea130bc21e20ed0e12fb805cb8732e1c42889882",
+  "authorCommit": "048ac710a1389ccf477d62f0089525fb4495a2a6",
+  "files": {
+    ".github/workflows/mermaid-conductor-synthesis.yml": "18f2f5088c84d73540f5f94d75a717bd4b8c081adae2d152530dec8dfb191f05",
+    "tests/test_synthesis_workflow.py": "2a9e3dfca51836699b4317863459eeea2f2a6c71ec7b7eb19ced90ae21bbac90"
+  },
+  "Tdd": {
+    "originalWorkflowUnchangedForRed": true,
+    "redFailures": 8,
+    "greenTestMethods": 11,
+    "changedTestBetweenRedAndGreen": "Adds two Unicode boundary cases; removes no assertion.",
+    "fixtures": "Tests execute actual workflow Python heredocs, real local Git and unchanged independent archive auditor; external Node controller/preflight are explicitly labeled process fixtures, not production acceptance."
+  },
+  "checks": {
+    "red-workflow": {
+      "exitCode": 1,
+      "receiptSha256": "86b3b3454de721a481efd0c51226c3bc8d06622487e1ae7ef01e63f5f11384e7",
+      "logSha256": "949b7d17743257585f85533d7d1ebc18a5a06dbfb56fc60363aa64ff680d3a15"
+    },
+    "green-workflow": {
+      "exitCode": 0,
+      "receiptSha256": "e82b90ab865d26f0bc49e167e9a176cb0f9766cae98ea42621a3f2b4c417ff39",
+      "logSha256": "761e35dc205a1d578a16d1034f832ea0edc9ba315f916f046c8a47dc7ad1c2ce"
+    },
+    "prettier-check": {
+      "exitCode": 0,
+      "receiptSha256": "4424de1aee5aede1115214540246055b34efc0fb0537f20d51bed559f25078db",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "whitespace": {
+      "exitCode": 0,
+      "receiptSha256": "3737d2e2db559cebdb7b39b326ba8b219b71885e1f2dfc68fb0067fcaf7a8924",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canvas-probe-existing-install": {
+      "exitCode": 1,
+      "receiptSha256": "fae7087a201c0c2a45ff31d6f825097cbd2652b202f31b4cb658601aa2366d00",
+      "logSha256": "85273663eb7c9fbd370949fae25696d65b2217151641c2b03a0bdc44e2233dbb"
+    }
+  },
+  "guardReview": {
+    "explicitBoundedReason": true,
+    "exactCompletedCheckpointRequired": true,
+    "responseForbiddenOnReopen": true,
+    "originalArchiveAuditedBeforeController": true,
+    "failedAuditRetainedAndStopsController": true,
+    "normalCompletedReplayDoesNotInvokeProvider": true,
+    "leafBranchStalenessAndCheckpointIdentityGuardsPreserved": true,
+    "all39FinalEnforcementAndCheckpointPushTailByteIdentical": true,
+    "original30TaskContractsUnchanged": true,
+    "existingVerifyCommandsAndTaskDependenciesPreserved": true
+  },
+  "canvasRepair": {
+    "lockedVersion": "3.2.3",
+    "alreadyApprovedBuildDependency": true,
+    "patch": "Explicitly rebuild only existing mermaid canvas dependency, then exercise actual createCanvas/getContext before qualification.",
+    "localProbe": "Failed because original local canvas.node binary is missing; retained honestly.",
+    "nativeRebuildAcceptance": "pending"
+  },
+  "rootRefinements": {
+    "betaRegistry": "One carepath insertion; original beta test and source guide unchanged.",
+    "canonicalNoticeRed": "Registration-only run71passed/1warningfailure; no current documentation pass claimed.",
+    "grammarContractHistorySha256": "b7640587cf6b7e41a6eb8b79b69ab0ecc12655eaf35ede58acf8bd78fc710624",
+    "decodedSpecificationSha256": "7a5e486ae1e38cd4ad554e277fad8645ebaa8d96973fb11dd351e08e6b2f9df8",
+    "previousRunId": 53166521808
+  },
+  "limitations": [
+    "Controller reopen implementation and its state/rollback tests still require independent review.",
+    "No new heavy tests, browser, build or provider execution by this reviewer.",
+    "No whole-programme, current-head Actions, all39 or protected-merge approval is given."
+  ]
+}

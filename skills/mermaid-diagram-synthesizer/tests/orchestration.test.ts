@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import type * as FsPromises from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +26,29 @@ import { captureSourceInputs } from '../scripts/capture-mermaid-bundle.js';
 const state = vi.hoisted(() => ({
   mockContext: false,
   truncateQuality: false,
+  configurationContext: false,
+  failNextGeometry: false,
+  failNextQuality: false,
+  failReopenWrite: false,
+  gateCommands: [] as { destination: string; gates: GateCommand[] }[],
 }));
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const original = await importOriginal<typeof FsPromises>();
+  return {
+    ...original,
+    writeFile: async (...args: Parameters<typeof original.writeFile>) => {
+      if (
+        state.failReopenWrite &&
+        typeof args[0] === 'string' &&
+        args[0].includes('/quality-reopen-history/attempt-3/capabilities.json')
+      ) {
+        state.failReopenWrite = false;
+        throw new Error('Injected quality history write failure.');
+      }
+      return original.writeFile(...args);
+    },
+  };
+});
 vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
   const original = await importOriginal<typeof RunGates>();
   return {
@@ -34,6 +57,7 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
       if (!state.mockContext) {
         return original.runGateSequence(options, gates, destination);
       }
+      state.gateCommands.push({ destination, gates: structuredClone(gates) });
       const reports: GateReport[] = [];
       for (const gate of gates) {
         if (gate.script === 'extract-ast-contracts.ts') {
@@ -52,6 +76,9 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
         }
         if (gate.script === 'route-exemplar.ts') {
           const track = gate.args[gate.args.indexOf('--track') + 1];
+          const configDeclaration = state.configurationContext
+            ? await readFile(path.join(options.root, 'packages/mermaid/src/config.type.ts'), 'utf8')
+            : undefined;
           await writeFile(
             path.join(options.root, track, 'context-slice.json'),
             JSON.stringify({
@@ -60,7 +87,7 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
               topology: 'DirectedGraph',
               stages: {
                 grammar: { fixture: true },
-                layout: { fixture: true },
+                layout: { fixture: true, ...(configDeclaration ? { configDeclaration } : {}) },
                 quality: { fixture: true },
               },
             })
@@ -84,7 +111,37 @@ vi.mock('../scripts/lib/run-gates.js', async (importOriginal) => {
             })
           );
         }
-        reports.push(pass(gate.gate));
+        if (gate.gate === 'config-types' && state.configurationContext && state.failNextGeometry) {
+          await writeFile(
+            path.join(options.root, 'packages/mermaid/src/config.type.ts'),
+            'export interface MermaidConfig { sample?: { padding?: number } }\n'
+          );
+        }
+        if (gate.gate === 'geometry' && state.failNextGeometry) {
+          state.failNextGeometry = false;
+          configurePendingWorker();
+          reports.push({
+            ...pass(gate.gate),
+            status: 'fail',
+            diagnostics: [
+              {
+                code: 'FIXTURE_LAYOUT_FAILURE',
+                message: 'A controlled layout repair is required.',
+              },
+            ],
+          });
+          break;
+        }
+        if (gate.gate === 'quality' && state.failNextQuality) {
+          state.failNextQuality = false;
+          reports.push({
+            ...pass(gate.gate),
+            status: 'fail',
+            diagnostics: [{ code: 'FIXTURE_QUALITY_FAILURE', message: 'Repair quality once.' }],
+          });
+        } else {
+          reports.push(pass(gate.gate));
+        }
       }
       if (state.truncateQuality && gates.some((gate) => gate.gate === 'quality')) {
         reports.pop();
@@ -133,6 +190,12 @@ function request(): WorkerRequest {
   };
 }
 
+function configurePendingWorker(tamperHash = false): void {
+  // A protocol fixture only; production provider calls remain independently evidenced.
+  const source = `const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');let input='';process.stdin.on('data',part=>input+=part);process.stdin.on('end',()=>{const file='conductor/.runtime/provider-requests/${'a'.repeat(32)}/request.json';fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,input);process.stdout.write(JSON.stringify({schemaVersion:1,status:'awaiting_provider',requestPath:file,requestSha256:${tamperHash ? "'0'.repeat(64)" : "crypto.createHash('sha256').update(input).digest('hex')"}}));process.exitCode=75;});`;
+  vi.stubEnv('CONDUCTOR_WORKER_COMMAND', JSON.stringify([process.execPath, '-e', source]));
+}
+
 async function orchestrationRepository(): Promise<string> {
   const root = await temporary();
   await mustRun('git', ['init', '-q'], root);
@@ -159,9 +222,17 @@ async function orchestrationRepository(): Promise<string> {
   return root;
 }
 
-function configureStateMachineWorker(): void {
+function configureStateMachineWorker(rejectFirst = false): void {
   // Gates are replaced only for these state-machine tests; no generated fixture is qualified as production code.
   const source = `let input = ''; process.stdin.on('data', part => input += part); process.stdin.on('end', () => {
+    if (${rejectFirst}) {
+      const fs = require('node:fs'); const marker = 'conductor/.runtime/rejected-protocol-fixture';
+      if (!fs.existsSync(marker)) {
+        fs.writeFileSync(marker, 'A protocol fixture response was rejected once.');
+        process.stdout.write(JSON.stringify({unexpected: true}));
+        return;
+      }
+    }
     const request = JSON.parse(input); const prefix = 'packages/mermaid/src/diagrams/sample/';
     const grammar = ['parser/sample.tokens.ts','parser/sample.lexer.ts','parser/sample.parser.ts','parser/sample.visitor.ts','parser/sampleModelBuilder.ts','parser/sample.chevrotain.ts','sampleTypes.ts','sampleDb.ts','validation/adapter.ts','validation/manifest.json'];
     const layout = ['sampleRenderer.ts','styles.ts','sampleDiagram.ts','sampleDetector.ts'];
@@ -175,6 +246,11 @@ function configureStateMachineWorker(): void {
 afterEach(async () => {
   state.mockContext = false;
   state.truncateQuality = false;
+  state.configurationContext = false;
+  state.failNextGeometry = false;
+  state.failNextQuality = false;
+  state.failReopenWrite = false;
+  state.gateCommands = [];
   vi.unstubAllEnvs();
   for (const directory of temporaryDirectories.splice(0)) {
     await rm(directory, { recursive: true, force: true });
@@ -281,6 +357,27 @@ describe('Worker protocol and mutation boundaries', () => {
     vi.stubEnv('CONDUCTOR_WORKER_COMMAND', JSON.stringify([process.execPath, '-e', source]));
     const response = await invokeWorker(request(), root);
     expect(response.summary).toBe('Create a directed graph.');
+  });
+  it('retains exact provider bytes and refuses to consume the same attempt twice', async () => {
+    const root = await temporary();
+    configureStateMachineWorker();
+    const directory = 'conductor/tracks/fixture/provider-grammar-1';
+    const response = await invokeWorker(request(), root, directory);
+    expect(response.invocation?.requestSha256).toBe(sha256(JSON.stringify(request())));
+    const before = await readFile(path.join(root, directory, 'receipt.json'));
+    await expect(invokeWorker(request(), root, directory)).rejects.toThrow(/already consumed/);
+    expect(await readFile(path.join(root, directory, 'receipt.json'))).toEqual(before);
+  });
+  it('recognizes a deferred request only when its saved bytes match the exact invocation', async () => {
+    const root = await temporary();
+    configurePendingWorker();
+    await expect(invokeWorker(request(), root)).rejects.toMatchObject({
+      name: 'WorkerAwaitingProvider',
+      requestSha256: sha256(JSON.stringify(request())),
+      requestPath: `conductor/.runtime/provider-requests/${'a'.repeat(32)}/request.json`,
+    });
+    configurePendingWorker(true);
+    await expect(invokeWorker(request(), root)).rejects.toThrow(/deferred request identity/i);
   });
   it('reports missing synthesis providers explicitly', async () => {
     vi.stubEnv('CONDUCTOR_WORKER_COMMAND', '');
@@ -464,7 +561,719 @@ describe('Gate admission and process execution', () => {
   });
 });
 
+async function fixtureCommit(root: string): Promise<void> {
+  await mustRun('git', ['add', '--all'], root);
+  await mustRun(
+    'git',
+    [
+      '-c',
+      'user.name=Fixture',
+      '-c',
+      'user.email=fixture@example.invalid',
+      'commit',
+      '-qm',
+      'Reopen fixture state',
+    ],
+    root
+  );
+}
+
+async function treeBytes(root: string, relative: string): Promise<Record<string, string>> {
+  const result: Record<string, string> = {};
+  for (const entry of await readdir(path.join(root, relative), { withFileTypes: true })) {
+    const filename = `${relative}/${entry.name}`;
+    if (entry.isDirectory()) {
+      Object.assign(result, await treeBytes(root, filename));
+    } else {
+      result[filename] = (await readFile(path.join(root, filename))).toString('base64');
+    }
+  }
+  return result;
+}
+
+async function repositoryBytes(root: string): Promise<unknown> {
+  const files: Record<string, string | null> = {};
+  for (const filename of (
+    await mustRun('git', ['ls-files', '-co', '--exclude-standard', '-z'], root)
+  )
+    .split('\0')
+    .filter(Boolean)) {
+    files[filename] = await readFile(path.join(root, filename))
+      .then((bytes) => bytes.toString('base64'))
+      .catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== 'ENOENT') {
+          throw error;
+        }
+        return null;
+      });
+  }
+  return {
+    head: await mustRun('git', ['rev-parse', 'HEAD'], root),
+    index: (await readFile(path.join(root, '.git/index'))).toString('base64'),
+    files,
+  };
+}
+
+async function completedReopenFixture() {
+  const root = await orchestrationRepository();
+  state.mockContext = true;
+  state.failNextQuality = true;
+  configureStateMachineWorker();
+  const options = { root, name: 'sample', spec: 'A directed graph.' };
+  const outcome = await orchestrate(options);
+  expect(outcome.status, JSON.stringify(outcome)).toBe('completed');
+  const metadata = JSON.parse(
+    await readFile(path.join(root, outcome.track, 'metadata.json'), 'utf8')
+  );
+  expect(metadata.attempts.quality).toBe(2);
+  return { root, options, archive: outcome.track, metadata };
+}
+
+describe('Quality reopening', () => {
+  it('preserves the archived bytes and earlier phases, pauses attempt three, and resumes its exact reason without a flag', async () => {
+    const { root, options, archive, metadata: original } = await completedReopenFixture();
+    const oldFiles = await treeBytes(root, archive);
+    const oldCapabilities = await readFile(path.join(root, 'conductor/capabilities.json'));
+    const reason =
+      '  Repair the beta warning and registry consistency. 🧭\nKeep the exact specification.  ';
+    configurePendingWorker();
+    const paused = await orchestrate({
+      ...options,
+      resume: original.track_id,
+      reopenQuality: reason,
+    });
+    expect(paused.status, JSON.stringify(paused)).toBe('awaiting_provider');
+    expect(paused.track).toBe(`conductor/tracks/${original.track_id}`);
+    await expect(readFile(path.join(root, archive, 'metadata.json'))).rejects.toThrow();
+    const current = JSON.parse(
+      await readFile(path.join(root, paused.track, 'metadata.json'), 'utf8')
+    );
+    expect(current.commits).toEqual(original.commits.slice(0, 3));
+    expect(current.attempts).toEqual(original.attempts);
+    expect(current.phases).toEqual({
+      context: 'completed',
+      grammar: 'completed',
+      layout: 'completed',
+      quality: 'awaiting_provider',
+    });
+    expect(current.pendingProvider.attempt).toBe(3);
+    expect(current.pendingProvider.request.specification).toBe(options.spec);
+    expect(current.pendingProvider.request.diagnostics).toEqual([
+      { code: 'QUALITY_REOPEN', message: reason },
+    ]);
+    expect(current.pendingProvider.request.instructions).toContain('betaDiagrams.ts');
+    expect(current.pendingProvider.request.instructions).toContain('```warning');
+    const history = `${paused.track}/quality-reopen-history/attempt-3`;
+    expect((await readFile(path.join(root, history, 'metadata.json'))).toString('base64')).toBe(
+      oldFiles[`${archive}/metadata.json`]
+    );
+    expect(await readFile(path.join(root, history, 'capabilities.json'))).toEqual(oldCapabilities);
+    for (const filename of [
+      'plan.md',
+      'gate-report.json',
+      'context-slice.json',
+      'browser-gates.json',
+      'final-context.json',
+    ]) {
+      expect((await readFile(path.join(root, history, filename))).toString('base64')).toBe(
+        oldFiles[`${archive}/${filename}`]
+      );
+    }
+    const historyBytes = await treeBytes(root, history);
+    for (const [filename, bytes] of Object.entries(oldFiles)) {
+      if (/\/(attempt-|provider-)/.test(filename)) {
+        expect(
+          (await readFile(path.join(root, filename.replace(archive, paused.track)))).toString(
+            'base64'
+          )
+        ).toBe(bytes);
+      }
+    }
+    expect(
+      JSON.parse(await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')).diagrams
+        .sample
+    ).toBeUndefined();
+    expect(await readFile(path.join(root, 'conductor/tracks.md'), 'utf8')).not.toContain(
+      'Accepted capability'
+    );
+    const reopening = await mustRun(
+      'git',
+      ['log', '--format=%H', '--grep=reopen quality', '-1'],
+      root
+    );
+    expect(reopening).toMatch(/^[\da-f]{40}$/);
+    const paths = (
+      await mustRun('git', ['diff-tree', '--no-commit-id', '--name-only', '-r', reopening], root)
+    ).split('\n');
+    expect(paths.some((filename) => filename.startsWith(`${archive}/`))).toBe(true);
+    expect(
+      paths.every(
+        (filename) =>
+          filename.startsWith(`${archive}/`) ||
+          filename.startsWith(`${paused.track}/`) ||
+          ['conductor/tracks.md', 'conductor/capabilities.json'].includes(filename)
+      )
+    ).toBe(true);
+    const originalRequest = await readFile(
+      path.join(root, current.pendingProvider.requestPath),
+      'utf8'
+    );
+    const waiting = await orchestrate({ ...options, resume: original.track_id });
+    expect(waiting.status).toBe('awaiting_provider');
+    const stillPending = JSON.parse(
+      await readFile(path.join(root, waiting.track, 'metadata.json'), 'utf8')
+    );
+    expect(stillPending.pendingProvider).toEqual(current.pendingProvider);
+    configureStateMachineWorker();
+    const accepted = await orchestrate({ ...options, resume: original.track_id });
+    expect(accepted.status, JSON.stringify(accepted)).toBe('completed');
+    expect(accepted.track).toBe(archive);
+    const final = JSON.parse(await readFile(path.join(root, archive, 'metadata.json'), 'utf8'));
+    expect(final.attempts).toEqual({ ...original.attempts, quality: 3 });
+    expect(final.commits.slice(0, 3)).toEqual(original.commits.slice(0, 3));
+    expect(final.commits.map((receipt: { phase: string }) => receipt.phase)).toEqual([
+      'context',
+      'grammar',
+      'layout',
+      'quality',
+      'archive',
+    ]);
+    expect(
+      await readFile(path.join(root, archive, 'provider-quality-3/request.json'), 'utf8')
+    ).toBe(originalRequest);
+    for (const [filename, bytes] of Object.entries(historyBytes)) {
+      expect(
+        (await readFile(path.join(root, filename.replace(paused.track, archive)))).toString(
+          'base64'
+        )
+      ).toBe(bytes);
+    }
+    const capability = JSON.parse(
+      await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')
+    ).diagrams.sample;
+    expect(capability.commits).toEqual(final.commits);
+    expect(capability.specificationHash).toBe(original.specificationHash);
+    const report = JSON.parse(await readFile(path.join(root, archive, 'gate-report.json'), 'utf8'));
+    expect(report.reports.map((entry: GateReport) => entry.gate)).toEqual([
+      'ast',
+      'grammar',
+      'fuzz',
+      'isolation',
+      'config-types',
+      'diagram-tests',
+      'repository-types',
+      'candidate-build',
+      'geometry',
+      'quality',
+    ]);
+    const commands = state.gateCommands.flatMap(({ gates }) =>
+      gates.filter((gate) => gate.gate === 'diagram-tests')
+    );
+    expect(commands[0].args).toEqual([
+      'exec',
+      'vitest',
+      'run',
+      'packages/mermaid/src/diagrams/sample',
+    ]);
+    expect(commands[1].args).toEqual(commands[0].args);
+    for (const gate of commands.slice(2)) {
+      expect(gate.args).toEqual([
+        ...commands[0].args,
+        'packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts',
+      ]);
+    }
+    expect(await mustRun('git', ['status', '--porcelain=v1'], root)).toBe('');
+  });
+
+  it.each(['', ' \n\t', '🧭'.repeat(2001)])(
+    'rejects an empty or oversized reason without changing repository bytes (%#)',
+    async (reopenQuality) => {
+      const { root, options, metadata } = await completedReopenFixture();
+      const before = await repositoryBytes(root);
+      await expect(
+        orchestrate({ ...options, resume: metadata.track_id, reopenQuality })
+      ).rejects.toThrow(/reason|2000|nonblank/i);
+      expect(await repositoryBytes(root)).toEqual(before);
+    }
+  );
+
+  it.each([
+    'missing resume',
+    'wrong diagram',
+    'wrong specification',
+    'dirty tracked',
+    'dirty untracked',
+    'dirty index',
+    'active twin',
+  ])('rejects %s before mutation', async (scenario) => {
+    const { root, options, metadata } = await completedReopenFixture();
+    const supplied = {
+      ...options,
+      resume: metadata.track_id as string | undefined,
+      reopenQuality: 'Repair beta documentation.',
+    };
+    if (scenario === 'missing resume') {
+      supplied.resume = undefined;
+    }
+    if (scenario === 'wrong diagram') {
+      supplied.name = 'another';
+    }
+    if (scenario === 'wrong specification') {
+      supplied.spec += ' Different.';
+    }
+    if (scenario === 'dirty tracked' || scenario === 'dirty index') {
+      await put(root, 'packages/mermaid/src/config.type.ts', 'export const dirty = true;\n');
+    }
+    if (scenario === 'dirty untracked') {
+      await put(root, 'unrelated.txt', 'Do not commit me.\n');
+    }
+    if (scenario === 'dirty index') {
+      await mustRun('git', ['add', 'packages/mermaid/src/config.type.ts'], root);
+    }
+    if (scenario === 'active twin') {
+      await mkdir(path.join(root, 'conductor/tracks', metadata.track_id));
+    }
+    const before = await repositoryBytes(root);
+    await expect(orchestrate(supplied)).rejects.toThrow();
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+
+  it.each([
+    'exhausted',
+    'fractional attempts',
+    'incomplete status',
+    'incomplete phase',
+    'pending changes',
+    'pending provider',
+    'missing receipt',
+    'reordered receipts',
+    'blob receipt',
+    'unrelated commit receipt',
+  ])('rejects an archive with %s without mutating it', async (scenario) => {
+    const { root, options, archive, metadata } = await completedReopenFixture();
+    if (scenario === 'exhausted') {
+      metadata.attempts.quality = 5;
+    }
+    if (scenario === 'fractional attempts') {
+      metadata.attempts.quality = 2.5;
+    }
+    if (scenario === 'incomplete status') {
+      metadata.status = 'blocked';
+    }
+    if (scenario === 'incomplete phase') {
+      metadata.phases.layout = 'pending';
+    }
+    if (scenario === 'pending changes') {
+      metadata.pendingChanges = [];
+    }
+    if (scenario === 'pending provider') {
+      metadata.pendingProvider = {};
+    }
+    if (scenario === 'missing receipt') {
+      metadata.commits.pop();
+    }
+    if (scenario === 'reordered receipts') {
+      [metadata.commits[0], metadata.commits[1]] = [metadata.commits[1], metadata.commits[0]];
+    }
+    if (scenario === 'blob receipt') {
+      metadata.commits[4].commit = await mustRun(
+        'git',
+        ['rev-parse', 'HEAD:conductor/tracks.md'],
+        root
+      );
+    }
+    if (scenario === 'unrelated commit receipt') {
+      const tree = await mustRun('git', ['rev-parse', 'HEAD^{tree}'], root);
+      metadata.commits[4].commit = await mustRun(
+        'git',
+        [
+          '-c',
+          'user.name=Fixture',
+          '-c',
+          'user.email=fixture@example.invalid',
+          'commit-tree',
+          tree,
+          '-m',
+          'Unrelated root commit',
+        ],
+        root
+      );
+    }
+    await put(root, `${archive}/metadata.json`, JSON.stringify(metadata));
+    await fixtureCommit(root);
+    const before = await repositoryBytes(root);
+    await expect(
+      orchestrate({
+        ...options,
+        resume: metadata.track_id,
+        reopenQuality: 'Repair beta documentation.',
+      })
+    ).rejects.toThrow();
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+
+  it.each(['history write', 'git commit'])(
+    'restores the exact archive, registry, capabilities and index after an injected %s failure',
+    async (failure) => {
+      const { root, options, metadata } = await completedReopenFixture();
+      if (failure === 'git commit') {
+        await put(
+          root,
+          '.git/hooks/pre-commit',
+          '#!/bin/sh\nprintf "Injected reopen commit failure.\\n" >&2\nexit 1\n'
+        );
+        await chmod(path.join(root, '.git/hooks/pre-commit'), 0o755);
+      } else {
+        state.failReopenWrite = true;
+      }
+      const before = await repositoryBytes(root);
+      await expect(
+        orchestrate({
+          ...options,
+          resume: metadata.track_id,
+          reopenQuality: 'Repair beta documentation.',
+        })
+      ).rejects.toThrow(/injected|commit/i);
+      expect(await repositoryBytes(root)).toEqual(before);
+      await expect(
+        readdir(path.join(root, 'conductor/tracks', metadata.track_id))
+      ).rejects.toThrow();
+    }
+  );
+
+  it('keeps working and staged acceptance withdrawn if a later archive commit fails', async () => {
+    const { root, options, archive, metadata } = await completedReopenFixture();
+    const oldMetadata = await readFile(path.join(root, archive, 'metadata.json'));
+    await put(
+      root,
+      '.git/hooks/pre-commit',
+      `#!/bin/sh\nif [ -f '${archive}/metadata.json' ]; then\n  rm -- "$0"\n  printf 'Injected later archive commit failure.\\n' >&2\n  exit 1\nfi\n`
+    );
+    await chmod(path.join(root, '.git/hooks/pre-commit'), 0o755);
+    const outcome = await orchestrate({
+      ...options,
+      resume: metadata.track_id,
+      reopenQuality: 'Repair beta documentation.',
+    }).catch((error: Error) => ({ status: 'blocked', blocker: error.message }));
+    expect(outcome.status).toBe('blocked');
+    const blocked = JSON.parse(await readFile(path.join(root, archive, 'metadata.json'), 'utf8'));
+    expect(blocked.status).toBe('blocked');
+    expect(blocked.attempts.quality).toBe(3);
+    expect(blocked.commits.slice(0, 3)).toEqual(metadata.commits.slice(0, 3));
+    expect(
+      await readFile(path.join(root, archive, 'quality-reopen-history/attempt-3/metadata.json'))
+    ).toEqual(oldMetadata);
+    expect(
+      JSON.parse(await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')).diagrams
+        .sample
+    ).toBeUndefined();
+    expect(
+      JSON.parse(await mustRun('git', ['show', ':conductor/capabilities.json'], root)).diagrams
+        .sample
+    ).toBeUndefined();
+    expect(
+      JSON.parse(await mustRun('git', ['show', `:${archive}/metadata.json`], root)).status
+    ).toBe('blocked');
+  });
+
+  it('accepts 2000 Unicode code points, retains the total attempt budget, and leaves no capability when repairs fail', async () => {
+    const { root, options, archive, metadata } = await completedReopenFixture();
+    state.truncateQuality = true;
+    const result = await orchestrate({
+      ...options,
+      resume: metadata.track_id,
+      reopenQuality: '🧭'.repeat(2000),
+    });
+    expect(result.status).toBe('blocked');
+    expect(result.blocker).toContain('quality exhausted five repair attempts');
+    const blocked = JSON.parse(
+      await readFile(path.join(root, result.track, 'metadata.json'), 'utf8')
+    );
+    expect(blocked.attempts.quality).toBe(5);
+    expect(blocked.commits).toEqual(metadata.commits.slice(0, 3));
+    expect(
+      JSON.parse(await readFile(path.join(root, 'conductor/capabilities.json'), 'utf8')).diagrams
+        .sample
+    ).toBeUndefined();
+    await expect(readFile(path.join(root, archive, 'metadata.json'))).rejects.toThrow();
+  });
+
+  it('preserves the existing no-flag completed archive resume behavior', async () => {
+    const { root, options, metadata } = await completedReopenFixture();
+    const before = await repositoryBytes(root);
+    await expect(orchestrate({ ...options, resume: metadata.track_id })).rejects.toThrow(/ENOENT/);
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+
+  it('exposes the CLI flag and requires --resume before creating any track', async () => {
+    const root = await orchestrationRepository();
+    const before = await repositoryBytes(root);
+    const result = await command(
+      process.execPath,
+      [
+        '--import',
+        'tsx',
+        fileURLToPath(new URL('../scripts/orchestrate-diagram.ts', import.meta.url)),
+        '--root',
+        root,
+        '--name',
+        'sample',
+        '--spec',
+        'A directed graph.',
+        '--reopen-quality',
+        'Repair beta documentation.',
+      ],
+      fileURLToPath(new URL('..', import.meta.url))
+    );
+    expect(result.exitCode).toBe(2);
+    expect(result.stderr).toMatch(/requires --resume/);
+    expect(await repositoryBytes(root)).toEqual(before);
+  });
+});
+
 describe('State records, resume integrity and source evidence', () => {
+  it('refreshes configuration context before a failed layout repair pauses, then resumes the exact request', async () => {
+    const root = await orchestrationRepository();
+    state.mockContext = true;
+    state.configurationContext = true;
+    state.failNextGeometry = true;
+    configureStateMachineWorker();
+    const paused = await orchestrate({ root, name: 'sample', spec: 'A directed graph.' });
+    expect(paused.status, JSON.stringify(paused)).toBe('awaiting_provider');
+    const metadata = JSON.parse(
+      await readFile(path.join(root, paused.track, 'metadata.json'), 'utf8')
+    );
+    expect(metadata.attempts.layout).toBe(1);
+    expect(metadata.pendingProvider.attempt).toBe(2);
+    expect(metadata.phases.grammar).toBe('completed');
+    expect(metadata.phases.layout).toBe('awaiting_provider');
+    expect(metadata.pendingProvider.request.diagnostics[0].gate).toBe('geometry');
+    const original = await readFile(path.join(root, metadata.pendingProvider.requestPath), 'utf8');
+    configureStateMachineWorker();
+    const resumed = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'A directed graph.',
+      resume: metadata.track_id,
+    });
+    expect(resumed.status, JSON.stringify(resumed)).toBe('completed');
+    expect(metadata.pendingProvider.request.context.configDeclaration).toContain(
+      'padding?: number'
+    );
+    expect(
+      await readFile(path.join(root, resumed.track, 'provider-layout-2/request.json'), 'utf8')
+    ).toBe(original);
+    const accepted = JSON.parse(
+      await readFile(path.join(root, resumed.track, 'metadata.json'), 'utf8')
+    );
+    expect(accepted.attempts.layout).toBe(2);
+    expect(accepted.pendingProvider).toBeUndefined();
+    expect(await mustRun('git', ['status', '--porcelain=v1'], root)).toBe('');
+  });
+
+  it('retains a rejected deferred response and uses the next bounded repair attempt', async () => {
+    const root = await orchestrationRepository();
+    state.mockContext = true;
+    configurePendingWorker();
+    const paused = await orchestrate({ root, name: 'sample', spec: 'A directed graph.' });
+    expect(paused.status).toBe('awaiting_provider');
+    const metadata = JSON.parse(
+      await readFile(path.join(root, paused.track, 'metadata.json'), 'utf8')
+    );
+    const original = await readFile(path.join(root, metadata.pendingProvider.requestPath), 'utf8');
+    configureStateMachineWorker(true);
+    const resumed = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'A directed graph.',
+      resume: metadata.track_id,
+    });
+    expect(resumed.status, JSON.stringify(resumed)).toBe('completed');
+    const accepted = JSON.parse(
+      await readFile(path.join(root, resumed.track, 'metadata.json'), 'utf8')
+    );
+    expect(accepted.attempts.grammar).toBe(2);
+    expect(accepted.pendingProvider).toBeUndefined();
+    const rejected = JSON.parse(
+      await readFile(path.join(root, resumed.track, 'attempt-grammar-1.json'), 'utf8')
+    );
+    expect(rejected.status).toBe('blocked');
+    expect(rejected.diagnostics[0].message).toMatch(/unknown properties/);
+    expect(
+      await readFile(path.join(root, resumed.track, 'provider-grammar-1/request.json'), 'utf8')
+    ).toBe(original);
+    expect(
+      JSON.parse(
+        await readFile(path.join(root, resumed.track, 'provider-grammar-1/response.json'), 'utf8')
+      )
+    ).toEqual({ unexpected: true });
+    const repair = JSON.parse(
+      await readFile(path.join(root, resumed.track, 'provider-grammar-2/request.json'), 'utf8')
+    );
+    expect(repair.diagnostics).toEqual(rejected.diagnostics);
+    expect(await mustRun('git', ['status', '--porcelain=v1'], root)).toBe('');
+  });
+
+  it('checkpoints an outstanding provider without accepting a phase or consuming a repair, then resumes its exact request', async () => {
+    const root = await orchestrationRepository();
+    state.mockContext = true;
+    configurePendingWorker();
+    const first = await orchestrate({ root, name: 'sample', spec: 'A directed graph.' });
+    expect(first.status, JSON.stringify(first)).toBe('awaiting_provider');
+    const metadata = JSON.parse(
+      await readFile(path.join(root, first.track, 'metadata.json'), 'utf8')
+    );
+    expect(metadata.phases.context).toBe('completed');
+    expect(metadata.phases.grammar).not.toBe('completed');
+    expect(metadata.attempts.grammar).toBe(0);
+    expect(metadata.commits.map((item: { phase: string }) => item.phase)).toEqual(['context']);
+    expect(metadata.pendingProvider.request.stage).toBe('grammar');
+    const original = await readFile(path.join(root, metadata.pendingProvider.requestPath), 'utf8');
+    expect(metadata.pendingProvider.requestSha256).toBe(sha256(original));
+    const stillPending = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'A directed graph.',
+      resume: metadata.track_id,
+    });
+    expect(stillPending.status).toBe('awaiting_provider');
+    const paused = JSON.parse(
+      await readFile(path.join(root, stillPending.track, 'metadata.json'), 'utf8')
+    );
+    expect(paused.attempts.grammar).toBe(0);
+    expect(paused.pendingProvider).toEqual(metadata.pendingProvider);
+    configureStateMachineWorker();
+    const resumed = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'A directed graph.',
+      resume: metadata.track_id,
+    });
+    expect(resumed.status, JSON.stringify(resumed)).toBe('completed');
+    const attempt = JSON.parse(
+      await readFile(path.join(root, resumed.track, 'attempt-grammar-1.json'), 'utf8')
+    );
+    const provider = path.join(root, resumed.track, attempt.provider.directory);
+    expect(await readFile(path.join(provider, 'request.json'), 'utf8')).toBe(original);
+    const receipt = JSON.parse(await readFile(path.join(provider, 'receipt.json'), 'utf8'));
+    expect(receipt.status).toBe('response_received');
+    expect(receipt.requestSha256).toBe(sha256(original));
+    expect(receipt.responseSha256).toBe(
+      sha256(await readFile(path.join(provider, 'response.json')))
+    );
+    expect(await mustRun('git', ['status', '--porcelain=v1'], root)).toBe('');
+  });
+
+  it('rejects committed source drift while a provider request is outstanding', async () => {
+    const root = await orchestrationRepository();
+    state.mockContext = true;
+    configurePendingWorker();
+    const first = await orchestrate({ root, name: 'sample', spec: 'A directed graph.' });
+    const metadata = JSON.parse(
+      await readFile(path.join(root, first.track, 'metadata.json'), 'utf8')
+    );
+    await put(
+      root,
+      'packages/mermaid/src/diagrams/sample/sampleDb.ts',
+      'export const changed = true;\n'
+    );
+    await mustRun('git', ['add', '.'], root);
+    await mustRun(
+      'git',
+      [
+        '-c',
+        'user.name=Fixture',
+        '-c',
+        'user.email=fixture@example.invalid',
+        'commit',
+        '-qm',
+        'Changed source',
+      ],
+      root
+    );
+    configureStateMachineWorker();
+    const result = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'A directed graph.',
+      resume: metadata.track_id,
+    });
+    expect(result.status).toBe('blocked');
+    expect(result.blocker).toContain('Pending provider request context/source changed');
+    const blocked = JSON.parse(
+      await readFile(path.join(root, result.track, 'metadata.json'), 'utf8')
+    );
+    expect(blocked.attempts.grammar).toBe(0);
+    expect(blocked.pendingProvider).toEqual(metadata.pendingProvider);
+  });
+  it('adopts existing unregistered grammar only when explicitly requested and preserves its source', async () => {
+    const root = await orchestrationRepository();
+    const grammar = 'packages/mermaid/src/diagrams/sample/sampleDb.ts';
+    await put(root, grammar, 'export const existing = true;\n');
+    await mustRun('git', ['add', grammar], root);
+    await mustRun(
+      'git',
+      [
+        '-c',
+        'user.name=Fixture',
+        '-c',
+        'user.email=fixture@example.invalid',
+        'commit',
+        '-qm',
+        'Existing grammar',
+      ],
+      root
+    );
+    await expect(orchestrate({ root, name: 'sample', spec: 'A directed graph.' })).rejects.toThrow(
+      'already exists'
+    );
+    state.mockContext = true;
+    vi.stubEnv('CONDUCTOR_WORKER_COMMAND', '');
+    vi.stubEnv('GEMINI_API_KEY', '');
+    const outcome = await orchestrate({
+      root,
+      name: 'sample',
+      spec: 'A directed graph.',
+      adoptExisting: true,
+    });
+    expect(outcome.status).toBe('blocked');
+    expect(outcome.blocker).toContain('No synthesis provider');
+    expect(await readFile(path.join(root, grammar), 'utf8')).toBe(
+      'export const existing = true;\n'
+    );
+    const metadata = JSON.parse(
+      await readFile(path.join(root, outcome.track, 'metadata.json'), 'utf8')
+    );
+    expect(metadata.phases.context).toBe('completed');
+    expect(metadata.adoptedSource).toMatch(/^[\da-f]{40}$/);
+    expect(metadata.attempts.grammar).toBe(0);
+    await expect(
+      orchestrate({ root, name: 'sample', spec: 'A directed graph.', adoptExisting: true })
+    ).rejects.toThrow('existing track');
+  });
+
+  it('refuses adoption after a renderer exists because its baseline would already include the diagram', async () => {
+    const root = await orchestrationRepository();
+    await put(root, 'packages/mermaid/src/diagrams/sample/sampleDetector.ts', 'export {};\n');
+    await mustRun('git', ['add', '.'], root);
+    await mustRun(
+      'git',
+      [
+        '-c',
+        'user.name=Fixture',
+        '-c',
+        'user.email=fixture@example.invalid',
+        'commit',
+        '-qm',
+        'Registered target',
+      ],
+      root
+    );
+    await expect(
+      orchestrate({ root, name: 'sample', spec: 'A directed graph.', adoptExisting: true })
+    ).rejects.toThrow('unregistered grammar');
+  });
+
   it('archives accepted state and persists all receipts and capability records with controlled gates', async () => {
     const root = await orchestrationRepository();
     configureStateMachineWorker();

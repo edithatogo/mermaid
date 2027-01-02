@@ -1,15 +1,14 @@
 import type { ExternalDiagramDefinition } from '../../diagram-api/types.js';
 
-const id = 'carepath';
+const load = () => import('./carepathDiagram.js');
 
 export const carepath: ExternalDiagramDefinition = {
-  id,
-  literalText: true,
-  detector(text) {
-    return /^(?:[\t ]*(?:%%[^\n\r]*)?[\n\r])*[\t ]*carepath-beta[\t ]*(?:%%|[\n\r]|$)/.test(text);
+  id: 'carepath',
+  detector(source) {
+    return /^(\s|%%[^\n\r]*[\n\r])*carepath-beta[\t ]*(%%|[\n\r]|$)/.test(source);
   },
-  async loader() {
-    return { id, diagram: (await import('./carepathDiagram.js')).diagram };
+  loader: load,
+  async prep(text, preprocess) {
+    return (await load()).prep(text, preprocess);
   },
 };
-export { carepath as default };

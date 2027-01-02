@@ -48,6 +48,19 @@ pnpm tsx skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts \
 
 The runner creates a date-and-specification-hash track, records the specification, captures scoped contracts and a bundle baseline, and performs the remaining stages. Supply the exact original specification and `--resume` with the recorded track id to resume. Read the recorded blocker before retrying; five failed repair attempts never become an accepted phase.
 
+If a later repository check requires a correction to an already archived quality
+deliverable, use the same track and original specification with
+`--resume <track-id> --reopen-quality '<specific failed check and required repair>'`.
+This explicit operation requires a clean checkout, a valid completed archive and
+remaining attempts within the original five-attempt quality budget. It preserves
+the original metadata and capability bytes in the track history, removes the
+current acceptance claim, and resumes the existing quality stage. All original
+gate names, thresholds, phase history and failed attempts remain evidence. A
+normal resume of a completed track does not reopen it. Hosted control records
+use the corresponding `reopenQuality` reason with the exact previous completed
+run and no response; subsequent provider delivery resumes the resulting pending
+request without that flag.
+
 Use a configured synthesis provider. The built-in provider uses `GEMINI_API_KEY` and `CONDUCTOR_MODEL`; an alternative worker uses `CONDUCTOR_WORKER_COMMAND`, a JSON array of an executable and arguments. The runner sends a typed request on stdin and accepts a typed JSON file proposal on stdout. Store credentials outside versioned files. Without a provider, record a blocker. Do not substitute a generic diagram template while claiming to have implemented the user's semantics.
 
 ## Execute four scoped stages
@@ -55,7 +68,7 @@ Use a configured synthesis provider. The built-in provider uses `GEMINI_API_KEY`
 1. **Context.** Read live TypeScript and repository context. Classify the request as `DirectedGraph`, `ProportionalChart`, `SequentialGrid` or `NestedHierarchy`; route respectively to `usecase`, `pie`, `timeline` or `treemap`. Use an explicit topology when a description is ambiguous. Write `context-slice.json` and verify its source hashes. Capture the unchanged build before adding a detector.
 2. **Grammar.** Supply only the grammar slice, parser/DB guides and adapter contract to the worker. Generate tokens, lexer, parser, visitor, model builder, Chevrotain wrapper, types, database, independent test models and validation adapter. Require actual `runChevrotainParse` use, constructor self-analysis, all seven syntax-coverage cases, at least 1,000 valid cases and 1,000 token mutations, and isolated state including titles/descriptions. Keep rendering context out of the grammar request.
 3. **Layout.** Supply the topology exemplar, live renderer contracts, database/types and rendering guide. Generate styles, renderer, definition and detector, and make scoped orchestration/schema additions. Regenerate configuration types, run diagram tests and repository type checks, build the candidate and audit geometry. Record numerical corrections; do not claim a screenshot alone establishes collision freedom.
-4. **Quality.** Supply the quality slice, current implementation and gate diagnostics. Run both looks against four themes, WCAG contrast, SVG accessibility, adversarial strict/loose rendering, prototype checks and the measured lazy-bundle comparison. Write syntax documentation under `packages/mermaid/src/docs/syntax/` and a changeset. Refresh context and archive only after all gates pass.
+4. **Quality.** Supply the quality slice, current implementation and gate diagnostics. Run both looks against four themes, WCAG contrast, SVG accessibility, adversarial strict/loose rendering, prototype checks and the measured lazy-bundle comparison. Write syntax documentation under `packages/mermaid/src/docs/syntax/` and a changeset. Keep the public beta keyword, the existing docs beta registry and the canonical fenced beta warning consistent; the existing docs policy tests execute within the quality diagram-tests gate. Refresh context and archive only after all gates pass.
 
 These are isolated request contexts, not a claim of OS-level air-gapping. The built-in API worker receives only the stage request and cannot run tools. A configured local worker runs with the caller's permissions. Generated code is executed by verification commands; use the project's normal development sandbox.
 

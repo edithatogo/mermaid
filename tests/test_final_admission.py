@@ -13,11 +13,18 @@ class FinalAdmissionTests(unittest.TestCase):
     def call(self,root):
         return subprocess.run([sys.executable,str(TOOL),'--root',str(root),'--diagram','carepath'],
                               capture_output=True,text=True)
-    def make_complete_shape_fixture(self, root):
+    def make_complete_shape_fixture(self, root, omit_expected_labels_for=None):
         # This fixture tests the verifier's schema logic, NOT actual browser execution.
         subprocess.run(['git', 'init', '-q', str(root)], check=True)
         subprocess.run(['git', '-C', str(root), 'config', 'user.name', 'Contract Test'], check=True)
         subprocess.run(['git', '-C', str(root), 'config', 'user.email', 'test@example.invalid'], check=True)
+        fixture_source = 'packages/mermaid/src/diagrams/carepath/carepathDb.ts'
+        fixture_content = '// committed acceptance fixture bytes\n'
+        initial = root / fixture_source
+        initial.parent.mkdir(parents=True)
+        initial.write_text(fixture_content)
+        subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
+        subprocess.run(['git', '-C', str(root), 'commit', '-qm', 'Fixture source'], check=True)
         ids=[]
         for phase in ('context','grammar','layout','quality','archive'):
             subprocess.run(['git', '-C', str(root), 'commit', '-q', '--allow-empty', '-m', phase], check=True)
@@ -31,13 +38,20 @@ class FinalAdmissionTests(unittest.TestCase):
             file.parent.mkdir(parents=True,exist_ok=True)
             file.write_text(json.dumps(value) if isinstance(value,dict) else value)
         metadata={'track_id':tid,'status':'completed','diagramId':'carepath',
+                  'specificationHash':hashlib.sha256(b'Structural admission fixture.').hexdigest(),
                   'phases':dict.fromkeys(('context','grammar','layout','quality'),'completed'),
                   'attempts':dict.fromkeys(('grammar','layout','quality'),1),
                   'commits':[{'phase':p,'commit':s} for p,s in zip(('context','grammar','layout','quality','archive'),ids)]}
         write(f'{track}/metadata.json',metadata)
-        fixtures=[{'id':id,'source':'carepath'} for id in ('simple','labelled','unicode')]
+        fixture_labels={'simple':['Input','Output'], 'labelled':['Repeated','Repeated','Tail'],
+                        'unicode':['Literal ¶ß marker','First lineSecond line']}
+        fixtures=[{'id':id,'source':'carepath',
+                   **({'expectedLabels':labels} if id != omit_expected_labels_for else {})}
+                  for id,labels in fixture_labels.items()]
         write('packages/mermaid/src/diagrams/carepath/validation/manifest.json',{'browser':{'fixtures':fixtures}})
-        measurements={'cells':[{'fixture':f['id'],'look':look,'theme':theme,'nodes':2,'labels':2,'violations':0}
+        measurements={'cells':[{'fixture':f['id'],'look':look,'theme':theme,'nodes':2,
+                                'labels':len(fixture_labels[f['id']]),'labelTexts':fixture_labels[f['id']],
+                                'violations':0}
                                for f in fixtures for look in ('classic','handDrawn')
                                for theme in ('default','dark','forest','neutral')],
                       'security':{'categories':dict.fromkeys(('html','javascriptUrl','prototype'),True),
@@ -53,7 +67,25 @@ class FinalAdmissionTests(unittest.TestCase):
                       'measurements':measurements if phase=='quality' and gate=='quality' else {},
                       'startedAt':'2026-11-18T08:00:00Z','finishedAt':'2026-11-18T08:00:01Z'}
                      for gate in gates]
-            write(f'{track}/attempt-{phase}-1.json',{'schemaVersion':1,'reports':reports})
+            provider = f'provider-{phase}-1'
+            source_digest = hashlib.sha256(fixture_content.encode()).hexdigest()
+            request = {'schemaVersion':1,'diagramId':'carepath','stage':phase,
+                       'specification':'Structural admission fixture.',
+                       'currentFiles':[{'path':fixture_source,'content':fixture_content,'sha256':source_digest}]}
+            response = {'summary':'Protocol fixture; not a real provider call.',
+                        'files':[{'path':fixture_source,'content':fixture_content,'previousSha256':source_digest}]}
+            write(f'{track}/{provider}/request.json',request)
+            write(f'{track}/{provider}/response.json',response)
+            request_hash = hashlib.sha256((td/provider/'request.json').read_bytes()).hexdigest()
+            response_hash = hashlib.sha256((td/provider/'response.json').read_bytes()).hexdigest()
+            receipt = {'schemaVersion':1,'status':'response_received','diagramAccepted':False,
+                       'diagramId':'carepath','stage':phase,'requestSha256':request_hash,
+                       'responseSha256':response_hash,'startedAt':'2026-11-18T07:59:58Z',
+                       'finishedAt':'2026-11-18T07:59:59Z','provider':{'kind':'command','executable':'fixture'}}
+            write(f'{track}/{provider}/receipt.json',receipt)
+            binding = {'directory':provider,'requestSha256':request_hash,'responseSha256':response_hash,
+                       'receiptSha256':hashlib.sha256((td/provider/'receipt.json').read_bytes()).hexdigest()}
+            write(f'{track}/attempt-{phase}-1.json',{'schemaVersion':1,'provider':binding,'reports':reports})
         prefix='packages/mermaid/src/diagrams/carepath'
         for file in (f'{prefix}/carepathDiagram.ts',f'{prefix}/carepathDb.ts',
                      f'{prefix}/validation/adapter.ts','packages/mermaid/src/docs/syntax/carepath.md',
@@ -93,6 +125,126 @@ class FinalAdmissionTests(unittest.TestCase):
             result=self.call(root)
             self.assertEqual(result.returncode,2)
             self.assertTrue(any('changed' in b.lower() for b in json.loads(result.stdout)['blockers']))
+
+    def test_each_production_fixture_requires_declared_exact_labels(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            self.make_complete_shape_fixture(root,omit_expected_labels_for='unicode')
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('expectedLabels' in b for b in json.loads(result.stdout)['blockers']))
+
+    def test_quality_label_corruption_cannot_pass_with_positive_counts_and_zero_violations(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            file=root/track/'attempt-quality-1.json'
+            record=json.loads(file.read_text())
+            cell=next(cell for cell in record['reports'][-1]['measurements']['cells']
+                      if cell['fixture']=='unicode')
+            cell['labelTexts'][0]='Literal ; marker'
+            file.write_text(json.dumps(record))
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('label' in b.lower() for b in json.loads(result.stdout)['blockers']))
+
+    def test_quality_label_multiplicity_cannot_be_reduced_to_a_set(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            file=root/track/'attempt-quality-1.json'
+            record=json.loads(file.read_text())
+            cell=next(cell for cell in record['reports'][-1]['measurements']['cells']
+                      if cell['fixture']=='labelled')
+            cell['labelTexts']=['Repeated','Tail','Tail']
+            file.write_text(json.dumps(record))
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('label' in b.lower() for b in json.loads(result.stdout)['blockers']))
+
+    def test_missing_quality_label_measurement_cannot_pass(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            file=root/track/'attempt-quality-1.json'
+            record=json.loads(file.read_text())
+            del record['reports'][-1]['measurements']['cells'][0]['labelTexts']
+            file.write_text(json.dumps(record))
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('label' in b.lower() for b in json.loads(result.stdout)['blockers']))
+
+    def test_quality_label_measurements_may_have_a_different_dom_order(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            file=root/track/'attempt-quality-1.json'
+            record=json.loads(file.read_text())
+            for cell in record['reports'][-1]['measurements']['cells']:
+                cell['labelTexts'].reverse()
+            file.write_text(json.dumps(record))
+            result=self.call(root)
+            self.assertEqual(result.returncode,0,result.stdout)
+
+    def test_missing_provider_execution_binding_cannot_pass(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            file=root/track/'attempt-layout-1.json'
+            report=json.loads(file.read_text())
+            del report['provider']
+            file.write_text(json.dumps(report))
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('provider' in b.lower() for b in json.loads(result.stdout)['blockers']))
+
+    def test_provider_response_byte_drift_invalidates_admission(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            file=root/track/'provider-quality-1/response.json'
+            file.write_text(file.read_text()+'\n')
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('provider' in b.lower() for b in json.loads(result.stdout)['blockers']))
+
+    def test_a_provider_reply_cannot_postdate_the_gates_it_claims(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            receipt=root/track/'provider-grammar-1/receipt.json'
+            payload=json.loads(receipt.read_text())
+            payload['finishedAt']='2026-11-18T08:01:00Z'
+            receipt.write_text(json.dumps(payload))
+            attempt=root/track/'attempt-grammar-1.json'
+            report=json.loads(attempt.read_text())
+            report['provider']['receiptSha256']=hashlib.sha256(receipt.read_bytes()).hexdigest()
+            attempt.write_text(json.dumps(report))
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('provider' in b.lower() for b in json.loads(result.stdout)['blockers']))
+
+    def test_rehashed_provider_proposal_must_still_match_its_phase_commit(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            track=self.make_complete_shape_fixture(root)
+            response=root/track/'provider-layout-1/response.json'
+            payload=json.loads(response.read_text())
+            payload['files'][0]['content']='export const different = true;\n'
+            response.write_text(json.dumps(payload))
+            response_hash=hashlib.sha256(response.read_bytes()).hexdigest()
+            receipt=root/track/'provider-layout-1/receipt.json'
+            contents=json.loads(receipt.read_text())
+            contents['responseSha256']=response_hash
+            receipt.write_text(json.dumps(contents))
+            attempt=root/track/'attempt-layout-1.json'
+            record=json.loads(attempt.read_text())
+            record['provider']['responseSha256']=response_hash
+            record['provider']['receiptSha256']=hashlib.sha256(receipt.read_bytes()).hexdigest()
+            attempt.write_text(json.dumps(record))
+            result=self.call(root)
+            self.assertEqual(result.returncode,2,result.stdout)
+            self.assertTrue(any('differs from its phase commit' in b for b in json.loads(result.stdout)['blockers']))
 
     def test_wrong_shape_capability_registry_cannot_silently_pass(self):
         with tempfile.TemporaryDirectory() as td:

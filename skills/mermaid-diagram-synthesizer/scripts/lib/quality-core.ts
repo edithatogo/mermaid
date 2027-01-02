@@ -2,11 +2,10 @@ import type { Diagnostic } from './gate.js';
 import type { GeometrySample } from './browser-contracts.js';
 import { polygonContains } from './geometry-core.js';
 
-// Graphics ARIA defines the ordered "graphics-document document" fallback.
-// This gate conservatively requires graphics-document as the first token.
-// https://www.w3.org/TR/graphics-aria-1.0/#graphics-document
-export function hasPrimaryGraphicsDocumentRole(role: string | null): boolean {
-  return role?.split(/[\t\n\f\r ]+/).find(Boolean) === 'graphics-document';
+// WAI-ARIA defines role as an ordered token list. Preserve the required primary
+// graphics role while allowing Mermaid's standards-defined document fallback.
+export function hasGraphicsDocumentRole(role: string | null): boolean {
+  return role !== null && /^[\t\n\f\r ]*graphics-document(?:[\t\n\f\r ]|$)/.test(role);
 }
 
 export interface Rgba {
@@ -88,7 +87,7 @@ export function auditContrast(sample: GeometrySample): {
     try {
       let background = canvas;
       // DOM order follows painting order. Only fully containing outlines may provide a label background.
-      const containing = sample.nodes.filter((node) =>
+      const containing = [...sample.nodes, ...(sample.labelContainers ?? [])].filter((node) =>
         polygonContains(node.polygon, label.polygon)
       );
       for (const node of containing) {

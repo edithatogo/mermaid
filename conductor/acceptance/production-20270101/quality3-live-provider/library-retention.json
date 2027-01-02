@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/quality3-live-provider-2c626d760d074e5eb6185aeed6f8fcfa.zip",
+  "file_id": "file_00000000a91891faa1aa8e7ebb1f5892",
+  "library_file_id": "libfile_fde3_f-fa51b92226e48191b3d1d091f9f11f12_605af75a60648191a02355f2b028b722",
+  "file_name": "quality3-live-provider-2c626d760d074e5eb6185aeed6f8fcfa.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 92569,
+  "external_connectors_accessed": false
+}

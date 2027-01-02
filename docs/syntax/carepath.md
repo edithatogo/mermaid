@@ -7,92 +7,143 @@
 # Carepath
 
 > **Warning**
-> Carepath is in beta. Diagrams start with the `carepath-beta` keyword, and the syntax may still change in a backwards-incompatible way before it is declared stable.
+> Carepath is in beta. Its syntax and rendering may change between releases.
 
-Carepath displays a labelled directed graph. Declare named steps and the
-transitions between them. It represents the labels and relationships supplied
-by the author; it does not interpret clinical decisions or implement a clinical
-pathway standard.
+Carepath is a project-defined notation for synthetic directed graphs. It records supplied steps and labelled relationships. It has no clinical decision semantics and does not implement a clinical pathway, BPMN or NSGC pedigree standard. Its standards scope is the SVG representation and accessibility semantics described below.
 
-This diagram is available in this Conductor workspace contribution. It has not
-been released as a standard Mermaid diagram type. New diagram syntax requires
-the `-beta` suffix; the earlier unreleased `carepath` prototype header is rejected.
+Use the `carepath-beta` header while this diagram type is in beta.
 
-## Basic syntax
+This diagram is available in this Conductor workspace contribution. It has not been released as a standard Mermaid diagram type. The public Mermaid API rejects the earlier unreleased `carepath` prototype header; the internal grammar retains that form for its frozen compatibility contracts.
+
+## A complete example
+
+Start with `carepath-beta`, declare each step with a unique identifier and a quoted label, then connect identifiers using `-->` and a quoted transition label.
 
 ```mermaid
 carepath-beta
-title: "Synthetic steps"
-accTitle: "Three labelled steps"
-accDescr: "Alpha leads to Beta, then Gamma."
-step alpha "Alpha"
-step beta "Beta"
-step gamma "Gamma"
-alpha --> beta "Next"
-beta --> gamma "Then"
+title: "Synthetic report review"
+accTitle: "Report review graph"
+accDescr: "Draft connects to reference checking; reference checking connects to archiving."
+step draft "Draft report"
+step check "Check references"
+step archive "Archive report"
+draft --> check "Ready"
+check --> archive "Complete"
 ```
 
 ```mermaid-example
 carepath-beta
-title: "Synthetic steps"
-accTitle: "Three labelled steps"
-accDescr: "Alpha leads to Beta, then Gamma."
-step alpha "Alpha"
-step beta "Beta"
-step gamma "Gamma"
-alpha --> beta "Next"
-beta --> gamma "Then"
+title: "Synthetic report review"
+accTitle: "Report review graph"
+accDescr: "Draft connects to reference checking; reference checking connects to archiving."
+step draft "Draft report"
+step check "Check references"
+step archive "Archive report"
+draft --> check "Ready"
+check --> archive "Complete"
 ```
 
-Start with `carepath-beta`. Put each declaration on its own line. A step has a
-unique identifier and a double-quoted label. A transition names its source
-and target followed by a double-quoted label; use `""` for no visible label.
-Identifiers start with a letter or underscore and then contain letters,
-digits or underscores. They are case-sensitive.
+## Statements
 
-Labels use JSON string escaping. Unicode and emoji are supported; `\"` inserts
-a quote and `\n` starts another displayed line. Labels are plain text.
-Blank lines and comments starting with `%%` are allowed. A quoted `%%` remains
-part of the label, including directive-shaped text such as `%%{wrap}%%`.
-Mermaid directives outside quoted strings still apply normally. LF, CRLF and
-CR line endings are accepted.
+Each statement occupies one physical line. Blank lines, spaces, tabs and `%%` comments are allowed. A comment ends at the next line break; `%%` inside a quoted label remains text. LF, CRLF and CR line endings are accepted.
 
-Rendering follows XML 1.0's character limits. Labels and metadata containing
-unsupported control characters, unpaired Unicode surrogates, U+FFFE or U+FFFF
-produce a rendering error naming the field and character. The parser and
-database retain the original JSON string. Displayed labels and their accessible
-names normalize escaped CRLF and CR to LF; supported characters are never
-silently replaced.
+| Statement                            | Meaning                                                     |
+| ------------------------------------ | ----------------------------------------------------------- |
+| `carepath-beta`                      | Required first statement, after any blank or comment lines. |
+| `step id "Label"`                    | Declare a step and its visible label.                       |
+| `source --> target "Label"`          | Declare a directed transition and its visible label.        |
+| `title: "Title"`                     | Set the optional visible diagram title.                     |
+| `accTitle: "Accessible title"`       | Set a short accessible name for the graphic.                |
+| `accDescr: "Accessible description"` | Explain the graph's content and relationships in text.      |
 
-## Relationships
+Identifiers are case-sensitive and follow `[A-Za-z_][A-Za-z0-9_]*`. Labels use JSON double-quoted strings. A step identifier may be declared only once. Both transition endpoints must be declared somewhere in the document; declarations may appear after the transition that references them.
 
-Declare transitions before or after their steps. Both endpoints must exist
-somewhere in the diagram. Duplicate step identifiers and missing endpoints
-are errors. Self-loops, directed cycles and multiple transitions between the
-same steps are supported. Each transition remains distinct, including repeated
-identical declarations. A header-only diagram is valid.
+Each metadata statement is optional and may appear at most once. Duplicate metadata, duplicate step identifiers, missing endpoints and incomplete statements are errors. Every transition requires a quoted label; `""` creates a transition without a visible label.
 
-The displayed arrangement is a layout of the supplied graph. It does not
-establish causality, effectiveness, temporal order or clinical authority.
+Mermaid frontmatter can provide a default title. A title passed to `mermaid.mermaidAPI.getDiagramFromText(source, { title: "Title" })` overrides the frontmatter title. An inline `title:` statement overrides either default; `title: ""` suppresses the visible title. Without a supplied title, no visible title is shown.
 
-## Titles and accessibility
+## Unicode and line breaks
 
-`title:`, `accTitle:` and `accDescr:` each accept one quoted string and may each
-appear once. The visible title is included in the SVG bounds, including when
-it is wider than the graph. Supply an accessible title and description to
-explain the graph's purpose and relationships to readers using assistive tools.
+Step, transition and title text can contain Unicode. Use JSON escapes such as `\"` for a quotation mark, `\\` for a backslash and `\n` for a line break. Raw line breaks inside quoted strings are invalid.
+
+```mermaid
+carepath-beta
+title: "Synthetic multilingual handover\nRésumé — 東京"
+accTitle: "Multilingual engineering handover"
+accDescr: "Preparation connects to independent review, with long multilingual labels on the steps and transition."
+step prepare "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭"
+step review "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα"
+prepare --> review "Share the complete supporting material for independent review\nÉléments joints — 資料"
+```
+
+```mermaid-example
+carepath-beta
+title: "Synthetic multilingual handover\nRésumé — 東京"
+accTitle: "Multilingual engineering handover"
+accDescr: "Preparation connects to independent review, with long multilingual labels on the steps and transition."
+step prepare "Prepare the complete résumé for the regional engineering team\nÉquipe de Lyon — 東京 🧭"
+step review "Review the multilingual appendix and the supplied measurements\n確認 — Καλημέρα"
+prepare --> review "Share the complete supporting material for independent review\nÉléments joints — 資料"
+```
+
+Labels are measured before their containers are laid out. There is no automatic line wrapping; add `\n` where a line should break. The displayed glyphs depend on the fonts available in the browser.
+
+Step and transition labels are plain text. Text such as `<em>Example</em>` appears literally. Metadata passes through Mermaid's text sanitiser; use plain text for titles and descriptions as well.
+
+Rendering follows XML 1.0's character limits. Labels and metadata containing unsupported control characters, unpaired Unicode surrogates, U+FFFE or U+FFFF produce a rendering error naming the field and character. The parser and database retain the original JSON string. Displayed labels and their accessible names normalize escaped CRLF and CR to LF; supported characters are never silently replaced.
+
+## Cycles, self-loops and parallel transitions
+
+A graph can contain cycles, self-loops, multiple transitions between the same pair of steps and disconnected steps. Repeated identical transition declarations remain separate transitions. An arrow records only the relationship supplied by the author; it does not infer timing, causation or a decision.
+
+```mermaid
+carepath-beta
+title: "Synthetic review feedback"
+accTitle: "Review graph with feedback and an independent record"
+accDescr: "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions."
+step draft "Draft"
+step check "Check"
+step archive "Archive"
+step detached "Independent record"
+draft --> check "First review"
+draft --> check "Second review"
+check --> draft "Revise"
+check --> check "Recheck"
+check --> archive "Accept"
+```
+
+```mermaid-example
+carepath-beta
+title: "Synthetic review feedback"
+accTitle: "Review graph with feedback and an independent record"
+accDescr: "Draft has two separate transitions to check. Check can return to draft, loop to itself, or reach archive. The independent record has no transitions."
+step draft "Draft"
+step check "Check"
+step archive "Archive"
+step detached "Independent record"
+draft --> check "First review"
+draft --> check "Second review"
+check --> draft "Revise"
+check --> check "Recheck"
+check --> archive "Accept"
+```
 
 ## Appearance
 
-Carepath uses Mermaid's global font, theme and look settings. The `classic`
-look draws SVG shapes and the `handDrawn` look uses Rough.js. Both use the same
-graph layout and text measurements. Node identifiers and transitions retain
-their meaning across looks. The SVG uses the selected theme's background as
-well as its node and text colours. No Carepath-specific configuration block is needed.
+Carepath provides the `classic` and `handDrawn` looks through Mermaid's existing configuration. Both use measured rectangular label containers. The hand-drawn look adds Rough.js outlines without changing the graph's steps or transitions. Colours come from the active Mermaid theme.
 
-## Diagnostics
+The SVG also uses the selected theme's background. Visible titles and transition labels remain separate from graph nodes, with their own measured containers and explicit ownership. The SVG bounds include the title even when it is wider than the graph.
 
-Malformed strings, incomplete statements, duplicate metadata, repeated steps
-and missing endpoints are rejected. Parser errors include line and column
-information. A failed parse clears that parse's database and does not modify
-another retained diagram instance.
+Layout is automatic and left to right. The syntax does not provide custom node shapes, subgraphs, HTML labels, click handlers or per-step styling.
+
+## Accessibility and standards scope
+
+Provide both `accTitle` and `accDescr`. Describe significant branches, repeated transitions, cycles and disconnected components in the description rather than relying on their visual positions.
+
+Mermaid associates the accessible name and description with the generated SVG using `aria-labelledby` and `aria-describedby`. The outer graphic uses `graphics-document`, the structured graphic role defined by the [WAI-ARIA Graphics Module](https://www.w3.org/TR/graphics-aria-1.0/#graphics-document). The SVG `title` and `desc` elements provide descriptive content as defined in the [SVG document structure specification](https://www.w3.org/TR/SVG11/struct.html#DescriptionAndTitleElements). The separate `title:` statement creates visible text; it does not replace an accessible description.
+
+Text and its filled container must have sufficient contrast. [WCAG 2.2, Success Criterion 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) specifies at least 4.5:1 for ordinary text and 3:1 for qualifying large text. Check any custom theme against the actual rendered foreground and background colours.
+
+These SVG, role, description and text-contrast requirements define a rendering profile. They are not a claim of complete WCAG 2.2 conformance or clinical, BPMN or NSGC notation compliance. Browser automation cannot establish the accessibility of every authored graph or embedding page. Review the supplied descriptions, keyboard and screen-reader experience of the surrounding page, custom fonts and styles, and the diagram at the size users will read it.
+
+A header-only document is valid and produces an empty canvas. Add steps and meaningful descriptions to communicate a graph.

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "commit": "b788e8c130777326b69a996d955e8512729b8cad",
+  "baseCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+  "worktree": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen",
+  "files": {
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": {
+      "sha256": "140dc2dace298565774723d33a90dce4b1ac817f6f230f76214c4e03e41894ac",
+      "bytes": 48308
+    },
+    "skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts": {
+      "sha256": "67a65c6a48b319a27c913227dc87e457e938aacc595e9143ca5a46d7439eea74",
+      "bytes": 56989
+    }
+  },
+  "finalChecks": [
+    {
+      "command": "node --import tsx node_modules/vitest/vitest.mjs run tests/orchestration.test.ts",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen/skills/mermaid-diagram-synthesizer",
+      "exitCode": 0,
+      "log": "green-orchestration-final.log",
+      "passed": 58,
+      "logSha256": "2b825fdf920e5262fa0f005361225f7fc58f6d1a5652baf9011baabe957d1c0d"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen/skills/mermaid-diagram-synthesizer",
+      "exitCode": 0,
+      "log": "typecheck-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node node_modules/prettier/bin/prettier.cjs --check scripts/orchestrate-diagram.ts tests/orchestration.test.ts",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen/skills/mermaid-diagram-synthesizer",
+      "exitCode": 0,
+      "log": "format-final.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts skills/mermaid-diagram-synthesizer/tests/orchestration.test.ts",
+      "cwd": "/workspace/scratch/14bbcaed3bb8/carepath-quality-reopen",
+      "exitCode": 0,
+      "log": "eslint-final.log",
+      "note": "Only an existing baseline-browser-mapping dependency data-age notice; no ESLint errors.",
+      "logSha256": "4b26e86573abb5abbed064058ad9ba1b377a4eadbd38d84469a6bcecf2160deb"
+    }
+  ],
+  "historicalTddChecks": [
+    {
+      "command": "node --import tsx node_modules/vitest/vitest.mjs run tests/orchestration.test.ts -t 'Quality reopening'",
+      "exitCode": 1,
+      "log": "red.log",
+      "failed": 8,
+      "passed": 18,
+      "skipped": 31,
+      "controllerBaseCommit": "e5182677b0c548fa0d6927a929ef88571a8dea6d",
+      "controllerSnapshot": "red-baseline-orchestrator.ts",
+      "limitation": "The controller was unchanged from the Git base. A contemporaneous test-file snapshot was not retained.",
+      "logSha256": "e580d32e8252e2e379459abca06ccea3cf4d80cd25713b874a226a3eea4ba1d2"
+    },
+    {
+      "command": "node --import tsx node_modules/vitest/vitest.mjs run tests/orchestration.test.ts -t 'Quality reopening'",
+      "exitCode": 0,
+      "log": "green-targeted.log",
+      "passed": 26,
+      "skipped": 31,
+      "limitation": "Historical uncommitted source hashes were not captured.",
+      "logSha256": "3ac274674086dc6233ce3774fade2ac2fa710553c6d6af685546d4a5fc3f89c1"
+    },
+    {
+      "command": "node --import tsx node_modules/vitest/vitest.mjs run tests/orchestration.test.ts -t 'later archive commit'",
+      "exitCode": 1,
+      "log": "red-late-archive.log",
+      "failed": 1,
+      "limitation": "The historical uncommitted pre-guard source hashes were not captured. No reconstructed snapshot is represented as contemporaneous evidence.",
+      "logSha256": "4db49f6c9a13f65c647b33fd71d306b0ced68acadd65cf2a2accf1380b8a1e06"
+    },
+    {
+      "command": "node --import tsx node_modules/vitest/vitest.mjs run tests/orchestration.test.ts -t 'later archive commit'",
+      "exitCode": 0,
+      "log": "green-late-archive.log",
+      "passed": 1,
+      "limitation": "Historical uncommitted source hashes were not captured.",
+      "logSha256": "f927558ad0f9e5500ee7b5524b247064f78368bec580dbeb1ad197ecd10dfb8e"
+    }
+  ],
+  "artifacts": {
+    "eslint-before-fix.log": {
+      "sha256": "b94a8bfe5c47bc0cef13e29f68f66330501ba7a288ccd0bf156f293c4dbd801d",
+      "bytes": 3656
+    },
+    "eslint-final.log": {
+      "sha256": "4b26e86573abb5abbed064058ad9ba1b377a4eadbd38d84469a6bcecf2160deb",
+      "bytes": 168
+    },
+    "eslint-fix.log": {
+      "sha256": "f7d57d33c6bb8b0e47301bd5967b5c0476e89ba7301972a40cbcc7a2e3770ac9",
+      "bytes": 428
+    },
+    "final-orchestration.test.ts": {
+      "sha256": "67a65c6a48b319a27c913227dc87e457e938aacc595e9143ca5a46d7439eea74",
+      "bytes": 56989
+    },
+    "final-orchestrator.ts": {
+      "sha256": "140dc2dace298565774723d33a90dce4b1ac817f6f230f76214c4e03e41894ac",
+      "bytes": 48308
+    },
+    "final.patch": {
+      "sha256": "3a5aecb794dd936742e4bfa960040dbf448337f403ec540db3d7c7e68a9219d9",
+      "bytes": 39489
+    },
+    "format-final.log": {
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    "green-late-archive.log": {
+      "sha256": "f927558ad0f9e5500ee7b5524b247064f78368bec580dbeb1ad197ecd10dfb8e",
+      "bytes": 289
+    },
+    "green-orchestration-final.log": {
+      "sha256": "2b825fdf920e5262fa0f005361225f7fc58f6d1a5652baf9011baabe957d1c0d",
+      "bytes": 279
+    },
+    "green-orchestration-prelint.log": {
+      "sha256": "6baf3df983ee15ede0126c604fee4e93975353b7a4f1a2abe8b00870fda556af",
+      "bytes": 279
+    },
+    "green-orchestration.log": {
+      "sha256": "e571402e9b76086d37312cd62023a24f0368a9a3a729850820ae25ebabb84625",
+      "bytes": 279
+    },
+    "green-targeted.log": {
+      "sha256": "3ac274674086dc6233ce3774fade2ac2fa710553c6d6af685546d4a5fc3f89c1",
+      "bytes": 292
+    },
+    "red-baseline-orchestrator.ts": {
+      "sha256": "59c3be76df5787c4c1c935642c76593ffc7f6a3d71f3afb9323cdba1e7aa947b",
+      "bytes": 37671
+    },
+    "red-late-archive.log": {
+      "sha256": "4db49f6c9a13f65c647b33fd71d306b0ced68acadd65cf2a2accf1380b8a1e06",
+      "bytes": 1260
+    },
+    "red.log": {
+      "sha256": "e580d32e8252e2e379459abca06ccea3cf4d80cd25713b874a226a3eea4ba1d2",
+      "bytes": 8116
+    },
+    "typecheck-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "typecheck.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "scope": "Only the orchestrator and its orchestration tests are committed. New state-machine tests use controlled gate/provider fixtures with real local Git repositories; they do not qualify a production diagram or claim a genuine external provider execution."
+}
