@@ -311,7 +311,7 @@
       "qualificationKind": "existing-production",
       "baselineSource": "1dae2e49f92d1349abedcad78015e37cc3da3430",
       "topology": "DirectedGraph",
-      "acceptedAt": "2027-01-02T20:37:55.571Z",
+      "acceptedAt": "2027-01-02T20:37:55.685Z",
       "commits": [
         {
           "phase": "context",
@@ -328,6 +328,10 @@
         {
           "phase": "quality",
           "commit": "1431fc554da2f03025ae916562ec9c47ca3a2761"
+        },
+        {
+          "phase": "archive",
+          "commit": "0aa29f37dd3da455efcb9bfa408432acaa3b6271"
         }
       ],
       "contractArtifact": {
