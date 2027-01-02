@@ -1,0 +1,292 @@
+{
+  "indexedAt": "2027-01-02T11:40:26.130257+00:00",
+  "entries": [
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/02-system-boundaries_classic_default.svg",
+      "sha256": "8939bd423d6f67c0458cbc8cf5b200eefae542e61df85b5b3f7869e26da31849",
+      "bytes": 32728
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/02-system-boundaries_handDrawn_default.svg",
+      "sha256": "cf58dd51a5a3e64c600c31b9b7891aa212118443edeea2bca8d75405eb5db54d",
+      "bytes": 79708
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/after-native-helper.js",
+      "sha256": "c94f8dbd93dfd6937f2ccf67a44287e50b29fe0ac22b6d8c222a2fd0a8666d13",
+      "bytes": 96058
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/after-native-helper.ts",
+      "sha256": "199526ede0e004c8bf2c8a5c030958435b839deb27f8c4c09fa21b1f60aff59e",
+      "bytes": 9331
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/before-native-helper.js",
+      "sha256": "1c79cce30baf2218e317ec6def5aae12901d49eb9d0393341edc05d2edf70d75",
+      "bytes": 94596
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/before-native-helper.ts",
+      "sha256": "c1685ea843483da99fe606d7a064e39b2e7f2ccf00a1ddb1c084a36375a15d55",
+      "bytes": 7696
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/build-native-helpers.cjs",
+      "sha256": "6edf1935a682c11701d32a548659da459ff6ce2072357efec75c1123cbf34d55",
+      "bytes": 2375
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/canonical-source-index.json",
+      "sha256": "182617b2c32af947a177731cabea4e1c1e5d7f22f2af4914dd1b8ef9c48be9af",
+      "bytes": 17305
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/compare-retained-svg.cjs",
+      "sha256": "7924a596f47ab349fb890e55acbb72bcd86bc460dc876af57abc8bb4380e8211",
+      "bytes": 9440
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-green.receipt.json",
+      "sha256": "f9f376ae618d0821ed9bd3a8a6cc5ed453d2ed39c0e420d076bb035645640f06",
+      "bytes": 1349
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-green.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-green.stdout.log",
+      "sha256": "e09bfde2bb9b19efe3db155d78b25fa6e8118113289ea88ccdc4ae50a190154c",
+      "bytes": 2727
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.receipt.json",
+      "sha256": "7d3cefe570d258a37e8e15369d9cc100ee400d725327a6bb9df595400de35c9e",
+      "bytes": 1350
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.stderr.log",
+      "sha256": "228fedd943ddcd3d351f11b0cb56deac844977f6fee05accbb18b49c4244c468",
+      "bytes": 1865
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.receipt.json",
+      "sha256": "5669a09786e134a5f24a82073cc8024ee210093aae36c56ca3214a4431155671",
+      "bytes": 1349
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.stderr.log",
+      "sha256": "6a1d54bf04a710d726fd97b748ff5396eb7e58b7dc26d08aa560c5d5ef9f1243",
+      "bytes": 1167
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.stdout.log",
+      "sha256": "5e2bd42fc9a2007f727b84a99454a6b2c0fc5a13a381ed39a79d756dde61ea5a",
+      "bytes": 2996
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.receipt.json",
+      "sha256": "241ec6ac20d5052b204b214f9f9bfc4a93145cf7426b12dc3a7cba1d539b747f",
+      "bytes": 1314
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.stdout.log",
+      "sha256": "20aab48431239a2a1893bc53259a7c03cfb6ff25ca92efc61e26a66023eba11c",
+      "bytes": 12383
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-source-index.json",
+      "sha256": "d0e870884f3f48e9b3076b67a19c48a1283c2215fb06c050ce0a7b156917392a",
+      "bytes": 24589
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/format-candidates.cjs",
+      "sha256": "611fbff9bfa320c1925c8131e45ffac713acab8f859bf5a13331eff086e854e1",
+      "bytes": 1318
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/formatting.json",
+      "sha256": "63d5c192db68c449b39b1db9494cea40d3cff7312851bb2f796bbbfc4f87b294",
+      "bytes": 936
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/getPathData-observation.json",
+      "sha256": "252b3a4e165d4eb6dfffbc602e0a5208b441936643a57d8f8e6d8a751a8910a4",
+      "bytes": 105
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/guard-integration.json",
+      "sha256": "f56a92ca8b22a905fcb03548689f6cffb15536701ba2a575eb35827fba840c23",
+      "bytes": 702
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/helper-build-bindings.json",
+      "sha256": "57bb8a5fb9cbcd447346fafa1eaab3fa556660f4fe604d1cb522c2a362eb383f",
+      "bytes": 1391
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/input-request.json",
+      "sha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+      "bytes": 801025
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/invocation-start.json",
+      "sha256": "98fafe01b22d60f33b2c55178b4d18252a9235744ad5c5d5cded75e426fa9f28",
+      "bytes": 1528
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/paint-diagnostic.vitest.config.mts",
+      "sha256": "01b12d71b4584334a8eadc35aeb5b864a8eabec3b3285b67bd24adf11c2b4a41",
+      "bytes": 668
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preservation-check.json",
+      "sha256": "7f22abd239222e16342ee5d1e9c84cbe501e9769d8324903a1e68cc2a32b5704",
+      "bytes": 605
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposal-source-index.json",
+      "sha256": "65a2403e4e073fcd2d9538cc85b83574f5e887dbb2936a369deee71aed798045",
+      "bytes": 1149
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposal.diff",
+      "sha256": "bb1c016e7b62ea67646f82ee6a9e80f6eab144a5339bf34ad5b4cb73ca9274e7",
+      "bytes": 6082
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/reference-native-helper.js",
+      "sha256": "171e5708039f7e5f58a38011bba2b313dbf158ccdeaf3254c5f1998c4ba471fd",
+      "bytes": 93131
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/reference-native-helper.ts",
+      "sha256": "d943ced50a3388e057fdb10a4ce79e10b89615954b553fd59c4a7df5faa01716",
+      "bytes": 5719
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/request-assessment.json",
+      "sha256": "5be0d31029208016a47568a5e0749f97bb94bfcf54a02606e118d2decd6481d0",
+      "bytes": 2783
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/request-preimage-index.json",
+      "sha256": "dd9c0a83244d60bfb74addf06968254e78fb1e0708150758d5aee55b588c6372",
+      "bytes": 11661
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/response.json",
+      "sha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+      "bytes": 27875
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.json",
+      "sha256": "58580a903f48da5c6aeb1f3251d6f3d5f031bb694183a17eb471ee3146661f41",
+      "bytes": 21030
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.partial.json",
+      "sha256": "44ba11deadc3f021a0f402fd31f6449bb5e32c9c357c890cda4c0d08b756384e",
+      "bytes": 15923
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.receipt.json",
+      "sha256": "33357ad49206b94ef80ee6c467197c7ffae4adc33ae440be74a7db4df60fc4bc",
+      "bytes": 820
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.stdout.log",
+      "sha256": "067be8cc779415bc2118d1f98deed15b527ba95353796d3ad674a8c09bbc1fc0",
+      "bytes": 2412
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-summary.json",
+      "sha256": "e799fe0d11acfb863d90fca1fc4aa022180bc506bc92ce8aef8bc48ed636c321",
+      "bytes": 7960
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/run-final-paint-tests.py",
+      "sha256": "277bfde62a78a464eeb9aaffe83b1f394de81186b4823b10ef1bf44376b4bf36",
+      "bytes": 2220
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/run-focused-tests.py",
+      "sha256": "0f4b802a65e4397e4bc7226310d242d9bbcfcbd64fb6e4d9d7876f685e6ad0f8",
+      "bytes": 2239
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/run-retained-svg-comparison.py",
+      "sha256": "04c37e7b960bfb84f156dfe96fd6350d0ea95d4807374540bd738f9fed0c526d",
+      "bytes": 1764
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/setup-correction.json",
+      "sha256": "21d3819eeb1769f5c6453e7323fbf7bb90a4addc777ffb01f476239bb0dad722",
+      "bytes": 585
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay-setup.json",
+      "sha256": "df2f7b39f595eaa98656b49747b2348ff7d69671d5934e78e7f34f20b10ec360",
+      "bytes": 1981
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/validate-response.mjs",
+      "sha256": "d1858921473c3ac95620e7aa6813d4f37063ddcaaf7d803f634f592c5faefb91",
+      "bytes": 2050
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/worker-validation.receipt.json",
+      "sha256": "3e321e67abdf3bf46ce791e18be12a50434dd4f1f1143b7db4a3dc0312d8cae5",
+      "bytes": 1017
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/worker-validation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/worker-validation.stdout.log",
+      "sha256": "ef98c85918b09024c84eed72d8af10732f8280cb901b454f376b8de5d5605dce",
+      "bytes": 392
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preimages/usecasePaintGeometry.spec.ts",
+      "sha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+      "bytes": 6816
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/preimages/usecasePaintGeometry.ts",
+      "sha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "bytes": 15963
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "sha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d",
+      "bytes": 8629
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/proposed-files/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 17598
+    }
+  ],
+  "historicalRequest2Package": "/tmp/mermaid-quality-provider2-1f448574/revision2",
+  "historicalRequest2Replayed": false
+}

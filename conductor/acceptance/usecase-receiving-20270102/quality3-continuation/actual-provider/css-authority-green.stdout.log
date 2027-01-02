@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay
+
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable inline CSS geometry with unchanged path and length keys 18ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable stylesheet CSS geometry with unchanged path and length keys 15ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable contour changes when the animation API is unavailable 3ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 32 coarse samples and all refinements 2ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 160 coarse samples and all refinements 3ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > retains the 4096 coarse samples and all refinements 5ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > invalidates changed attribute path data at the same length 1ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > invalidates changed computed CSS path data at the same length 3ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > uses current node positions, matrices, targets and visibility with cached local points 5ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache animation geometry 2ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache SMIL geometry 1ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache circle geometry 1ms
+ ✓ |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > does not cache unresolved CSS geometry 2ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  22:26:58
+   Duration  7.23s (transform 3.40s, setup 165ms, import 5.38s, tests 65ms, environment 880ms)
+

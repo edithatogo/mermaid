@@ -1,0 +1,58 @@
+{
+  "requestSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+  "contextContractsInstructionsSpecificationUnchangedFromPriorRequest": true,
+  "currentFiles": 62,
+  "nativePredecessorQuality": {
+    "authorship": "Imported native run 53288564193 evidence; not this provider execution",
+    "startedAt": "2027-01-02T11:10:48.755Z",
+    "finishedAt": "2027-01-02T11:14:27.290Z",
+    "elapsedSeconds": 218.535,
+    "status": "fail",
+    "actualCells": 56,
+    "expectedCells": 56,
+    "diagnosticCodes": {
+      "UNSUPPORTED_SVG_GEOMETRY": 48
+    },
+    "bundle": {
+      "baseline": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "1dae2e49f92d1349abedcad78015e37cc3da3430:inputs-sha256:49256cdb9498d09b2336793987695ef2de5afbf396405e8818c428c903936107",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "candidate": {
+        "tool": "esbuild",
+        "version": "0.28.2",
+        "sourceRevision": "fb6f75195bfced90d402dfc6bb8260d7cb960c42:inputs-sha256:835b57dab3a3f7860326665db03dc031038e7d467f3de0c8b8062ffb160e65b9",
+        "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+      },
+      "previousBytes": 755325,
+      "currentBytes": 754448,
+      "addedBytes": -877,
+      "strictBudgetBytes": 500,
+      "diagramChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-LCQKWGWV.mjs"
+      ],
+      "detectorChunks": [
+        "conductor/.runtime/diagram_usecase_20270102_78011916/candidate/chunks/mermaid.esm.min.mjs"
+      ],
+      "method": "Raw minified artifact bytes across transitive static entry closure; SHA-256 validated."
+    },
+    "noTimeoutReported": true
+  },
+  "productionAssessment": "The received cache resolves the observed timeout but still permits same-length fine CSS contour changes to reuse stale coarse samples. New analytic RED/GREEN cases and actual native same-length controls distinguish this from the separate point-stroke sampler diagnostic.",
+  "proposedScope": [
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts"
+  ],
+  "sharedHarnessOwnership": "root; no shared-harness mutation or response content",
+  "preserved": [
+    "all eleven received cache test bodies",
+    "existing cache raw/computed d, pathLength, native length and sample-count keys",
+    "ineligible-geometry cache deletion",
+    "native point copying, transforms and paint checks",
+    "all sampling/refinement/attachment tolerances",
+    "caption correction and all other 60 current files",
+    "all fixtures, thresholds, gate history and attempt budget"
+  ]
+}

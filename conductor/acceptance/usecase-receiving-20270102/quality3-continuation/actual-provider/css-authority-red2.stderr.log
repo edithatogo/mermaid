@@ -1,0 +1,16 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable inline CSS geometry with unchanged path and length keys
+ FAIL  |usecase-grammar| packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts > native Usecase path sampling reuse > resamples unobservable stylesheet CSS geometry with unchanged path and length keys
+AssertionError: expected 75.64460995300564 to be close to 59.31207164209752, received difference is 16.33253831090812, but expected 0.0005
+ ❯ packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts:118:24
+    116|         pointAtLength.mockClear();
+    117|         const next = intersect({ x: 0, y: radius * 2 });
+    118|         expect(next.x).toBeCloseTo(state.center - (radius * 4) / Math.…
+       |                        ^
+    119|         expect(next.y).toBeCloseTo((radius * 2) / Math.sqrt(20), 3);
+    120|         expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+

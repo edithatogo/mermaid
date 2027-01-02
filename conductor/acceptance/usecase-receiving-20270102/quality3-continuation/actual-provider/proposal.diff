@@ -1,0 +1,168 @@
+--- a/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts
++++ b/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts
+@@ -93,6 +93,51 @@
+   return alpha ? Number.parseFloat(alpha[1]) > 0 : true;
+ };
+ 
++const rulesKeepAttributePaths = (rules: CSSRuleList): boolean => {
++  for (const rule of rules) {
++    if (rule.type === CSSRule.IMPORT_RULE) {
++      return false;
++    }
++    let inspected = false;
++    if ('style' in rule) {
++      const declaration = (rule as CSSStyleRule).style;
++      if (declaration.getPropertyValue('d') || declaration.getPropertyValue('all')) {
++        return false;
++      }
++      inspected = true;
++    }
++    if ('cssRules' in rule) {
++      if (!rulesKeepAttributePaths((rule as CSSGroupingRule).cssRules)) {
++        return false;
++      }
++      inspected = true;
++    }
++    if (!inspected) {
++      return false;
++    }
++  }
++  return true;
++};
++
++const documentKeepsAttributePaths = (owner: SVGGElement): boolean => {
++  const ownerDocument = owner.ownerDocument;
++  if (owner.getRootNode() !== ownerDocument) {
++    return false;
++  }
++  try {
++    for (const name of ['animate', 'set']) {
++      if (ownerDocument.getElementsByTagNameNS('http://www.w3.org/2000/svg', name).length) {
++        return false;
++      }
++    }
++    return [...ownerDocument.styleSheets, ...(ownerDocument.adoptedStyleSheets ?? [])].every(
++      (sheet) => rulesKeepAttributePaths(sheet.cssRules)
++    );
++  } catch {
++    return false;
++  }
++};
++
+ interface CachedPathSamples {
+   data: string;
+   attribute: string | null;
+@@ -110,11 +155,15 @@
+   style: CSSStyleDeclaration,
+   length: number,
+   count: number,
+-  hasSmilAnimation: boolean
++  hasSmilAnimation: boolean,
++  attributePaths: boolean
+ ): Point[] => {
+   const data = element.localName === 'path' ? style.getPropertyValue('d') : '';
+   const reusable =
+     data.startsWith('path(') &&
++    attributePaths &&
++    !element.style.getPropertyValue('d') &&
++    !element.style.getPropertyValue('all') &&
+     !hasSmilAnimation &&
+     typeof element.getAnimations === 'function' &&
+     element.getAnimations().length === 0;
+@@ -167,6 +216,9 @@
+   const hasSmilAnimation = Boolean(
+     svg?.querySelector('animate,animateMotion,animateTransform,set')
+   );
++  // Computed d and native length can both hide a changed contour. Establish
++  // attribute authority afresh before reusing the existing local path cache.
++  const attributePaths = documentKeepsAttributePaths(owner);
+   const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };
+   let nearest: Point | undefined;
+   let nearestDistance = Number.POSITIVE_INFINITY;
+@@ -198,7 +250,14 @@
+     }
+     const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));
+     const step = length / count;
+-    const samples = coarsePaintPoints(element, style, length, count, hasSmilAnimation);
++    const samples = coarsePaintPoints(
++      element,
++      style,
++      length,
++      count,
++      hasSmilAnimation,
++      attributePaths
++    );
+     const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));
+     const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);
+     let bestOffset = 0;
+--- a/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts
++++ b/packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts
+@@ -27,6 +27,7 @@
+     center: 0,
+     data: circleData(radius),
+     computedData: '',
++    inlineData: '',
+     localName: 'path',
+     animated: false,
+     smil: false,
+@@ -36,6 +37,8 @@
+   };
+   const svg = { ownerSVGElement: null, querySelector: () => (state.smil ? {} : null) };
+   const owner = {
++    ownerDocument: document,
++    getRootNode: () => document,
+     parentElement: {},
+     ownerSVGElement: svg,
+     getScreenCTM: () => state.ownerMatrix,
+@@ -45,6 +48,7 @@
+     y: radius * Math.sin(offset / radius),
+   }));
+   const element = {
++    style: { getPropertyValue: (name: string) => (name === 'd' ? state.inlineData : '') },
+     get localName() {
+       return state.localName;
+     },
+@@ -84,6 +88,43 @@
+ afterEach(() => vi.unstubAllGlobals());
+ 
+ describe('native Usecase path sampling reuse', () => {
++  it.each(['inline CSS', 'stylesheet CSS'])(
++    'resamples unobservable %s geometry with unchanged path and length keys',
++    (kind) => {
++      const { state, element, radius, pointAtLength, intersect } = fixture();
++      const sheet = document.createElement('style');
++      const attribute = element.getAttribute('d');
++      const computed = getComputedStyle(element).getPropertyValue('d');
++      const length = element.getTotalLength();
++      const firstPoint = element.getPointAtLength(0);
++      intersect();
++      // Analytic primitives make a hidden contour change discriminate the nearest
++      // region. Native browser checks separately cover fine CSS serialization loss.
++      state.center = radius * 4;
++      const data = `path("${circleData(radius, state.center)}")`;
++      if (kind === 'inline CSS') {
++        state.inlineData = data;
++      } else {
++        sheet.textContent = `path { d: ${data}; }`;
++        document.head.append(sheet);
++      }
++      try {
++        expect(element.getAttribute('d')).toBe(attribute);
++        expect(getComputedStyle(element).getPropertyValue('d')).toBe(computed);
++        expect(element.getTotalLength()).toBe(length);
++        expect(element.getPointAtLength(0)).not.toEqual(firstPoint);
++        pointAtLength.mockClear();
++        const next = intersect({ x: 0, y: radius * 2 });
++        expect(next.x).toBeCloseTo(state.center - (radius * 4) / Math.sqrt(20), 3);
++        expect(next.y).toBeCloseTo((radius * 2) / Math.sqrt(20), 3);
++        expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
++      } finally {
++        sheet.remove();
++        state.inlineData = '';
++      }
++    }
++  );
++
+   it('resamples unobservable contour changes when the animation API is unavailable', () => {
+     const { state, element, radius, pointAtLength, intersect } = fixture();
+     intersect();

@@ -1,0 +1,16 @@
+import base from './source-overlay/packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts';
+
+// Diagnostic inclusion of existing actor-shape tests; production gate config stays unchanged.
+export default {
+  ...base,
+  cacheDir: './node_modules/.vite-usecase-paint-diagnostic',
+  test: {
+    ...base.test,
+    include: [
+      'packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts',
+      'packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts',
+      'packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts',
+      'packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts',
+    ],
+  },
+};

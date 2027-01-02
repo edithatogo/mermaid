@@ -414,6 +414,111 @@ describe('native browser composite sampling', () => {
       };
     });
   }
+  it.each(['', ' M 200 100 C 205 100 205 110 210 110'])(
+    'retains a proven native round point stroke beside compound paint: %s',
+    async (suffix) => {
+      const measured = await sample(
+        rectangleSvg(
+          '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
+            `<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100${suffix}" fill="none" stroke="black" stroke-width="2"/>`
+        )
+      );
+      const native = await page.locator('#point-paint').evaluate((element) => {
+        const geometry = element as SVGGeometryElement;
+        return {
+          length: geometry.getTotalLength(),
+          inside: geometry.isPointInStroke(new DOMPoint(100.8, 100)),
+          outside: geometry.isPointInStroke(new DOMPoint(101.2, 100)),
+        };
+      });
+      expect(native.inside).toBe(true);
+      expect(native.outside).toBe(false);
+      if (!suffix.includes('M')) {
+        expect(native.length).toBe(0);
+      }
+      const pointPaint = measured.nodes[0].parts!.find(
+        (part) =>
+          part.kind === 'stroke' &&
+          part.points.length === 2 &&
+          part.points[0].x === part.points[1].x &&
+          part.points[0].y === part.points[1].y
+      );
+      expect(pointPaint).toBeDefined();
+      expect(pointPaint!.strokeWidthPx).toBe(2);
+      expect(pointPaint!.bounds).toEqual({ minX: 107, minY: 107, maxX: 109, maxY: 109 });
+      expect(measured.unsupported).toEqual([]);
+      expect(auditGeometry(measured, rectangleFixture)).toEqual([]);
+    }
+  );
+  it.each([
+    {
+      name: 'inline',
+      style: 'style="d:path(\'M100 100 C100.0002 100 100.0002 100.0002 100 100.0002\')"',
+      rules: '',
+    },
+    {
+      name: 'stylesheet',
+      style: '',
+      rules:
+        '<style>#point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") }</style>',
+    },
+    {
+      name: 'nested rule',
+      style: '',
+      rules:
+        '<style>@media (min-width:0px) { #point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") } }</style>',
+    },
+  ])('does not certify point attribute paint over a real $name CSS curve', async (entry) => {
+    const measured = await sample(
+      rectangleSvg(
+        entry.rules +
+          '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
+          `<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2" ${entry.style}/>`
+      )
+    );
+    expect(
+      await page
+        .locator('#point-paint')
+        .evaluate((element) => (element as SVGGeometryElement).getTotalLength())
+    ).toBeGreaterThan(0);
+    expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+  });
+  it('does not certify a point while an SVG animation can change its attribute geometry', async () => {
+    const measured = await sample(
+      rectangleSvg(
+        '<rect x="20" y="20" width="40" height="40" fill="black"/>' +
+          '<path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2"><set attributeName="d" to="M 100 100 C 100 100 100 100 100 100" begin="100s"/></path>'
+      )
+    );
+    expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+  });
+  it('does not certify a point from an adopted CSS geometry declaration', async () => {
+    await sample(
+      rectangleSvg(
+        '<rect x="20" y="20" width="40" height="40" fill="black"/><path id="point-paint" d="M 100 100 C 100 100 100 100 100 100" fill="none" stroke="black" stroke-width="2"/>'
+      )
+    );
+    await page.evaluate(() => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(
+        '#point-paint { d:path("M100 100 C100.0002 100 100.0002 100.0002 100 100.0002") }'
+      );
+      document.adoptedStyleSheets = [sheet];
+    });
+    try {
+      const measured = await sampleGeometry(page);
+      expect(
+        await page
+          .locator('#point-paint')
+          .evaluate((element) => (element as SVGGeometryElement).getTotalLength())
+      ).toBeGreaterThan(0);
+      expect(measured.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+    } finally {
+      await page.evaluate(() => {
+        document.adoptedStyleSheets = [];
+      });
+    }
+  });
   it.each(ellipseCases)(
     'bounds $name with actual browser geometry and an independent chord oracle',
     async (entry) => {

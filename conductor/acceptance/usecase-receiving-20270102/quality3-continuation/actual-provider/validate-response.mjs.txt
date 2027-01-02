@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { parseWorkerResponse, assertAllowedPath } from '/tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts';
+const base = '/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12';
+const hash = value => createHash('sha256').update(value).digest('hex');
+const bytes = readFileSync(base + '/input-request.json');
+assert.equal(hash(bytes), '8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c');
+const request = JSON.parse(bytes);
+assert.equal(request.currentFiles.length, 62);
+assert.equal(request.diagramId, 'usecase'); assert.equal(request.stage, 'quality');
+const responseBytes = readFileSync(base + '/response.json');
+const raw = JSON.parse(responseBytes);
+assert.deepEqual(Object.keys(raw).sort(), ['files', 'summary']);
+const response = parseWorkerResponse(raw);
+assert.equal(response.files.length, 2);
+assert.equal(new Set(response.files.map(file => file.path)).size, 2);
+for (const file of response.files) {
+  assert.deepEqual(Object.keys(file).sort(), ['content', 'path', 'previousSha256']);
+  assertAllowedPath(request.diagramId, request.stage, file.path, true);
+  const before = request.currentFiles.find(entry => entry.path === file.path);
+  assert.ok(before); assert.equal(before.sha256, file.previousSha256);
+  assert.equal(hash(before.content), file.previousSha256);
+  assert.equal(hash(readFileSync('/workspace/scratch/da2dcf43800f/mermaid-integrator/' + file.path)), file.previousSha256);
+  assert.equal(readFileSync(base + '/proposed-files/' + file.path, 'utf8'), file.content);
+  assert.notEqual(file.content, before.content);
+}
+console.log(JSON.stringify({ scope: 'Pure native response/path/preimage validation for the fresh request3 envelope; no controller or application', passed: true, inputSha256: hash(bytes), responseSha256: hash(responseBytes), fileCount: response.files.length, responseConsumed: false, nativeAcceptance: false }, null, 2));

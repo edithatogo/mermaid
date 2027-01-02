@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as original from '/tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/browser-core.ts';
+import * as candidate from './skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts';
+import { auditGeometry } from './skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const evidence = path.join(root, 'evidence');
+const retained = '/tmp/mermaid-quality-timeout-profile-53280807623';
+const manifest = JSON.parse(readFileSync(path.join(retained, 'diagnostic-manifest.json'), 'utf8'));
+const fixture = manifest.browser.fixtures[0];
+const hash = (text: string) => createHash('sha256').update(text).digest('hex');
+const record: Record<string, unknown> = {
+  sourceCommit: '7e7281deb54c42befae81e3c0e4cdb0dd42f7823',
+  nativeCaptureRun: 53280807623,
+  startedAt: new Date().toISOString(),
+  scope: 'Retained production SVG sampler comparison only; no renderer, controller or production acceptance',
+};
+const browser = await candidate.launchBrowser();
+record.browserVersion = browser.version();
+const cases: Record<string, unknown>[] = [];
+try {
+  for (const look of ['classic', 'handDrawn']) {
+    const svg = readFileSync(path.join(retained, `02-system-boundaries_${look}_default.svg`), 'utf8');
+    const outputs = [];
+    for (const [name, runtime] of [['before', original], ['after', candidate]] as const) {
+      const server = await runtime.createBrowserServer(root);
+      await server.listen();
+      const address = server.httpServer!.address();
+      assert(address && typeof address !== 'string');
+      const page = await browser.newPage({ viewport: { width: 1600, height: 1200 }, deviceScaleFactor: 1 });
+      try {
+        await page.goto(`http://127.0.0.1:${address.port}/__conductor__/index.html`);
+        await page.locator('#fixture').evaluate((element, markup) => { element.innerHTML = markup; }, svg);
+        await page.evaluate('document.fonts.ready');
+        const paintBefore = await page.locator('#fixture').innerHTML();
+        const sampled = await runtime.sampleGeometry(page, manifest.browser.geometry);
+        const paintAfter = await page.locator('#fixture').innerHTML();
+        assert.equal(paintAfter, paintBefore, 'Sampling must not change native SVG paint');
+        const diagnostics = auditGeometry(sampled, fixture);
+        const file = `${look}-${name}-sample.json`;
+        writeFileSync(path.join(evidence, file), JSON.stringify(sampled, null, 2) + '\n');
+        outputs.push({ name, sampled, diagnostics, svgDomSha256: hash(paintAfter), file });
+      } finally {
+        await page.close();
+        await server.close();
+      }
+    }
+    const [before, after] = outputs;
+    assert.equal(before.svgDomSha256, after.svgDomSha256);
+    assert.deepEqual(after.diagnostics, []);
+    assert.equal(before.diagnostics.length, look === 'classic' ? 0 : 2);
+    const oldParts = before.sampled.nodes.flatMap((node) => node.parts ?? []);
+    const newParts = after.sampled.nodes.flatMap((node) => node.parts ?? []);
+    for (const part of oldParts) assert.deepEqual(newParts.find((other) => other.id === part.id), part);
+    const added = newParts.filter((part) => !oldParts.some((old) => old.id === part.id));
+    assert.equal(added.length, look === 'classic' ? 0 : 4);
+    for (const part of added) {
+      assert.equal(part.kind, 'stroke');
+      assert.equal(part.points.length, 2);
+      assert.deepEqual(part.points[0], part.points[1]);
+      assert(part.strokeWidthPx! > 0 && part.approximationErrorPx > 0);
+    }
+    cases.push({ look, fixture: fixture.id, svgSha256: hash(svg), svgDomSha256: after.svgDomSha256,
+      originalDiagnostics: before.diagnostics, candidateDiagnostics: after.diagnostics,
+      unchangedExistingParts: oldParts.length, retainedPointStrokes: added.length,
+      samples: outputs.map(({ name, file }) => ({ name, file })) });
+  }
+  record.status = 'pass';
+} catch (error) {
+  record.status = 'fail';
+  record.error = error instanceof Error ? { message: error.message, stack: error.stack } : String(error);
+  process.exitCode = 1;
+} finally {
+  await browser.close();
+  record.completedAt = new Date().toISOString();
+  record.cases = cases;
+  writeFileSync(path.join(evidence, 'retained-svg-sampling.json'), JSON.stringify(record, null, 2) + '\n');
+  process.stdout.write(JSON.stringify(record, null, 2) + '\n');
+}

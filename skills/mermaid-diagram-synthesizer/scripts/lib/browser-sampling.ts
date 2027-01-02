@@ -485,6 +485,131 @@ export function sampleGeometry(
       error,
     };
   };
+  // A computed path can round a real curve to a point. Only static attribute
+  // geometry with an independently exact point subpath may use the round-cap
+  // disk representation. Ambiguous CSS/animation provenance remains unsupported.
+  const attributeGeometryIsAuthoritative = (element: SVGPathElement) => {
+    if (
+      element.getRootNode() !== document ||
+      element.style.getPropertyValue('d') ||
+      element.style.getPropertyValue('all') ||
+      document.getAnimations().length !== 0 ||
+      document.querySelector('animate,animateMotion,animateTransform,set,discard')
+    ) {
+      return false;
+    }
+    const visited = new Set<CSSStyleSheet>();
+    const inspectRules = (rules: CSSRuleList): boolean => {
+      for (const rule of rules) {
+        if (rule instanceof CSSImportRule) {
+          if (!rule.styleSheet || !inspectSheet(rule.styleSheet)) {
+            return false;
+          }
+          continue;
+        }
+        const nested = rule as CSSRule & {
+          style?: CSSStyleDeclaration;
+          cssRules?: CSSRuleList;
+        };
+        if (
+          nested.style &&
+          (!(nested.style instanceof CSSStyleDeclaration) ||
+            nested.style.getPropertyValue('d') ||
+            nested.style.getPropertyValue('all'))
+        ) {
+          return false;
+        }
+        if (nested.cssRules) {
+          if (!inspectRules(nested.cssRules)) {
+            return false;
+          }
+        } else if (
+          !nested.style &&
+          rule.type !== CSSRule.CHARSET_RULE &&
+          rule.type !== CSSRule.NAMESPACE_RULE
+        ) {
+          return false;
+        }
+      }
+      return true;
+    };
+    const inspectSheet = (sheet: CSSStyleSheet): boolean => {
+      if (visited.has(sheet)) {
+        return true;
+      }
+      visited.add(sheet);
+      return inspectRules(sheet.cssRules);
+    };
+    try {
+      // A pending or unreadable sheet cannot provide a negative CSS certificate.
+      for (const source of document.querySelectorAll('style,link[rel~="stylesheet"]')) {
+        const sheet = (source as HTMLStyleElement | HTMLLinkElement).sheet;
+        if (!sheet || !inspectSheet(sheet)) {
+          return false;
+        }
+      }
+      return [...document.styleSheets, ...document.adoptedStyleSheets].every(inspectSheet);
+    } catch {
+      return false;
+    }
+  };
+  const nativePointStroke = (
+    element: SVGPathElement,
+    subpathIndex: number,
+    computedCount: number,
+    computedPath: string,
+    computedPoint: { x: number; y: number },
+    error: number
+  ) => {
+    if (!attributeGeometryIsAuthoritative(element)) {
+      return undefined;
+    }
+    const authored = element.getAttribute('d') ?? '';
+    if (!/^\s*M/.test(authored) || authored.includes('m')) {
+      return undefined;
+    }
+    const subpaths = authored.match(/M[^M]*/g) ?? [];
+    const source = subpaths[subpathIndex];
+    if (subpaths.length !== computedCount || !source) {
+      return undefined;
+    }
+    // This bounded form is the actual open Rough.js point stroke. Do not infer
+    // other command families, fills or merely rounded coincident control points.
+    const tokens = source.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
+    const computedTokens =
+      computedPath.match(/[A-DF-Za-df-z]|[+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?/g) ?? [];
+    if (
+      tokens.length !== 10 ||
+      tokens[0] !== 'M' ||
+      tokens[3] !== 'C' ||
+      computedTokens.length !== 10 ||
+      computedTokens[0] !== 'M' ||
+      computedTokens[3] !== 'C'
+    ) {
+      return undefined;
+    }
+    const coordinates = [tokens[1], tokens[2], ...tokens.slice(4)].map(Number);
+    if (
+      !coordinates.every(Number.isFinite) ||
+      !coordinates.every((coordinate, index) => coordinate === coordinates[index % 2])
+    ) {
+      return undefined;
+    }
+    const native = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    native.setAttribute('d', source);
+    if (native.getTotalLength() !== 0) {
+      return undefined;
+    }
+    const center = transform(element, [native.getPointAtLength(0)])[0];
+    if (
+      !Number.isFinite(center.x) ||
+      !Number.isFinite(center.y) ||
+      Math.hypot(center.x - computedPoint.x, center.y - computedPoint.y) > error
+    ) {
+      return undefined;
+    }
+    return center;
+  };
   const sampleOutline = (node: Element, id: string, containerSelector: string) => {
     const selected = node.matches(selectors.shapeSelector)
       ? node
@@ -738,10 +863,19 @@ export function sampleGeometry(
             points = points.slice(0, -1);
           }
           if (points.length < 2) {
-            unsupported.push(
-              `Composite ${id} computed path collapsed to a point; native paint cannot be certified.`
-            );
-            continue;
+            const center =
+              !filled && stroked && points.length === 1 && path && element instanceof SVGPathElement
+                ? nativePointStroke(element, subpath, geometries.length, path, points[0], error)
+                : undefined;
+            if (!center) {
+              unsupported.push(
+                `Composite ${id} computed path collapsed to a point; native paint cannot be certified.`
+              );
+              continue;
+            }
+            // The existing solid round-stroke capsule with coincident endpoints
+            // is the real disk (SVG 2 painting#LineCaps), not empty geometry.
+            points = [center, center];
           }
         } else if (sharpRectangle) {
           // getBBox resolves actual CSS geometry. For an unrounded rect only,

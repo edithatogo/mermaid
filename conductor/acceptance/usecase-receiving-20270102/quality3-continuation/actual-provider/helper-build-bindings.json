@@ -1,0 +1,27 @@
+{
+  "scope": "Extracted exact native intersection/helper declarations bundled only for isolated retained-SVG differential checks; not a Mermaid release build",
+  "esbuildVersion": "0.28.2",
+  "records": [
+    {
+      "name": "reference",
+      "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sourceSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+      "fragmentSha256": "b9d130d28584fc22176063dca8bd58fda636e6d473a8265a5e777219b390d79b",
+      "helperSha256": "171e5708039f7e5f58a38011bba2b313dbf158ccdeaf3254c5f1998c4ba471fd"
+    },
+    {
+      "name": "before",
+      "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sourceSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "fragmentSha256": "c056dce7592c1bb154d2c492155d88d9323748c9599f2d4564b308b613c246d8",
+      "helperSha256": "1c79cce30baf2218e317ec6def5aae12901d49eb9d0393341edc05d2edf70d75"
+    },
+    {
+      "name": "after",
+      "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "sourceSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "fragmentSha256": "d0c5842bba3619c575fc48aaad2275a92746a7cd82c7be9c65752ffd4d213e6d",
+      "helperSha256": "c94f8dbd93dfd6937f2ccf67a44287e50b29fe0ac22b6d8c222a2fd0a8666d13"
+    }
+  ]
+}

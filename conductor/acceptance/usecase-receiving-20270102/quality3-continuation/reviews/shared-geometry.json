@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2027-01-02T10:52:37.233067+00:00",
+  "reviewer": "/root/upstream_feedback",
+  "role": "Independent new-adapter correctness/provenance/paint review; reviewer authored earlier baseline sampler repair, not this four-file delta.",
+  "baselineCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "scope": "Source-only review, retained receipts and JSON comparisons; no browser rerun, source edit or publication.",
+  "decision": "PASS for scoped four-file delta. Minor documentation precision finding resolved in final SKILL hash. No production acceptance approval.",
+  "manifestSha256": "c67290cb24c379768b6444759357e4445d423f29e467e7634af75b3e2ee43a22",
+  "bindings": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "preimageSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "proposedSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+      "bytes": 86452
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "preimageSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+      "proposedSha256": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+      "bytes": 46222
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+      "preimageSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+      "proposedSha256": "6eb2853df1f51fe16f1de556b83d172bca34b26faa04e683be9d9cfa306d4dfa",
+      "bytes": 10817
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+      "preimageSha256": "a0f0029b8b89879645df0cf81d31863d6ef0641730d2c678877c3dfb8fba43a0",
+      "proposedSha256": "6382d7c7af7515996d22a81bd05fc619c1dd787dc3d5e2b8e8b10ef3435dddba",
+      "bytes": 15430
+    }
+  ],
+  "receipts": [
+    {
+      "name": "red.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/red.json",
+      "sha256": "08d74fd5d471ad1cbdf9a1d5c682c4f498fec0558c77ba77520515a0eb9f48b5",
+      "bytes": 2319
+    },
+    {
+      "name": "red.results.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/red.results.json",
+      "sha256": "eb881f70602a9b221e934942dee80b6891724ec523e7a19c684318b3750145c1",
+      "bytes": 34160
+    },
+    {
+      "name": "green.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/green.json",
+      "sha256": "c9d95f847385c33f90f802251dac08b889b529428abddd0e7c99158b2ddd0a1c",
+      "bytes": 2321
+    },
+    {
+      "name": "green.results.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/green.results.json",
+      "sha256": "c851a7c45892a665a1d3ace283f31a7bc439a0bf9f9b55da64d453ad2f88f488",
+      "bytes": 33486
+    },
+    {
+      "name": "full-regressions.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/full-regressions.json",
+      "sha256": "ea563fb65a1dae131cf695d9671c30d7c7bf264d104e8b8b8444f9b88c5ecc5f",
+      "bytes": 2301
+    },
+    {
+      "name": "full-regressions.results.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/full-regressions.results.json",
+      "sha256": "64c29a295e6523a35593073cbe52d0e171d43ee90f7d85de3daa8dd5eb8cae55",
+      "bytes": 47964
+    },
+    {
+      "name": "typecheck.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/typecheck.json",
+      "sha256": "2b8a26d22d0ef9b77f12f650c44fb3f881920816b6fedfc71914c51eef6447a0",
+      "bytes": 2072
+    },
+    {
+      "name": "format.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/format.json",
+      "sha256": "cc732eea0de46d33fdadbe16893a9661efc903223f11938313bb8665a86adcd6",
+      "bytes": 2157
+    },
+    {
+      "name": "retained-svg-sampling.json",
+      "originalPath": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/retained-svg-sampling.json",
+      "sha256": "874baa0d4b755173a9dda2307419e1cfddaa3bdafb27cbed84e8ec1ef235bc4c",
+      "bytes": 2122
+    }
+  ],
+  "verifiedFullTests": {
+    "passed": 132,
+    "failed": 0,
+    "skippedOrPending": 0,
+    "todo": 0,
+    "sourceHashMatch": true
+  },
+  "windingTestUnchanged": {
+    "sha256": "4d583fbfc91f19578e13c84ebe7fc970cf8526a1ad14d8060d04307c228a71b4",
+    "byteIdentical": true
+  },
+  "sourceAssessment": {
+    "strokeOnly": true,
+    "exactOpenAuthoredMC": true,
+    "nativeUnroundedZeroLengthAndFiniteCenter": true,
+    "sourceCountIndexBinding": true,
+    "centerWithinExistingError": true,
+    "existingPrecisionGateStillRuns": true,
+    "allReturnedAnimationsRejected": true,
+    "svgAnimationAndSetRejected": true,
+    "inlineDOrAllRejected": true,
+    "documentAdoptedImportedNestedSheetsInspected": true,
+    "pendingUnreadableUnknownLeafProvenanceFailsClosed": true,
+    "paintRetainedAsTwoPointPositiveRadiusCapsule": true,
+    "noProductionDOMMutation": true,
+    "noGateOrThresholdChanges": true
+  },
+  "sampleComparisons": [
+    {
+      "look": "classic",
+      "priorParts": 28,
+      "newParts": 28,
+      "existingPartsEqual": true,
+      "addedIds": [],
+      "addedPositiveStrokeWidthAndError": true,
+      "otherFieldsEqual": {
+        "viewBox": true,
+        "viewport": true,
+        "labels": true,
+        "edges": true,
+        "pageBackground": true,
+        "svgBackground": true
+      },
+      "nodeMetadataEqual": true,
+      "sampleHashes": {
+        "before": "ca250da5f509d12a7a22b728aa448d41ec64169a6a41c239e4d160555c30beb7",
+        "after": "ca250da5f509d12a7a22b728aa448d41ec64169a6a41c239e4d160555c30beb7"
+      }
+    },
+    {
+      "look": "handDrawn",
+      "priorParts": 88,
+      "newParts": 92,
+      "existingPartsEqual": true,
+      "addedIds": [
+        "Customer-2-8-stroke",
+        "Customer-2-9-stroke",
+        "Support-2-8-stroke",
+        "Support-2-9-stroke"
+      ],
+      "addedPositiveStrokeWidthAndError": true,
+      "otherFieldsEqual": {
+        "viewBox": true,
+        "viewport": true,
+        "labels": true,
+        "edges": true,
+        "pageBackground": true,
+        "svgBackground": true
+      },
+      "nodeMetadataEqual": true,
+      "sampleHashes": {
+        "before": "40395555eb877a39cb4f6be287e310e88c52aaccae5d5f23855992e784671f74",
+        "after": "56b3e75f5d14815331d589d2b90c5ccbead17b0aedf46179591ad548bdc2563d"
+      }
+    }
+  ],
+  "openFindings": [],
+  "resolvedFinding": {
+    "severity": "minor",
+    "file": "skills/mermaid-diagram-synthesizer/SKILL.md",
+    "issue": "Generic zero-length round-cap statement needed move-only exclusion.",
+    "resolution": "Final text requires a drawing command and visible positive-width stroke.",
+    "finalSha256": "6382d7c7af7515996d22a81bd05fc619c1dd787dc3d5e2b8e8b10ef3435dddba",
+    "codeImpact": "None; tested sampler and suites unchanged.",
+    "primarySource": "https://www.w3.org/TR/SVG/painting.html#LineCaps"
+  },
+  "limits": [
+    "Selected RED/GREEN runs intentionally filter unrelated tests; only the unfiltered 132-test result is full-suite evidence.",
+    "Initial GREEN used intermediate sampler 474c0a71; final full tests/types/format bind final c8dc0a52.",
+    "Formatter receipt covers sampler and composite tests only; documentation was reviewed semantically.",
+    "Import/unreadable/unknown-rule and paused/filling-animation rejection branches were reviewed statically; new named browser tests cover direct/nested/adopted CSS and SVG set exclusions.",
+    "Retained-SVG receipt is a no-render comparison, not the complete 56-cell native quality gate or all 39 task qualification.",
+    "Root performs receiving; rebind review if files change."
+  ],
+  "productionAcceptance": false
+}

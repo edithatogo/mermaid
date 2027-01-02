@@ -1,0 +1,20 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const prettier = require('/tmp/mermaid-local-continuation-26e60/node_modules/prettier');
+const base = __dirname;
+const canonical = '/workspace/scratch/da2dcf43800f/mermaid-integrator';
+(async () => {
+  const records = [];
+  for (const name of ['usecasePaintGeometry.ts', 'usecaseAttachments.ts', 'usecasePaintGeometry.spec.ts']) {
+    const relative = 'packages/mermaid/src/diagrams/usecase/' + name;
+    const filename = path.join(base, 'source-overlay', relative);
+    const before = fs.readFileSync(filename, 'utf8');
+    const config = await prettier.resolveConfig(path.join(canonical, relative));
+    const after = await prettier.format(before, { ...config, filepath: path.join(canonical, relative) });
+    fs.writeFileSync(filename, after);
+    records.push({ path: relative, beforeSha256: crypto.createHash('sha256').update(before).digest('hex'), afterSha256: crypto.createHash('sha256').update(after).digest('hex'), changed: before !== after });
+  }
+  fs.writeFileSync(path.join(base, 'formatting.json'), JSON.stringify({ prettierVersion: prettier.version, records }, null, 2) + '\n');
+  console.log(JSON.stringify(records, null, 2));
+})().catch(error => { console.error(error); process.exitCode = 1; });

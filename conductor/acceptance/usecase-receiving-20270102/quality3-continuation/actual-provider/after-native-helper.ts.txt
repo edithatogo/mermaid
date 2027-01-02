@@ -1,0 +1,285 @@
+import { color as parseColor } from 'd3';
+const transformPoint = (matrix: DOMMatrix, point: Point): Point => ({
+  x: matrix.a * point.x + matrix.c * point.y + matrix.e,
+  y: matrix.b * point.x + matrix.d * point.y + matrix.f,
+});
+
+const visibleGlyphElement = (element: SVGGeometryElement, owner: SVGGElement) => {
+  if (element.closest('defs,clipPath,mask,marker,pattern,symbol')) {
+    return false;
+  }
+  for (
+    let current: Element | null = element;
+    current !== owner.parentElement;
+    current = current?.parentElement ?? null
+  ) {
+    if (!current) {
+      return false;
+    }
+    const style = getComputedStyle(current);
+    if (
+      style.display === 'none' ||
+      style.visibility === 'hidden' ||
+      Number.parseFloat(style.opacity) === 0
+    ) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const hasPaintColor = (paint: string): boolean => {
+  if (paint === 'none') {
+    return false;
+  }
+  const color = parseColor(paint);
+  if (color) {
+    return color.opacity > 0;
+  }
+  // Computed CSS Color 4 functions retain a slash alpha; CSS variables are
+  // already resolved. Paint servers retain their native SVG behavior.
+  const alpha = /\/\s*([+-]?\d*\.?\d+(?:e[+-]?\d+)?%?)\s*\)$/i.exec(paint);
+  return alpha ? Number.parseFloat(alpha[1]) > 0 : true;
+};
+
+const rulesKeepAttributePaths = (rules: CSSRuleList): boolean => {
+  for (const rule of rules) {
+    if (rule.type === CSSRule.IMPORT_RULE) {
+      return false;
+    }
+    let inspected = false;
+    if ('style' in rule) {
+      const declaration = (rule as CSSStyleRule).style;
+      if (declaration.getPropertyValue('d') || declaration.getPropertyValue('all')) {
+        return false;
+      }
+      inspected = true;
+    }
+    if ('cssRules' in rule) {
+      if (!rulesKeepAttributePaths((rule as CSSGroupingRule).cssRules)) {
+        return false;
+      }
+      inspected = true;
+    }
+    if (!inspected) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const documentKeepsAttributePaths = (owner: SVGGElement): boolean => {
+  const ownerDocument = owner.ownerDocument;
+  if (owner.getRootNode() !== ownerDocument) {
+    return false;
+  }
+  try {
+    for (const name of ['animate', 'set']) {
+      if (ownerDocument.getElementsByTagNameNS('http://www.w3.org/2000/svg', name).length) {
+        return false;
+      }
+    }
+    return [...ownerDocument.styleSheets, ...(ownerDocument.adoptedStyleSheets ?? [])].every(
+      (sheet) => rulesKeepAttributePaths(sheet.cssRules)
+    );
+  } catch {
+    return false;
+  }
+};
+
+interface CachedPathSamples {
+  data: string;
+  attribute: string | null;
+  pathLength: string | null;
+  length: number;
+  points: Point[];
+}
+
+// One bounded local-coordinate sample set per live path; no model or transformed
+// geometry is shared. Weak keys release samples with their rendered SVG elements.
+const pathSamples = new WeakMap<SVGGeometryElement, CachedPathSamples>();
+
+const coarsePaintPoints = (
+  element: SVGGeometryElement,
+  style: CSSStyleDeclaration,
+  length: number,
+  count: number,
+  hasSmilAnimation: boolean,
+  attributePaths: boolean
+): Point[] => {
+  const data = element.localName === 'path' ? style.getPropertyValue('d') : '';
+  const reusable =
+    data.startsWith('path(') &&
+    attributePaths &&
+    !element.style.getPropertyValue('d') &&
+    !element.style.getPropertyValue('all') &&
+    !hasSmilAnimation &&
+    typeof element.getAnimations === 'function' &&
+    element.getAnimations().length === 0;
+  if (!reusable) {
+    // An unobservable change must not survive a later return to cacheable geometry.
+    pathSamples.delete(element);
+  }
+  const attribute = element.getAttribute('d');
+  const pathLength = element.getAttribute('pathLength');
+  const cached = reusable ? pathSamples.get(element) : undefined;
+  if (
+    cached &&
+    cached.data === data &&
+    cached.attribute === attribute &&
+    cached.pathLength === pathLength &&
+    cached.length === length &&
+    cached.points.length === count + 1
+  ) {
+    return cached.points;
+  }
+  const step = length / count;
+  const points = Array.from({ length: count + 1 }, (_, index) => {
+    const { x, y } = element.getPointAtLength(index * step);
+    return { x, y };
+  });
+  if (reusable) {
+    pathSamples.set(element, { data, attribute, pathLength, length, points });
+  }
+  return points;
+};
+
+/**
+ * Attach to the nearest actual glyph paint. Native geometry APIs preserve curves, icon
+ * transforms and Rough.js strokes without treating the unpainted label footprint as a body.
+ */
+export const intersectUsecasePaint = (
+  node: Node,
+  owner: SVGGElement,
+  glyph: SVGGElement,
+  point: Point
+): Point => {
+  const ownerMatrix = owner.getScreenCTM();
+  if (!ownerMatrix) {
+    throw new Error('Usecase actor geometry requires an attached SVG node');
+  }
+  let svg = owner.ownerSVGElement;
+  while (svg?.ownerSVGElement) {
+    svg = svg.ownerSVGElement;
+  }
+  const hasSmilAnimation = Boolean(
+    svg?.querySelector('animate,animateMotion,animateTransform,set')
+  );
+  // Computed d and native length can both hide a changed contour. Establish
+  // attribute authority afresh before reusing the existing local path cache.
+  const attributePaths = documentKeepsAttributePaths(owner);
+  const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };
+  let nearest: Point | undefined;
+  let nearestDistance = Number.POSITIVE_INFINITY;
+  for (const element of glyph.querySelectorAll<SVGGeometryElement>(
+    'path,circle,ellipse,rect,line,polyline,polygon'
+  )) {
+    if (!visibleGlyphElement(element, owner)) {
+      continue;
+    }
+    const style = getComputedStyle(element);
+    const filled = hasPaintColor(style.fill) && Number(style.fillOpacity) > 0;
+    const stroked =
+      hasPaintColor(style.stroke) &&
+      Number(style.strokeOpacity) > 0 &&
+      Number.parseFloat(style.strokeWidth) > 0;
+    if (!filled && !stroked) {
+      continue;
+    }
+    const matrix = element.getScreenCTM();
+    if (!matrix) {
+      continue;
+    }
+    const toOwner = ownerMatrix.inverse().multiply(matrix);
+    const toElement = toOwner.inverse();
+    const targetInsideFill = filled && element.isPointInFill(transformPoint(toElement, target));
+    const length = element.getTotalLength();
+    if (!Number.isFinite(length) || length <= 0) {
+      continue;
+    }
+    const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));
+    const step = length / count;
+    const samples = coarsePaintPoints(
+      element,
+      style,
+      length,
+      count,
+      hasSmilAnimation,
+      attributePaths
+    );
+    const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));
+    const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);
+    let bestOffset = 0;
+    let bestDistance = Number.POSITIVE_INFINITY;
+    for (let index = 0; index <= count; index++) {
+      const offset = index * step;
+      const candidateDistance = distance(transformPoint(toOwner, samples[index]));
+      if (candidateDistance < bestDistance) {
+        bestOffset = offset;
+        bestDistance = candidateDistance;
+      }
+    }
+    let low = Math.max(0, bestOffset - step);
+    let high = Math.min(length, bestOffset + step);
+    for (let iteration = 0; iteration < 24; iteration++) {
+      const first = low + (high - low) / 3;
+      const second = high - (high - low) / 3;
+      if (distance(atLength(first)) < distance(atLength(second))) {
+        high = second;
+      } else {
+        low = first;
+      }
+    }
+    const origin = atLength((low + high) / 2);
+    const originDistance = distance(origin);
+    if (originDistance === 0) {
+      return point;
+    }
+    const direction = {
+      x: (target.x - origin.x) / originDistance,
+      y: (target.y - origin.y) / originDistance,
+    };
+    const atDistance = (offset: number) => ({
+      x: origin.x + direction.x * offset,
+      y: origin.y + direction.y * offset,
+    });
+    const painted = (offset: number) => {
+      const local = transformPoint(toElement, atDistance(offset));
+      return (
+        (!targetInsideFill && filled && element.isPointInFill(local)) ||
+        (stroked && element.isPointInStroke(local))
+      );
+    };
+    // A filled contour without a stroke may classify its exact boundary outside.
+    // The contour remains the boundary when the target is inside the fill: expanding
+    // through that interior would mistake an inward miss for an attached terminal.
+    // Only expand toward the target through an actual stroke in that case.
+    let inside = 0;
+    let outside = 1;
+    if (painted(0)) {
+      while (outside < originDistance && painted(outside)) {
+        inside = outside;
+        outside = Math.min(originDistance, outside * 2);
+      }
+      for (let iteration = 0; iteration < 24; iteration++) {
+        const middle = (inside + outside) / 2;
+        if (painted(middle)) {
+          inside = middle;
+        } else {
+          outside = middle;
+        }
+      }
+    }
+    const candidate = atDistance(inside);
+    const candidateDistance = distance(candidate);
+    if (candidateDistance < nearestDistance) {
+      nearest = candidate;
+      nearestDistance = candidateDistance;
+    }
+  }
+  if (!nearest) {
+    throw new Error('Usecase actor has no measurable visible glyph');
+  }
+  return { x: nearest.x + (node.x ?? 0), y: nearest.y + (node.y ?? 0) };
+};
+

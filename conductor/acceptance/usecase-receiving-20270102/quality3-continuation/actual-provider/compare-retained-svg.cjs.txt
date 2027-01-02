@@ -1,0 +1,121 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const { createRequire } = require('node:module');
+const requireHarness = createRequire('/tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/package.json');
+const { chromium } = requireHarness('@playwright/test');
+const base = __dirname;
+const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+const executablePath = '/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell';
+
+(async () => {
+  const browser = await chromium.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
+  const result = { startedAt: new Date().toISOString(), scope: 'Retained production SVG native-helper differential check; not full render or acceptance', browserVersion: browser.version(), cells: [] };
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
+    await page.route('**/*', route => route.abort());
+    result.getPathData = await page.evaluate(() => typeof SVGPathElement.prototype.getPathData);
+    fs.writeFileSync(path.join(base, 'getPathData-observation.json'), JSON.stringify({ observedAt: new Date().toISOString(), type: result.getPathData, browserVersion: result.browserVersion }, null, 2));
+    console.log(JSON.stringify({ event: 'getPathData', type: result.getPathData }));
+    for (const look of ['classic', 'handDrawn']) {
+      const sourceSvg = '02-system-boundaries_' + look + '_default.svg';
+      const svg = fs.readFileSync(path.join(base, sourceSvg), 'utf8');
+      await page.setContent(svg, { waitUntil: 'domcontentloaded' });
+      await page.addScriptTag({ path: path.join(base, 'before-native-helper.js') });
+      await page.addScriptTag({ path: path.join(base, 'after-native-helper.js') });
+      const cell = await page.evaluate((look) => {
+        const svg = document.querySelector('svg'), original = svg.outerHTML;
+        const owners = [...svg.querySelectorAll('[data-node-id]')].filter(owner => ['actor', 'usecase'].includes(owner.getAttribute('data-usecase-kind')));
+        if (owners.length !== 7) throw new Error('Expected both actors and all five usecases');
+        const native = SVGGeometryElement.prototype.getPointAtLength;
+        let calls = 0;
+        SVGGeometryElement.prototype.getPointAtLength = function(offset) { calls++; return native.call(this, offset); };
+        const nodes = [];
+        try {
+          for (const owner of owners) {
+            if (look === 'classic' && owner.getAttribute('data-usecase-kind') !== 'actor') continue;
+            const glyph = owner.querySelector('.usecase-actor-glyph') || owner.querySelector('.label-container');
+            if (!glyph) throw new Error('Missing glyph');
+            const box = glyph.getBBox();
+            const targets = [{ x: box.x - 80, y: box.y + box.height / 2 }, { x: box.x + box.width + 80, y: box.y + box.height / 2 }];
+            const phases = [];
+            for (const [name, fn] of [['before', beforePaint.intersectUsecasePaint], ['after', afterPaint.intersectUsecasePaint]]) {
+              const outputs = [];
+              calls = 0;
+              const start = performance.now();
+              for (let pass = 0; pass < 2; pass++) for (const target of targets) outputs.push(fn({ x: 0, y: 0 }, owner, glyph, target));
+              phases.push({ name, elapsedMs: performance.now() - start, nativePointCalls: calls, outputs });
+            }
+            const maximumDifference = Math.max(...phases[0].outputs.map((point, i) => Math.hypot(point.x - phases[1].outputs[i].x, point.y - phases[1].outputs[i].y)));
+            if (!Number.isFinite(maximumDifference) || maximumDifference !== 0) throw new Error('Contact changed: ' + maximumDifference);
+            nodes.push({ id: owner.getAttribute('data-node-id'), targets, phases, maximumDifference });
+          }
+        } finally { SVGGeometryElement.prototype.getPointAtLength = native; }
+        return { nodes, unchangedPaintSvg: svg.outerHTML === original };
+      }, look);
+      assert.equal(cell.unchangedPaintSvg, true);
+      for (const node of cell.nodes) assert.equal(node.phases[1].nativePointCalls, node.phases[0].nativePointCalls);
+      result.cells.push({ look, sourceSvg, sourceSvgSha256: hash(svg), ...cell });
+      fs.writeFileSync(path.join(base, 'retained-svg-comparison.partial.json'), JSON.stringify(result, null, 2));
+      console.log(JSON.stringify({ event: 'cell', look, nodes: cell.nodes.length, beforeCalls: cell.nodes.reduce((sum,n) => sum+n.phases[0].nativePointCalls,0), afterCalls: cell.nodes.reduce((sum,n) => sum+n.phases[1].nativePointCalls,0) }));
+    }
+    await page.addScriptTag({ path: path.join(base, 'reference-native-helper.js') });
+    result.cssPrecision = await page.evaluate(() => {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'), owner = document.createElementNS(ns, 'g'), glyph = document.createElementNS(ns, 'g'), line = document.createElementNS(ns, 'path');
+      const sheet = document.createElement('style');
+      line.id = 'precision-native-path'; line.setAttribute('d', 'M0 300H300');
+      line.style.cssText = 'fill:none;stroke:black;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round';
+      svg.setAttribute('width', '1000'); svg.setAttribute('height', '400');
+      glyph.append(line); owner.append(glyph); svg.append(owner); document.body.append(svg); document.head.append(sheet);
+      try {
+        const observations = [300, 300.00003, 300.00006, 300.0001].map(y => {
+          line.style.setProperty('d', `path("M0 ${y}H300")`);
+          const length = line.getTotalLength(), point = line.getPointAtLength(length / 2);
+          return { y, computedD: getComputedStyle(line).getPropertyValue('d'), length, midpoint: { x: point.x, y: point.y } };
+        });
+        const first = observations.find(left => observations.some(right => right.computedD === left.computedD && right.length === left.length && right.midpoint.y !== left.midpoint.y));
+        const second = first && observations.find(right => right.computedD === first.computedD && right.length === first.length && right.midpoint.y !== first.midpoint.y);
+        if (!first || !second) throw new Error('Native equal-length CSS geometry collision was not observed');
+        line.style.removeProperty('d');
+        const native = line.getPointAtLength;
+        let calls = 0;
+        line.getPointAtLength = function(offset) { calls++; return native.call(this, offset); };
+        const modes = [];
+        for (const mode of ['inline', 'stylesheet']) {
+          const node = { x: 0, y: 0 }, target = { x: 280, y: 320 };
+          line.style.removeProperty('d'); sheet.textContent = '';
+          beforePaint.intersectUsecasePaint(node, owner, glyph, target);
+          afterPaint.intersectUsecasePaint(node, owner, glyph, target);
+          const samples = [];
+          for (const selection of [first, second]) {
+            const value = `path("M0 ${selection.y}H300")`;
+            if (mode === 'inline') line.style.setProperty('d', value);
+            else sheet.textContent = `#precision-native-path { d: ${value}; }`;
+            const length = line.getTotalLength(), midpoint = line.getPointAtLength(length / 2);
+            const phases = [];
+            for (const [name, fn] of [['reference', referencePaint.intersectUsecasePaint], ['before', beforePaint.intersectUsecasePaint], ['after', afterPaint.intersectUsecasePaint]]) {
+              calls = 0;
+              const point = fn(node, owner, glyph, target);
+              phases.push({ name, point, nativePointCalls: calls });
+            }
+            const maximumDifference = Math.hypot(phases[0].point.x - phases[2].point.x, phases[0].point.y - phases[2].point.y);
+            if (maximumDifference !== 0 || phases[2].nativePointCalls !== phases[0].nativePointCalls || phases[1].nativePointCalls >= phases[0].nativePointCalls) throw new Error('Equal-length CSS change did not demonstrate original reuse and proposed fresh sampling');
+            samples.push({ rawD: line.getAttribute('d'), computedD: getComputedStyle(line).getPropertyValue('d'), pathLength: line.getAttribute('pathLength'), length, midpoint: { x: midpoint.x, y: midpoint.y }, phases, maximumDifference });
+          }
+          if (samples[0].rawD !== samples[1].rawD || samples[0].computedD !== samples[1].computedD || samples[0].pathLength !== samples[1].pathLength || samples[0].length !== samples[1].length || samples[0].midpoint.y === samples[1].midpoint.y) throw new Error('Equal-length CSS collision preconditions changed');
+          modes.push({ mode, samples });
+        }
+        return { observations, modes, passed: true };
+      } finally { sheet.remove(); svg.remove(); }
+    });
+    await page.close();
+    result.passed = true;
+  } catch (error) { result.passed = false; result.error = String(error); throw error;
+  } finally {
+    await browser.close(); result.completedAt = new Date().toISOString();
+    fs.writeFileSync(path.join(base, 'retained-svg-comparison.json'), JSON.stringify(result, null, 2) + '\n');
+    console.log(JSON.stringify({ event: 'complete', passed: result.passed, error: result.error, cssPrecision: result.cssPrecision }));
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/compare-retained-svg.cjs"
+  ],
+  "cwd": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12",
+  "startedAt": "2027-01-02T11:32:33.460535+00:00",
+  "finishedAt": "2027-01-02T11:32:50.545872+00:00",
+  "elapsedSeconds": 17.085338830998808,
+  "exitCode": 0,
+  "timedOut": false,
+  "timeoutSeconds": 120,
+  "killGraceSeconds": 5,
+  "nodeHeapLimitMiB": 512,
+  "scriptSha256": "7924a596f47ab349fb890e55acbb72bcd86bc460dc876af57abc8bb4380e8211",
+  "stdoutSha256": "067be8cc779415bc2118d1f98deed15b527ba95353796d3ad674a8c09bbc1fc0",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "One browser window; retained production SVG differential helper checks, not native acceptance"
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2027-01-02T11:45:53.325530+00:00",
+  "reviewer": "/root/upstream_feedback",
+  "role": "Independent Role2 performance/native geometry and gate integrity",
+  "status": "PASS_WITH_LIMITS_SOURCE_AND_DIAGNOSTICS",
+  "scope": "Read-only exact request3 two-file source and retained-receipt review, plus separate root-authored CodeQL branch-filter check. No reviewer source authoring, runtime test, browser, provider or remote execution.",
+  "canonicalHead": "31b7a215509199064f49803b55b1a4914423dfb8",
+  "requestId": "49cadf125b2c4371bb46d8afc7f57d3b",
+  "requestSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+  "responsePath": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/response.json",
+  "responseSha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+  "responseBytes": 27875,
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "previousSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+      "contentSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+      "bytes": 17598
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+      "previousSha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+      "contentSha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d",
+      "bytes": 8629
+    }
+  ],
+  "checks": [
+    {
+      "id": "scope",
+      "status": "PASS",
+      "evidence": "Exact two-file response and preimages within the fresh 62-file request."
+    },
+    {
+      "id": "preservation",
+      "status": "PASS",
+      "evidence": "External WeakMap, all key fields, native length read, sample copying, deletion/invalidation and callers preserved; all eleven prior test bodies byte-identical."
+    },
+    {
+      "id": "authority",
+      "status": "PASS",
+      "evidence": "Fresh conservative attribute-authority check gates existing reuse; unproven CSS/animation/shadow/style cases use fresh sampling."
+    },
+    {
+      "id": "geometry",
+      "status": "PASS",
+      "evidence": "No glyph/path/paint or attachment/caption rewrite; native sampling/refinement and acceptance thresholds unchanged."
+    },
+    {
+      "id": "tdd",
+      "status": "PASS",
+      "evidence": "Two analytic RED2 nearest-region failures on original b61b4241; original eleven cases pass. Guarded source passes13/13 geometry and58/58 focused tests."
+    },
+    {
+      "id": "native",
+      "status": "PASS",
+      "evidence": "Actual equal-key/equal-length CSS midpoint collision; guarded/reference fresh calls450 versus external cache49. All36 retained production contacts, DOM and query counts preserved."
+    },
+    {
+      "id": "binding",
+      "status": "PASS",
+      "evidence": "Exact source fragments, TypeScript entries, helper bundles, comparison script and final focused unit log hashes verified."
+    },
+    {
+      "id": "gates",
+      "status": "PASS",
+      "evidence": "No fixture, security corpus, budget, workflow/task binding or dependency changes in the provider response."
+    }
+  ],
+  "completionRecord": {
+    "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/completion-provenance.json",
+    "sha256": "84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04",
+    "completionUtc": "2027-01-02T11:41:53.272808+00:00",
+    "responseAndRequestHashesMatch": true,
+    "scope": "Observed and hash-bound completion record; separate full provenance/receiving review remains root-owned."
+  },
+  "analyticEvidence": {
+    "firstRedAttempt": "Missing prebuilt Jison transformer; setup failure only, not TDD RED.",
+    "discriminatingRed": "Two intended failures; x75.64460995300564 versus expected59.31207164209752; eleven old cases pass.",
+    "focusedGreen": {
+      "geometryPassed": 13,
+      "relatedPassed": 58,
+      "files": 4,
+      "elapsedSeconds": 20.182354901000508,
+      "heapMiB": 768,
+      "exitCode": 0
+    }
+  },
+  "nativeEvidence": {
+    "browserVersion": "159.0.8154.6",
+    "receipt": {
+      "command": [
+        "node",
+        "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/compare-retained-svg.cjs"
+      ],
+      "cwd": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12",
+      "startedAt": "2027-01-02T11:32:33.460535+00:00",
+      "finishedAt": "2027-01-02T11:32:50.545872+00:00",
+      "elapsedSeconds": 17.085338830998808,
+      "exitCode": 0,
+      "timedOut": false,
+      "timeoutSeconds": 120,
+      "killGraceSeconds": 5,
+      "nodeHeapLimitMiB": 512,
+      "scriptSha256": "7924a596f47ab349fb890e55acbb72bcd86bc460dc876af57abc8bb4380e8211",
+      "stdoutSha256": "067be8cc779415bc2118d1f98deed15b527ba95353796d3ad674a8c09bbc1fc0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "One browser window; retained production SVG differential helper checks, not native acceptance"
+    },
+    "bindings": {
+      "scope": "Extracted exact native intersection/helper declarations bundled only for isolated retained-SVG differential checks; not a Mermaid release build",
+      "esbuildVersion": "0.28.2",
+      "records": [
+        {
+          "name": "reference",
+          "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+          "sourceSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+          "fragmentSha256": "b9d130d28584fc22176063dca8bd58fda636e6d473a8265a5e777219b390d79b",
+          "helperSha256": "171e5708039f7e5f58a38011bba2b313dbf158ccdeaf3254c5f1998c4ba471fd"
+        },
+        {
+          "name": "before",
+          "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+          "sourceSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+          "fragmentSha256": "c056dce7592c1bb154d2c492155d88d9323748c9599f2d4564b308b613c246d8",
+          "helperSha256": "1c79cce30baf2218e317ec6def5aae12901d49eb9d0393341edc05d2edf70d75"
+        },
+        {
+          "name": "after",
+          "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+          "sourceSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+          "fragmentSha256": "d0c5842bba3619c575fc48aaad2275a92746a7cd82c7be9c65752ffd4d213e6d",
+          "helperSha256": "c94f8dbd93dfd6937f2ccf67a44287e50b29fe0ac22b6d8c222a2fd0a8666d13"
+        }
+      ]
+    },
+    "cells": [
+      {
+        "look": "classic",
+        "sourceSvgSha256": "8939bd423d6f67c0458cbc8cf5b200eefae542e61df85b5b3f7869e26da31849",
+        "contacts": 8,
+        "allContactsAndNodeCountsExact": true,
+        "svgUnchanged": true,
+        "totals": {
+          "external": {
+            "nativePointCalls": 874,
+            "elapsedMs": 433.1000000014901
+          },
+          "guarded": {
+            "nativePointCalls": 874,
+            "elapsedMs": 659.2999999970198
+          }
+        }
+      },
+      {
+        "look": "handDrawn",
+        "sourceSvgSha256": "cf58dd51a5a3e64c600c31b9b7891aa212118443edeea2bca8d75405eb5db54d",
+        "contacts": 28,
+        "allContactsAndNodeCountsExact": true,
+        "svgUnchanged": true,
+        "totals": {
+          "external": {
+            "nativePointCalls": 16353,
+            "elapsedMs": 6008.899999991059
+          },
+          "guarded": {
+            "nativePointCalls": 16353,
+            "elapsedMs": 5924.000000014901
+          }
+        }
+      }
+    ],
+    "cssPrecision": {
+      "observations": [
+        {
+          "y": 300,
+          "computedD": "path(\"M 0 300 H 300\")",
+          "length": 300,
+          "midpoint": {
+            "x": 150,
+            "y": 300
+          }
+        },
+        {
+          "y": 300.00003,
+          "computedD": "path(\"M 0 300 H 300\")",
+          "length": 300,
+          "midpoint": {
+            "x": 150,
+            "y": 300.0000305175781
+          }
+        },
+        {
+          "y": 300.00006,
+          "computedD": "path(\"M 0 300 H 300\")",
+          "length": 300,
+          "midpoint": {
+            "x": 150,
+            "y": 300.00006103515625
+          }
+        },
+        {
+          "y": 300.0001,
+          "computedD": "path(\"M 0 300 H 300\")",
+          "length": 300,
+          "midpoint": {
+            "x": 150,
+            "y": 300.0000915527344
+          }
+        }
+      ],
+      "modes": [
+        {
+          "mode": "inline",
+          "samples": [
+            {
+              "rawD": "M0 300H300",
+              "computedD": "path(\"M 0 300 H 300\")",
+              "pathLength": null,
+              "length": 300,
+              "midpoint": {
+                "x": 150,
+                "y": 300
+              },
+              "phases": [
+                {
+                  "name": "reference",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00001525878906
+                  },
+                  "nativePointCalls": 450
+                },
+                {
+                  "name": "before",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00001525878906
+                  },
+                  "nativePointCalls": 49
+                },
+                {
+                  "name": "after",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00001525878906
+                  },
+                  "nativePointCalls": 450
+                }
+              ],
+              "maximumDifference": 0
+            },
+            {
+              "rawD": "M0 300H300",
+              "computedD": "path(\"M 0 300 H 300\")",
+              "pathLength": null,
+              "length": 300,
+              "midpoint": {
+                "x": 150,
+                "y": 300.0000305175781
+              },
+              "phases": [
+                {
+                  "name": "reference",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00004571676254
+                  },
+                  "nativePointCalls": 450
+                },
+                {
+                  "name": "before",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00004571676254
+                  },
+                  "nativePointCalls": 49
+                },
+                {
+                  "name": "after",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00004571676254
+                  },
+                  "nativePointCalls": 450
+                }
+              ],
+              "maximumDifference": 0
+            }
+          ]
+        },
+        {
+          "mode": "stylesheet",
+          "samples": [
+            {
+              "rawD": "M0 300H300",
+              "computedD": "path(\"M 0 300 H 300\")",
+              "pathLength": null,
+              "length": 300,
+              "midpoint": {
+                "x": 150,
+                "y": 300
+              },
+              "phases": [
+                {
+                  "name": "reference",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00001525878906
+                  },
+                  "nativePointCalls": 450
+                },
+                {
+                  "name": "before",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00001525878906
+                  },
+                  "nativePointCalls": 49
+                },
+                {
+                  "name": "after",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00001525878906
+                  },
+                  "nativePointCalls": 450
+                }
+              ],
+              "maximumDifference": 0
+            },
+            {
+              "rawD": "M0 300H300",
+              "computedD": "path(\"M 0 300 H 300\")",
+              "pathLength": null,
+              "length": 300,
+              "midpoint": {
+                "x": 150,
+                "y": 300.0000305175781
+              },
+              "phases": [
+                {
+                  "name": "reference",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00004571676254
+                  },
+                  "nativePointCalls": 450
+                },
+                {
+                  "name": "before",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00004571676254
+                  },
+                  "nativePointCalls": 49
+                },
+                {
+                  "name": "after",
+                  "point": {
+                    "x": 280,
+                    "y": 301.00004571676254
+                  },
+                  "nativePointCalls": 450
+                }
+              ],
+              "maximumDifference": 0
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    "limitation": "The native horizontal contacts match in all phases. Native controls establish the hidden-key premise and fresh sampling, not the large nearest-region error from analytic fixtures."
+  },
+  "codeqlAddendum": {
+    "status": "PASS_BOUNDED_STATIC_CHECK",
+    "path": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/.github/workflows/codeql.yml",
+    "baseCommit": "31b7a215509199064f49803b55b1a4914423dfb8",
+    "previousSha256": "e2fefceb711ab08dc7824a17a500993f05a7c01200f9f9d8da63018a34d0de62",
+    "contentSha256": "08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91",
+    "changedLines": [
+      {
+        "line": 5,
+        "before": "    branches: [develop]",
+        "after": "    branches: [develop, 'conductor/production-completion-*', 'conductor/mermaid-plan-*']"
+      },
+      {
+        "line": 8,
+        "before": "    branches: [develop]",
+        "after": "    branches: [develop, 'conductor/mermaid-plan-*']"
+      }
+    ],
+    "assessment": "Only two event branch-filter lines change. Existing develop coverage is retained; current Conductor source push and intended Mermaid plan push/PR bases are admitted. Analyzer languages javascript/actions, permissions, action pins, steps, config reference, concurrency and dependencies are byte-identical. No execution or findings-closure claim."
+  },
+  "receiptIndex": [
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.receipt.json",
+      "sha256": "7d3cefe570d258a37e8e15369d9cc100ee400d725327a6bb9df595400de35c9e",
+      "bytes": 1350
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red.stderr.log",
+      "sha256": "228fedd943ddcd3d351f11b0cb56deac844977f6fee05accbb18b49c4244c468",
+      "bytes": 1865
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.receipt.json",
+      "sha256": "5669a09786e134a5f24a82073cc8024ee210093aae36c56ca3214a4431155671",
+      "bytes": 1349
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-red2.stderr.log",
+      "sha256": "6a1d54bf04a710d726fd97b748ff5396eb7e58b7dc26d08aa560c5d5ef9f1243",
+      "bytes": 1167
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/css-authority-green.receipt.json",
+      "sha256": "f9f376ae618d0821ed9bd3a8a6cc5ed453d2ed39c0e420d076bb035645640f06",
+      "bytes": 1349
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.receipt.json",
+      "sha256": "241ec6ac20d5052b204b214f9f9bfc4a93145cf7426b12dc3a7cba1d539b747f",
+      "bytes": 1314
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/final-paint-unit.stdout.log",
+      "sha256": "20aab48431239a2a1893bc53259a7c03cfb6ff25ca92efc61e26a66023eba11c",
+      "bytes": 12383
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.json",
+      "sha256": "58580a903f48da5c6aeb1f3251d6f3d5f031bb694183a17eb471ee3146661f41",
+      "bytes": 21030
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/retained-svg-comparison.receipt.json",
+      "sha256": "33357ad49206b94ef80ee6c467197c7ffae4adc33ae440be74a7db4df60fc4bc",
+      "bytes": 820
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/helper-build-bindings.json",
+      "sha256": "57bb8a5fb9cbcd447346fafa1eaab3fa556660f4fe604d1cb522c2a362eb383f",
+      "bytes": 1391
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/compare-retained-svg.cjs",
+      "sha256": "7924a596f47ab349fb890e55acbb72bcd86bc460dc876af57abc8bb4380e8211",
+      "bytes": 9440
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/guard-integration.json",
+      "sha256": "f56a92ca8b22a905fcb03548689f6cffb15536701ba2a575eb35827fba840c23",
+      "bytes": 702
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/formatting.json",
+      "sha256": "63d5c192db68c449b39b1db9494cea40d3cff7312851bb2f796bbbfc4f87b294",
+      "bytes": 936
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/completion-provenance.json",
+      "sha256": "84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04",
+      "bytes": 7636
+    }
+  ],
+  "pendingNativeAcceptance": true,
+  "all39QualifiedByThisReview": false,
+  "limitations": [
+    "Root must complete independent provenance validation and confirm unchanged response bytes plus live source/request lease before publication/consumption.",
+    "The new combined candidate still requires full applicable native lint/types/tests, browser/visual/security/accessibility/performance and CI gates. No prior lint pass transfers to this exact source.",
+    "Classic helper timing was433.1\u2192659.3ms; handDrawn6008.9\u21925924.0ms. Query counts are preserved, but these single observations do not establish a latency guarantee or pass the unchanged300-second quality budget.",
+    "Native run53288564193 is earlier external-baseline evidence: all56cells executed in218.535s but quality failed with48unsupported geometry diagnostics and statusawaiting_provider. It does not accept this guard.",
+    "Shared point-stroke adapter qualification remains separate and needs combined native execution. No all39task, merge or receiving completion is claimed.",
+    "Some conservative CSS/import/shadow/animation exclusions are statically reviewed; not every exclusion has a separate new native witness in request3."
+  ]
+}

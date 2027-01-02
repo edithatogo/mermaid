@@ -1,0 +1,16 @@
+{
+  "observedAt": "2027-01-02T11:45:59.767631+00:00",
+  "operation": "Initial envelope assembly, pure native schema validation followed by serialization identity assertion",
+  "exitCode": 1,
+  "error": "AssertionError at stdin line10: assumption that native JSON reserialization equals original provider JSON bytes",
+  "nativePureSchemaValidationReachedAndPassed": true,
+  "actualProviderResponseSha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+  "actualProviderResponseBytes": 27875,
+  "expectedNativeCanonicalResponseSha256": "d658b097281a5b15423926f98035b53d1572b8866cfb5ac3d2901998b7ec8891",
+  "expectedNativeCanonicalResponseBytes": 27883,
+  "parsedResponseIdentical": true,
+  "fileContentsIdentical": true,
+  "responseConsumed": false,
+  "controllerInvoked": false,
+  "published": false
+}

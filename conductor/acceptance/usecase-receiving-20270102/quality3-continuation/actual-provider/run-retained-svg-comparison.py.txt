@@ -1,0 +1,18 @@
+import datetime,hashlib,json,os,signal,subprocess,time
+from pathlib import Path
+base=Path('/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12')
+command=['node',str(base/'compare-retained-svg.cjs')]
+env=os.environ.copy();env['NODE_OPTIONS']='--max-old-space-size=512';env['TMPDIR']=str(base/'tmp')
+started=datetime.datetime.now(datetime.timezone.utc).isoformat();begin=time.monotonic()
+stdout_path=base/'retained-svg-comparison.stdout.log';stderr_path=base/'retained-svg-comparison.stderr.log'
+with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
+ process=subprocess.Popen(command,cwd=base,env=env,stdout=stdout,stderr=stderr,start_new_session=True)
+ timed_out=False
+ try:exit_code=process.wait(timeout=120)
+ except subprocess.TimeoutExpired:
+  timed_out=True;os.killpg(process.pid,signal.SIGTERM)
+  try:exit_code=process.wait(timeout=5)
+  except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);exit_code=process.wait()
+receipt={'command':command,'cwd':str(base),'startedAt':started,'finishedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'elapsedSeconds':time.monotonic()-begin,'exitCode':exit_code,'timedOut':timed_out,'timeoutSeconds':120,'killGraceSeconds':5,'nodeHeapLimitMiB':512,'scriptSha256':hashlib.sha256((base/'compare-retained-svg.cjs').read_bytes()).hexdigest(),'stdoutSha256':hashlib.sha256(stdout_path.read_bytes()).hexdigest(),'stderrSha256':hashlib.sha256(stderr_path.read_bytes()).hexdigest(),'scope':'One browser window; retained production SVG differential helper checks, not native acceptance'}
+(base/'retained-svg-comparison.receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps(receipt,indent=2));print(stdout_path.read_text());print(stderr_path.read_text())

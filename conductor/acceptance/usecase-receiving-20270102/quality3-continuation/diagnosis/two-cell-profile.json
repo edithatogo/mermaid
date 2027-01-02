@@ -1,0 +1,911 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2027-01-02T10:27:58.937780+00:00",
+  "reviewer": "/root/upstream_feedback",
+  "scope": "Approved read-only diagnostic: two existing production cells, original release capture, no provider/controller, no security-corpus execution, no source or acceptance-threshold changes.",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "nativeRun": 53280807623,
+  "nativeWorkflowSource": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67",
+  "nativeOutcome": "awaiting_provider",
+  "nativeQualityAttempt1": "300-second matrix command timed out without required report",
+  "nativeAll39Executed": false,
+  "requestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "candidateCapture": {
+    "tool": "esbuild",
+    "version": "0.28.2",
+    "sourceRevision": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+    "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+  },
+  "candidateOutputs": 115,
+  "candidateCopiedHashesVerified": true,
+  "fixtureSourceSha256": "2c3edbfdf07f755b4d86deb1c718fbcc15512f1c930b55fc2255e67c6b8f2cc8",
+  "fixture": "02-system-boundaries",
+  "cells": [
+    {
+      "fixture": "02-system-boundaries",
+      "look": "classic",
+      "theme": "default",
+      "id": "02-system-boundaries_classic_default",
+      "sample": {
+        "filename": "/tmp/mermaid-quality-timeout-profile-53280807623/sample-02-system-boundaries_classic_default.json",
+        "bytes": 100474,
+        "sha256": "d332c179dbe498b252fdb1f9f0446c3b1987704dfd062cce600eaff5df73ba84",
+        "nodes": 9,
+        "labels": 9,
+        "edges": 6,
+        "labelContainers": 0,
+        "unsupported": [],
+        "parts": 28,
+        "polygonPoints": 0,
+        "partPoints": 1464,
+        "regionContours": 0,
+        "regionPoints": 0,
+        "maxPartPoints": 242
+      },
+      "geometry": [],
+      "contrast": {
+        "diagnostics": [],
+        "minimumRatio": 12.400483244911284,
+        "labels": 9
+      },
+      "accessibility": {
+        "role": "graphics-document document",
+        "title": "System boundaries",
+        "description": "Storefront and Admin Panel use cases",
+        "titleAssociated": true,
+        "descriptionAssociated": true
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passes": 13
+      },
+      "browser": {
+        "errors": [],
+        "dialogs": [],
+        "blockedRequests": []
+      },
+      "svg": {
+        "sha256": "8939bd423d6f67c0458cbc8cf5b200eefae542e61df85b5b3f7869e26da31849",
+        "bytes": 32728
+      },
+      "diagnosticCompleted": true
+    },
+    {
+      "fixture": "02-system-boundaries",
+      "look": "handDrawn",
+      "theme": "default",
+      "id": "02-system-boundaries_handDrawn_default",
+      "sample": {
+        "filename": "/tmp/mermaid-quality-timeout-profile-53280807623/sample-02-system-boundaries_handDrawn_default.json",
+        "bytes": 194412,
+        "sha256": "377f644bd3cbae7d70b87d0a7191e9c9507a6970126e11bfabe1a32dfe52d88f",
+        "nodes": 9,
+        "labels": 9,
+        "edges": 6,
+        "labelContainers": 0,
+        "unsupported": [
+          "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "Composite Support computed path collapsed to a point; native paint cannot be certified."
+        ],
+        "parts": 88,
+        "polygonPoints": 0,
+        "partPoints": 1972,
+        "regionContours": 6,
+        "regionPoints": 1069,
+        "maxPartPoints": 182
+      },
+      "geometry": [
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Customer computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries"
+          }
+        },
+        {
+          "code": "UNSUPPORTED_SVG_GEOMETRY",
+          "message": "Composite Support computed path collapsed to a point; native paint cannot be certified.",
+          "details": {
+            "fixture": "02-system-boundaries"
+          }
+        }
+      ],
+      "contrast": {
+        "diagnostics": [],
+        "minimumRatio": 12.400483244911284,
+        "labels": 9
+      },
+      "accessibility": {
+        "role": "graphics-document document",
+        "title": "System boundaries",
+        "description": "Storefront and Admin Panel use cases",
+        "titleAssociated": true,
+        "descriptionAssociated": true
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "passes": 13
+      },
+      "browser": {
+        "errors": [],
+        "dialogs": [],
+        "blockedRequests": []
+      },
+      "svg": {
+        "sha256": "cf58dd51a5a3e64c600c31b9b7891aa212118443edeea2bca8d75405eb5db54d",
+        "bytes": 79708
+      },
+      "diagnosticCompleted": true
+    }
+  ],
+  "timings": [
+    {
+      "cell": "02-system-boundaries_classic_default",
+      "phaseMs": {
+        "newRenderPage": 1298.1967539999996,
+        "renderFixture": 7379.2757249999995,
+        "sampleGeometry": 436.5864270000002,
+        "retainSample": 1.9096660000013799,
+        "auditGeometry": 21.721325000000434,
+        "auditContrast": 2.4120330000005197,
+        "accessibilityMetadata": 9.036506000000372,
+        "axeInjection": 425.15167199999996,
+        "axeRun": 674.3079900000012,
+        "retainSvg": 121.58492399999886,
+        "closeContext": 58.406754999999976
+      },
+      "measuredCellPhaseSumMs": 10305.095187000003,
+      "renderShareOfMeasuredCellPhases": 0.7160803069833883
+    },
+    {
+      "cell": "02-system-boundaries_handDrawn_default",
+      "phaseMs": {
+        "newRenderPage": 485.5629420000005,
+        "renderFixture": 25928.868399000003,
+        "sampleGeometry": 727.0966349999944,
+        "retainSample": 26.069995999998355,
+        "auditGeometry": 237.15292700000282,
+        "auditContrast": 108.88668799999868,
+        "accessibilityMetadata": 5.603243999998085,
+        "axeInjection": 835.3553309999988,
+        "axeRun": 453.0244620000012,
+        "retainSvg": 74.83161499999551,
+        "closeContext": 13.133425999993051,
+        "closeSession": 75.84206400000403
+      },
+      "measuredCellPhaseSumMs": 28794.68405399999,
+      "renderShareOfMeasuredCellPhases": 0.9004741413510358
+    }
+  ],
+  "execution": {
+    "startedAt": "2027-01-02T10:23:58.223420+00:00",
+    "finishedAt": "2027-01-02T10:24:44.306747+00:00",
+    "elapsedSeconds": 46.083178343003965,
+    "exitCode": 0,
+    "timedOut": false,
+    "signalsSent": [],
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--cpu-prof",
+      "--cpu-prof-dir=/tmp/mermaid-quality-timeout-profile-53280807623/profiles",
+      "--cpu-prof-name=host.cpuprofile",
+      "--import",
+      "/tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+      "/tmp/mermaid-quality-timeout-profile-53280807623/profile-two-cells.mts"
+    ],
+    "timeoutSeconds": 240,
+    "NODE_OPTIONS": null,
+    "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "environment": {
+    "at": "2027-01-02T10:24:01.184Z",
+    "elapsedMs": 1.0143769999999677,
+    "kind": "diagnostic_start",
+    "cell": "setup",
+    "phase": "startup",
+    "memory": {
+      "rss": 284749824,
+      "heapTotal": 194416640,
+      "heapUsed": 87849376,
+      "external": 24478738,
+      "arrayBuffers": 17192578
+    },
+    "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+    "nativeRun": 53280807623,
+    "node": "v24.24.0",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "nodeOptions": null,
+    "heapSizeLimit": 2348810240,
+    "chromiumExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+    "requestedCells": [
+      "02-system-boundaries_classic_default",
+      "02-system-boundaries_handDrawn_default"
+    ],
+    "scope": "Two-cell diagnostic only; no security corpus, provider, controller or acceptance execution."
+  },
+  "sourceBindings": [
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/browser-core.ts",
+      "sha256": "948a3df39abac350073331ee6a28985ef99a7134f39ac0ee57121b140218bddc",
+      "bytes": 8179
+    },
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/browser-sampling.ts",
+      "sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "bytes": 81648
+    },
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/browser-contracts.ts",
+      "sha256": "d583d1bad69dfde6ad211a7a9059e1b45bcc4252f97418df0794e294ff85aef0",
+      "bytes": 6799
+    },
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/geometry-core.ts",
+      "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+      "bytes": 52952
+    },
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/quality-core.ts",
+      "sha256": "1ac1b561552f184e8f1804fc143f79cb884e700b6e9218d5175e718a8a03aa05",
+      "bytes": 5912
+    },
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/scripts/lib/gate.ts",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/gate.ts",
+      "sha256": "61ae32f55bf43761bc2e80476ffc993ed900bbd3ebf8764813fb65567b2f6bae",
+      "bytes": 5251
+    },
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/package.json",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/package.json",
+      "sha256": "60a9b766973aaf7f9fb8547870dd0f535fdc163e0293d320bacbb91a22e7b415",
+      "bytes": 802
+    },
+    {
+      "sourcePath": "skills/mermaid-diagram-synthesizer/package-lock.json",
+      "copiedPath": "/tmp/mermaid-quality-timeout-profile-53280807623/harness/package-lock.json",
+      "sha256": "4cc9401fcc5c1166844ec9af3d36e2a1015ff1bbd4035637291106cd1f6b781c",
+      "bytes": 61204
+    },
+    {
+      "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "path": "/tmp/mermaid-quality-timeout-profile-53280807623/production-source/usecasePaintGeometry.ts",
+      "sha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b"
+    },
+    {
+      "sourcePath": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+      "path": "/tmp/mermaid-quality-timeout-profile-53280807623/production-source/usecaseRenderer.ts",
+      "sha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1"
+    },
+    {
+      "sourcePath": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+      "path": "/tmp/mermaid-quality-timeout-profile-53280807623/production-source/usecaseActor.ts",
+      "sha256": "515f8a4d9dc2fccca26af591ef0b24969de88d1a2f4ab308616319ba4517bc9c"
+    }
+  ],
+  "profiles": [
+    {
+      "file": "/tmp/mermaid-quality-timeout-profile-53280807623/profiles/browser-sampling-02-system-boundaries_classic_default.cpuprofile",
+      "sha256": "581c485a31c43a3909506be3febc2628697ab7614450f899af50072f64401d12",
+      "bytes": 14741,
+      "spanSeconds": 1.477012,
+      "samples": 245,
+      "topSelfTime": [
+        {
+          "function": "(program)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 1039.221
+        },
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 319.165
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 22.552
+        },
+        {
+          "function": "sampleComposite",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 470,
+          "sampledTimeMs": 9.067
+        },
+        {
+          "function": "innerSerialize",
+          "url": "",
+          "line": 214,
+          "sampledTimeMs": 7.981
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 1,
+          "sampledTimeMs": 7.338
+        },
+        {
+          "function": "sampleMarker",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 724,
+          "sampledTimeMs": 6.771
+        },
+        {
+          "function": "sampleGeometry",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1,
+          "sampledTimeMs": 6.187
+        },
+        {
+          "function": "isTypedArray",
+          "url": "",
+          "line": 65,
+          "sampledTimeMs": 5.703
+        },
+        {
+          "function": "checkEffects",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 67,
+          "sampledTimeMs": 5.629
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 5.156
+        },
+        {
+          "function": "serialize",
+          "url": "",
+          "line": 203,
+          "sampledTimeMs": 4.568
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1369,
+          "sampledTimeMs": 3.377
+        },
+        {
+          "function": "querySelectorAll",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 2.863
+        },
+        {
+          "function": "needsFillRegion",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 321,
+          "sampledTimeMs": 2.792
+        },
+        {
+          "function": "getPointAtLength",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 2.46
+        },
+        {
+          "function": "sampleEllipse",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 344,
+          "sampledTimeMs": 2.459
+        },
+        {
+          "function": "append",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 234,
+          "sampledTimeMs": 2.221
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 37,
+          "sampledTimeMs": 2.117
+        },
+        {
+          "function": "sampleHtmlLabel",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1488,
+          "sampledTimeMs": 1.9
+        },
+        {
+          "function": "isArrayBuffer",
+          "url": "",
+          "line": 72,
+          "sampledTimeMs": 1.846
+        },
+        {
+          "function": "pathData",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 184,
+          "sampledTimeMs": 1.785
+        },
+        {
+          "function": "visible",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 51,
+          "sampledTimeMs": 1.407
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 708,
+          "sampledTimeMs": 1.282
+        },
+        {
+          "function": "clipPolygon",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 949,
+          "sampledTimeMs": 1.205
+        },
+        {
+          "function": "polygonBounds",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 10,
+          "sampledTimeMs": 1.141
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1617,
+          "sampledTimeMs": 1.139
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 379,
+          "sampledTimeMs": 1.112
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1560,
+          "sampledTimeMs": 1.11
+        },
+        {
+          "function": "opacity",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 60,
+          "sampledTimeMs": 1.103
+        }
+      ],
+      "needsFillRegionSelfMs": 2.792,
+      "scope": "CDP sampling-phase profile; not browser render profiling."
+    },
+    {
+      "file": "/tmp/mermaid-quality-timeout-profile-53280807623/profiles/browser-sampling-02-system-boundaries_handDrawn_default.cpuprofile",
+      "sha256": "3ec0b508e12e921516c2d3cb0f161f4c3577fe4f508159fa4b104e3873580f2b",
+      "bytes": 19699,
+      "spanSeconds": 2.6614,
+      "samples": 517,
+      "topSelfTime": [
+        {
+          "function": "(program)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 1923.638
+        },
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 550.692
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 56.155
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 16.758
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 1,
+          "sampledTimeMs": 10.503
+        },
+        {
+          "function": "innerSerialize",
+          "url": "",
+          "line": 214,
+          "sampledTimeMs": 9.029
+        },
+        {
+          "function": "checkEffects",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 67,
+          "sampledTimeMs": 8.316
+        },
+        {
+          "function": "sampleHtmlLabel",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1488,
+          "sampledTimeMs": 7.827
+        },
+        {
+          "function": "sampleGeometry",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1,
+          "sampledTimeMs": 7.058
+        },
+        {
+          "function": "sampleMarker",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 724,
+          "sampledTimeMs": 4.766
+        },
+        {
+          "function": "getComputedStyle",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 4.503
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1369,
+          "sampledTimeMs": 4.48
+        },
+        {
+          "function": "isTypedArray",
+          "url": "",
+          "line": 65,
+          "sampledTimeMs": 4.309
+        },
+        {
+          "function": "serialize",
+          "url": "",
+          "line": 203,
+          "sampledTimeMs": 4.018
+        },
+        {
+          "function": "getPointAtLength",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 3.892
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1,
+          "sampledTimeMs": 3.517
+        },
+        {
+          "function": "sampleComposite",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 470,
+          "sampledTimeMs": 3.41
+        },
+        {
+          "function": "visible",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 51,
+          "sampledTimeMs": 3.379
+        },
+        {
+          "function": "needsFillRegion",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 321,
+          "sampledTimeMs": 2.896
+        },
+        {
+          "function": "getPropertyValue",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 2.881
+        },
+        {
+          "function": "sampleCubicPath",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 198,
+          "sampledTimeMs": 2.616
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 708,
+          "sampledTimeMs": 2.36
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1617,
+          "sampledTimeMs": 2.029
+        },
+        {
+          "function": "clipPolygon",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 949,
+          "sampledTimeMs": 1.65
+        },
+        {
+          "function": "jsonValue",
+          "url": "",
+          "line": 387,
+          "sampledTimeMs": 1.436
+        },
+        {
+          "function": "readPoint",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 282,
+          "sampledTimeMs": 1.372
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 887,
+          "sampledTimeMs": 1.24
+        },
+        {
+          "function": "projection",
+          "url": "http://127.0.0.1:5173/__conductor__/browser-sampling.ts",
+          "line": 1333,
+          "sampledTimeMs": 1.217
+        },
+        {
+          "function": "evaluate",
+          "url": "",
+          "line": 364,
+          "sampledTimeMs": 1.206
+        },
+        {
+          "function": "parseEvaluationResultValue",
+          "url": "",
+          "line": 120,
+          "sampledTimeMs": 1.144
+        }
+      ],
+      "needsFillRegionSelfMs": 2.896,
+      "scope": "CDP sampling-phase profile; not browser render profiling."
+    },
+    {
+      "file": "/tmp/mermaid-quality-timeout-profile-53280807623/profiles/host.cpuprofile",
+      "sha256": "f3ce2c5a3374f3369aa0267d02786510ac9c5108da9e8103c9560fecdfb5ecfa",
+      "bytes": 1430265,
+      "spanSeconds": 45.807376,
+      "samples": 31064,
+      "topSelfTime": [
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 36996.978
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 1217.032
+        },
+        {
+          "function": "(program)",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 745.88
+        },
+        {
+          "function": "runCallSync",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/esbuild/lib/main.js",
+          "line": 2424,
+          "sampledTimeMs": 295.683
+        },
+        {
+          "function": "addUneditedChunk",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/vite/dist/node/chunks/config.js",
+          "line": 3064,
+          "sampledTimeMs": 294.619
+        },
+        {
+          "function": "writeUtf8String",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 283.858
+        },
+        {
+          "function": "",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/lib/coreBundle.js",
+          "line": 16893,
+          "sampledTimeMs": 268.882
+        },
+        {
+          "function": "wrapSafe",
+          "url": "node:internal/modules/cjs/loader",
+          "line": 1831,
+          "sampledTimeMs": 222.449
+        },
+        {
+          "function": "",
+          "url": "file:///tmp/mermaid-quality-timeout-profile-53280807623/harness/scripts/lib/geometry-core.ts",
+          "line": 1,
+          "sampledTimeMs": 195.024
+        },
+        {
+          "function": "O",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/register-B1c7OH6V.cjs",
+          "line": 7,
+          "sampledTimeMs": 176.724
+        },
+        {
+          "function": "compileSourceTextModule",
+          "url": "node:internal/modules/esm/utils",
+          "line": 317,
+          "sampledTimeMs": 171.151
+        },
+        {
+          "function": "addUneditedChunk",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/index-DE3OBZuV.mjs",
+          "line": 8,
+          "sampledTimeMs": 169.079
+        },
+        {
+          "function": "detectModuleFormat",
+          "url": "node:internal/modules/esm/get_format",
+          "line": 94,
+          "sampledTimeMs": 161.506
+        },
+        {
+          "function": "encode$1",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/vite/dist/node/chunks/config.js",
+          "line": 313,
+          "sampledTimeMs": 150.48
+        },
+        {
+          "function": "send",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/lib/coreBundle.js",
+          "line": 41239,
+          "sampledTimeMs": 135.647
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 112.265
+        },
+        {
+          "function": "I",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/index-DE3OBZuV.mjs",
+          "line": 1,
+          "sampledTimeMs": 110.695
+        },
+        {
+          "function": "",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/lib/coreBundle.js",
+          "line": 16926,
+          "sampledTimeMs": 97.275
+        },
+        {
+          "function": "genSourceMapUrl",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/vite/dist/node/chunks/config.js",
+          "line": 8041,
+          "sampledTimeMs": 95.576
+        },
+        {
+          "function": "decodeUTF8",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 94.356
+        },
+        {
+          "function": "innerSerializeValue",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/lib/coreBundle.js",
+          "line": 13021,
+          "sampledTimeMs": 79.098
+        },
+        {
+          "function": "RegExp: \\w",
+          "url": "",
+          "line": 0,
+          "sampledTimeMs": 72.299
+        },
+        {
+          "function": "readableAddChunkPushByteMode",
+          "url": "node:internal/streams/readable",
+          "line": 477,
+          "sampledTimeMs": 66.833
+        },
+        {
+          "function": "writeGeneric",
+          "url": "node:internal/stream_base_commons",
+          "line": 93,
+          "sampledTimeMs": 63.439
+        },
+        {
+          "function": "zs",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/register-B1c7OH6V.cjs",
+          "line": 7,
+          "sampledTimeMs": 56.994
+        },
+        {
+          "function": "",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/lib/coreBundle.js",
+          "line": 41256,
+          "sampledTimeMs": 55.718
+        },
+        {
+          "function": "Pe",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/index-DE3OBZuV.mjs",
+          "line": 1,
+          "sampledTimeMs": 55.689
+        },
+        {
+          "function": "onStreamRead",
+          "url": "node:internal/stream_base_commons",
+          "line": 171,
+          "sampledTimeMs": 52.739
+        },
+        {
+          "function": "__init",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/lib/coreBundle.js",
+          "line": 14,
+          "sampledTimeMs": 50.839
+        },
+        {
+          "function": "__require",
+          "url": "file:///tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/playwright-core/lib/utilsBundle.js",
+          "line": 8,
+          "sampledTimeMs": 48.034
+        }
+      ],
+      "needsFillRegionSelfMs": 0.0,
+      "scope": "Node host profile across whole diagnostic, including browser wait."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PROFILE-RENDER-DOMINATES",
+      "status": "measured",
+      "detail": "renderFixture was 7379.276 ms classic and 25928.868 ms handDrawn; sampleGeometry was 436.586 and 727.097 ms. The dominant measured phase is rendering. Browser render CPU was not profiled, so its internal cause remains unproven."
+    },
+    {
+      "id": "PROFILE-HOST-AUDIT-BOUNDED",
+      "status": "measured",
+      "detail": "auditGeometry 21.721/237.153 ms; auditContrast 2.412/108.887 ms; axeRun 674.308/453.024 ms. No evidence here that host geometry or axe dominates the native timeout."
+    },
+    {
+      "id": "PRODUCTION-HANDDRAWN-POINT-COLLAPSE",
+      "status": "actual_geometry_failure",
+      "detail": "Both Customer and Support yield UNSUPPORTED_SVG_GEOMETRY. Retained SVG contains two exact M0 -12 C0 -12, 0 -12, 0 -12 subpaths per actor in the actual stroke path, with width 1.3 and round caps/joins. Current sampler fails closed because the computed path collapses to a point; these real painted contributions must not be silently dropped."
+    },
+    {
+      "id": "PROFILE-PAIRWISE-HYPOTHESIS",
+      "status": "not_supported_as_dominant_for_these_cells",
+      "detail": "Maximum ordinary part points were 242 classic and 182 handDrawn. needsFillRegion sampled self-time was 2.792 ms/2.896 ms, with profiler overhead and sampling uncertainty. This does not justify changing its algorithm before a demonstrated bottleneck."
+    }
+  ],
+  "nextActions": [
+    "Keep QUALITY attempt2 one-file lint proposal unchanged. It does not resolve either the native timeout or the newly observed handDrawn geometry failure.",
+    "Root should decide a separately bounded browser render CPU profile of the same retained candidate if the internal render cause is needed. Record lazy module load, native rendering and fonts/animation wait distinctly without relaxing the 56-cell or 300-second gate.",
+    "Address point-collapse in the owning production file or support certified singleton round-stroke geometry under the harness contract; retain exact saved-SVG witness, existing CF-POINT-COLLAPSE regressions, zero-width/compound/winding regressions and all visible actor variants. Do not discard the degenerate subpaths or suppress diagnostics merely to pass.",
+    "Re-run the full unchanged native quality gate after actual remedies. Two diagnostic cells do not substitute for all56, security, bundle, provider acceptance or all39 task qualification."
+  ],
+  "limitations": [
+    "Exactly two cells, one run each, one fixture and theme. No extrapolated full-matrix timing is an observed result.",
+    "CDP CPU profiling covered sampling only. Node CPU profile includes browser wait and Vite work. Profile start/stop and retained sample/SVG serialization add diagnostic overhead outside the recorded native phase timings.",
+    "renderFixture includes lazy imports and runtime.render plus document.fonts.ready and two animation frames; the current timing cannot distinguish those internal components.",
+    "No security corpus, bundle audit, controller, provider dispatch or task verification executed.",
+    "The same native configuration was used without an added Rough.js seed. Retained SVGs and samples bind the actual observed geometry; future render jitter/timing can differ.",
+    "Reviewer authored an earlier sampler repair; this is direct measurement and diagnostic review, not independent approval of that authored code."
+  ],
+  "evidenceRoot": "/tmp/mermaid-quality-timeout-profile-53280807623",
+  "acceptanceClaim": false
+}

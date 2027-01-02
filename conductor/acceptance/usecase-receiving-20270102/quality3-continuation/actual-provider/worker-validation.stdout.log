@@ -1,0 +1,9 @@
+{
+  "scope": "Pure native response/path/preimage validation for the fresh request3 envelope; no controller or application",
+  "passed": true,
+  "inputSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+  "responseSha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+  "fileCount": 2,
+  "responseConsumed": false,
+  "nativeAcceptance": false
+}

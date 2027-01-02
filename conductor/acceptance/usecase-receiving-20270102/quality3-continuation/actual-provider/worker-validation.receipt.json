@@ -1,0 +1,23 @@
+{
+  "scope": "Pure native worker validation; not controller execution or acceptance",
+  "command": [
+    "node",
+    "--import",
+    "/tmp/mermaid-local-continuation-26e60/node_modules/tsx/dist/loader.mjs",
+    "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/validate-response.mjs"
+  ],
+  "cwd": "/workspace/scratch/da2dcf43800f/quality-provider3-49cadf12",
+  "startedAt": "2027-01-02T11:39:10.007271+00:00",
+  "completedAt": "2027-01-02T11:39:12.678544+00:00",
+  "elapsedSeconds": 2.671380052997847,
+  "timeoutSeconds": 30,
+  "nodeHeapLimitMiB": 256,
+  "exitCode": 0,
+  "timedOut": false,
+  "scriptSha256": "d1858921473c3ac95620e7aa6813d4f37063ddcaaf7d803f634f592c5faefb91",
+  "stdoutSha256": "ef98c85918b09024c84eed72d8af10732f8280cb901b454f376b8de5d5605dce",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "responseSha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+  "controllerInvoked": false,
+  "responseAppliedOrConsumed": false
+}

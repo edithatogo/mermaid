@@ -1,0 +1,1657 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2027-01-02T10:34:34.216122+00:00",
+  "reviewer": "/root/upstream_feedback",
+  "scope": "One authorized actual existing production cell, render-only CPU diagnostic. Failed instrumentation launch retained separately; it rendered no production cell. No sampling/security corpus, provider/controller execution, source/gate changes or acceptance claim.",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "nativeRun": 53280807623,
+  "candidateCapture": {
+    "tool": "esbuild",
+    "version": "0.28.2",
+    "sourceRevision": "c5ebbdd804a67d76e808f7c76757bd01fc8aaf67:inputs-sha256:8877fd8e1b9df9fdd644ea1061ea28202467bdba83ed10fcc571bfee516217d5",
+    "optionsHash": "7fb328ff1c4afa5d531b577a4bb064647783cb00936452cb5407a2a63ddc27f4"
+  },
+  "requestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "fixtureSourceSha256": "2c3edbfdf07f755b4d86deb1c718fbcc15512f1c930b55fc2255e67c6b8f2cc8",
+  "cell": "02-system-boundaries_handDrawn_default",
+  "runtimePhaseMs": {
+    "runtime.initialize": 36.100000001490116,
+    "runtime.render": 36224.30000000447,
+    "insertSvgAndBind": 2.600000001490116,
+    "document.fonts.ready": 9.200000002980232,
+    "twoAnimationFrames": 21.80000000447035
+  },
+  "profileAtLengthSelfTimeMs": 31378.242,
+  "profileAtLengthSelfToRuntimeWallRatio": 0.8662207965370242,
+  "finding": {
+    "status": "measured_production_bottleneck_for_this_cell",
+    "function": "intersectUsecasePaint > atLength",
+    "sourcePath": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "sourceSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+    "sourceExpression": "const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));",
+    "executedExpression": "r=>U(y,o.getPointAtLength(r))",
+    "executedSource": {
+      "path": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/39.js",
+      "sha256": "511f48d07977f0e3673a3b93a988a621dd49ab7232bb9a1bd0a7c838a3603345",
+      "scriptId": "39",
+      "lineOneBased": 1,
+      "columnOneBased": 2473,
+      "context": "f=o.getTotalLength();if(!Number.isFinite(f)||f<=0)continue;let M=Math.min(4096,Math.max(32,Math.ceil(f/.75))),N=f/M,g=a(r=>U(y,o.getPointAtLength(r)),\"atLength\"),b=a(r=>Math.hypot(l.x-r.x,l.y-r.y),\"distance\"),P=0,S=Number.POSITIVE_INFINITY;for(let r=0;r<=M;r++){let d=r*N,V=b(g(d));V<S&&(P=d,S=V)}let x=Math.max(0,P-N),p=Math.min(f,P+N);for(let r=0;r<24;r++){let d=x+(p-x)/3,V=p-(p-x)/3;b(g(d))<b(g(V))?p=V:x=d}let w=g((x+p)/2),I=b(w);if(I="
+    },
+    "evidence": "CPU profiler assigns 31.378242 seconds to the atLength closure; five distinct recorded call stacks include ELK node.intersect and Usecase renderer attachment work. Native getPointAtLength is the expensive operation within this closure; source transform arithmetic also belongs to the closure, so profiler samples are attribution rather than an exact API-call stopwatch.",
+    "paintSemanticsMustRemainUnchanged": true
+  },
+  "profile": {
+    "browserProfile": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/profiles/browser-render-02-system-boundaries_handDrawn_default.cpuprofile",
+    "sha256": "5a18fe72b3b88662c3e32ca4a26bf4406660fe07a343d5223c255c421054428c",
+    "bytes": 727118,
+    "spanSeconds": 36.613533,
+    "samples": 18288,
+    "topSampledSelfFrames": [
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "scriptId": "39",
+        "lineOneBased": 1,
+        "columnOneBased": 2473,
+        "sampledSelfTimeMs": 31378.242
+      },
+      {
+        "functionName": "(idle)",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 1988.472
+      },
+      {
+        "functionName": "(program)",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 306.296
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "scriptId": "39",
+        "lineOneBased": 1,
+        "columnOneBased": 1237,
+        "sampledSelfTimeMs": 200.346
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "scriptId": "39",
+        "lineOneBased": 1,
+        "columnOneBased": 2895,
+        "sampledSelfTimeMs": 169.007
+      },
+      {
+        "functionName": "(garbage collector)",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 162.642
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "scriptId": "39",
+        "lineOneBased": 1,
+        "columnOneBased": 1799,
+        "sampledSelfTimeMs": 129.911
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-HUMSRTTP.mjs",
+        "scriptId": "35",
+        "lineOneBased": 1,
+        "columnOneBased": 491,
+        "sampledSelfTimeMs": 92.49
+      },
+      {
+        "functionName": "y",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+        "scriptId": "43",
+        "lineOneBased": 1,
+        "columnOneBased": 1726,
+        "sampledSelfTimeMs": 90.116
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+        "scriptId": "43",
+        "lineOneBased": 1,
+        "columnOneBased": 1430,
+        "sampledSelfTimeMs": 79.03
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+        "scriptId": "38",
+        "lineOneBased": 11,
+        "columnOneBased": 10460,
+        "sampledSelfTimeMs": 65.009
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "scriptId": "39",
+        "lineOneBased": 1,
+        "columnOneBased": 2519,
+        "sampledSelfTimeMs": 63.084
+      },
+      {
+        "functionName": "e.intersect",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "scriptId": "39",
+        "lineOneBased": 1,
+        "columnOneBased": 5353,
+        "sampledSelfTimeMs": 62.385
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-JRTNS5CE.mjs",
+        "scriptId": "33",
+        "lineOneBased": 4,
+        "columnOneBased": 1785,
+        "sampledSelfTimeMs": 61.446
+      },
+      {
+        "functionName": "getBoundingClientRect",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 61.084
+      },
+      {
+        "functionName": "querySelectorAll",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 54.306
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+        "scriptId": "38",
+        "lineOneBased": 11,
+        "columnOneBased": 8804,
+        "sampledSelfTimeMs": 51.414
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "scriptId": "39",
+        "lineOneBased": 1,
+        "columnOneBased": 1315,
+        "sampledSelfTimeMs": 35.288
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-JRTNS5CE.mjs",
+        "scriptId": "33",
+        "lineOneBased": 4,
+        "columnOneBased": 1407,
+        "sampledSelfTimeMs": 23.375
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+        "scriptId": "38",
+        "lineOneBased": 11,
+        "columnOneBased": 9286,
+        "sampledSelfTimeMs": 22.285
+      },
+      {
+        "functionName": "popChar",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+        "scriptId": "40",
+        "lineOneBased": 9,
+        "columnOneBased": 300,
+        "sampledSelfTimeMs": 19.671
+      },
+      {
+        "functionName": "Wr",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-Z42WE3B5.mjs",
+        "scriptId": "34",
+        "lineOneBased": 1,
+        "columnOneBased": 32606,
+        "sampledSelfTimeMs": 18.492
+      },
+      {
+        "functionName": "set webkitSpeechRecognitionEvent",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 18.045
+      },
+      {
+        "functionName": "visitChildren",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+        "scriptId": "40",
+        "lineOneBased": 9,
+        "columnOneBased": 687,
+        "sampledSelfTimeMs": 17.854
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+        "scriptId": "38",
+        "lineOneBased": 11,
+        "columnOneBased": 8197,
+        "sampledSelfTimeMs": 17.668
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-JRTNS5CE.mjs",
+        "scriptId": "33",
+        "lineOneBased": 5,
+        "columnOneBased": 2773,
+        "sampledSelfTimeMs": 17.541
+      },
+      {
+        "functionName": "",
+        "url": "",
+        "scriptId": "37",
+        "lineOneBased": 1,
+        "columnOneBased": 2,
+        "sampledSelfTimeMs": 15.966
+      },
+      {
+        "functionName": "R_n",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+        "scriptId": "43",
+        "lineOneBased": 5,
+        "columnOneBased": 77782,
+        "sampledSelfTimeMs": 15.735
+      },
+      {
+        "functionName": "querySelector",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 13.749
+      },
+      {
+        "functionName": "ca",
+        "url": "http://127.0.0.1:5173/@fs//tmp/mermaid-quality-render-profile-53280807623/attempt2/fixture-root/candidate/chunks/mermaid.esm.min.mjs",
+        "scriptId": "16",
+        "lineOneBased": 7,
+        "columnOneBased": 76,
+        "sampledSelfTimeMs": 13.283
+      },
+      {
+        "functionName": "m",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-HUMSRTTP.mjs",
+        "scriptId": "35",
+        "lineOneBased": 1,
+        "columnOneBased": 188,
+        "sampledSelfTimeMs": 12.987
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+        "scriptId": "38",
+        "lineOneBased": 12,
+        "columnOneBased": 4058,
+        "sampledSelfTimeMs": 12.879
+      },
+      {
+        "functionName": "visitChildren",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+        "scriptId": "40",
+        "lineOneBased": 18,
+        "columnOneBased": 1915,
+        "sampledSelfTimeMs": 12.609
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+        "scriptId": "38",
+        "lineOneBased": 12,
+        "columnOneBased": 7100,
+        "sampledSelfTimeMs": 11.874
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+        "scriptId": "40",
+        "lineOneBased": 99,
+        "columnOneBased": 1465,
+        "sampledSelfTimeMs": 11.74
+      },
+      {
+        "functionName": "accept",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+        "scriptId": "40",
+        "lineOneBased": 54,
+        "columnOneBased": 1065,
+        "sampledSelfTimeMs": 10.262
+      },
+      {
+        "functionName": "parseFromString",
+        "url": "",
+        "scriptId": "0",
+        "lineOneBased": 0,
+        "columnOneBased": 0,
+        "sampledSelfTimeMs": 10.189
+      },
+      {
+        "functionName": "jNe",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+        "scriptId": "43",
+        "lineOneBased": 25,
+        "columnOneBased": 1993,
+        "sampledSelfTimeMs": 9.653
+      },
+      {
+        "functionName": "",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-JRTNS5CE.mjs",
+        "scriptId": "33",
+        "lineOneBased": 7,
+        "columnOneBased": 43,
+        "sampledSelfTimeMs": 9.459
+      },
+      {
+        "functionName": "Tp",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+        "scriptId": "43",
+        "lineOneBased": 1,
+        "columnOneBased": 120259,
+        "sampledSelfTimeMs": 9.3
+      }
+    ],
+    "hotCallStacks": [
+      {
+        "nodeId": 2189,
+        "sampledSelfTimeMs": 14816.838,
+        "stack": [
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 2473
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 1799
+          },
+          {
+            "functionName": "e.intersect",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 5353
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 5497
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 5652
+          },
+          {
+            "functionName": "the",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 25,
+            "columnOneBased": 1852
+          },
+          {
+            "functionName": "jNe",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 25,
+            "columnOneBased": 1993
+          },
+          {
+            "functionName": "Vfe",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 32294
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 26281
+          },
+          {
+            "functionName": "eNe",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 25594
+          },
+          {
+            "functionName": "z$e",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 19981
+          },
+          {
+            "functionName": "M$e",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 11583
+          },
+          {
+            "functionName": "(root)",
+            "url": "",
+            "scriptId": "0",
+            "lineOneBased": 0,
+            "columnOneBased": 0
+          }
+        ]
+      },
+      {
+        "nodeId": 2343,
+        "sampledSelfTimeMs": 10601.4,
+        "stack": [
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 2473
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 1799
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 10460
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11380
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11139
+          },
+          {
+            "functionName": "Wr",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-Z42WE3B5.mjs",
+            "scriptId": "34",
+            "lineOneBased": 1,
+            "columnOneBased": 32606
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11014
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 12,
+            "columnOneBased": 7100
+          },
+          {
+            "functionName": "(root)",
+            "url": "",
+            "scriptId": "0",
+            "lineOneBased": 0,
+            "columnOneBased": 0
+          }
+        ]
+      },
+      {
+        "nodeId": 2336,
+        "sampledSelfTimeMs": 3704.564,
+        "stack": [
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 2473
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 1799
+          },
+          {
+            "functionName": "e.intersect",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 5353
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 9059
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 8804
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11380
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11139
+          },
+          {
+            "functionName": "Wr",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-Z42WE3B5.mjs",
+            "scriptId": "34",
+            "lineOneBased": 1,
+            "columnOneBased": 32606
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11014
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 12,
+            "columnOneBased": 7100
+          },
+          {
+            "functionName": "(root)",
+            "url": "",
+            "scriptId": "0",
+            "lineOneBased": 0,
+            "columnOneBased": 0
+          }
+        ]
+      },
+      {
+        "nodeId": 2201,
+        "sampledSelfTimeMs": 2254.904,
+        "stack": [
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 2473
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 1799
+          },
+          {
+            "functionName": "e.intersect",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 5353
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 5234
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 6084
+          },
+          {
+            "functionName": "jNe",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 25,
+            "columnOneBased": 1993
+          },
+          {
+            "functionName": "Vfe",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 32294
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 26281
+          },
+          {
+            "functionName": "eNe",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 25594
+          },
+          {
+            "functionName": "z$e",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 19981
+          },
+          {
+            "functionName": "M$e",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+            "scriptId": "43",
+            "lineOneBased": 24,
+            "columnOneBased": 11583
+          },
+          {
+            "functionName": "(root)",
+            "url": "",
+            "scriptId": "0",
+            "lineOneBased": 0,
+            "columnOneBased": 0
+          }
+        ]
+      },
+      {
+        "nodeId": 2364,
+        "sampledSelfTimeMs": 0.536,
+        "stack": [
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+            "scriptId": "39",
+            "lineOneBased": 1,
+            "columnOneBased": 2473
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 10460
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11380
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11139
+          },
+          {
+            "functionName": "Wr",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-Z42WE3B5.mjs",
+            "scriptId": "34",
+            "lineOneBased": 1,
+            "columnOneBased": 32606
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 11,
+            "columnOneBased": 11014
+          },
+          {
+            "functionName": "",
+            "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+            "scriptId": "38",
+            "lineOneBased": 12,
+            "columnOneBased": 7100
+          },
+          {
+            "functionName": "(root)",
+            "url": "",
+            "scriptId": "0",
+            "lineOneBased": 0,
+            "columnOneBased": 0
+          }
+        ]
+      }
+    ],
+    "atLengthSelfTimeMs": 31378.242,
+    "exactExecutedClosure": "r=>U(y,o.getPointAtLength(r))",
+    "executedSource": {
+      "path": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/39.js",
+      "sha256": "511f48d07977f0e3673a3b93a988a621dd49ab7232bb9a1bd0a7c838a3603345",
+      "scriptId": "39",
+      "lineOneBased": 1,
+      "columnOneBased": 2473,
+      "context": "f=o.getTotalLength();if(!Number.isFinite(f)||f<=0)continue;let M=Math.min(4096,Math.max(32,Math.ceil(f/.75))),N=f/M,g=a(r=>U(y,o.getPointAtLength(r)),\"atLength\"),b=a(r=>Math.hypot(l.x-r.x,l.y-r.y),\"distance\"),P=0,S=Number.POSITIVE_INFINITY;for(let r=0;r<=M;r++){let d=r*N,V=b(g(d));V<S&&(P=d,S=V)}let x=Math.max(0,P-N),p=Math.min(f,P+N);for(let r=0;r<24;r++){let d=x+(p-x)/3,V=p-(p-x)/3;b(g(d))<b(g(V))?p=V:x=d}let w=g((x+p)/2),I=b(w);if(I="
+    },
+    "browserMetrics": {
+      "TaskDuration": {
+        "before": 3.8e-05,
+        "after": 34.728499,
+        "delta": 34.728460999999996
+      },
+      "ScriptDuration": {
+        "before": 0,
+        "after": 0.992161,
+        "delta": 0.992161
+      },
+      "LayoutDuration": {
+        "before": 0,
+        "after": 0.037057,
+        "delta": 0.037057
+      },
+      "RecalcStyleDuration": {
+        "before": 0,
+        "after": 0.019907,
+        "delta": 0.019907
+      },
+      "JSHeapUsedSize": {
+        "before": 3512068,
+        "after": 18768048,
+        "delta": 15255980
+      },
+      "Nodes": {
+        "before": 27,
+        "after": 1488,
+        "delta": 1461
+      },
+      "LayoutCount": {
+        "before": 0,
+        "after": 35,
+        "delta": 35
+      },
+      "RecalcStyleCount": {
+        "before": 0,
+        "after": 37,
+        "delta": 37
+      }
+    }
+  },
+  "actualRun": {
+    "startedAt": "2027-01-02T10:31:32.398059+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--cpu-prof",
+      "--cpu-prof-dir=/tmp/mermaid-quality-render-profile-53280807623/attempt2/profiles",
+      "--cpu-prof-name=host.cpuprofile",
+      "--import",
+      "/tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+      "/tmp/mermaid-quality-render-profile-53280807623/attempt2/profile-render-only.mts"
+    ],
+    "cwd": "/tmp/mermaid-quality-render-profile-53280807623/attempt2",
+    "timeoutSeconds": 120,
+    "termAfterSeconds": 115,
+    "killGraceSeconds": 5,
+    "NODE_OPTIONS": null,
+    "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+    "scriptHashes": {
+      "profile-render-only.mts": "9ade31437a868cdd1fe230f49b4658a2f089c06d7f471a42a434a3f391cfb37d",
+      "supervise-profile.py": "3555fbcaeb15f89cf76264b2f46363493f655c3c9324c910bfeda553d82638c2"
+    },
+    "timedOut": false,
+    "signalsSent": [],
+    "pid": 5,
+    "exitCode": 0,
+    "finishedAt": "2027-01-02T10:32:19.526574+00:00",
+    "elapsedSeconds": 47.12888235400169
+  },
+  "browserResult": {
+    "nativeRun": 53280807623,
+    "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+    "cell": "02-system-boundaries_handDrawn_default",
+    "scope": "One-cell render-only diagnostic, not acceptance; no geometry sampling or security corpus.",
+    "browserVersion": "159.0.8154.6",
+    "metricsBefore": {
+      "metrics": [
+        {
+          "name": "Timestamp",
+          "value": 44529.655295
+        },
+        {
+          "name": "AudioHandlers",
+          "value": 0
+        },
+        {
+          "name": "AudioWorkletProcessors",
+          "value": 0
+        },
+        {
+          "name": "Documents",
+          "value": 5
+        },
+        {
+          "name": "Frames",
+          "value": 4
+        },
+        {
+          "name": "JSEventListeners",
+          "value": 1
+        },
+        {
+          "name": "LayoutObjects",
+          "value": 9
+        },
+        {
+          "name": "MediaKeySessions",
+          "value": 0
+        },
+        {
+          "name": "MediaKeys",
+          "value": 0
+        },
+        {
+          "name": "Nodes",
+          "value": 27
+        },
+        {
+          "name": "Resources",
+          "value": 20
+        },
+        {
+          "name": "ContextLifecycleStateObservers",
+          "value": 5
+        },
+        {
+          "name": "V8PerContextDatas",
+          "value": 4
+        },
+        {
+          "name": "WorkerGlobalScopes",
+          "value": 0
+        },
+        {
+          "name": "UACSSResources",
+          "value": 0
+        },
+        {
+          "name": "RTCPeerConnections",
+          "value": 0
+        },
+        {
+          "name": "ResourceFetchers",
+          "value": 5
+        },
+        {
+          "name": "AdSubframes",
+          "value": 0
+        },
+        {
+          "name": "DetachedScriptStates",
+          "value": 2
+        },
+        {
+          "name": "ArrayBufferContents",
+          "value": 0
+        },
+        {
+          "name": "LayoutCount",
+          "value": 0
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 0
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0
+        },
+        {
+          "name": "DevToolsCommandDuration",
+          "value": 2.9e-05
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0
+        },
+        {
+          "name": "V8CompileDuration",
+          "value": 0
+        },
+        {
+          "name": "TaskDuration",
+          "value": 3.8e-05
+        },
+        {
+          "name": "TaskOtherDuration",
+          "value": 9e-06
+        },
+        {
+          "name": "ThreadTime",
+          "value": 0.000309
+        },
+        {
+          "name": "ProcessTime",
+          "value": 1.05
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 3512068
+        },
+        {
+          "name": "JSHeapTotalSize",
+          "value": 6291456
+        },
+        {
+          "name": "FirstMeaningfulPaint",
+          "value": 0
+        },
+        {
+          "name": "DomContentLoaded",
+          "value": 44528.315111
+        },
+        {
+          "name": "NavigationStart",
+          "value": 44528.15168
+        }
+      ]
+    },
+    "browserPhases": {
+      "phases": [
+        {
+          "phaseName": "runtime.initialize",
+          "boundary": "end",
+          "durationMs": 36.100000001490116,
+          "browserElapsedMs": 36.30000000447035
+        },
+        {
+          "phaseName": "runtime.render",
+          "boundary": "end",
+          "durationMs": 36224.30000000447,
+          "browserElapsedMs": 36262.90000000596
+        },
+        {
+          "phaseName": "insertSvgAndBind",
+          "boundary": "end",
+          "durationMs": 2.600000001490116,
+          "browserElapsedMs": 36266.30000000447
+        },
+        {
+          "phaseName": "document.fonts.ready",
+          "boundary": "end",
+          "durationMs": 9.200000002980232,
+          "browserElapsedMs": 36275.80000000447
+        },
+        {
+          "phaseName": "twoAnimationFrames",
+          "boundary": "end",
+          "durationMs": 21.80000000447035,
+          "browserElapsedMs": 36298.80000000447
+        }
+      ],
+      "totalMs": 36298.90000000596,
+      "resources": [
+        {
+          "name": "http://127.0.0.1:5173/@fs//tmp/mermaid-quality-render-profile-53280807623/attempt2/fixture-root/candidate/chunks/mermaid.esm.min.mjs",
+          "initiatorType": "script",
+          "duration": 138.19999999552965,
+          "startTime": 223.39999999850988,
+          "responseEnd": 361.59999999403954
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-MUYDS7L7.mjs",
+          "initiatorType": "script",
+          "duration": 182,
+          "startTime": 391.79999999701977,
+          "responseEnd": 573.7999999970198
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-TLEDU3WX.mjs",
+          "initiatorType": "script",
+          "duration": 307.59999999403954,
+          "startTime": 393,
+          "responseEnd": 700.5999999940395
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-CE57FJVQ.mjs",
+          "initiatorType": "script",
+          "duration": 268.80000000447035,
+          "startTime": 393.09999999403954,
+          "responseEnd": 661.8999999985099
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-XZRM5Z43.mjs",
+          "initiatorType": "script",
+          "duration": 363,
+          "startTime": 393.09999999403954,
+          "responseEnd": 756.0999999940395
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-L2FM35LD.mjs",
+          "initiatorType": "script",
+          "duration": 674.9000000059605,
+          "startTime": 393.09999999403954,
+          "responseEnd": 1068
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-5XVOYQWR.mjs",
+          "initiatorType": "script",
+          "duration": 637.1000000014901,
+          "startTime": 393.09999999403954,
+          "responseEnd": 1030.1999999955297
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-OZJDISYL.mjs",
+          "initiatorType": "script",
+          "duration": 309.1000000014901,
+          "startTime": 393.29999999701977,
+          "responseEnd": 702.3999999985099
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-TOEMQSWU.mjs",
+          "initiatorType": "script",
+          "duration": 387.20000000298023,
+          "startTime": 393.29999999701977,
+          "responseEnd": 780.5
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-WJKAJSIG.mjs",
+          "initiatorType": "script",
+          "duration": 574.6000000014901,
+          "startTime": 393.29999999701977,
+          "responseEnd": 967.8999999985099
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-VTUHBNI3.mjs",
+          "initiatorType": "script",
+          "duration": 661.2999999970198,
+          "startTime": 393.29999999701977,
+          "responseEnd": 1054.5999999940395
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-73KTTACJ.mjs",
+          "initiatorType": "script",
+          "duration": 529.8999999985099,
+          "startTime": 393.29999999701977,
+          "responseEnd": 923.1999999955297
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-AKMMERV5.mjs",
+          "initiatorType": "script",
+          "duration": 678.6000000014901,
+          "startTime": 393.3999999985099,
+          "responseEnd": 1072
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-HWT7ITSG.mjs",
+          "initiatorType": "script",
+          "duration": 665.6999999955297,
+          "startTime": 393.3999999985099,
+          "responseEnd": 1059.0999999940395
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-XPIRFWQ3.mjs",
+          "initiatorType": "script",
+          "duration": 749.5999999940395,
+          "startTime": 393.5,
+          "responseEnd": 1143.0999999940395
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-UTII36W6.mjs",
+          "initiatorType": "script",
+          "duration": 864.7999999970198,
+          "startTime": 393.5,
+          "responseEnd": 1258.2999999970198
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-MKIYCREG.mjs",
+          "initiatorType": "script",
+          "duration": 872.1000000014901,
+          "startTime": 397.3999999985099,
+          "responseEnd": 1269.5
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-JRTNS5CE.mjs",
+          "initiatorType": "script",
+          "duration": 888.7999999970198,
+          "startTime": 397.5,
+          "responseEnd": 1286.2999999970198
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-Z42WE3B5.mjs",
+          "initiatorType": "script",
+          "duration": 974.2999999970198,
+          "startTime": 397.5,
+          "responseEnd": 1371.7999999970198
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-HUMSRTTP.mjs",
+          "initiatorType": "script",
+          "duration": 984.2000000029802,
+          "startTime": 397.59999999403954,
+          "responseEnd": 1381.7999999970198
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+          "initiatorType": "script",
+          "duration": 140.5,
+          "startTime": 1942.2999999970198,
+          "responseEnd": 2082.7999999970198
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+          "initiatorType": "script",
+          "duration": 42.899999998509884,
+          "startTime": 2141.2999999970198,
+          "responseEnd": 2184.1999999955297
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+          "initiatorType": "script",
+          "duration": 79.10000000149012,
+          "startTime": 2142.2999999970198,
+          "responseEnd": 2221.39999999851
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-H3MN73EQ.mjs",
+          "initiatorType": "script",
+          "duration": 84,
+          "startTime": 2142.5999999940395,
+          "responseEnd": 2226.5999999940395
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-6SOXRXIW.mjs",
+          "initiatorType": "script",
+          "duration": 123.20000000298023,
+          "startTime": 2142.6999999955297,
+          "responseEnd": 2265.89999999851
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+          "initiatorType": "script",
+          "duration": 1477.3000000044703,
+          "startTime": 2747.0999999940395,
+          "responseEnd": 4224.39999999851
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-4ER3ODVT.mjs",
+          "initiatorType": "script",
+          "duration": 20.299999997019768,
+          "startTime": 4259.89999999851,
+          "responseEnd": 4280.19999999553
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-QOYDZKAW.mjs",
+          "initiatorType": "script",
+          "duration": 38.5,
+          "startTime": 4260.5,
+          "responseEnd": 4299
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-LNSL3UKW.mjs",
+          "initiatorType": "script",
+          "duration": 53.5,
+          "startTime": 4260.5999999940395,
+          "responseEnd": 4314.0999999940395
+        },
+        {
+          "name": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecasePaintGeometry-VKN2FJD4.mjs",
+          "initiatorType": "script",
+          "duration": 101.5,
+          "startTime": 4513.5999999940395,
+          "responseEnd": 4615.0999999940395
+        }
+      ]
+    },
+    "metricsAfter": {
+      "metrics": [
+        {
+          "name": "Timestamp",
+          "value": 44566.484487
+        },
+        {
+          "name": "AudioHandlers",
+          "value": 0
+        },
+        {
+          "name": "AudioWorkletProcessors",
+          "value": 0
+        },
+        {
+          "name": "Documents",
+          "value": 28
+        },
+        {
+          "name": "Frames",
+          "value": 4
+        },
+        {
+          "name": "JSEventListeners",
+          "value": 1
+        },
+        {
+          "name": "LayoutObjects",
+          "value": 637
+        },
+        {
+          "name": "MediaKeySessions",
+          "value": 0
+        },
+        {
+          "name": "MediaKeys",
+          "value": 0
+        },
+        {
+          "name": "Nodes",
+          "value": 1488
+        },
+        {
+          "name": "Resources",
+          "value": 30
+        },
+        {
+          "name": "ContextLifecycleStateObservers",
+          "value": 28
+        },
+        {
+          "name": "V8PerContextDatas",
+          "value": 4
+        },
+        {
+          "name": "WorkerGlobalScopes",
+          "value": 0
+        },
+        {
+          "name": "UACSSResources",
+          "value": 0
+        },
+        {
+          "name": "RTCPeerConnections",
+          "value": 0
+        },
+        {
+          "name": "ResourceFetchers",
+          "value": 28
+        },
+        {
+          "name": "AdSubframes",
+          "value": 0
+        },
+        {
+          "name": "DetachedScriptStates",
+          "value": 2
+        },
+        {
+          "name": "ArrayBufferContents",
+          "value": 3
+        },
+        {
+          "name": "LayoutCount",
+          "value": 35
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 37
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.037057
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.019907
+        },
+        {
+          "name": "DevToolsCommandDuration",
+          "value": 0.433882
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.992161
+        },
+        {
+          "name": "V8CompileDuration",
+          "value": 0
+        },
+        {
+          "name": "TaskDuration",
+          "value": 34.728499
+        },
+        {
+          "name": "TaskOtherDuration",
+          "value": 33.245492
+        },
+        {
+          "name": "ThreadTime",
+          "value": 34.715837
+        },
+        {
+          "name": "ProcessTime",
+          "value": 44.82
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 18768048
+        },
+        {
+          "name": "JSHeapTotalSize",
+          "value": 21798912
+        },
+        {
+          "name": "FirstMeaningfulPaint",
+          "value": 0
+        },
+        {
+          "name": "DomContentLoaded",
+          "value": 44528.315111
+        },
+        {
+          "name": "NavigationStart",
+          "value": 44528.15168
+        }
+      ]
+    },
+    "executedSources": [
+      {
+        "scriptId": "16",
+        "url": "http://127.0.0.1:5173/@fs//tmp/mermaid-quality-render-profile-53280807623/attempt2/fixture-root/candidate/chunks/mermaid.esm.min.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/16.js",
+        "bytes": 190144,
+        "sha256": "4cb6630cadcefc4efe97e93ab63f716467324027d9ae5f6d9bda3d600393942b"
+      },
+      {
+        "scriptId": "33",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-JRTNS5CE.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/33.js",
+        "bytes": 1174358,
+        "sha256": "ddf2187eb7a588763e6c2d64a767bbf579be6b7629ad338b51bf8918473d86ab"
+      },
+      {
+        "scriptId": "18",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-TLEDU3WX.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/18.js",
+        "bytes": 288897,
+        "sha256": "b7efd52e34c8e48dff4413b32b74d13aa1b5335649a3e73b60b90e507969ed4c"
+      },
+      {
+        "scriptId": "34",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-Z42WE3B5.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/34.js",
+        "bytes": 740053,
+        "sha256": "0241a03b55899b9e379e01b83a7da1aedc45cdd04714e71c7f921dc46357352b"
+      },
+      {
+        "scriptId": "38",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/usecaseDiagram-5ZYDQNUM.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/38.js",
+        "bytes": 512879,
+        "sha256": "b55b2b76df1aefa8a318152265a7ddb7b6e1c73785ef99376d3d564440369b42"
+      },
+      {
+        "scriptId": "41",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-H3MN73EQ.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/41.js",
+        "bytes": 2112,
+        "sha256": "67970742dd57224ee305e907758ef1184ef74ffe728bdf84a338e489a6340f99"
+      },
+      {
+        "scriptId": "19",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-CE57FJVQ.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/19.js",
+        "bytes": 14339,
+        "sha256": "6bbfe875ebb88d4534ad16ff33bb09c8c68c78ee7a3ee6c07d1bb7613d348aac"
+      },
+      {
+        "scriptId": "40",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-RLON2O7L.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/40.js",
+        "bytes": 591098,
+        "sha256": "5fe5cbef78b75407897c4c126afe0dd16ffa533934f489c112c01eea029be1a3"
+      },
+      {
+        "scriptId": "35",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-HUMSRTTP.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/35.js",
+        "bytes": 5859,
+        "sha256": "42a951f6cf89018926ddefa09022d46b34e73753df7a7ef5e6c5380438a184e0"
+      },
+      {
+        "scriptId": "46",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-LNSL3UKW.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/46.js",
+        "bytes": 263077,
+        "sha256": "201bed99302c4ee6cc8cd7c243201d2b678e00f0843f0007aa1f3ce5255fdf09"
+      },
+      {
+        "scriptId": "43",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/elk-ZN2YGSOG.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/43.js",
+        "bytes": 11001613,
+        "sha256": "a6cac1914479ad4a9321a586146e9895f8a91b8a9272dad9415aaf9869732973"
+      },
+      {
+        "scriptId": "21",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-XZRM5Z43.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/21.js",
+        "bytes": 5659,
+        "sha256": "adc397dfc368b12b4bd29951fbdd2ae11f03e8dbf6be765785536195c5de7ea0"
+      },
+      {
+        "scriptId": "45",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-QOYDZKAW.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/45.js",
+        "bytes": 63749,
+        "sha256": "18f72641958be910b67204896d23111c723ea6087a4892714999553ffa9eac1c"
+      },
+      {
+        "scriptId": "25",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-5XVOYQWR.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/25.js",
+        "bytes": 337982,
+        "sha256": "fb2191b28839cb37b6c957dd67585a3ae181537f89519a4918a8e5505a60d71d"
+      },
+      {
+        "scriptId": "20",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-OZJDISYL.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/20.js",
+        "bytes": 9166,
+        "sha256": "2eebde4407d2fb162bf201b347a55d07c6083010f230cec3454bd82681b87ed9"
+      },
+      {
+        "scriptId": "23",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-73KTTACJ.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/23.js",
+        "bytes": 750178,
+        "sha256": "79f7af3cac9ba207bd6954f7144c9ba03960fe4ebe9dfc4bddc4e2b4703801c5"
+      },
+      {
+        "scriptId": "24",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-WJKAJSIG.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/24.js",
+        "bytes": 37272,
+        "sha256": "756b744fc0dd7b8dc833ad466d351a41e639581fe866f288616d38e67f9b689a"
+      },
+      {
+        "scriptId": "28",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-L2FM35LD.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/28.js",
+        "bytes": 91087,
+        "sha256": "3243592c36b3b80f1663ff1a6429694a6427d60061e585ecdfe34a616c1aeaa7"
+      },
+      {
+        "scriptId": "26",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-HWT7ITSG.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/26.js",
+        "bytes": 304209,
+        "sha256": "608946af3caed87acca5218b115aa2444e513525fec282a8c7c4a85ac1d50717"
+      },
+      {
+        "scriptId": "44",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-4ER3ODVT.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/44.js",
+        "bytes": 38251,
+        "sha256": "eb5d842b17b29d906a889046d381879cd1357b753b4543ab0c0cd92b02f5c662"
+      },
+      {
+        "scriptId": "32",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-MKIYCREG.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/32.js",
+        "bytes": 189759,
+        "sha256": "3ea62c475e5966f25933cf151c6092744cff0d963d11a4863db62bf0bb79c7d8"
+      },
+      {
+        "scriptId": "39",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-T2S4KAQJ.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/39.js",
+        "bytes": 32885,
+        "sha256": "511f48d07977f0e3673a3b93a988a621dd49ab7232bb9a1bd0a7c838a3603345"
+      },
+      {
+        "scriptId": "22",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-TOEMQSWU.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/22.js",
+        "bytes": 12176,
+        "sha256": "c96a664b7735f4e682ec170566f7897065891b340f46d28195251f1c6740bf89"
+      },
+      {
+        "scriptId": "30",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-XPIRFWQ3.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/30.js",
+        "bytes": 111838,
+        "sha256": "226d5814950fe66ac55311c7ea448a5166262ecca2aabc33f8345bf4cde34e97"
+      },
+      {
+        "scriptId": "42",
+        "url": "http://127.0.0.1:5173/candidate/chunks/chunks/mermaid.esm.min/chunk-6SOXRXIW.mjs",
+        "filename": "/tmp/mermaid-quality-render-profile-53280807623/attempt2/executed-sources/42.js",
+        "bytes": 4194,
+        "sha256": "f573d5cca2aa387b0316d61b676061ee6fe1537efba56b26aef4205246971fdc"
+      }
+    ],
+    "svg": {
+      "bytes": 79694,
+      "sha256": "af4297b7e97adf2216ed28c3882d69c12d3f9a6c424509794673bb9dbca62f3d"
+    },
+    "browserEvents": {
+      "errors": [],
+      "dialogs": [],
+      "blockedRequests": []
+    },
+    "completed": true,
+    "finishedAt": "2027-01-02T10:32:19.374Z",
+    "elapsedMs": 42139.4223,
+    "interrupted": false
+  },
+  "failedInstrumentationAttempt": {
+    "supervisor": {
+      "startedAt": "2027-01-02T10:30:13.879294+00:00",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--cpu-prof",
+        "--cpu-prof-dir=/tmp/mermaid-quality-render-profile-53280807623/profiles",
+        "--cpu-prof-name=host.cpuprofile",
+        "--import",
+        "/tmp/mermaid-local-continuation-26e60/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs",
+        "/tmp/mermaid-quality-render-profile-53280807623/profile-render-only.mts"
+      ],
+      "cwd": "/tmp/mermaid-quality-render-profile-53280807623",
+      "timeoutSeconds": 120,
+      "termAfterSeconds": 115,
+      "killGraceSeconds": 5,
+      "NODE_OPTIONS": null,
+      "browserExecutable": "/workspace/scratch/275e81ef0fff/browser-runtime-159.0.8154.6/chrome-headless-shell-linux64/chrome-headless-shell",
+      "scriptHashes": {
+        "profile-render-only.mts": "f20b6c32543209e3759805342d90a4e92d427be1ddc5714b72147bc91b8fdd20",
+        "supervise-profile.py": "ded4e173669fc573da75b6af296c1476db4e345292aca90adbe5848ab6842a0e"
+      },
+      "timedOut": false,
+      "signalsSent": [],
+      "pid": 5,
+      "exitCode": 1,
+      "finishedAt": "2027-01-02T10:30:53.072499+00:00",
+      "elapsedSeconds": 39.192824249003024
+    },
+    "outcome": "String-valued async function evaluated but not invoked. No runtime render phase emitted; SVG lookup timed out. Exit1; not a production test failure.",
+    "correction": "Only temporary wrapper changed to explicitly invoke native expression and assert returned phase data. Prior failed files retained unchanged."
+  },
+  "priorEvidenceUnchanged": [
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/quality-timeout-two-cell-profile-53280807623-evidence.zip",
+      "sha256": "abcde1b2e59c00829bcde9ad8c48783b9dd4959600bfbc1c437d93b01ecd7b7a",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/quality-timeout-two-cell-profile-53280807623.json",
+      "sha256": "0b4daa4317c7063b9ad0cf3b3fe01b2b20a94174201057808b9a0646e2026eb3",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/mermaid-receiving-deliverables/quality-timeout-two-cell-profile-53280807623.md",
+      "sha256": "d04b62ce18133cc1cad57a98ed876469c2caab37016514ee35d46eebb52f66d4",
+      "unchanged": true
+    }
+  ],
+  "harnessCopiesStillMatchCanonicalHashes": true,
+  "nextAction": "Implementation owner can now optimize the measured production path-query loop within allowed files, retaining real glyph paint, current transforms, closest-paint attachment semantics, native variants, all current checks and budgets. A full exact-source quality run remains mandatory after actual remedies.",
+  "limitations": [
+    "Single representative production cell; not a full matrix benchmark.",
+    "CDP profiling adds overhead: first unprofiled diagnostic render phase 25.929s versus instrumented runtime.render 36.2243s; use attribution, not a claimed portable runtime baseline.",
+    "Recorded font/frame delays are negligible for this cell only.",
+    "No added Rough.js seed; this replay SVG is retained separately from the first measured SVG.",
+    "The first diagnostic remains authoritative for point-collapse geometry findings; this follow-up did not rerun sampling or acceptance.",
+    "No cache/algorithm/gate/source repair was made by this reviewer."
+  ],
+  "acceptanceClaim": false
+}

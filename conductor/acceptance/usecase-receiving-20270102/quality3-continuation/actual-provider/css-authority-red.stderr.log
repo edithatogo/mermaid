@@ -1,0 +1,27 @@
+✘ [ERROR] Could not resolve "../.build/jisonTransformer.js"
+
+    .vite/jisonPlugin.ts:1:446:
+      1 │ ...ts";import { transformJison } from '../.build/jisonTransformer.js';
+        ╵                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+failed to load config from /workspace/scratch/da2dcf43800f/quality-provider3-49cadf12/source-overlay/packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error: Build failed with 1 error:
+.vite/jisonPlugin.ts:1:446: ERROR: Could not resolve "../.build/jisonTransformer.js"
+    at failureErrorWithLog (/tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1752:15)
+    at /tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1211:25
+    at runOnEndCallbacks (/tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1592:45)
+    at buildResponseToResult (/tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1209:7)
+    at /tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1236:16
+    at responseCallbacks.<computed> (/tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/tmp/mermaid-local-continuation-26e60/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:575:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+
+

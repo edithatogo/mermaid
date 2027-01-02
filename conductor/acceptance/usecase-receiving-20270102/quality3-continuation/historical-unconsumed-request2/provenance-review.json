@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/provider2_review_provenance",
+  "observedAt": "2027-01-02T11:26:28.603847+00:00",
+  "scope": "Historical actual provider revision2 provenance and exact source scope; no execution or acceptance review",
+  "status": "PASS_WITH_LIMITS",
+  "responseState": "historical_unconsumed_do_not_replay",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "sourceTree": "e8916760e7eee1b63d630eb446baf9ac5679c85c",
+  "nativeRequestId": "1f44857473ec4fbd8b5b02bedf5c4101",
+  "requestSha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+  "response": {
+    "path": "/tmp/mermaid-quality-provider2-1f448574/revision2/response.json",
+    "sha256": "2c7a25d34c561770120aabf2917f774ded22d786f9618fd1bb05cd7f02f33b40",
+    "bytes": 54710
+  },
+  "completionProvenance": {
+    "path": "/tmp/mermaid-quality-provider2-1f448574/revision2/provider-provenance.json",
+    "sha256": "61d8e3dc3894ebeca8194d3eddabf0f7055053eff0694ddb3cb59297e84326cb",
+    "bytes": 8124
+  },
+  "providerTask": "/root/quality_provider2",
+  "modelRevision": null,
+  "firstObservedUtc": "2027-01-02T10:13:45Z",
+  "dispatchReceiptRecordedAt": "2027-01-02T10:13:50.672165+00:00",
+  "revision1CompletionUtc": "2027-01-02T10:19:12.594322+00:00",
+  "followupFirstObservedUtc": "2027-01-02T10:27:54Z",
+  "actualFinalCompletionUtc": "2027-01-02T11:18:26.786836+00:00",
+  "preimageCount": 61,
+  "files": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "previousSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+      "contentSha256": "3f9a52bd387109c0942a59b3f875d56afa0952cdbdc370ea8e6af415520b79e5",
+      "bytes": 16680
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "previousSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+      "contentSha256": "a3162466180cb7ca6c06bd496e5614835fd6f9f8ccbcc2205efbb53f86ff0f7b",
+      "bytes": 11615
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+      "previousSha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4",
+      "contentSha256": "e475d74c2480dc01c48d3314fdf3332f3cf8e783465c9f6f67fc03d90084e4ff",
+      "bytes": 11866
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "previousSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+      "contentSha256": "316fcb90ca7f6b76ebe60dea1d2e9104a265bf19990fdc0c4f98fe49c802d58f",
+      "bytes": 11829
+    }
+  ],
+  "checks": [
+    {
+      "check": "final_response_hash",
+      "pass": true
+    },
+    {
+      "check": "final_completion_provenance_hash",
+      "pass": true
+    },
+    {
+      "check": "request2_exact",
+      "pass": true
+    },
+    {
+      "check": "61_original_preimages",
+      "pass": true
+    },
+    {
+      "check": "source_commit_tree",
+      "pass": true
+    },
+    {
+      "check": "unexposed_model_revision_not_fabricated",
+      "pass": true
+    },
+    {
+      "check": "provider_scope_kept_distinct",
+      "pass": true
+    },
+    {
+      "check": "preimage_and_frozen_content:packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "pass": true
+    },
+    {
+      "check": "preimage_and_frozen_content:packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "pass": true
+    },
+    {
+      "check": "preimage_and_frozen_content:packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+      "pass": true
+    },
+    {
+      "check": "preimage_and_frozen_content:packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+      "pass": true
+    },
+    {
+      "check": "133_retained_evidence_files",
+      "pass": true,
+      "details": {
+        "count": 133,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "frozen_package_checksums",
+      "pass": true,
+      "details": {
+        "count": 20,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "revision1_retained",
+      "pass": true
+    },
+    {
+      "check": "final_unit_receipt_and_claim",
+      "pass": true
+    },
+    {
+      "check": "final_lint_failures_retained",
+      "pass": true
+    },
+    {
+      "check": "native_raw_result_binding",
+      "pass": true
+    },
+    {
+      "check": "36_native_contacts_equal",
+      "pass": true
+    },
+    {
+      "check": "independent_final_geometry_review",
+      "pass": true
+    },
+    {
+      "check": "actual_native_consumed_other_envelope",
+      "pass": true
+    }
+  ],
+  "performanceMeasurements": [
+    {
+      "look": "classic",
+      "sourceSvgSha256": "8939bd423d6f67c0458cbc8cf5b200eefae542e61df85b5b3f7869e26da31849",
+      "nodes": 2,
+      "phases": {
+        "before": {
+          "elapsedMs": 1019.7999999970198,
+          "nativePointCalls": 2320,
+          "contacts": 8
+        },
+        "after": {
+          "elapsedMs": 405.5,
+          "nativePointCalls": 874,
+          "contacts": 8
+        }
+      },
+      "maximumDifference": 0
+    },
+    {
+      "look": "handDrawn",
+      "sourceSvgSha256": "cf58dd51a5a3e64c600c31b9b7891aa212118443edeea2bca8d75405eb5db54d",
+      "nodes": 7,
+      "phases": {
+        "before": {
+          "elapsedMs": 23232.09999999404,
+          "nativePointCalls": 44100,
+          "contacts": 28
+        },
+        "after": {
+          "elapsedMs": 6376.60000000149,
+          "nativePointCalls": 16353,
+          "contacts": 28
+        }
+      },
+      "maximumDifference": 0
+    }
+  ],
+  "finalLint": {
+    "status": "not_qualified",
+    "attempts": [
+      {
+        "exitCode": -9,
+        "heapMiB": 768,
+        "cause": "SIGKILL; cause unconfirmed"
+      },
+      {
+        "exitCode": -6,
+        "heapMiB": 640,
+        "cause": "explicit heap-limit OOM"
+      }
+    ],
+    "priorVariantPassTransfers": false
+  },
+  "limits": [
+    "Read-only review of retained receipts; no tests, browser, provider or controller run by this reviewer.",
+    "The root dispatch receipt is a post-dispatch observation, not an exposed exact spawn timestamp. Provider first-observed and completion times retain their recorded meanings.",
+    "Immutable model revision is not exposed.",
+    "The 36-contact native differential and two CSS precision controls are bounded helper evidence, not full renderer/matrix/native quality acceptance.",
+    "46 focused tests and historical lint results do not establish final mandatory full Lint, full native quality, all 39 or receiving.",
+    "Historical eef44b3a and 45aee887 helper variants retain their own receipts; those results do not transfer to final 3f9a52bd.",
+    "Root shared-harness proposal c67290cb is separate and unpublished; it is not part of this four-file provider response.",
+    "External native request2 has already consumed envelope 74bc60db; this response 2c7a25d3 must remain historical and must not be replayed.",
+    "Next authoritative source is 31b7 and request3 requires new exact preconditions and independent review."
+  ],
+  "evidenceIndex": {
+    "path": "/tmp/mermaid-quality-provider2-1f448574/revision2/evidence-index.json",
+    "sha256": "d2c735d2e4df1342278a712d7db65156df2db2c1b6033b15ef11fc82ceeb068f",
+    "bytes": 45041
+  },
+  "independentGeometryReview": {
+    "path": "/tmp/mermaid-receiving-deliverables/quality-provider2-performance-review/final-2c7a25d3/quality-provider2-performance-geometry-review.json",
+    "sha256": "0d0c3ff1bfe14c3c72fe059dfb6fa749149a84e7d4cf48264208412977ecbc44",
+    "bytes": 11414
+  },
+  "actualConsumedEnvelope": {
+    "path": "/workspace/scratch/da2dcf43800f/native-53288564193/extracted/runtime/provider-requests/1f44857473ec4fbd8b5b02bedf5c4101/accepted-response.json",
+    "sha256": "74bc60dbd5a94154f7402e4c1d872ba2685f631c8066caed9c7ac7fb8ceef7c1",
+    "bytes": 37211
+  }
+}

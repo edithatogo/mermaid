@@ -1,0 +1,18 @@
+{
+  "preparedAt": "2027-01-02T11:02:53.615498+00:00",
+  "sourceCommit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "scope": "Exact native ESLint/spelling configuration for a focused shared-harness check; not a full source checkout",
+  "files": {
+    "eslint.config.js": "08e8ce0ff21e8afecace2edc744599e879d7f38f64e436cab383aaca04a73630",
+    "package.json": "19e94cf56ae75edac2148838b8c55a97d3c08c97700165dd272b1fd71ac03437",
+    "cspell.config.yaml": "44e2fd21f18189301a641c2c9eaf494b892251598de9e9ba6b5d4216e8e1d4e9",
+    ".cspell/code-terms.txt": "02fbbbcb51535a1fac38a92a93b574b18adfbdfee2a973f97af34b46c55a9cbc",
+    ".cspell/cspell.config.yaml": "cf3eca050b237e448099150ef3d1c7fb410d346588657ae4d7abb2acf822df01",
+    ".cspell/libraries.txt": "d284f93c0815360d61660245990ddade74c3116a5b775dfcdd8649183c68a0a4",
+    ".cspell/mermaid-terms.txt": "30c9496d7d93779586b4dca4b2602754e3fecabcc822f8757a618a93e313d346",
+    ".cspell/misc-terms.txt": "bc5abdee2cf99f8a988092e0631d9f507cd43c1c25edf083c6a36a6c90c8cd4d",
+    ".cspell/contributors.txt": "aab163928d90f3e86ba86ef642c9bdc9ac3fb4f07babf2ec3e898d1ab392331a"
+  },
+  "dependencies": "/tmp/mermaid-local-continuation-26e60/node_modules",
+  "testExecuted": false
+}

@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "observer": "/root/receiving_docs_review",
+  "role": "independent_acceptance_and_gate_rigor",
+  "reviewed_at_utc": "2027-01-02T10:54:52.917533+00:00",
+  "verdict": "PASS_BOUNDED_SHARED_HARNESS_PROPOSAL_ONLY",
+  "findings": [],
+  "source_commit": "7e7281deb54c42befae81e3c0e4cdb0dd42f7823",
+  "proposal_path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/shared-harness-proposal.json",
+  "proposal_sha256": "c67290cb24c379768b6444759357e4445d423f29e467e7634af75b3e2ee43a22",
+  "exact_files": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "preimageSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "proposedSha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+      "bytes": 86452
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "preimageSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5",
+      "proposedSha256": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+      "bytes": 46222
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+      "preimageSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760",
+      "proposedSha256": "6eb2853df1f51fe16f1de556b83d172bca34b26faa04e683be9d9cfa306d4dfa",
+      "bytes": 10817
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+      "preimageSha256": "a0f0029b8b89879645df0cf81d31863d6ef0641730d2c678877c3dfb8fba43a0",
+      "proposedSha256": "6382d7c7af7515996d22a81bd05fc619c1dd787dc3d5e2b8e8b10ef3435dddba",
+      "bytes": 15430
+    }
+  ],
+  "all_other_source_before_files_unchanged": true,
+  "winding_regressions_sha256": "4d583fbfc91f19578e13c84ebe7fc970cf8526a1ad14d8060d04307c228a71b4",
+  "test_evidence": {
+    "full_unfiltered_suite": {
+      "passed": 132,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "todo": 0,
+      "composite": 99,
+      "winding": 33,
+      "native_browser_version": "159.0.8154.6",
+      "run_browser_tests": "1",
+      "source_unchanged_during_run": true,
+      "tested_sampler_sha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea"
+    },
+    "original_tiny_curve_and_precision_tests": [
+      {
+        "name": "actual browser nonzero winding paint fails closed when computed serialization collapses actual 'cubic fill' to a point",
+        "status": "passed"
+      },
+      {
+        "name": "actual browser nonzero winding paint fails closed when computed serialization collapses actual 'cubic round stroke' to a point",
+        "status": "passed"
+      },
+      {
+        "name": "actual browser nonzero winding paint fails closed when computed serialization collapses actual 'native-sampled fill' to a point",
+        "status": "passed"
+      },
+      {
+        "name": "actual browser nonzero winding paint fails closed when computed serialization collapses actual 'native-sampled round stroke' to a point",
+        "status": "passed"
+      },
+      {
+        "name": "actual browser nonzero winding paint fails closed when computed coordinate precision alone exceeds the allowed envelope",
+        "status": "passed"
+      }
+    ],
+    "typecheck": "pass_on_same_frozen_sampler",
+    "code_format": "pass_on_same_frozen_sampler",
+    "filtered_red": {
+      "passes": 5,
+      "failures": 2,
+      "filtered_out": 92,
+      "sampler_sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "acceptance": false
+    },
+    "filtered_green": {
+      "passes": 7,
+      "failures": 0,
+      "filtered_out": 92,
+      "sampler_sha256": "474c0a71af39f000f2f154ad20f73bdeda8963af5048294b7ea1fece4b5ca418",
+      "intermediate_sampler_not_frozen": true,
+      "acceptance": false
+    }
+  },
+  "static_scope": "Only the bounded static-attribute M+C round point-stroke path is admitted, within the verified Chromium cubic path route and existing stroke/transform restrictions. CSS, animation, uninspectable stylesheet, tiny-curve and precision failures remain fail-closed. Drawing-command exclusion is explicit in final documentation. Existing geometry-core numerical limits are unchanged.",
+  "retained_svg_diagnostic": {
+    "scope": "Retained production SVG sampler comparison only; no renderer, controller or production acceptance",
+    "status": "pass",
+    "independent_saved_sample_comparison": [
+      {
+        "look": "classic",
+        "existing_parts_unchanged": 28,
+        "added_point_stroke_parts": 0,
+        "labels_unchanged": true,
+        "edges_unchanged": true,
+        "added_part_ids": []
+      },
+      {
+        "look": "handDrawn",
+        "existing_parts_unchanged": 88,
+        "added_point_stroke_parts": 4,
+        "labels_unchanged": true,
+        "edges_unchanged": true,
+        "added_part_ids": [
+          "Customer-2-8-stroke",
+          "Customer-2-9-stroke",
+          "Support-2-8-stroke",
+          "Support-2-9-stroke"
+        ]
+      }
+    ],
+    "source_svg_bytes_unchanged_recorded": true,
+    "limitations": "Saved native SVG sampler differential only. It neither runs the renderer nor proves the complete production matrix, bundle limit, provider quality acceptance or task receipts."
+  },
+  "unchanged_acceptance_contract": {
+    "original_request_id": "1f44857473ec4fbd8b5b02bedf5c4101",
+    "original_request_sha256": "74d05c7dcbf1cde86ce9e7d99a0802a1c2ad9da665f4e98eda92e0ee059b535e",
+    "current_files_independently_matched_exact_7e7281_source": 61,
+    "quality_attempt": 2,
+    "maximum_phase_attempts": 5,
+    "installed_command_seconds": 240,
+    "orchestrator_default_gate_seconds": 300,
+    "grammar_cases_minimum": 1000,
+    "mutation_cases_minimum": 1000,
+    "parse_budget_ms": 15,
+    "grammar_timeout_ms": 120000,
+    "production_fixtures": 7,
+    "quality_matrix_cells": 56,
+    "caption_documentation_cells": 8,
+    "canonical_snippets_per_cell": 24,
+    "defensive_inputs": 4,
+    "strict_added_eager_bytes_less_than": 500,
+    "internal_cubic_allocation_px": 0.025,
+    "outer_geometry_bound_px": 0.1,
+    "sampling_capacity": 4096,
+    "t03_10_ordered_verify_commands": 12,
+    "task_catalogue_changed": false,
+    "threshold_files_changed": false
+  },
+  "provider2_boundary": {
+    "final_response_review": "pending_actual_revision2_response_freeze",
+    "separate_author": "root shared-harness adapter must remain distinct from actual production provider response",
+    "observed_prior_response_sha256": "4c6fc657ddbc5bda57331b37cdbcfff7a472c81c064e829200f23e1b0bee6021",
+    "prior_response_is_lint_only": true,
+    "working_cache_files_reviewed_but_not_frozen": [
+      "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+      "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts"
+    ],
+    "publication_requirement": "Bind actual frozen response bytes and preconditions to the original request. Do not place shared-harness changes in the provider response or substitute root-authored code for provider output."
+  },
+  "remaining_acceptance_requirements": [
+    "Fresh native quality and installed-acceptance runs must bind to the actual combined published source and release builds.",
+    "Complete every T03-10 command, including all56 matrix cells, eight caption/docs cells, original labels and every unfiltered source-bound regression. Preserve full evidence before any rerun.",
+    "Do not transfer old grammar/geometry passes, failed c5 receipts, helper speedups, filtered diagnostics or extracted helper builds into completed native quality claims.",
+    "Full Usecase/all39, provider-driven synthesis and upstream/owner/Argos/human acceptance remain separate requirements."
+  ],
+  "evidence_files": [
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/shared-harness-proposal.json",
+      "sha256": "c67290cb24c379768b6444759357e4445d423f29e467e7634af75b3e2ee43a22",
+      "bytes": 2307
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/shared-harness-proposal.diff",
+      "sha256": "9486654afc9f7fe60cf1081b59abb26db3072101928773db8669fb8afd3a7fd1",
+      "bytes": 16032
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/source-before.json",
+      "sha256": "42938a2a585d3dc60b91cef0b87c3e2aef5c1bfd58fd5aa8dcacfedd87b9fbfd",
+      "bytes": 6896
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/red.json",
+      "sha256": "08d74fd5d471ad1cbdf9a1d5c682c4f498fec0558c77ba77520515a0eb9f48b5",
+      "bytes": 2319
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/red.results.json",
+      "sha256": "eb881f70602a9b221e934942dee80b6891724ec523e7a19c684318b3750145c1",
+      "bytes": 34160
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/green.json",
+      "sha256": "c9d95f847385c33f90f802251dac08b889b529428abddd0e7c99158b2ddd0a1c",
+      "bytes": 2321
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/green.results.json",
+      "sha256": "c851a7c45892a665a1d3ace283f31a7bc439a0bf9f9b55da64d453ad2f88f488",
+      "bytes": 33486
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/full-regressions.json",
+      "sha256": "ea563fb65a1dae131cf695d9671c30d7c7bf264d104e8b8b8444f9b88c5ecc5f",
+      "bytes": 2301
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/full-regressions.results.json",
+      "sha256": "64c29a295e6523a35593073cbe52d0e171d43ee90f7d85de3daa8dd5eb8cae55",
+      "bytes": 47964
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/typecheck.json",
+      "sha256": "2b8a26d22d0ef9b77f12f650c44fb3f881920816b6fedfc71914c51eef6447a0",
+      "bytes": 2072
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/format.json",
+      "sha256": "cc732eea0de46d33fdadbe16893a9661efc903223f11938313bb8665a86adcd6",
+      "bytes": 2157
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/retained-svg-sampling.json",
+      "sha256": "874baa0d4b755173a9dda2307419e1cfddaa3bdafb27cbed84e8ec1ef235bc4c",
+      "bytes": 2122
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/retained-svg-sampling.mts",
+      "sha256": "5206d56598cb0d31449c0f109999c0a8ad8ccac684c75bc68761b2bc53e726e8",
+      "bytes": 4593
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/classic-before-sample.json",
+      "sha256": "ca250da5f509d12a7a22b728aa448d41ec64169a6a41c239e4d160555c30beb7",
+      "bytes": 211539
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/classic-after-sample.json",
+      "sha256": "ca250da5f509d12a7a22b728aa448d41ec64169a6a41c239e4d160555c30beb7",
+      "bytes": 211539
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/handDrawn-before-sample.json",
+      "sha256": "40395555eb877a39cb4f6be287e310e88c52aaccae5d5f23855992e784671f74",
+      "bytes": 427359
+    },
+    {
+      "path": "/workspace/scratch/da2dcf43800f/point-stroke-adapter/evidence/handDrawn-after-sample.json",
+      "sha256": "56b3e75f5d14815331d589d2b90c5ccbead17b0aedf46179591ad548bdc2563d",
+      "bytes": 430156
+    }
+  ],
+  "actions": {
+    "tests_run": 0,
+    "browser_runs": 0,
+    "source_edits": 0,
+    "remote_writes": 0,
+    "provider_invocations": 0,
+    "paid_services": 0
+  },
+  "independence": "Reviewer authored none of the source proposal and did not execute or alter its tests. No other reviewer conclusion was used as a substitute for the inspected diff, records and source hashes."
+}

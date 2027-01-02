@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "reviewerRole": "Independent acceptance, documentation claims and gate integrity; third review role, no source authorship",
+  "reviewedAt": "2027-01-02T11:51:52.182450+00:00",
+  "verdict": "PASS_BOUNDED_PUBLICATION_AND_NATIVE_CONTINUATION_ONLY",
+  "openFindings": [],
+  "resolvedFindings": [
+    {
+      "id": "R3-ACCEPTANCE-01",
+      "severity": "P2 evidence-label accuracy",
+      "issue": "Pretty ASCII comparison was mislabeled as expected native worker stdout.",
+      "resolution": "Corrected assembly and README distinguish original provider, pretty ASCII comparison, compact worker stdout and mediator sorted proposal digests; prior mistake retained in preparation-failures.",
+      "originalFindingPath": "/tmp/mermaid-receiving-deliverables/request3-envelope-serialization-finding-1f138f24.json",
+      "originalFindingSha256": "742c47a06f045813d627ff2422bba1fd6e8d76c7b2f118bde41bd4e767dc7182",
+      "supersededAssemblySha256": "9583a99d242117eaa7bbc17cde551bbfde8b41ee79893d83456f63791a588ace",
+      "correctedAssemblySha256": "239507c474a5c81849d960111ec46e9e82ea48d7fa16a9e59e43d54100202cb9",
+      "correctedReadmeSha256": "662bd3c44cfa1801c809208188591cf14e9c58d28d8efc22f72be91b40715547"
+    }
+  ],
+  "scope": {
+    "baseCommit": "31b7a215509199064f49803b55b1a4914423dfb8",
+    "stageRoot": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication",
+    "candidateInventoryPath": "/workspace/scratch/da2dcf43800f/receiving-quality3-publication/candidate-inventory-before-final-reviews.json",
+    "candidateInventorySha256": "287044edd40fa4024b81a8f7418f51ef7617da295870b498aacdb6ab8dc9bba2",
+    "reviewedInventoryFiles": 134,
+    "inventoryHashMismatches": [],
+    "filesAddedDuringFinalReview": [],
+    "publicationStructure": "Six existing repository paths change: four previously reviewed shared files, the control file, and two CodeQL branch-filter lines. One new provider envelope is added; all other candidate files are new acceptance evidence. The two proposed production files remain inside the envelope for the real controller to apply.",
+    "finalPackagingBoundary": "This report binds the reviewed candidate and exact component bytes. Later addition of review/inventory records does not assert production acceptance; any functional, envelope, control or README change requires review of the changed bytes."
+  },
+  "identity": {
+    "requestId": "49cadf125b2c4371bb46d8afc7f57d3b",
+    "requestSha256": "8965c494b1266a064f63e99f31d361130bf38fa8117c6b0d1927f2061c52181c",
+    "requestSourceFiles": 62,
+    "requestSourceMismatches": 0,
+    "qualityAttempt": 3,
+    "maximumAttempts": 5,
+    "actualProviderResponseSha256": "928e4183e966cc01f95e0e34e330b292e5a920572f69336660fd96d0588f3ec9",
+    "actualProviderResponseBytes": 27875,
+    "providerCompletionUtc": "2027-01-02T11:41:53.272808+00:00",
+    "providerCompletionProvenanceSha256": "84dddbc6755a911041895763f037fc1ea5555180bfbefbe1e36941cce629aa04",
+    "envelopeSha256": "1f138f24640ebb2c2575a20d0bb2c1d7f2bcae6d98be1854f3be2f9acaffa3d1",
+    "envelopeBytes": 28307,
+    "envelopeParsedResponseMatchesOriginal": true,
+    "expectedNativeWorkerStdoutSha256": "a8444da116dbf8de92b3c73a7ef8157f92fc15697502167d38055b05c775df7c",
+    "expectedNativeWorkerStdoutBytes": 27817,
+    "expectedMediatorProposalSha256": "6d0e4d0900bb0b362893894595c749156954f13dafa50546fb4e886477a86906",
+    "nativeResponseDigestsArePredictionsNotExecutionReceipts": true
+  },
+  "productionProposal": {
+    "files": [
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+        "previousSha256": "b61b4241f8fb097c0b019fa0746d46c4f1b384f258b0c8a93ca6ab5531ad0a56",
+        "proposedSha256": "5c95a5919063d24099cc6990b35be872938c1f1d7b5b72043f125ae0ea8ce8b1",
+        "proposedBytes": 17598
+      },
+      {
+        "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.spec.ts",
+        "previousSha256": "41e11c4c27c42fcbbcfe19874ec7fa4001aa153c09e4ec459ae837fa5c6a3f77",
+        "proposedSha256": "f9054b41b1c30dd080f4ebeb88d654df28dee68a07b8eab2d379b6f9bef06b8d",
+        "proposedBytes": 8629
+      }
+    ],
+    "existingElevenTestBodiesBytePreserved": true,
+    "newRegressionCases": 2,
+    "otherCurrentFilesPreserved": 60,
+    "meaning": "Add a fresh attribute-authority requirement before using the received cache; preserve current cache key fields, invalidation, samples, refinements, transforms, callers and caption correction.",
+    "documentation": {
+      "canonicalMermaidSnippets": 24,
+      "betaWarningPreserved": true,
+      "minorChangesetPreserved": true,
+      "supportedUmlSubsetAndLimitationsPreserved": true,
+      "filesChangedByProposal": false
+    },
+    "fixtureThresholdChanges": false,
+    "grammarCases": 1000,
+    "maxParseMs": 15,
+    "grammarTimeoutMs": 120000,
+    "browserFixtures": 7,
+    "lookThemeCells": 8,
+    "eagerBundleLimitBytesStrict": 500,
+    "controllerCommandTimeoutMs": 300000,
+    "installedQualityTaskTimeoutMs": 240000
+  },
+  "gateEvidence": {
+    "initialRedWasSetupFailure": true,
+    "meaningfulRed": {
+      "existingPassed": 11,
+      "newFailed": 2,
+      "receiptSha256": "5669a09786e134a5f24a82073cc8024ee210093aae36c56ca3214a4431155671"
+    },
+    "green": {
+      "passed": 13,
+      "receiptSha256": "f9f376ae618d0821ed9bd3a8a6cc5ed453d2ed39c0e420d076bb035645640f06"
+    },
+    "focusedPaintDiagnostic": {
+      "files": 4,
+      "passed": 58,
+      "scope": "Selected native helper, attachment and actor-shape suites; not the full production suite.",
+      "receiptSha256": "241ec6ac20d5052b204b214f9f9bfc4a93145cf7426b12dc3a7cba1d539b747f"
+    },
+    "nativeRetainedSvgDiagnostic": {
+      "contacts": 36,
+      "maximumDifference": 0,
+      "bothSvgDomsUnchanged": true,
+      "classicNativeQueriesBeforeAndAfter": 874,
+      "handDrawnNativeQueriesBeforeAndAfter": 16353,
+      "receiptSha256": "33357ad49206b94ef80ee6c467197c7ffae4adc33ae440be74a7db4df60fc4bc",
+      "resultSha256": "58580a903f48da5c6aeb1f3251d6f3d5f031bb694183a17eb471ee3146661f41",
+      "limit": "Two retained SVGs and isolated exact helper fragments, not a fresh Mermaid release render or the 56-cell quality matrix. Native line CSS controls show hidden midpoint changes and fresh sampling but no incorrect contact; the independent analytic unit cases demonstrate the wrong nearest-region result. Classic timing increased in one retained observation; full quality timing remains unqualified."
+    },
+    "sharedHarness": {
+      "proposalSha256": "c67290cb24c379768b6444759357e4445d423f29e467e7634af75b3e2ee43a22",
+      "priorIndependentReview": "/tmp/mermaid-receiving-deliverables/shared-harness-acceptance-review-c67290cb.json",
+      "fullUnfilteredPassed": 132,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "windingSuiteSha256": "4d583fbfc91f19578e13c84ebe7fc970cf8526a1ad14d8060d04307c228a71b4",
+      "allFourPreimagesStillMatchBase": true,
+      "allFourPostimagesMatch": true,
+      "tinyCurveAndWindingRegressionsRetained": true,
+      "filteredIntermediateRunsAreNotSubstitutes": true,
+      "nativeEslintReceiptSha256": "827edfdfeb24b51e5f00ca5820cc3268f02d1d9f438c2ac40cb641a82ccaf92e"
+    },
+    "providerEvidenceIndexEntries": 57,
+    "providerEvidenceIndexMismatches": 0,
+    "providerArchiveCopies": 60,
+    "providerArchiveCopyMismatches": []
+  },
+  "controlDelta": {
+    "response": {
+      "before": "conductor/provider-responses/1f44857473ec4fbd8b5b02bedf5c4101.json",
+      "after": "conductor/provider-responses/49cadf125b2c4371bb46d8afc7f57d3b.json"
+    },
+    "previousRunId": {
+      "before": 53280807623,
+      "after": 53288564193
+    }
+  },
+  "codeql": {
+    "path": ".github/workflows/codeql.yml",
+    "sha256": "08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91",
+    "changedLines": 2,
+    "scope": "Existing CodeQL push and pull_request branch coverage extends to Conductor implementation/receiving branches. Existing analyzers, pins, matrix, permissions, concurrency and steps stay byte-identical.",
+    "staticOnly": true,
+    "scanSuccessDoesNotMeanZeroFindings": true
+  },
+  "nativePredecessor": {
+    "runId": 53288564193,
+    "triggerCommit": "fb6f75195bfced90d402dfc6bb8260d7cb960c42",
+    "checkpointCommit": "31b7a215509199064f49803b55b1a4914423dfb8",
+    "workflowConclusion": "success",
+    "controllerOutcome": "awaiting_provider",
+    "qualityStatus": "fail",
+    "qualitySeconds": 218.535,
+    "qualityCellsExecuted": 56,
+    "unsupportedPointPaintDiagnostics": 48,
+    "all39TaskStep": "early return; not executed",
+    "independentReview": "/tmp/mermaid-receiving-deliverables/mermaid-quality2-native-acceptance-review-53288564193.json"
+  },
+  "requiredRemainingAcceptance": [
+    "Consume this matching envelope through the existing native controller without resetting attempt counters or overwriting earlier failures.",
+    "Run every unchanged sequential gate, including full native production tests, release build, types, geometry, full56-cell quality/security/accessibility/bundle checks, and required hosted lint.",
+    "Complete archive admission and obtain fresh exact-source receipts for all39 installed tasks; unchanged T03-10 commands and the full winding/composite regressions remain mandatory.",
+    "Bind applicable native CI and CodeQL to the final source after controller application; retain findings separately from scan-execution success.",
+    "Use ordinary ancestry-preserving receiving; update the rcagent pin only after qualified Mermaid receiving and preserve upstream human, Argos and maintainer decisions."
+  ],
+  "reviewerLimitations": [
+    "No source edits, tests, browser execution, provider invocation, workflow dispatch, approval, merge or remote mutation was performed by this reviewer.",
+    "This bounded PASS authorizes no production-complete or all39-complete claim. It establishes readiness of the reviewed publication inputs for the already authorized native continuation.",
+    "Native receipts, hosted CI, CodeQL findings and final receiving remain pending; local focused and shared regressions cannot replace them."
+  ],
+  "exactPublicationComponents": [
+    {
+      "path": "conductor/synthesis-control.json",
+      "sha256": "49a3ac83f3d3cd2a0f405c4dc27a2d8167a46fdd259002445ca8cbc99cb5d7dd",
+      "bytes": 2611,
+      "previousSha256": "c22ce9cfe7c26d8244361d08b3c8e33d7505ccea04debfbd16d70505d2dcf7c2"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "sha256": "08b7f6a83870a15650a840dddd56f2d70bb5b7b6f1528480f6da9b9bd19c0d91",
+      "bytes": 2731,
+      "previousSha256": "e2fefceb711ab08dc7824a17a500993f05a7c01200f9f9d8da63018a34d0de62"
+    },
+    {
+      "path": "conductor/provider-responses/49cadf125b2c4371bb46d8afc7f57d3b.json",
+      "sha256": "1f138f24640ebb2c2575a20d0bb2c1d7f2bcae6d98be1854f3be2f9acaffa3d1",
+      "bytes": 28307,
+      "previousSha256": null
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/quality3-continuation/README.md",
+      "sha256": "662bd3c44cfa1801c809208188591cf14e9c58d28d8efc22f72be91b40715547",
+      "bytes": 6334,
+      "previousSha256": null
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "c8dc0a52bb1576014dbf7aa7eafb5f49b30fd04b3f97127ddeb0fb593bc5dfea",
+      "bytes": 86452,
+      "previousSha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "sha256": "e81255dd014a4ea9c950f6211beefa069ff638ab32cdab47dca47221d3fb99ff",
+      "bytes": 46222,
+      "previousSha256": "9dfda1d39325af48ec48f6612ed2d07f8fd685434958a2ff2a279260909ddbf5"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/winding-fill-geometry.md",
+      "sha256": "6eb2853df1f51fe16f1de556b83d172bca34b26faa04e683be9d9cfa306d4dfa",
+      "bytes": 10817,
+      "previousSha256": "b24d5c3b3b395ad26e2a54d955ad3b690fe5d094ffe7ca9526ddc25c63c38760"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/SKILL.md",
+      "sha256": "6382d7c7af7515996d22a81bd05fc619c1dd787dc3d5e2b8e8b10ef3435dddba",
+      "bytes": 15430,
+      "previousSha256": "a0f0029b8b89879645df0cf81d31863d6ef0641730d2c678877c3dfb8fba43a0"
+    }
+  ]
+}
