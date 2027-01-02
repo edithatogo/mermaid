@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "record_type": "native_attachment_repair_receipts",
+  "repository": "edithatogo/mermaid",
+  "task_ids": [
+    "T03-10",
+    "T04-08",
+    "T04-09"
+  ],
+  "qualification_state": "blocked_by_full_hand_drawn_browser_failure",
+  "provider_quality_attempt": 4,
+  "provider_quality_maximum": 5,
+  "quality_attempt_5_started": false,
+  "original_log_encoding": "UTF-8 decoded by GitHub connector, with original timestamps and ANSI sequences retained",
+  "sha256_verification": "Independently computed by agent panel from the original decoded logs; root independently fetched and verified byte counts and native result excerpts.",
+  "records": [
+    {
+      "file": "unit-red-53335713802-job-165176398816.log",
+      "bytes": 684118,
+      "sha256": "4dafda8a0dc52b25435fe84d06bbe533c173c3a4ea16b04c98784cb941c37dd3",
+      "run": 53335713802,
+      "job": 165176398816,
+      "source": "ee4d244354f822d0f8b6463df7df5bd27178f9b9",
+      "conclusion": "failure",
+      "purpose": "Tests-first RED: two new stable-spine cases fail; seven prior focused cases pass.",
+      "tests": {
+        "focused_passed": 7,
+        "focused_failed": 2,
+        "focused_skipped": 0,
+        "full_passed": 9043,
+        "full_failed": 2,
+        "full_skipped": 17,
+        "full_todo": 2
+      },
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53335713802"
+    },
+    {
+      "file": "unit-green-53337791032-job-165182976985.log",
+      "bytes": 845531,
+      "sha256": "96a210daaac950574cfcca64252cf6cbc55d6f2bee241b890765553715af98ad",
+      "run": 53337791032,
+      "job": 165182976985,
+      "source": "5e34ff9d9a195b4d46c0208861e6bca7b560ad26",
+      "checkout": "39af22061111e0cb8086a8094d7b1793d92b3d6d",
+      "tree": "f00416caf3caf77f95aee22b1929dae55180fd52",
+      "conclusion": "success",
+      "purpose": "Native unit, timezone and out-of-tree TypeScript success; not full browser acceptance.",
+      "tests": {
+        "focused_passed": 11,
+        "focused_failed": 0,
+        "full_passed": 9047,
+        "full_failed": 0,
+        "full_skipped": 17,
+        "full_todo": 2,
+        "timezone_passed": 53
+      },
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53337791032"
+    },
+    {
+      "file": "e2e-failed-53337791182-job-165183222020.log",
+      "bytes": 261620,
+      "sha256": "be55a304a8ccea39e8f1d6df43c9ac936daac6069fdced0b79ff366176327603",
+      "run": 53337791182,
+      "job": 165183222020,
+      "source": "5e34ff9d9a195b4d46c0208861e6bca7b560ad26",
+      "conclusion": "failure",
+      "purpose": "Original Chromium shard 8 failure: both complete-hand-drawn Usecase cases fail including retries.",
+      "tests": {
+        "passed": 433,
+        "failed": 2,
+        "other_e2e_shards_passed": 7
+      },
+      "artifact": {
+        "id": 18481159407,
+        "name": "playwright-results-8",
+        "bytes": 7328942,
+        "github_sha256": "0b19fe243030c881e8919f9db243e89e5ef2e9f99f677de27f7abe32293dd21d",
+        "downloaded_connector_file_id": "file_00000000597891faa50334a596de67b5",
+        "local_zip_member_audit": "pending_executor_unavailable"
+      },
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53337791182",
+      "checkout": "39af22061111e0cb8086a8094d7b1793d92b3d6d",
+      "tree": "f00416caf3caf77f95aee22b1929dae55180fd52"
+    }
+  ],
+  "acceptance_thresholds_changed": false,
+  "source_acceptance_transferred": false,
+  "notes": [
+    "The unit repair resolves accumulated endpoint leads and caption-bridge regressions.",
+    "The full hand-drawn browser failure remains unresolved at this checkpoint.",
+    "Existing seven focused tests remain intact; pre-existing suite skips and TODOs are not counted as new passes.",
+    "Historical source qualification receipts remain historical and do not qualify changed production source."
+  ],
+  "independent_review": {
+    "reviewer": "/root/quality4_receiving_audit",
+    "status": "approved_for_exact_original_retention",
+    "native_qualification": false,
+    "scope": "Three original decoded logs, byte counts, SHA-256 digests and actual result observations."
+  }
+}
