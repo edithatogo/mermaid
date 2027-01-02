@@ -93,6 +93,51 @@ const hasPaintColor = (paint: string): boolean => {
   return alpha ? Number.parseFloat(alpha[1]) > 0 : true;
 };
 
+const rulesKeepAttributePaths = (rules: CSSRuleList): boolean => {
+  for (const rule of rules) {
+    if (rule.type === CSSRule.IMPORT_RULE) {
+      return false;
+    }
+    let inspected = false;
+    if ('style' in rule) {
+      const declaration = (rule as CSSStyleRule).style;
+      if (declaration.getPropertyValue('d') || declaration.getPropertyValue('all')) {
+        return false;
+      }
+      inspected = true;
+    }
+    if ('cssRules' in rule) {
+      if (!rulesKeepAttributePaths((rule as CSSGroupingRule).cssRules)) {
+        return false;
+      }
+      inspected = true;
+    }
+    if (!inspected) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const documentKeepsAttributePaths = (owner: SVGGElement): boolean => {
+  const ownerDocument = owner.ownerDocument;
+  if (owner.getRootNode() !== ownerDocument) {
+    return false;
+  }
+  try {
+    for (const name of ['animate', 'set']) {
+      if (ownerDocument.getElementsByTagNameNS('http://www.w3.org/2000/svg', name).length) {
+        return false;
+      }
+    }
+    return [...ownerDocument.styleSheets, ...(ownerDocument.adoptedStyleSheets ?? [])].every(
+      (sheet) => rulesKeepAttributePaths(sheet.cssRules)
+    );
+  } catch {
+    return false;
+  }
+};
+
 interface CachedPathSamples {
   data: string;
   attribute: string | null;
@@ -110,11 +155,15 @@ const coarsePaintPoints = (
   style: CSSStyleDeclaration,
   length: number,
   count: number,
-  hasSmilAnimation: boolean
+  hasSmilAnimation: boolean,
+  attributePaths: boolean
 ): Point[] => {
   const data = element.localName === 'path' ? style.getPropertyValue('d') : '';
   const reusable =
     data.startsWith('path(') &&
+    attributePaths &&
+    !element.style.getPropertyValue('d') &&
+    !element.style.getPropertyValue('all') &&
     !hasSmilAnimation &&
     typeof element.getAnimations === 'function' &&
     element.getAnimations().length === 0;
@@ -167,6 +216,9 @@ export const intersectUsecasePaint = (
   const hasSmilAnimation = Boolean(
     svg?.querySelector('animate,animateMotion,animateTransform,set')
   );
+  // Computed d and native length can both hide a changed contour. Establish
+  // attribute authority afresh before reusing the existing local path cache.
+  const attributePaths = documentKeepsAttributePaths(owner);
   const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };
   let nearest: Point | undefined;
   let nearestDistance = Number.POSITIVE_INFINITY;
@@ -198,7 +250,14 @@ export const intersectUsecasePaint = (
     }
     const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));
     const step = length / count;
-    const samples = coarsePaintPoints(element, style, length, count, hasSmilAnimation);
+    const samples = coarsePaintPoints(
+      element,
+      style,
+      length,
+      count,
+      hasSmilAnimation,
+      attributePaths
+    );
     const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));
     const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);
     let bestOffset = 0;

@@ -27,6 +27,7 @@ const fixture = (length = 120) => {
     center: 0,
     data: circleData(radius),
     computedData: '',
+    inlineData: '',
     localName: 'path',
     animated: false,
     smil: false,
@@ -36,6 +37,8 @@ const fixture = (length = 120) => {
   };
   const svg = { ownerSVGElement: null, querySelector: () => (state.smil ? {} : null) };
   const owner = {
+    ownerDocument: document,
+    getRootNode: () => document,
     parentElement: {},
     ownerSVGElement: svg,
     getScreenCTM: () => state.ownerMatrix,
@@ -45,6 +48,7 @@ const fixture = (length = 120) => {
     y: radius * Math.sin(offset / radius),
   }));
   const element = {
+    style: { getPropertyValue: (name: string) => (name === 'd' ? state.inlineData : '') },
     get localName() {
       return state.localName;
     },
@@ -84,6 +88,43 @@ const fixture = (length = 120) => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('native Usecase path sampling reuse', () => {
+  it.each(['inline CSS', 'stylesheet CSS'])(
+    'resamples unobservable %s geometry with unchanged path and length keys',
+    (kind) => {
+      const { state, element, radius, pointAtLength, intersect } = fixture();
+      const sheet = document.createElement('style');
+      const attribute = element.getAttribute('d');
+      const computed = getComputedStyle(element).getPropertyValue('d');
+      const length = element.getTotalLength();
+      const firstPoint = element.getPointAtLength(0);
+      intersect();
+      // Analytic primitives make a hidden contour change discriminate the nearest
+      // region. Native browser checks separately cover fine CSS serialization loss.
+      state.center = radius * 4;
+      const data = `path("${circleData(radius, state.center)}")`;
+      if (kind === 'inline CSS') {
+        state.inlineData = data;
+      } else {
+        sheet.textContent = `path { d: ${data}; }`;
+        document.head.append(sheet);
+      }
+      try {
+        expect(element.getAttribute('d')).toBe(attribute);
+        expect(getComputedStyle(element).getPropertyValue('d')).toBe(computed);
+        expect(element.getTotalLength()).toBe(length);
+        expect(element.getPointAtLength(0)).not.toEqual(firstPoint);
+        pointAtLength.mockClear();
+        const next = intersect({ x: 0, y: radius * 2 });
+        expect(next.x).toBeCloseTo(state.center - (radius * 4) / Math.sqrt(20), 3);
+        expect(next.y).toBeCloseTo((radius * 2) / Math.sqrt(20), 3);
+        expect(pointAtLength).toHaveBeenCalledTimes(160 + 1 + 49);
+      } finally {
+        sheet.remove();
+        state.inlineData = '';
+      }
+    }
+  );
+
   it('resamples unobservable contour changes when the animation API is unavailable', () => {
     const { state, element, radius, pointAtLength, intersect } = fixture();
     intersect();
