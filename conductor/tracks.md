@@ -44,3 +44,5 @@ A new track begins with four pending phases: context, grammar, layout, and quali
 Completed diagram tracks are retained under `conductor/tracks/archive/`. Archiving preserves specifications, plans, metadata, source fingerprints, attempt diagnostics, and verification reports. It does not erase failed attempts or imply that a change was published upstream.
 
 - [x] **Track: diagram_carepath_20270102_7a5e486a** — carepath. [Track](./tracks/archive/diagram_carepath_20270102_7a5e486a/index.md) · [Accepted capability](./capabilities.json)
+
+- [~] **Track: diagram_usecase_20270102_78011916** — usecase. [Track](./tracks/diagram_usecase_20270102_78011916/index.md)
