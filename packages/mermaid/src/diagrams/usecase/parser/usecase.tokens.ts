@@ -1,7 +1,7 @@
 // cspell:ignore lparen markerless rparen
 
 import { createToken, Lexer } from 'chevrotain';
-import type { CustomPatternMatcherFunc, TokenType } from 'chevrotain';
+import type { CustomPatternMatcherFunc, IToken, TokenType } from 'chevrotain';
 
 function customMatch(text: string, offset: number, image: string): RegExpExecArray {
   const match = [image] as unknown as RegExpExecArray;
@@ -79,7 +79,16 @@ const matchAccDescrBlock: CustomPatternMatcherFunc = (text, offset) => {
   return end === -1 ? null : customMatch(text, offset, text.slice(offset, end + 1));
 };
 
-const matchJsonObject: CustomPatternMatcherFunc = (text, offset) => {
+// Context is derived exclusively from this tokenize call's token buffer. No lexer mode
+// or mutable module state is needed, and the same ordered vocabulary can be validated
+// independently by Chevrotain.
+const follows = (tokens: IToken[], ...names: string[]): boolean =>
+  names.includes(tokens.at(-1)?.tokenType.name ?? '');
+
+const matchJsonObject: CustomPatternMatcherFunc = (text, offset, tokens) => {
+  if (!follows(tokens, 'JSON_DECLARATION_START')) {
+    return null;
+  }
   if (text[offset] !== '{') {
     return null;
   }
@@ -112,7 +121,10 @@ const matchJsonObject: CustomPatternMatcherFunc = (text, offset) => {
   return null;
 };
 
-const matchStereotypeText: CustomPatternMatcherFunc = (text, offset) => {
+const matchStereotypeText: CustomPatternMatcherFunc = (text, offset, tokens) => {
+  if (!follows(tokens, 'STEREOTYPE_START')) {
+    return null;
+  }
   const end = text.indexOf('>>', offset);
   if (end === -1 || /[\n\r]/.test(text.slice(offset, end))) {
     return null;
@@ -193,20 +205,21 @@ export const AccDescrLine = createToken({
 export const JsonDeclarationStart = createToken({
   name: 'JSON_DECLARATION_START',
   pattern: /json[\t ]+\w+[\t ]*@[\t ]*(?={)/,
-  push_mode: 'jsonBody',
 });
 export const JsonObjectLiteral = createToken({
   name: 'JSON_OBJECT_LITERAL',
   pattern: matchJsonObject,
   start_chars_hint: ['{'],
   line_breaks: true,
-  pop_mode: true,
 });
 export const UnclosedJsonObjectLiteral = createToken({
   name: 'UNCLOSED_JSON_OBJECT_LITERAL',
-  pattern: /{[^]*/,
+  pattern: (text, offset, tokens) =>
+    follows(tokens, 'JSON_DECLARATION_START') && text[offset] === '{'
+      ? customMatch(text, offset, text.slice(offset))
+      : null,
+  start_chars_hint: ['{'],
   line_breaks: true,
-  pop_mode: true,
 });
 
 const keyword = (name: string, pattern: RegExp) =>
@@ -238,12 +251,15 @@ export const DependencyArrow = createToken({ name: 'DEPENDENCY_ARROW', pattern: 
 export const StereotypeStart = createToken({
   name: 'STEREOTYPE_START',
   pattern: /<</,
-  push_mode: 'stereotype',
 });
 export const StereotypeEnd = createToken({
   name: 'STEREOTYPE_END',
-  pattern: />>/,
-  pop_mode: true,
+  pattern: (text, offset, tokens) =>
+    follows(tokens, 'STEREOTYPE_START', 'STEREOTYPE_TEXT') && text.startsWith('>>', offset)
+      ? customMatch(text, offset, '>>')
+      : null,
+  start_chars_hint: ['>'],
+  line_breaks: false,
 });
 export const StereotypeText = createToken({
   name: 'STEREOTYPE_TEXT',
@@ -252,9 +268,14 @@ export const StereotypeText = createToken({
 });
 export const UnclosedStereotypeText = createToken({
   name: 'UNCLOSED_STEREOTYPE_TEXT',
-  pattern: /[^\n\r]+/,
+  pattern: (text, offset, tokens) => {
+    if (!follows(tokens, 'STEREOTYPE_START')) {
+      return null;
+    }
+    const matched = /^[^\n\r]+/.exec(text.slice(offset));
+    return matched ? customMatch(text, offset, matched[0]) : null;
+  },
   line_breaks: false,
-  pop_mode: true,
 });
 export const ClassSeparator = createToken({ name: 'CLASS_SEPARATOR', pattern: /:::/ });
 export const ForwardSolid = createToken({ name: 'FORWARD_SOLID', pattern: /--+>/ });
@@ -320,9 +341,14 @@ export const LabelSymbol = createToken({
   categories: LabelText,
 });
 
-const defaultModeTokens = [
+export const usecaseTokens: TokenType[] = [
   LabelText,
   Word,
+  JsonObjectLiteral,
+  UnclosedJsonObjectLiteral,
+  StereotypeEnd,
+  StereotypeText,
+  UnclosedStereotypeText,
   WhiteSpace,
   MarkdownString,
   UnclosedMarkdownString,
@@ -388,23 +414,4 @@ const defaultModeTokens = [
   // Both fallbacks stay last so every operator, delimiter, and string form wins first.
   LabelPunctuation,
   LabelSymbol,
-] as const;
-
-export const usecaseLexerModes = {
-  defaultMode: 'defaultMode',
-  modes: {
-    defaultMode: [...defaultModeTokens],
-    jsonBody: [JsonObjectLiteral, UnclosedJsonObjectLiteral],
-    stereotype: [StereotypeEnd, StereotypeText, UnclosedStereotypeText],
-  },
-};
-
-/** Flat vocabulary used by the parser; the lexer itself uses the mode table above. */
-export const usecaseTokens: TokenType[] = [
-  ...defaultModeTokens,
-  JsonObjectLiteral,
-  UnclosedJsonObjectLiteral,
-  StereotypeEnd,
-  StereotypeText,
-  UnclosedStereotypeText,
 ];

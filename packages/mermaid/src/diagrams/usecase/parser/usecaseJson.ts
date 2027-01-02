@@ -70,6 +70,12 @@ const locationFromErrorMessage = (
   return undefined;
 };
 
+class NonFiniteJsonNumberError extends Error {
+  constructor(readonly offset: number) {
+    super('JSON numbers must be finite');
+  }
+}
+
 class JsonWalkError extends Error {
   constructor(public readonly offset: number) {
     super('Invalid JSON token');
@@ -284,6 +290,7 @@ class PropertyOrderCollector {
   }
 
   private consumeNumber(): void {
+    const start = this.offset;
     if (this.text[this.offset] === '-') {
       this.offset++;
     }
@@ -319,6 +326,9 @@ class PropertyOrderCollector {
       while (this.text[this.offset] >= '0' && this.text[this.offset] <= '9') {
         this.offset++;
       }
+    }
+    if (!Number.isFinite(Number(this.text.slice(start, this.offset)))) {
+      throw new NonFiniteJsonNumberError(start);
     }
   }
 
@@ -371,8 +381,16 @@ export function parseOrderedJsonObject(
     throw new UsecaseJsonError('JSON value must have an object root', startLine, startColumn);
   }
 
-  return {
-    value: parsed as Record<string, unknown>,
-    propertyOrder: new PropertyOrderCollector(jsonText).collect(),
-  };
+  try {
+    return {
+      value: parsed as Record<string, unknown>,
+      propertyOrder: new PropertyOrderCollector(jsonText).collect(),
+    };
+  } catch (error) {
+    if (error instanceof NonFiniteJsonNumberError) {
+      const location = locationAtOffset(jsonText, error.offset, startLine, startColumn);
+      throw new UsecaseJsonError(error.message, location.line, location.column);
+    }
+    throw error;
+  }
 }

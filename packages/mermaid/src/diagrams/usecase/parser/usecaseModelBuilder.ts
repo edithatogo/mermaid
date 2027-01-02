@@ -1,6 +1,7 @@
 // cspell:ignore markerless
 
-import { buildUsecaseGraphAST, type UsecaseModelReader } from '../usecaseAst.js';
+import { buildUsecaseGraphAST, type UsecaseModelReader } from './usecaseAst.js';
+import { UsecaseParseError } from './usecase.errors.js';
 import type {
   Actor,
   ActorType,
@@ -149,6 +150,14 @@ interface EdgeState {
   draft: DraftRelationship;
   relationship: Relationship;
 }
+
+const semanticError = (message: string, location: DraftLocation): UsecaseParseError =>
+  new UsecaseParseError(message, {
+    line: location.line,
+    column: location.column,
+    start: location.span[0],
+    end: location.span[1],
+  });
 
 const locationText = (location: DraftLocation): string =>
   `line ${location.line}, column ${location.column} [${location.span[0]},${location.span[1]})`;
@@ -570,8 +579,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
     first: Map<string, number>
   ): UsecaseSymbolKind {
     if (endpoint.classesOnReference && !endpoint.declaration) {
-      throw new Error(
-        `Relationship endpoint '${endpoint.id}' uses ::: without declaring the node at ${locationText(endpoint.location)}`
+      throw semanticError(
+        `Relationship endpoint '${endpoint.id}' uses ::: without declaring the node at ${locationText(endpoint.location)}`,
+        endpoint.location
       );
     }
     const origin = symbols.get(endpoint.id);
@@ -627,8 +637,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
       const origin = symbols.get(assignment.target);
       if (!origin) {
         const inferred = this.inferMetadataKind(assignment.metadata);
-        throw new Error(
-          `Metadata target '${assignment.target}' is unresolved${inferred ? ` (metadata implies ${inferred})` : ''} at ${locationText(assignment.targetLocation)}`
+        throw semanticError(
+          `Metadata target '${assignment.target}' is unresolved${inferred ? ` (metadata implies ${inferred})` : ''} at ${locationText(assignment.targetLocation)}`,
+          assignment.targetLocation
         );
       }
       if (origin.kind === 'actor' || origin.kind === 'usecase') {
@@ -647,8 +658,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
       } else if (origin.kind === 'edge') {
         const edge = edges.get(assignment.target);
         if (!edge) {
-          throw new Error(
-            `Metadata target '${assignment.target}' is not an explicit edge at ${locationText(assignment.targetLocation)}`
+          throw semanticError(
+            `Metadata target '${assignment.target}' is not an explicit edge at ${locationText(assignment.targetLocation)}`,
+            assignment.targetLocation
           );
         }
         assignment.statement.kind = 'edgeMetadata';
@@ -762,18 +774,21 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
       const type: ActorType = state.icon ? 'icon' : (state.actorType ?? 'normal');
       if (state.kind === 'actor') {
         if (state.icon && state.actorType && state.actorType !== 'normal') {
-          throw new Error(
-            `Actor '${state.id}' cannot combine icon with type '${state.actorType}' at ${locationText(state.location)}`
+          throw semanticError(
+            `Actor '${state.id}' cannot combine icon with type '${state.actorType}' at ${locationText(state.location)}`,
+            state.location
           );
         }
         if (state.business && (type === 'icon' || type === 'awesome')) {
-          throw new Error(
-            `Business actor '${state.id}' must use normal or hollow geometry at ${locationText(state.location)}`
+          throw semanticError(
+            `Business actor '${state.id}' must use normal or hollow geometry at ${locationText(state.location)}`,
+            state.location
           );
         }
       } else if ((state.shape ?? 'ellipse') === 'rect' && state.business) {
-        throw new Error(
-          `Rectangular use case '${state.id}' cannot be a business use case at ${locationText(state.location)}`
+        throw semanticError(
+          `Rectangular use case '${state.id}' cannot be a business use case at ${locationText(state.location)}`,
+          state.location
         );
       }
       this.setElementModel(state);
@@ -794,8 +809,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
       }
       const boundary = boundaries.get(draft.parentId);
       if (!boundary) {
-        throw new Error(
-          `Parent boundary '${draft.parentId}' for '${draft.id}' is unresolved at ${locationText(draft.parentLocation ?? draft.location)}`
+        throw semanticError(
+          `Parent boundary '${draft.parentId}' for '${draft.id}' is unresolved at ${locationText(draft.parentLocation ?? draft.location)}`,
+          draft.parentLocation ?? draft.location
         );
       }
       if (!boundary.members.includes(draft.id)) {
@@ -804,8 +820,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
     }
     for (const state of elements.values()) {
       if (state.parentId && !boundaries.has(state.parentId)) {
-        throw new Error(
-          `Parent boundary '${state.parentId}' for '${state.id}' is unresolved at ${locationText(state.parentLocation ?? state.location)}`
+        throw semanticError(
+          `Parent boundary '${state.parentId}' for '${state.id}' is unresolved at ${locationText(state.parentLocation ?? state.location)}`,
+          state.parentLocation ?? state.location
         );
       }
     }
@@ -822,8 +839,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
     for (const draft of this.noteDrafts) {
       const origin = symbols.get(draft.target);
       if (!origin) {
-        throw new Error(
-          `Note target '${draft.target}' is unresolved at ${locationText(draft.targetLocation)}`
+        throw semanticError(
+          `Note target '${draft.target}' is unresolved at ${locationText(draft.targetLocation)}`,
+          draft.targetLocation
         );
       }
       if (origin.kind !== 'actor' && origin.kind !== 'usecase') {
@@ -888,8 +906,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
                 ? edges.get(id)?.relationship
                 : undefined;
     if (!target) {
-      throw new Error(
-        `Class/style target '${id}' is unresolved or anonymous at ${locationText(location)}`
+      throw semanticError(
+        `Class/style target '${id}' is unresolved or anonymous at ${locationText(location)}`,
+        location
       );
     }
     return target;
@@ -920,16 +939,18 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
       (draft.type === 'include' || draft.type === 'extend') &&
       (sourceKind !== 'usecase' || targetKind !== 'usecase')
     ) {
-      throw new Error(
-        `${draft.type} relationship requires use-case endpoints at ${locationText(draft.location)}`
+      throw semanticError(
+        `${draft.type} relationship requires use-case endpoints at ${locationText(draft.location)}`,
+        draft.location
       );
     }
     if (
       draft.type === 'generalization' &&
       ((sourceKind !== 'actor' && sourceKind !== 'usecase') || sourceKind !== targetKind)
     ) {
-      throw new Error(
-        `Generalization requires actor-to-actor or use-case-to-use-case endpoints at ${locationText(draft.location)}`
+      throw semanticError(
+        `Generalization requires actor-to-actor or use-case-to-use-case endpoints at ${locationText(draft.location)}`,
+        draft.location
       );
     }
     if (
@@ -937,8 +958,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
       (sourceKind === 'json' || targetKind === 'json') &&
       ![0, 1, 2].includes(draft.arrowType)
     ) {
-      throw new Error(
-        `JSON relationship '${draft.source.id}' to '${draft.target.id}' permits only point, reversed-point, or markerless solid association at ${locationText(draft.location)}`
+      throw semanticError(
+        `JSON relationship '${draft.source.id}' to '${draft.target.id}' permits only point, reversed-point, or markerless solid association at ${locationText(draft.location)}`,
+        draft.location
       );
     }
   }
@@ -1007,8 +1029,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
     kind: UsecaseSymbolKind | 'actor' | 'usecase',
     property: DraftMetadataProperty
   ): never {
-    throw new Error(
-      `Metadata property '${property.key}' is invalid for ${kind} '${id}' at ${locationText(property.location)}`
+    throw semanticError(
+      `Metadata property '${property.key}' is invalid for ${kind} '${id}' at ${locationText(property.location)}`,
+      property.location
     );
   }
   private registerUnique(
@@ -1043,8 +1066,9 @@ export class UsecaseModelBuilder implements UsecaseModelReader {
     currentLabel?: string,
     previousLabel?: string
   ): never {
-    throw new Error(
-      `${message} at ${locationText(current)}${labelSuffix(currentLabel)}; previous declaration at ${locationText(previous)}${labelSuffix(previousLabel)}`
+    throw semanticError(
+      `${message} at ${locationText(current)}${labelSuffix(currentLabel)}; previous declaration at ${locationText(previous)}${labelSuffix(previousLabel)}`,
+      current
     );
   }
 }

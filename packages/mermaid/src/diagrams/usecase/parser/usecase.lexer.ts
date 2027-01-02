@@ -1,5 +1,9 @@
 import { Lexer } from 'chevrotain';
-import { usecaseLexerModes } from './usecase.tokens.js';
+import { usecaseTokens } from './usecase.tokens.js';
 
-/** Singleton mode-aware lexer; construction and validation happen once at module load. */
-export const usecaseLexer = new Lexer(usecaseLexerModes);
+/** Ordered production vocabulary with validation and complete source positions enabled. */
+export const createUsecaseLexer = (): Lexer =>
+  new Lexer(usecaseTokens, { positionTracking: 'full' });
+
+// Lexers hold no model, parser input or visitor state; retained for lexical API compatibility.
+export const usecaseLexer = createUsecaseLexer();

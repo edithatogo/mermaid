@@ -81,7 +81,7 @@ const forbiddenPlantUmlStatements: Record<string, true> = {
   skinparam: true,
 };
 
-class UsecaseParser extends CstParser {
+export class UsecaseParser extends CstParser {
   declare start: () => CstNode;
   declare line: () => CstNode;
   declare statement: () => CstNode;
@@ -132,7 +132,8 @@ class UsecaseParser extends CstParser {
   declare styleComponent: () => CstNode;
 
   constructor() {
-    super(usecaseTokens, { nodeLocationTracking: 'full' });
+    // Every common prefix has an explicit semantic lookahead guard below.
+    super(usecaseTokens, { nodeLocationTracking: 'full', maxLookahead: 1 });
 
     this.RULE('start', () => {
       this.CONSUME(Usecase);
@@ -420,9 +421,14 @@ class UsecaseParser extends CstParser {
       this.MANY(() => this.CONSUME(NewLine));
       this.OPTION(() => {
         this.SUBRULE(this.metadataProperty);
-        this.MANY2(() => {
-          this.SUBRULE(this.metadataSeparator);
-          this.SUBRULE2(this.metadataProperty);
+        this.MANY2({
+          // Newlines may occur both between properties and after the optional trailing
+          // comma. Inspect the complete separator before entering a property pair.
+          GATE: () => this.hasMetadataProperty(),
+          DEF: () => {
+            this.SUBRULE(this.metadataSeparator);
+            this.SUBRULE2(this.metadataProperty);
+          },
         });
         this.OPTION2(() => this.CONSUME(Comma));
         this.MANY3(() => this.CONSUME2(NewLine));
@@ -665,6 +671,32 @@ class UsecaseParser extends CstParser {
     this.performSelfAnalysis();
   }
 
+  private hasMetadataProperty(): boolean {
+    let index = 1;
+    if (this.LA(index).tokenType === Comma) {
+      index++;
+      while (this.LA(index).tokenType === NewLine) {
+        index++;
+      }
+    } else if (this.LA(index).tokenType === NewLine) {
+      while (this.LA(index).tokenType === NewLine) {
+        index++;
+      }
+      if (this.LA(index).tokenType === Comma) {
+        index++;
+      }
+      while (this.LA(index).tokenType === NewLine) {
+        index++;
+      }
+    } else {
+      return false;
+    }
+    return (
+      (this.LA(index).tokenType === Identifier || this.LA(index).tokenType === PlainString) &&
+      this.LA(index + 1).tokenType === Colon
+    );
+  }
+
   private isMetadataAssignment(): boolean {
     const target = this.LA(1).tokenType;
     return (
@@ -700,6 +732,3 @@ class UsecaseParser extends CstParser {
     }
   }
 }
-
-/** Singleton parser; grammar self-analysis runs once at module load. */
-export const usecaseParser = new UsecaseParser();

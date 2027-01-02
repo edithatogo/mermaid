@@ -295,13 +295,51 @@ export interface UsecaseFields {
   direction: Direction;
   relationshipCounter: number;
   noteCounter: number;
+  diagramTitle: string;
+  frontmatterLineOffset: number;
   accTitle: string;
   accDescription: string;
   ast: GraphAST | undefined;
   config: Required<UsecaseDiagramConfig>;
 }
 
+/** Full semantic state; getAST() separately preserves source text and exact spans. */
+export interface UsecaseSnapshot
+  extends Omit<
+    UsecaseFields,
+    | 'actors'
+    | 'useCases'
+    | 'systemBoundaries'
+    | 'notes'
+    | 'jsonNodes'
+    | 'classDefs'
+    | 'symbols'
+    | 'ast'
+  > {
+  actors: Actor[];
+  useCases: UseCase[];
+  systemBoundaries: SystemBoundary[];
+  notes: UsecaseNote[];
+  jsonNodes: UsecaseJsonNode[];
+  classDefs: ClassDef[];
+  symbols: [string, UsecaseSymbolKind][];
+  ast:
+    | (Omit<GraphAST, 'source' | 'statements' | 'header'> & {
+        header: Omit<GraphAST['header'], 'span'>;
+      })
+    | null;
+}
+
 export interface UsecaseDB extends DiagramDB {
+  snapshot: () => UsecaseSnapshot;
+  setDiagramTitle: (title: string) => void;
+  getDiagramTitle: () => string;
+  setAccTitle: (title: string) => void;
+  getAccTitle: () => string;
+  setAccDescription: (description: string) => void;
+  getAccDescription: () => string;
+  setFrontmatterLineOffset: (offset: number) => void;
+  getFrontmatterLineOffset: () => number;
   getConfig: () => Required<UsecaseDiagramConfig>;
   createModel: () => UsecaseFields;
   commit: (model: UsecaseFields) => void;

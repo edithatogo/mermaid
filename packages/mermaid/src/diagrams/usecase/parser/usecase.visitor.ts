@@ -1,7 +1,6 @@
 // cspell:ignore markerless
 
-import type { CstNode, IToken } from 'chevrotain';
-import { db } from '../usecaseDb.js';
+import type { CstNode, ICstVisitor, IToken } from 'chevrotain';
 import { ARROW_TYPE } from '../usecaseTypes.js';
 import type {
   ArrowType,
@@ -12,6 +11,7 @@ import type {
   RelationshipType,
   Span,
   UseCaseShape,
+  UsecaseDB,
 } from '../usecaseTypes.js';
 import { parseOrderedJsonObject } from './usecaseJson.js';
 import {
@@ -26,7 +26,7 @@ import {
   type DraftMetadataProperty,
   type DraftRelationship,
 } from './usecaseModelBuilder.js';
-import { usecaseParser } from './usecase.parser.js';
+import type { UsecaseParser } from './usecase.parser.js';
 
 type Ctx = Record<string, (CstNode | IToken)[]>;
 interface ParsedStereotype {
@@ -63,24 +63,36 @@ interface ParsedRelationTail {
   arrow: ParsedArrow;
   target: ParsedEntity;
 }
-const BaseVisitor = usecaseParser.getBaseCstVisitorConstructor();
+export interface UsecaseVisitor {
+  build(cst: CstNode, source: string): void;
+  reset(source?: string): void;
+}
 
-class UsecaseVisitor extends BaseVisitor {
-  private readonly builder = new UsecaseModelBuilder(db);
+class UsecaseCstVisitor implements UsecaseVisitor {
+  readonly visit: ICstVisitor<unknown, unknown>['visit'];
+  readonly validateVisitor: () => void;
+  private readonly builder: UsecaseModelBuilder;
   private source = '';
   private parentBoundary: { id: string; location: DraftLocation } | undefined;
   private anonymousEdge = 0;
   private anonymousNote = 0;
-  constructor() {
-    super();
+  constructor(db: UsecaseDB, parser: UsecaseParser) {
+    const BaseVisitor = parser.getBaseCstVisitorConstructor();
+    const base = new BaseVisitor();
+    this.visit = base.visit.bind(this);
+    this.validateVisitor = base.validateVisitor.bind(this);
+    this.builder = new UsecaseModelBuilder(db);
     this.validateVisitor();
   }
-  build(cst: CstNode, source: string): void {
+  reset(source = ''): void {
     this.source = source;
     this.parentBoundary = undefined;
     this.anonymousEdge = 0;
     this.anonymousNote = 0;
     this.builder.reset(source);
+  }
+  build(cst: CstNode, source: string): void {
+    this.reset(source);
     this.visit(cst);
   }
   start(ctx: Ctx): void {
@@ -503,7 +515,11 @@ class UsecaseVisitor extends BaseVisitor {
     entity.explicitDeclaration = true;
     entity.shape ??= 'ellipse';
     this.builder.addElement(this.entityDraft(entity));
-    return { kind: 'node', span: [0, 0], nodes: [this.entityOccurrence(entityNode, entity, true)] };
+    return {
+      kind: 'node',
+      span: [0, 0],
+      nodes: [this.entityOccurrence(entityNode, entity, true)],
+    };
   }
 
   metadataAssignmentStatement(ctx: Ctx): GraphStatement {
@@ -973,4 +989,7 @@ class UsecaseVisitor extends BaseVisitor {
     return result.sort((a, b) => a.startOffset - b.startOffset);
   }
 }
-export const usecaseVisitor = new UsecaseVisitor();
+
+// Methods share one class prototype; all source, drafts and counters remain instance-owned.
+export const createUsecaseVisitor = (db: UsecaseDB, parser: UsecaseParser): UsecaseVisitor =>
+  new UsecaseCstVisitor(db, parser);

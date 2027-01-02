@@ -3,13 +3,21 @@ import { Diagram } from '../../Diagram.js';
 import { addDiagrams } from '../../diagram-api/diagram-orchestration.js';
 import { getConfig, setConfig } from '../../config.js';
 import { sanitizeText } from '../common/common.js';
-import { db } from './usecaseDb.js';
+import { createUsecaseDb } from './usecaseDb.js';
+import type { UsecaseDB } from './usecaseTypes.js';
 import { ARROW_TYPE } from './usecaseTypes.js';
 import getStyles from './styles.js';
 
+let db = createUsecaseDb();
+const parseDiagram = async (source: string) => {
+  const diagram = await Diagram.fromText(source);
+  db = diagram.db as UsecaseDB;
+  return diagram;
+};
+
 beforeAll(async () => {
   // Is required to load the useCase diagram
-  await Diagram.fromText('usecase-beta\n actor TestActor');
+  await parseDiagram('usecase-beta\n actor TestActor');
 });
 
 /**
@@ -46,7 +54,7 @@ vi.mock('d3', () => {
       return new (NewD3 as any)();
     },
 
-    // TODO: In d3 these are CurveFactory types, not strings
+    // This mock represents D3 curve factories with symbolic names.
     curveBasis: 'basis',
     curveBasisClosed: 'basisClosed',
     curveBasisOpen: 'basisOpen',
@@ -75,12 +83,12 @@ addDiagrams();
 
 describe('UseCase diagram with Chevrotain parser', () => {
   beforeEach(() => {
-    db.clear();
+    db = createUsecaseDb();
   });
 
   describe('when parsing basic actors', () => {
     it('should parse a single actor', async () => {
-      const diagram = await Diagram.fromText(
+      const diagram = await parseDiagram(
         `usecase-beta
         actor User`
       );
@@ -95,7 +103,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse multiple actors', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         actor Admin
@@ -110,7 +118,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse actor with simple name', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor SystemUser`
       );
@@ -123,7 +131,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('when parsing use cases', () => {
     it('should parse use cases from relationships', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login`
@@ -135,7 +143,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse multiple use cases from relationships', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login
@@ -151,7 +159,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse use case from relationship', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> UserLoginProcess`
@@ -163,7 +171,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse use cases with quoted names', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor "Customer Service"
         actor "System Administrator"
@@ -191,7 +199,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('when parsing relationships', () => {
     it('should parse actor to use case relationship', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login`
@@ -205,7 +213,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse multiple relationships', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login
@@ -221,7 +229,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse relationship with label', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor Developer
         Developer --important--> WriteCode`
@@ -233,7 +241,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse different arrow types', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         actor Admin
@@ -249,7 +257,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('when parsing system boundaries', () => {
     it('should parse a system boundary', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor Admin, User
         systemBoundary "Authentication"
@@ -265,7 +273,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse use cases within system boundary', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         systemBoundary "Authentication System"
@@ -282,7 +290,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse a boundary with an explicit id, a label, and inline metadata', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         systemBoundary sb1["Payment service"]@{ type: package }
           actor Clerk("Payment clerk")
@@ -301,7 +309,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('when parsing direction', () => {
     it('should handle TB direction', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         direction TB
         actor User`
@@ -311,7 +319,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should handle LR direction', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         direction LR
         actor User`
@@ -321,7 +329,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should normalize TD to TB', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         direction TD
         actor User`
@@ -333,7 +341,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('when parsing actor metadata', () => {
     it('should parse actor with metadata', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User@{ "type" : "normal", "icon" : "user" }
         User --> Login`
@@ -347,7 +355,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse multiple actors with different metadata', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User@{ "icon" : "user" }
         actor Admin@{ "type" : "hollow" }
@@ -364,7 +372,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('when parsing complex diagrams', () => {
     it('should parse a complete authentication system', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         actor Admin
@@ -392,7 +400,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should parse diagram with multiple arrow types', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         actor Admin
@@ -406,7 +414,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should handle use case creation from relationships', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor Developer
         Developer --> LoginSystem
@@ -422,7 +430,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('when parsing class definitions', () => {
     it('should handle classDef', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login
@@ -437,7 +445,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('database methods', () => {
     it('should clear all data', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login`
@@ -455,7 +463,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should get specific actor by id', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         actor Admin`
@@ -468,7 +476,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should get specific use case by id', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login
@@ -494,7 +502,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
 
   describe('getData method', () => {
     it('should convert diagram data to LayoutData format', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         actor User
         User --> Login`
@@ -511,7 +519,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
     });
 
     it('should include direction in layout data', async () => {
-      await Diagram.fromText(
+      await parseDiagram(
         `usecase-beta
         direction LR
         actor User`
@@ -523,7 +531,7 @@ describe('UseCase diagram with Chevrotain parser', () => {
   });
 
   it('projects parser-produced actor and use-case geometry exactly into AST and LayoutData', async () => {
-    await Diagram.fromText(`usecase-beta
+    await parseDiagram(`usecase-beta
 actor Normal
 actor Hollow@{ type: hollow, business: true }
 Business(Business)@{ business: true }
@@ -564,7 +572,7 @@ RectCase[Rectangle]`);
   });
 
   it('projects base, one-extra, N-extra, and labelled minimum lengths from parser to layout', async () => {
-    await Diagram.fromText(`usecase-beta
+    await parseDiagram(`usecase-beta
 A base@--> B
 B two@---> C
 C many@-----> D
@@ -591,7 +599,7 @@ D labelled@-- "long" ----> E`);
   });
 
   it('projects parser-produced animation metadata into exact shared layout classes', async () => {
-    await Diagram.fromText(`usecase-beta
+    await parseDiagram(`usecase-beta
 A trueEdge@--> B
 trueEdge@{ animate: true }
 A fastEdge@--> B
@@ -637,7 +645,7 @@ offEdge@{ animate: false }`);
   });
 
   it('projects complex source-ordered JSON, a forward edge, classes, and styles end to end', async () => {
-    await Diagram.fromText(`usecase-beta
+    await parseDiagram(`usecase-beta
 classDef data fill:#eef,stroke:#369
 json Payload@{
   "2": "second",

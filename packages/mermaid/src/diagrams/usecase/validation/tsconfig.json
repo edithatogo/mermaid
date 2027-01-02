@@ -1,0 +1,23 @@
+{
+  "extends": "../../../../../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../../../../../",
+    "noEmit": true,
+    "types": [
+      "node",
+      "vitest/importMeta",
+      "vitest/globals"
+    ]
+  },
+  "include": [
+    "./adapter.ts",
+    "./cases.ts",
+    "./model.ts",
+    "./native-examples.ts",
+    "./runtime.ts",
+    "./serialize.ts",
+    "./usecase.validation.spec.ts",
+    "../../../type.d.ts"
+  ],
+  "exclude": []
+}

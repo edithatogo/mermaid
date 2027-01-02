@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { usecaseLexer } from './usecase.lexer.js';
-import { usecaseParser } from './usecase.parser.js';
+import { UsecaseParser } from './usecase.parser.js';
+
+const usecaseParser = new UsecaseParser();
 
 function parseGrammar(source: string) {
   const lexResult = usecaseLexer.tokenize(source);
@@ -99,6 +101,10 @@ User@{
   business: true
   type: normal,
 }`);
+  });
+
+  it('keeps multiline separators distinct from trailing whitespace at arbitrary depth', () => {
+    expectAccepted('usecase-beta\nUser@{\n business:true,\n\n\n type:normal,\n\n\n}');
   });
 
   it.each([

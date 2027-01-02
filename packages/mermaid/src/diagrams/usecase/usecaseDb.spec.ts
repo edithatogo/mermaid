@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { db } from './usecaseDb.js';
+import { createUsecaseDb } from './usecaseDb.js';
+
+const db = createUsecaseDb();
 import { ARROW_TYPE } from './usecaseTypes.js';
 import type { GraphAST, UsecaseFields } from './usecaseTypes.js';
 
