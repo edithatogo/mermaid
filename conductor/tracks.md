@@ -56,4 +56,4 @@ Completed diagram tracks are retained under `conductor/tracks/archive/`. Archivi
 
 - [x] **Track: diagram_carepath_20270102_7a5e486a** — carepath. [Track](./tracks/archive/diagram_carepath_20270102_7a5e486a/index.md) · [Accepted capability](./capabilities.json)
 
-- [ ] **Track: diagram_usecase_20270102_78011916** — usecase. [Track](./tracks/diagram_usecase_20270102_78011916/index.md)
+- [~] **Track: diagram_usecase_20270102_78011916** — usecase. [Track](./tracks/diagram_usecase_20270102_78011916/index.md)

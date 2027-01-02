@@ -1,3 +1,4 @@
+// cspell:words Lecteur français Réviser
 import { fc } from '../../../../../../skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.js';
 import type {
   GrammarCase,

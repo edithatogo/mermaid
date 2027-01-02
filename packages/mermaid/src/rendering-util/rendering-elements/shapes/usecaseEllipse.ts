@@ -11,6 +11,9 @@ export async function usecaseEllipse<T extends SVGGraphicsElement>(
   parent: D3Selection<T>,
   node: Node
 ) {
+  const { prepareUsecasePaint, fitUsecaseEllipse } = await import(
+    '../../../diagrams/usecase/usecasePaintGeometry.js'
+  );
   const { labelStyles, nodeStyles } = styles2String(node);
   node.labelStyle = labelStyles;
   const { shapeSvg, bbox, halfPadding } = await labelHelper(parent, node, getNodeClasses(node));
@@ -24,8 +27,7 @@ export async function usecaseEllipse<T extends SVGGraphicsElement>(
   const padding = halfPadding ?? 10;
   // Same air above and below the label as beside it: a flatter oval leaves no
   // room on its sides for the markers of several associations.
-  const radiusX = bbox.width / 2 + padding * 2;
-  const radiusY = bbox.height / 2 + padding * 2;
+  const { radiusX, radiusY } = fitUsecaseEllipse(bbox.width, bbox.height, padding);
 
   let ellipseElem;
   const { cssStyles } = node;
@@ -33,7 +35,7 @@ export async function usecaseEllipse<T extends SVGGraphicsElement>(
   if (node.look === 'handDrawn') {
     // @ts-expect-error -- Passing a D3.Selection seems to work for some reason
     const rc = rough.svg(shapeSvg);
-    const options = userNodeOverrides(node, {});
+    const options = userNodeOverrides(node, { fillStyle: 'solid' });
     const roughNode = rc.ellipse(0, 0, radiusX * 2, radiusY * 2, options);
 
     ellipseElem = shapeSvg.insert(() => roughNode, ':first-child');
@@ -57,6 +59,7 @@ export async function usecaseEllipse<T extends SVGGraphicsElement>(
   node.height = radiusY * 2;
 
   updateNodeBounds(node, ellipseElem);
+  prepareUsecasePaint(shapeSvg);
 
   node.calcIntersect = function (bounds: Bounds, point: Point) {
     const rx = bounds.width / 2;

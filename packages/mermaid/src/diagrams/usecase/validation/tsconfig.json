@@ -3,11 +3,7 @@
   "compilerOptions": {
     "rootDir": "../../../../../../",
     "noEmit": true,
-    "types": [
-      "node",
-      "vitest/importMeta",
-      "vitest/globals"
-    ]
+    "types": ["node", "vitest/importMeta", "vitest/globals"]
   },
   "include": [
     "./adapter.ts",
@@ -17,7 +13,11 @@
     "./runtime.ts",
     "./serialize.ts",
     "./usecase.validation.spec.ts",
-    "../../../type.d.ts"
+    "../../../type.d.ts",
+    "./browser.validation.spec.ts",
+    "./verify-actor-caption-clearance.ts",
+    "./caption-clearance.spec.ts",
+    "./caption-clearance-failure.spec.ts"
   ],
   "exclude": []
 }

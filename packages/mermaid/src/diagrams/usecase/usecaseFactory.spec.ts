@@ -92,7 +92,7 @@ Encoded("Show #quot;quoted#quot; text")`);
     expect(snapshot.actors.map(({ id }) => id)).toEqual(['__proto__']);
     expect(Object.hasOwn(snapshot.ast!.nodes, '__proto__')).toBe(true);
     expect(Object.hasOwn(snapshot.jsonNodes[0].value, '__proto__')).toBe(true);
-    expect(snapshot.jsonNodes[0].value['__proto__']).toEqual({ owned: true });
+    expect(snapshot.jsonNodes[0].value.__proto__).toEqual({ owned: true });
     expect(Object.prototype).not.toHaveProperty('owned');
     snapshot.actors[0].label = 'detached';
     expect(db.getActor('__proto__')?.label).toBe('__proto__');

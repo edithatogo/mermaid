@@ -24,7 +24,7 @@ const drawIconActor = async (
       frameY,
       ICON_FRAME_SIZE,
       ICON_FRAME_SIZE,
-      userNodeOverrides(node, {})
+      userNodeOverrides(node, { fillStyle: 'solid' })
     );
     group.insert(() => frame, ':first-child').attr('class', 'usecase-actor-icon-frame');
   } else {
@@ -51,6 +51,11 @@ const drawIconActor = async (
     .attr('class', `usecase-actor-icon-symbol${available ? '' : ' usecase-actor-icon-fallback'}`)
     .attr('aria-hidden', 'true')
     .html(`<g>${iconSvg}</g>`);
+
+  if (!available) {
+    iconGroup.selectAll('rect').style('fill', 'inherit').style('stroke', 'none');
+    iconGroup.selectAll('text').style('fill', 'currentColor').style('stroke', 'none');
+  }
 
   const iconBox = iconGroup.node()?.getBBox();
   if (iconBox) {

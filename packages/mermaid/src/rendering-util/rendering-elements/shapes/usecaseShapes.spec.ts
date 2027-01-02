@@ -12,6 +12,217 @@ import { usecaseBusiness } from './usecaseBusiness.js';
 import { usecaseEllipse } from './usecaseEllipse.js';
 import { usecaseJsonTable } from './usecaseJsonTable.js';
 
+interface TestPoint {
+  x: number;
+  y: number;
+}
+interface TestContour {
+  points: TestPoint[];
+  filled?: boolean;
+}
+
+const translation = (x: number, y: number) => ({
+  a: 1,
+  b: 0,
+  c: 0,
+  d: 1,
+  e: x,
+  f: y,
+  inverse: () => translation(-x, -y),
+  multiply: (other: { e: number; f: number }) => translation(x + other.e, y + other.f),
+});
+
+const polyline = (coordinates: number[][], filled = false): TestContour => ({
+  points: coordinates.map(([x, y]) => ({ x, y })),
+  filled,
+});
+
+const circleContour = (cy: number, radius: number, filled: boolean): TestContour => ({
+  points: Array.from({ length: 721 }, (_, index) => ({
+    x: Math.cos((index * Math.PI) / 360) * radius,
+    y: cy + Math.sin((index * Math.PI) / 360) * radius,
+  })),
+  filled,
+});
+
+const cubicPoints = (points: number[][]) =>
+  Array.from({ length: 101 }, (_, index) => {
+    const t = index / 100;
+    const weights = [(1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3];
+    return {
+      x: weights.reduce((sum, weight, i) => sum + weight * points[i][0], 0),
+      y: weights.reduce((sum, weight, i) => sum + weight * points[i][1], 0),
+    };
+  });
+
+const segmentDistance = (point: TestPoint, start: TestPoint, end: TestPoint) => {
+  const dx = end.x - start.x,
+    dy = end.y - start.y;
+  const ratio = Math.max(
+    0,
+    Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / (dx * dx + dy * dy || 1))
+  );
+  return Math.hypot(point.x - start.x - ratio * dx, point.y - start.y - ratio * dy);
+};
+
+const insideContour = (point: TestPoint, contour: TestContour) => {
+  let inside = false;
+  for (let i = 0, j = contour.points.length - 1; i < contour.points.length; j = i++) {
+    const a = contour.points[i],
+      b = contour.points[j];
+    if (
+      a.y > point.y !== b.y > point.y &&
+      point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x
+    ) {
+      inside = !inside;
+    }
+  }
+  return inside;
+};
+
+/** Independent SVG API stand-ins for jsdom; browser qualification uses native SVG APIs. */
+const installActorGeometry = (owner: SVGGElement) => {
+  const glyph = owner.querySelector<SVGGElement>('.usecase-actor-glyph')!;
+  const offsetY = Number(/translate\(0,([^)]+)\)/.exec(glyph.getAttribute('transform')!)![1]);
+  Object.assign(owner, { getScreenCTM: () => translation(0, 0) });
+  const allContours: TestContour[] = [];
+  for (const element of glyph.querySelectorAll<SVGGeometryElement>('path,circle,rect')) {
+    let contours: TestContour[] = [];
+    if (element.classList.contains('usecase-actor-stick')) {
+      contours = [
+        circleContour(-24, 12, true),
+        polyline([
+          [0, -12],
+          [0, 8],
+        ]),
+        polyline([
+          [-17, -5],
+          [17, -5],
+        ]),
+        polyline([
+          [0, 8],
+          [-15, 28],
+        ]),
+        polyline([
+          [0, 8],
+          [15, 28],
+        ]),
+      ];
+    } else if (element.classList.contains('usecase-actor-hollow-head')) {
+      contours = [circleContour(-23, 9, false)];
+    } else if (element.classList.contains('usecase-actor-hollow-body')) {
+      contours = [
+        polyline([
+          [-22, -10],
+          [22, -10],
+          [22, 0],
+          [6, 0],
+          [22, 17],
+          [13, 28],
+          [0, 13],
+          [-13, 28],
+          [-22, 17],
+          [-6, 0],
+          [-22, 0],
+          [-22, -10],
+        ]),
+      ];
+    } else if (element.classList.contains('usecase-actor-awesome-silhouette')) {
+      if (element.getAttribute('d')?.startsWith('M 0 -34')) {
+        contours = [circleContour(-21, 13, true)];
+      } else {
+        contours = [
+          {
+            filled: true,
+            points: [
+              ...cubicPoints([
+                [-24, 25],
+                [-24, 7],
+                [-14, -3],
+                [0, -3],
+              ]),
+              ...cubicPoints([
+                [0, -3],
+                [14, -3],
+                [24, 7],
+                [24, 25],
+              ]),
+              ...cubicPoints([
+                [24, 25],
+                [24, 28],
+                [21, 30],
+                [18, 30],
+              ]),
+              { x: -18, y: 30 },
+              ...cubicPoints([
+                [-18, 30],
+                [-21, 30],
+                [-24, 28],
+                [-24, 25],
+              ]),
+            ],
+          },
+        ];
+      }
+    } else if (element.classList.contains('usecase-actor-icon-frame')) {
+      contours = [
+        polyline(
+          [
+            [-26, -28],
+            [26, -28],
+            [26, 24],
+            [-26, 24],
+            [-26, -28],
+          ],
+          true
+        ),
+      ];
+    }
+    const segments = contours.flatMap(({ points }) =>
+      points.slice(1).map((end, index) => ({
+        start: points[index],
+        end,
+        length: Math.hypot(end.x - points[index].x, end.y - points[index].y),
+      }))
+    );
+    const total = segments.reduce((sum, segment) => sum + segment.length, 0);
+    element.style.cssText =
+      'fill: black; stroke: black; opacity: 1; fill-opacity: 1; stroke-opacity: 1; stroke-width: 2px';
+    Object.assign(element, {
+      getScreenCTM: () => translation(0, offsetY),
+      getTotalLength: () => total,
+      getPointAtLength: (length: number) => {
+        let remaining = length;
+        for (const segment of segments) {
+          if (remaining <= segment.length) {
+            const t = remaining / (segment.length || 1);
+            return {
+              x: segment.start.x + (segment.end.x - segment.start.x) * t,
+              y: segment.start.y + (segment.end.y - segment.start.y) * t,
+            };
+          }
+          remaining -= segment.length;
+        }
+        return segments.at(-1)!.end;
+      },
+      isPointInFill: (point: TestPoint) =>
+        contours.some((contour) => contour.filled && insideContour(point, contour)),
+      isPointInStroke: (point: TestPoint) =>
+        segments.some(({ start, end }) => segmentDistance(point, start, end) <= 1),
+    });
+    allContours.push(...contours);
+  }
+  const painted = (point: TestPoint) =>
+    allContours.some(
+      (contour) =>
+        (contour.filled === true && insideContour(point, contour)) ||
+        contour.points
+          .slice(1)
+          .some((end, i) => segmentDistance(point, contour.points[i], end) <= 1)
+    );
+  return { offsetY, painted };
+};
+
 const originalGetBBox = Object.getOwnPropertyDescriptor(SVGElement.prototype, 'getBBox');
 const originalGetComputedTextLength = Object.getOwnPropertyDescriptor(
   SVGElement.prototype,
@@ -167,22 +378,78 @@ describe('use-case shared shape registration', () => {
 });
 
 describe('use-case actor shapes', () => {
-  it('uses one measured footprint and rectangular outline intersection for all variants', async () => {
+  it('marks the real actor paint and every external SVG label without using its layout rectangle', async () => {
+    await usecaseActor(svg(), actorNode('usecaseActor', { stereotype: 'Customer role' }));
+    const owner = document.querySelector('.node');
+    expect(owner?.getAttribute('data-geometry')).toBe('composite');
+    expect(owner?.querySelector('.usecase-actor-outline')?.getAttribute('opacity')).toBe('0');
+    const labels = [...(owner?.querySelectorAll('text') ?? [])];
+    expect(labels.length).toBeGreaterThan(0);
+    expect(labels.every((label) => label.getAttribute('data-label-placement') === 'external')).toBe(
+      true
+    );
+    expect(labels.every((label) => label.closest('.node') === owner)).toBe(true);
+  });
+
+  it('marks the actual HTML actor labels for measurement, retaining their node owner', async () => {
+    configApi.setConfig({ htmlLabels: true, flowchart: { htmlLabels: true } });
+    await usecaseActor(svg(), actorNode('usecaseActor', { stereotype: 'Customer role' }));
+    const owner = document.querySelector('.node');
+    const labels = [...(owner?.querySelectorAll('[data-audit-html-label]') ?? [])];
+    expect(labels).toHaveLength(2);
+    expect(labels.map((label) => label.textContent)).toEqual(['Customer', '«Customer role»']);
+    expect(labels.every((label) => label.getAttribute('data-label-placement') === 'external')).toBe(
+      true
+    );
+    expect(labels.every((label) => label.closest('.node') === owner)).toBe(true);
+  });
+
+  it('preserves one measured footprint while attaching every actor variant to its visible glyph', async () => {
     const variants = [
-      ['usecaseActor', usecaseActor, '.usecase-actor-stick'],
-      ['usecaseActorHollow', usecaseActorHollow, '.usecase-actor-hollow-body'],
-      ['usecaseActorAwesome', usecaseActorAwesome, '.usecase-actor-awesome-silhouette'],
-      ['usecaseActorIcon', usecaseActorIcon, '.usecase-actor-icon-frame'],
+      ['usecaseActor', usecaseActor, '.usecase-actor-stick', -5, 18, -37, 29],
+      ['usecaseActorHollow', usecaseActorHollow, '.usecase-actor-hollow-body', -5, 23, -33, 29],
+      [
+        'usecaseActorAwesome',
+        usecaseActorAwesome,
+        '.usecase-actor-awesome-silhouette',
+        25,
+        25,
+        -35,
+        31,
+      ],
+      ['usecaseActorIcon', usecaseActorIcon, '.usecase-actor-icon-frame', -2, 27, -29, 25],
     ] as const;
     const dimensions: [number | undefined, number | undefined][] = [];
 
-    for (const [shape, handler, hook] of variants) {
+    for (const [shape, handler, hook, axisY, right, top, bottom] of variants) {
       document.body.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
       const node = actorNode(shape, shape === 'usecaseActorIcon' ? { icon: 'missing:actor' } : {});
       await handler(svg(), node);
       dimensions.push([node.width, node.height]);
       expect(document.querySelector(hook)).not.toBeNull();
-      expect(node.intersect?.({ x: 100, y: 0 })).toEqual({ x: (node.width ?? 0) / 2, y: 0 });
+      const owner = document.querySelector<SVGGElement>('.node')!;
+      const { offsetY, painted } = installActorGeometry(owner);
+      const directions = [
+        { target: { x: 200, y: axisY + offsetY }, expectedX: right, expectedY: axisY },
+        { target: { x: -200, y: axisY + offsetY }, expectedX: -right, expectedY: axisY },
+        { target: { x: 0, y: offsetY - 200 }, expectedX: 0, expectedY: top },
+        { target: { x: 0, y: offsetY + 200 }, expectedY: bottom },
+      ];
+      for (const { target, expectedX, expectedY } of directions) {
+        const actual = node.intersect!(target);
+        const local = { x: actual.x, y: actual.y - offsetY };
+        if (expectedX !== undefined) {
+          expect(Math.abs(local.x - expectedX)).toBeLessThan(0.06);
+        }
+        expect(Math.abs(local.y - expectedY)).toBeLessThan(0.06);
+        const distance = Math.hypot(target.x - actual.x, target.y - actual.y);
+        const dx = ((target.x - actual.x) / distance) * 0.05;
+        const dy = ((target.y - actual.y) / distance) * 0.05;
+        expect(painted({ x: local.x - dx, y: local.y - dy })).toBe(true);
+        expect(painted({ x: local.x + dx, y: local.y + dy })).toBe(false);
+      }
+      expect(painted({ x: node.width! / 2, y: -offsetY })).toBe(false);
+      expect(owner.querySelector('.usecase-actor-outline')?.getAttribute('opacity')).toBe('0');
     }
 
     expect(new Set(dimensions.map((dimension) => dimension.join('x'))).size).toBe(1);
@@ -199,6 +466,61 @@ describe('use-case actor shapes', () => {
     expect(body?.getAttribute('fill')).toBe('none');
     expect(head?.getAttribute('r')).toBe('9');
     expect(head?.getAttribute('fill')).toBe('none');
+  });
+
+  it.each(['opacity', 'display', 'defs'])(
+    'ignores glyph paths hidden by an ancestor (%s)',
+    async (kind) => {
+      const node = actorNode('usecaseActor');
+      await usecaseActor(svg(), node);
+      const owner = document.querySelector<SVGGElement>('.node')!;
+      const glyph = owner.querySelector('.usecase-actor-glyph')!;
+      const hidden = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        kind === 'defs' ? 'defs' : 'g'
+      );
+      if (kind === 'opacity') {
+        hidden.style.opacity = '0';
+      }
+      if (kind === 'display') {
+        hidden.style.display = 'none';
+      }
+      const hiddenPath = glyph.querySelector('path')!.cloneNode(true) as SVGGeometryElement;
+      hidden.append(hiddenPath);
+      glyph.append(hidden);
+      const { offsetY } = installActorGeometry(owner);
+      Object.assign(hiddenPath, { getScreenCTM: () => translation(100, offsetY) });
+      const result = node.intersect!({ x: 200, y: offsetY - 5 });
+      expect(Math.abs(result.x - 18)).toBeLessThan(0.06);
+      expect(Math.abs(result.y - (offsetY - 5))).toBeLessThan(0.06);
+    }
+  );
+
+  it.each([
+    ['fill', 'rgba(0, 0, 0, 0)', false],
+    ['stroke', 'rgba(0, 0, 0, 0)', false],
+    ['fill', '#0000', false],
+    ['fill', 'rgb(0 0 0 / 0)', false],
+    ['fill', 'rgba(0, 0, 0, 0.25)', true],
+    ['stroke', 'rgba(0, 0, 0, 0.25)', true],
+  ] as const)('respects effective %s color alpha (%s)', async (paint, color, visible) => {
+    const node = actorNode('usecaseActor');
+    await usecaseActor(svg(), node);
+    const owner = document.querySelector<SVGGElement>('.node')!;
+    const glyph = owner.querySelector('.usecase-actor-glyph')!;
+    const extra = glyph.querySelector('path')!.cloneNode(true) as SVGGeometryElement;
+    glyph.append(extra);
+    const { offsetY } = installActorGeometry(owner);
+    Object.assign(extra, { getScreenCTM: () => translation(100, offsetY) });
+    extra.style.fill = paint === 'fill' ? color : 'none';
+    extra.style.stroke = paint === 'stroke' ? color : 'none';
+    const result = node.intersect!({ x: 200, y: offsetY - 5 });
+    if (visible) {
+      expect(result.x).toBeGreaterThan(100);
+    } else {
+      expect(Math.abs(result.x - 18)).toBeLessThan(0.06);
+      expect(Math.abs(result.y - (offsetY - 5))).toBeLessThan(0.06);
+    }
   });
 
   it('measures stereotypes, exposes accessible names, and inherits computed business stroke', async () => {
@@ -292,6 +614,16 @@ describe('use-case actor shapes', () => {
     await usecaseActorIcon(svg(), unknown);
     expect(document.querySelector('.usecase-actor-icon-fallback')).not.toBeNull();
     expect(document.querySelector('.usecase-actor-icon-symbol')?.textContent).toContain('?');
+    const fallbackText = document.querySelector<SVGTextElement>(
+      '.usecase-actor-icon-fallback text'
+    );
+    expect(fallbackText?.style.stroke).toBe('none');
+    expect(fallbackText?.style.fill).toBe('currentColor');
+    const fallbackBody = document.querySelector<SVGRectElement>(
+      '.usecase-actor-icon-fallback rect'
+    );
+    expect(fallbackBody?.style.strokeWidth).toBe('0px');
+    expect(fallbackBody?.style.stroke).toBe('none');
 
     document.body.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
     await usecaseActorAwesome(svg(), actorNode('usecaseActorAwesome'));
@@ -341,6 +673,38 @@ describe('use-case actor shapes', () => {
 });
 
 describe('business use case and JSON table', () => {
+  it.each([usecaseEllipse, usecaseBusiness])(
+    'contains every corner of a tall wrapped label inside its ellipse',
+    async (handler) => {
+      const original = Object.getOwnPropertyDescriptor(
+        HTMLElement.prototype,
+        'getBoundingClientRect'
+      );
+      Object.defineProperty(HTMLElement.prototype, 'getBoundingClientRect', {
+        configurable: true,
+        value: () => box(0, 0, 120, 126),
+      });
+      configApi.setConfig({ htmlLabels: true, flowchart: { htmlLabels: true } });
+      try {
+        await handler(
+          svg(),
+          actorNode('usecaseEllipse', { label: 'A tall wrapped label', padding: 20 })
+        );
+        const ellipse = document.querySelector('ellipse')!;
+        const paddedCorner =
+          ((60 + 2) / numberAttribute(ellipse, 'rx')) ** 2 +
+          ((63 + 2) / numberAttribute(ellipse, 'ry')) ** 2;
+        expect(paddedCorner).toBeLessThanOrEqual(1);
+      } finally {
+        if (original) {
+          Object.defineProperty(HTMLElement.prototype, 'getBoundingClientRect', original);
+        } else {
+          Reflect.deleteProperty(HTMLElement.prototype, 'getBoundingClientRect');
+        }
+      }
+    }
+  );
+
   it('preserves ellipse intersection and applies compiled stroke to the business slash', async () => {
     const node = actorNode('usecaseBusiness', {
       label: 'Checkout',
@@ -443,6 +807,9 @@ describe('business use case and JSON table', () => {
       'tags',
       '',
     ]);
+    expect(
+      rows[2].querySelector('.usecase-json-key text, .usecase-json-key foreignObject')
+    ).toBeNull();
     expect(document.querySelector('.usecase-json-table script')).toBeNull();
     expect(document.querySelectorAll('.usecase-json-key-cell')).toHaveLength(3);
     expect(document.querySelectorAll('.usecase-json-value-cell')).toHaveLength(3);
