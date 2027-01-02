@@ -336,8 +336,8 @@ export const openURLAndVerifyRendering = async (
                   }
                   parent = parent.parentElement;
                 }
-                const datum =
-                  (element as Element & { __data__?: Record<string, unknown> }).__data__;
+                const datum = (element as Element & { __data__?: Record<string, unknown> })
+                  .__data__;
                 return {
                   rootIndex,
                   index,
@@ -396,7 +396,10 @@ export const openURLAndVerifyRendering = async (
                                     return { length: String(length), invalidLength: true };
                                   }
                                   const offsets = [
-                                    ...Array.from({ length: 33 }, (_, part) => length * part / 32),
+                                    ...Array.from(
+                                      { length: 33 },
+                                      (_, part) => (length * part) / 32
+                                    ),
                                     Math.min(0.01, length),
                                     Math.min(1, length),
                                     Math.max(0, length - 1),
