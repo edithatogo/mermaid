@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "track": "diagram_usecase_20270102_78011916",
+  "reason": "Requalify the existing Usecase source after the bounded complete-marker-face repair. Source f982e1764a62f82772c60291d7aceac91c36c73d passed full native Unit and all eight E2E shards, both 36-task Installed runs, lint, docs, CodeQL and autofix. Bind quality, candidate-bundle and archive acceptance to the repaired source while preserving grammar/layout ancestry and the frozen five-attempt phase budget. The exact completed 53329430360/5404c772 original ZIP must pass the reviewed historical preflight before a new provider request can be created.",
+  "attempt": 5,
+  "previousHead": "aa4ae2c6272b5f651a39ac6ba3e2515d36385394"
+}
