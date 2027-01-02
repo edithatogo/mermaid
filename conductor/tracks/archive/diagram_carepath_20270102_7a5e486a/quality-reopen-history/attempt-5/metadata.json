@@ -1,0 +1,49 @@
+{
+  "track_id": "diagram_carepath_20270102_7a5e486a",
+  "type": "feature",
+  "status": "completed",
+  "created_at": "2027-01-01T14:52:53.158Z",
+  "updated_at": "2027-01-01T19:12:12.789Z",
+  "description": "Complete the adopted carepath v0 production diagram through the existing grammar, layout and quality stages. Preserve the independently qualified grammar/database and its contract in conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md, including exact labels, metadata, isolated parser/database instances and rejection behavior. Use synthetic directed workflows: labelled steps, labelled transitions, title and accessibility metadata, cycles, self-loops, parallel transitions and disconnected components. The notation is project-defined and must not claim clinical validation, BPMN compliance or pedigree nomenclature compliance. Produce standards-based SVG with Graphics ARIA 1.0 roles and accessible names, using the existing Mermaid API and the unchanged accessibility and contrast rules. Reuse installed Dagre, D3, theme variables and Rough.js; measure actual SVG text and retain visible filled containers for every audited node, edge label and title. Preserve text through the new per-diagram factory, prep and literalText lifecycle hooks. Register only a minimal eager detector and lazy implementation. Preserve all existing diagram registrations and dependencies. Qualify at least three independently specified browser fixtures, including normal, long/multiline/Unicode and cyclic/parallel/self-loop/disconnected examples, across both looks and four themes. Keep geometry endpoint tolerance at 2 px, 1000 valid and 1000 mutation grammar trials, the 15 ms parse ceiling, existing strict/loose defensive security corpus, and strictly less than 500 bytes of eager bundle growth. Include complete production tests, syntax documentation and a changeset. Use current source precondition hashes for every proposed file. The controller owns actual build snapshots, sequential gate execution, phase commits and archive evidence; no worker may manufacture acceptance reports or substitute fixtures for the production runtime. Declare exact expectedLabels for every browser fixture, preserving duplicates and the concatenated textContent of multiline SVG tspans. Include a fourth literal-roundtrip fixture with directive-shaped text and the literal Unicode sequences ¶ß and ﬂ°°65¶ß, so final Chromium SVG text is verified as well as the parser model.",
+  "diagramId": "carepath",
+  "specificationHash": "7a5e486ae1e38cd4ad554e277fad8645ebaa8d96973fb11dd351e08e6b2f9df8",
+  "phases": {
+    "context": "completed",
+    "grammar": "completed",
+    "layout": "completed",
+    "quality": "completed"
+  },
+  "commits": [
+    {
+      "phase": "context",
+      "commit": "99cfc483075bf5e875b73640e65f7ad5129dc32d"
+    },
+    {
+      "phase": "grammar",
+      "commit": "f180d34bda6c45918fb68e7147e0369d8d7496fd"
+    },
+    {
+      "phase": "layout",
+      "commit": "1b678760b14d7b0c0ab8046b6d74a06184274a4f"
+    },
+    {
+      "phase": "quality",
+      "commit": "29d2ffdddb864e1e321982c4a7c83b4191ce6243"
+    },
+    {
+      "phase": "archive",
+      "commit": "2007d83bdae262ef6bb1c6b13f03461b5eae8e97"
+    }
+  ],
+  "attempts": {
+    "grammar": 1,
+    "layout": 2,
+    "quality": 4
+  },
+  "adoptedSource": "30ba6c0857a87c13f521d0dd42025e07eca1a302",
+  "qualityReopen": {
+    "reason": "Requalify the reconciled receiving source against the preserved native quality-3 checkpoint. Preserve the original specification, phase ancestry, provider attempts and five-attempt budget. Verify the union of received and native Carepath APIs, fixture corpus and browser harness; run all sequential quality gates, exact current-source bundle capture, 64 geometry/accessibility matrix cells and all 39 installed task contracts without relaxing thresholds.",
+    "attempt": 4,
+    "history": "quality-reopen-history/attempt-4"
+  }
+}

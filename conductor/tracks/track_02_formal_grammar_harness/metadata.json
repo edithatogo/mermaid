@@ -3,7 +3,7 @@
   "type": "feature",
   "status": "completed",
   "created_at": "2026-11-18T10:52:50.473168Z",
-  "updated_at": "2027-01-01T19:28:41Z",
+  "updated_at": "2027-01-02",
   "description": "Qualify the production carepath v0 grammar and isolated database with the original Chevrotain analysis, independent-model fuzzing and process-supervision gates.",
   "dependencies": ["track_01_context_engine_ast"],
   "source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
@@ -22,7 +22,9 @@
     "conductor/acceptance/carepath-20270101/hosted/53166687532/task-receipts",
     "conductor/acceptance/reconciliation-20270101/README.md",
     "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json",
-    "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md"
+    "conductor/tracks/archive/diagram_carepath_20270102_7a5e486a/index.md",
+    "conductor/acceptance/quality5-20270102/README.md",
+    "conductor/acceptance/quality5-20270102/provider-acceptance.json"
   ],
   "acceptance": {
     "infrastructure": "preserved_and_requalified",
@@ -48,7 +50,8 @@
       "T02-10",
       "T02-11",
       "T02-12"
-    ]
+    ],
+    "qualified_source_scope": "The qualified_source_revision only; the later authored record commit and receiving commits require separate evidence."
   },
   "historical_acceptance": {
     "updated_at": "2027-01-01T12:54:00Z",
@@ -67,16 +70,16 @@
     "note": "State recorded before the successful hosted qualification; preserved without rewriting earlier failures.",
     "recorded_in_source_revision": "842108e89f36bc0fdc6cc97d4660fff9fae9fd21"
   },
-  "qualified_source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
-  "qualified_source_tree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
-  "qualification_run_id": 53185496284,
-  "qualification_run_url": "https://github.com/edithatogo/mermaid/actions/runs/53185496284",
+  "qualified_source_revision": "11c7e48ecb8a6888e2685cc33a0e6db92f089cb7",
+  "qualified_source_tree": "57d9e444925e89534ea4f684f05a4b75de7c1577",
+  "qualification_run_id": 53233919341,
+  "qualification_run_url": "https://github.com/edithatogo/mermaid/actions/runs/53233919341",
   "separate_work": {
     "provider_tasks": ["T04-07", "T04-08", "T04-09"],
     "portable_overlay_tasks": ["T04-10", "T04-11", "T04-12"],
-    "provider_lane": "T04-07\u201309 accepted in the current 39-task installed profile; original manual acceptance remains historical.",
-    "later_checkpoint_ci": "Completed-checkpoint replay and current CI required on the later documentation commit.",
-    "rcagent_receiving": "Protected source merge and exact merged-source gitlink receiving are separate and not claimed by this record."
+    "provider_lane": "T04-07–09 accepted at checkpoint 11c7e48ecb8a6888e2685cc33a0e6db92f089cb7 in native run 53233919341; earlier manual and provider qualifications remain historical.",
+    "later_checkpoint_ci": "Pending: completed-checkpoint replay and current CI on the later authored record commit.",
+    "rcagent_receiving": "Pending: ordinary expected-head merge on the unprotected Mermaid receiving branch, followed by exact merged-source gitlink receiving through rcagent’s existing protected PR process. Neither receiving step is claimed by this record."
   },
   "original_overlay_delivery_commit": "0e80cc0a767dc95cb1d966336f347a02d6366b56",
   "requalification": {
@@ -98,6 +101,27 @@
       "source_revision": "3eb2d12fa45befd31e26712e764d0f5fb2f026cb",
       "run_id": 53172750522,
       "scope": "Historical 39-task provider acceptance before reconciliation."
+    },
+    {
+      "source_revision": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+      "source_tree": "887fe849218ff8a1a3baab69ef61ad3a1bbdf2f8",
+      "run_id": 53185496284,
+      "scope": "Historical quality4 acceptance of all 39 installed tasks before manifest-writer repair and guarded quality attempt 5.",
+      "evidence": "conductor/acceptance/reconciliation-20270101/current-provider-acceptance.json"
     }
-  ]
+  ],
+  "quality_requalification": {
+    "status": "completed",
+    "previous_run_id": 53185496284,
+    "previous_checkpoint": "031ca2280acb34db2d10986f07a89b50ec4dd523",
+    "failed_lint_run_id": 53230328949,
+    "formatter_commit": "ad79893b2ba271d7b1d99e0eacf46ea7a3395724",
+    "quality_attempt": 5,
+    "original_phase_attempt_limit": 5,
+    "reason": "Native lint 53230328949 rejected the controller-produced validation manifest. Preserve autofix commit ad79893b2ba271d7b1d99e0eacf46ea7a3395724 and requalify canonical production JSON after the manifestFor writer was corrected with the existing pinned Prettier and a failing-then-passing regression. T04-08 now binds the repository formatter configuration. Retain the original specification, all four prior quality attempts, archive bytes, provider responses, strict gates and original five-attempt phase budget.",
+    "qualification_run_id": 53233919341,
+    "qualified_source_revision": "11c7e48ecb8a6888e2685cc33a0e6db92f089cb7",
+    "qualified_source_tree": "57d9e444925e89534ea4f684f05a4b75de7c1577",
+    "qualification_evidence": "conductor/acceptance/quality5-20270102/provider-acceptance.json"
+  }
 }

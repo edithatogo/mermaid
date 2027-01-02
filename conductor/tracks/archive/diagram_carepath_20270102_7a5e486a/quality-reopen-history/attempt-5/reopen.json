@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "track": "diagram_carepath_20270102_7a5e486a",
+  "reason": "Native lint 53230328949 rejected the controller-produced validation manifest. Preserve autofix commit ad79893b2ba271d7b1d99e0eacf46ea7a3395724 and requalify canonical production JSON after the manifestFor writer was corrected with the existing pinned Prettier and a failing-then-passing regression. T04-08 now binds the repository formatter configuration. Retain the original specification, all four prior quality attempts, archive bytes, provider responses, strict gates and original five-attempt phase budget.",
+  "attempt": 5,
+  "previousHead": "28410478f53539cf26810e8c9d4f421cb4e1e0d5"
+}

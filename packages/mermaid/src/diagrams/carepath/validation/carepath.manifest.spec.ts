@@ -143,7 +143,7 @@ describe('Carepath production browser fixture contract', () => {
   it('keeps required security categories as parseable inert labels and identifiers', () => {
     const { browser } = validateBrowserManifest(manifest());
     const sources = browser.securityInputs ?? [];
-    expect(sources).toHaveLength(6);
+    expect(sources).toHaveLength(7);
     expect(sources.some((source) => /<img\b[^>]*\bonerror\s*=/i.test(source))).toBe(true);
     expect(sources.some((source) => /javascript\s*:/i.test(source))).toBe(true);
     expect(sources.some((source) => source.includes('__proto__'))).toBe(true);
@@ -154,6 +154,7 @@ describe('Carepath production browser fixture contract', () => {
     expect(models[3].nodes[0].label).toBe("Literal <img src=x onerror='void 0'>");
     expect(models[4].nodes[0].label).toBe('Literal javascript:void(0) text');
     expect(models[5].nodes.map(({ id }) => id)).toEqual(['__proto__', 'constructor']);
+    expect(models[6].nodes).toEqual([{ id: 'literal', label: '<img src=x onerror=alert(1)>' }]);
     expect(models.every((model) => model.nodes.length > 0)).toBe(true);
   });
 

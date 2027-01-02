@@ -1,6 +1,7 @@
 import { lstat, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { format, resolveConfig } from 'prettier';
 import {
   argumentsFor,
   existingWithinRoot,
@@ -542,7 +543,14 @@ async function manifestFor(
       detectorModule: `packages/mermaid/src/diagrams/${name}/${name}Detector.ts`,
       maxAddedBytes: 500,
     };
-    await writeJson(withinRoot(root, filename), manifest);
+    const destination = withinRoot(root, filename);
+    await writeFile(
+      destination,
+      await format(JSON.stringify(manifest), {
+        ...(await resolveConfig(destination)),
+        filepath: destination,
+      })
+    );
   }
   return filename;
 }

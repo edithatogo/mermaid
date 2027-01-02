@@ -9,15 +9,15 @@ These canonical `- [ ] **Track: ...**` entries are discoverable by Conductor's
 blocked work and records the reason in each track's `metadata.json` and plan.
 
 - [x] **Track: track_01_context_engine_ast** — [Context extraction and bootstrap](./tracks/track_01_context_engine_ast/index.md). All eight original tasks preserved and freshly requalified within the 39-task installed profile.
-- [x] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). All twelve tasks accepted at `031ca2280acb34db2d10986f07a89b50ec4dd523` in native run `53185496284`; see the [current provider acceptance](./acceptance/reconciliation-20270101/README.md).
+- [x] **Track: track_02_formal_grammar_harness** — [Grammar harness](./tracks/track_02_formal_grammar_harness/index.md). All twelve tasks accepted at `11c7e48ecb8a6888e2685cc33a0e6db92f089cb7` in native run `53233919341`; see the [quality5 provider acceptance](./acceptance/quality5-20270102/README.md).
 - [x] **Track: track_03_geometry_visual_quality** — [Geometry, visual, security and bundle gates](./tracks/track_03_geometry_visual_quality/index.md). All ten tasks accepted at the same checkpoint, with eight Chromium geometry fixtures, 64 matrix cells, finite security cases and actual source-bound bundle measurements.
 - [~] **Track: track_04_autonomous_mermaid_skill** — [Orchestration and skill](./tracks/track_04_autonomous_mermaid_skill/index.md). Installed tasks T04-01–09 accepted through the actual provider/controller sequence; portable-overlay tasks T04-10–12 remain pending outside installed scope.
 
-Current qualification state: all 39 installed tasks passed on the reconciled checkpoint. The later documentation replay, protected source merge and rcagent gitlink receiving remain separate steps. The earlier manual and provider-qualified `3eb2d12f` sources remain historical checkpoints.
+Current qualification state: all 39 installed tasks passed at `11c7e48ecb8a6888e2685cc33a0e6db92f089cb7` in native run `53233919341`. The later authored record replay, ordinary expected-head merge on the unprotected Mermaid receiving branch and protected rcagent gitlink receiving remain pending. The earlier manual, provider-qualified `3eb2d12f` and quality4 `031ca228` sources retain their historical records.
 
 ## User-triggered diagram tracks
 
-The reconciled Carepath provider track is complete and archived. Its current installed acceptance includes all requested T02-09–12, T03-09–10 and T04-07–09 tasks.
+The Carepath provider track completed guarded quality attempt 5 and is archived at the qualified checkpoint above. Its installed acceptance includes all requested T02-09–12, T03-09–10 and T04-07–09 tasks; the quality4 acceptance and earlier failures remain historical evidence.
 
 ### Historical manual checkpoint
 
