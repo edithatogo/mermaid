@@ -152,6 +152,20 @@ export const openURLAndVerifyRendering = async (
     }
   });
 
+  await page.addInitScript(() => {
+    window.addEventListener('unhandledrejection', (event) => {
+      const reason: unknown = event.reason;
+      const detail = reason as
+        | { error?: { stack?: unknown }; stack?: unknown; message?: unknown; str?: unknown }
+        | null
+        | undefined;
+      console.error(
+        '[unhandledrejection]',
+        detail?.error?.stack ?? detail?.stack ?? detail?.message ?? detail?.str ?? String(reason)
+      );
+    });
+  });
+
   await startCoverage(page);
   await page.goto(url);
 
