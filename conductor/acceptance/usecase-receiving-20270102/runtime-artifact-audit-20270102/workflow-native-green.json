@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "status": "native_workflow_integration_green",
+  "repository": "edithatogo/mermaid",
+  "sourceCommit": "e26d7eb10157f0d395f5c8d472517b65adfdd55b",
+  "sourceTree": "b1ea2462cba5b3cd98d8bde0243991642ce57720",
+  "reviewedSource": {
+    "workflow": "c163c7571d437203f13ed1e5f1044daf9f3959e1",
+    "auditor": "4359dcb0a323ada1bb40fcaebaf86aaf4dc44860",
+    "workflowTests": "87be05b61d2c88a776ebe11c3e53a706d94fbc4b",
+    "auditorTests": "8ce7ecd8d9a1367c871bfdd989d2d78efc53aafb"
+  },
+  "installed": {
+    "runId": 53348725753,
+    "jobId": 165217983106,
+    "conclusion": "success",
+    "python": {
+      "passed": 202,
+      "seconds": 41.818,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0
+    },
+    "harnessPassed": 452,
+    "productionPassed": 383,
+    "orderedTaskCount": 36,
+    "orderedTasks": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T03-09",
+      "T03-10",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06"
+    ],
+    "originalLog": {
+      "path": "conductor/acceptance/usecase-receiving-20270102/runtime-artifact-audit-20270102/workflow-green-53348725753-job-165217983106.log",
+      "bytes": 259739,
+      "sha256": "8761ec1ee5918b020622a119bbd64cc7f3896b24d894a72f344f61250706543d"
+    },
+    "artifact": {
+      "id": 18487395661,
+      "bytes": 10270168,
+      "apiSha256": "b8ef97bad8e6c1cca6583880f9f53ccf4549e2c9531931435e4eaa1e8951d502",
+      "zipInteriorVerifiedHere": false
+    }
+  },
+  "lint": {
+    "runId": 53348725852,
+    "conclusion": "success",
+    "prettier": "pass"
+  },
+  "unit": {
+    "runId": 53348725714,
+    "conclusion": "success",
+    "passed": 9047,
+    "existingSkipped": 17,
+    "existingTodo": 2,
+    "timezonePassed": 53,
+    "outOfTreeTypescript": "pass"
+  },
+  "testsFirstRed": {
+    "runId": 53347124806,
+    "sourceCommit": "9e533e04ace9a4c783bf7701cf0fc24103886a4a",
+    "newMethods": 7,
+    "failures": 6,
+    "errors": 1,
+    "priorTestsPassed": 195,
+    "record": "./workflow-tests-first-index.json"
+  },
+  "scope": "Qualifies the reviewed auditor/workflow integration in the staging branch. Staging uses the earlier production geometry; current production prequalification is separately bound to f982. The real historical ZIP preflight and current provider/archive acceptance remain required.",
+  "historicalOriginalZipVerified": false,
+  "qualityAttempt5Consumed": false,
+  "providerInvoked": false,
+  "programmeAcceptance": false
+}

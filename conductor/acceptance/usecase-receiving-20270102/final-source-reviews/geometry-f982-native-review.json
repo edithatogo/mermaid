@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "native-unit-and-complete-e2e-pass",
+  "repository": "edithatogo/mermaid",
+  "headCommit": "f982e1764a62f82772c60291d7aceac91c36c73d",
+  "sourceTree": "676ebb692b057949b9b7cf6142e6fd1ff27afeff",
+  "nativePrCheckout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+  "nativeCheckoutTreeEqualsHead": true,
+  "geometrySourceBlob": "9723a4d5c20375574d2ee8f684bccb0014a2f00a",
+  "geometryTestsBlob": "072b1b671dc727ca88c7ab6319ae166e9e6e2d02",
+  "testFormattingOnlyEditsVerified": true,
+  "unit": {
+    "runId": 53346480137,
+    "jobId": 165210837438,
+    "conclusion": "success",
+    "logBytes": 846468,
+    "logSha256": "3d853698f0e81f2d5a6a54db60c148002d84d4eaf8a4acf822a0d6ae4be42c71",
+    "selected": [
+      "2027-01-02T19:29:29.0062553Z  ✓ packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts (16 tests) 559ms",
+      "2027-01-02T19:32:03.8531830Z  Test Files  432 passed | 1 skipped (433)",
+      "2027-01-02T19:32:03.8584977Z       Tests  9052 passed | 17 skipped | 2 todo (9071)",
+      "2027-01-02T19:32:20.9443414Z  Test Files  1 passed (1)",
+      "2027-01-02T19:32:20.9443922Z       Tests  53 passed (53)",
+      "2027-01-02T19:32:33.7830423Z ... tsc-check OK for"
+    ]
+  },
+  "e2e": {
+    "runId": 53346480235,
+    "conclusion": "success",
+    "shards": 8,
+    "allShardsSucceeded": true,
+    "requiredAggregator": "success",
+    "coverageUpload": "success",
+    "argosBatch": "skipped",
+    "shard8": {
+      "jobId": 165211038200,
+      "passed": 435,
+      "logBytes": 238767,
+      "logSha256": "343454ace6866c34ae6b2b5accdea94a1739d0f119e7d1db7a19783eea435be2",
+      "selected": [
+        "2027-01-02T19:34:23.5691702Z [306/435] e2e/rendering/mmd-snapshots.spec.ts:63:5 › mmd snapshots › usecase › pr-check › complete-hand-drawn-rendering-contract",
+        "2027-01-02T19:35:18.7352940Z [409/435] e2e/rendering/usecase/nightly-check/usecase.spec.ts:440:3 › Usecase diagram › keeps the complete hand-drawn rendering contract covered",
+        "2027-01-02T19:35:47.9958161Z ##[notice]  435 passed (5.7m)",
+        "2027-01-02T19:35:47.9964403Z   435 passed (5.7m)"
+      ]
+    }
+  },
+  "historicalZipPreflightVerified": false,
+  "currentInstalledAcceptanceVerified": false,
+  "currentProviderQualificationVerified": false,
+  "programmeAcceptance": false
+}

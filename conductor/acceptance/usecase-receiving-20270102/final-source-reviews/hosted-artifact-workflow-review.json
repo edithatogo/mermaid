@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "approved-source-and-seven-tests-for-native-red-green",
+  "repository": "edithatogo/mermaid",
+  "workflow": {
+    "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+    "gitBlob": "c163c7571d437203f13ed1e5f1044daf9f3959e1",
+    "bytes": 43570,
+    "sha256": "cffa54a0bbfd28f141195081884be6467dcac48718aa66e015d5a0d939d98664",
+    "preimageGitBlob": "0f6bb480a9ea09613534ec5ddc5c7b544755318f"
+  },
+  "tests": {
+    "path": "tests/test_synthesis_workflow.py",
+    "gitBlob": "87be05b61d2c88a776ebe11c3e53a706d94fbc4b",
+    "bytes": 49572,
+    "sha256": "81c75064ab96110231ad34c1ef8c51466e0bee9dacaad0dd5b9a626f9fde2327",
+    "preimageGitBlob": "190a70e1940b09e386d5cfb088ef633a313211a9",
+    "newMethods": 7,
+    "priorMethods": 27,
+    "allOriginalTestBytesPreserved": true
+  },
+  "verified": [
+    "Dedicated controller-step audit credential is removed from inherited environment before any child process",
+    "Only historical auditor receives a copied GH_TOKEN environment; it is cleared before controller/provider execution",
+    "Historical exact successful run/source/artifact origin is fixed and fully checked by reviewed 4359 auditor",
+    "Historical ZIP verification follows original archive acceptance and precedes every quality reopen controller command",
+    "Historical audit nonzero exit is retained and raised before any new provider attempt",
+    "Current post-upload audit receives the exact immutable upload action artifact ID/digest",
+    "Audit output is separate from original evidence and source, and retained with failures",
+    "All original native evidence emitter bytes and outcome-enforcer bytes are identical",
+    "Original full39 verification, gates, thresholds, source checks, jobs, pins and timeout are unchanged",
+    "Other diagram archive behavior remains unchanged",
+    "Seven tests exercise real workflow functions/order/env/exit behavior with a recording auditor boundary",
+    "Pinned original upload action exposes artifact-id and artifact-digest as required"
+  ],
+  "historicalTarget": {
+    "runId": 53329430360,
+    "headCommit": "5404c772607982ca48688153594ad3b8f6263e80",
+    "artifactId": 18480010282,
+    "artifactBytes": 40515869,
+    "artifactSha256": "07fe5bd926e80ddf4c2e4be144f4067bbe5d5989f3c94dadd7079594bef5c50c"
+  },
+  "tddRequirement": "Execute the seven new methods against the unchanged workflow first and retain actual failures before the workflow integration is promoted.",
+  "nativeWorkflowRedVerified": false,
+  "nativeWorkflowGreenVerified": false,
+  "historicalZipPreflightVerified": false,
+  "qualityAttempt5Started": false,
+  "programmeAcceptance": false,
+  "scope": "Independent static review only; no local Python/YAML/browser execution is available."
+}

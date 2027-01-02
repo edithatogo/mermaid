@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-bound-native-prequalification",
+  "createdAtUtc": "2027-01-02 19:57:51 UTC",
+  "repository": "edithatogo/mermaid",
+  "pullRequest": 9,
+  "source": {
+    "head": "f982e1764a62f82772c60291d7aceac91c36c73d",
+    "prMergeCheckout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+    "headTree": "676ebb692b057949b9b7cf6142e6fd1ff27afeff",
+    "prMergeTree": "676ebb692b057949b9b7cf6142e6fd1ff27afeff",
+    "treeEqualityVerified": true,
+    "productionRepairCommit": "ce4e4a67629069baadcb6b94d5169f12dfb35a4c",
+    "testsFirstCommit": "6f5163592d46ea960bd2f6e3a74941d40be47131",
+    "productionFile": {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+      "blob": "9723a4d5c20375574d2ee8f684bccb0014a2f00a",
+      "bytes": 19017,
+      "sha256": "d1ee0f3d52106ec77b7f150ba4c321393f1962516a85ad3d16358522b410e3cf"
+    },
+    "testFile": {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts",
+      "redBlob": "fc7f170f8c32d45a5c8a0c700c19f5d75abda771",
+      "normalizedBlob": "072b1b671dc727ca88c7ab6319ae166e9e6e2d02",
+      "bytes": 25538,
+      "sha256": "995390ae278ed25e7773ef190ab94225fb021fe25246755ae7a6da50aa6382d6",
+      "preservedPriorCases": 11,
+      "addedCases": 5,
+      "scope": "The five added cases use explicit analytic SVG primitive stand-ins with the actual production attachment, marker and paint helpers. They do not replace native Chromium acceptance of the unchanged complete fixture."
+    },
+    "normalization": {
+      "base": "ce4e4a67629069baadcb6b94d5169f12dfb35a4c",
+      "normalized": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "sourceUnchanged": "9723a4d5c20375574d2ee8f684bccb0014a2f00a",
+      "testBefore": "fc7f170f8c32d45a5c8a0c700c19f5d75abda771",
+      "testAfter": "072b1b671dc727ca88c7ab6319ae166e9e6e2d02",
+      "testAfterBytes": 25538,
+      "testAfterSha256": "995390ae278ed25e7773ef190ab94225fb021fe25246755ae7a6da50aa6382d6",
+      "changedPaths": [
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderedAttachments.spec.ts"
+      ],
+      "verification": "Exact native compare contains two whitespace-only hunks: diagonal matrix fields expanded; Math.max expression collapsed. No test expression, literal, assertion, case or source code changed."
+    }
+  },
+  "acceptanceScope": "Verified native Unit and complete E2E, and both 36-task provider-independent Installed runs. This packet does not attest final Hosted quality-attempt-5/controller acceptance, T04-07 through T04-09, a protected merge, or rcagent receiving.",
+  "logs": [
+    {
+      "kind": "e2e",
+      "shard": 1,
+      "run": 53346480235,
+      "job": 165211038171,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-1-job-165211038171.log",
+      "bytes": 241731,
+      "sha256": "64778dc55ff4b5b7c100705ae6c333989fc33aa8330cc5019a296d30d781f679",
+      "blob": "8d61a4926480c0230f25c8ef573fa66b7f9d5f7e",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038171"
+    },
+    {
+      "kind": "e2e",
+      "shard": 2,
+      "run": 53346480235,
+      "job": 165211038212,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-2-job-165211038212.log",
+      "bytes": 254218,
+      "sha256": "3a03bde2f694326bf333e4bad667a3689cf4b310431ef2bbe21d12f1936d7f5b",
+      "blob": "67e93cc654070a3e5c4f6e761ae53d7c70ea9489",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038212"
+    },
+    {
+      "kind": "e2e",
+      "shard": 3,
+      "run": 53346480235,
+      "job": 165211038122,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-3-job-165211038122.log",
+      "bytes": 248071,
+      "sha256": "67e08495721d2e55856210fe59473d077b4e27a06442477cc6b0f2cd27190645",
+      "blob": "157660a2f96ac980b3a89a651ee8ba90db836744",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038122"
+    },
+    {
+      "kind": "e2e",
+      "shard": 4,
+      "run": 53346480235,
+      "job": 165211038123,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-4-job-165211038123.log",
+      "bytes": 246782,
+      "sha256": "6f724bf4ecb12835e288da4b4f38c7374aadbe1144de4a32188dead786acc805",
+      "blob": "bdb7f990b894ba6f3abdd2c2568fc970d7c21e91",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038123"
+    },
+    {
+      "kind": "e2e",
+      "shard": 5,
+      "run": 53346480235,
+      "job": 165211038148,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-5-job-165211038148.log",
+      "bytes": 246037,
+      "sha256": "994bbc5754f77cd90b51d82759bfd1da492f165b3bfa662b0f7764b1937c7b29",
+      "blob": "ad9161ae2152e10a67ec698147452191d73d11fe",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038148"
+    },
+    {
+      "kind": "e2e",
+      "shard": 6,
+      "run": 53346480235,
+      "job": 165211038149,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-6-job-165211038149.log",
+      "bytes": 242334,
+      "sha256": "046804b17933a7109b5134960cb451a86240acfafbcc6c1ed489b09dd4647930",
+      "blob": "9e1324830bac99a96c76b4489643305a506ff9fc",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038149"
+    },
+    {
+      "kind": "e2e",
+      "shard": 7,
+      "run": 53346480235,
+      "job": 165211038288,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-7-job-165211038288.log",
+      "bytes": 244648,
+      "sha256": "bb2deb4bfe0587d489ff3d7607a39da9b39638cd15fa59d7a35c4167a90697bc",
+      "blob": "1f8df59e188fa06e8f863ff10345ea9d87b6214d",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038288"
+    },
+    {
+      "kind": "e2e",
+      "shard": 8,
+      "run": 53346480235,
+      "job": 165211038200,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-8-job-165211038200.log",
+      "bytes": 238767,
+      "sha256": "343454ace6866c34ae6b2b5accdea94a1739d0f119e7d1db7a19783eea435be2",
+      "blob": "ea364bea6a6446200d1a7384aeacfd71c310e166",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165211038200"
+    },
+    {
+      "kind": "e2e-required",
+      "run": 53346480235,
+      "job": 165214826529,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-required-green-53346480235-job-165214826529.log",
+      "bytes": 4883,
+      "sha256": "efe2f3db72fa6842ecb002e43cfd32483c2333b14ddb80c5b2dce1643d2cc3c0",
+      "blob": "8d3593d8e16fae0dfc7f12699318634711d55bd4",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235/job/165214826529"
+    },
+    {
+      "kind": "installed-pr",
+      "run": 53346480188,
+      "job": 165210902646,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346480188-job-165210902646.log",
+      "bytes": 254829,
+      "sha256": "d292676266fda8b459e787dbd09b84c56c0628708a16a05ab139f831c2b20fa5",
+      "blob": "24e6508ffcc2ac43ebfaa11c3521aea62e5e7ff1",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480188/job/165210902646"
+    },
+    {
+      "kind": "installed-push",
+      "run": 53346473295,
+      "job": 165210874285,
+      "source": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "checkout": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346473295-job-165210874285.log",
+      "bytes": 254451,
+      "sha256": "8fbb4b7cbaf53897db197ae84c0fcbde22905ce4a1c4f5a5907117b7710b5bac",
+      "blob": "8962c5a3e50e114e831226538aed9833ea3175f3",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53346473295/job/165210874285"
+    },
+    {
+      "kind": "skip-baseline",
+      "run": 53341920111,
+      "job": 165196561487,
+      "source": "e55348555e38d2075221d7df2720e87a8f7ddfc8",
+      "checkout": "ea90567f9771d17bd9c50dc4660066d3d94a6573",
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-skip-baseline-53341920111-job-165196561487.log",
+      "bytes": 241953,
+      "sha256": "e17fc2681ae065c19d0a2b954ab0d66cf123b50b36a4ef3587e9a7b68ba9f10b",
+      "blob": "bb2cabb33a3b600a1f4b87ce394e0635fc676afd",
+      "readbackExact": true,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53341920111/job/165196561487"
+    }
+  ],
+  "e2e": {
+    "run": 53346480235,
+    "url": "https://github.com/edithatogo/mermaid/actions/runs/53346480235",
+    "conclusion": "success",
+    "runAttempt": 1,
+    "event": "pull_request",
+    "command": "pnpm exec playwright test --shard=${SHARD}/${SHARD_TOTAL}",
+    "environment": {
+      "node": "24.16.0",
+      "pnpm": "10.30.3",
+      "container": "mcr.microsoft.com/playwright:v1.62.1-noble",
+      "containerDigest": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e"
+    },
+    "shards": [
+      {
+        "shard": 1,
+        "job": 165211038171,
+        "conclusion": "success",
+        "listed": 436,
+        "passed": 433,
+        "skipped": 3,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-1-job-165211038171.log",
+        "logBlob": "8d61a4926480c0230f25c8ef573fa66b7f9d5f7e",
+        "logBytes": 241731,
+        "logSha256": "64778dc55ff4b5b7c100705ae6c333989fc33aa8330cc5019a296d30d781f679"
+      },
+      {
+        "shard": 2,
+        "job": 165211038212,
+        "conclusion": "success",
+        "listed": 436,
+        "passed": 436,
+        "skipped": 0,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-2-job-165211038212.log",
+        "logBlob": "67e93cc654070a3e5c4f6e761ae53d7c70ea9489",
+        "logBytes": 254218,
+        "logSha256": "3a03bde2f694326bf333e4bad667a3689cf4b310431ef2bbe21d12f1936d7f5b"
+      },
+      {
+        "shard": 3,
+        "job": 165211038122,
+        "conclusion": "success",
+        "listed": 436,
+        "passed": 436,
+        "skipped": 0,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-3-job-165211038122.log",
+        "logBlob": "157660a2f96ac980b3a89a651ee8ba90db836744",
+        "logBytes": 248071,
+        "logSha256": "67e08495721d2e55856210fe59473d077b4e27a06442477cc6b0f2cd27190645"
+      },
+      {
+        "shard": 4,
+        "job": 165211038123,
+        "conclusion": "success",
+        "listed": 435,
+        "passed": 435,
+        "skipped": 0,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-4-job-165211038123.log",
+        "logBlob": "bdb7f990b894ba6f3abdd2c2568fc970d7c21e91",
+        "logBytes": 246782,
+        "logSha256": "6f724bf4ecb12835e288da4b4f38c7374aadbe1144de4a32188dead786acc805"
+      },
+      {
+        "shard": 5,
+        "job": 165211038148,
+        "conclusion": "success",
+        "listed": 435,
+        "passed": 435,
+        "skipped": 0,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-5-job-165211038148.log",
+        "logBlob": "ad9161ae2152e10a67ec698147452191d73d11fe",
+        "logBytes": 246037,
+        "logSha256": "994bbc5754f77cd90b51d82759bfd1da492f165b3bfa662b0f7764b1937c7b29"
+      },
+      {
+        "shard": 6,
+        "job": 165211038149,
+        "conclusion": "success",
+        "listed": 435,
+        "passed": 435,
+        "skipped": 0,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-6-job-165211038149.log",
+        "logBlob": "9e1324830bac99a96c76b4489643305a506ff9fc",
+        "logBytes": 242334,
+        "logSha256": "046804b17933a7109b5134960cb451a86240acfafbcc6c1ed489b09dd4647930"
+      },
+      {
+        "shard": 7,
+        "job": 165211038288,
+        "conclusion": "success",
+        "listed": 435,
+        "passed": 435,
+        "skipped": 0,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-7-job-165211038288.log",
+        "logBlob": "1f8df59e188fa06e8f863ff10345ea9d87b6214d",
+        "logBytes": 244648,
+        "logSha256": "bb2deb4bfe0587d489ff3d7607a39da9b39638cd15fa59d7a35c4167a90697bc"
+      },
+      {
+        "shard": 8,
+        "job": 165211038200,
+        "conclusion": "success",
+        "listed": 435,
+        "passed": 435,
+        "skipped": 0,
+        "failed": 0,
+        "flaky": 0,
+        "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-8-job-165211038200.log",
+        "logBlob": "ea364bea6a6446200d1a7384aeacfd71c310e166",
+        "logBytes": 238767,
+        "logSha256": "343454ace6866c34ae6b2b5accdea94a1739d0f119e7d1db7a19783eea435be2"
+      }
+    ],
+    "totals": {
+      "listed": 3483,
+      "passed": 3480,
+      "skipped": 3,
+      "failed": 0,
+      "flaky": 0
+    },
+    "requiredJob": {
+      "id": 165214826529,
+      "conclusion": "success",
+      "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-required-green-53346480235-job-165214826529.log"
+    },
+    "auxiliaryJobs": {
+      "codecovUpload": {
+        "id": 165214826531,
+        "conclusion": "success"
+      },
+      "argosBatch": {
+        "id": 165214828872,
+        "conclusion": "skipped"
+      }
+    },
+    "fixedCases": [
+      {
+        "shard": 8,
+        "ordinal": 306,
+        "location": "e2e/rendering/mmd-snapshots.spec.ts:63:5",
+        "name": "mmd snapshots > usecase > pr-check > complete-hand-drawn-rendering-contract"
+      },
+      {
+        "shard": 8,
+        "ordinal": 409,
+        "location": "e2e/rendering/usecase/nightly-check/usecase.spec.ts:440:3",
+        "name": "Usecase diagram > keeps the complete hand-drawn rendering contract covered"
+      }
+    ],
+    "unchangedSkipComparison": {
+      "beforeRun": 53341920111,
+      "beforeJob": 165196561487,
+      "beforeCommit": "e55348555e38d2075221d7df2720e87a8f7ddfc8",
+      "beforeLog": {
+        "bytes": 241953,
+        "sha256": "e17fc2681ae065c19d0a2b954ab0d66cf123b50b36a4ef3587e9a7b68ba9f10b"
+      },
+      "afterRun": 53346480235,
+      "afterJob": 165211038171,
+      "afterCommit": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "afterLog": {
+        "bytes": 241731,
+        "sha256": "64778dc55ff4b5b7c100705ae6c333989fc33aa8330cc5019a296d30d781f679"
+      },
+      "beforeListed": 436,
+      "afterListed": 436,
+      "listedTestMultisetsMatch": true,
+      "listedNamesSha256": "bdefd6e008eb4b59c048a3d40d6936f75268576c24da079d65f5d7171289afe4",
+      "before": {
+        "passed": 433,
+        "skipped": 3
+      },
+      "after": {
+        "passed": 433,
+        "skipped": 3
+      },
+      "limitation": "Native line reporter does not identify which three listed cases were skipped; no E2E test source or skip condition was changed.",
+      "baselineLogPath": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-skip-baseline-53341920111-job-165196561487.log"
+    },
+    "coverageArtifacts": [
+      {
+        "id": 18485757233,
+        "shard": 1,
+        "name": "e2e-coverage-1",
+        "bytes": 234253,
+        "sha256": "17385379cbfd18b5c85f765309b7dfc6ced56a6dbb5aff4873b8449cd21894cd",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_00000000d7b091faa1588e56ae0063db",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-1.zip"
+      },
+      {
+        "id": 18486151159,
+        "shard": 2,
+        "name": "e2e-coverage-2",
+        "bytes": 92647,
+        "sha256": "ddc501bcae23cc8f2b5b918a41bfedc2d6be7c01f78933564a6ac3d41fd738f4",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_00000000588891fabe79c51aeb857a98",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-2.zip"
+      },
+      {
+        "id": 18485995762,
+        "shard": 3,
+        "name": "e2e-coverage-3",
+        "bytes": 212148,
+        "sha256": "d2895aeecea1174cf498b4217df216d7712f0388e3554ef38974125ec0679e07",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_000000006c7891fab455153730e697db",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-3.zip"
+      },
+      {
+        "id": 18484479667,
+        "shard": 4,
+        "name": "e2e-coverage-4",
+        "bytes": 145116,
+        "sha256": "7fca68e5f862ab749abb0d630316cff2b7be2e27d1f980e6cb228379f0e893b9",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_00000000def091fa99dfbcf0b9aa5490",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-4.zip"
+      },
+      {
+        "id": 18486480216,
+        "shard": 5,
+        "name": "e2e-coverage-5",
+        "bytes": 128115,
+        "sha256": "25882eebbec326f79d622181e70ae25ef55651019282f0d5079949e663701443",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_00000000a41091fa89bb4289afd88818",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-5.zip"
+      },
+      {
+        "id": 18486320468,
+        "shard": 6,
+        "name": "e2e-coverage-6",
+        "bytes": 206713,
+        "sha256": "b1796bd8125109a7d8335bd756fc4174342ec0c503d373247c6d7ac6a24055f2",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_00000000c56491faadfad096419524be",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-6.zip"
+      },
+      {
+        "id": 18484803106,
+        "shard": 7,
+        "name": "e2e-coverage-7",
+        "bytes": 137522,
+        "sha256": "a116d64abbabc7d2abf0aa2516eeed67c6a10357e4c5b7ba33bf37a6b9af0478",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_000000008e1891fab991216a0aa75242",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-7.zip"
+      },
+      {
+        "id": 18484978342,
+        "shard": 8,
+        "name": "e2e-coverage-8",
+        "bytes": 236110,
+        "sha256": "0874447d9e49fdbfb8a0b1bf02dacc8af73e295b7d64ffc726dc6b0be51839b2",
+        "runnerDigestMatchesMetadata": true,
+        "fileId": "file_00000000c33491fa9d2fe24f5dd671c7",
+        "retainedFileName": "original-e2e-53346480235-e2e-coverage-8.zip"
+      }
+    ],
+    "artifactScope": "All eight success artifacts are original coverage ZIPs. The successful run emitted no failure trace ZIP. Coverage archives have not been independently extracted in this offline executor.",
+    "terminalMetadataUpdatedAtUtc": "2027-01-02T19:38:30Z"
+  },
+  "installed": {
+    "requiredOrderedTasks": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T01-05",
+      "T01-06",
+      "T01-07",
+      "T01-08",
+      "T02-01",
+      "T02-02",
+      "T02-03",
+      "T02-04",
+      "T02-05",
+      "T02-06",
+      "T02-07",
+      "T02-08",
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-01",
+      "T03-02",
+      "T03-03",
+      "T03-04",
+      "T03-05",
+      "T03-06",
+      "T03-07",
+      "T03-08",
+      "T03-09",
+      "T03-10",
+      "T04-01",
+      "T04-02",
+      "T04-03",
+      "T04-04",
+      "T04-05",
+      "T04-06"
+    ],
+    "environment": {
+      "python": "3.14.4",
+      "node": "24.24.0",
+      "pnpm": "10.30.3",
+      "browserMode": "Real installed Chromium; browser-enabled harness"
+    },
+    "counts": {
+      "pythonRegressions": 177,
+      "browserEnabledHarnessTests": 452,
+      "productionTests": 388,
+      "focusedAttachmentTests": 16,
+      "orderedTasks": 36
+    },
+    "pr": {
+      "run": 53346480188,
+      "job": 165210902646,
+      "conclusion": "success",
+      "checkout": "585a5352df8db5305e0741d74c50f5a787ace50e",
+      "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346480188-job-165210902646.log",
+      "artifact": {
+        "id": 18486426425,
+        "name": "installed-mermaid-conductor-585a5352df8db5305e0741d74c50f5a787ace50e",
+        "bytes": 10268945,
+        "sha256": "4300015bc5c776df26916e2bfefd74986044a2d1416deb9d8ded51a7f422b714",
+        "fileId": "file_00000000222c91fab315f974e57e468a",
+        "retainedFileName": "original-installed-53346480188.zip",
+        "url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18486426425",
+        "archiveInspection": "Original archive retained through the authorized GitHub connector; no local extraction was possible in the offline executor.",
+        "runnerDigestMatchesMetadata": true
+      },
+      "terminalMetadataUpdatedAtUtc": "2027-01-02T19:49:06Z"
+    },
+    "push": {
+      "run": 53346473295,
+      "job": 165210874285,
+      "conclusion": "success",
+      "checkout": "f982e1764a62f82772c60291d7aceac91c36c73d",
+      "log": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346473295-job-165210874285.log",
+      "artifact": {
+        "id": 18486426734,
+        "name": "installed-mermaid-conductor-f982e1764a62f82772c60291d7aceac91c36c73d",
+        "bytes": 10274549,
+        "sha256": "bba38bca5fe653b07a08f6d77c137348c68cfb1377712a76257aaf9fafce038d",
+        "fileId": "file_00000000705091fab878f8e77eaa699a",
+        "retainedFileName": "original-installed-53346473295.zip",
+        "url": "https://api.github.com/repos/edithatogo/mermaid/actions/artifacts/18486426734",
+        "archiveInspection": "Original archive retained through the authorized GitHub connector; no local extraction was possible in the offline executor.",
+        "runnerDigestMatchesMetadata": true
+      },
+      "terminalMetadataUpdatedAtUtc": "2027-01-02T19:51:33Z"
+    },
+    "candidateBundleInputSha256": "516299c1732b12908a31336f69101d6cdf858de5a11afdd0698e48f7b851bd71",
+    "archiveScope": "The native workflow completed its existing source-bound task verifications. Original job logs and ZIPs are retained. This reviewer has not independently unpacked the ZIP interiors; no Hosted-format auditor result is substituted for Installed acceptance."
+  },
+  "integrationWriterRetainedOriginals": {
+    "unit": {
+      "run": 53346480137,
+      "job": 165210837438,
+      "conclusion": "success",
+      "bytes": 846468,
+      "sha256": "3d853698f0e81f2d5a6a54db60c148002d84d4eaf8a4acf822a0d6ae4be42c71",
+      "focused": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "main": {
+        "passed": 9052,
+        "failed": 0,
+        "skipped": 17,
+        "todo": 2,
+        "total": 9071
+      },
+      "timezoneTests": 53,
+      "outOfTreeTypeScript": "passed"
+    },
+    "autofix": {
+      "run": 53346480195,
+      "job": 165210820279,
+      "conclusion": "success",
+      "bytes": 977382,
+      "sha256": "b3a065bfd48cd5657c24b54f6205e4cd50737e29c4796aa3934e952e0623c25c",
+      "result": "Nothing to do!"
+    },
+    "note": "These two complete originals are already retained by the integration writer and are not duplicated among this packet's log blobs."
+  },
+  "invariants": {
+    "screenContactClearancePx": 1.75,
+    "externalEndpointLimitPx": 2,
+    "maximumReconstructions": 2,
+    "originalE2ETestsChanged": false,
+    "snapshotsChanged": false,
+    "allMeasuredForwardWitnessesRetained": true,
+    "providerAttemptConsumedByTheseRuns": false
+  },
+  "preservation": "Native log strings, including timestamps and ANSI escape bytes, were stored unchanged as UTF-8 Git blobs and fetched back byte-for-byte. SHA256 digests and UTF-8 byte counts are computed from those original decoded log strings. No branch, ref, commit, task status, or production source was changed by this evidence preparation.",
+  "historicalEvidence": {
+    "scope": "Failed and cancelled originals remain historical evidence. None is promoted to acceptance of f982. Existing older attachment-repair receipts remain in their original indices.",
+    "newlyRetainedCancelledLogs": [
+      {
+        "kind": "cancelled-e2e-shard",
+        "run": 53345692077,
+        "job": 165208607383,
+        "source": "ce4e4a67629069baadcb6b94d5169f12dfb35a4c",
+        "checkout": "62ff49a21bb6042e3921873d766aee5d2a502ce8",
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-cancelled-53345692077-job-165208607383.log",
+        "conclusion": "cancelled",
+        "acceptance": false,
+        "scope": "The complete-hand-drawn snapshot case started, but this interrupted shard has no completed pass/fail summary. The run emitted no artifacts.",
+        "bytes": 212789,
+        "sha256": "ce5be91a4801e68f6ea0193f03d5aadc8b18997b6caaeee381ca288e7bc51eef",
+        "blob": "990b427cc7d68bac7e0fd3cf652fcdbba6045914",
+        "readbackExact": true,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53345692077/job/165208607383",
+        "artifact": null
+      },
+      {
+        "kind": "cancelled-installed-pr",
+        "run": 53345692051,
+        "job": 165208298465,
+        "source": "ce4e4a67629069baadcb6b94d5169f12dfb35a4c",
+        "checkout": "62ff49a21bb6042e3921873d766aee5d2a502ce8",
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53345692051-job-165208298465.log",
+        "conclusion": "cancelled",
+        "acceptance": false,
+        "scope": "177 Python, 452 harness, 388 production passed; only 16 ordered tasks T01-01 through T02-08 completed before cancellation. Not 36-task acceptance.",
+        "bytes": 254937,
+        "sha256": "7a644bae214b8ad9a6d055a2121d9a323c7a73146fcac4444374f945e9b1d192",
+        "blob": "12f690a0c7a0427be63815cfcc02eb05b3e5655b",
+        "readbackExact": true,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53345692051/job/165208298465",
+        "artifact": {
+          "id": 18483949071,
+          "bytes": 4120384,
+          "sha256": "40aa8b3006177dca518bb93cfc91cdc96d8f5b41430197f60e764629eae2ba03",
+          "fileId": "file_000000002f5491fa9aa70260f36113c5",
+          "retainedFileName": "original-installed-53345692051-cancelled.zip"
+        }
+      },
+      {
+        "kind": "cancelled-installed-push",
+        "run": 53345685779,
+        "job": 165208277739,
+        "source": "ce4e4a67629069baadcb6b94d5169f12dfb35a4c",
+        "checkout": "ce4e4a67629069baadcb6b94d5169f12dfb35a4c",
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53345685779-job-165208277739.log",
+        "conclusion": "cancelled",
+        "acceptance": false,
+        "scope": "177 Python, 452 harness, 388 production passed; no ordered task passes were emitted before cancellation. Not 36-task acceptance.",
+        "bytes": 240563,
+        "sha256": "0d43bf3e6ab2db7fa2a37e11cc4f710556d4c5d0e53dcb690cf412a9f48c961b",
+        "blob": "de084b710948be636b2b6a52bce548e3d48e2d40",
+        "readbackExact": true,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53345685779/job/165208277739",
+        "artifact": {
+          "id": 18484952507,
+          "bytes": 2073601,
+          "sha256": "850df2ac1e1b2e919759e8c72f35f36d2fd9ae75bf15590abe463839f4d1e607",
+          "fileId": "file_00000000656491fa976d638a3f42ca6f",
+          "retainedFileName": "original-installed-53345685779-cancelled.zip"
+        }
+      },
+      {
+        "kind": "cancelled-installed-pr",
+        "run": 53341126909,
+        "job": 165193679647,
+        "source": "b2521b8095b1b8a02f3ddc6c50509b3ccd07af17",
+        "checkout": "f1465d5669a3b0b3c6fbb3527200c3a805d4586e",
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53341126909-job-165193679647.log",
+        "conclusion": "cancelled",
+        "acceptance": false,
+        "scope": "177 Python, 452 harness, 383 production passed; only T01-01 through T01-05 completed before cancellation. Not 36-task acceptance.",
+        "bytes": 253886,
+        "sha256": "e72ade175a0a75ef49524bb6e88ddb1a868ef4f53ccd791115c886a8aa723f8e",
+        "blob": "48dd3b22b7e60b2cac38a85ef7231c926b506a48",
+        "readbackExact": true,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53341126909/job/165193679647",
+        "artifact": {
+          "id": 18483720602,
+          "bytes": 4089215,
+          "sha256": "45580f7f729c2f50ff3b3843ac68a1e6e1cc30195a7003aefc77b0ce9465a38e",
+          "fileId": "file_000000004de891fa8772425ecc105a38",
+          "retainedFileName": "original-installed-53341126909-cancelled.zip"
+        }
+      }
+    ],
+    "existingTestsFirstRedIndex": {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-native-red-index.json",
+      "blob": "cf8c9dc533fce1c64ab32c467f6a8d7537b3b52b",
+      "commit": "ce4e4a67629069baadcb6b94d5169f12dfb35a4c",
+      "testsFirstSource": "6f5163592d46ea960bd2f6e3a74941d40be47131",
+      "unit": {
+        "run": 53343910013,
+        "job": 165202593930,
+        "conclusion": "failure",
+        "newFailures": 5,
+        "priorFocusedPasses": 11,
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-unit-red-53343910013-job-165202593930.log",
+        "blob": "469633fefe56cf8060c50c76c4532889d43d5364",
+        "bytes": 684767,
+        "sha256": "04310ddcf81be39256d2d40175fff6afcd1295a5d668c96a427d2a809a18a8bd"
+      },
+      "installed": {
+        "run": 53343909976,
+        "job": 165202593722,
+        "conclusion": "failure",
+        "failed": 5,
+        "productionPassed": 383,
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-installed-red-53343909976-job-165202593722.log",
+        "blob": "b3609c9af9cb951300b5f949f405a93408815ef8",
+        "bytes": 191364,
+        "sha256": "650fc964023e6fef935cb2fe11ac65671ca3e1eacabfcb801a16c5d182856818",
+        "artifact": {
+          "id": 18484567345,
+          "bytes": 92838,
+          "sha256": "22b584a4db0138caf44f2926bb0a5f217a5a2bd343dd35c70d2048c2ffc62f2c",
+          "fileId": "file_00000000e86c91fa8109be42dc1fe8e4",
+          "retainedFileName": "original-installed-53343909976-red.zip"
+        }
+      },
+      "lint": {
+        "run": 53343910049,
+        "job": 165202594239,
+        "conclusion": "failure",
+        "reason": "Native Prettier check of the newly added test; ESLint and Jison completed.",
+        "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/full-face-lint-red-53343910049-job-165202594239.log",
+        "blob": "df729c61804428cc5cc21cff678fc441193b539d",
+        "bytes": 74606,
+        "sha256": "e79aacfebf6fc32ffb6e6b46ba1bd6984fc2474f8caaa13c5a22ba21652fc0bb"
+      }
+    },
+    "originalCompleteFixtureFailure": {
+      "run": 53341920111,
+      "job": 165196561476,
+      "source": "e55348555e38d2075221d7df2720e87a8f7ddfc8",
+      "conclusion": "failure",
+      "passed": 433,
+      "failed": 2,
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-failed-53341920111-job-165196561476.log",
+      "blob": "d20c80e9b33d7b55c83effc13e7f5b1087f20222",
+      "bytes": 2389787,
+      "sha256": "8644c0edaeae6a0ea206f8c61c8439bdad7086887789cbdb8bf8e3fd010c4606",
+      "artifact": {
+        "id": 18482419576,
+        "bytes": 8110543,
+        "sha256": "961ab8fd1f9a7bd9f0f04519c607017cc1a4e37c0a49bfb65e945c3755140e8e",
+        "fileId": "file_00000000de1491fa8454d966afbe7906",
+        "retainedFileName": "original-usecase-e2e-53341920111-shard8.zip"
+      }
+    },
+    "earlierCancelledDiagnostic": {
+      "run": 53341126805,
+      "job": 165193905249,
+      "source": "b2521b8095b1b8a02f3ddc6c50509b3ccd07af17",
+      "conclusion": "cancelled",
+      "acceptance": false,
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-cancelled-53341126805-job-165193905249.log",
+      "blob": "50274c114ce8ba0bfa387b066c1fecd925f30207",
+      "bytes": 751418,
+      "sha256": "e39ff305c25d81e63a8f0d21613bb9429e4ab3fe21d564ff48451482b0b695a7",
+      "scope": "One complete error-triggered DOM diagnostic block was retained before cancellation. This is a failure observation, not a completed E2E run."
+    },
+    "integrationWriterRetainsCe4PartialUnitAndAutofix": {
+      "unit": {
+        "run": 53345692013,
+        "job": 165208298124,
+        "conclusion": "cancelled",
+        "bytes": 804948,
+        "sha256": "e61ab3e1febd3998b42b83ee07a4b88f79151fa7ceacf65803f9fbb44c17001d",
+        "scope": "The native log reports 9,052 main-suite passes, focused 16/16 and 53 timezone-test passes. Cancellation left the timezone step cancelled and the final TypeScript step skipped; the overall job is not acceptance.",
+        "timezoneStepConclusion": "cancelled",
+        "finalTypeScriptStepConclusion": "skipped"
+      },
+      "autofix": {
+        "run": 53345692018,
+        "job": 165208298220,
+        "conclusion": "failure",
+        "scope": "Expected native autofix task-start result produced the later formatting-only f982 commit. This is not a green native acceptance receipt.",
+        "artifact": {
+          "id": 18484473594,
+          "bytes": 10598,
+          "sha256": "75556914b901a0aeb9f6bfeca902df8a7dd1635995af66f89c3a271b4e6a5f32"
+        }
+      }
+    }
+  },
+  "gitTreeEntries": [
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-1-job-165211038171.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d61a4926480c0230f25c8ef573fa66b7f9d5f7e"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-2-job-165211038212.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67e93cc654070a3e5c4f6e761ae53d7c70ea9489"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-3-job-165211038122.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "157660a2f96ac980b3a89a651ee8ba90db836744"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-4-job-165211038123.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdb7f990b894ba6f3abdd2c2568fc970d7c21e91"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-5-job-165211038148.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad9161ae2152e10a67ec698147452191d73d11fe"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-6-job-165211038149.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e1324830bac99a96c76b4489643305a506ff9fc"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-7-job-165211038288.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f8df59e188fa06e8f863ff10345ea9d87b6214d"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-green-53346480235-shard-8-job-165211038200.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea364bea6a6446200d1a7384aeacfd71c310e166"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-required-green-53346480235-job-165214826529.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d3593d8e16fae0dfc7f12699318634711d55bd4"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346480188-job-165210902646.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24e6508ffcc2ac43ebfaa11c3521aea62e5e7ff1"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-green-53346473295-job-165210874285.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8962c5a3e50e114e831226538aed9833ea3175f3"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-skip-baseline-53341920111-job-165196561487.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb2cabb33a3b600a1f4b87ce394e0635fc676afd"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/e2e-cancelled-53345692077-job-165208607383.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "990b427cc7d68bac7e0fd3cf652fcdbba6045914"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53345692051-job-165208298465.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12f690a0c7a0427be63815cfcc02eb05b3e5655b"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53345685779-job-165208277739.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de084b710948be636b2b6a52bce548e3d48e2d40"
+    },
+    {
+      "path": "conductor/acceptance/usecase-receiving-20270102/attachment-repair-20270102/installed-cancelled-53341126909-job-165193679647.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48dd3b22b7e60b2cac38a85ef7231c926b506a48"
+    }
+  ]
+}
