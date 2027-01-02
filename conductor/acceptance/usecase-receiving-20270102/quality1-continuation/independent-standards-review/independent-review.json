@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/quality_standards_review",
+  "recordedAt": "2027-01-02T09:49:57.664395+00:00",
+  "reviewKind": "Independent bounded read-only standards/scope and task-completeness review",
+  "observedReceivingHead": "d848878efcb2e6687c433eae39f55b9deb895224",
+  "reviewedNativeCheckpoint": "d848878efcb2e6687c433eae39f55b9deb895224",
+  "proposalSha256": "ec2292326c7e73195a4001f8ea091f0015377e08380a2b2f08a36541db89140e",
+  "requestId": "4d70c4feb63e4127a781844992887136",
+  "requestSha256": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+  "verdict": "No blocking proposal-preservation or task-scope finding. Proceed to existing native quality qualification; this review does not establish acceptance.",
+  "blockingFindings": [],
+  "productionTarget": {
+    "id": "usecase-beta",
+    "existingProductionReference": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+    "preExistingRelevantTrackedFiles": 57,
+    "nativeDocsUnchangedFromReference": true,
+    "workspaceMermaidVersion": "12.3.0",
+    "basis": "An existing parser/DB/renderer/registration, native tests, canonical documentation and independent native examples are present; this is not an illustrative grammar or newly invented synthetic target.",
+    "standardScope": "UML2.5.1-based use-case concepts and the documented Mermaid dialect; no complete UML metamodel, notation or behavioral conformance certification.",
+    "primarySources": [
+      {
+        "url": "https://www.omg.org/spec/UML/2.5.1/About-UML",
+        "retrieved": true,
+        "webReference": "turn268285606view0",
+        "scope": "Official version page identifies UML2.5.1 and normative document formal/17-12-05."
+      },
+      {
+        "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+        "directFullDocumentRetrieval": false,
+        "indexedReference": "turn604495016search0",
+        "scope": "Indexed normative table of contents identifies chapter18 UseCases. Direct PDF retrieval returned an internal access error; no claim of full normative text examination is made."
+      }
+    ]
+  },
+  "documentation": {
+    "existingDocumentSha256": "eeef2451a3f07755f166a2ed46a31fad2a37e8457ac004a9b00bc707c126d063",
+    "candidateDocumentSha256": "2875c66f8dc907257e189b8e582f1f37ba9976644d7c6302c08d12c5f17956d1",
+    "existingDocumentPreservedWithSingleInsertion": true,
+    "canonicalBetaWarningByteIdentical": true,
+    "nativeExampleCount": 24,
+    "allExampleBodiesByteIdentical": true,
+    "exampleBodySha256": [
+      "cb0e6086dafc127f715b63709791fe6df1b4baa93d0ddcdd4088da75a963c5a4",
+      "fe4d154d9e03c65c9145b4fc5b2ef66f5a2c24e10d373fa77751b0ff32bd4b02",
+      "0df5ba163b768441c8544a0e38fd07167174465abbae177c519baf8568bc5f20",
+      "cc03e45254f0b3dda856f37e7ea919deef8100b9efb847b951b3648cd43018a7",
+      "b41ac37b5ed78abc74af1c01cc9a87de7f2c6dd5b53d02a064e1fdc863a3cb50",
+      "dd89cab9fd41e17cc9ecd68fd6fc4581384f2f20654513703e750f501f391bc9",
+      "12df41614b585eb8c0ce88a7fca2464331232b2b144c3565af4ed93db4021552",
+      "7868f799c92574c19ccfaf87b0b34f3bf07cd05313b8716405a40fb6b6df0482",
+      "d74d03be44b9733ba9ba70313d2de3b9b5abe117a7997cd795cbf0d9ebe85bc3",
+      "9ce77f22284aeb0edbccba07d4e23a05a63e21756229eacb0989de327afb5c92",
+      "f4f7b1fe3cd7efc78af2ed6bd5fed793abe5b61b6ffa4db1576d5a9f44781ea2",
+      "245718cc364a0221f302cb3d6b2d55970fb15e469fffc300d17043cbd75c11d6",
+      "518ce8d2e802b0fb049c48cdc734193e382d5de04bc7bb104a88922591dc9d4c",
+      "667d8a1c2e0774f30562e759f6e83498cb6c67e14a90171ddd31edd954746d0f",
+      "d026cae5155f6dd7e2ce1ddd8aec59c9bb09d6b05e1afd4b57b3c6c215cd89e1",
+      "2c80089af5a3bd5d9a5936fdb79c332a38954ef1840495a4543499903537abe1",
+      "cce544a1ab3959a0ac2d597bb5033b13e11eb07cbdabadbfe54d296fdca0a2a3",
+      "505fce8d5702d11a49d69b20f3d2b26010a4fa9d67496397fe59517f702ca4ed",
+      "e8eb2ad161093ed3f65bb93dc312654220e7204c13cb7080845c1ef3dac3106d",
+      "5c7275ae260c0e04d3db8be621173ce545c464a3e79c31c926076104d49bd043",
+      "8921e6cb5c29ab6224bc269fd634123a7a64e2cebded42e2be330e0ee5e3aa7f",
+      "29b6173c485e107e64bb227f0af75e0946a76b18dd2a426b507ab0c7ce2d66c6",
+      "dd13fe3b919ab2ffb3dbf0e169cdffc3fe71cda31f8457de4588cb7802479af5",
+      "314088ece23b23f369ae1137f4467d6281e6029c7ac6d94311d0996989d25827"
+    ],
+    "limitationsVerifiedAgainstSource": [
+      {
+        "statement": "System boundaries are one level deep.",
+        "source": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+        "symbol": "systemBoundaryContent / boundaryElement",
+        "basis": "The boundary body permits blank/comment lines and actor/usecase declarations; there is no recursive boundary alternative."
+      },
+      {
+        "statement": "Notes attach to one actor or use case.",
+        "source": "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+        "symbol": "materializeNotes",
+        "basis": "A single target is resolved and explicitly restricted to actor or usecase kinds."
+      },
+      {
+        "statement": "JSON relationships have the existing documented restrictions.",
+        "source": "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+        "symbol": "validateRelationship",
+        "basis": "Include/extend require usecase endpoints, generalization requires the same actor/usecase kind, and JSON associations are restricted to point/reversed-point/markerless variants."
+      }
+    ],
+    "relationshipSemantics": "The existing model keeps typed include/extend/generalization relationships and source/target ordering; DB visuals retain UML keywords and distinct generalization markers. The proposal does not alter those implementations.",
+    "nonblockingScopeLimit": "The existing renderer uses Mermaid shared marker styling, including filled point markers for include/extend. The explicit no-complete-conformance statement must be retained; this review certifies source consistency of the documented dialect, not exact notation conformance."
+  },
+  "preservation": {
+    "originalInfrastructureTasks": 30,
+    "unchangedAgainstQualifiedPin": "33247f05f47633f23fcce7fa0c489fc497085911",
+    "catalogueTaskCount": 42,
+    "nativeExamples": [
+      {
+        "path": "e2e/diagrams/usecase/nightly-check/01-basic-use-cases.mmd",
+        "sha256": "6654579942a4defa90c8aabb465cf1d0fa38a21fde7189824bf1291ddfb75e9d",
+        "bytes": 437,
+        "unchangedFrom": "bfb0c59d8f3d566841357c5dddba847cae9493e5"
+      },
+      {
+        "path": "e2e/diagrams/usecase/nightly-check/02-system-boundaries.mmd",
+        "sha256": "2797e73a07aae40711cd3e108f135c1fef1232fc6285c3e1b3d646f1a4b657cb",
+        "bytes": 695,
+        "unchangedFrom": "bfb0c59d8f3d566841357c5dddba847cae9493e5"
+      },
+      {
+        "path": "e2e/diagrams/usecase/nightly-check/06-uml-relationships.mmd",
+        "sha256": "35540af431ef1fefb99040aa0ce75c487e4fa4db49a755c61cbfbd04fe37bcef",
+        "bytes": 460,
+        "unchangedFrom": "bfb0c59d8f3d566841357c5dddba847cae9493e5"
+      }
+    ],
+    "allSevenManifestFixturesUnchanged": true,
+    "grammarSettingsUnchanged": {
+      "adapter": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+      "cases": 1000,
+      "maxParseMs": 15,
+      "timeoutMs": 120000
+    },
+    "bundleConfigurationUnchanged": true,
+    "existingSecurityInputCountPreserved": 3,
+    "candidateSecurityInputCount": 4,
+    "proposalTouchesRuntime": false,
+    "proposalTouchesRcagent": false,
+    "localRcagentInspectionHead": "af9f5a596a7eb2241ae95be00aba543762f11d0e",
+    "localClinicalAndInvestigationWorktreeClean": true,
+    "pedigreePeerMermaid": "13.0.0",
+    "pedigreeChoiceBasis": "The retained clinical package declares Mermaid13.0.0/core13.0.0 and a native stateless plugin interface; the pinned Conductor host is Mermaid12.3.0. Selecting its already present Usecase avoids modifying the separately implemented pedigree integration. This compatibility observation is not a new pedigree/clinical qualification.",
+    "rcagentReceivingLimit": "Current master and the eventual submodule-pin receiving change need their own fresh preservation and protected checks; this review did not mutate or receive rcagent."
+  },
+  "acceptanceScope": {
+    "requestedTaskCount": 9,
+    "tasks": [
+      {
+        "id": "T02-09",
+        "title": "Real diagram tokens and lexer",
+        "dependencies": [
+          "T01-05",
+          "T02-03"
+        ],
+        "verificationCommandCount": 5,
+        "interpretation": "Actual production token/lexer tests and Mermaid/native TypeScript gates; harness fixture checks alone are insufficient."
+      },
+      {
+        "id": "T02-10",
+        "title": "Real diagram CST parser and visitor",
+        "dependencies": [
+          "T02-09"
+        ],
+        "verificationCommandCount": 5,
+        "interpretation": "Actual CST parser, visitor and independent model semantics, including the retained native parser tests."
+      },
+      {
+        "id": "T02-11",
+        "title": "Production DB and parser helper binding",
+        "dependencies": [
+          "T02-10"
+        ],
+        "verificationCommandCount": 6,
+        "interpretation": "Instance-bound DB/parser/visitor and state reset/isolation; shared helper and source location behavior require native receipts."
+      },
+      {
+        "id": "T02-12",
+        "title": "Qualify real diagram grammar and DB",
+        "dependencies": [
+          "T02-11"
+        ],
+        "verificationCommandCount": 8,
+        "interpretation": "Actual production adapter, complete diagram tests, grammar analysis, minimum1000valid/1000mutations and isolation; the strict15ms budget is preserved."
+      },
+      {
+        "id": "T03-09",
+        "title": "Real usecase renderer and registration",
+        "dependencies": [
+          "T02-12",
+          "T03-02"
+        ],
+        "verificationCommandCount": 9,
+        "interpretation": "Existing native renderer/factory/lazy registration, shared Usecase shape tests and native cross-package integration/build/type checks. JSDOM structure does not establish painted geometry."
+      },
+      {
+        "id": "T03-10",
+        "title": "Real baseline/candidate build and browser qualification",
+        "dependencies": [
+          "T03-05",
+          "T03-07",
+          "T03-08",
+          "T03-09"
+        ],
+        "verificationCommandCount": 12,
+        "interpretation": "Real baseline/candidate capture, three independently retained native examples, seven fixtures across eight look/theme cells, actual geometry/axe/security/contrast, strict bundle budget, eight caption/documentation receipts and source-bound composite/winding suite execution."
+      },
+      {
+        "id": "T04-07",
+        "title": "Verify provider and browser preflight",
+        "dependencies": [
+          "T01-04",
+          "T04-02"
+        ],
+        "verificationCommandCount": 1,
+        "interpretation": "Actual configured provider/browser preflight is necessary; configuration presence does not establish synthesis acceptance."
+      },
+      {
+        "id": "T04-08",
+        "title": "Run provider-backed sequential synthesis",
+        "dependencies": [
+          "T02-12",
+          "T03-10",
+          "T04-05",
+          "T04-06",
+          "T04-07"
+        ],
+        "verificationCommandCount": 7,
+        "interpretation": "Actual provider-backed context/grammar/layout/quality sequence, fixed gates, exact phase reports/commits and failed attempts; deterministic unit fixtures cannot replace provider execution."
+      },
+      {
+        "id": "T04-09",
+        "title": "Archive and publish acceptance evidence",
+        "dependencies": [
+          "T04-08"
+        ],
+        "verificationCommandCount": 1,
+        "interpretation": "Complete source-bound archive and final admission, including provider/runtime artifacts and task receipts; missing or stale evidence must fail."
+      }
+    ],
+    "expectedProductionMatrixCells": 56,
+    "expectedCaptionDocumentationCells": 8,
+    "canonicalExamplesPerCaptionCell": 24,
+    "expectedInstalledTasks": 39,
+    "allTasksAccepted": false,
+    "nativeQualityAccepted": false,
+    "mergeApproved": false
+  },
+  "actions": {
+    "nativeCommandsExecuted": false,
+    "browserOrBuildExecuted": false,
+    "securityPayloadExecuted": false,
+    "providerInvoked": false,
+    "sourceModified": false,
+    "gitMutated": false,
+    "githubMutated": false,
+    "evidenceFilesWrittenOnly": true
+  },
+  "sourceFiles": [
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "5cf29f77c5d086e6eac8aa66cde2712a1a4f4c4bdcbbb5eefa5277b48966cc75",
+      "bytes": 98814
+    },
+    {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
+      "sha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68",
+      "bytes": 2288
+    },
+    {
+      "path": "packages/mermaid/src/docs/syntax/usecase.md",
+      "sha256": "eeef2451a3f07755f166a2ed46a31fad2a37e8457ac004a9b00bc707c126d063",
+      "bytes": 26612
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+      "sha256": "aca0922c04ae1c1a98ecf1b75461ef0723c82ca7b26980373656694361ef6650",
+      "bytes": 21351
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
+      "sha256": "5f254df0e575f10c66e821a11ce0754a1d44a8504bf8b1d751f571459318c21b",
+      "bytes": 34163
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+      "sha256": "c238f6205b2cbe1817b57652811b8cafab3efe2bcc759c3c0cb6a79289595948",
+      "bytes": 35953
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+      "sha256": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+      "bytes": 22441
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+      "sha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+      "bytes": 19155
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/styles.ts",
+      "sha256": "f59e061a502db8907ab4c9fc7dba720cf200b49190c587409353b67788fdf708",
+      "bytes": 15507
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+      "sha256": "983a9422b1137094b919041a81546c4625d1feba688e21306339b623867358d4",
+      "bytes": 9332
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+      "sha256": "1999da5eaf4844dd5ae15d983677d9b74c8c467811fdbce9d0a426b518eaacf1",
+      "bytes": 3025
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/rendering-elements/markers.js",
+      "sha256": "d71c19ccda9aab18d730e1936db82cd79d9f9014a3f202057e67ff27edd69c51",
+      "bytes": 31862
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts",
+      "sha256": "e3e7252b38283aa356bb7e47fb26f99e2043523058118a693a8bf89eb3eb7c1e",
+      "bytes": 13897
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/bundle-core.ts",
+      "sha256": "2256830c62538e38b374c7c4da973dcf9af9099c558927006ebfc78301fe367a",
+      "bytes": 9707
+    },
+    {
+      "path": "rcagent/packages/mermaid-clinical-diagrams/package.json",
+      "sha256": "8ccf3dde697f8cadf6821f22b0073d060332c52e6a73f87f98e4aa5432ea8bb9",
+      "bytes": 2252
+    },
+    {
+      "path": "rcagent/packages/mermaid-clinical-diagrams/src/integration.mjs",
+      "sha256": "1b7dddd94a0860f728f33fcd62ccd95aea64db923d2b32cdb3e5c1d0cda63f69",
+      "bytes": 2476
+    }
+  ],
+  "limits": [
+    "Independent static review and hash comparisons only. Native quality matrix, bundle verdict, caption sweeps, final39-task receipts, whole-source lint and protected receiving remain required.",
+    "The frozen matrix covers classic/handDrawn and default/dark/forest/neutral. It is not qualification of every optional native layout, look or theme.",
+    "Provider protocol and native-run receipt auditing were assigned to other independent reviewers; this review does not duplicate or replace those audits."
+  ]
+}

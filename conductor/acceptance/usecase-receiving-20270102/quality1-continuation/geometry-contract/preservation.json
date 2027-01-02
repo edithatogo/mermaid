@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T09:42:47.144312+00:00",
+  "reviewer": "/root/geometry_contract",
+  "preservation": [
+    {
+      "reference": "33247f05f47633f23fcce7fa0c489fc497085911",
+      "catalogSha256": "b33fb4cb13931e56b633deae0265f0e4c8a877b15ad8cd3b76d3d9676bd8991b",
+      "originalInfrastructureCount": 30,
+      "originalInfrastructureObjectsUnchanged": true,
+      "objects": [
+        {
+          "id": "T01-01",
+          "priorSha256": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+          "currentSha256": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+          "equal": true
+        },
+        {
+          "id": "T01-02",
+          "priorSha256": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+          "currentSha256": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+          "equal": true
+        },
+        {
+          "id": "T01-03",
+          "priorSha256": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+          "currentSha256": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+          "equal": true
+        },
+        {
+          "id": "T01-04",
+          "priorSha256": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+          "currentSha256": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+          "equal": true
+        },
+        {
+          "id": "T01-05",
+          "priorSha256": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+          "currentSha256": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+          "equal": true
+        },
+        {
+          "id": "T01-06",
+          "priorSha256": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+          "currentSha256": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+          "equal": true
+        },
+        {
+          "id": "T01-07",
+          "priorSha256": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+          "currentSha256": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+          "equal": true
+        },
+        {
+          "id": "T01-08",
+          "priorSha256": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+          "currentSha256": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+          "equal": true
+        },
+        {
+          "id": "T02-01",
+          "priorSha256": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+          "currentSha256": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+          "equal": true
+        },
+        {
+          "id": "T02-02",
+          "priorSha256": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+          "currentSha256": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+          "equal": true
+        },
+        {
+          "id": "T02-03",
+          "priorSha256": "c8d4d79dd78fccbe6d05a4ccec5dd40380d3d2e65e7d3a97ed240ce33f89572f",
+          "currentSha256": "c8d4d79dd78fccbe6d05a4ccec5dd40380d3d2e65e7d3a97ed240ce33f89572f",
+          "equal": true
+        },
+        {
+          "id": "T02-04",
+          "priorSha256": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+          "currentSha256": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+          "equal": true
+        },
+        {
+          "id": "T02-05",
+          "priorSha256": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+          "currentSha256": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+          "equal": true
+        },
+        {
+          "id": "T02-06",
+          "priorSha256": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+          "currentSha256": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+          "equal": true
+        },
+        {
+          "id": "T02-07",
+          "priorSha256": "046ec25347455794508d1c6b847b08e999266fe743dc310646d54665205b75ba",
+          "currentSha256": "046ec25347455794508d1c6b847b08e999266fe743dc310646d54665205b75ba",
+          "equal": true
+        },
+        {
+          "id": "T02-08",
+          "priorSha256": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+          "currentSha256": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+          "equal": true
+        },
+        {
+          "id": "T03-01",
+          "priorSha256": "a5a6ed3819677e4a42e2805a0c5b7c50c7eb605caaa7da58c1d9605c55644c6f",
+          "currentSha256": "a5a6ed3819677e4a42e2805a0c5b7c50c7eb605caaa7da58c1d9605c55644c6f",
+          "equal": true
+        },
+        {
+          "id": "T03-02",
+          "priorSha256": "edd0695feee54c890c4e25cafefaa6b8888d9319ee2809b51b2b0b6cb36a5604",
+          "currentSha256": "edd0695feee54c890c4e25cafefaa6b8888d9319ee2809b51b2b0b6cb36a5604",
+          "equal": true
+        },
+        {
+          "id": "T03-03",
+          "priorSha256": "3b557967b571c7548d68c64d29437471b5d4870c2c6a98aede3f57014e45f672",
+          "currentSha256": "3b557967b571c7548d68c64d29437471b5d4870c2c6a98aede3f57014e45f672",
+          "equal": true
+        },
+        {
+          "id": "T03-04",
+          "priorSha256": "f9d6d089f4a918bb70e72d6bd82aa838744e164a0c57b3d1af15c9533a700d5b",
+          "currentSha256": "f9d6d089f4a918bb70e72d6bd82aa838744e164a0c57b3d1af15c9533a700d5b",
+          "equal": true
+        },
+        {
+          "id": "T03-05",
+          "priorSha256": "6664170677a5d2801ddea825bfcc6fff3556db3d636f93464a5cf557e33eb3e9",
+          "currentSha256": "6664170677a5d2801ddea825bfcc6fff3556db3d636f93464a5cf557e33eb3e9",
+          "equal": true
+        },
+        {
+          "id": "T03-06",
+          "priorSha256": "f33d295a801b05e263d4121b72125bc3b12de29f56b2c398f927d322679b9f09",
+          "currentSha256": "f33d295a801b05e263d4121b72125bc3b12de29f56b2c398f927d322679b9f09",
+          "equal": true
+        },
+        {
+          "id": "T03-07",
+          "priorSha256": "9342722f89da6fc684adab9ec2938031bbe1feb3a305ed8836ba32ada44e834a",
+          "currentSha256": "9342722f89da6fc684adab9ec2938031bbe1feb3a305ed8836ba32ada44e834a",
+          "equal": true
+        },
+        {
+          "id": "T03-08",
+          "priorSha256": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+          "currentSha256": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+          "equal": true
+        },
+        {
+          "id": "T04-01",
+          "priorSha256": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+          "currentSha256": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+          "equal": true
+        },
+        {
+          "id": "T04-02",
+          "priorSha256": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+          "currentSha256": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+          "equal": true
+        },
+        {
+          "id": "T04-03",
+          "priorSha256": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+          "currentSha256": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+          "equal": true
+        },
+        {
+          "id": "T04-04",
+          "priorSha256": "d06535097fd7cf72110153c05126d53c7eb31528b0651ace16d7a5b25b27928f",
+          "currentSha256": "d06535097fd7cf72110153c05126d53c7eb31528b0651ace16d7a5b25b27928f",
+          "equal": true
+        },
+        {
+          "id": "T04-05",
+          "priorSha256": "f75c6cea832982c816d005ba725bb00b1974a92c5b4139ab74d4a9c2dd4ac08f",
+          "currentSha256": "f75c6cea832982c816d005ba725bb00b1974a92c5b4139ab74d4a9c2dd4ac08f",
+          "equal": true
+        },
+        {
+          "id": "T04-06",
+          "priorSha256": "7322cc17460613efc378604829001570c587b56ba54fb65a45f0b9264409ea9e",
+          "currentSha256": "7322cc17460613efc378604829001570c587b56ba54fb65a45f0b9264409ea9e",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "reference": "d848878efcb2e6687c433eae39f55b9deb895224",
+      "catalogSha256": "580a971adadbd7ab45efe5cc645b162c3c8e68f031ac94e299bdfbaae1b019b2",
+      "originalInfrastructureCount": 30,
+      "originalInfrastructureObjectsUnchanged": true,
+      "objects": [
+        {
+          "id": "T01-01",
+          "priorSha256": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+          "currentSha256": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+          "equal": true
+        },
+        {
+          "id": "T01-02",
+          "priorSha256": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+          "currentSha256": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+          "equal": true
+        },
+        {
+          "id": "T01-03",
+          "priorSha256": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+          "currentSha256": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+          "equal": true
+        },
+        {
+          "id": "T01-04",
+          "priorSha256": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+          "currentSha256": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+          "equal": true
+        },
+        {
+          "id": "T01-05",
+          "priorSha256": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+          "currentSha256": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+          "equal": true
+        },
+        {
+          "id": "T01-06",
+          "priorSha256": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+          "currentSha256": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+          "equal": true
+        },
+        {
+          "id": "T01-07",
+          "priorSha256": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+          "currentSha256": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+          "equal": true
+        },
+        {
+          "id": "T01-08",
+          "priorSha256": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+          "currentSha256": "790487cc750d2ae0d7a960b0b1cc3b090f91ef1ee57574c7e7cf267c44d078e0",
+          "equal": true
+        },
+        {
+          "id": "T02-01",
+          "priorSha256": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+          "currentSha256": "d02017f5ae6207cbc6faa7ed23dd9b7ec9062e17376737fa765e5391052a2be9",
+          "equal": true
+        },
+        {
+          "id": "T02-02",
+          "priorSha256": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+          "currentSha256": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+          "equal": true
+        },
+        {
+          "id": "T02-03",
+          "priorSha256": "c8d4d79dd78fccbe6d05a4ccec5dd40380d3d2e65e7d3a97ed240ce33f89572f",
+          "currentSha256": "c8d4d79dd78fccbe6d05a4ccec5dd40380d3d2e65e7d3a97ed240ce33f89572f",
+          "equal": true
+        },
+        {
+          "id": "T02-04",
+          "priorSha256": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+          "currentSha256": "ce758b8b997cdf37cf380b3c7f9f42641407e53d036ecd4e8daba5beff499689",
+          "equal": true
+        },
+        {
+          "id": "T02-05",
+          "priorSha256": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+          "currentSha256": "621c0523184233c8def10e0b082c4d8a6591127df2fb1e1aeb9ca1e1f6e65661",
+          "equal": true
+        },
+        {
+          "id": "T02-06",
+          "priorSha256": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+          "currentSha256": "435969ffba0c1214ae0a70a95b1551e47f34a1cf62b3a4056ee3be19a849c434",
+          "equal": true
+        },
+        {
+          "id": "T02-07",
+          "priorSha256": "046ec25347455794508d1c6b847b08e999266fe743dc310646d54665205b75ba",
+          "currentSha256": "046ec25347455794508d1c6b847b08e999266fe743dc310646d54665205b75ba",
+          "equal": true
+        },
+        {
+          "id": "T02-08",
+          "priorSha256": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+          "currentSha256": "14a103eb4b5599c847bcb3ba8de009a47bc4f755c7510a043c69a3df260a593d",
+          "equal": true
+        },
+        {
+          "id": "T03-01",
+          "priorSha256": "a5a6ed3819677e4a42e2805a0c5b7c50c7eb605caaa7da58c1d9605c55644c6f",
+          "currentSha256": "a5a6ed3819677e4a42e2805a0c5b7c50c7eb605caaa7da58c1d9605c55644c6f",
+          "equal": true
+        },
+        {
+          "id": "T03-02",
+          "priorSha256": "edd0695feee54c890c4e25cafefaa6b8888d9319ee2809b51b2b0b6cb36a5604",
+          "currentSha256": "edd0695feee54c890c4e25cafefaa6b8888d9319ee2809b51b2b0b6cb36a5604",
+          "equal": true
+        },
+        {
+          "id": "T03-03",
+          "priorSha256": "3b557967b571c7548d68c64d29437471b5d4870c2c6a98aede3f57014e45f672",
+          "currentSha256": "3b557967b571c7548d68c64d29437471b5d4870c2c6a98aede3f57014e45f672",
+          "equal": true
+        },
+        {
+          "id": "T03-04",
+          "priorSha256": "f9d6d089f4a918bb70e72d6bd82aa838744e164a0c57b3d1af15c9533a700d5b",
+          "currentSha256": "f9d6d089f4a918bb70e72d6bd82aa838744e164a0c57b3d1af15c9533a700d5b",
+          "equal": true
+        },
+        {
+          "id": "T03-05",
+          "priorSha256": "6664170677a5d2801ddea825bfcc6fff3556db3d636f93464a5cf557e33eb3e9",
+          "currentSha256": "6664170677a5d2801ddea825bfcc6fff3556db3d636f93464a5cf557e33eb3e9",
+          "equal": true
+        },
+        {
+          "id": "T03-06",
+          "priorSha256": "f33d295a801b05e263d4121b72125bc3b12de29f56b2c398f927d322679b9f09",
+          "currentSha256": "f33d295a801b05e263d4121b72125bc3b12de29f56b2c398f927d322679b9f09",
+          "equal": true
+        },
+        {
+          "id": "T03-07",
+          "priorSha256": "9342722f89da6fc684adab9ec2938031bbe1feb3a305ed8836ba32ada44e834a",
+          "currentSha256": "9342722f89da6fc684adab9ec2938031bbe1feb3a305ed8836ba32ada44e834a",
+          "equal": true
+        },
+        {
+          "id": "T03-08",
+          "priorSha256": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+          "currentSha256": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+          "equal": true
+        },
+        {
+          "id": "T04-01",
+          "priorSha256": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+          "currentSha256": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+          "equal": true
+        },
+        {
+          "id": "T04-02",
+          "priorSha256": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+          "currentSha256": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+          "equal": true
+        },
+        {
+          "id": "T04-03",
+          "priorSha256": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+          "currentSha256": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+          "equal": true
+        },
+        {
+          "id": "T04-04",
+          "priorSha256": "d06535097fd7cf72110153c05126d53c7eb31528b0651ace16d7a5b25b27928f",
+          "currentSha256": "d06535097fd7cf72110153c05126d53c7eb31528b0651ace16d7a5b25b27928f",
+          "equal": true
+        },
+        {
+          "id": "T04-05",
+          "priorSha256": "f75c6cea832982c816d005ba725bb00b1974a92c5b4139ab74d4a9c2dd4ac08f",
+          "currentSha256": "f75c6cea832982c816d005ba725bb00b1974a92c5b4139ab74d4a9c2dd4ac08f",
+          "equal": true
+        },
+        {
+          "id": "T04-06",
+          "priorSha256": "7322cc17460613efc378604829001570c587b56ba54fb65a45f0b9264409ea9e",
+          "currentSha256": "7322cc17460613efc378604829001570c587b56ba54fb65a45f0b9264409ea9e",
+          "equal": true
+        }
+      ]
+    }
+  ],
+  "changedCurrentTaskObjects": [
+    "T03-10"
+  ],
+  "otherCurrentTaskObjectsUnchanged": 41,
+  "priorVerificationCommandsUnchangedInOriginalOrder": 11,
+  "testFirstUnchanged": true,
+  "dependenciesUnchanged": true,
+  "bundleManifestPathUnchanged": true,
+  "nativeAcceptanceClaim": false
+}

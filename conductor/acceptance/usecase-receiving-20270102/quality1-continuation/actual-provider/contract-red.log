@@ -1,0 +1,50 @@
+{
+  "kind": "source-contract-check",
+  "nativeAcceptance": false,
+  "results": [
+    {
+      "check": "original request contains 61 hash-valid source files",
+      "pass": true
+    },
+    {
+      "check": "request-required mermaid minor changeset",
+      "pass": false
+    },
+    {
+      "check": "canonical beta warning is retained exactly",
+      "pass": true
+    },
+    {
+      "check": "all 24 canonical example bodies remain byte-identical",
+      "pass": true
+    },
+    {
+      "check": "all 24 independent example hashes remain valid",
+      "pass": true
+    },
+    {
+      "check": "all existing security inputs remain in their original order",
+      "pass": true
+    },
+    {
+      "check": "request-required literal HTML label fixture exists",
+      "pass": false
+    },
+    {
+      "check": "URL-like and prototype-like fixture coverage remains",
+      "pass": true
+    },
+    {
+      "check": "grammar settings and all bundle paths/budgets are unchanged",
+      "pass": true
+    },
+    {
+      "check": "all browser settings except appended security data are unchanged",
+      "pass": true
+    },
+    {
+      "check": "frozen numeric budgets are retained",
+      "pass": true
+    }
+  ]
+}

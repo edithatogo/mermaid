@@ -1,0 +1,13 @@
+diff --git a/skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts b/skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts
+index f23034d300..894c493868 100644
+--- a/skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts
++++ b/skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts
+@@ -436,7 +436,7 @@ describe('actual browser nonzero winding paint', () => {
+       expect(native.painted).toBe(true);
+       expect(result.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
+       expect(
+-        auditGeometry(result, fixture).some((diagnostic) => /UNSUPPORTED/.test(diagnostic.code))
++        auditGeometry(result, fixture).some((diagnostic) => diagnostic.code.includes('UNSUPPORTED'))
+       ).toBe(true);
+     }
+   );

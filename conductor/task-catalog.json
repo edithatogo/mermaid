@@ -1534,14 +1534,19 @@
       "id": "T03-10",
       "track": "track_03_geometry_visual_quality",
       "title": "Real baseline/candidate build and browser qualification",
-      "description": "Capture exact pre-change and candidate release builds of the real existing usecase implementation. Compare all rendered labels with independently specified native examples, and run geometry, every fixture/look/theme cell, defensive security and axe. Preserve actors, boundaries and UML relationships; no invisible proxies or omitted labels. Enforce strictly less than 500 added eager bytes and a reachable lazy implementation chunk. Independently bind every named native example to exactly one browser fixture before browser verification, preserving its complete statements, labels and frontmatter. After those existing checks, run the source-bound actor-caption and canonical documentation verifier for every classic/handDrawn and default/dark/forest/neutral cell. Each cell must retain both exact actor captions and all 24 independently bound documentation examples. Preserve the complete conductor/.runtime/usecase-caption-clearance evidence directory with each receiving run before any rerun.",
+      "description": "Capture exact pre-change and candidate release builds of the real existing usecase implementation. Compare all rendered labels with independently specified native examples, and run geometry, every fixture/look/theme cell, defensive security and axe. Preserve actors, boundaries and UML relationships; no invisible proxies or omitted labels. Enforce strictly less than 500 added eager bytes and a reachable lazy implementation chunk. Independently bind every named native example to exactly one browser fixture before browser verification, preserving its complete statements, labels and frontmatter. After those existing checks, run the source-bound actor-caption and canonical documentation verifier for every classic/handDrawn and default/dark/forest/neutral cell. Each cell must retain both exact actor captions and all 24 independently bound documentation examples. Preserve the complete conductor/.runtime/usecase-caption-clearance evidence directory with each receiving run before any rerun. Finally run the existing composite and winding geometry regression suites with actual Chromium; bind their source and execution to this task receipt and require positive tests with zero failures, skips, pending cases or todos.",
       "dependsOn": ["T03-05", "T03-07", "T03-08", "T03-09"],
       "reads": [
         "skills/mermaid-diagram-synthesizer/scripts/capture-mermaid-bundle.ts",
         "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
         "scripts/verify-native-examples.py"
       ],
-      "writes": ["packages/mermaid/src/diagrams/usecase/validation/manifest.json"],
+      "writes": [
+        "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts"
+      ],
       "inputs": [
         "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
         "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
@@ -1568,7 +1573,14 @@
         "packages/mermaid/src/docs/syntax/usecase.md",
         "skills/mermaid-diagram-synthesizer/scripts/prepare-captured-manifest.ts",
         "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts",
-        "tests/test_captured_manifest.py"
+        "tests/test_captured_manifest.py",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+        "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+        "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+        "skills/mermaid-diagram-synthesizer/package.json",
+        "skills/mermaid-diagram-synthesizer/package-lock.json",
+        "skills/mermaid-diagram-synthesizer/vitest.config.ts"
       ],
       "bundleManifest": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
       "testFirst": [
@@ -1701,10 +1713,33 @@
           "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
           "handDrawn",
           "neutral"
+        ],
+        [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/composite-geometry.test.ts",
+          "tests/winding-geometry.test.ts"
         ]
       ],
       "success": "All named checks exit 0 against current target source. Retain stdout and JSON receipt, inspect failure diagnostics and only then record plan status.",
-      "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task."
+      "blockedAction": "Do not weaken a gate, substitute synthetic evidence, or mark complete. Record the missing input/failed command, preserve the source and continue an independent ready task.",
+      "environment": {
+        "RUN_BROWSER_TESTS": "1"
+      },
+      "requireTestsRunFor": [
+        [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/composite-geometry.test.ts",
+          "tests/winding-geometry.test.ts"
+        ]
+      ]
     },
     {
       "id": "T04-01",

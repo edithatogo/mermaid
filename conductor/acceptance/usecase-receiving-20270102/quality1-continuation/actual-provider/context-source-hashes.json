@@ -1,0 +1,62 @@
+{
+  "contextSources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ef01df6cb88449b9f6c78e9a81d25024bb2741b7bfa410e22de709e9145e341a"
+    },
+    {
+      "path": "conductor/index.md",
+      "sha256": "23ebcead58b0c50dc5acd5689a6516af7174d118268fc95a296ce6c12da871a6"
+    },
+    {
+      "path": "conductor/tech-stack.md",
+      "sha256": "0890b40ba0065d65d1e4c070d7eafdb949f7fd388f40230511f95325e7550ed9"
+    },
+    {
+      "path": "conductor/workflow.md",
+      "sha256": "2dcfcd53aaf17eed7aace93d8ec124e6a0b5cd9f38cf270b4a783cd59a8dbc32"
+    },
+    {
+      "path": "conductor/product-guidelines.md",
+      "sha256": "acf6497ede7ed688dc5ac87c6ef3dcbdaea202ce7fa2c34d00e990832b0d66af"
+    },
+    {
+      "path": "conductor/code_styleguides/chevrotain-parser.md",
+      "sha256": "a632da2b1bbd8785db7ac569742ce8ffac5429605cd626fc821db4f98c88d0e0"
+    },
+    {
+      "path": "conductor/code_styleguides/db-state-isolation.md",
+      "sha256": "1be17bfa2d4f5f8f49c44598dfefeae22cda4320846c6d7beb83dfac96c5159e"
+    },
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c"
+    },
+    {
+      "path": "conductor/tracks/track_02_formal_grammar_harness/usecase-production-20270102.md",
+      "sha256": "78011916227e261c1035e10ff5bd50235d5a84a7bd1706ead01f38776ea75e68"
+    },
+    {
+      "path": "packages/mermaid/src/docs/.vitepress/betaDiagrams.ts",
+      "sha256": "7bb56e2a44e0e1d9756d28e45973617149d7cf7d482f42a699d1e44587e0fb5b"
+    },
+    {
+      "path": "packages/mermaid/src/docs/.vitepress/betaDiagrams.spec.ts",
+      "sha256": "e478e78f8d098ee125b6fe33a3a58cad7e33bc9c430614b43331c98d224024d9"
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/worker.ts",
+      "sha256": "337a70aaa474384d1cd186496b637e0f8daa5bfabda0b74e3ffccb7ce6d94766"
+    }
+  ],
+  "originalRequestStyleguideHashes": [
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "sha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c"
+    },
+    {
+      "path": "conductor/code_styleguides/db-state-isolation.md",
+      "sha256": "1be17bfa2d4f5f8f49c44598dfefeae22cda4320846c6d7beb83dfac96c5159e"
+    }
+  ]
+}

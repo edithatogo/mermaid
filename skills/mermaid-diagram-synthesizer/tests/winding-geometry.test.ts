@@ -436,7 +436,7 @@ describe('actual browser nonzero winding paint', () => {
       expect(native.painted).toBe(true);
       expect(result.unsupported.some((message) => /collapsed.*paint/i.test(message))).toBe(true);
       expect(
-        auditGeometry(result, fixture).some((diagnostic) => /UNSUPPORTED/.test(diagnostic.code))
+        auditGeometry(result, fixture).some((diagnostic) => diagnostic.code.includes('UNSUPPORTED'))
       ).toBe(true);
     }
   );

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T09:33:00.099843+00:00",
+  "nativeRedRun": 53276335146,
+  "nativeRedJob": 164988540463,
+  "sourceCommit": "d848878efcb2e6687c433eae39f55b9deb895224",
+  "file": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+  "beforeSha256": "4657b492fb2f0e4da1c6afb37e355d8452b0be54f7787427b1176cfa4df8ed0e",
+  "afterSha256": "4d583fbfc91f19578e13c84ebe7fc970cf8526a1ad14d8060d04307c228a71b4",
+  "rule": "@typescript-eslint/prefer-includes",
+  "change": "Use equivalent literal String.includes in an existing assertion over the typed diagnostic code. No cases, assertions, budgets or acceptance commands removed.",
+  "remainingNativeRedFindings": "Thirteen pre-provider Usecase findings are addressed by the now-consumed provider3 files; fresh whole-source native lint still required.",
+  "nativeGreen": false
+}

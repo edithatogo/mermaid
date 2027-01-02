@@ -12,6 +12,10 @@ PRODUCTION_TASKS = {
     'T02-09', 'T02-10', 'T02-11', 'T02-12', 'T03-09', 'T03-10',
     'T04-07', 'T04-08', 'T04-09',
 }
+GEOMETRY_REGRESSION_COMMAND = [
+    'npm', '--prefix', 'skills/mermaid-diagram-synthesizer', 'test', '--',
+    'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts',
+]
 
 
 class ProductionTargetTests(unittest.TestCase):
@@ -123,7 +127,36 @@ class ProductionTargetTests(unittest.TestCase):
             for look, theme in cells
         ]
         self.assertEqual(task['testFirst'], original_commands[1])
-        self.assertEqual(task['verify'], original_commands + caption_commands)
+        self.assertEqual(task['verify'],
+                         original_commands + caption_commands + [GEOMETRY_REGRESSION_COMMAND])
+
+    def test_browser_acceptance_requires_executed_geometry_regressions_without_skips(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-10')
+        self.assertIn(GEOMETRY_REGRESSION_COMMAND, task['verify'])
+        self.assertEqual(task.get('environment'), {'RUN_BROWSER_TESTS': '1'})
+        self.assertIn(GEOMETRY_REGRESSION_COMMAND, task.get('requireTestsRunFor', []))
+        spec = importlib.util.spec_from_file_location('geometry_gate_task_runner',
+                                                      ROOT / 'scripts/conductor-task.py')
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        self.assertTrue(runner.safe_argv(GEOMETRY_REGRESSION_COMMAND))
+        self.assertTrue(runner.requires_tests(task, GEOMETRY_REGRESSION_COMMAND))
+
+    def test_geometry_receipts_bind_the_sampler_and_its_regression_sources(self):
+        tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']
+        task = next(task for task in tasks if task['id'] == 'T03-10')
+        harness = 'skills/mermaid-diagram-synthesizer/'
+        for source in ('scripts/lib/browser-sampling.ts',
+                       'tests/composite-geometry.test.ts', 'tests/winding-geometry.test.ts'):
+            with self.subTest(source=source):
+                self.assertIn(harness + source, task['inputs'])
+                self.assertIn(harness + source, task['writes'])
+        for source in ('scripts/lib/browser-core.ts', 'scripts/lib/browser-contracts.ts',
+                       'scripts/lib/geometry-core.ts', 'scripts/lib/quality-core.ts',
+                       'package.json', 'package-lock.json', 'vitest.config.ts'):
+            with self.subTest(source=source):
+                self.assertIn(harness + source, task['inputs'])
 
     def test_caption_receipts_bind_the_verifier_and_canonical_documentation(self):
         tasks = json.loads((ROOT / 'conductor/task-catalog.json').read_text())['tasks']

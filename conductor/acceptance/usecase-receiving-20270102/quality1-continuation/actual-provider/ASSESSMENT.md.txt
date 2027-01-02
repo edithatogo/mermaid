@@ -1,0 +1,77 @@
+# Usecase native quality proposal — provider task 1
+
+The exact native request is `4d70c4feb63e4127a781844992887136`, SHA256
+`55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d`.
+The receiving checkpoint observed for this task is
+`d848878efcb2e6687c433eae39f55b9deb895224`. All 61 original `currentFiles`
+contents matched their supplied hashes and the receiving files when assessed.
+
+## Proposed changes
+
+1. Set `.changeset/conductor-usecase.md` to the explicitly requested `mermaid`
+   **minor** release level. Retain the existing isolation/location summary and
+   describe the native glyph, caption and documentation improvements.
+2. Add a short **Scope and limitations** section to the canonical Usecase page.
+   It identifies the supported UML 2.5.1 subset and summarizes existing boundary,
+   note and JSON restrictions. The canonical beta warning, all original page
+   text, and all 24 independently hashed example bodies remain unchanged.
+3. Append the request's literal HTML label fixture to `browser.securityInputs`.
+   Preserve all three original security sources in their original order.
+   No security payload was executed by this provider.
+
+No runtime defect requiring a source repair was established by this quality
+request. Production parser, DB, renderer, shape helpers, native registration and
+schema files remain unchanged. The response does not modify the harness,
+controller, catalog, native tests, geometry selectors, browser fixtures, bundle
+or browser module paths, or acceptance budgets. Pedigree, clinical and other
+diagram sources are outside the proposal.
+
+## Focused verification
+
+`check_quality_contract.py` was written before the candidate. Its original-input
+run failed on exactly the two objective request mismatches: patch rather than
+minor, and the absent literal HTML label fixture. The candidate run passed all
+11 source-contract checks, including exact preservation of all 24 independent
+snippet hashes, beta warning, original fixtures, paths and thresholds.
+
+`validate-worker-response.mjs` evaluated the exact, unchanged contiguous source
+of the checkout's `parseWorkerResponse` and `assertAllowedPath` functions using
+Node 24.24.0's built-in TypeScript stripping. It accepted the three complete file
+records and their original-request SHA256 preconditions. The receipt records
+both the whole worker SHA256 and the exact extracted-function SHA256. No npm
+packages were installed. The receiving checkout currently lacks its package
+dependencies, so the full worker module was not imported and no file-application
+operation was invoked.
+
+The original documentation inventory's `sourceCommit` and `documentSha256` are
+historical source bindings. They remain untouched. The native documentation
+validator's exact 24 snippet hash checks remain satisfied by the candidate.
+
+## Acceptance boundary
+
+This is a completed provider proposal, not phase or production acceptance.
+No controller, grammar/fuzz gate, release build, browser matrix, axe/contrast
+audit, caption sweep, native Vitest suite, or bundle comparison was run here.
+The first native quality response still requires the existing sequential gates
+and the unchanged five-attempt phase budget. Source review and syntax/contract
+checks do not replace those gates. The integrator owns native execution,
+independent review, receipt reconciliation and downstream receiving.
+
+## Artifact index
+
+| Artifact | Purpose |
+| --- | --- |
+| `response-proposal.json` | Exact `{summary, files}` response with full UTF-8 content and original hashes |
+| `completion-provenance.json` | This task's actual timestamps, model, request/response/source hashes and limits |
+| `received-observation.json` | First observed receipt time for this task |
+| `assessed-files.json` | Assessment scope, original hash and disposition for all 61 request files |
+| `source-manifest.json` | Original content sizes/hashes and receiving comparison at assessment |
+| `context-source-hashes.json` | Applicable context, beta contract and worker source identities |
+| `proposal.diff` | Review-only diff; the provider response uses complete files |
+| `contract-red.log` / `contract-red.receipt.json` | Failing original source-contract checks |
+| `contract-green.log` / `contract-green.receipt.json` | Passing candidate source-contract checks |
+| `worker-contract.log` / `worker-contract.receipt.json` | Actual native response/path function checks |
+| `check_quality_contract.py` | Bounded source-contract check, with no native acceptance claim |
+| `validate-worker-response.mjs` | Exact native worker function evaluation |
+| `request-files/` | All 61 original file contents, retained under this task's evidence directory |
+| `candidate-files/` | Three proposed complete file contents |

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "taskName": "/root/quality_provider1",
+  "providerKind": "existing-session",
+  "model": "GPT-6 Astra Pro",
+  "immutableModelRevision": null,
+  "receivedAt": "2027-01-02T09:31:49Z",
+  "requestPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53276335148/selected/runtime/provider-requests/4d70c4feb63e4127a781844992887136/request.json",
+  "requestSha256": "55dd291fc3863e2059b8746163038a70bbf1a7d805e2ce106e22896b5b7d206d",
+  "requestBytes": 757109,
+  "stage": "quality",
+  "attempt": 1,
+  "maximumAttempts": 5
+}

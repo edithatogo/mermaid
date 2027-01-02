@@ -1,0 +1,612 @@
+[
+  {
+    "path": ".build/jsonSchema.ts",
+    "sourceSha256": "7b16ac7996f3877d24055edda377757db59bd49905b8ab6f6663461bb32cfcbc",
+    "requestSha256Matches": true,
+    "bytes": 3947,
+    "lines": 136,
+    "proposedChange": false,
+    "assessment": "Inspected existing Usecase configuration-key registration; retained all keys and generation behavior.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": ".changeset/conductor-usecase.md",
+    "sourceSha256": "272b151a825ea94b4b10263eefd84bade798f6665d9999c945d8291e3b98c11d",
+    "requestSha256Matches": true,
+    "bytes": 266,
+    "lines": 7,
+    "proposedChange": true,
+    "assessment": "Found patch release level contrary to native request minor requirement. Change only release level and summarize existing production improvements without acceptance claims.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagram-api/diagram-orchestration.ts",
+    "sourceSha256": "05fd89ada3b4b1afbdf6913e0c253c057e20d104d8d667e01014fa48ea52f081",
+    "requestSha256Matches": true,
+    "bytes": 4475,
+    "lines": 128,
+    "proposedChange": false,
+    "assessment": "Inspected native Usecase detector registration; preserve the complete registration module and unrelated diagrams.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.chevrotain.ts",
+    "sourceSha256": "2036cf116eb644775e37496073222bbc4611acd1e6725a2606aacc4d92e3571f",
+    "requestSha256Matches": true,
+    "bytes": 4573,
+    "lines": 118,
+    "proposedChange": false,
+    "assessment": "Reviewed full wrapper: fresh lexer/parser/visitor binding, shared runChevrotainParse call, clear on failures, located errors and visitor/input cleanup. No change justified by this request.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.errors.ts",
+    "sourceSha256": "c5fe653b728d688b855eb74951032a5eaf3fb56d2b31eccc39621d7cfd6336a8",
+    "requestSha256Matches": true,
+    "bytes": 1367,
+    "lines": 52,
+    "proposedChange": false,
+    "assessment": "Reviewed sourceLocation and structured UsecaseParseError, including CRLF and EOF handling. Preserve unchanged.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts",
+    "sourceSha256": "48e92d96c40f9e81bd8c267955e016049277f53fed48a069c755cc1d69201066",
+    "requestSha256Matches": true,
+    "bytes": 6150,
+    "lines": 173,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.ts",
+    "sourceSha256": "c2e95d2f15ce74cb00a26eb30754e0a96ffd4f5dde515b34243ffef0fba11f5c",
+    "requestSha256Matches": true,
+    "bytes": 434,
+    "lines": 9,
+    "proposedChange": false,
+    "assessment": "Source structure and production responsibility assessed from original snapshot. Preserve lexer/parser/visitor/model-builder semantics and factory paths; no runtime diagnostic in the quality request justifies a repair.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+    "sourceSha256": "08b09c334536c86350293fa4ffaa15e63824f586dfc8793accd3ffa0e7999fae",
+    "requestSha256Matches": true,
+    "bytes": 8243,
+    "lines": 238,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.ts",
+    "sourceSha256": "aca0922c04ae1c1a98ecf1b75461ef0723c82ca7b26980373656694361ef6650",
+    "requestSha256Matches": true,
+    "bytes": 21351,
+    "lines": 734,
+    "proposedChange": false,
+    "assessment": "Source structure and production responsibility assessed from original snapshot. Preserve lexer/parser/visitor/model-builder semantics and factory paths; no runtime diagnostic in the quality request justifies a repair.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.tokens.ts",
+    "sourceSha256": "09c87f0956042298d433cc3a1927262ed6cc4322f656123ac96fcdb633614f59",
+    "requestSha256Matches": true,
+    "bytes": 13409,
+    "lines": 417,
+    "proposedChange": false,
+    "assessment": "Source structure and production responsibility assessed from original snapshot. Preserve lexer/parser/visitor/model-builder semantics and factory paths; no runtime diagnostic in the quality request justifies a repair.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecase.visitor.ts",
+    "sourceSha256": "5f254df0e575f10c66e821a11ce0754a1d44a8504bf8b1d751f571459318c21b",
+    "requestSha256Matches": true,
+    "bytes": 34163,
+    "lines": 995,
+    "proposedChange": false,
+    "assessment": "Source structure and production responsibility assessed from original snapshot. Preserve lexer/parser/visitor/model-builder semantics and factory paths; no runtime diagnostic in the quality request justifies a repair.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseAst.ts",
+    "sourceSha256": "5a9f8b98a65253e86bee44348cbef312f717ec94b4c8c8a932e2f6bc3ec5b406",
+    "requestSha256Matches": true,
+    "bytes": 5693,
+    "lines": 178,
+    "proposedChange": false,
+    "assessment": "Reviewed production AST mapping for actors, use cases, notes, JSON and relationships plus null-prototype keyed records. Preserve unchanged.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.spec.ts",
+    "sourceSha256": "b5c7610c8563713cc8f2973b3a6c020df61617311cfd4c031b45f05d3b6e11d8",
+    "requestSha256Matches": true,
+    "bytes": 4443,
+    "lines": 157,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseJson.ts",
+    "sourceSha256": "c2b98cfa609a0dabec407ccce4b3310779676ab9ac4332e07e3e7a8253ce6245",
+    "requestSha256Matches": true,
+    "bytes": 10704,
+    "lines": 396,
+    "proposedChange": false,
+    "assessment": "Source structure and production responsibility assessed from original snapshot. Preserve lexer/parser/visitor/model-builder semantics and factory paths; no runtime diagnostic in the quality request justifies a repair.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/parser/usecaseModelBuilder.ts",
+    "sourceSha256": "c238f6205b2cbe1817b57652811b8cafab3efe2bcc759c3c0cb6a79289595948",
+    "requestSha256Matches": true,
+    "bytes": 35953,
+    "lines": 1074,
+    "proposedChange": false,
+    "assessment": "Source structure and production responsibility assessed from original snapshot. Preserve lexer/parser/visitor/model-builder semantics and factory paths; no runtime diagnostic in the quality request justifies a repair.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/styles.ts",
+    "sourceSha256": "f59e061a502db8907ab4c9fc7dba720cf200b49190c587409353b67788fdf708",
+    "requestSha256Matches": true,
+    "bytes": 15507,
+    "lines": 399,
+    "proposedChange": false,
+    "assessment": "Original production source identity and role retained. Existing accepted grammar/layout responsibilities remain unchanged; bounded quality gaps do not require a runtime modification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase-colorIndex.spec.ts",
+    "sourceSha256": "a177de5cd8c9488599c72e702974c74ea1d89f89c815021da932c75a3f48362c",
+    "requestSha256Matches": true,
+    "bytes": 5877,
+    "lines": 142,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.docs.spec.ts",
+    "sourceSha256": "c549851b071147426489511a5aebb199cee4f1f6b960c2f84b5505abf2d03fc5",
+    "requestSha256Matches": true,
+    "bytes": 4163,
+    "lines": 112,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts",
+    "sourceSha256": "6a40a1683fbdb955397c3aea60236619004b8861f9073cb9fd8a84add0755651",
+    "requestSha256Matches": true,
+    "bytes": 38713,
+    "lines": 1194,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecase.spec.ts",
+    "sourceSha256": "6a3fb7e8568c813c3d1e5cfd992f3acf7df6cd5580f716e929d13f18591381e9",
+    "requestSha256Matches": true,
+    "bytes": 36458,
+    "lines": 1210,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.spec.ts",
+    "sourceSha256": "a8972fe1443ccc36effaf7d6d9d60a2fcde3ab3acb8cd1d81a506d8b12c4b022",
+    "requestSha256Matches": true,
+    "bytes": 1381,
+    "lines": 24,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAst.ts",
+    "sourceSha256": "62c81790d26019da6c84ebffc301a6c3c26497d0410f0db2391387e7a7c18a57",
+    "requestSha256Matches": true,
+    "bytes": 129,
+    "lines": 2,
+    "proposedChange": false,
+    "assessment": "Original production source identity and role retained. Existing accepted grammar/layout responsibilities remain unchanged; bounded quality gaps do not require a runtime modification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.spec.ts",
+    "sourceSha256": "acf01ed8994952d7ff1706f218c272d54713135a54d12ac1ea341cb6a30eacdc",
+    "requestSha256Matches": true,
+    "bytes": 11908,
+    "lines": 333,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseAttachments.ts",
+    "sourceSha256": "530da9e0980eb564c78b3a187db478bd2c0cd8bb72966475374e22722a60ad38",
+    "requestSha256Matches": true,
+    "bytes": 11393,
+    "lines": 303,
+    "proposedChange": false,
+    "assessment": "Original production source identity and role retained. Existing accepted grammar/layout responsibilities remain unchanged; bounded quality gaps do not require a runtime modification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+    "sourceSha256": "2a51e44fc3b94e296bada147c98e77e50c797a08ff85a35200b5c81fb8567283",
+    "requestSha256Matches": true,
+    "bytes": 5618,
+    "lines": 190,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDb.ts",
+    "sourceSha256": "76039a5bebdba595b2cc825eb27d323542b139d420e394a4bb3f810490767664",
+    "requestSha256Matches": true,
+    "bytes": 22441,
+    "lines": 635,
+    "proposedChange": false,
+    "assessment": "Reviewed per-instance model factory, complete reset, detached snapshot, atomic publication and label/metadata sanitization; preserve supported model fields and semantics.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDetector.ts",
+    "sourceSha256": "451c1d2f51444e0bccbc604285d85b83447b4cd7c0e4df8183ce2f9bd98494bc",
+    "requestSha256Matches": true,
+    "bytes": 452,
+    "lines": 22,
+    "proposedChange": false,
+    "assessment": "Original production source identity and role retained. Existing accepted grammar/layout responsibilities remain unchanged; bounded quality gaps do not require a runtime modification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseDiagram.ts",
+    "sourceSha256": "91dd372fc07171159b6729ab1b26c0df4043fda5f47380213441b0aefad7496b",
+    "requestSha256Matches": true,
+    "bytes": 639,
+    "lines": 15,
+    "proposedChange": false,
+    "assessment": "Reviewed complete factory: fresh DB with bound parser and native renderer/styles; preserve definition identity.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+    "sourceSha256": "cb40dfdf4878ca8a290eec80ea82a40b31e121ea2c35acf0cf48b6fc66774f39",
+    "requestSha256Matches": true,
+    "bytes": 7024,
+    "lines": 153,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts",
+    "sourceSha256": "fb534a7ab4077c10b595f79edb7e9271adfe1e4ca9a0a9cffa2ce42097b7df1e",
+    "requestSha256Matches": true,
+    "bytes": 3262,
+    "lines": 79,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintAttachments.spec.ts",
+    "sourceSha256": "2a05377f557d43e42a95f0e216b30097a21a04fe67633ff81752707af19697d4",
+    "requestSha256Matches": true,
+    "bytes": 5339,
+    "lines": 151,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecasePaintGeometry.ts",
+    "sourceSha256": "3952d3ed0f2b622d808cfb4878bf66e829f4aa0b02f600b725c73d17b2833a3b",
+    "requestSha256Matches": true,
+    "bytes": 13986,
+    "lines": 401,
+    "proposedChange": false,
+    "assessment": "Original production source identity and role retained. Existing accepted grammar/layout responsibilities remain unchanged; bounded quality gaps do not require a runtime modification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.spec.ts",
+    "sourceSha256": "47698bc5c435c2826aae56a9690c6a769e5a23f3b5a668e870526295c971bcba",
+    "requestSha256Matches": true,
+    "bytes": 20540,
+    "lines": 539,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts",
+    "sourceSha256": "8bfd6734a749144db6ae41eff08663ea177afdcf26a13b5d96e760a2ecdd43c1",
+    "requestSha256Matches": true,
+    "bytes": 19155,
+    "lines": 498,
+    "proposedChange": false,
+    "assessment": "Reviewed plain-label escaping, native layout preparation, per-element accessibility and real label ownership, actor attachment integration and scoped SVG title/viewport handling; preserve all production runtime code.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseRoleColors.spec.ts",
+    "sourceSha256": "9163fecdf288c3b6d77a9afe881a29c51d7f7e46eff6a4059c5a64dddc3a5903",
+    "requestSha256Matches": true,
+    "bytes": 8253,
+    "lines": 184,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/usecaseTypes.ts",
+    "sourceSha256": "8598127cf98a3591e25c37c0f0f6dce5009571d9c3fd0b9274736a2241c3d486",
+    "requestSha256Matches": true,
+    "bytes": 8920,
+    "lines": 365,
+    "proposedChange": false,
+    "assessment": "Original production source identity and role retained. Existing accepted grammar/layout responsibilities remain unchanged; bounded quality gaps do not require a runtime modification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/adapter.ts",
+    "sourceSha256": "88af8667f953b2f0a5c98583a353161ff935c798027c9a958cee1b97b60d1096",
+    "requestSha256Matches": true,
+    "bytes": 1210,
+    "lines": 46,
+    "proposedChange": false,
+    "assessment": "Reviewed full adapter; it binds real production DB and parser rather than replacing the grammar.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/browser.validation.spec.ts",
+    "sourceSha256": "868f2c48157198c9c62588cbb2bcbe84de25b4559fa3d96ff22f03fd8cb649db",
+    "requestSha256Matches": true,
+    "bytes": 3489,
+    "lines": 89,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance-failure.spec.ts",
+    "sourceSha256": "982be412b3ac95c285c07d0163a2a6c9abd719e462e3ad690d199edcd38c645a",
+    "requestSha256Matches": true,
+    "bytes": 11830,
+    "lines": 295,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/caption-clearance.spec.ts",
+    "sourceSha256": "bfcfa0b3c6f00e38ca8a1e2875ad3f5af06409ad9fb4206c0f4533467cc1e0f6",
+    "requestSha256Matches": true,
+    "bytes": 4108,
+    "lines": 113,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+    "sourceSha256": "764de2efb0075f1564421f7d8fcd13602febb68a25dea3cbbccea3602767de06",
+    "requestSha256Matches": true,
+    "bytes": 12315,
+    "lines": 379,
+    "proposedChange": false,
+    "assessment": "Inspected independent expected-model construction and seven feature coverage cases; preserve all cases and negatives.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/documentation-examples.json",
+    "sourceSha256": "1999da5eaf4844dd5ae15d983677d9b74c8c467811fdbce9d0a426b518eaacf1",
+    "requestSha256Matches": true,
+    "bytes": 3025,
+    "lines": 105,
+    "proposedChange": false,
+    "assessment": "Read complete original independent inventory. All 24 snippet hashes remain valid. Retain original sourceCommit/documentSha256 historical binding because no example changes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+    "sourceSha256": "983a9422b1137094b919041a81546c4625d1feba688e21306339b623867358d4",
+    "requestSha256Matches": true,
+    "bytes": 9332,
+    "lines": 150,
+    "proposedChange": true,
+    "assessment": "Read complete manifest. Retain seven real fixture inputs, exact labels, selectors, grammar thresholds, paths and bundle budget. Append only the exact literal HTML label fixture requested; preserve all three original security inputs.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/model.ts",
+    "sourceSha256": "c963d3e1878d16238d7efcf625839d3db5960b354c6853b0a0579180f95737ba",
+    "requestSha256Matches": true,
+    "bytes": 6881,
+    "lines": 226,
+    "proposedChange": false,
+    "assessment": "Inspected independent declarative expected snapshots; preserve the oracle without deriving expected semantics from parse results.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/native-examples.ts",
+    "sourceSha256": "1c265916b4794b41327fe9fd6980251b8ff00af52016126dacb9256b2b9ba7a2",
+    "requestSha256Matches": true,
+    "bytes": 5924,
+    "lines": 144,
+    "proposedChange": false,
+    "assessment": "Original validation input/source identity retained. Preserve native examples, serializer and focused validation configuration; no gate/threshold/oracle changes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+    "sourceSha256": "13bca4891a4502323e9180d8ed01c904e28b6c9712c15418c47011b6aeb9b7a2",
+    "requestSha256Matches": true,
+    "bytes": 2420,
+    "lines": 56,
+    "proposedChange": false,
+    "assessment": "Reviewed full runtime; it loads production source via repository schema plugin and uses DOMPurify with a real DOM; no changes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+    "sourceSha256": "a6d4719113e5e0df8fceb5f9f2d1fca96242a47916ea0030c48262a55cb59353",
+    "requestSha256Matches": true,
+    "bytes": 5899,
+    "lines": 152,
+    "proposedChange": false,
+    "assessment": "Original validation input/source identity retained. Preserve native examples, serializer and focused validation configuration; no gate/threshold/oracle changes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/tsconfig.json",
+    "sourceSha256": "cb8be5f1be1cfa7b7bec33db93ceab66c987876ebe9310aa33e6831d06833ffe",
+    "requestSha256Matches": true,
+    "bytes": 578,
+    "lines": 23,
+    "proposedChange": false,
+    "assessment": "Original validation input/source identity retained. Preserve native examples, serializer and focused validation configuration; no gate/threshold/oracle changes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts",
+    "sourceSha256": "ff29fec2d92a76bdb7acd73a0f9a0e18f730efaa96e4f72b81694d62a0729677",
+    "requestSha256Matches": true,
+    "bytes": 3748,
+    "lines": 92,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/verify-actor-caption-clearance.ts",
+    "sourceSha256": "8c683268fa33660d4643fee5cd3aeb2150590195e777e0c36227688e5fb82776",
+    "requestSha256Matches": true,
+    "bytes": 14609,
+    "lines": 376,
+    "proposedChange": false,
+    "assessment": "Inspected canonicalDocumentationSources and source-binding checks; preserve exact 24-snippet requirement and all required browser/documentation execution.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+    "sourceSha256": "54419d46457abc539ee37cc293e94ee36767c21a0f6de54d9126ce81a5155227",
+    "requestSha256Matches": true,
+    "bytes": 956,
+    "lines": 28,
+    "proposedChange": false,
+    "assessment": "Original validation input/source identity retained. Preserve native examples, serializer and focused validation configuration; no gate/threshold/oracle changes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/docs/syntax/usecase.md",
+    "sourceSha256": "eeef2451a3f07755f166a2ed46a31fad2a37e8457ac004a9b00bc707c126d063",
+    "requestSha256Matches": true,
+    "bytes": 26612,
+    "lines": 601,
+    "proposedChange": true,
+    "assessment": "Reviewed canonical page, beta warning, examples and existing documented restrictions. Add scope/limitations prose only; keep all original text and 24 example bodies.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActor.ts",
+    "sourceSha256": "515f8a4d9dc2fccca26af591ef0b24969de88d1a2f4ab308616319ba4517bc9c",
+    "requestSha256Matches": true,
+    "bytes": 3096,
+    "lines": 106,
+    "proposedChange": false,
+    "assessment": "Original native Usecase shape source identity retained. Preserve actor glyph/ellipse/business/JSON rendering and production shape helpers; no change is needed for the bounded quality contract fixes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorAwesome.ts",
+    "sourceSha256": "a1b17fb2dade291768ab41fdf314e692bae1acf71e68db9e4b8a831e89f0ed7d",
+    "requestSha256Matches": true,
+    "bytes": 1098,
+    "lines": 31,
+    "proposedChange": false,
+    "assessment": "Original native Usecase shape source identity retained. Preserve actor glyph/ellipse/business/JSON rendering and production shape helpers; no change is needed for the bounded quality contract fixes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorHollow.ts",
+    "sourceSha256": "a7a00c5c6cfb3fa8f916e1edfd665d03422421aa8a12d422afbabae18ada8188",
+    "requestSha256Matches": true,
+    "bytes": 836,
+    "lines": 33,
+    "proposedChange": false,
+    "assessment": "Original native Usecase shape source identity retained. Preserve actor glyph/ellipse/business/JSON rendering and production shape helpers; no change is needed for the bounded quality contract fixes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseActorIcon.ts",
+    "sourceSha256": "32d661fea144c7560600037013610a6d44ebc71bc5f909ad40ebee3c95b63721",
+    "requestSha256Matches": true,
+    "bytes": 2437,
+    "lines": 76,
+    "proposedChange": false,
+    "assessment": "Original native Usecase shape source identity retained. Preserve actor glyph/ellipse/business/JSON rendering and production shape helpers; no change is needed for the bounded quality contract fixes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseBusiness.ts",
+    "sourceSha256": "56db545fc12b6f4ec282aae13b9a6c3ff029727b13b8a76fcab694a48a0929f9",
+    "requestSha256Matches": true,
+    "bytes": 5222,
+    "lines": 135,
+    "proposedChange": false,
+    "assessment": "Original native Usecase shape source identity retained. Preserve actor glyph/ellipse/business/JSON rendering and production shape helpers; no change is needed for the bounded quality contract fixes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseEllipse.ts",
+    "sourceSha256": "93add3941ddb3b7d99f01fab6092e2b4a3804c7e5f02f45c584961520111eec6",
+    "requestSha256Matches": true,
+    "bytes": 2759,
+    "lines": 75,
+    "proposedChange": false,
+    "assessment": "Original native Usecase shape source identity retained. Preserve actor glyph/ellipse/business/JSON rendering and production shape helpers; no change is needed for the bounded quality contract fixes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseJsonTable.ts",
+    "sourceSha256": "766742905b9c66f888a5d23ccd590799d971cde22baa5a51689142b04c325b29",
+    "requestSha256Matches": true,
+    "bytes": 6394,
+    "lines": 200,
+    "proposedChange": false,
+    "assessment": "Original native Usecase shape source identity retained. Preserve actor glyph/ellipse/business/JSON rendering and production shape helpers; no change is needed for the bounded quality contract fixes.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/rendering-util/rendering-elements/shapes/usecaseShapes.spec.ts",
+    "sourceSha256": "87b11b01b59f36a4efec85c62f5e0f44dfb14d512d850b3e89a522e4943361c8",
+    "requestSha256Matches": true,
+    "bytes": 34679,
+    "lines": 890,
+    "proposedChange": false,
+    "assessment": "Inventory and test-declaration assessment: existing production/regression tests remain unchanged. No test expectation, fixture, skip behavior or timeout is altered. Test execution belongs to native qualification.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  },
+  {
+    "path": "packages/mermaid/src/schemas/config.schema.yaml",
+    "sourceSha256": "6f0a1fb9d01c995f4168873d6721f37dd6c1276a9c9fb1b6c32ccb0375aa8977",
+    "requestSha256Matches": true,
+    "bytes": 115685,
+    "lines": 3491,
+    "proposedChange": false,
+    "assessment": "Inspected existing Usecase registration, configuration defaults and constrained font properties; preserve all schema bytes including unrelated diagrams.",
+    "reviewLimit": "Source assessment and original-byte identity are not an execution result or exhaustive behavior proof."
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2027-01-02T09:30:08.555925+00:00",
+  "runId": 53276335146,
+  "jobId": 164988540463,
+  "url": "https://github.com/edithatogo/mermaid/actions/runs/53276335146",
+  "head": "ca66de445fe6f6438d5c3763c20852edd594f3d2",
+  "tree": "4cc34964ce5c5594f20040920ace14d5c8a52fab",
+  "lintJobConclusion": "failure",
+  "failedStep": "Run Linting",
+  "firstFailedCommand": "eslint --quiet --stats --cache --cache-strategy content .",
+  "parentCommand": "pnpm run lint",
+  "exitCode": 1,
+  "errorCount": 14,
+  "errorLines": [
+    "2027-01-02T09:26:08.2491685Z ##[error]  95:40  error  [\"__proto__\"] is better written in dot notation  @typescript-eslint/dot-notation",
+    "2027-01-02T09:26:08.2499988Z ##[error]   37:36  error  Unknown word: \"Lecteur\"   @cspell/spellchecker",
+    "2027-01-02T09:26:08.2501491Z ##[error]   37:44  error  Unknown word: \"fran\u00e7ais\"  @cspell/spellchecker",
+    "2027-01-02T09:26:08.2502614Z ##[error]   39:35  error  Unknown word: \"Lecteur\"   @cspell/spellchecker",
+    "2027-01-02T09:26:08.2503781Z ##[error]   39:43  error  Unknown word: \"fran\u00e7ais\"  @cspell/spellchecker",
+    "2027-01-02T09:26:08.2505508Z ##[error]  369:8   error  Unknown word: \"R\u00e9viser\"   @cspell/spellchecker",
+    "2027-01-02T09:26:08.2507705Z ##[error]   8:5   error  Compare with `undefined` directly instead of using `typeof`  unicorn/no-typeof-undefined",
+    "2027-01-02T09:26:08.2509330Z ##[error]  36:19  error  `import()` type annotations are forbidden                    @typescript-eslint/consistent-type-imports",
+    "2027-01-02T09:26:08.2511000Z ##[error]  37:19  error  `import()` type annotations are forbidden                    @typescript-eslint/consistent-type-imports",
+    "2027-01-02T09:26:08.2512990Z ##[error]  38:19  error  `import()` type annotations are forbidden                    @typescript-eslint/consistent-type-imports",
+    "2027-01-02T09:26:08.2515391Z ##[error]  39:19  error  `import()` type annotations are forbidden                    @typescript-eslint/consistent-type-imports",
+    "2027-01-02T09:26:08.2517220Z ##[error]  40:19  error  `import()` type annotations are forbidden                    @typescript-eslint/consistent-type-imports",
+    "2027-01-02T09:26:08.2519778Z ##[error]  97:7  error  /[\\r\\n]/ can be optimized to /[\\n\\r]/  unicorn/better-regex",
+    "2027-01-02T09:26:08.2523170Z ##[error]  439:61  error  Use `String#includes()` method with a string instead  @typescript-eslint/prefer-includes"
+  ],
+  "diagnosticFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+      "errors": 1
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/cases.ts",
+      "errors": 5
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/runtime.ts",
+      "errors": 6
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/usecase/validation/serialize.ts",
+      "errors": 1
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+      "errors": 1,
+      "line": 439,
+      "column": 61,
+      "rule": "@typescript-eslint/prefer-includes"
+    }
+  ],
+  "log": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53276335146/job-164988540463.log",
+    "bytes": 73622,
+    "sha256": "326ae10307534267165d06bf709b0b4afe3bcd65a535ac0160a4882906068800"
+  },
+  "downstreamCommandsNotReached": [
+    "pnpm lint:jison",
+    "prettier --cache --check .",
+    "config-type synchronization",
+    "circular-dependency check",
+    "docs verification"
+  ],
+  "scope": "Exact ca66 pre-provider source. The full lint gate remains failed until later exact-source native qualification; no error is waived.",
+  "sourceEdits": false,
+  "rerunsRequested": false,
+  "providerProductAccepted": false,
+  "productionAccepted": false,
+  "workflowConclusion": "failure",
+  "workflowCompletedAtUtc": "2027-01-02T09:29:06Z",
+  "dockerLint": {
+    "jobId": 164988540020,
+    "conclusion": "success",
+    "completedAtUtc": "2027-01-02T09:29:05Z",
+    "log": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53276335146/job-164988540020.log",
+    "bytes": 17933,
+    "sha256": "c14ac9e2ebbb36fa84460517d55999a950ebe6c0e640b03a21950f015fcd7883"
+  },
+  "artifacts": []
+}

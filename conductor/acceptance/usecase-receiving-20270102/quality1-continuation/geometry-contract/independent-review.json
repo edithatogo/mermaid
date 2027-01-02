@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-02T09:48:53.919232+00:00",
+  "reviewer": "workflow_review",
+  "sourceCommit": "d848878efcb2e6687c433eae39f55b9deb895224",
+  "scope": "Independent bounded read-only second-panel review of three-file additive T03-10 contract refinement. No tests, browser or builds rerun; no source/Git/GitHub mutation.",
+  "verdict": "Suitable for native validation. Existing regression suites are now mandatory source-bound T03-10 coverage; no blocking finding or acceptance weakening.",
+  "blockingFindings": [],
+  "nativeAcceptance": false,
+  "sourceFiles": [
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "5cf29f77c5d086e6eac8aa66cde2712a1a4f4c4bdcbbb5eefa5277b48966cc75",
+      "matchesFrozenSummary": true,
+      "matchesFrozenCandidate": true
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "sha256": "18cb8880fd0133d330076c9586eb6f07bd85458f2f02ab59010ee41012037be5",
+      "matchesFrozenSummary": true,
+      "matchesFrozenCandidate": true
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "462b3cd1f29b7cfcc7e591a0b2b7a50c16a761eb7adc802a703bab8a8c101a03",
+      "matchesFrozenSummary": true,
+      "matchesFrozenCandidate": true
+    }
+  ],
+  "findings": [
+    "Only T03-10 changes. All other41 task objects remain exact; original30 infrastructure objects also match installed33247 and d848. Dependencies and testFirst are unchanged.",
+    "All11 existing verification argument arrays remain in their original order. The sole12th command invokes the existing composite and winding suites through the existing npm test script. No duplicate harness or new execution path is introduced.",
+    "Task environment explicitly fixes RUN_BROWSER_TESTS=1. requireTestsRunFor selects the exact appended command; the unchanged verifier requires positive executed tests, rejects failures/skips/pending/todos, and propagates command errors. The existing240-second command budget and browser test/hook budgets remain unchanged.",
+    "Sampler and both regression files gain explicit write ownership and source-input binding; browser-core, geometry-core, quality-core, browser-contracts, package manifests/lock and Vitest config are all bound as inputs. No existing input/write path is removed.",
+    "The suites launch actual Chromium in existing beforeAll hooks. The npm --prefix command selects both existing test files under the harness package; the existing command allowlist accepts it without change. The explicit task environment also appears correctly on generated command examples.",
+    "The exact same regression-test hash records13 tests with10 expected RED assertion failures against the old contract, then13/13 GREEN against the refined contract. Existing command-order assertion is strengthened with the appended exact command; existing tests/assertions are retained. Catalogue and generated42-page checks and focused formatting receipts bind the final source hashes.",
+    "The three contract-source changes do not overlap the61 pending quality-request preimages. The root-owned one-line winding lint repair remains separately reviewed; this contract binds its eventual exact source in native task receipts."
+  ],
+  "limits": [
+    "This is contract/source and retained-receipt review. The new mandatory browser regression command still requires actual native execution as part of fresh T03-10 receiving.",
+    "No39-task,56-cell quality,8-caption/documentation, phase or programme acceptance is inferred."
+  ],
+  "preservedGuards": [
+    {
+      "path": "scripts/conductor-task.py",
+      "sha256": "28f7b125acfb30c094a99196e4efb152f1c598c1cea731cda75066050cf9df3c",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/generate-task-pages.py",
+      "sha256": "1c22dd911b0ff28c1e5b4e3efbccd3eb3a6d2acd6d5c1c86835faa02d99b7da7",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/mermaid-conductor-acceptance.yml",
+      "sha256": "3f2c0f823860b80ff9102c9776d55594af2a565d36c2ffb5fcae6f44409018bd",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/mermaid-conductor-synthesis.yml",
+      "sha256": "63147da8b20f03e0e91c9799c63a6473a5266bcd16fa5e4302fa9bf1ab4aa980",
+      "unchanged": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/vitest.config.ts",
+      "sha256": "5833e039cc484b33458c9c4f2d8a18fbbd175cf549a50a30925cb0c9b37b9e0b",
+      "unchanged": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "sha256": "44425474b3086aa5ae7b56cabfdab538e549ff9df6d003477a2f11a714a39ec1",
+      "unchanged": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "sha256": "ec8a412f6f05f8c5de01e4aa6a21fc191bb361cc8a5c1d408ec786579f463d77",
+      "unchanged": true
+    }
+  ],
+  "evidence": {
+    "verificationPath": "/workspace/scratch/3ba0dbd6c5e0/evidence/t03-10-geometry-contract-20270102/independent-verification.json",
+    "verificationSha256": "d895bb57b0ac5fab9722e2bc78c4abb0f1e3e478adc5fbfecae9233838583fc6",
+    "authorSummarySha256": "7d68ac7616dba971f5dc4a362016d29894216c535e547d036f7dff90e10246bc",
+    "authorPreservationSha256": "cd30150428ca5feee6c6f45db0e837d540b63b84c28c06ce71d8e2b02aa57e03"
+  }
+}

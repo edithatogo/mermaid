@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "951ae23087ebc29ef354ae3a6a445397db6e90f067d7d9506cec8d0140211f27",
+      "bytes": 2960
+    },
+    {
+      "path": "before/conductor/task-catalog.json",
+      "sha256": "580a971adadbd7ab45efe5cc645b162c3c8e68f031ac94e299bdfbaae1b019b2",
+      "bytes": 97282
+    },
+    {
+      "path": "before/conductor/tasks/T03-10.md",
+      "sha256": "3c3396eb27db72a60aea1b16e0971bd1aa9af2c132561a0ff238282103a97bce",
+      "bytes": 8887
+    },
+    {
+      "path": "before/tests/test_production_target.py",
+      "sha256": "876db0331d61a9587c921f2f224de8cdaf4268b53d93bc64ce6c3ac39456b4e3",
+      "bytes": 9912
+    },
+    {
+      "path": "candidate/conductor/task-catalog.json",
+      "sha256": "5cf29f77c5d086e6eac8aa66cde2712a1a4f4c4bdcbbb5eefa5277b48966cc75",
+      "bytes": 98814
+    },
+    {
+      "path": "candidate/conductor/tasks/T03-10.md",
+      "sha256": "18cb8880fd0133d330076c9586eb6f07bd85458f2f02ab59010ee41012037be5",
+      "bytes": 10391
+    },
+    {
+      "path": "candidate/tests/test_production_target.py",
+      "sha256": "462b3cd1f29b7cfcc7e591a0b2b7a50c16a761eb7adc802a703bab8a8c101a03",
+      "bytes": 12046
+    },
+    {
+      "path": "catalog-check-execution.json",
+      "sha256": "c1611e14e712e32d758116b2085cb88db9d0422a1bfd36c89b117086225472f2",
+      "bytes": 1021
+    },
+    {
+      "path": "catalog-check.log",
+      "sha256": "93347aee8f94fb8d1ec83ef947d40849fb44475520b3a9ce5b2c121d30d3761e",
+      "bytes": 53
+    },
+    {
+      "path": "contract.patch",
+      "sha256": "6de2414dc93855334b70e1224bd42b598f66bb73b50cf481e08ca35f892edbab",
+      "bytes": 20352
+    },
+    {
+      "path": "format-execution.json",
+      "sha256": "0a616f4990cf36a3d167a4ce22df6b8844e1f8ed4ad48a0d67a531122430e42c",
+      "bytes": 813
+    },
+    {
+      "path": "format.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "bytes": 66
+    },
+    {
+      "path": "green-execution.json",
+      "sha256": "2e16fca57c119eee4ca6484d8abbf75b36fc59a3ae920dfcc431303e48f5ad1d",
+      "bytes": 3532
+    },
+    {
+      "path": "green.log",
+      "sha256": "5dfc6b2cc8f7d2638123797f7f2dd6b4ca26d715ec316d3525144425cc70a087",
+      "bytes": 2493
+    },
+    {
+      "path": "pages-before-generation-execution.json",
+      "sha256": "5bd552b6bcddcb0aefd91d007fdd9829213f5e8af7f8d3d7a29f497188df56b2",
+      "bytes": 1107
+    },
+    {
+      "path": "pages-before-generation.log",
+      "sha256": "aacd2a459808d8498c4a1b07ae7f4a72252c8f8aa15db850944ac1a3f54a6b0c",
+      "bytes": 113
+    },
+    {
+      "path": "pages-final-check-execution.json",
+      "sha256": "c088ff290104c2aabe8cdbd2fdfac785e86280269253b0aeecb067e792a63b9b",
+      "bytes": 957
+    },
+    {
+      "path": "pages-final-check.log",
+      "sha256": "7990d12b26a27d860fe5420718f07c703717e592d4be9bd7bff659636353c7e8",
+      "bytes": 80
+    },
+    {
+      "path": "pages-generation-execution.json",
+      "sha256": "e7518b05b94790a6b3bfaa12f621fcf4fdf9f520ae623cce7efacdaddac8d330",
+      "bytes": 995
+    },
+    {
+      "path": "pages-generation.log",
+      "sha256": "29639bec64004b815c3bf53428cce242dd61859d45bed061c0f9852eede6865b",
+      "bytes": 115
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "1687109a61a51c4f88d822bac9fe2a0658385143f759f62d8cda140af036b131",
+      "bytes": 1370
+    },
+    {
+      "path": "preservation.json",
+      "sha256": "cd30150428ca5feee6c6f45db0e837d540b63b84c28c06ce71d8e2b02aa57e03",
+      "bytes": 16546
+    },
+    {
+      "path": "red-execution.json",
+      "sha256": "bd25650393aa2c958be1570b6c51d4de228c59c3c9bf6736d09e248d352e8686",
+      "bytes": 26095
+    },
+    {
+      "path": "red.log",
+      "sha256": "15d7230c61cebbc573d4b5b0c5b70eac84df64c09acedef93ecde68b1e11df9e",
+      "bytes": 25151
+    },
+    {
+      "path": "summary.json",
+      "sha256": "7d68ac7616dba971f5dc4a362016d29894216c535e547d036f7dff90e10246bc",
+      "bytes": 4027
+    }
+  ]
+}

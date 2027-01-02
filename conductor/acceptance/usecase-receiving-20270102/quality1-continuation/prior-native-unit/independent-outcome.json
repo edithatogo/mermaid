@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2027-01-02T09:25:48.326852+00:00",
+  "runId": 53276335129,
+  "jobId": 164988540230,
+  "url": "https://github.com/edithatogo/mermaid/actions/runs/53276335129",
+  "head": "ca66de445fe6f6438d5c3763c20852edd594f3d2",
+  "tree": "4cc34964ce5c5594f20040920ace14d5c8a52fab",
+  "runAttempt": 1,
+  "conclusion": "success",
+  "jobStartedAtUtc": "2027-01-02T09:17:05Z",
+  "jobCompletedAtUtc": "2027-01-02T09:22:43Z",
+  "log": {
+    "path": "/workspace/scratch/3ba0dbd6c5e0/evidence/usecase-hosted/53276335129/job-164988540230.log",
+    "bytes": 802095,
+    "sha256": "0b82d960f0bd601cc62df49b5d91a9df7e2645d270e89ae5395cf5f49574ba12"
+  },
+  "stepConclusions": {
+    "Set up job": "success",
+    "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+    "Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda": "success",
+    "Setup Node.js": "success",
+    "Install Packages": "success",
+    "Install isolated Conductor grammar validation dependencies": "success",
+    "Run Unit Tests": "success",
+    "Run ganttDb tests using California timezone": "success",
+    "Verify out-of-tree build with TypeScript": "success",
+    "Upload Coverage to Codecov": "skipped",
+    "Post Setup Node.js": "success",
+    "Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda": "success",
+    "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+    "Complete job": "success"
+  },
+  "testSummaries": [
+    "2027-01-02T09:22:01.5957481Z  Test Files  423 passed | 1 skipped (424)",
+    "2027-01-02T09:22:01.6023996Z       Tests  8946 passed | 17 skipped | 2 todo (8965)",
+    "2027-01-02T09:22:01.6030187Z    Duration  203.69s (transform 16.18s, setup 3.25s, import 156.49s, tests 152.03s, environment 166.00s)",
+    "2027-01-02T09:22:24.4046217Z  Test Files  1 passed (1)",
+    "2027-01-02T09:22:24.4046986Z       Tests  53 passed (53)",
+    "2027-01-02T09:22:24.4048552Z    Duration  1.43s (transform 601ms, setup 57ms, import 835ms, tests 141ms, environment 280ms)"
+  ],
+  "monorepoSuite": {
+    "passedFiles": 423,
+    "skippedFiles": 1,
+    "failedFiles": 0,
+    "passedTests": 8946,
+    "skippedTests": 17,
+    "todoTests": 2,
+    "failedTests": 0
+  },
+  "californiaTimezoneSuite": {
+    "passedFiles": 1,
+    "passedTests": 53,
+    "skippedTests": 0,
+    "todoTests": 0,
+    "failedTests": 0
+  },
+  "preExistingSkippedOrTodoFiles": [
+    {
+      "path": "packages/mermaid/src/diagrams/class/classDiagram.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:18:42.0596835Z  \u2713 packages/mermaid/src/diagrams/class/classDiagram.spec.ts (384 tests | 1 skipped) 2342ms",
+      "parent26eBlob": "457771bad421e9f12463c113aee86ce6e3f58a4b",
+      "receivingBaseFdeBlob": "457771bad421e9f12463c113aee86ce6e3f58a4b",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:18:44.7412958Z  \u2713 packages/mermaid/src/diagrams/er/parser/erDiagram.spec.js (634 tests | 1 skipped) 606ms",
+      "parent26eBlob": "d2a18c1f17c4ff90335e901f5774b2130422e3ee",
+      "receivingBaseFdeBlob": "d2a18c1f17c4ff90335e901f5774b2130422e3ee",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/git/gitGraph.spec.ts",
+      "count": 4,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:18:46.8866879Z  \u2713 packages/mermaid/src/diagrams/git/gitGraph.spec.ts (74 tests | 4 skipped) 462ms",
+      "parent26eBlob": "74eece9d6ff30d2f5bd164a30ebb634a4ed1baf3",
+      "receivingBaseFdeBlob": "74eece9d6ff30d2f5bd164a30ebb634a4ed1baf3",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.router.spec.ts",
+      "count": 2,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:18:50.4037424Z  \u2713 packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/__tests__/raykov.router.spec.ts (20 tests | 2 skipped) 29ms",
+      "parent26eBlob": "2b732285698ba5be05d4110c459169bd0b2b36d1",
+      "receivingBaseFdeBlob": "2b732285698ba5be05d4110c459169bd0b2b36d1",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/gantt/ganttDb.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:18:51.8247075Z  \u2713 packages/mermaid/src/diagrams/gantt/ganttDb.spec.ts (53 tests | 1 skipped) 315ms",
+      "parent26eBlob": "ea3523c963447a7637d05bb8ff55e79911607850",
+      "receivingBaseFdeBlob": "ea3523c963447a7637d05bb8ff55e79911607850",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/flowchart/parser/flow-node-data.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:18:59.8351210Z  \u2713 packages/mermaid/src/diagrams/flowchart/parser/flow-node-data.spec.js (43 tests | 1 skipped) 161ms",
+      "parent26eBlob": "e95e0bdc2e44a2525727d4708801f59ff1e2d3f1",
+      "receivingBaseFdeBlob": "e95e0bdc2e44a2525727d4708801f59ff1e2d3f1",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/scripts/docs.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:19:01.8349719Z  \u2713 packages/mermaid/scripts/docs.spec.ts (18 tests | 1 skipped) 87ms",
+      "parent26eBlob": "b46dd9b897ed1879ff105a591bcae70400b30720",
+      "receivingBaseFdeBlob": "b46dd9b897ed1879ff105a591bcae70400b30720",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/layout-algorithms/grid/performance.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:19:10.9355781Z  \u2713 packages/mermaid/src/rendering-util/layout-algorithms/grid/performance.spec.ts (9 tests | 1 skipped) 2674ms",
+      "parent26eBlob": "8d01c53618856c928b4cee77c1aba28600c0f88a",
+      "receivingBaseFdeBlob": "8d01c53618856c928b4cee77c1aba28600c0f88a",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/flowchart/parser/subgraph.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:19:17.4207158Z  \u2713 packages/mermaid/src/diagrams/flowchart/parser/subgraph.spec.js (24 tests | 1 skipped) 112ms",
+      "parent26eBlob": "850479a6a4598d6066d737ca0f06be5a9597ed9f",
+      "receivingBaseFdeBlob": "850479a6a4598d6066d737ca0f06be5a9597ed9f",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/state/stateDiagram.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:19:24.9216647Z  \u2713 packages/mermaid/src/diagrams/state/stateDiagram.spec.js (30 tests | 1 skipped) 317ms",
+      "parent26eBlob": "c33ed51d7b2460bb590aa7d3466bace1ddf870a3",
+      "receivingBaseFdeBlob": "c33ed51d7b2460bb590aa7d3466bace1ddf870a3",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/handle-markdown-text.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:19:32.0626812Z  \u2713 packages/mermaid/src/rendering-util/handle-markdown-text.spec.ts (20 tests | 1 skipped) 53ms",
+      "parent26eBlob": "5519195abcc7e641b528fba09c8f2d7073c35dae",
+      "receivingBaseFdeBlob": "5519195abcc7e641b528fba09c8f2d7073c35dae",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/pie/pie.spec.ts",
+      "count": 2,
+      "classification": "todo",
+      "logLine": "2027-01-02T09:20:06.7564545Z  \u2713 packages/mermaid/src/diagrams/pie/pie.spec.ts (16 tests | 2 todo) 70ms",
+      "parent26eBlob": "60fff01e1aa4c96b3de8a376b72e7d5cd324edcc",
+      "receivingBaseFdeBlob": "60fff01e1aa4c96b3de8a376b72e7d5cd324edcc",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/postProcessing.spec.ts",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:20:14.9282471Z  \u2713 packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/__tests__/postProcessing.spec.ts (2 tests | 1 skipped) 19ms",
+      "parent26eBlob": "771bcac8511a227da899d16d66bc22de6abfb917",
+      "receivingBaseFdeBlob": "771bcac8511a227da899d16d66bc22de6abfb917",
+      "unchangedFromReceivingBase": true
+    },
+    {
+      "path": "packages/mermaid/src/diagrams/flowchart/parser/flow-huge.spec.js",
+      "count": 1,
+      "classification": "skipped",
+      "logLine": "2027-01-02T09:21:46.2249023Z  \u2193 packages/mermaid/src/diagrams/flowchart/parser/flow-huge.spec.js (1 test | 1 skipped)",
+      "parent26eBlob": "5c4bc0d0779a8347890acbbb0dbdff9fd98dae23",
+      "receivingBaseFdeBlob": "5c4bc0d0779a8347890acbbb0dbdff9fd98dae23",
+      "unchangedFromReceivingBase": true
+    }
+  ],
+  "scope": "Native verification of the examples type-boundary repair and current pre-provider monorepo source. Provider3 response remains pending consumption; this is not complete T03-09, zero-skip Conductor qualification or product acceptance.",
+  "zeroSkipConductorGates": "Remain independently required; existing global skipped/todo cases are not counted as passing those gates.",
+  "codecovUpload": {
+    "conclusion": "skipped",
+    "workflowExcerpt": "          pnpm test:check:tsc\n\n      - name: Upload Coverage to Codecov\n        uses: codecov/codecov-action@13ce06bfc6bbe3ecf90edbbf1bc32fe5978ca1d3 # v5.3.1\n        # Run step only pushes to develop and pull_requests\n        if: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/develop' }}"
+  },
+  "artifacts": [],
+  "sourceEdits": false,
+  "rerunsRequested": false,
+  "providerProductAccepted": false,
+  "productionAccepted": false,
+  "ca66CommitPreservesAllSkipTodoFiles": true,
+  "ca66ChangeListSource": "https://api.github.com/repos/edithatogo/mermaid/commits/ca66de445fe6f6438d5c3763c20852edd594f3d2"
+}

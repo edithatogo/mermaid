@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2027-01-02T09:48:21.761491+00:00",
+  "sourceCommit": "d848878efcb2e6687c433eae39f55b9deb895224",
+  "sourceFiles": [
+    {
+      "path": "conductor/task-catalog.json",
+      "sha256": "5cf29f77c5d086e6eac8aa66cde2712a1a4f4c4bdcbbb5eefa5277b48966cc75",
+      "matchesFrozenSummary": true,
+      "matchesFrozenCandidate": true
+    },
+    {
+      "path": "conductor/tasks/T03-10.md",
+      "sha256": "18cb8880fd0133d330076c9586eb6f07bd85458f2f02ab59010ee41012037be5",
+      "matchesFrozenSummary": true,
+      "matchesFrozenCandidate": true
+    },
+    {
+      "path": "tests/test_production_target.py",
+      "sha256": "462b3cd1f29b7cfcc7e591a0b2b7a50c16a761eb7adc802a703bab8a8c101a03",
+      "matchesFrozenSummary": true,
+      "matchesFrozenCandidate": true
+    }
+  ],
+  "changedTaskIds": [
+    "T03-10"
+  ],
+  "original30UnchangedAgainstBoth": true,
+  "allOther41Unchanged": true,
+  "old11VerifyArraysPreserved": true,
+  "onlyAddedCommand": true,
+  "testFirstUnchanged": true,
+  "dependenciesUnchanged": true,
+  "environment": {
+    "RUN_BROWSER_TESTS": "1"
+  },
+  "positiveTestsCommand": [
+    [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/composite-geometry.test.ts",
+      "tests/winding-geometry.test.ts"
+    ]
+  ],
+  "pageDigestMatches": true,
+  "newInputPaths": [
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+    "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts",
+    "skills/mermaid-diagram-synthesizer/package.json",
+    "skills/mermaid-diagram-synthesizer/package-lock.json",
+    "skills/mermaid-diagram-synthesizer/vitest.config.ts"
+  ],
+  "removedInputs": [],
+  "newWritePaths": [
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+    "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+    "skills/mermaid-diagram-synthesizer/tests/winding-geometry.test.ts"
+  ],
+  "removedWrites": [],
+  "redGreen": {
+    "redExit": 1,
+    "greenExit": 0,
+    "testSourceHashUnchanged": true,
+    "greenCatalogHashCurrent": true,
+    "redLogHas13Tests10Failures": true,
+    "greenLogHas13TestsOK": true
+  },
+  "nativeAcceptance": false
+}

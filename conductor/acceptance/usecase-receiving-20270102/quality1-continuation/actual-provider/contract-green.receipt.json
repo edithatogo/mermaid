@@ -1,0 +1,13 @@
+{
+  "kind": "contract-green",
+  "command": [
+    "python3",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/check_quality_contract.py",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/candidate-files"
+  ],
+  "startedAt": "2027-01-02T09:35:42.506454Z",
+  "completedAt": "2027-01-02T09:35:42.695927Z",
+  "exitCode": 0,
+  "nativeAcceptance": false,
+  "logSha256": "7acd8296e73bc9d1816a1dba5cb8891b160aa30afd7c207823717d0d503eb6d0"
+}

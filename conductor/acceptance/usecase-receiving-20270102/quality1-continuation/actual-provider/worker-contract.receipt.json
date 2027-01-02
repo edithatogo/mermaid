@@ -1,0 +1,12 @@
+{
+  "kind": "worker-contract",
+  "command": [
+    "node",
+    "/workspace/scratch/3ba0dbd6c5e0/evidence/actual-quality-provider1/validate-worker-response.mjs"
+  ],
+  "startedAt": "2027-01-02T09:35:42.696174Z",
+  "completedAt": "2027-01-02T09:35:43.165943Z",
+  "exitCode": 0,
+  "nativeAcceptance": false,
+  "logSha256": "3f5e5dd301fa6379a5ff65c76b0f9809d4cfd4e82fe315f476c59d8ea72648af"
+}
