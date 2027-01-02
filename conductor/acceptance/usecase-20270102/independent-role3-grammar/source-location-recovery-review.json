@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "/workspace/scratch/275e81ef0fff/review-role3/source-location-recovery-review.mjs"
+  ],
+  "exitCode": 0,
+  "startedAt": "2027-01-02T02:45:04.023695+00:00",
+  "finishedAt": "2027-01-02T02:45:11.183273+00:00"
+}

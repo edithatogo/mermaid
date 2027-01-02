@@ -249,6 +249,16 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     !/^rgba\([^)]*,\s*0(?:\.0*)?\s*\)$/.test(color) &&
     !/^rgba?\([^)]*\/\s*0(?:\.0*)?%?\s*\)$/.test(color) &&
     alpha > 0;
+  const pathData = (element: SVGPathElement) => {
+    // CSS d overrides the presentation attribute. Subpath reconstruction and
+    // closed-path validation must use the same effective geometry as the browser.
+    const value = getComputedStyle(element).getPropertyValue('d').trim();
+    if (value === 'none') return '';
+    if (!value) return element.getAttribute('d') ?? '';
+    const match = /^path\((["'])([^"'\\]*)\1\)$/.exec(value);
+    if (!match) throw new Error('Unsupported effective SVG path data.');
+    return match[2];
+  };
   const sampleOutline = (node: Element, id: string, containerSelector: string) => {
     const selected = node.matches(selectors.shapeSelector)
       ? node
@@ -316,7 +326,7 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
         })
       );
     } else if (shape instanceof SVGPathElement) {
-      const description = shape.getAttribute('d') ?? '';
+      const description = pathData(shape);
       if (!/[Zz]\s*$/.test(description) || (description.match(/[Mm]/g) ?? []).length !== 1) {
         unsupported.push(
           `Node ${id} has an open or compound outline; annotate a single closed audit outline.`
@@ -422,8 +432,10 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       }
       const geometries: { geometry: SVGGeometryElement; closed: boolean; canFill: boolean }[] = [];
       if (element instanceof SVGPathElement) {
-        const d = element.getAttribute('d') ?? '';
-        if (/m/.test(d) || !/^\s*M/.test(d)) {
+        const d = pathData(element);
+        // Preserve the bounded adapter's absolute-source contract even when
+        // computed d normalizes a relative presentation attribute to absolute.
+        if (/m/.test(d) || /m/.test(element.getAttribute('d') ?? '') || !/^\s*M/.test(d)) {
           unsupported.push(
             `Composite ${id} requires absolute compound moveto coordinates for independent painted subpaths.`
           );
@@ -645,11 +657,6 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     const normalize = (v: V) => {
       const size = Math.hypot(v.x, v.y);
       return size > 0 ? { x: v.x / size, y: v.y / size } : undefined;
-    };
-    const pathData = (element: SVGPathElement) => {
-      const value = getComputedStyle(element).getPropertyValue('d');
-      const match = /^path\(["'](.*)["']\)$/.exec(value);
-      return match ? match[1] : value === 'none' ? '' : (element.getAttribute('d') ?? '');
     };
     const parsePath = (data: string): Subpath[] => {
       const pattern = /[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g;
@@ -1297,6 +1304,76 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       );
     }
   }
+  const sampleSvgLabel = (element: SVGGraphicsElement) => {
+    const text: string[] = [];
+    const styles: string[] = [];
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let child = walker.nextNode(); child; child = walker.nextNode()) {
+      const content = child.textContent ?? '';
+      text.push(content);
+      if (!content) continue;
+      const parent = child.parentElement;
+      if (!parent || !visible(parent))
+        throw new Error('SVG label contains hidden text; no descendant text may be omitted.');
+      const style = getComputedStyle(parent);
+      const fillOpacity = opacity(parent, 'fillOpacity');
+      const fontSize = Number.parseFloat(style.fontSize);
+      if (
+        style.visibility !== 'visible' ||
+        !visiblePaint(style.fill, fillOpacity) ||
+        !/^rgba?\(/.test(style.fill) ||
+        !Number.isFinite(fillOpacity) ||
+        !Number.isFinite(fontSize) ||
+        fontSize <= 0 ||
+        visiblePaint(style.stroke, opacity(parent, 'strokeOpacity'))
+      ) {
+        throw new Error(
+          'SVG label needs visible solid filled text with positive font metrics and no text stroke.'
+        );
+      }
+      checkEffects(parent);
+      for (
+        let ancestor: Element | null = parent;
+        ancestor && ancestor !== element.parentElement;
+        ancestor = ancestor.parentElement
+      ) {
+        const paint = getComputedStyle(ancestor);
+        if (
+          paint.textShadow !== 'none' ||
+          paint.textDecorationLine !== 'none' ||
+          paint.textTransform !== 'none' ||
+          paint.webkitTextStrokeWidth !== '0px'
+        ) {
+          throw new Error(
+            'SVG label contains unsupported descendant text paint or transformed text.'
+          );
+        }
+      }
+      styles.push(
+        JSON.stringify([
+          style.fill,
+          fillOpacity,
+          fontSize,
+          Number.parseFloat(style.fontWeight) || (style.fontWeight === 'bold' ? 700 : 400),
+          style.fontFamily,
+          style.fontStyle,
+        ])
+      );
+    }
+    if (!styles.length || text.join('') !== (element.textContent ?? ''))
+      throw new Error('SVG label has no complete measured text runs.');
+    if (new Set(styles).size !== 1)
+      throw new Error('Heterogeneous SVG text runs require an explicit per-run paint adapter.');
+    const first = JSON.parse(styles[0]) as [string, number, number, number, string, string];
+    return {
+      polygon: boxPolygon(element),
+      text: text.join(''),
+      fill: first[0],
+      opacity: first[1],
+      fontSize: first[2],
+      fontWeight: first[3],
+    };
+  };
   const sampleHtmlLabel = (element: HTMLElement) => {
     const foreign = element.closest('foreignObject');
     if (!(foreign instanceof SVGGraphicsElement))
@@ -1476,8 +1553,8 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
     if (labelElements.some((other) => other !== element && other.contains(element)))
       throw new Error('Nested label selections duplicate the same visible text.');
     const html = element instanceof HTMLElement ? sampleHtmlLabel(element) : undefined;
-    const polygon = html ? html.polygon : boxPolygon(element as SVGGraphicsElement);
-    const style = getComputedStyle(element);
+    const measured = html ?? sampleSvgLabel(element as SVGGraphicsElement);
+    const polygon = measured.polygon;
     const enclosingNode = element.closest(selectors.nodeSelector);
     const labelId = element.id || `label-${index}`;
     const kind = element.getAttribute('data-label-owner');
@@ -1536,15 +1613,13 @@ export function sampleGeometry(selectors: GeometrySelectors): GeometrySample {
       ...(owner ? { owner } : {}),
       ...(containerId ? { containerId } : {}),
       ...(placement === 'external' ? { placement: 'external' as const } : {}),
-      text: html ? html.text : (element.textContent ?? ''),
+      text: measured.text,
       polygon,
       bounds: polygonBounds(polygon),
-      fill: html ? html.fill : style.fill,
-      opacity: html ? html.opacity : opacity(element, 'fillOpacity'),
-      fontSize: html ? html.fontSize : Number.parseFloat(style.fontSize),
-      fontWeight: html
-        ? html.fontWeight
-        : Number.parseFloat(style.fontWeight) || (style.fontWeight === 'bold' ? 700 : 400),
+      fill: measured.fill,
+      opacity: measured.opacity,
+      fontSize: measured.fontSize,
+      fontWeight: measured.fontWeight,
       ...(html ? { htmlBackgrounds: html.htmlBackgrounds } : {}),
     };
   });

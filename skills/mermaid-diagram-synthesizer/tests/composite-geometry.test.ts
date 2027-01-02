@@ -285,6 +285,133 @@ describe('native browser composite sampling', () => {
     }, svg);
     return sampleGeometry(page, { labelSelector });
   }
+  it('AG-01 measures a CSS d override that moves actual composite paint 100 pixels', async () => {
+    const control = await sample(actorSvg());
+    const shifted =
+      'M 150 35 C 163 35 163 15 150 15 C 137 15 137 35 150 35 Z M 150 35 L 150 65 M 133 44 H 167 M 150 65 L 135 85 M 150 65 L 165 85';
+    const measured = await sample(
+      actorSvg().replace('<path d=', `<path style="d:path('${shifted}')" d=`)
+    );
+    const actualStart = await page
+      .locator('.node path')
+      .evaluate((element) => (element as SVGPathElement).getPointAtLength(0).x);
+    expect(actualStart).toBe(150);
+    expect(measured.nodes[0].bounds.minX - control.nodes[0].bounds.minX).toBeCloseTo(100, 4);
+    expect(measured.nodes[0].parts).toHaveLength(6);
+    const codes = auditGeometry(measured, fixture).map((diagnostic) => diagnostic.code);
+    expect(codes).toContain('EDGE_ENDPOINT_DRIFT');
+    expect(codes).toContain('NODE_OVERLAP');
+  });
+  it('AG-01 does not substitute attribute paint when CSS d suppresses the actual path', async () => {
+    await expect(sample(actorSvg().replace('<path d=', '<path style="d:none" d='))).rejects.toThrow(
+      /visible painted geometry|effective SVG path/i
+    );
+  });
+  it('AG-02 supports ordinary homogeneous nested native tspans and complete literal text', async () => {
+    const measured = await sample(
+      actorSvg(
+        '<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan class="text-outer-tspan"><tspan class="text-inner-tspan" font-weight="normal">Act</tspan><tspan class="text-inner-tspan" font-weight="normal">or</tspan></tspan></text>'
+      )
+    );
+    expect(measured.labels[0].text).toBe('Actor');
+    expect(measured.labels[0].fill).toBe('rgb(0, 0, 0)');
+    expect(auditGeometry(measured, fixture)).toEqual([]);
+    expect(auditContrast(measured).diagnostics).toEqual([]);
+  });
+  it.each([
+    '<tspan fill="white">Actor</tspan>',
+    '<tspan><tspan fill="white">Actor</tspan></tspan>',
+  ])(
+    'AG-02 measures actual white descendant paint instead of the black parent: %s',
+    async (content) => {
+      const measured = await sample(
+        actorSvg(
+          `<text data-label-placement="external" x="50" y="108" text-anchor="middle">${content}</text>`
+        )
+      );
+      expect(measured.labels[0].text).toBe('Actor');
+      expect(measured.labels[0].fill).toBe('rgb(255, 255, 255)');
+      const contrast = auditContrast(measured);
+      expect(contrast.diagnostics.some((diagnostic) => diagnostic.code === 'TEXT_CONTRAST')).toBe(
+        true
+      );
+      expect(contrast.minimumRatio).toBe(1);
+    }
+  );
+  it('AG-02 rejects heterogeneous visible SVG text runs without dropping any text', async () => {
+    await expect(
+      sample(
+        actorSvg(
+          '<text data-label-placement="external" x="50" y="108" text-anchor="middle">Act<tspan fill="white">or</tspan></text>'
+        )
+      )
+    ).rejects.toThrow(/heterogeneous SVG|SVG.*heterogeneous/i);
+  });
+  it.each([
+    'display:none',
+    'visibility:hidden',
+    'opacity:0',
+    'font-size:0',
+    'fill-opacity:0',
+    'stroke:white;stroke-width:6',
+  ])('AG-02 rejects hidden or unsupported descendant paint: %s', async (style) => {
+    await expect(
+      sample(
+        actorSvg(
+          `<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan>Act</tspan><tspan style="${style}">or</tspan></text>`
+        )
+      )
+    ).rejects.toThrow(/SVG label|SVG text/i);
+  });
+  it('AG-02 measures actual small descendant font metrics and retains 4.5:1', async () => {
+    const measured = await sample(
+      actorSvg(
+        '<text data-label-placement="external" x="50" y="108" text-anchor="middle" font-size="32"><tspan font-size="12" fill="#888">Actor</tspan></text>'
+      )
+    );
+    expect(measured.labels[0].fontSize).toBe(12);
+    expect(auditContrast(measured).diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: 'TEXT_CONTRAST',
+        details: expect.objectContaining({ required: 4.5 }),
+      })
+    );
+  });
+  it('AG-02 retains the 3:1 threshold for homogeneous qualifying large descendant text', async () => {
+    const measured = await sample(
+      actorSvg(
+        '<text data-label-placement="external" x="50" y="125" text-anchor="middle"><tspan font-size="24" fill="#888">Actor</tspan></text>'
+      )
+    );
+    expect(measured.labels[0].fontSize).toBe(24);
+    expect(auditGeometry(measured, fixture)).toEqual([]);
+    const contrast = auditContrast(measured);
+    expect(contrast.minimumRatio).toBeGreaterThan(3);
+    expect(contrast.minimumRatio).toBeLessThan(4.5);
+    expect(contrast.diagnostics).toEqual([]);
+  });
+  it('AG-02 measures descendant fill opacity in contrast', async () => {
+    const measured = await sample(
+      actorSvg(
+        '<text data-label-placement="external" x="50" y="108" text-anchor="middle"><tspan fill-opacity="0.5">Actor</tspan></text>'
+      )
+    );
+    expect(measured.labels[0].opacity).toBe(0.5);
+    expect(
+      auditContrast(measured).diagnostics.some((diagnostic) => diagnostic.code === 'TEXT_CONTRAST')
+    ).toBe(true);
+  });
+  it('AG-02 still rejects visible SVG labels omitted from selection', async () => {
+    const measured = await sample(actorSvg(), 'text:not([data-label-placement])');
+    expect(
+      measured.unsupported.some((message) => /outside the audited label selector/.test(message))
+    ).toBe(true);
+    expect(
+      auditGeometry(measured, fixture).some(
+        (diagnostic) => diagnostic.code === 'LABEL_TEXT_MISMATCH'
+      )
+    ).toBe(true);
+  });
   it('measures all subpaths and excludes the genuinely invisible layout rectangle', async () => {
     const measured = await sample(actorSvg());
     expect(measured.nodes[0].parts).toHaveLength(6);

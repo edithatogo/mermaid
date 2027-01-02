@@ -1,0 +1,21 @@
+{
+  "requestId": "e7d0c9f5ca1e49e696e3e35802fa45a9",
+  "checks": [
+    {
+      "kind": "styleguide",
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "matches": true
+    },
+    {
+      "kind": "contract",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-contracts.ts",
+      "matches": true
+    },
+    {
+      "kind": "contract",
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "matches": true
+    }
+  ],
+  "productionAccepted": false
+}

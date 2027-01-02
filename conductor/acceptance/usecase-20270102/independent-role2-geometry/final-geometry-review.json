@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "reviewRole": "independent-role-2-evidence-qualification-acceptance-integrity",
+  "observedAtUtc": "2027-01-02T02:43:44.583542+00:00",
+  "reviewedRepository": "/workspace/scratch/275e81ef0fff/mermaid",
+  "baselineCommit": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "scope": "Frozen nine-file composite/marker harness, visible-text coverage, real paint identity, DOM ownership, fail-closed behavior and unchanged acceptance thresholds.",
+  "result": "changes-requested",
+  "productionAcceptance": false,
+  "sourceEditedByReviewer": false,
+  "frozenAuthorReceipt": {
+    "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/receipt.json",
+    "sha256": "2237d831dd21c11268abc4b286645631471ae3b6456147747bd1781762354ed7",
+    "allNineCurrentSourceHashesMatch": true,
+    "allTenAuthorEvidenceHashesMatch": true
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts",
+      "receiptSha256": "c847bb9b989bac6b1db25bd3026096ce8ae57c2568c548a50ca7419a08bc657c",
+      "reviewedSha256": "c847bb9b989bac6b1db25bd3026096ce8ae57c2568c548a50ca7419a08bc657c",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+      "receiptSha256": "cdb2f5842ead38112e3646298e8bc0e68b177551dd7015315167fda77806f62a",
+      "reviewedSha256": "cdb2f5842ead38112e3646298e8bc0e68b177551dd7015315167fda77806f62a",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/geometry-core.ts",
+      "receiptSha256": "64540cec4bf90991d8e1f73d3e055cd2697b49a8ae381bd69e3607250d2caaa1",
+      "reviewedSha256": "64540cec4bf90991d8e1f73d3e055cd2697b49a8ae381bd69e3607250d2caaa1",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts",
+      "receiptSha256": "9b38d1ea7e9f69b793fd1b9e6d8ab385465c3742d3c8c0451bd63134af8e77bb",
+      "reviewedSha256": "9b38d1ea7e9f69b793fd1b9e6d8ab385465c3742d3c8c0451bd63134af8e77bb",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/composite-geometry.test.ts",
+      "receiptSha256": "2d42d6ab82b01d68b2e151754b4dc6a35807df09e347767bb75ee23bac4a2efa",
+      "reviewedSha256": "2d42d6ab82b01d68b2e151754b4dc6a35807df09e347767bb75ee23bac4a2efa",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/browser-cli-runtime.test.ts",
+      "receiptSha256": "4b85e62f50c096b84a542c19280ab34bab97d5d9680cf6eb172d9067a7e1d3ab",
+      "reviewedSha256": "4b85e62f50c096b84a542c19280ab34bab97d5d9680cf6eb172d9067a7e1d3ab",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/references/adapter-contract.md",
+      "receiptSha256": "fd3af097f0a7f81a1cc100d3e545cd63aed786d1844edaf93f7c51810fd4f377",
+      "reviewedSha256": "fd3af097f0a7f81a1cc100d3e545cd63aed786d1844edaf93f7c51810fd4f377",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "conductor/code_styleguides/d3-rough-renderer.md",
+      "receiptSha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+      "reviewedSha256": "f05c687bfd5244c6d579b72d68a04fce93e85e4881fb5f8b02d8acf447769f1c",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "skills/mermaid-diagram-synthesizer/tests/marker-geometry.test.ts",
+      "receiptSha256": "bc06a743ab689f6c6546aa93c3ca649538e947a776d95dcf7b4ceffa4966ee49",
+      "reviewedSha256": "bc06a743ab689f6c6546aa93c3ca649538e947a776d95dcf7b4ceffa4966ee49",
+      "matchesFrozenReceipt": true
+    }
+  ],
+  "authorEvidence": [
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/composite-receipt.json",
+      "sha256": "18284aeaf3c20a44d8f56fe5e88c4cdd5fe82c4c37ec6e42938db13434261663",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-red.log",
+      "sha256": "0db5ca9a4b44dfd36116ede363c8ae726da8b4e304a1229f39743f5d87fd925f",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-first-implementation.log",
+      "sha256": "dfe1560647192fcc05d43e9e17a246422529c980f961dd0be20b76c8d81e8a54",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-integrity-red.log",
+      "sha256": "06f0471927b2e3406366fc4e126e932c6c738ec1b7f41a30e61d02296840adbe",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-circle-red.log",
+      "sha256": "820a6f9121286f2d7aefdfb247389fe13c61417bc1569a6d553d9c2f8a66bca1",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-green.log",
+      "sha256": "58cc9a417d61480fece9efae443c71b4c3e42ecf939ecbe8154d7f4e380845ab",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-typecheck.log",
+      "sha256": "16f50a6eff5a4c69cb4eb93e58339e33a558425abb9ed4f41128f91f74b0e618",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-format.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/marker-final-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFrozenReceipt": true
+    },
+    {
+      "path": "/workspace/scratch/275e81ef0fff/composite-geometry-evidence/runtime.json",
+      "sha256": "abb7f0574dbe9a7b47b9e928679014c475aff5f9cf1a3cbe445f9c84e292a9a8",
+      "matchesFrozenReceipt": true
+    }
+  ],
+  "independentVerification": {
+    "testCommand": "RUN_BROWSER_TESTS=1 PLAYWRIGHT_BROWSERS_PATH=/workspace/scratch/275e81ef0fff/browser-runtime-cache npm test -- --reporter=json --outputFile=/workspace/scratch/275e81ef0fff/acceptance-review/independent-geometry-tests.json tests/composite-geometry.test.ts tests/marker-geometry.test.ts",
+    "workingDirectory": "/workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer",
+    "testFiles": 2,
+    "tests": 56,
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "processExitCode": 0,
+    "browserVersion": "159.0.8154.6",
+    "probeProcessExitCode": 0,
+    "probeCommand": "PLAYWRIGHT_BROWSERS_PATH=/workspace/scratch/275e81ef0fff/browser-runtime-cache node --import /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer/node_modules/tsx/dist/loader.mjs /workspace/scratch/275e81ef0fff/acceptance-review/independent-live-probes.mts",
+    "probeCases": [
+      "control",
+      "css-d-shifts-visible-composite-100px",
+      "svg-label-tspan-color-override"
+    ],
+    "artifacts": [
+      {
+        "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-geometry-tests.json",
+        "sha256": "22c67bfd075d8a85632d2ad5c014fc314192dd81d2e9a576187829c0324383b5"
+      },
+      {
+        "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-geometry-tests.log",
+        "sha256": "6588b89a9043fb4c548966d7dd0f5ea36f5a07242defc2183ca84d3e8bf7b3b2"
+      },
+      {
+        "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-live-probes.mts",
+        "sha256": "b692ac6a0309398f454bfd43eb18fbd25678ee473613aea2c0058052fbafbdc6"
+      },
+      {
+        "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-live-probes.json",
+        "sha256": "ec96ea8fdef24f3503cd9bf0f9bfc880d25994f812b379e9889ea549dd7d4cdd"
+      },
+      {
+        "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-live-probes.log",
+        "sha256": "13490ce5fc84d2e6d8d1541f42ec7046405eba91db7b9496e321812e2ce55d15"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "AG-01",
+      "severity": "high",
+      "status": "open",
+      "title": "Composite path sampling ignores live CSS d geometry",
+      "location": {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "lines": [
+          424,
+          425,
+          432,
+          438,
+          439,
+          469
+        ]
+      },
+      "introducedInReviewedChange": true,
+      "observation": "In real Chromium, a CSS d override moves the visible actor 100 CSS px to the right. Actual path start x=150 and screen geometry bounds x=141..175; sample still reports x=40..76 from the original attribute, with unsupported=[], geometryDiagnostics=[], and contrastDiagnostics=[]. The control passes identically. The actual actor no longer meets its edge and intersects the task node.",
+      "evidence": {
+        "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-live-probes.json",
+        "case": "css-d-shifts-visible-composite-100px"
+      },
+      "cause": "Composite paths are split and sampled from element.getAttribute(\"d\") on detached temporary paths; the computed CSS d override used by Chromium is ignored. Marker sampling already handles computed path data separately.",
+      "repair": "Use the actual effective computed path data and retain all supported subpaths, or fail closed when effective CSS path geometry differs from the attribute. Reuse a single effective-path reader across composite and marker sampling if practical. Preserve actual glyphs, invisible-layout-rectangle exclusion, ownership and all acceptance tolerances.",
+      "requiredVerification": "Add a real-Chromium red/green test with a displaced CSS d override. The repaired sampler must either measure actual displaced geometry and report its endpoint/collision failures, or explicitly mark it unsupported. Keep the unchanged control passing."
+    },
+    {
+      "id": "AG-02",
+      "severity": "high",
+      "status": "open",
+      "title": "Nested SVG text paint is replaced by parent text style during contrast sampling",
+      "location": {
+        "path": "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts",
+        "lines": [
+          1478,
+          1480,
+          1539,
+          1542,
+          1543,
+          1544,
+          1547
+        ]
+      },
+      "introducedInReviewedChange": false,
+      "scopeNote": "Inherited SVG sampling gap, now directly exercised by external composite-node label acceptance and its visible-text coverage claims.",
+      "observation": "Replacing the external actor text with <tspan fill=\"white\">Actor</tspan> leaves the visible text white on a white canvas. Chromium reports the tspan fill rgb(255,255,255), while the sampler takes its parent text fill black. The result has unsupported=[], geometryDiagnostics=[], contrastDiagnostics=[], and minimumRatio=21. The native shared createText renderer emits nested tspans, so the label structure is not hypothetical.",
+      "evidence": {
+        "path": "/workspace/scratch/275e81ef0fff/acceptance-review/independent-live-probes.json",
+        "case": "svg-label-tspan-color-override"
+      },
+      "productionReferences": [
+        "packages/mermaid/src/rendering-util/createText.ts",
+        "packages/mermaid/src/diagrams/usecase/usecaseRenderer.ts"
+      ],
+      "cause": "SVG label records read the selected parent text element textContent, bounding box, fill, opacity and font values without auditing visible descendant text runs and their effective paint.",
+      "repair": "Audit actual visible SVG text runs and their effective paint, opacity, font metrics and measured geometry. A bounded homogeneous-text implementation may reject differing descendant paint/style or hidden/non-audited text explicitly, while retaining ordinary homogeneous nested tspans. Do not omit labels, clone text, invent backgrounds, or lower contrast thresholds.",
+      "requiredVerification": "Add real-Chromium red/green tests for differently painted descendant tspans, normal homogeneous nested tspans, and hidden/omitted text coverage. White on white must fail contrast or be explicitly unsupported; it must never return a passing 21:1 ratio."
+    }
+  ],
+  "verifiedStrengths": [
+    "Composite semantic nodes retain empty legacy polygon plus actual painted parts; invisible layout rectangles are excluded by visibility, not replaced with proxies.",
+    "External labels require actual enclosing composite-node DOM ownership and remain in viewport, paint collision, exact-text, count and contrast checks.",
+    "Plain HTML labels require explicit selection, actual text-range measurement and bounded homogeneous style; visible omitted foreignObject text is rejected.",
+    "Real marker measurement retains underlying path endpoints and derives visible marker terminal geometry from local marker paint and transforms. Supported marker cases pass the independent real-Chromium test replay.",
+    "Endpoint threshold is still 2 px, with summed node/marker error at the boundary; contrast thresholds remain 4.5:1 normal and 3:1 qualifying large text.",
+    "No supplied receipt or documentation is accepted as production qualification; authored unit SVGs remain harness contracts."
+  ],
+  "limitations": [
+    "This is a bounded independent review, not exhaustive SVG feature coverage. No further broad probes were run after finding the two decisive blockers.",
+    "The author reported seven suites/180 tests, types and scoped formatting passing; this reviewer verified their evidence-file hashes and independently reran two files/56 cases, not all 180 cases.",
+    "Provider-generated production layout, all-eight-cell actual Usecase qualification, native full-suite gates, visual/security/accessibility/performance gates and protected merge acceptance are outside this report and remain required."
+  ],
+  "requiredNextAction": "Author remediation with real-browser contract TDD, a new frozen source/evidence receipt, and independent verification of both reproductions before accepting the harness or production geometry evidence.",
+  "checkoutHead": "bfb0c59d8f3d566841357c5dddba847cae9493e5",
+  "sourceState": "Frozen working-tree overlay on checkoutHead; reviewed identity is the nine verified per-file SHA-256 values, not the checkout HEAD alone.",
+  "publishedCommitReportedByParent": "09e3d4e6b59478dd1dd7607968cb14e4b4757bb7",
+  "publishedTreeReportedByParent": "ea9083e8f7501e9a0ce9eaefbf77830b59ec77c1",
+  "publishedCommitIndependentlyVerified": false
+}

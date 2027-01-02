@@ -35,6 +35,8 @@ const browserFixture = String.raw`
         display: 'block', visibility: 'visible', opacity: '1', fillOpacity: '1',
         fill: 'rgb(255, 255, 255)', clipPath: 'none', maskImage: 'none', filter: 'none',
         fontSize: '16px', fontWeight: '400', backgroundColor: 'rgb(255, 255, 255)',
+        fontFamily: 'Arial', fontStyle: 'normal', stroke: 'none', strokeOpacity: '1',
+        textShadow: 'none', textDecorationLine: 'none', textTransform: 'none', webkitTextStrokeWidth: '0px',
         perspective: 'none', transform: 'none', mixBlendMode: 'normal',
         paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', paddingLeft: '0px',
         borderTopWidth: '0px', borderRightWidth: '0px', borderBottomWidth: '0px', borderLeftWidth: '0px',
@@ -135,10 +137,20 @@ const browserFixture = String.raw`
     if (selector === shapeSelector) return [rect, edge, ...(labelContainersEnabled ? [edgeBox, titleBox] : []), ...(orphanFilledShape ? [orphanBox] : [])];
     throw new Error('Unexpected selector: ' + selector);
   };
+  const NodeFilter = { SHOW_TEXT: 4 };
   const document = {
     body,
     querySelector: () => rootPresent ? svg : null,
     querySelectorAll: () => Array.from({ length: rootCount }, () => svg),
+    createTreeWalker: (root, whatToShow) => {
+      if (whatToShow !== NodeFilter.SHOW_TEXT) throw new Error('Unexpected tree walker filter');
+      let read = false;
+      return { nextNode() {
+        if (read || !root.textContent) return null;
+        read = true;
+        return { parentElement: root, textContent: root.textContent };
+      } };
+    },
   };
   const getComputedStyle = (element) => element.style;
 `;

@@ -68,6 +68,13 @@ files; it does not grant general access to shared rendering code. Grammar worker
 cannot edit them. Measure visible glyphs and labels and repair their real owning
 intersection logic; invisible layout rectangles cannot serve as painted geometry.
 
+Browser audits must sample effective paint, including CSS-overridden path data,
+marker geometry and every SVG or HTML text run's computed paint, font and
+visibility. Element attributes and parent text styles cannot stand in for live
+descendant paint. Unsupported forms must produce blocking diagnostics; skipped
+text cannot count as coverage. Retain real-browser negative regressions when
+correcting a measurement false pass.
+
 An esbuild-only bootstrap permits deliberately failing factory tests to reach
 the provider. Layout and quality must then execute the full native build before
 the downstream package-type check. JavaScript bundle generation does not create

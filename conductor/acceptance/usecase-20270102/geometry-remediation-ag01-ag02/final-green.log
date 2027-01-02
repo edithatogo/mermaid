@@ -1,0 +1,210 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @local/mermaid-diagram-synthesizer@1.0.0 test
+> vitest run --reporter=verbose tests/composite-geometry.test.ts tests/marker-geometry.test.ts tests/geometry.test.ts tests/quality-core.test.ts tests/browser-serialization.test.ts tests/quality.test.ts tests/browser-cli-runtime.test.ts
+
+
+ RUN  v4.1.11 /workspace/scratch/275e81ef0fff/mermaid/skills/mermaid-diagram-synthesizer
+
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > accepts a measured actor glyph, external label and attachment to its real stroke 11ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > rejects attachment to the old invisible layout rectangle 2ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > does not permit a fabricated enclosing polygon for a composite 1ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > retains all external-label versus painted-glyph collision checks 3ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > retains external label viewport containment 2ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > cannot use external placement to bypass an ordinary filled node 1ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > rejects invisible parts and unbounded curve approximation 2ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > rejects undersized aggregate bounds that could hide a painted collision 0ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > rejects part bounds that do not cover the actual painted stroke width 2ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > uses only actual fully containing painted fills for text contrast 5ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > does not invent an actor background below its actual painted head 1ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > audits the painted HTML background beyond the visible text bounds 4ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > rejects a second glyph stroke crossing an internal composite label 1ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > retains the exact two-pixel painted-stroke threshold: 3 1ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > retains the exact two-pixel painted-stroke threshold: 3.001 1ms
+ ✓ tests/composite-geometry.test.ts > painted composite geometry contract > allows a sibling in unpainted space inside the aggregate actor bounds 1ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-01 measures a CSS d override that moves actual composite paint 100 pixels 1163ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-01 does not substitute attribute paint when CSS d suppresses the actual path 125ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 supports ordinary homogeneous nested native tspans and complete literal text 297ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 measures actual white descendant paint instead of the black parent: <tspan fill="white">Actor</tspan> 204ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 measures actual white descendant paint instead of the black parent: <tspan><tspan fill="white">Actor</tspan></tspan> 196ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 rejects heterogeneous visible SVG text runs without dropping any text 145ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 rejects hidden or unsupported descendant paint: display:none 117ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 rejects hidden or unsupported descendant paint: visibility:hidden 100ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 rejects hidden or unsupported descendant paint: opacity:0 115ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 rejects hidden or unsupported descendant paint: font-size:0 95ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 rejects hidden or unsupported descendant paint: fill-opacity:0 108ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 rejects hidden or unsupported descendant paint: stroke:white;stroke-width:6 117ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 measures actual small descendant font metrics and retains 4.5:1 187ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 retains the 3:1 threshold for homogeneous qualifying large descendant text 194ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 measures descendant fill opacity in contrast 230ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > AG-02 still rejects visible SVG labels omitted from selection 293ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > measures all subpaths and excludes the genuinely invisible layout rectangle 390ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > measures selected plain HTML label text in its actual foreignObject layout 234ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > rejects foreignObject text omitted from the label selector 278ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > rejects unsupported dashed glyph paint rather than pretending it is solid 208ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > measures actual solid HTML background paint for contrast and collision 140ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > rejects a relative compound moveto that cannot be independently sampled 46ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > rejects unsupported HTML text paint or scale: zoom:0.5 110ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > rejects unsupported HTML text paint or scale: -webkit-text-fill-color:white 119ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > rejects unsupported HTML text paint or scale: -webkit-text-stroke:1px white 140ms
+ ✓ tests/composite-geometry.test.ts > native browser composite sampling > rejects unsupported HTML text paint or scale: text-transform:uppercase 168ms
+ ✓ tests/browser-cli-runtime.test.ts > samples through the actual tsx CLI and a browser-owned Vite module without host helpers (DOMMatrix) 3477ms
+ ✓ tests/browser-cli-runtime.test.ts > samples through the actual tsx CLI and a browser-owned Vite module without host helpers (SVGMatrix) 3118ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > accepts the required primary role in "graphics-document" 5ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > accepts the required primary role in "graphics-document document" 2ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > accepts the required primary role in "  graphics-document  document  " 2ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > accepts the required primary role in "graphics-document\tdocument" 1ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > accepts the required primary role in "graphics-document\ndocument" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in null 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in " " 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "document" 1ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "document graphics-document" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "img graphics-document" 1ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "graphics-documentary" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "GRAPHICS-DOCUMENT" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "unknown graphics-document" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "graphics-document document" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in " graphics-document" 0ms
+ ✓ tests/quality.test.ts > SVG accessibility role fallback lists > rejects a missing or different primary role in "graphics-document\u000bdocument" 0ms
+ ✓ tests/quality.test.ts > contrast and bundle assurance > matches WCAG reference ratios and alpha composition 4ms
+ ✓ tests/quality.test.ts > contrast and bundle assurance > measures a real esbuild lazy import closure and rejects artifact tampering 79ms
+ ✓ tests/quality.test.ts > contrast and bundle assurance > rejects a transitive eager implementation even when entry delta is small 24ms
+ ✓ tests/quality.test.ts > contrast and bundle assurance > does not pass absent baseline evidence 0ms
+ ✓ tests/quality.test.ts > contrast and bundle assurance > enforces the strict fewer-than-500 byte boundary 39ms
+ ✓ tests/quality.test.ts > live Chromium browser fixture > audits actual edge/title owners and transformed viewport clipping without excluding text 3879ms
+ ✓ tests/quality.test.ts > live Chromium browser fixture > does not admit invalid non-node owner annotations in actual SVG text 2759ms
+ ✓ tests/quality.test.ts > live Chromium browser fixture > runs geometry positives and negative cases in Chromium 1744ms
+ ✓ tests/quality.test.ts > live Chromium browser fixture > runs all eight quality cells and both security levels with real bundle evidence 8709ms
+ ✓ tests/quality.test.ts > live Chromium browser fixture > rejects low contrast and executed event handlers 14703ms
+ ✓ tests/browser-serialization.test.ts > browser callback serialization > runs the actual tsx-transformed geometry callback without host helpers 2316ms
+ ✓ tests/browser-serialization.test.ts > browser callback serialization > keeps every serialized callback in lib/browser-core.ts free of emitted module helpers 85ms
+ ✓ tests/browser-serialization.test.ts > browser callback serialization > keeps every serialized callback in verify-quality-matrix.ts free of emitted module helpers 93ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > locates a rotated circular terminal analytically without mistaking chord sag for point error 404ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the native point tip instead of its correctly shortened centerline 79ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the actual native point stroke with a continuous zero-gap dash pattern 53ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects marker samples whose claimed painted parts have nonfinite opacity 51ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > adds marker approximation uncertainty at the unchanged two-pixel boundary 49ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses the live CSS d geometry instead of a displaced presentation attribute 53ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > derives changed marker size and reference from actual DOM geometry, without a trim table 302ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures the actual native start triangle 50ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors auto-start-reverse for one marker shared at both ends 49ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies markerUnits strokeWidth using the actual edge style 59ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMaxYMin meet alignment 48ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and xMinYMax slice alignment 47ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > applies a nonzero viewBox, ref and none alignment 39ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > transforms the measured tip through the actual edge CTM 29ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses the exact final cubic tangent for auto orientation 36ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > honors a fixed numeric marker orientation 34ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > clips marker paint to the actual default marker viewport 48ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > uses unclipped paint when marker overflow is explicitly visible 51ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native extension including its actual miter stroke and viewport clipping 71ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures native circle marker paint including viewport-clipped stroke 64ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > measures a native cross with relative line commands 25ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2 43ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > keeps the actual-tip two-pixel boundary at 2.001 66ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 0 63ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 1 64ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 2 69ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 3 61ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 4 55ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 5 42ms
+ ✓ tests/marker-geometry.test.ts > actual rendered marker endpoint contract > rejects unsupported marker paint, clipping or references 6 68ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in "graphics-document" 51ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in "graphics-document document" 8ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in "graphics-document img" 11ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in "graphics-document\tdocument" 17ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in "graphics-document\ndocument" 371ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in "graphics-document\rdocument" 26ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in "graphics-document\fdocument" 12ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > accepts primary graphics-document in " \t\r\n\fgraphics-document \t\r\n\fdocument \t\r\n\f" 10ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role null 27ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "" 9ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role " \t\r\n\f" 8ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "img" 10ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "document" 8ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "presentation" 12ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "none" 6ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-object" 9ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-symbol" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "img graphics-document" 9ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "document graphics-document document" 12ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "presentation graphics-document" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "none graphics-document" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "button graphics-document" 9ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "unknown-role graphics-document" 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "widget graphics-document" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "GRAPHICS-DOCUMENT" 8ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "Graphics-document document" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-documentation" 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "prefix-graphics-document" 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-document-extra" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-document document" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-document document" 2ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-document\u000bdocument" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-document﻿document" 3ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role " graphics-document document" 3ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "\u000bgraphics-document document" 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "﻿graphics-document document" 5ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > rejects absent, reordered, or malformed role "graphics-document " 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > retains the 'missing title' check with the fallback role 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > retains the 'empty title' check with the fallback role 3ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > retains the 'missing description' check with the fallback role 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > retains the 'empty description' check with the fallback role 3ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > retains the 'title association' check with the fallback role 4ms
+ ✓ tests/quality-core.test.ts > quality matrix SVG role metadata with synthetic browser responses > retains the 'description association' check with the fallback role 4ms
+ ✓ tests/geometry.test.ts > browser fixture label contracts > rejects a declared label expectation that is not an array of exact strings 4ms
+ ✓ tests/geometry.test.ts > browser fixture label contracts > keeps legacy fixtures optional and preserves duplicate, whitespace and concatenated text expectations 1ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > audits explicit filled containers without counting them as graph nodes 11ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > rejects subpixel label overflow from filled container 0 3ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > rejects subpixel label overflow from filled container 1 1ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > checks filled label container overlap even when its text clears the graph node 3ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > rejects orphan label-container associations 1ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > rejects duplicate label-container associations 1ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > rejects unknown label-container associations 1ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > rejects node-owned label-container associations 1ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > requires a finite approximation envelope and certain label clearance 4ms
+ ✓ tests/geometry.test.ts > geometry audit > filled edge/title label containers > measures contrast against the actual filled label containers 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > accepts genuine node, edge and diagram-title owners without inventing node shapes 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects missing edge ownership 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects wrong diagram ownership 0ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects unknown owner kind ownership 0ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects empty owner identifier ownership 0ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects explicit edge ownership on a label already inside a node 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects explicit title ownership on a label already inside a node 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > does not accept missing viewport evidence for non-node labels 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects nonfinite viewport geometry 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > detects subpixel viewport clipping for non-node label 1 2ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > detects subpixel viewport clipping for non-node label 2 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > uses the transformed viewport polygon rather than its axis-aligned bounds 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects non-node label 1 placed over a real node shape 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects non-node label 2 placed over a real node shape 0ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > keeps edge and title labels in the common label-overlap audit 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > does not pass uncertain clearance from approximate nodes for label 1 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > does not pass uncertain clearance from approximate nodes for label 2 2ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > rejects an edge owner whose identifier matches multiple sampled edges 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > continues to reject an unannotated standalone label 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > continues to require every node label to fit its actual node shape 1ms
+ ✓ tests/geometry.test.ts > geometry audit > explicit label ownership > keeps all non-node labels in contrast measurements and failures 0ms
+ ✓ tests/geometry.test.ts > geometry audit > rejects literal label corruption even when node and label counts still pass 7ms
+ ✓ tests/geometry.test.ts > geometry audit > rejects changed label multiplicity: [ 'Repeated' ] versus [ 'Repeated', 'Repeated' ] 1ms
+ ✓ tests/geometry.test.ts > geometry audit > rejects changed label multiplicity: [ 'Repeated', 'Repeated' ] versus [ 'Repeated' ] 0ms
+ ✓ tests/geometry.test.ts > geometry audit > rejects changed label multiplicity: [ 'Repeated', 'Tail', 'Tail' ] versus [ 'Repeated', 'Repeated', 'Tail' ] 1ms
+ ✓ tests/geometry.test.ts > geometry audit > matches label values and duplicate counts without normalizing or mutating them 2ms
+ ✓ tests/geometry.test.ts > geometry audit > rejects self-intersecting outlines rather than assuming a fill rule 2ms
+ ✓ tests/geometry.test.ts > geometry audit > distinguishes shared boundary contact from a positive-area overlap 0ms
+ ✓ tests/geometry.test.ts > geometry audit > does not pass a sampled endpoint whose error envelope exceeds two pixels 1ms
+ ✓ tests/geometry.test.ts > geometry audit > does not pass subpixel clipping or an unbounded sampled outline 0ms
+ ✓ tests/geometry.test.ts > geometry audit > accepts contained labels and correctly anchored edges 0ms
+ ✓ tests/geometry.test.ts > geometry audit > reports clipping with pixel telemetry 1ms
+ ✓ tests/geometry.test.ts > geometry audit > does not confuse axis-aligned broad-phase contact with polygon overlap 0ms
+ ✓ tests/geometry.test.ts > geometry audit > rejects overlaps, missing nodes, invalid viewBox and unknown endpoints 1ms
+ ✓ tests/geometry.test.ts > geometry audit > uses a two pixel perimeter threshold, including points inside a shape 0ms
+ ✓ tests/geometry.test.ts > geometry audit > tests transformed quadrilateral containment directly 0ms
+ ✓ tests/geometry.test.ts > geometry audit > rejects label edges crossing a concave cutout despite contained corners 0ms
+
+ Test Files  7 passed (7)
+      Tests  196 passed (196)
+   Start at  13:56:05
+   Duration  60.18s (transform 1.18s, setup 0ms, import 5.77s, tests 50.99s, environment 1ms)
+

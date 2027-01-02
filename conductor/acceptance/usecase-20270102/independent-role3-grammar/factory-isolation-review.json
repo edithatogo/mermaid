@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseFactory.spec.ts",
+    "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts"
+  ],
+  "exitCode": 0,
+  "startedAt": "2027-01-02T02:43:25.610129+00:00",
+  "finishedAt": "2027-01-02T02:43:42.024350+00:00"
+}
