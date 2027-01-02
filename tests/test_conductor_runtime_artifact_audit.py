@@ -288,5 +288,68 @@ class ArtifactBoundaryTests(unittest.TestCase):
             self.assertEqual(json.loads(content), value)
 
 
+    def historical_origin(self):
+        return {'schemaVersion': 1, 'mode': 'completed-history',
+                'repository': 'edithatogo/mermaid', 'runId': 456, 'runAttempt': 1,
+                'branch': 'refs/heads/conductor/production-completion-example',
+                'sourceCommit': '1' * 40, 'headCommit': '2' * 40,
+                'artifactId': 123, 'artifactBytes': 10, 'artifactSha256': 'a' * 64}
+
+    def test_origin_context_is_explicit_complete_and_strict(self):
+        origin = self.historical_origin()
+        self.assertEqual(AUDIT.validate_origin(origin), origin)
+        current = {**origin, 'mode': 'current-upload'}
+        del current['artifactBytes']
+        self.assertEqual(AUDIT.validate_origin(current), current)
+        invalid = [
+            {**origin, 'mode': 'unknown'},
+            {**origin, 'repository': 'another/repository'},
+            {**origin, 'runId': True},
+            {**origin, 'runAttempt': 0},
+            {**origin, 'artifactId': '123'},
+            {**origin, 'artifactBytes': False},
+            {**origin, 'artifactSha256': 'wrong'},
+            {**origin, 'sourceCommit': 'A' * 40},
+            {**origin, 'branch': 'refs/heads/master'},
+            {**origin, 'unexpected': 'value'},
+            {key: value for key, value in origin.items() if key != 'headCommit'},
+        ]
+        for changed in invalid:
+            with self.subTest(changed=changed), self.assertRaises(AUDIT.AuditError):
+                AUDIT.validate_origin(changed)
+
+    def test_pending_checkpoint_cannot_satisfy_historical_preflight(self):
+        origin = self.historical_origin()
+        checkpoint = {key: origin[key] for key in
+                      ('schemaVersion', 'runId', 'runAttempt', 'branch', 'sourceCommit', 'headCommit')}
+        checkpoint['status'] = 'completed'
+        self.assertEqual(AUDIT.admit_checkpoint(
+            checkpoint, {'status': 'completed'}, origin['headCommit'], origin), 'completed')
+        for status in ('awaiting_provider', 'blocked'):
+            pending = {**checkpoint, 'status': status}
+            with self.subTest(status=status), self.assertRaises(AUDIT.AuditError):
+                AUDIT.admit_checkpoint(pending, {'status': status}, origin['headCommit'], origin)
+            current = {**origin, 'mode': 'current-upload'}
+            del current['artifactBytes']
+            self.assertEqual(AUDIT.admit_checkpoint(
+                pending, {'status': status}, origin['headCommit'], current), status)
+
+    def test_checkpoint_origin_cannot_be_rebound_to_another_source_or_run(self):
+        origin = self.historical_origin()
+        checkpoint = {key: origin[key] for key in
+                      ('schemaVersion', 'runId', 'runAttempt', 'branch', 'sourceCommit', 'headCommit')}
+        checkpoint['status'] = 'completed'
+        for field, changed in (('schemaVersion', 2), ('runId', 457), ('runAttempt', 2),
+                               ('sourceCommit', '3' * 40), ('headCommit', '4' * 40),
+                               ('branch', 'refs/heads/conductor/production-completion-other')):
+            with self.subTest(field=field), self.assertRaises(AUDIT.AuditError):
+                AUDIT.admit_checkpoint({**checkpoint, field: changed},
+                                       {'status': 'completed'}, origin['headCommit'], origin)
+        with self.assertRaises(AUDIT.AuditError):
+            AUDIT.admit_checkpoint(checkpoint, {'status': 'completed'}, '5' * 40, origin)
+        with self.assertRaises(AUDIT.AuditError):
+            AUDIT.admit_checkpoint(checkpoint, {'status': 'awaiting_provider'}, origin['headCommit'], origin)
+
+
 if __name__ == '__main__':
     unittest.main()
