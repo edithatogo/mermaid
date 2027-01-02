@@ -2,7 +2,7 @@ import { select } from 'd3';
 import type { SVG } from '../../diagram-api/types.js';
 import type { Point } from '../../types.js';
 import { insertEdge } from '../../rendering-util/rendering-elements/edges.js';
-import { markerTrim } from '../../rendering-util/rendering-elements/routePath.js';
+import { renderedUsecaseTerminals } from './usecaseMarkerGeometry.js';
 import { intersectUsecasePaint } from './usecasePaintGeometry.js';
 import type { UsecaseLayoutData, UsecaseLayoutEdge, UsecaseLayoutNode } from './usecaseTypes.js';
 
@@ -14,6 +14,10 @@ interface Box {
 }
 
 type RoutePoint = Point & { axis?: 'h' | 'v' };
+
+// Rebuild hand-drawn contacts before they reach the two-pixel boundary. Native
+// curve coordinates and stroke hit tests have subpixel rounding uncertainty.
+const HAND_DRAWN_CONTACT_CLEARANCE = 1.75;
 
 // The JavaScript builder consumes a layout name, but its undefined default narrows
 // inference for that optional argument. Preserve every other native parameter type.
@@ -30,6 +34,67 @@ const transform = (matrix: DOMMatrix, point: Point): Point => ({
   x: matrix.a * point.x + matrix.c * point.y + matrix.e,
   y: matrix.b * point.x + matrix.d * point.y + matrix.f,
 });
+
+const measureContacts = (points: Point[], screen: DOMMatrix, intersect: (point: Point) => Point) =>
+  points
+    .map((point) => {
+      const nearest = intersect(point);
+      const actual = transform(screen, point);
+      const boundary = transform(screen, nearest);
+      return {
+        terminal: point,
+        nearest,
+        distance: Math.hypot(actual.x - boundary.x, actual.y - boundary.y),
+      };
+    })
+    .reduce((a, b) => (a.distance >= b.distance ? a : b));
+
+// A wide forward marker face needs a terminal normal to the actual contour.
+// Its measured paint supplies the search points; no node proxy supplies a port.
+const contourLead = (
+  points: Point[],
+  port: RoutePoint,
+  adjacent: RoutePoint,
+  intersect: (point: Point) => Point,
+  residual: Point | undefined
+): RoutePoint[] | undefined => {
+  let first = points[0];
+  let last = first;
+  let span = 0;
+  for (const a of points) {
+    for (const b of points) {
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      if (distance > span) {
+        first = a;
+        last = b;
+        span = distance;
+      }
+    }
+  }
+  if (span < 1) {
+    return undefined;
+  }
+  const center = { x: (first.x + last.x) / 2, y: (first.y + last.y) / 2 };
+  const dx = adjacent.x - center.x;
+  const dy = adjacent.y - center.y;
+  const length = Math.hypot(dx, dy);
+  if (length === 0) {
+    return undefined;
+  }
+  const reach = Math.max(8, span * 2);
+  const query = { x: center.x + (dx / length) * reach, y: center.y + (dy / length) * reach };
+  const nearest = intersect(query);
+  const normal = { x: query.x - nearest.x, y: query.y - nearest.y };
+  const size = Math.hypot(normal.x, normal.y);
+  if (size === 0) {
+    return undefined;
+  }
+  const contact = residual ? { x: port.x + residual.x, y: port.y + residual.y } : nearest;
+  return [
+    { ...port, ...contact },
+    { x: contact.x + (normal.x / size) * reach, y: contact.y + (normal.y / size) * reach },
+  ];
+};
 
 const bounds = (points: Point[]): Box => ({
   minX: Math.min(...points.map((point) => point.x)),
@@ -82,7 +147,10 @@ const actorLead = (
   owner: SVGGElement,
   path: SVGPathElement,
   port: RoutePoint,
-  adjacent: RoutePoint
+  adjacent: RoutePoint,
+  edge: UsecaseLayoutEdge,
+  start: boolean,
+  residual: boolean
 ): RoutePoint[] | undefined => {
   if (!node.intersect || !Number.isFinite(node.x) || !Number.isFinite(node.y)) {
     return undefined;
@@ -96,13 +164,18 @@ const actorLead = (
   const toOwner = toPath.inverse();
   const intersect = (point: Point): Point => {
     const local = transform(toOwner, point);
-    const hit = node.intersect!({ x: local.x + node.x!, y: local.y + node.y! });
+    const target = { x: local.x + node.x!, y: local.y + node.y! };
+    const glyph = owner.querySelector<SVGGElement>('.usecase-actor-glyph');
+    const hit =
+      node.look === 'handDrawn' && glyph
+        ? intersectUsecasePaint(node, owner, glyph, target, 'outline')
+        : node.intersect!(target);
     return transform(toPath, { x: hit.x - node.x!, y: hit.y - node.y! });
   };
-  const nearest = intersect(port);
-  const painted = transform(screen, nearest);
-  const original = transform(screen, port);
-  const attached = Math.hypot(original.x - painted.x, original.y - painted.y) <= 2;
+  const terminals =
+    node.look === 'handDrawn' ? renderedUsecaseTerminals(path, edge, start) : [port];
+  const { terminal, nearest, distance } = measureContacts(terminals, screen, intersect);
+  const attached = distance <= (node.look === 'handDrawn' ? HAND_DRAWN_CONTACT_CLEARANCE : 2);
 
   const labels = [...owner.querySelectorAll('[data-label-placement="external"]')].map((label) => {
     const box = label.getBoundingClientRect();
@@ -117,8 +190,24 @@ const actorLead = (
     return undefined;
   }
   const anchor = crossesCaption ? adjacent : port;
-  let lead: Point[] = [nearest, anchor];
-  if (crossesCaption || labels.some((label) => crosses(nearest, anchor, label))) {
+  const contact =
+    residual && node.look === 'handDrawn'
+      ? { x: port.x + nearest.x - terminal.x, y: port.y + nearest.y - terminal.y }
+      : nearest;
+  const normal = contourLead(
+    terminals,
+    port,
+    adjacent,
+    intersect,
+    residual ? { x: nearest.x - terminal.x, y: nearest.y - terminal.y } : undefined
+  );
+  let lead: Point[] = normal ? [...normal, anchor] : [contact, anchor];
+  if (
+    crossesCaption ||
+    labels.some((label) =>
+      lead.some((point, index) => index > 0 && crosses(lead[index - 1], point, label))
+    )
+  ) {
     const glyph = owner.querySelector<SVGGElement>('.usecase-actor-glyph');
     const glyphScreen = glyph?.getScreenCTM();
     if (!glyph || !glyphScreen) {
@@ -140,7 +229,11 @@ const actorLead = (
     const right = port.x > centre.x || (port.x === centre.x && adjacent.x >= centre.x);
     const side = right ? footprint.maxX : footprint.minX;
     const attachment = intersect({ x: side, y: centre.y });
-    lead = [attachment, { x: side, y: attachment.y }, { x: side, y: anchor.y }, anchor];
+    const corrected =
+      residual && node.look === 'handDrawn'
+        ? { x: port.x + attachment.x - terminal.x, y: port.y + attachment.y - terminal.y }
+        : attachment;
+    lead = [corrected, { x: side, y: attachment.y }, { x: side, y: anchor.y }, anchor];
   }
   return lead.map((point, index) => ({
     ...point,
@@ -156,24 +249,6 @@ const actorLead = (
   }));
 };
 
-const renderedTerminal = (path: SVGPathElement, edge: UsecaseLayoutEdge, start: boolean): Point => {
-  const length = path.getTotalLength();
-  if (!Number.isFinite(length) || length <= 0) {
-    throw new Error('Usecase attachment requires a measurable painted edge.');
-  }
-  const endpoint = path.getPointAtLength(start ? 0 : length);
-  const step = Math.min(0.01, length / 2);
-  const inward = path.getPointAtLength(start ? step : length - step);
-  const dx = endpoint.x - inward.x;
-  const dy = endpoint.y - inward.y;
-  const distance = Math.hypot(dx, dy);
-  const trim = markerTrim(start ? edge.arrowTypeStart : edge.arrowTypeEnd);
-  if (distance === 0 || trim === 0) {
-    return endpoint;
-  }
-  return { x: endpoint.x + (dx / distance) * trim, y: endpoint.y + (dy / distance) * trim };
-};
-
 /**
  * Rough outline paint can differ from the ideal ellipse used during layout. Its
  * rendered edge may also differ from data-points. Measure that terminal with the
@@ -185,7 +260,9 @@ const ellipseLead = (
   path: SVGPathElement,
   edge: UsecaseLayoutEdge,
   start: boolean,
-  port: RoutePoint
+  port: RoutePoint,
+  adjacent: RoutePoint,
+  residual: boolean
 ): RoutePoint[] | undefined => {
   if (
     node.look !== 'handDrawn' ||
@@ -202,19 +279,40 @@ const ellipseLead = (
     throw new Error('Usecase ellipse attachment requires its rendered paint and transforms.');
   }
   const toPath = screen.inverse().multiply(ownerScreen);
-  const terminal = renderedTerminal(path, edge, start);
-  const local = transform(toPath.inverse(), terminal);
-  const hit = intersectUsecasePaint(node, owner, paint, {
-    x: local.x + node.x!,
-    y: local.y + node.y!,
-  });
-  const nearest = transform(toPath, { x: hit.x - node.x!, y: hit.y - node.y! });
-  const actual = transform(screen, terminal);
-  const boundary = transform(screen, nearest);
-  if (Math.hypot(actual.x - boundary.x, actual.y - boundary.y) <= 2) {
+  const terminals = renderedUsecaseTerminals(path, edge, start);
+  const intersect = (point: Point) => {
+    const local = transform(toPath.inverse(), point);
+    const hit = intersectUsecasePaint(
+      node,
+      owner,
+      paint,
+      { x: local.x + node.x!, y: local.y + node.y! },
+      'outline'
+    );
+    return transform(toPath, { x: hit.x - node.x!, y: hit.y - node.y! });
+  };
+  const { terminal, nearest, distance } = measureContacts(terminals, screen, intersect);
+  if (distance <= HAND_DRAWN_CONTACT_CLEARANCE) {
     return undefined;
   }
-  return [{ ...port, ...nearest }];
+  const normal = contourLead(
+    terminals,
+    port,
+    adjacent,
+    intersect,
+    residual ? { x: nearest.x - terminal.x, y: nearest.y - terminal.y } : undefined
+  );
+  if (normal) {
+    return normal;
+  }
+  return [
+    {
+      ...port,
+      ...(residual
+        ? { x: port.x + nearest.x - terminal.x, y: port.y + nearest.y - terminal.y }
+        : nearest),
+    },
+  ];
 };
 
 export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData): void => {
@@ -251,8 +349,26 @@ export const repairUsecaseActorAttachments = (svg: SVG, data: UsecaseLayoutData)
           return undefined;
         }
         return node.shape.startsWith('usecaseActor')
-          ? actorLead(node, owner, path, currentPoints[at], currentPoints[adjacent])
-          : ellipseLead(node, owner, path, edge, start, currentPoints[at]);
+          ? actorLead(
+              node,
+              owner,
+              path,
+              currentPoints[at],
+              currentPoints[adjacent],
+              edge,
+              start,
+              reconstruction > 0
+            )
+          : ellipseLead(
+              node,
+              owner,
+              path,
+              edge,
+              start,
+              currentPoints[at],
+              currentPoints[adjacent],
+              reconstruction > 0
+            );
       };
       const start = lead(source, 0, 1, true);
       const end = lead(target, currentPoints.length - 1, currentPoints.length - 2, false);

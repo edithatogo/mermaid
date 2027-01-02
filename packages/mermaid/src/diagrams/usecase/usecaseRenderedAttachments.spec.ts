@@ -1,0 +1,155 @@
+import { select } from 'd3';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SVG } from '../../diagram-api/types.js';
+import type { Point } from '../../types.js';
+import { createUsecaseDb } from './usecaseDb.js';
+import { intersectUsecasePaint } from './usecasePaintGeometry.js';
+import { repairUsecaseActorAttachments } from './usecaseAttachments.js';
+import type { UsecaseLayoutData, UsecaseLayoutEdge, UsecaseLayoutNode } from './usecaseTypes.js';
+
+const nativeEdge = vi.hoisted(() => vi.fn());
+vi.mock('../../rendering-util/rendering-elements/edges.js', () => ({
+  insertEdge: (...args: unknown[]) => nativeEdge(...args),
+}));
+
+const identity = (): DOMMatrix =>
+  ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0, inverse: identity, multiply: identity }) as DOMMatrix;
+const screenDescriptor = Object.getOwnPropertyDescriptor(SVGElement.prototype, 'getScreenCTM');
+
+const measureEdge = (element: SVGPathElement, start: Point, end: Point) => {
+  const length = Math.hypot(end.x - start.x, end.y - start.y);
+  Object.assign(element, {
+    getTotalLength: () => length,
+    getPointAtLength: (offset: number) => ({
+      x: start.x + ((end.x - start.x) * offset) / length,
+      y: start.y + ((end.y - start.y) * offset) / length,
+    }),
+  });
+};
+
+beforeEach(() => {
+  Object.defineProperty(SVGElement.prototype, 'getScreenCTM', {
+    configurable: true,
+    value: identity,
+  });
+  nativeEdge.mockImplementation((parent, edge) => {
+    const path = parent.append('path').attr('data-et', 'edge').attr('data-id', edge.id);
+    measureEdge(path.node(), edge.points[0], edge.points.at(-1));
+  });
+});
+
+afterEach(() => {
+  nativeEdge.mockReset();
+  document.body.replaceChildren();
+  if (screenDescriptor) {
+    Object.defineProperty(SVGElement.prototype, 'getScreenCTM', screenDescriptor);
+  } else {
+    Reflect.deleteProperty(SVGElement.prototype, 'getScreenCTM');
+  }
+});
+
+describe('rendered Usecase contact precision', () => {
+  it.each([
+    { shape: 'usecaseActor', start: true, terminal: 12.2, stroke: false, jitter: 0 },
+    { shape: 'usecaseActor', start: true, terminal: 12.2, stroke: false, jitter: 2.2 },
+    { shape: 'usecaseActor', start: false, terminal: 12.2, stroke: false, jitter: 0 },
+    { shape: 'usecaseActor', start: true, terminal: 12.6, stroke: true, jitter: 0 },
+    { shape: 'usecaseEllipse', start: true, terminal: 12.6, stroke: true, jitter: 0 },
+    { shape: 'usecaseBusiness', start: false, terminal: 12.6, stroke: true, jitter: 0 },
+    {
+      shape: 'usecaseEllipse',
+      start: false,
+      terminal: 11.96113221886811,
+      stroke: false,
+      jitter: 0,
+    },
+  ] as const)(
+    'corrects the rendered $shape $start terminal at $terminal using actual paint',
+    ({ shape, start, terminal, stroke, jitter }) => {
+      const glyphClass = shape === 'usecaseActor' ? 'usecase-actor-glyph' : 'label-container';
+      document.body.innerHTML = `<svg id="precision"><g id="paint"><g class="${glyphClass}"><circle r="10" style="fill:${stroke ? 'none' : 'black'};stroke:${stroke ? 'black' : 'none'};stroke-width:1.3;fill-opacity:1;stroke-opacity:1;opacity:1"/></g></g><g id="other"/><g id="edges"><path id="original" data-et="edge" data-id="relationship"/></g></svg>`;
+      const owner = document.getElementById('paint') as unknown as SVGGElement;
+      const glyph = owner.querySelector('g')!;
+      const circle = glyph.querySelector('circle')!;
+      // Only browser primitives are analytic. Both production attachment and paint
+      // helpers run; the existing edge constructor is replaced by a measured line.
+      Object.assign(circle, {
+        getTotalLength: () => 20 * Math.PI,
+        getPointAtLength: (offset: number) => ({
+          x: 10 * Math.cos(offset / 10),
+          y: 10 * Math.sin(offset / 10),
+        }),
+        isPointInFill: ({ x, y }: Point) => Math.hypot(x, y) <= 10,
+        isPointInStroke: ({ x, y }: Point) => Math.abs(Math.hypot(x, y) - 10) <= 0.65,
+      });
+      const node = {
+        id: 'paint',
+        domId: 'paint',
+        shape,
+        look: 'handDrawn',
+        isGroup: false,
+        labelType: 'text',
+        x: 0,
+        y: 0,
+        width: 50,
+        height: 40,
+      } as UsecaseLayoutNode;
+      node.intersect = (point) => intersectUsecasePaint(node, owner, glyph, point);
+      const other = {
+        id: 'other',
+        domId: 'other',
+        shape: 'rect',
+        isGroup: false,
+      } as UsecaseLayoutNode;
+      const nominal = { x: 10, y: 0 };
+      const middle = { x: 30, y: 0 };
+      const remote = { x: 60, y: 0 };
+      const points = start ? [nominal, middle, remote] : [remote, middle, nominal];
+      const edge = {
+        id: 'relationship',
+        source: start ? 'paint' : 'other',
+        target: start ? 'other' : 'paint',
+        start: start ? 'paint' : 'other',
+        end: start ? 'other' : 'paint',
+        arrowTypeStart: 'none',
+        arrowTypeEnd: 'none',
+        points,
+        curve: 'linear',
+      } as UsecaseLayoutEdge;
+      const original = document.getElementById('original') as unknown as SVGPathElement;
+      original.setAttribute('data-points', btoa(JSON.stringify(points)));
+      measureEdge(
+        original,
+        start ? { x: terminal, y: 0 } : remote,
+        start ? remote : { x: terminal, y: 0 }
+      );
+      const data: UsecaseLayoutData = {
+        ...createUsecaseDb().getData(),
+        nodes: [node, other],
+        edges: [edge],
+        diagramId: 'precision',
+        layoutAlgorithm: 'elk',
+      };
+      if (jitter) {
+        nativeEdge.mockImplementation((parent, rebuilt) => {
+          const path = parent.append('path').attr('data-et', 'edge').attr('data-id', rebuilt.id);
+          const first = rebuilt.points[0] as Point;
+          measureEdge(path.node(), { x: first.x + jitter, y: first.y }, rebuilt.points.at(-1));
+        });
+      }
+      repairUsecaseActorAttachments(select('#precision') as unknown as SVG, data);
+      expect(nativeEdge).toHaveBeenCalledTimes(jitter ? 2 : 1);
+      const route = nativeEdge.mock.calls[0][1].points as Point[];
+      const corrected = start ? route[0] : route.at(-1)!;
+      expect(corrected.x).toBeCloseTo(10, 5);
+      expect(corrected.y).toBeCloseTo(0, 3);
+      expect(route).toContainEqual(middle);
+      expect(route).toContainEqual(remote);
+      const replacement = document.querySelector<SVGPathElement>('#edges path')!;
+      const actual = replacement.getPointAtLength(start ? 0 : replacement.getTotalLength());
+      expect(Math.hypot(actual.x, actual.y)).toBeCloseTo(10, 5);
+      repairUsecaseActorAttachments(select('#precision') as unknown as SVG, data);
+      expect(nativeEdge).toHaveBeenCalledTimes(jitter ? 2 : 1);
+    }
+  );
+});

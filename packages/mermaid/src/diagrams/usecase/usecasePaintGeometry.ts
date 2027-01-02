@@ -155,7 +155,7 @@ const coarsePaintPoints = (
   style: CSSStyleDeclaration,
   length: number,
   count: number,
-  hasSmilAnimation: boolean,
+  hasAnimation: boolean,
   attributePaths: boolean
 ): Point[] => {
   const data = element.localName === 'path' ? style.getPropertyValue('d') : '';
@@ -164,7 +164,7 @@ const coarsePaintPoints = (
     attributePaths &&
     !element.style.getPropertyValue('d') &&
     !element.style.getPropertyValue('all') &&
-    !hasSmilAnimation &&
+    !hasAnimation &&
     typeof element.getAnimations === 'function' &&
     element.getAnimations().length === 0;
   if (!reusable) {
@@ -203,7 +203,8 @@ export const intersectUsecasePaint = (
   node: Node,
   owner: SVGGElement,
   glyph: SVGGElement,
-  point: Point
+  point: Point,
+  contact: 'paint' | 'outline' = 'paint'
 ): Point => {
   const ownerMatrix = owner.getScreenCTM();
   if (!ownerMatrix) {
@@ -213,28 +214,35 @@ export const intersectUsecasePaint = (
   while (svg?.ownerSVGElement) {
     svg = svg.ownerSVGElement;
   }
-  const hasSmilAnimation = Boolean(
-    svg?.querySelector('animate,animateMotion,animateTransform,set')
-  );
+  const hasAnimation = Boolean(svg?.querySelector('animate,animateMotion,animateTransform,set'));
   // Computed d and native length can both hide a changed contour. Establish
   // attribute authority afresh before reusing the existing local path cache.
   const attributePaths = documentKeepsAttributePaths(owner);
   const target = { x: point.x - (node.x ?? 0), y: point.y - (node.y ?? 0) };
   let nearest: Point | undefined;
   let nearestDistance = Number.POSITIVE_INFINITY;
-  for (const element of glyph.querySelectorAll<SVGGeometryElement>(
-    'path,circle,ellipse,rect,line,polyline,polygon'
-  )) {
-    if (!visibleGlyphElement(element, owner)) {
-      continue;
-    }
-    const style = getComputedStyle(element);
-    const filled = hasPaintColor(style.fill) && Number(style.fillOpacity) > 0;
-    const stroked =
-      hasPaintColor(style.stroke) &&
-      Number(style.strokeOpacity) > 0 &&
-      Number.parseFloat(style.strokeWidth) > 0;
-    if (!filled && !stroked) {
+  const elements = [
+    ...glyph.querySelectorAll<SVGGeometryElement>('path,circle,ellipse,rect,line,polyline,polygon'),
+  ]
+    .filter((element) => visibleGlyphElement(element, owner))
+    .map((element) => {
+      const style = getComputedStyle(element);
+      return {
+        element,
+        style,
+        filled: hasPaintColor(style.fill) && Number(style.fillOpacity) > 0,
+        stroked:
+          hasPaintColor(style.stroke) &&
+          Number(style.strokeOpacity) > 0 &&
+          Number.parseFloat(style.strokeWidth) > 0,
+      };
+    });
+  // A native point on a visible stroke is a direct paint witness. Prefer that
+  // contour for a repaired contact, avoiding hit-test expansion at a stroke edge.
+  // Filled-only glyphs retain their actual fill contour.
+  const strokeOutline = contact === 'outline' && elements.some(({ stroked }) => stroked);
+  for (const { element, style, filled, stroked } of elements) {
+    if ((!filled && !stroked) || (strokeOutline && !stroked)) {
       continue;
     }
     const matrix = element.getScreenCTM();
@@ -250,14 +258,7 @@ export const intersectUsecasePaint = (
     }
     const count = Math.min(4096, Math.max(32, Math.ceil(length / 0.75)));
     const step = length / count;
-    const samples = coarsePaintPoints(
-      element,
-      style,
-      length,
-      count,
-      hasSmilAnimation,
-      attributePaths
-    );
+    const samples = coarsePaintPoints(element, style, length, count, hasAnimation, attributePaths);
     const atLength = (offset: number) => transformPoint(toOwner, element.getPointAtLength(offset));
     const distance = (sample: Point) => Math.hypot(target.x - sample.x, target.y - sample.y);
     let bestOffset = 0;
@@ -307,7 +308,7 @@ export const intersectUsecasePaint = (
     // Only expand toward the target through an actual stroke in that case.
     let inside = 0;
     let outside = 1;
-    if (painted(0)) {
+    if (contact === 'paint' && painted(0)) {
       while (outside < originDistance && painted(outside)) {
         inside = outside;
         outside = Math.min(originDistance, outside * 2);
